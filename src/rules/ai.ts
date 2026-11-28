@@ -292,8 +292,8 @@ function defaultPlan(b: Battle, u: Unit): AiPlan {
   if (aid) return aid;
   const atk = bestAttack(b, u);
   if (atk) return atk;
-  const main = primaryFoe(b, u);
-  const goals = main ? [main] : [];
+  // 打不到人就往最近的好汉赶路（负责人 2026-11-28；原来是往名单上第一个人走），几个好汉一起当目标，距离场取最近
+  const goals = b.aiFoesOf(u).map((t) => ({ x: t.x, y: t.y }));
   return marchPlan(b, u, goals) ?? withCharge(b, u, approach(b, u, goals));
 }
 

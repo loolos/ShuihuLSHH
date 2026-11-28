@@ -824,9 +824,20 @@ export class Battle {
     return this.doors.has(uid);
   }
   /** AI 用的地形距离场：敌人把关着的门当能走 */
-  fieldFor(u: Unit, goals: Cell[]) {
-    return this.board.distanceField(goals, this.siege && u.side === 'enemy' ? new Set(this.closedGateCells()) : undefined);
+  fieldFor(u: Unit, goals: Cell[]): Float32Array {
+    const ghost = this.siege && u.side === 'enemy' ? this.closedGateCells() : undefined;
+    // 缓存（负责人 2026-11-28）：敌方回合里好汉不动，几十个敌兵往同一批好汉赶路，距离场每人重算太费；
+    // 键 = 目标格子 + 门；地形（blocked）改过就作废。返回的场只读
+    const k = goals.map((g) => g.y * this.board.width + g.x).join(',') + (ghost ? '|' + ghost.join(',') : '');
+    const hit = this.fieldCache.get(k);
+    const bl = this.board.blocked;
+    if (hit && hit.snap.length === bl.length && hit.snap.every((v, i) => v === bl[i])) return hit.field;
+    const field = this.board.distanceField(goals, ghost ? new Set(ghost) : undefined);
+    if (this.fieldCache.size >= 32) this.fieldCache.delete(this.fieldCache.keys().next().value!);
+    this.fieldCache.set(k, { snap: bl.slice(), field });
+    return field;
   }
+  private fieldCache = new Map<string, { snap: Uint8Array; field: Float32Array }>();
   /** 门卫不受墙外的人伤害：t 是门卫、出手的人站在 at（墙外） */
   walled(t: Unit, at: Cell): boolean {
     return !!this.siege && this.gateGuards.has(t.uid) && at.y > this.siege.wallY;
