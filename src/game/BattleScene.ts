@@ -607,9 +607,10 @@ export class BattleScene extends Phaser.Scene {
     // 范围里没有目标的格子也画出作用范围，方便查看（不能施放）
     if (m.kind === 'skill' && !this.busy && this.battle.skillCells(m.u, m.skill).some((t) => sameCell(t, c)))
       for (const a of this.battle.skillArea(m.u, m.skill, c)) {
-        // 衰减的格子画浅一些（伤害系数的平方，72.9% 的格子约一半深浅；负责人 2026-11-28，§6.5.4）
+        // 作用范围 60% 深浅；衰减的格子每衰减一级（×0.9）浅 10%，最浅 20%（负责人 2026-11-28，§6.5.4）
         const f = isSupportSkill(m.skill) ? 1 : (falloffSkill(m.skill, m.u, c, a).damageScale ?? 1) / (m.skill.damageScale ?? 1);
-        this.diamond(g, a, isSupportSkill(m.skill) ? 0x40b0e0 : 0xf09030, 0.45 * f * f);
+        const steps = f < 1 ? Math.max(1, Math.round(Math.log(f) / Math.log(0.9))) : 0;
+        this.diamond(g, a, isSupportSkill(m.skill) ? 0x40b0e0 : 0xf09030, Math.max(0.2, 0.6 - 0.1 * steps));
       }
     if (m.kind === 'skill' && !this.busy && this.battle.cuju && !isSupportSkill(m.skill) && this.battle.skillTargets(m.u, m.skill).some((t) => sameCell(t, c)))
       this.cujuView?.drawPreview(g, this.battle.cuju.ball, this.battle.kickPreview(m.u, m.skill), this.diamond.bind(this));
