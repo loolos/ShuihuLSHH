@@ -1917,25 +1917,19 @@
       },
       {"id": "dz-xuanfeng-2", "name": "旋风腿LV2", "from": 225, "anim": "kick-rl", "power": 35, "mpCost": 40, "hitAt": [0.26, 0.76], "learnLevel": 32},
       {
-        "id": "dz-juqi",
-        "name": "甲马聚气",
-        "from": 227,
-        "anim": "crouch-idle"
-      },
-      {
         "id": "dz-duqi",
         "name": "神行渡气",
         "from": 227,
         "anim": "crouch-idle",
-        "learnLevel": 8,
+        "learnLevel": 1,
         "mpCost": 30,
         "power": 2,
-        "rangeMin": 1,
+        "rangeMin": 0,
         "rangeMax": 1,
         "area": 0,
         "chargeTarget": "ally"
       },
-      {"id": "dz-duqi-2", "name": "神行渡气LV2", "from": 227, "anim": "crouch-idle", "learnLevel": 40, "mpCost": 30, "power": 2, "rangeMin": 1, "rangeMax": 2, "area": 0, "chargeTarget": "ally"},
+      {"id": "dz-duqi-2", "name": "神行渡气LV2", "from": 227, "anim": "crouch-idle", "learnLevel": 40, "mpCost": 30, "power": 2, "rangeMin": 0, "rangeMax": 2, "area": 0, "chargeTarget": "ally"},
       {
         "id": "dz-tazhen1",
         "name": "疾风踏阵LV1",

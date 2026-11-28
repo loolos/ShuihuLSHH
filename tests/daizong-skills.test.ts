@@ -65,18 +65,18 @@ describe('戴宗新技能', () => {
         dai.level = level;
         return learnedSkills(dai, b.data).map((s) => s.name);
       };
-      expect(names(7)).not.toContain('神行渡气');
-      expect(names(8)).toContain('神行渡气');
+      expect(names(1)).toContain('神行渡气');
+      expect(names(1)).not.toContain('甲马聚气'); // 负责人 2026-11-28：神行渡气能给自己回气，甲马聚气删掉
       expect(names(11).filter((s) => s.startsWith('疾风踏阵'))).toEqual([]);
       for (const [level, version] of [[12, 1], [20, 2], [28, 3]]) {
         expect(names(level).filter((s) => s.startsWith('疾风踏阵'))).toEqual([`疾风踏阵LV${version}`]);
       }
-      expect(aid).toMatchObject({ type: 8, chargeTarget: 'ally', rangeMin: 1, rangeMax: 1, area: 0, power: 2, mpCost: 30 });
-      expect(skillBonusText(aid)).toContain('友方回气1/2');
+      expect(aid).toMatchObject({ type: 8, chargeTarget: 'ally', learnLevel: 1, rangeMin: 0, rangeMax: 1, area: 0, power: 2, mpCost: 30 });
+      expect(skillBonusText(aid)).toContain('自身/友方回气1/2');
     }
   });
 
-  it('援气只能选正交相邻、在场存活且缺气的同阵营单位，不受装备射程扩大', () => {
+  it('援气只能选自己或正交相邻、在场存活且缺气的同阵营单位，不受装备射程扩大', () => {
     const { b, dai, aid } = fight([
       act(1, 0, 'player', 6, 5), act(2, 0, 'ally', 5, 4), act(3, 1, 'enemy', 4, 5),
       act(4, 0, 'player', 5, 6), act(5, 0, 'player', 6, 6), act(6, 0, 'player', 5, 3),
@@ -85,11 +85,13 @@ describe('戴宗新技能', () => {
     dai.mp = 100;
     b.unit(4)!.mp = b.unit(4)!.stats.maxMp;
     dai.stats.rangeBonus = 5;
-    expect(cells(b.skillCells(dai, aid))).toEqual(['4,5', '5,4', '5,6', '6,5']);
-    expect(cells(b.skillTargets(dai, aid))).toEqual(['5,4', '6,5']);
-    expect(b.affected(dai, aid, { x: 5, y: 5 })).toEqual([]);
+    expect(cells(b.skillCells(dai, aid))).toEqual(['4,5', '5,4', '5,5', '5,6', '6,5']);
+    expect(cells(b.skillTargets(dai, aid))).toEqual(['5,4', '5,5', '6,5']);
+    expect(b.affected(dai, aid, { x: 5, y: 5 })).toEqual([dai]);
     b.unit(1)!.present = false;
     b.unit(2)!.alive = false;
+    expect(cells(b.skillTargets(dai, aid))).toEqual(['5,5']);
+    dai.mp = dai.stats.maxMp;
     expect(b.skillTargets(dai, aid)).toEqual([]);
   });
 
@@ -111,9 +113,10 @@ describe('戴宗新技能', () => {
     expect(b.useSkill(dai, aid, ally)).toEqual([]);
   });
 
-  it('援气不溢出上限，满气、自身、敌人、斜角及远处不能施放，气不足不扣资源', () => {
+  it('援气不溢出上限，满气（含自己）、敌人、斜角及远处不能施放，气不足不扣资源', () => {
     const { b, dai, aid } = fight();
     const ally = b.unit(1)!;
+    dai.mp = dai.stats.maxMp;
     const mp = dai.mp;
     for (const target of [ally, dai, b.unit(2)!, { x: 6, y: 6 }, { x: 7, y: 5 }]) {
       expect(b.useSkill(dai, aid, target)).toEqual([]);
@@ -122,7 +125,9 @@ describe('戴宗新技能', () => {
     }
     ally.mp--;
     dai.mp = 29;
-    expect(b.skillsOf(dai).find((s) => s.skill === aid)?.usable).toBe(false);
+    // 气不够 30 也能对自己用（不耗气），但给不了队友
+    expect(b.skillsOf(dai).find((s) => s.skill === aid)?.usable).toBe(true);
+    expect(cells(b.skillTargets(dai, aid))).toEqual(['5,5']);
     expect(b.useSkill(dai, aid, ally)).toEqual([]);
     dai.mp = 30;
     const events = b.useSkill(dai, aid, ally);
@@ -131,16 +136,19 @@ describe('戴宗新技能', () => {
     expect(events.find((e) => e.type === 'hp' && e.uid === ally.uid)).toMatchObject({ mpDelta: 1 });
   });
 
-  it('未领悟的援气不能提前施放，回合终了只给自己集气，不误用援气', () => {
-    const { b, dai, aid } = fight(undefined, 7);
+  it('援气对自己用不耗气、回 1/2；回合终了自动用它给自己回气，不给队友', () => {
+    const { b, dai, aid } = fight();
     b.unit(1)!.mp = 0;
-    expect(b.useSkill(dai, aid, b.unit(1)!)).toEqual([]);
-    dai.level = 20;
     dai.mp = 0;
-    expect(b.mpSkill(dai)?.name).toBe('甲马聚气');
+    expect(b.mpSkill(dai)).toBe(aid);
     b.autoAct(dai);
-    expect(dai.mp).toBeGreaterThan(0);
+    expect(dai.mp).toBe(Math.floor(dai.stats.maxMp / 2));
     expect(b.unit(1)!.mp).toBe(0);
+    const again = fight();
+    again.dai.mp = 10;
+    again.b.useSkill(again.dai, again.aid, { x: 5, y: 5 });
+    expect(again.dai.mp).toBe(10 + Math.floor(again.dai.stats.maxMp / 2));
+    expect(again.dai.acted).toBe(true);
   });
 
   it('四格攻击随四个方向旋转，始终只含正前、前两格和左右前，不扩成矩形', () => {
@@ -174,7 +182,7 @@ describe('戴宗新技能', () => {
     expect(dai.acted && dai.ended).toBe(true);
   });
 
-  it('AI 可援助缺气队友、选用四格攻击，不把援气当作自身回气', () => {
+  it('AI 可援助缺气队友、选用四格攻击，打不到人时对自己援气回气', () => {
     const { b, dai, aid } = fight([
       act(1, 0, 'player', 4, 5), act(2, 1, 'enemy', 6, 5), act(3, 1, 'enemy', 7, 5),
       act(4, 1, 'enemy', 6, 4), act(5, 1, 'enemy', 6, 6),
@@ -184,10 +192,9 @@ describe('戴宗新技能', () => {
     b.unit(1)!.mp = b.unit(1)!.stats.maxMp;
     expect(planAi(b, dai).skill?.name).toBe('疾风踏阵LV2');
     const far = fight();
-    far.rt.data.classes[far.dai.classId].skills = far.rt.data.classes[far.dai.classId].skills.filter((s) => s.type !== 8 || s.chargeTarget === 'ally');
-    far.dai.mp = 40;
-    expect(far.b.mpSkill(far.dai)).toBeUndefined();
-    expect(planAi(far.b, far.dai).skill).toBeUndefined();
+    far.dai.mp = 10;
+    expect(far.b.mpSkill(far.dai)).toBe(far.aid);
+    expect(planAi(far.b, far.dai)).toMatchObject({ skill: far.aid });
   });
 
   it('援气特效落在受援者身上；四格攻击先播近侧三格，再播前两格', () => {

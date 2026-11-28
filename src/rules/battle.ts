@@ -11,7 +11,7 @@ import { attackParts, canCounter, previewAttack, rollAttack, watcherSees, type A
 import { killGold, stageClearGold } from './gold.ts';
 import { counterExp, dodgeExp, expToNext, healExp, hitExp, itemExp, killDamage, killerShare, killExp, restExp, splitTeamExp, takenExp, teamShare } from './exp.ts';
 import { applyBuffs, BAG_SLOTS, buffName, buffShort, type Buff, type BuffStat, canEquip, EQUIP_SLOTS, equipSlotOf, freeBagSlot, SLOT_COUNT, isUsable, itemBuffs, itemOf, type GameData, type SkillDef } from './data.ts';
-import { areaCells, castCells, falloffSkill, castRange, isAllyChargeSkill, isChargeSkill, isRechargeSkill, isSelfChargeSkill, isHealSkill, isStanceSkill, isSupportSkill, learnedSkills, skillById, skillsLearnedAt } from './skills.ts';
+import { areaCells, castCells, falloffSkill, castRange, isAllyChargeSkill, isChargeSkill, isRechargeSkill, isSelfChargeSkill, isHealSkill, isStanceSkill, isSupportSkill, learnedSkills, minSkillCost, skillById, skillCost, skillsLearnedAt } from './skills.ts';
 import { Rng } from './rng.ts';
 import { Fire, type FireInput } from './fire.ts';
 import { inZone as inFerry, zoneCenter, zoneDist, type FerryInput, type FerrySide, type FerryState } from './ferry.ts';
@@ -800,7 +800,7 @@ export class Battle {
    */
   skillsOf(u: Unit): { skill: SkillDef; usable: boolean; hasTarget: boolean }[] {
     return learnedSkills(u, this.data).map((skill) => {
-      const usable = this.canAct(u) && !u.acted && u.mp >= skill.mpCost && !this.covertLocked(u, skill);
+      const usable = this.canAct(u) && !u.acted && u.mp >= minSkillCost(skill) && !this.covertLocked(u, skill);
       return { skill, usable, hasTarget: usable && this.skillTargets(u, skill).length > 0 };
     });
   }
@@ -1067,7 +1067,7 @@ export class Battle {
   skillArea(u: Unit, skill: SkillDef, cell: Cell, at: Cell = u): Cell[] {
     return areaCells(this.board, at, skill, cell);
   }
-  /** 攻击技只影响敌人；回复与援气只影响同阵营，援气不含自身或满气目标。 */
+  /** 攻击技只影响敌人；回复与援气只影响同阵营，援气不含满气目标（可以给自己）。 */
   affected(u: Unit, skill: SkillDef, cell: Cell, at: Cell = u, occ?: Occupancy): Unit[] {
     if (isSelfChargeSkill(skill)) return [u];
     const w = this.board.width;
@@ -1093,7 +1093,7 @@ export class Battle {
       if (skill.drug && t.stunTurns > 0) return false; // 已经麻翻的不用再劝
       if (!heal && t.disguised && u.side === 'enemy') return false; // 敌人认不出伪装的人，招式也不打他【新】
       return area.has(pos.y * w + pos.x) && (heal ? !hostile(u, t) : hostile(u, t))
-        && (!allyCharge || (t !== u && t.mp < t.stats.maxMp));
+        && (!allyCharge || t.mp < t.stats.maxMp);
     });
   }
   /** 在场、没观战的人按格子编号（y × 宽 + x）分好，带上在 units 里的次序；self = 出手的人自己（他会挪到施放点，另算） */
@@ -1115,7 +1115,7 @@ export class Battle {
   /** 能施放的格子（范围内至少有一个可作用的单位） */
   skillTargets(u: Unit, skill: SkillDef, at: Cell = u): Cell[] {
     if (this.cuju && !isSupportSkill(skill)) return this.kickCells(u, skill, at);
-    return this.skillCells(u, skill, at).filter((c) => this.affected(u, skill, c, at).length > 0);
+    return this.skillCells(u, skill, at).filter((c) => u.mp >= skillCost(skill, at, c) && this.affected(u, skill, c, at).length > 0);
   }
 
   // ───────────── 流程 ─────────────
@@ -1897,7 +1897,7 @@ export class Battle {
   /** 使用技能：消耗气力，攻击后用完剩余移动力 */
   useSkill(u: Unit, skill: SkillDef, cell: Cell): BattleEvent[] {
     this.out = [];
-    if (!this.canAct(u) || u.acted || u.mp < skill.mpCost) return [];
+    if (!this.canAct(u) || u.acted || u.mp < skillCost(skill, u, cell)) return [];
     if (!learnedSkills(u, this.data).includes(skill)) return [];
     if (this.covertLocked(u, skill)) return [];
     if (!this.skillTargets(u, skill).some((c) => c.x === cell.x && c.y === cell.y)) return [];
@@ -1973,11 +1973,12 @@ export class Battle {
    */
   mpSkill(u: Unit): SkillDef | undefined {
     if (!this.canAct(u) || u.acted) return undefined;
-    const after = (s: SkillDef) => Math.min(u.stats.maxMp, u.mp - s.mpCost + Math.floor(u.stats.maxMp / Math.max(1, s.power)));
+    const cost = (s: SkillDef) => skillCost(s, u, u);
+    const after = (s: SkillDef) => Math.min(u.stats.maxMp, u.mp - cost(s) + Math.floor(u.stats.maxMp / Math.max(1, s.power)));
     return learnedSkills(u, this.data)
-      .filter((s) => isRechargeSkill(s) && u.mp >= s.mpCost && after(s) > u.mp)
+      .filter((s) => isRechargeSkill(s) && u.mp >= cost(s) && after(s) > u.mp)
       .filter((s) => this.skillTargets(u, s).some((c) => c.x === u.x && c.y === u.y))
-      .sort((a, b) => after(b) - after(a) || a.mpCost - b.mpCost)[0];
+      .sort((a, b) => after(b) - after(a) || cost(a) - cost(b))[0];
   }
 
   wait(u: Unit): BattleEvent[] {
@@ -2216,7 +2217,8 @@ export class Battle {
     const targets = this.affected(u, skill, cell);
     const area = this.skillArea(u, skill, cell);
     if (cell.x !== u.x || cell.y !== u.y) u.facing = facingTowards(u, cell, u.facing);
-    u.mp -= skill.mpCost;
+    const cost = skillCost(skill, u, cell);
+    u.mp -= cost;
     (this.used[u.uid] ??= []).push(skill.skillId);
     const basic = skill === attackSkill(u, this.data);
     // 教学关的 did 触发：从背后 / 侧面出手（flank）记在 attack / skill 前面，先判「打到背后了」再判「出手了」
@@ -2228,7 +2230,7 @@ export class Battle {
     if (isSupportSkill(skill)) {
       this.noteDid(u, did);
       this.emit({ type: 'attack', uid: u.uid, skill, cell, area, facing: u.facing, hits: [], counter });
-      if (skill.mpCost && !targets.includes(u)) this.emit({ type: 'hp', uid: u.uid, hp: u.hp, mp: u.mp, delta: 0 });
+      if (cost && !targets.includes(u)) this.emit({ type: 'hp', uid: u.uid, hp: u.hp, mp: u.mp, delta: 0 });
       const name = this.tr(skill.name);
       let healed = 0;
       if (isStanceSkill(skill)) {
@@ -2711,7 +2713,7 @@ export class Battle {
         this.walk(u, plan.path);
         this.afterAction();
       }
-      if (this.status === 'playing' && plan.skill && plan.cell && u.alive && u.mp >= plan.skill.mpCost) {
+      if (this.status === 'playing' && plan.skill && plan.cell && u.alive && u.mp >= skillCost(plan.skill, u, plan.cell)) {
         const ok = this.skillCells(u, plan.skill).some((c) => c.x === plan.cell!.x && c.y === plan.cell!.y);
         if (ok && this.affected(u, plan.skill, plan.cell).length) this.cast(u, plan.skill, plan.cell, false);
       }

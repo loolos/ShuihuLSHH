@@ -288,7 +288,7 @@ export function withCharge(b: Battle, u: Unit, plan: AiPlan): AiPlan {
 function defaultPlan(b: Battle, u: Unit, standOk?: (c: Cell) => boolean): AiPlan {
   const heal = healIfLow(b, u) ?? healPlan(b, u);
   if (heal) return heal;
-  // 相邻队友严重缺气时先援气；自身回气仍只选择自身集气技能。
+  // 相邻队友（或自己）严重缺气时先援气。
   const aid = allyChargePlan(b, u);
   if (aid) return aid;
   const atk = bestAttack(b, u, undefined, u.stats.move, standOk);
@@ -308,7 +308,7 @@ function defaultPlan(b: Battle, u: Unit, standOk?: (c: Cell) => boolean): AiPlan
 
 function allyChargePlan(b: Battle, u: Unit): AiPlan | null {
   let best: { skill: SkillDef; cell: Cell; restored: number } | null = null;
-  for (const skill of learnedSkills(u, b.data).filter((s) => isAllyChargeSkill(s) && s.mpCost <= u.mp)) {
+  for (const skill of learnedSkills(u, b.data).filter(isAllyChargeSkill)) { // 气力够不够由 skillTargets 按施放点算（对自己不耗气）
     for (const cell of b.skillTargets(u, skill)) {
       const t = b.affected(u, skill, cell)[0];
       if (!t || t.mp >= t.stats.maxMp / 3) continue;

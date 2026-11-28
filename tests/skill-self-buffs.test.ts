@@ -74,7 +74,7 @@ describe('技能自身增益', () => {
     expect(dai.stats.agility).toBe(agi0);
     expect(dai.buffs).toEqual([]);
     // 回合终了自动回气不选架势技
-    expect(b.mpSkill(dai)?.name).toBe('甲马聚气');
+    expect(b.mpSkill(dai)?.name).toBe('神行渡气');
   });
 
   it('呼保义 / 神行法可以给相邻一格的队友用，增益加在队友身上', () => {
