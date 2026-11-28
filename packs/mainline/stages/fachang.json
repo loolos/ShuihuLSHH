@@ -832,6 +832,72 @@
       "levelOffset": 2
     },
     {
+      "id": "qg1",
+      "class": 43,
+      "side": "enemy",
+      "x": 40,
+      "y": 30,
+      "facing": 0,
+      "level": 24,
+      "hidden": true,
+      "levelOffset": 2
+    },
+    {
+      "id": "qg2",
+      "class": 43,
+      "side": "enemy",
+      "x": 41,
+      "y": 30,
+      "facing": 0,
+      "level": 24,
+      "hidden": true,
+      "levelOffset": 2
+    },
+    {
+      "id": "qg3",
+      "class": 43,
+      "side": "enemy",
+      "x": 42,
+      "y": 30,
+      "facing": 0,
+      "level": 24,
+      "hidden": true,
+      "levelOffset": 2
+    },
+    {
+      "id": "qg4",
+      "class": 43,
+      "side": "enemy",
+      "x": 40,
+      "y": 31,
+      "facing": 0,
+      "level": 24,
+      "hidden": true,
+      "levelOffset": 2
+    },
+    {
+      "id": "qg5",
+      "class": 43,
+      "side": "enemy",
+      "x": 41,
+      "y": 31,
+      "facing": 0,
+      "level": 24,
+      "hidden": true,
+      "levelOffset": 2
+    },
+    {
+      "id": "qg6",
+      "class": 43,
+      "side": "enemy",
+      "x": 42,
+      "y": 31,
+      "facing": 0,
+      "level": 24,
+      "hidden": true,
+      "levelOffset": 2
+    },
+    {
       "id": "w3_1",
       "class": 43,
       "side": "enemy",
@@ -3249,6 +3315,52 @@
         [
           "appear",
           "w6_4b"
+        ],
+        [
+          "narrate",
+          "又一队马军从街上抄过来，横在囚车前头拦路！"
+        ],
+        [
+          "appear",
+          "qg1",
+          {
+            "cartAhead": [5, -1, 0]
+          }
+        ],
+        [
+          "appear",
+          "qg2",
+          {
+            "cartAhead": [5, 0, 0]
+          }
+        ],
+        [
+          "appear",
+          "qg3",
+          {
+            "cartAhead": [5, 1, 0]
+          }
+        ],
+        [
+          "appear",
+          "qg4",
+          {
+            "cartAhead": [6, -1, 0]
+          }
+        ],
+        [
+          "appear",
+          "qg5",
+          {
+            "cartAhead": [6, 0, 0]
+          }
+        ],
+        [
+          "appear",
+          "qg6",
+          {
+            "cartAhead": [6, 1, 0]
+          }
         ],
         [
           "respawn",

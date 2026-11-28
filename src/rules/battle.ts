@@ -3307,6 +3307,13 @@ export class Battle {
             if (t?.present) (sel.x = t.x), (sel.y = t.y);
             // args.x / y【新】（夜斧松鹤轩：李逵夜里从侧门、次日从山门进来）：在这一格（被占就最近的空格）登场，不在退场时的位置
             else if (op.args?.x !== undefined && op.args?.y !== undefined) (sel.x = op.args.x), (sel.y = op.args.y);
+            // args.cartAhead【新】（法场抢囚车，负责人 2026-11-28）：囚车前方第 k 格（沿路线，最远到终点）再偏 (dx, dy)；那格走不通就站路线上那格（被占由 appear 挪到最近的空格）
+            else if (op.args?.cartAhead && this.cart) {
+              const [k, dx, dy] = op.args.cartAhead;
+              const c = this.cart.route[Math.min(this.cartAt + k, this.cart.route.length - 1)];
+              const pass = this.board.passable(c.x + dx, c.y + dy);
+              (sel.x = pass ? c.x + dx : c.x), (sel.y = pass ? c.y + dy : c.y);
+            }
             // args.ring【新】（妖法困宋江，负责人 2026-11-27）：在离我方 / 友军最近的人 [min, max] 步的空格里随机挑一格冒出来（飞天神兵突然杀出）
             const ring = op.args?.ring;
             if (ring) {
