@@ -39,7 +39,7 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('白龙庙夺
     const b = make();
     expect(b.ferries!.zones.map((z) => z.name)).toEqual(['庙前渡', '北塘渡', '东湾渡']);
     expect(b.ferry!.owner).toEqual(['enemy', 'enemy', 'enemy']);
-    expect(b.ferryInfo()).toMatchObject({ points: 0, held: 0, next: { at: 1 } });
+    expect(b.ferryInfo()).toMatchObject({ points: 0, held: 0, next: { at: 2 } });
     expect(b.objectiveZones().filter((z) => z.kind === 'ferryFoe')).toHaveLength(3);
     // 开场守渡口的官军有任务字样
     const g = b.active().find((u) => u.side === 'enemy' && u.ai.mode === 17)!;
@@ -55,8 +55,7 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('白龙庙夺
     spawn(b2, 'ally');
     spawn(b2, 'enemy');
     expect(b2.ferry!.points).toBe(1);
-    // 1 点：阮氏三雄等梁山弟兄来援（开场只有庙旁几个人）
-    expect(byId(b2, 'ruanxiaoer').present).toBe(true);
+    expect(byId(b2, 'ruanxiaoer').present).toBe(false);
     const louluo = b2.active().filter((u) => u.side === 'ally' && u.name === '梁山喽啰');
     expect(louluo.length).toBeGreaterThanOrEqual(1);
     expect(louluo.length).toBeLessThanOrEqual(2);
@@ -65,11 +64,14 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('白龙庙夺
     const spawned = b2.active().filter((u) => ids[u.uid].startsWith('ferry-enemy-1-'));
     expect(spawned.length).toBeGreaterThanOrEqual(1);
     // 援军随机落在一处渡口旁，落在官军渡口时可能当场多夺一处，点数按占着的渡口数加
-    while (b2.ferry!.points < 3) (b2 as unknown as { ferryTick(): void }).ferryTick();
-    // 3 点：清风山众好汉登场
+    (b2 as unknown as { ferryTick(): void }).ferryTick();
+    // 2 点：阮氏三雄等梁山弟兄来援（开场只有庙旁几个人）
+    expect(byId(b2, 'ruanxiaoer').present).toBe(true);
+    while (b2.ferry!.points < 5) (b2 as unknown as { ferryTick(): void }).ferryTick();
+    // 5 点：清风山众好汉登场
     expect(byId(b2, 'yanshun').present).toBe(true);
     expect(byId(b2, 'huangxin').present).toBe(true);
-    expect(b2.ferryInfo()!.next!.at).toBe(b2.ferry!.points >= 6 ? 10 : 6);
+    expect(b2.ferryInfo()!.next!.at).toBe(b2.ferry!.points >= 9 ? 14 : 9);
   });
 
   it('守满 3 人后新刷的兵去进攻；人数一样多不换主人', () => {
@@ -117,17 +119,17 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('白龙庙夺
     spawn(b, 'enemy');
     expect(b.active().filter((u) => ids[u.uid].startsWith('ferry-allheld-'))).toHaveLength(6);
     expect((b as unknown as { flags: Set<number> }).flags.size).toBeGreaterThan(0);
-    // 援军到齐（15 点）后再攒 5 点复活一个
+    // 援军到齐（20 点）后再攒 5 点复活一个
     const dead = byId(b, 'liutang');
-    for (let k = 0; k < 5; k++) tick();
-    expect(b.ferry!.points).toBe(18);
-    expect(b.ferryInfo()!.next).toEqual({ at: 20, name: '复活一位倒下的好汉' });
+    for (let k = 0; k < 7; k++) tick();
+    expect(b.ferry!.points).toBe(24);
+    expect(b.ferryInfo()!.next).toEqual({ at: 25, name: '复活一位倒下的好汉' });
     dead.alive = false;
     dead.present = false;
     tick();
     expect(dead.alive).toBe(true);
     expect(dead.hp).toBe(dead.stats.maxHp);
-    expect(b.ferryInfo()!.next!.at).toBe(25);
+    expect(b.ferryInfo()!.next!.at).toBe(30);
   });
   it('敌方回合刷完兵后，都监从没任务的戒备兵 / 亲随里就近派人去夺我方渡口（刚丢 3–6 个，之后每回合 2 个）；有任务、在进攻的不再派', () => {
     const b = make();
