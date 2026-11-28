@@ -189,7 +189,7 @@
     },
     {
       "id": "zhugui",
-      "class": 65,
+      "class": "zhugui",
       "side": "ally",
       "x": 30,
       "y": 42,

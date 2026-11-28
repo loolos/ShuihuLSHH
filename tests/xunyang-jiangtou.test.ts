@@ -121,17 +121,20 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第二十二
     expect(b.isBound(lk)).toBe(false);
   });
 
-  it('法场主线版：外传里的我方好汉全部可控（18 人），武龙扮客商第 2 回合动手', () => {
+  it('法场主线版：我方可控好汉 12 人，吕方、郭盛、燕顺、杜迁、宋万、王英改友军（负责人 2026-11-28，操作的人太多），李逵跳下来时武龙等客商就动手，阮氏三雄下一回合动手（负责人 2026-11-28）', () => {
     const { b, get, s } = open('fachang');
-    expect(s.units.filter((u) => u.side === 'player')).toHaveLength(18);
+    expect(s.units.filter((u) => u.side === 'player')).toHaveLength(12);
+    for (const id of ['lufang', 'guosheng', 'yanshun', 'duqian', 'songwan', 'wangying', 'shiyong', 'zhengtianshou']) expect(get(id).side, id).toBe('ally');
     // 撤退方向（第 4–9 回合南街）的援兵各队翻倍，右下街口的第 2、3 回合不加
     expect(s.units.filter((u) => u.side === 'enemy' && u.id.endsWith('b')).map((u) => u.id.split('_')[0])).not.toContain('x2');
-    // 开场和各回合登场的 76 人，另有 6 个街口各 3 组（每组 4 人）轮着刷出来抢囚车
-    expect(s.units.filter((u) => u.side === 'enemy' && !/^r[a-z]\d_\d$/.test(u.id))).toHaveLength(80); // 76 人 + 开场 4 个江州都头（负责人 2026-11-28）
-    expect(s.units.filter((u) => /^r[a-z]\d_\d$/.test(u.id))).toHaveLength(72);
-    expect(get('wulong').present).toBe(false);
-    (b as unknown as { runTurnTriggers: (n: number) => void }).runTurnTriggers(1);
+    // 开场和各回合登场的 76 人，另有 5 个街口各 3 组（每组 4 人）轮着刷出来抢囚车
+    expect(s.units.filter((u) => u.side === 'enemy' && !/^r[a-z]\d_\d$/.test(u.id))).toHaveLength(92); // 76 人 + 开场 4 个江州都头、6 个骑兵，第 3 回合车前 6 个拦路骑兵（负责人 2026-11-28）
+    expect(s.units.filter((u) => /^r[a-z]\d_\d$/.test(u.id))).toHaveLength(60);
     expect(get('wulong').present).toBe(true);
+    expect(get('chaogai').present).toBe(true);
+    expect(get('ruanxiaoer').present).toBe(false);
+    (b as unknown as { runTurnTriggers: (n: number) => void }).runTurnTriggers(1);
+    expect(get('ruanxiaoer').present).toBe(true);
     expect(get('huarong').side).toBe('player');
     expect(get('zhugui').side).toBe('ally');
     // 乔装的好汉暴露前算围观：官兵选不到他们
@@ -249,6 +252,21 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第二十二
       expect(back).not.toContain(`${end.x},${end.y}`);
       expect(b.nextToCart(end)).toBe(true);
     }
+  });
+
+  it('法场抢囚车 AI：友军照常打敌人，但不站在囚车往前要走的两格上（负责人 2026-11-28）', () => {
+    const { b, get } = open('fachang');
+    const sj = get('songjiang');
+    for (const u of b.units) if (u !== sj && u.present) u.present = false;
+    const ahead = [b.cart!.route[1], b.cart!.route[2]].map((c) => `${c.x},${c.y}`);
+    const gs = get('guosheng');
+    Object.assign(gs, { present: true, alive: true, ...b.cart!.route[2] });
+    const g = b.units.find((u) => u.side === 'enemy' && u.ai.mode === 0)!;
+    Object.assign(g, { present: true, alive: true, x: b.cart!.route[3].x, y: b.cart!.route[3].y });
+    const plan = planAi(b, gs);
+    const end = plan.path?.at(-1) ?? gs;
+    expect(ahead).not.toContain(`${end.x},${end.y}`);
+    expect(plan.target).toBe(g);
   });
 
   it('白龙庙主线版：外传的 26 名可控好汉加李俊共 27 人；武龙开场就在庙旁；新做的穆弘等人用主线职业', () => {

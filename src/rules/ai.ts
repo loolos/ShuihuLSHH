@@ -284,17 +284,26 @@ export function withCharge(b: Battle, u: Unit, plan: AiPlan): AiPlan {
   return { ...plan, skill: s, cell };
 }
 
-function defaultPlan(b: Battle, u: Unit): AiPlan {
+/** standOk：只停在这些格子（抢囚车的友军不站车前的路） */
+function defaultPlan(b: Battle, u: Unit, standOk?: (c: Cell) => boolean): AiPlan {
   const heal = healIfLow(b, u) ?? healPlan(b, u);
   if (heal) return heal;
   // 相邻队友严重缺气时先援气；自身回气仍只选择自身集气技能。
   const aid = allyChargePlan(b, u);
   if (aid) return aid;
-  const atk = bestAttack(b, u);
+  const atk = bestAttack(b, u, undefined, u.stats.move, standOk);
   if (atk) return atk;
   // 打不到人就往最近的好汉赶路（负责人 2026-11-28；原来是往名单上第一个人走），几个好汉一起当目标，距离场取最近
   const goals = b.aiFoesOf(u).map((t) => ({ x: t.x, y: t.y }));
-  return marchPlan(b, u, goals) ?? withCharge(b, u, approach(b, u, goals));
+  const plan = marchPlan(b, u, goals) ?? withCharge(b, u, approach(b, u, goals));
+  if (standOk && plan.path) {
+    const end = plan.path.at(-1)!;
+    plan.path = plan.path.slice();
+    while (plan.path.length > 1 && !standOk(plan.path.at(-1)!)) plan.path.pop();
+    const now = plan.path.at(-1)!;
+    if (plan.cell && plan.cell.x === end.x && plan.cell.y === end.y) plan.cell = { x: now.x, y: now.y };
+  }
+  return plan;
 }
 
 function allyChargePlan(b: Battle, u: Unit): AiPlan | null {
@@ -464,6 +473,12 @@ export function cartPlan(b: Battle, u: Unit): AiPlan {
   if (heal) return heal;
   const cv = b.cartView();
   if (!cv) return defaultPlan(b, u);
+  // 友军不管推车，照常打敌人，只是别站在车往前要走的路上（负责人 2026-11-28）
+  if (u.side === 'ally') {
+    const ahead = new Set<string>();
+    for (let k = 1; k <= b.cart!.forward; k++) { const c = cv.route[cv.at + k]; if (c) ahead.add(key(c.x, c.y)); }
+    return defaultPlan(b, u, (c) => !ahead.has(key(c.x, c.y)));
+  }
   const cart = cv.route[cv.at];
   const mine = u.side === 'enemy' ? cv.foes : cv.ours;
   // 官兵别站在囚车往回拉的路上（自己会挡住车）
