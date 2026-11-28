@@ -415,7 +415,7 @@
       "id": "zhugui",
       "class": "zhugui",
       "side": "ally",
-      "x": 41,
+      "x": 40,
       "y": 19,
       "facing": 1,
       "level": 26,
@@ -426,7 +426,7 @@
       "id": "wangying_d",
       "class": 19,
       "side": "ally",
-      "x": 41,
+      "x": 40,
       "y": 25,
       "facing": 1,
       "level": 26,
@@ -2595,7 +2595,7 @@
         [
           "move",
           "zhugui_d",
-          41,
+          40,
           19
         ],
         [
