@@ -129,7 +129,7 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第二十二
     expect(s.units.filter((u) => u.side === 'enemy' && u.id.endsWith('b')).map((u) => u.id.split('_')[0])).not.toContain('x2');
     // 开场和各回合登场的 76 人，另有 5 个街口各 3 组（每组 4 人）轮着刷出来抢囚车
     expect(s.units.filter((u) => u.side === 'enemy' && !/^r[a-z]\d_\d$/.test(u.id))).toHaveLength(98); // 76 人 + 开场 4 个江州都头、6 个骑兵，第 3、6 回合车前各 6 个拦路骑兵（负责人 2026-11-28）
-    expect(s.units.filter((u) => /^r[a-z]\d_\d$/.test(u.id))).toHaveLength(60);
+    expect(s.units.filter((u) => /^r[a-z]\d_\d$/.test(u.id))).toHaveLength(70); // 5 个街口各 3 组 × 4 人 + 车后 5 组 × 2 人
     expect(get('wulong').present).toBe(true);
     expect(get('chaogai').present).toBe(true);
     expect(get('ruanxiaoer').present).toBe(false);
@@ -280,6 +280,20 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第二十二
     expect(qg.length).toBeGreaterThanOrEqual(6);
     const row5 = b.cart!.route[9], row6 = b.cart!.route[10];
     for (const c of [row5, row6]) expect(b.units.some((u) => u.present && u.x === c.x && u.y === c.y && u.side === 'enemy')).toBe(true);
+  });
+
+  it('法场抢囚车：每回合开始在囚车后方 6 格补 2 个官兵（负责人 2026-11-28）', () => {
+    const { b, get, s } = open('fachang');
+    const sj = get('songjiang');
+    (b as unknown as { cartAt: number }).cartAt = 10;
+    Object.assign(sj, b.cart!.route[10]);
+    const back = b.cart!.route[4];
+    const rb = s.units.flatMap((u, i) => (/^rb\d_\d$/.test(u.id) ? [b.units[i]] : []));
+    expect(rb.filter((u) => u.present)).toHaveLength(0);
+    (b as unknown as { runTurnTriggers: (n: number) => void }).runTurnTriggers(3);
+    const up = rb.filter((u) => u.present);
+    expect(up).toHaveLength(2);
+    for (const u of up) expect(Math.abs(u.x - back.x) + Math.abs(u.y - back.y)).toBeLessThanOrEqual(2);
   });
 
   it('白龙庙主线版：外传的 26 名可控好汉加李俊共 27 人；武龙开场就在庙旁；新做的穆弘等人用主线职业', () => {

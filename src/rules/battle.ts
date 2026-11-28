@@ -876,6 +876,12 @@ export class Battle {
     });
   }
   /** 重新刷出（已倒下或还没登场的）一个人：回到开场位置附近，血气回满，AI 照开场 */
+  /** 囚车前方第 k 格（负数 = 后方；夹在路线起点和终点之间）再偏 (dx, dy)；那格走不通就取路线上那格 */
+  private cartCell([k, dx, dy]: [number, number, number]): Cell {
+    const r = this.cart!.route;
+    const c = r[Math.max(0, Math.min(this.cartAt + k, r.length - 1))];
+    return this.board.passable(c.x + dx, c.y + dy) ? { x: c.x + dx, y: c.y + dy } : { x: c.x, y: c.y };
+  }
   private respawn(u: Unit, near?: Unit, cell?: Cell) {
     const home = this.homes.get(u.uid)!;
     // near【新】（三打祝家庄祝氏三杰复活）：在这个人身边出来，不回开场位置；cell：在这格附近出来（白龙庙援军好汉复活回渡口）
@@ -899,11 +905,11 @@ export class Battle {
    * 不在场且开场位置没人占的那个（弓手补位，每回合最多一个）。
    */
   /** 返回刷出来的第一个人（没刷出来是 undefined），喊话用 */
-  private respawnSets(sets: number[][], gates: number[] = [], one = false, near?: Unit): Unit | undefined {
+  private respawnSets(sets: number[][], gates: number[] = [], one = false, near?: Unit, cell?: Cell): Unit | undefined {
     const ok = (k: number) => gates[k] === undefined || gates[k] < 0 || !this.gateOpen(gates[k]);
     if (!one) {
       const k = sets.findIndex((ids, j) => ok(j) && ids.every((id) => this.offField(id)));
-      if (k >= 0) for (const id of sets[k]) this.respawn(this.unit(id)!, near);
+      if (k >= 0) for (const id of sets[k]) this.respawn(this.unit(id)!, near, cell);
       return k >= 0 ? this.unit(sets[k][0]) : undefined;
     }
     const occ = this.occupied();
@@ -3309,10 +3315,8 @@ export class Battle {
             else if (op.args?.x !== undefined && op.args?.y !== undefined) (sel.x = op.args.x), (sel.y = op.args.y);
             // args.cartAhead【新】（法场抢囚车，负责人 2026-11-28）：囚车前方第 k 格（沿路线，最远到终点）再偏 (dx, dy)；那格走不通就站路线上那格（被占由 appear 挪到最近的空格）
             else if (op.args?.cartAhead && this.cart) {
-              const [k, dx, dy] = op.args.cartAhead;
-              const c = this.cart.route[Math.min(this.cartAt + k, this.cart.route.length - 1)];
-              const pass = this.board.passable(c.x + dx, c.y + dy);
-              (sel.x = pass ? c.x + dx : c.x), (sel.y = pass ? c.y + dy : c.y);
+              const c = this.cartCell(op.args.cartAhead);
+              (sel.x = c.x), (sel.y = c.y);
             }
             // args.ring【新】（妖法困宋江，负责人 2026-11-27）：在离我方 / 友军最近的人 [min, max] 步的空格里随机挑一格冒出来（飞天神兵突然杀出）
             const ring = op.args?.ring;
@@ -3838,7 +3842,10 @@ export class Battle {
         // 133 刷兵 / 补位【新】（三打祝家庄）：见 respawnSets
         case 133: {
           const a = op.args ?? {};
-          const who = this.respawnSets(a.sets ?? [], a.gates, !!a.one, a.near !== undefined ? this.unit(a.near) : undefined);
+          // args.cartAhead【新】（法场，负责人 2026-11-28）：在囚车前方第 k 格（负数 = 后方，沿路线，夹在起点终点之间）再偏 (dx, dy) 刷出来
+          const ca = a.cartAhead as [number, number, number] | undefined;
+          const cell = ca && this.cart ? this.cartCell(ca) : undefined;
+          const who = this.respawnSets(a.sets ?? [], a.gates, !!a.one, a.near !== undefined ? this.unit(a.near) : undefined, cell);
           // args.say【新】（负责人 2026-11-25：刷兵、补位要有一句喊话）：刷出来的第一个人按回合轮着喊一句
           const lines: string[] = a.say ?? [];
           if (who && lines.length) this.emit({ type: 'say', uid: who.uid, speaker: who.name, text: lines[this.turn % lines.length] });

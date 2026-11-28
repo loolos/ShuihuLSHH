@@ -825,9 +825,10 @@ function compileBlock(b: PackBlockJson, index: number, r: Refs): PasBlock {
         const sets = a[0] as unknown[][];
         // say：刷出人来时，刷出的第一个人喊一句（按回合数轮着挑）
         // near：在这个人身边刷出来（祝氏三杰在祝朝奉身边复活）
-        const o = (a[1] ?? {}) as { gates?: number[]; one?: boolean; say?: string[]; near?: string };
+        // cartAhead: [k, dx, dy]：在囚车前方第 k 格（负数 = 后方）再偏 (dx, dy) 刷出来（法场：车后 6 格每回合补 2 个官兵）
+        const o = (a[1] ?? {}) as { gates?: number[]; one?: boolean; say?: string[]; near?: string; cartAhead?: [number, number, number] };
         if (!Array.isArray(sets) || !sets.every(Array.isArray)) fail(`第 ${index} 个区块：respawn 要写成 ["respawn", [[单位, …], …], {gates, one}]`);
-        ops.push({ op: 133, flag: null, value: 0, args: { sets: sets.map((l) => l.map((id) => r.unitRef(id).act.index)), ...(o.gates ? { gates: o.gates } : {}), ...(o.one ? { one: true } : {}), ...(o.say?.length ? { say: o.say } : {}), ...(o.near !== undefined ? { near: r.unitRef(o.near).act.index } : {}) } });
+        ops.push({ op: 133, flag: null, value: 0, args: { sets: sets.map((l) => l.map((id) => r.unitRef(id).act.index)), ...(o.gates ? { gates: o.gates } : {}), ...(o.one ? { one: true } : {}), ...(o.say?.length ? { say: o.say } : {}), ...(o.near !== undefined ? { near: r.unitRef(o.near).act.index } : {}), ...(o.cartAhead ? { cartAhead: [Number(o.cartAhead[0]), Number(o.cartAhead[1] ?? 0), Number(o.cartAhead[2] ?? 0)] } : {}) } });
         break;
       }
       case 'unseal': {
