@@ -14,27 +14,27 @@
       "id": "likui",
       "class": "likui",
       "side": "player",
-      "x": 26,
-      "y": 41,
-      "facing": 0,
+      "x": 18,
+      "y": 47,
+      "facing": 1,
       "level": 28
     },
     {
       "id": "songjiang",
       "class": "sj-fugitive",
       "side": "player",
-      "x": 23,
-      "y": 41,
-      "facing": 0,
+      "x": 20,
+      "y": 46,
+      "facing": 1,
       "level": 26
     },
     {
       "id": "wuyong",
       "class": 10,
       "side": "player",
-      "x": 24,
-      "y": 41,
-      "facing": 0,
+      "x": 21,
+      "y": 46,
+      "facing": 1,
       "level": 28,
       "name": "智多星吴用"
     },
@@ -42,18 +42,18 @@
       "id": "daizong",
       "class": "daizong",
       "side": "player",
-      "x": 24,
-      "y": 42,
-      "facing": 0,
+      "x": 19,
+      "y": 46,
+      "facing": 1,
       "level": 27
     },
     {
       "id": "chaogai",
       "class": 12,
       "side": "player",
-      "x": 25,
-      "y": 43,
-      "facing": 0,
+      "x": 19,
+      "y": 47,
+      "facing": 1,
       "level": 30,
       "name": "晁盖"
     },
@@ -61,9 +61,9 @@
       "id": "liutang",
       "class": 17,
       "side": "player",
-      "x": 26,
-      "y": 44,
-      "facing": 0,
+      "x": 20,
+      "y": 47,
+      "facing": 1,
       "level": 28,
       "name": "刘唐"
     },
@@ -137,9 +137,9 @@
       "id": "huarong",
       "class": "huarong",
       "side": "player",
-      "x": 23,
-      "y": 43,
-      "facing": 0,
+      "x": 20,
+      "y": 45,
+      "facing": 1,
       "level": 27,
       "name": "小李广花荣"
     },
@@ -2989,6 +2989,84 @@
       "levelOffset": 0
     },
     {
+      "id": "spike7_1",
+      "class": 43,
+      "side": "enemy",
+      "x": 42,
+      "y": 22,
+      "level": 28,
+      "name": "增援马军",
+      "hidden": true,
+      "ai": 0,
+      "facing": 1,
+      "levelOffset": 0
+    },
+    {
+      "id": "spike7_2",
+      "class": 43,
+      "side": "enemy",
+      "x": 43,
+      "y": 22,
+      "level": 28,
+      "name": "增援马军",
+      "hidden": true,
+      "ai": 0,
+      "facing": 1,
+      "levelOffset": 0
+    },
+    {
+      "id": "spike7_3",
+      "class": 38,
+      "side": "enemy",
+      "x": 44,
+      "y": 22,
+      "level": 28,
+      "name": "增援都头",
+      "hidden": true,
+      "ai": 0,
+      "facing": 1,
+      "levelOffset": 0
+    },
+    {
+      "id": "spike7_4",
+      "class": 36,
+      "side": "enemy",
+      "x": 42,
+      "y": 24,
+      "level": 28,
+      "name": "增援官吏",
+      "hidden": true,
+      "ai": 0,
+      "facing": 1,
+      "levelOffset": 0
+    },
+    {
+      "id": "spike7_5",
+      "class": 34,
+      "side": "enemy",
+      "x": 43,
+      "y": 24,
+      "level": 29,
+      "name": "江州增援兵",
+      "hidden": true,
+      "ai": 0,
+      "facing": 1,
+      "levelOffset": 1
+    },
+    {
+      "id": "spike7_6",
+      "class": 32,
+      "side": "enemy",
+      "x": 44,
+      "y": 24,
+      "level": 28,
+      "name": "江州增援兵",
+      "hidden": true,
+      "ai": 0,
+      "facing": 1,
+      "levelOffset": 0
+    },
+    {
       "id": "spike11_1",
       "class": 43,
       "side": "enemy",
@@ -3917,9 +3995,9 @@
       "class": 0,
       "name": "武龙",
       "side": "player",
-      "x": 25,
-      "y": 42,
-      "facing": 0,
+      "x": 21,
+      "y": 47,
+      "facing": 1,
       "level": 28
     },
     {
@@ -3965,6 +4043,240 @@
       "facing": 3,
       "level": 28,
       "hidden": true
+    },
+    {
+      "id": "left3_1",
+      "class": 43,
+      "side": "enemy",
+      "x": 12,
+      "y": 35,
+      "level": 28,
+      "name": "增援马军",
+      "hidden": true,
+      "ai": 0,
+      "facing": 0,
+      "levelOffset": 0
+    },
+    {
+      "id": "left3_2",
+      "class": 43,
+      "side": "enemy",
+      "x": 13,
+      "y": 35,
+      "level": 28,
+      "name": "增援马军",
+      "hidden": true,
+      "ai": 0,
+      "facing": 0,
+      "levelOffset": 0
+    },
+    {
+      "id": "left3_3",
+      "class": 38,
+      "side": "enemy",
+      "x": 14,
+      "y": 35,
+      "level": 28,
+      "name": "增援都头",
+      "hidden": true,
+      "ai": 0,
+      "facing": 0,
+      "levelOffset": 0
+    },
+    {
+      "id": "left3_4",
+      "class": 36,
+      "side": "enemy",
+      "x": 12,
+      "y": 37,
+      "level": 28,
+      "name": "增援官吏",
+      "hidden": true,
+      "ai": 0,
+      "facing": 0,
+      "levelOffset": 0
+    },
+    {
+      "id": "left3_5",
+      "class": 34,
+      "side": "enemy",
+      "x": 13,
+      "y": 37,
+      "level": 29,
+      "name": "江州增援兵",
+      "hidden": true,
+      "ai": 0,
+      "facing": 0,
+      "levelOffset": 1
+    },
+    {
+      "id": "left3_6",
+      "class": 32,
+      "side": "enemy",
+      "x": 14,
+      "y": 37,
+      "level": 28,
+      "name": "江州增援兵",
+      "hidden": true,
+      "ai": 0,
+      "facing": 0,
+      "levelOffset": 0
+    },
+    {
+      "id": "left7_1",
+      "class": 43,
+      "side": "enemy",
+      "x": 3,
+      "y": 37,
+      "level": 28,
+      "name": "增援马军",
+      "hidden": true,
+      "ai": 0,
+      "facing": 0,
+      "levelOffset": 0
+    },
+    {
+      "id": "left7_2",
+      "class": 43,
+      "side": "enemy",
+      "x": 4,
+      "y": 37,
+      "level": 28,
+      "name": "增援马军",
+      "hidden": true,
+      "ai": 0,
+      "facing": 0,
+      "levelOffset": 0
+    },
+    {
+      "id": "left7_3",
+      "class": 38,
+      "side": "enemy",
+      "x": 5,
+      "y": 37,
+      "level": 28,
+      "name": "增援都头",
+      "hidden": true,
+      "ai": 0,
+      "facing": 0,
+      "levelOffset": 0
+    },
+    {
+      "id": "left7_4",
+      "class": 36,
+      "side": "enemy",
+      "x": 3,
+      "y": 39,
+      "level": 28,
+      "name": "增援官吏",
+      "hidden": true,
+      "ai": 0,
+      "facing": 0,
+      "levelOffset": 0
+    },
+    {
+      "id": "left7_5",
+      "class": 34,
+      "side": "enemy",
+      "x": 4,
+      "y": 39,
+      "level": 29,
+      "name": "江州增援兵",
+      "hidden": true,
+      "ai": 0,
+      "facing": 0,
+      "levelOffset": 1
+    },
+    {
+      "id": "left7_6",
+      "class": 32,
+      "side": "enemy",
+      "x": 5,
+      "y": 39,
+      "level": 28,
+      "name": "江州增援兵",
+      "hidden": true,
+      "ai": 0,
+      "facing": 0,
+      "levelOffset": 0
+    },
+    {
+      "id": "left11_1",
+      "class": 43,
+      "side": "enemy",
+      "x": 17,
+      "y": 41,
+      "level": 28,
+      "name": "增援马军",
+      "hidden": true,
+      "ai": 0,
+      "facing": 0,
+      "levelOffset": 0
+    },
+    {
+      "id": "left11_2",
+      "class": 43,
+      "side": "enemy",
+      "x": 18,
+      "y": 41,
+      "level": 28,
+      "name": "增援马军",
+      "hidden": true,
+      "ai": 0,
+      "facing": 0,
+      "levelOffset": 0
+    },
+    {
+      "id": "left11_3",
+      "class": 38,
+      "side": "enemy",
+      "x": 19,
+      "y": 41,
+      "level": 28,
+      "name": "增援都头",
+      "hidden": true,
+      "ai": 0,
+      "facing": 0,
+      "levelOffset": 0
+    },
+    {
+      "id": "left11_4",
+      "class": 36,
+      "side": "enemy",
+      "x": 17,
+      "y": 43,
+      "level": 28,
+      "name": "增援官吏",
+      "hidden": true,
+      "ai": 0,
+      "facing": 0,
+      "levelOffset": 0
+    },
+    {
+      "id": "left11_5",
+      "class": 34,
+      "side": "enemy",
+      "x": 18,
+      "y": 43,
+      "level": 29,
+      "name": "江州增援兵",
+      "hidden": true,
+      "ai": 0,
+      "facing": 0,
+      "levelOffset": 1
+    },
+    {
+      "id": "left11_6",
+      "class": 32,
+      "side": "enemy",
+      "x": 19,
+      "y": 43,
+      "level": 28,
+      "name": "江州增援兵",
+      "hidden": true,
+      "ai": 0,
+      "facing": 0,
+      "levelOffset": 0
     },
     {
       "id": "boss-support-1-4",
@@ -4293,6 +4605,42 @@
       "side": "enemy",
       "x": 13,
       "y": 49,
+      "facing": 3,
+      "level": 28,
+      "ai": 17,
+      "ferry": "庙前渡"
+    },
+    {
+      "id": "ferry-庙前渡-7",
+      "name": "江州马军",
+      "class": 43,
+      "side": "enemy",
+      "x": 15,
+      "y": 48,
+      "facing": 3,
+      "level": 28,
+      "ai": 17,
+      "ferry": "庙前渡"
+    },
+    {
+      "id": "ferry-庙前渡-8",
+      "name": "江州马军",
+      "class": 43,
+      "side": "enemy",
+      "x": 15,
+      "y": 52,
+      "facing": 3,
+      "level": 28,
+      "ai": 17,
+      "ferry": "庙前渡"
+    },
+    {
+      "id": "ferry-庙前渡-9",
+      "name": "江州都头",
+      "class": 38,
+      "side": "enemy",
+      "x": 14,
+      "y": 50,
       "facing": 3,
       "level": 28,
       "ai": 17,
@@ -5259,6 +5607,34 @@
         [
           "appear",
           "spike3_6"
+        ],
+        [
+          "narrate",
+          "左方通路又杀来一队官军，六名马步军绕向白龙庙！"
+        ],
+        [
+          "appear",
+          "left3_1"
+        ],
+        [
+          "appear",
+          "left3_2"
+        ],
+        [
+          "appear",
+          "left3_3"
+        ],
+        [
+          "appear",
+          "left3_4"
+        ],
+        [
+          "appear",
+          "left3_5"
+        ],
+        [
+          "appear",
+          "left3_6"
         ]
       ]
     },
@@ -5695,6 +6071,62 @@
         [
           "appear",
           "boss-support-7-4"
+        ],
+        [
+          "narrate",
+          "右方又涌来一队官军，都头、官吏带着马步军一齐压上！"
+        ],
+        [
+          "appear",
+          "spike7_1"
+        ],
+        [
+          "appear",
+          "spike7_2"
+        ],
+        [
+          "appear",
+          "spike7_3"
+        ],
+        [
+          "appear",
+          "spike7_4"
+        ],
+        [
+          "appear",
+          "spike7_5"
+        ],
+        [
+          "appear",
+          "spike7_6"
+        ],
+        [
+          "narrate",
+          "左方通路又杀来一队官军，六名马步军绕向白龙庙！"
+        ],
+        [
+          "appear",
+          "left7_1"
+        ],
+        [
+          "appear",
+          "left7_2"
+        ],
+        [
+          "appear",
+          "left7_3"
+        ],
+        [
+          "appear",
+          "left7_4"
+        ],
+        [
+          "appear",
+          "left7_5"
+        ],
+        [
+          "appear",
+          "left7_6"
         ]
       ]
     },
@@ -5979,6 +6411,34 @@
         [
           "appear",
           "spike11_6"
+        ],
+        [
+          "narrate",
+          "左方通路又杀来一队官军，六名马步军绕向白龙庙！"
+        ],
+        [
+          "appear",
+          "left11_1"
+        ],
+        [
+          "appear",
+          "left11_2"
+        ],
+        [
+          "appear",
+          "left11_3"
+        ],
+        [
+          "appear",
+          "left11_4"
+        ],
+        [
+          "appear",
+          "left11_5"
+        ],
+        [
+          "appear",
+          "left11_6"
         ]
       ]
     },
