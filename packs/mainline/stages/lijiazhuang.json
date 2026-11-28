@@ -540,6 +540,116 @@
    "hidden": true
   },
   {
+   "id": "f1",
+   "class": 43,
+   "side": "enemy",
+   "x": 44,
+   "y": 42,
+   "level": 30,
+   "facing": 1,
+   "ai": 10,
+   "name": "祝家庄马军",
+   "levelOffset": 1,
+   "hidden": true,
+   "target": "liying"
+  },
+  {
+   "id": "f2",
+   "class": 43,
+   "side": "enemy",
+   "x": 45,
+   "y": 42,
+   "level": 30,
+   "facing": 1,
+   "ai": 10,
+   "name": "祝家庄马军",
+   "levelOffset": 1,
+   "hidden": true,
+   "target": "liying"
+  },
+  {
+   "id": "f3",
+   "class": 43,
+   "side": "enemy",
+   "x": 46,
+   "y": 42,
+   "level": 30,
+   "facing": 1,
+   "ai": 10,
+   "name": "祝家庄马军",
+   "levelOffset": 1,
+   "hidden": true,
+   "target": "liying"
+  },
+  {
+   "id": "f4",
+   "class": 41,
+   "side": "enemy",
+   "x": 47,
+   "y": 42,
+   "level": 30,
+   "facing": 1,
+   "ai": 10,
+   "name": "祝家庄庄客",
+   "levelOffset": 1,
+   "hidden": true,
+   "target": "liying"
+  },
+  {
+   "id": "f5",
+   "class": 41,
+   "side": "enemy",
+   "x": 44,
+   "y": 43,
+   "level": 30,
+   "facing": 1,
+   "ai": 10,
+   "name": "祝家庄庄客",
+   "levelOffset": 1,
+   "hidden": true,
+   "target": "liying"
+  },
+  {
+   "id": "f6",
+   "class": 40,
+   "side": "enemy",
+   "x": 45,
+   "y": 43,
+   "level": 30,
+   "facing": 1,
+   "ai": 10,
+   "name": "祝家庄庄客",
+   "levelOffset": 1,
+   "hidden": true,
+   "target": "liying"
+  },
+  {
+   "id": "f7",
+   "class": 34,
+   "side": "enemy",
+   "x": 46,
+   "y": 43,
+   "level": 30,
+   "facing": 1,
+   "ai": 0,
+   "name": "庄客弓手",
+   "levelOffset": 1,
+   "hidden": true
+  },
+  {
+   "id": "f8",
+   "class": 34,
+   "side": "enemy",
+   "x": 47,
+   "y": 43,
+   "level": 30,
+   "facing": 1,
+   "ai": 0,
+   "name": "庄客弓手",
+   "levelOffset": 1,
+   "hidden": true
+  },
+  {
    "id": "e1",
    "class": 19,
    "side": "enemy",
@@ -1419,7 +1529,39 @@
    "do": [
     [
      "narrate",
-     "南边一声锣响，又抢出一伙庄客来，直扑李应。"
+     "南边一声锣响，又抢出一伙庄客来，直扑李应；东边路口也闪出一队祝家庄人马，堵住回庄的路。"
+    ],
+    [
+     "appear",
+     "f1"
+    ],
+    [
+     "appear",
+     "f2"
+    ],
+    [
+     "appear",
+     "f3"
+    ],
+    [
+     "appear",
+     "f4"
+    ],
+    [
+     "appear",
+     "f5"
+    ],
+    [
+     "appear",
+     "f6"
+    ],
+    [
+     "appear",
+     "f7"
+    ],
+    [
+     "appear",
+     "f8"
     ],
     [
      "appear",

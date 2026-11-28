@@ -65,7 +65,23 @@
     {"index":59,"type":45,"group":68,"side":"enemy","facing":0,"x":29,"y":31,"level":17,"flags":1,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
     {"index":60,"type":45,"group":69,"side":"enemy","facing":0,"x":26,"y":32,"level":17,"flags":1,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
     {"index":61,"type":45,"group":70,"side":"enemy","facing":0,"x":28,"y":32,"level":17,"flags":1,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
-    {"index":62,"type":45,"group":71,"side":"enemy","facing":0,"x":27,"y":33,"level":17,"flags":1,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]}
+    {"index":62,"type":45,"group":71,"side":"enemy","facing":0,"x":27,"y":33,"level":17,"flags":1,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
+    {"index":63,"type":45,"group":72,"side":"enemy","facing":2,"x":29,"y":3,"level":17,"flags":1792,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
+    {"index":64,"type":45,"group":73,"side":"enemy","facing":2,"x":30,"y":3,"level":17,"flags":1792,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
+    {"index":65,"type":45,"group":74,"side":"enemy","facing":2,"x":31,"y":3,"level":17,"flags":1792,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
+    {"index":66,"type":45,"group":75,"side":"enemy","facing":2,"x":32,"y":3,"level":17,"flags":1792,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
+    {"index":67,"type":44,"group":76,"side":"enemy","facing":2,"x":29,"y":4,"level":17,"flags":1792,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
+    {"index":68,"type":65,"group":77,"side":"enemy","facing":2,"x":30,"y":4,"level":19,"flags":1792,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
+    {"index":69,"type":44,"group":78,"side":"enemy","facing":2,"x":31,"y":4,"level":17,"flags":1792,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
+    {"index":70,"type":44,"group":79,"side":"enemy","facing":2,"x":32,"y":4,"level":17,"flags":1792,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
+    {"index":71,"type":45,"group":80,"side":"enemy","facing":2,"x":31,"y":8,"level":17,"flags":1792,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
+    {"index":72,"type":45,"group":81,"side":"enemy","facing":2,"x":32,"y":8,"level":17,"flags":1792,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
+    {"index":73,"type":45,"group":82,"side":"enemy","facing":2,"x":33,"y":8,"level":17,"flags":1792,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
+    {"index":74,"type":45,"group":83,"side":"enemy","facing":2,"x":34,"y":8,"level":17,"flags":1792,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
+    {"index":75,"type":44,"group":84,"side":"enemy","facing":2,"x":31,"y":9,"level":17,"flags":1792,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
+    {"index":76,"type":65,"group":85,"side":"enemy","facing":2,"x":32,"y":9,"level":19,"flags":1792,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
+    {"index":77,"type":44,"group":86,"side":"enemy","facing":2,"x":33,"y":9,"level":17,"flags":1792,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
+    {"index":78,"type":44,"group":87,"side":"enemy","facing":2,"x":34,"y":9,"level":17,"flags":1792,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]}
   ],
   "blocks": [
     {
@@ -1228,6 +1244,33 @@
         {"op":13,"flag":0,"id":28,"text":"怎么自家弟兄倒打过来了？这仗到底帮哪边？"},
         {"op":12,"flag":1,"value":45,"quiet":true,"args":{"side":"enemy","stunned":true}},
         {"op":13,"flag":0,"id":29,"text":"头领死了！乱了乱了，谁来发个号令啊！"}
+      ]
+    },
+    {
+      "trigger": {"kind":"cond"},
+      "cond": {"op":"and","a":{"type":100,"arg":1},"b":{"type":101,"arg":5}},
+      "head": [],
+      "ops": [
+        {"op":103,"flag":null,"value":5},
+        {"op":12,"flag":1,"value":1072},
+        {"op":12,"flag":1,"value":1073},
+        {"op":12,"flag":1,"value":1074},
+        {"op":12,"flag":1,"value":1075},
+        {"op":12,"flag":1,"value":1076},
+        {"op":12,"flag":1,"value":1077},
+        {"op":12,"flag":1,"value":1078},
+        {"op":12,"flag":1,"value":1079},
+        {"op":12,"flag":1,"value":1080},
+        {"op":12,"flag":1,"value":1081},
+        {"op":12,"flag":1,"value":1082},
+        {"op":12,"flag":1,"value":1083},
+        {"op":12,"flag":1,"value":1084},
+        {"op":12,"flag":1,"value":1085},
+        {"op":12,"flag":1,"value":1086},
+        {"op":12,"flag":0,"value":1087},
+        {"op":12,"flag":1,"value":4294967295},
+        {"op":13,"flag":0,"id":30,"text":"山寨里一片锣响，后山又杀出两队喽啰！"},
+        {"op":28,"flag":null,"value":0}
       ]
     }
   ],

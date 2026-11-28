@@ -248,6 +248,50 @@
       "levelOffset": 0
     },
     {
+      "id": "wave-9",
+      "class": 32,
+      "side": "enemy",
+      "x": 8,
+      "y": 4,
+      "level": 29,
+      "hidden": true,
+      "name": "刘高军汉",
+      "levelOffset": 0
+    },
+    {
+      "id": "wave-10",
+      "class": 33,
+      "side": "enemy",
+      "x": 9,
+      "y": 4,
+      "level": 29,
+      "hidden": true,
+      "name": "刘高军汉",
+      "levelOffset": 0
+    },
+    {
+      "id": "wave-11",
+      "class": 34,
+      "side": "enemy",
+      "x": 8,
+      "y": 3,
+      "level": 29,
+      "hidden": true,
+      "name": "刘高军汉",
+      "levelOffset": 0
+    },
+    {
+      "id": "wave-12",
+      "class": 34,
+      "side": "enemy",
+      "x": 9,
+      "y": 3,
+      "level": 29,
+      "hidden": true,
+      "name": "刘高军汉",
+      "levelOffset": 0
+    },
+    {
       "id": "songjiang",
       "class": "sj-fugitive",
       "side": "player",
@@ -378,6 +422,22 @@
         [
           "appear",
           "wave-8"
+        ],
+        [
+          "appear",
+          "wave-9"
+        ],
+        [
+          "appear",
+          "wave-10"
+        ],
+        [
+          "appear",
+          "wave-11"
+        ],
+        [
+          "appear",
+          "wave-12"
         ]
       ]
     },
