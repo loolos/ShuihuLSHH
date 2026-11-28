@@ -1398,7 +1398,7 @@ export class Battle {
     }
   }
 
-  /** 整回合结束：比人数定归属 → 攒援军点数、来援军（或复活） → 守的人不够就叫攻的人回来。刷兵在友军 / 敌方回合开始时（ferrySpawn） */
+  /** 整回合结束：比人数定归属 → 攒援军点数、来援军（或复活） → 守的人不够就叫攻的人回来。刷兵在我方 / 敌方回合开始时（ferrySpawn） */
   private ferryTick() {
     const f = this.ferries!, st = this.ferry!;
     const before = st.owner.filter((o) => o === 'ours').length;
@@ -1439,7 +1439,7 @@ export class Battle {
   }
 
   /**
-   * 渡口刷兵（负责人 2026-11-28：刷出来要能立刻行动）：友军回合开始时我方渡口刷梁山喽啰，敌方回合开始时官军渡口刷官兵
+   * 渡口刷兵（负责人 2026-11-28：刷出来要能立刻行动）：我方回合开始时我方渡口刷梁山喽啰（和加点数、好汉援军同一时机，喽啰是友军，当回合友军段就动），敌方回合开始时官军渡口刷官兵
    * （和刚占齐渡口时加刷的马军）。新刷的兵：渡口守的人不到 hold 个就守，否则去进攻。
    */
   private ferrySpawn(phase: Side) {
@@ -1559,7 +1559,7 @@ export class Battle {
     }
     for (const side of ['ally', 'enemy'] as const) {
       this.startPhase(side);
-      if (this.ferry) this.ferrySpawn(side);
+      if (this.ferry && side === 'enemy') this.ferrySpawn(side);
       if (side === 'enemy') this.enemyPhaseTriggers();
       if (side === 'enemy' && this.ferries?.dispatch) this.ferryDispatch();
       if (this.status !== 'playing') return this.flush();
@@ -1754,6 +1754,8 @@ export class Battle {
     this.checkDid();
     if (this.status !== 'playing') return;
     this.startPhase('player');
+    // 夺渡口：我方回合开始时我方渡口刷梁山喽啰，和加点数、好汉援军同一个时机（负责人 2026-11-28）
+    if (this.ferry) this.ferrySpawn('player');
   }
 
   /** 这个人本回合还会轮到自己行动吗（顺序：我方 → 友军 → 敌方） */
