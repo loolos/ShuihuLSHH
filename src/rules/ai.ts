@@ -466,7 +466,11 @@ export function cartPlan(b: Battle, u: Unit): AiPlan {
   if (!cv) return defaultPlan(b, u);
   const cart = cv.route[cv.at];
   const mine = u.side === 'enemy' ? cv.foes : cv.ours;
-  const at = (c: Cell) => b.nextToCart(c);
+  // 官兵别站在囚车往回拉的路上（自己会挡住车）
+  const back = new Set<string>();
+  if (u.side === 'enemy') for (let k = 1; k <= b.cart!.back; k++) { const c = cv.route[cv.at - k]; if (c) back.add(key(c.x, c.y)); }
+  const free = (c: Cell) => !back.has(key(c.x, c.y));
+  const at = (c: Cell) => b.nextToCart(c) && free(c);
   if (at(u)) return bestAttack(b, u, undefined, u.stats.move, at) ?? withCharge(b, u, {});
   if (u.side !== 'enemy' || mine < CART_GUARD) {
     const hit = bestAttack(b, u, undefined, u.stats.move, at);
@@ -477,13 +481,13 @@ export function cartPlan(b: Battle, u: Unit): AiPlan {
     if (slots.length) return withCharge(b, u, { path: b.pathOf(reach, slots.reduce((a, n) => (n.cost < a.cost ? n : a))) });
   }
   for (const t of b.aiFoesOf(u).filter((t) => at(t))) {
-    const hit = bestAttack(b, u, t);
+    const hit = bestAttack(b, u, t, u.stats.move, free);
     if (hit) return hit;
   }
-  const any = bestAttack(b, u);
+  const any = bestAttack(b, u, undefined, u.stats.move, free);
   if (any) return any;
   const goals: Cell[] = [];
-  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if ((dx || dy) && b.board.passable(cart.x + dx, cart.y + dy)) goals.push({ x: cart.x + dx, y: cart.y + dy });
+  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if ((dx || dy) && b.board.passable(cart.x + dx, cart.y + dy) && free({ x: cart.x + dx, y: cart.y + dy })) goals.push({ x: cart.x + dx, y: cart.y + dy });
   return marchPlan(b, u, goals) ?? withCharge(b, u, approach(b, u, goals, 0));
 }
 

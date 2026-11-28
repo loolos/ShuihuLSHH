@@ -231,6 +231,26 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第二十二
     expect(plan.target).toBe(lk);
   });
 
+  it('法场抢囚车 AI：官兵不站在囚车往回拉的路上，站在那里的也会让开（负责人 2026-11-28）', () => {
+    const { b, get } = open('fachang');
+    const sj = get('songjiang');
+    for (const u of b.units) if (u !== sj && u.present) u.present = false;
+    (b as unknown as { cartAt: number }).cartAt = 2;
+    Object.assign(sj, b.cart!.route[2]);
+    const back = [b.cart!.route[1], b.cart!.route[0]].map((c) => `${c.x},${c.y}`);
+    const lk = get('likui');
+    // 李逵站在退路尽头：只有退路那一格既挨着车又打得到他
+    Object.assign(lk, { present: true, alive: true, ...b.cart!.route[0] });
+    const guards = b.units.filter((u) => u.side === 'enemy' && u.ai.mode === 0).slice(0, 2);
+    Object.assign(guards[0], { present: true, alive: true, x: sj.x, y: sj.y - 1 });
+    Object.assign(guards[1], { present: true, alive: true, x: sj.x, y: sj.y - 4 });
+    for (const g of guards) {
+      const end = planAi(b, g).path?.at(-1) ?? g;
+      expect(back).not.toContain(`${end.x},${end.y}`);
+      expect(b.nextToCart(end)).toBe(true);
+    }
+  });
+
   it('白龙庙主线版：外传的 26 名可控好汉加李俊共 27 人；武龙开场就在庙旁；新做的穆弘等人用主线职业', () => {
     const { get, s } = open('bailongmiao');
     expect(s.units.filter((u) => u.side === 'player')).toHaveLength(27);
