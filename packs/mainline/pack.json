@@ -1922,14 +1922,15 @@
         "from": 227,
         "anim": "crouch-idle",
         "learnLevel": 1,
-        "mpCost": 30,
+        "mpCost": 0,
         "power": 2,
         "rangeMin": 0,
         "rangeMax": 1,
         "area": 0,
-        "chargeTarget": "ally"
+        "chargeTarget": "ally",
+        "selfBuffs": [{"stat": "move", "value": 2, "turns": 2}]
       },
-      {"id": "dz-duqi-2", "name": "神行渡气LV2", "from": 227, "anim": "crouch-idle", "learnLevel": 40, "mpCost": 30, "power": 2, "rangeMin": 0, "rangeMax": 2, "area": 0, "chargeTarget": "ally"},
+      {"id": "dz-duqi-2", "name": "神行渡气LV2", "from": 227, "anim": "crouch-idle", "learnLevel": 40, "mpCost": 0, "power": 2, "rangeMin": 0, "rangeMax": 2, "area": 0, "chargeTarget": "ally", "selfBuffs": [{"stat": "move", "value": 2, "turns": 2}]},
       {
         "id": "dz-tazhen1",
         "name": "疾风踏阵LV1",

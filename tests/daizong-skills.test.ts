@@ -71,7 +71,8 @@ describe('戴宗新技能', () => {
       for (const [level, version] of [[12, 1], [20, 2], [28, 3]]) {
         expect(names(level).filter((s) => s.startsWith('疾风踏阵'))).toEqual([`疾风踏阵LV${version}`]);
       }
-      expect(aid).toMatchObject({ type: 8, chargeTarget: 'ally', learnLevel: 1, rangeMin: 0, rangeMax: 1, area: 0, power: 2, mpCost: 30 });
+      expect(aid).toMatchObject({ type: 8, chargeTarget: 'ally', learnLevel: 1, rangeMin: 0, rangeMax: 1, area: 0, power: 2, mpCost: 0 });
+      expect(aid.selfBuffs).toEqual([{ stat: 'move', value: 2, turns: 2 }]); // 负责人 2026-11-28：不耗气，附加移动 +2 两回合
       expect(skillBonusText(aid)).toContain('自身/友方回气1/2');
     }
   });
@@ -95,13 +96,15 @@ describe('戴宗新技能', () => {
     expect(b.skillTargets(dai, aid)).toEqual([]);
   });
 
-  it('援气扣戴宗自己的气、只恢复所选队友的气，消耗本次行动，目标不消耗行动', () => {
+  it('援气不耗气、只恢复所选队友的气并给他加移动，消耗本次行动，目标不消耗行动', () => {
     const { b, dai, aid } = fight();
     const ally = b.unit(1)!;
     ally.mp = 0;
-    const before = { mp: dai.mp, hp: dai.hp, allyHp: ally.hp, exp: dai.exp };
+    const before = { mp: dai.mp, hp: dai.hp, allyHp: ally.hp, exp: dai.exp, move: ally.stats.move, daiMove: dai.stats.move };
     const events = b.useSkill(dai, aid, ally);
-    expect(dai.mp).toBe(before.mp - 30);
+    expect(dai.mp).toBe(before.mp);
+    expect(ally.stats.move).toBe(before.move + 2);
+    expect(dai.stats.move).toBe(before.daiMove);
     expect(ally.mp).toBe(Math.floor(ally.stats.maxMp / 2));
     expect(dai.hp).toBe(before.hp);
     expect(ally.hp).toBe(before.allyHp);
@@ -124,12 +127,10 @@ describe('戴宗新技能', () => {
       expect(dai.acted).toBe(false);
     }
     ally.mp--;
-    dai.mp = 29;
-    // 气不够 30 也能对自己用（不耗气），但给不了队友
+    dai.mp = 0;
+    // 不耗气：没气也能给自己或队友用
     expect(b.skillsOf(dai).find((s) => s.skill === aid)?.usable).toBe(true);
-    expect(cells(b.skillTargets(dai, aid))).toEqual(['5,5']);
-    expect(b.useSkill(dai, aid, ally)).toEqual([]);
-    dai.mp = 30;
+    expect(cells(b.skillTargets(dai, aid))).toEqual(['5,5', '6,5']);
     const events = b.useSkill(dai, aid, ally);
     expect(dai.mp).toBe(0);
     expect(ally.mp).toBe(ally.stats.maxMp);
