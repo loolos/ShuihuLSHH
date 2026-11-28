@@ -72,7 +72,7 @@ describe('戴宗新技能', () => {
         expect(names(level).filter((s) => s.startsWith('疾风踏阵'))).toEqual([`疾风踏阵LV${version}`]);
       }
       expect(aid).toMatchObject({ type: 8, chargeTarget: 'ally', learnLevel: 1, rangeMin: 0, rangeMax: 1, area: 0, power: 2, mpCost: 0 });
-      expect(aid.selfBuffs).toEqual([{ stat: 'move', value: 2, turns: 2 }]); // 负责人 2026-11-28：不耗气，附加移动 +2 两回合
+      expect(aid.selfBuffs).toEqual([{ stat: 'move', value: 1, turns: 2 }]); // 负责人 2026-11-28：不耗气，只给队友移动 +1 两回合
       expect(skillBonusText(aid)).toContain('自身/友方回气1/2');
     }
   });
@@ -103,7 +103,7 @@ describe('戴宗新技能', () => {
     const before = { mp: dai.mp, hp: dai.hp, allyHp: ally.hp, exp: dai.exp, move: ally.stats.move, daiMove: dai.stats.move };
     const events = b.useSkill(dai, aid, ally);
     expect(dai.mp).toBe(before.mp);
-    expect(ally.stats.move).toBe(before.move + 2);
+    expect(ally.stats.move).toBe(before.move + 1);
     expect(dai.stats.move).toBe(before.daiMove);
     expect(ally.mp).toBe(Math.floor(ally.stats.maxMp / 2));
     expect(dai.hp).toBe(before.hp);
@@ -149,6 +149,7 @@ describe('戴宗新技能', () => {
     again.dai.mp = 10;
     again.b.useSkill(again.dai, again.aid, { x: 5, y: 5 });
     expect(again.dai.mp).toBe(10 + Math.floor(again.dai.stats.maxMp / 2));
+    expect(again.dai.buffs).toEqual([]); // 对自己用不加移动
     expect(again.dai.acted).toBe(true);
   });
 

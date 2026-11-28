@@ -296,6 +296,13 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第二十二
     for (const u of up) expect(Math.abs(u.x - back.x) + Math.abs(u.y - back.y)).toBeLessThanOrEqual(2);
   });
 
+  it('法场：乔装的好汉和登场位置都不站在囚车要走的路上（负责人 2026-11-28）', () => {
+    const { b, s } = open('fachang');
+    const route = new Set(b.cart!.route.slice(1).map((c) => `${c.x},${c.y}`));
+    for (const u of s.units) if (u.side !== 'enemy' && route.has(`${u.x},${u.y}`)) throw new Error(`${u.id} 开场站在车路上`);
+    for (const u of b.units) if (u.side !== 'enemy' && u.present && route.has(`${u.x},${u.y}`)) throw new Error(`${u.name} 站在车路上`);
+  });
+
   it('白龙庙主线版：外传的 26 名可控好汉加李俊共 27 人；武龙开场就在庙旁；新做的穆弘等人用主线职业', () => {
     const { get, s } = open('bailongmiao');
     expect(s.units.filter((u) => u.side === 'player')).toHaveLength(27);
