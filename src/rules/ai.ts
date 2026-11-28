@@ -529,11 +529,13 @@ export function takeFerry(b: Battle, u: Unit, z: FerryZone): AiPlan {
   const radius = b.ferries!.radius;
   const inside = bestAttack(b, u, undefined, u.stats.move, (c) => inZone(z, c));
   if (inside) return inside;
-  // 走得进渡口就进去站着（离对手最近的那格，好下回合接着打）
+  // 走得进渡口就进去站着（离对手最近的那格，好下回合接着打）；里边已有 3 个自己人就不挤了，改去打渡口附近的人（负责人 2026-11-28）
   const reach = b.reachOf(u, u.stats.move);
   const foes = b.aiFoesOf(u);
+  const side = b.ferrySide(u);
+  const crowded = b.active().filter((t) => t !== u && b.ferrySide(t) === side && !b.spectators.has(t.uid) && inZone(z, t)).length >= 3;
   let best: { x: number; y: number; cost: number } | null = null, bd = Infinity;
-  for (const n of reach.values()) {
+  for (const n of crowded ? [] : reach.values()) {
     const who = b.unitAt(n.x, n.y);
     if (!inZone(z, n) || (who && who !== u)) continue;
     const d = foes.length ? Math.min(...foes.map((t) => dist(n, t))) : 0;
