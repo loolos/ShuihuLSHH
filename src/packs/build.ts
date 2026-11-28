@@ -614,7 +614,10 @@ function compileBlock(b: PackBlockJson, index: number, r: Refs): PasBlock {
         // ['appear', 谁, {at: [x, y]}]：在这一格登场（退场过的人换个地方再进来，夜斧松鹤轩李逵夜里从侧门进观）【新】
         const at = (a[1] as { at?: [number, number] } | undefined)?.at;
         // ['appear', 谁, {near: 另一个人, ring: [2, 4]}]：在离那个人 2–4 步的空格里随机冒出来（高廉身边的护法神兵散开站）【新】
-        if (ring) op(12, 1000 + r.unitRef(a[0]).act.group, { args: { ring, ...(near !== undefined ? { toward: r.unitRef(near).act.group } : {}) } });
+        // ['appear', 谁, {cartAhead: [k, dx, dy]}]：在囚车前方第 k 格（沿 cart.route）再偏 (dx, dy) 的格子登场（法场：看宋江在哪，在他前面拦路）【新】
+        const cartAhead = (a[1] as { cartAhead?: [number, number, number] } | undefined)?.cartAhead;
+        if (cartAhead) op(12, 1000 + r.unitRef(a[0]).act.group, { args: { cartAhead: [Number(cartAhead[0]), Number(cartAhead[1] ?? 0), Number(cartAhead[2] ?? 0)] } });
+        else if (ring) op(12, 1000 + r.unitRef(a[0]).act.group, { args: { ring, ...(near !== undefined ? { toward: r.unitRef(near).act.group } : {}) } });
         else if (at) op(12, 1000 + r.unitRef(a[0]).act.group, { args: { x: Number(at[0]), y: Number(at[1]) } });
         else if (near === undefined) select(a[0]);
         else op(12, 1000 + r.unitRef(a[0]).act.group, { args: { toward: r.unitRef(near).act.group } });
