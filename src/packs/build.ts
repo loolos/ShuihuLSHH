@@ -8,8 +8,9 @@ import type { StageInput } from '../rules/battle.ts';
 import { Board } from '../rules/board.ts';
 import type { ClassDef, GameData, SkillDef } from '../rules/data.ts';
 import { loadStageMap, stageMapName, terrain, type FileSource } from '../rules/load.ts';
-import { SLOT_COUNT, heroSkillNoHitMod } from '../rules/data.ts';
+import { SLOT_COUNT, heroSkillNoHitMod, isHeroClass } from '../rules/data.ts';
 import { levelKit } from '../rules/equipment.ts';
+import { withTierFalloff } from '../rules/tier-falloff.ts';
 import type { Member } from '../rules/campaign.ts';
 import type { RecolorGroup } from './recolor.ts';
 import { royaleInput, royaleStage } from './royale.ts';
@@ -190,7 +191,7 @@ export function buildPack(base: GameData, pack: PackJson, stages: PackStageJson[
     id: pack.id,
     name: pack.name,
     credits: pack.credits ?? [],
-    data: { ...base, classes, items, charNames },
+    data: { ...base, classes: withTierFalloff(classes, (c) => isHeroClass(c.id) || !!pack.classes.find((p) => classIds.get(p.id) === c.id)?.hero), items, charNames },
     classIds,
     skillIds,
     itemIds,

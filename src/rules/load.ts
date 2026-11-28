@@ -10,7 +10,8 @@ import { Board } from './board.ts';
 import { fireInput } from './fire.ts';
 import { enemyRank } from './enemy-level.ts';
 import type { StageInput } from './battle.ts';
-import { buildClasses, withItemOverrides, type ClassDef, type GameData } from './data.ts';
+import { buildClasses, isHeroClass, withItemOverrides, type ClassDef, type GameData } from './data.ts';
+import { withTierFalloff } from './tier-falloff.ts';
 import { statAt, tierGear } from './growth.ts';
 
 export interface FileSource {
@@ -58,7 +59,7 @@ export function buildT2S(files: FileSource): (s: string) => string {
 
 export function loadGameData(files: FileSource, tr: (s: string) => string = (s) => s): GameData {
   const exe = exeTables(files);
-  const classes = capSkillCosts(buildClasses(structuredClone(readJson<ClassRecord[]>(files, 'tables/human.json')), exe.characterNames, exe.skillNames));
+  const classes = withTierFalloff(capSkillCosts(buildClasses(structuredClone(readJson<ClassRecord[]>(files, 'tables/human.json')), exe.characterNames, exe.skillNames)), (c) => isHeroClass(c.id));
   return { classes, items: loadItems(files), charNames: exe.characterNames, effectTriggers: exe.effectTriggers, heroName: tr(exe.characterNames[0]), heroNickname: tr(exe.nicknames[0] ?? ''), prompts: exe.prompts.map((q) => ({ ...q, question: tr(q.question), options: [tr(q.options[0]), tr(q.options[1])], replies: [{ ...q.replies[0], text: tr(q.replies[0].text) }, { ...q.replies[1], text: tr(q.replies[1].text) }] })) };
 }
 
