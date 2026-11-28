@@ -8,7 +8,7 @@ import type { Cell } from '../rules/board.ts';
 import type { Member } from '../rules/campaign.ts';
 import { loadStage, loadStageMap, stageMap } from '../rules/load.ts';
 import { canEquip, EQUIP_SLOTS, equipSlotOf, isUsable, itemOf, itemSummary, type Buff, type SkillDef } from '../rules/data.ts';
-import { announcesSkill, isHealSkill, isSupportSkill, learnedSkills, skillBonusText, skillTags } from '../rules/skills.ts';
+import { announcesSkill, falloffSkill, isHealSkill, isSupportSkill, learnedSkills, skillBonusText, skillTags } from '../rules/skills.ts';
 import { sound } from './sound.ts';
 import { music } from './music.ts';
 import { attackSkill, type Unit } from '../rules/unit.ts';
@@ -606,7 +606,11 @@ export class BattleScene extends Phaser.Scene {
     const m = this.mode;
     // 范围里没有目标的格子也画出作用范围，方便查看（不能施放）
     if (m.kind === 'skill' && !this.busy && this.battle.skillCells(m.u, m.skill).some((t) => sameCell(t, c)))
-      for (const a of this.battle.skillArea(m.u, m.skill, c)) this.diamond(g, a, isSupportSkill(m.skill) ? 0x40b0e0 : 0xf09030, 0.45);
+      for (const a of this.battle.skillArea(m.u, m.skill, c)) {
+        // 衰减的格子画浅一些（伤害系数的平方，72.9% 的格子约一半深浅；负责人 2026-11-28，§6.5.4）
+        const f = isSupportSkill(m.skill) ? 1 : (falloffSkill(m.skill, m.u, c, a).damageScale ?? 1) / (m.skill.damageScale ?? 1);
+        this.diamond(g, a, isSupportSkill(m.skill) ? 0x40b0e0 : 0xf09030, 0.45 * f * f);
+      }
     if (m.kind === 'skill' && !this.busy && this.battle.cuju && !isSupportSkill(m.skill) && this.battle.skillTargets(m.u, m.skill).some((t) => sameCell(t, c)))
       this.cujuView?.drawPreview(g, this.battle.cuju.ball, this.battle.kickPreview(m.u, m.skill), this.diamond.bind(this));
     this.diamond(g, c, 0xffffff, 0.5, true);

@@ -1,6 +1,7 @@
 // 技能：习得、施放距离、范围形状（docs/game-design.md §6；原版 EXE 0x408a80、0x408ae0、0x408b10）。
 import type { Board, Cell } from './board.ts';
 import { buffName, type GameData, type SkillDef } from './data.ts';
+import type { TierArea } from './tier-falloff.ts';
 import { attackRange, attackSkill, DIRS, facingTowards, type Unit } from './unit.ts';
 
 /** 集气 / 援气：回复自身或指定队友的气力。 */
@@ -208,14 +209,22 @@ export function areaCells(board: Board, from: Cell, s: SkillDef, at: Cell): Cell
   return out;
 }
 
+/** 分级范围技每多一级扩出来的格子，伤害是上一段的几成（§6.5.4） */
+export const TIER_FALLOFF = 0.9;
+
 /**
  * 范围衰减，返回把衰减并进 damageScale 的技能；没有衰减就原样返回。from 是施放者所在格（决定扇形朝向，同 areaCells）。
  * - 扇形按行（SkillDef.rowFalloff，萬夫莫敵）：目标在扇形第几行（落点那行为 0）；
  * - 按层（SkillDef.ringFalloff，母大虫旋刀）：离施放点横、竖较大的距离，第 1 层不衰减。
+ * - 按级（SkillDef.tierAreas，五雷咒等）：目标在第几级才扩进来的格子里，每级 × TIER_FALLOFF。
  */
 export function falloffSkill(s: SkillDef, from: Cell, at: Cell, t: Cell): SkillDef {
   let f = 1;
-  if (s.rowFalloff && s.type === 1) {
+  if (s.tierAreas?.length) {
+    const inside = (a: TierArea) => areaCells(openBoard, from, a as SkillDef, at).some((c) => c.x === t.x && c.y === t.y);
+    const k = s.tierAreas.findIndex(inside);
+    f = TIER_FALLOFF ** (k < 0 ? s.tierAreas.length : k);
+  } else if (s.rowFalloff && s.type === 1) {
     const dir = DIRS[facingTowards(from, at, 0)];
     f = 1 - Math.max(0, (t.x - at.x) * dir.x + (t.y - at.y) * dir.y) * s.rowFalloff;
   } else if (s.ringFalloff) {

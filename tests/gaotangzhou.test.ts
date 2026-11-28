@@ -121,10 +121,10 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('大破高唐
     ev = step();
     const beasts = b.units.filter((u) => u.present && BEASTS.includes(u.name)).map((u) => u.name).sort();
     expect(beasts).toEqual([...BEASTS].sort()); // 狮子、老虎、狼、熊、野猪各一
-    const n0 = sbs().length;
-    step();
+    // 看这回合召出的神兵，不比存活数：我方 AI 同一轮可能打倒几个
+    ev = step();
     expect(b.turn).toBe(5);
-    expect(sbs().length).toBeGreaterThan(n0);
+    expect(ev.filter((e) => e.type === 'appear' && b.units[e.uid].name === '飞天神兵').length).toBeGreaterThan(0);
     expect(sbs().some((u) => dist(u) > 3)).toBe(true);
   });
 
