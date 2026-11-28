@@ -158,20 +158,20 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第二十二
     for (const [u, x, y] of [[lk, 40, 13], [cg, 42, 13], [hr, 41, 14]] as const) Object.assign(u, { present: true, alive: true, x, y });
     expect(b.cartView()).toMatchObject({ at: 0, ours: 3, foes: 0 });
     (b as unknown as { cartTick: (w: string) => void }).cartTick('ours');
-    expect(b.cartView()!.at).toBe(2);
-    expect([sj.x, sj.y]).toEqual([41, 15]);
+    expect(b.cartView()!.at).toBe(3); // 最多推 3 格（负责人 2026-11-28）
+    expect([sj.x, sj.y]).toEqual([41, 16]);
     expect([hr.x, hr.y]).toEqual([41, 13]);
     // 车前站着官兵就推不动
-    Object.assign(guan, { x: 41, y: 16, present: true, alive: true });
-    for (const [u, x, y] of [[lk, 40, 15], [cg, 42, 15], [hr, 40, 14]] as const) Object.assign(u, { x, y });
+    Object.assign(guan, { x: 41, y: 17, present: true, alive: true });
+    for (const [u, x, y] of [[lk, 40, 16], [cg, 42, 16], [hr, 40, 15]] as const) Object.assign(u, { x, y });
     const ev = (b as unknown as { out: BattleEvent[] }).out;
     (b as unknown as { cartTick: (w: string) => void }).cartTick('ours');
-    expect(b.cartView()!.at).toBe(2);
+    expect(b.cartView()!.at).toBe(3);
     expect(ev.some((e) => e.type === 'message' && e.text.includes('推不動'))).toBe(true);
-    // 官兵回合结束时官兵多：往回拉
+    // 官兵回合结束时官兵多：往回拉，最多 3 格
     for (const u of [lk, cg, hr]) u.present = false;
     const foes = b.units.filter((u) => u.side === 'enemy' && u !== guan).slice(0, 2);
-    for (const [u, x, y] of [[foes[0], 40, 16], [foes[1], 42, 16]] as const) Object.assign(u, { x, y, present: true, alive: true });
+    for (const [u, x, y] of [[foes[0], 40, 17], [foes[1], 42, 17]] as const) Object.assign(u, { x, y, present: true, alive: true });
     (b as unknown as { cartTick: (w: string) => void }).cartTick('enemy');
     expect(b.cartView()!.at).toBe(0);
   });
