@@ -1,0 +1,224 @@
+{
+ "id": "xianji",
+ "title": "汤隆献计",
+ "dynamicLevels": true,
+ "rewards": {
+  "gold": 0
+ },
+ "map": {
+  "base": "Act14-2"
+ },
+ "bgm": [
+  "liangshan",
+  "intrigue"
+ ],
+ "units": [
+  {
+   "id": "chaogai",
+   "class": 12,
+   "side": "ally",
+   "x": 9,
+   "y": 8,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "name": "晁盖"
+  },
+  {
+   "id": "wuyong",
+   "class": 10,
+   "side": "ally",
+   "x": 8,
+   "y": 8,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "name": "吴用"
+  },
+  {
+   "id": "songjiang",
+   "class": "sj-fugitive",
+   "side": "player",
+   "x": 10,
+   "y": 8,
+   "level": 30,
+   "facing": 2
+  },
+  {
+   "id": "hero",
+   "class": 0,
+   "side": "player",
+   "x": 10,
+   "y": 10,
+   "level": 30,
+   "facing": 2
+  },
+  {
+   "id": "tanglong",
+   "class": "tanglong",
+   "side": "player",
+   "x": 9,
+   "y": 11,
+   "level": 30,
+   "facing": 0
+  },
+  {
+   "id": "shiqian",
+   "class": "shiqian",
+   "side": "player",
+   "x": 8,
+   "y": 11,
+   "level": 30,
+   "facing": 0
+  },
+  {
+   "id": "daizong",
+   "class": "daizong",
+   "side": "ally",
+   "x": 7,
+   "y": 10,
+   "level": 30,
+   "facing": 3,
+   "ai": 8
+  },
+  {
+   "id": "lehe",
+   "class": "lehe",
+   "side": "ally",
+   "x": 7,
+   "y": 11,
+   "level": 30,
+   "facing": 3,
+   "ai": 8
+  },
+  {
+   "id": "yanglin",
+   "class": 39,
+   "side": "ally",
+   "x": 11,
+   "y": 11,
+   "level": 30,
+   "facing": 1,
+   "ai": 8,
+   "name": "锦豹子杨林"
+  },
+  {
+   "id": "leiheng",
+   "class": "leiheng",
+   "side": "ally",
+   "x": 11,
+   "y": 10,
+   "level": 30,
+   "facing": 1,
+   "ai": 8
+  },
+  {
+   "id": "pengqi",
+   "class": "pengqi",
+   "side": "player",
+   "x": 11,
+   "y": 9,
+   "level": 30,
+   "facing": 1,
+   "name": "天目将彭玘"
+  }
+ ],
+ "script": [
+  {
+   "on": "start",
+   "do": [
+    [
+     "title",
+     "梁山泊 · 聚义厅"
+    ],
+    [
+     "narrate",
+     "呼延灼的连环马冲阵，梁山折了许多人马。众头领退回大寨，聚在聚义厅上商议破敌之策。"
+    ],
+    [
+     "say",
+     "songjiang",
+     "那连环马，马带马甲，人披铁铠，刀枪射不入。这一阵如何破得？"
+    ],
+    [
+     "say",
+     "tanglong",
+     "（起身）小弟不才，祖代打造军器为生。要破连环马，须用钩镰枪；小弟有祖传的画样在此，若要打造，便可下手。"
+    ],
+    [
+     "say",
+     "tanglong",
+     "只是会使的人，只有小弟一个姑舅哥哥。他在东京现做金枪班教师，姓徐名宁，这钩镰枪法，只有他一个会使，端的使动时，神出鬼没。"
+    ],
+    [
+     "say",
+     "wuyong",
+     "这徐宁是官身，安肯上山？"
+    ],
+    [
+     "say",
+     "tanglong",
+     "他祖传一件宝贝，世上无对，乃是镇家之宝：一副雁翎砌就圈金甲，披在身上，又轻又稳，刀剑箭矢急不能透，人都唤做「赛唐猊」。"
+    ],
+    [
+     "say",
+     "tanglong",
+     "多有贵公子要求一见，造次不肯与人看。他把这甲盛在一个皮匣子里，直挂在卧房中梁上。若是先盗得他这副甲来，不由他不到这里。"
+    ],
+    [
+     "say",
+     "wuyong",
+     "（笑）既然如此，何难之有！现放着鼓上蚤时迁在此，他是个偷儿出身，正好教他去走一遭。"
+    ],
+    [
+     "face",
+     "shiqian",
+     "wuyong"
+    ],
+    [
+     "say",
+     "shiqian",
+     "只怕无有此一物在彼；若端的有时，好歹定要取了来。"
+    ],
+    [
+     "say",
+     "wuyong",
+     "时迁先去东京盗甲。汤隆随后也去，教乐和同行，路上只依我的计，赚徐宁上山。戴宗兄弟随后来接应。"
+    ],
+    [
+     "say",
+     "wuyong",
+     "杨林兄弟带些金银书信，往颍州取彭玘将军的老小上山；雷横兄弟监督众匠，照汤隆的画样打造钩镰枪。"
+    ],
+    [
+     "say",
+     "pengqi",
+     "（拜谢）多谢军师！彭玘感激不尽。"
+    ],
+    [
+     "say",
+     "leiheng",
+     "这个容易，便教山上铁匠连夜打起来。"
+    ],
+    [
+     "say",
+     "hero",
+     "（向时迁）时迁兄弟，东京城里禁军遍地，你一个人去，千万小心。"
+    ],
+    [
+     "say",
+     "shiqian",
+     "武龙哥哥放心。偷鸡摸狗是小弟的本行，飞檐走壁，不在话下。"
+    ],
+    [
+     "narrate",
+     "当日时迁藏了暗器，拴束了包裹，辞了众头领，离了梁山泊，取路投东京来。"
+    ],
+    [
+     "victory",
+     ""
+    ]
+   ]
+  }
+ ]
+}

@@ -253,7 +253,9 @@ export interface StageInput {
   /** 潜行关【新】：AI 13 巡逻的路线（ACT 索引 → 依次走过的格子，走完回到第一个） */
   patrols?: Record<number, { x: number; y: number }[]>;
   /** 潜行关【新】：被发现后没在期限内打倒发现的人就判负；flag：被发现时设上的剧本标志 */
-  stealth?: { lose: string; flag?: number };
+  stealth?: { lose: string; flag?: number; walls?: boolean; hide?: [number, number, number, number][] };
+  /** 起疑的哨兵【新】（时迁盗甲）：ACT 索引 → 起疑半径 r（警戒半径外、r 以内先起疑）、起疑 / 消疑时说的话、惊醒就输的旁白 */
+  suspects?: Record<number, { r: number; say?: string[]; calm?: string[]; wake?: string }>;
   /** 扩展包 map.seal 封死的格子（打开的记在 Battle.unsealed，读档 / 倒流时据此恢复）【新】 */
   sealed?: { x: number; y: number; /** 画面上摆的地上物（路障），不填就是地图本来的图块（门板） */ tile?: number }[];
   /** 囚车外观的 ACT 序号，只影响表现。 */
@@ -398,7 +400,13 @@ export class Battle {
   /** 「哨兵:被盘问的人」→ 盘问的回合；盘问过以后两回合内放行 */
   private questioned = new Map<string, number>();
   private readonly patrols: Map<number, { x: number; y: number }[]>;
-  private readonly stealth?: { lose: string; flag?: number };
+  private readonly stealth?: { lose: string; flag?: number; walls?: boolean; hide?: [number, number, number, number][] };
+  /** 起疑的哨兵（uid → 起疑半径、台词、惊醒就输）【新】 */
+  private readonly suspects: ReadonlyMap<number, { r: number; say?: string[]; calm?: string[]; wake?: string }>;
+  /** 起了疑的哨兵：uid → 他看见动静的那一格（轮到他时走过去查看；学鼠叫消掉）【新】 */
+  alerts: Record<number, Cell> = {};
+  /** 被学鼠叫哄过去的哨兵：uid → 哪一回合（这一回合里不再起疑，警戒范围里照样发现）【新】 */
+  private calmed: Record<number, number> = {};
   private readonly banquet?: { flag: number; sight: number };
   private readonly drinks: ReadonlyMap<number, { refuse: number; turns?: number; by?: number[]; light?: boolean }>;
   private readonly toasts: ReadonlyMap<number, string[]>;
@@ -545,6 +553,7 @@ export class Battle {
     this.hasDisguise = !!input.disguise;
     this.patrols = new Map(Object.entries(input.patrols ?? {}).map(([k, v]) => [Number(k), v]));
     this.stealth = input.stealth;
+    this.suspects = new Map(Object.entries(input.suspects ?? {}).map(([k, v]) => [Number(k), v]));
     this.banquet = input.banquet;
     this.goals = input.goals?.length ? input.goals : undefined;
     this.drinks = new Map(Object.entries(input.drinks ?? {}).map(([k, v]) => [Number(k), v]));
@@ -1097,6 +1106,7 @@ export class Battle {
       if (this.spectators.has(t.uid)) return false;
       const pos = t === u ? at : t;
       if (skill.drug && t.stunTurns > 0) return false; // 已经麻翻的不用再劝
+      if (skill.calm && !this.alerts[t.uid]) return false; // 学鼠叫只对起了疑的人
       if (!heal && t.disguised && u.side === 'enemy') return false; // 敌人认不出伪装的人，招式也不打他【新】
       return area.has(pos.y * w + pos.x) && (heal ? !hostile(u, t) : hostile(u, t))
         && (!allyCharge || t.mp < t.stats.maxMp);
@@ -1593,7 +1603,7 @@ export class Battle {
       objectives: this.objectives, fired: [...this.fired], scriptFlag: this.scriptFlag, turnParam: this.turnParam, flags: [...this.flags],
       pendingDeaths: this.pendingDeaths, teamExp: this.teamExp, clearGold: this.clearGold, ambushers: [...this.ambushers],
       expBySource: this.expBySource, benched: [...this.benched], used: this.used, turnAt: this.turnAt, spectators: [...this.spectators],
-      spotters: this.spotters, cuju: this.cuju, royale: this.royale, credited: [...this.credited], lastHitBy: this.lastHitBy, fire: this.fire?.save(), blaze: this.blaze, stealthOver: this.stealthOver, bgm: this.bgm, unsealed: [...this.unsealed], trapSeals: this.trapSeals.map((c) => ({ ...c })),
+      spotters: this.spotters, alerts: this.alerts, calmed: this.calmed, cuju: this.cuju, royale: this.royale, credited: [...this.credited], lastHitBy: this.lastHitBy, fire: this.fire?.save(), blaze: this.blaze, stealthOver: this.stealthOver, bgm: this.bgm, unsealed: [...this.unsealed], trapSeals: this.trapSeals.map((c) => ({ ...c })),
       fought: [...this.fought], duelist: this.duelist, refused: this.refused, drugged: [...this.drugged],
       ...(this.siege ? { carts: [...this.prisonCarts], homes: [...this.homes] } : {}),
       ...(this.ferry ? { ferry: this.ferry } : {}),
@@ -1663,6 +1673,8 @@ export class Battle {
     if (this.fire && s.fire) this.fire.load(s.fire);
     this.blaze = s.blaze ?? [];
     this.stealthOver = s.stealthOver ?? false;
+    this.alerts = s.alerts ?? {};
+    this.calmed = s.calmed ?? {};
     this.bgm = s.bgm ?? null;
     this.unsealed = new Set(s.unsealed ?? []);
     for (const c of this.trapSeals) this.board.blocked[c.y * this.board.width + c.x] = 0;
@@ -1845,7 +1857,7 @@ export class Battle {
         const w = this.units[uid];
         if (!this.watchQuestion.has(uid) || !w?.alive || !w.present || w.side !== 'enemy' || w.stunTurns > 0 || uid in this.spotters) continue;
         if (!this.watchTrust.get(uid)?.includes(u.classId) || !this.mayQuestion(uid, u.uid)) continue;
-        if (watcherSees(w, path[i], r)) return i;
+        if (this.sees(w, path[i], r)) return i;
       }
     return 0;
   }
@@ -1857,7 +1869,7 @@ export class Battle {
       for (const [uid, r] of this.seers) {
         const w = this.unit(uid);
         if (!w || !w.alive || !w.present || w.side !== 'enemy' || w.stunTurns > 0 || this.watchTrust.get(uid)?.includes(u.classId)) continue;
-        if (watcherSees(w, path[i], r)) return i;
+        if (this.sees(w, path[i], r)) return i;
       }
     return 0;
   }
@@ -2232,6 +2244,7 @@ export class Battle {
     // 教学关的 did 触发：从背后 / 侧面出手（flank）记在 attack / skill 前面，先判「打到背后了」再判「出手了」
     const did = counter ? 'counter' : basic ? 'attack' : 'skill';
     if (skill.drug) return this.serveDrug(u, skill, targets, area, cell);
+    if (skill.calm) return this.calmCast(u, skill, targets, area, cell);
     // 伪装的人主动出手打敌人就被识破【新】（反击不算：防御时被打才会反击，敌人本来不打他）
     if (u.disguised && !counter && !isSupportSkill(skill) && targets.some((t) => t.side === 'enemy')) this.unmask(u, '识破');
     if (this.banquet && u.side === 'player' && !this.flags.has(this.banquet.flag)) this.checkAlarm(targets);
@@ -2713,7 +2726,17 @@ export class Battle {
       const boost = royaleBoostSlot(this, u);
       if (boost >= 0) this.applyItem(u, boost);
     }
+    // 起了疑、没被学鼠叫消掉的「惊醒就输」的人（娘子）：轮到她就起来查看，判负【新】
+    const alert = this.alertOf(u);
+    const wake = alert && this.suspects.get(u.uid)?.wake;
+    if (wake) {
+      this.emit({ type: 'status', uid: u.uid, text: '惊醒' });
+      this.finish('lost', wake);
+      return;
+    }
     const plan = this.royale ? planRoyale(this, u) : planAi(this, u);
+    // 起疑的人这一回合去查看过了：疑心消掉（还看见人的话 checkSpotted 已经算发现了）
+    if (alert) delete this.alerts[u.uid];
     if (plan.healSlot !== undefined) {
       this.applyItem(u, plan.healSlot);
     } else {
@@ -2986,13 +3009,41 @@ export class Battle {
     return this.evalCond(c, (u) => (sel = u), () => sel);
   }
 
+  /**
+   * 哨兵看不看得见这一格【新】：正前方、半径以内（watcherSees）；时迁盗甲（stealth.walls）另外要求视线不被墙、家具挡住，
+   * 藏身格（stealth.hide，博风板边）谁都看不见
+   */
+  sees(w: { x: number; y: number; facing: number }, c: { x: number; y: number }, r: number): boolean {
+    if (!watcherSees(w, c, r)) return false;
+    const st = this.stealth;
+    if (!st) return true;
+    if (st.hide?.some(([x1, y1, x2, y2]) => c.x >= x1 && c.x <= x2 && c.y >= y1 && c.y <= y2)) return false;
+    if (!st.walls) return true;
+    // 视线：从哨兵到这一格连一条线，路过的格子（两头不算）都要能走；斜着正好擦过格角时两边有一边通就算看得见
+    const dx = c.x - w.x, dy = c.y - w.y;
+    const n = Math.max(Math.abs(dx), Math.abs(dy)) * 2;
+    for (let i = 1; i < n; i++) {
+      const fx = w.x + (dx * i) / n, fy = w.y + (dy * i) / n;
+      const xs = Math.abs(fx - Math.round(fx)) === 0.5 ? [Math.floor(fx), Math.ceil(fx)] : [Math.round(fx)];
+      const ys = Math.abs(fy - Math.round(fy)) === 0.5 ? [Math.floor(fy), Math.ceil(fy)] : [Math.round(fy)];
+      const cells = xs.flatMap((x) => ys.map((y) => ({ x, y }))).filter((p) => !(p.x === w.x && p.y === w.y) && !(p.x === c.x && p.y === c.y));
+      if (cells.length && !cells.some((p) => this.board.passable(p.x, p.y))) return false;
+    }
+    return true;
+  }
+
+  /** 起了疑的哨兵要去查看的格子【新】（AI 用） */
+  alertOf(u: Unit): Cell | undefined {
+    return this.stealthOver ? undefined : this.alerts[u.uid];
+  }
+
   /** AI 13 巡逻的路线【新】 */
   patrolOf(u: Unit): readonly { x: number; y: number }[] | undefined {
     return this.patrols.get(u.uid);
   }
 
   /** 还在警戒的哨兵（活着、在场、没被发现过的敌人）和他们的警戒半径，画面上画警戒范围用【新】 */
-  watchZones(): { uid: number; x: number; y: number; facing: number; r: number; spotted: boolean }[] {
+  watchZones(): { uid: number; x: number; y: number; facing: number; r: number; spotted: boolean; /** 起疑半径（比 r 大才有）、已经起疑 */ r2?: number; alert?: boolean }[] {
     if (this.status !== 'playing') return [];
     // 看得穿伪装的人（劫牢的包节级）：还有人伪装着就画他的视线【新】
     const seers = this.units.some((t) => t.disguised && t.alive && t.present)
@@ -3004,7 +3055,10 @@ export class Battle {
     if (this.stealthOver) return seers;
     return [...this.watchers].flatMap(([uid, r]) => {
       const w = this.units[uid];
-      return w && w.alive && w.present && w.side === 'enemy' ? [{ uid, x: w.x, y: w.y, facing: w.facing, r, spotted: uid in this.spotters }] : [];
+      const r2 = this.suspects.get(uid)?.r ?? 0;
+      return w && w.alive && w.present && w.side === 'enemy'
+        ? [{ uid, x: w.x, y: w.y, facing: w.facing, r, spotted: uid in this.spotters, ...(r2 > r && !(uid in this.spotters) ? { r2 } : {}), ...(this.alerts[uid] ? { alert: true } : {}) }]
+        : [];
     }).concat(seers);
   }
 
@@ -3027,7 +3081,7 @@ export class Battle {
       const w = this.unit(uid);
       if (!w || !w.alive || !w.present || w.side !== 'enemy' || w.stunTurns > 0) continue;
       for (const t of this.active()) {
-        if (!t.disguised || this.watchTrust.get(uid)?.includes(t.classId) || !watcherSees(w, t, r)) continue;
+        if (!t.disguised || this.watchTrust.get(uid)?.includes(t.classId) || !this.sees(w, t, r)) continue;
         this.emit({ type: 'say', uid, speaker: w.name, text: '且慢！你是什么人？' });
         this.unmask(t, '识破');
         if (this.status !== 'playing') return;
@@ -3059,13 +3113,13 @@ export class Battle {
       if (!w || uid in this.spotters || !w.alive || !w.present || w.side !== 'enemy' || w.stunTurns > 0) continue;
       // 张千、李万这样跟着走的友军进了范围也算（负责人 2026-11-19）
       const seen = this.units.find(
-        (t) => (t.side === 'player' || t.side === 'ally') && t.alive && t.present && !this.spectators.has(t.uid) && !this.watchTrust.get(uid)?.includes(t.classId) && watcherSees(w, t, r),
+        (t) => (t.side === 'player' || t.side === 'ally') && t.alive && t.present && !this.spectators.has(t.uid) && !this.watchTrust.get(uid)?.includes(t.classId) && this.sees(w, t, r),
       );
       // 盘问【新】：认得的人走进会盘问的哨兵眼前，拦下问话。我方回合：这回合剩下的行动作废；
       // 敌方回合（巡逻的走过来看见他）：下个我方回合整回合动不了（负责人 2026-11-23）
       if (!seen && w.hp >= w.stats.maxHp && this.watchQuestion.has(uid)) {
         const asked = this.units.find(
-          (t) => t.side === 'player' && t.alive && t.present && this.watchTrust.get(uid)?.includes(t.classId) && this.mayQuestion(uid, t.uid) && watcherSees(w, t, r),
+          (t) => t.side === 'player' && t.alive && t.present && this.watchTrust.get(uid)?.includes(t.classId) && this.mayQuestion(uid, t.uid) && this.sees(w, t, r),
         );
         if (asked) {
           this.questioned.set(`${uid}:${asked.uid}`, this.turn);
@@ -3079,19 +3133,66 @@ export class Battle {
           this.emit({ type: 'say', uid, speaker: w.name, text: QUESTIONS[(this.turn + uid) % QUESTIONS.length] });
         }
       }
-      // 挨了打也就惊醒了（偷袭没一下打倒，他照样喊）
-      if (!seen && w.hp >= w.stats.maxHp) continue;
+      // 起疑【新】（时迁盗甲）：警戒半径外、起疑半径以内看见人，先转身看过去，轮到他时走过去查看（学鼠叫能消掉）
+      if (!seen && w.hp >= w.stats.maxHp) {
+        const sus = this.suspects.get(uid);
+        const odd = sus?.r && this.calmed[uid] !== this.turn ? this.units.find(
+          (t) => (t.side === 'player' || t.side === 'ally') && t.alive && t.present && !this.spectators.has(t.uid) && !this.watchTrust.get(uid)?.includes(t.classId) && this.sees(w, t, sus.r),
+        ) : undefined;
+        if (odd) this.raiseAlert(w, odd);
+        continue;
+      }
       this.spotters[uid] = this.turn + 1;
+      delete this.alerts[uid];
       this.lockUndo();
       w.unaware = false;
       w.ai.mode = 0;
       this.emit({ type: 'status', uid, text: '发现' });
       this.emit({ type: 'say', uid, speaker: w.name, text: this.phase === 'player' ? '有贼！快来人——' : '甚么人在那里？！' });
+      // 惊醒就输的人（徐宁、娘子）【新】
+      const wake = this.suspects.get(uid)?.wake;
+      if (wake) {
+        this.finish('lost', wake);
+        return;
+      }
       if (this.stealth?.flag) {
         this.flags.add(this.stealth.flag);
         this.runCondBlocks();
       }
     }
+  }
+
+  /** 哨兵起疑【新】：转身朝那一格看，飘「起疑」说一句；已经在疑那一格就不再说 */
+  private raiseAlert(w: Unit, t: Cell) {
+    const old = this.alerts[w.uid];
+    if (old && old.x === t.x && old.y === t.y) return;
+    this.alerts[w.uid] = { x: t.x, y: t.y };
+    this.lockUndo();
+    w.facing = facingTowards(w, t, w.facing);
+    this.emit({ type: 'face', uid: w.uid, facing: w.facing });
+    if (old) return;
+    const lines = this.suspects.get(w.uid)?.say ?? ['嗯？那边甚么响动？', '谁在那里？', '咦，方才好像有个影子……'];
+    this.emit({ type: 'status', uid: w.uid, text: '起疑' });
+    this.emit({ type: 'say', uid: w.uid, speaker: w.name, text: lines[(this.turn + w.uid) % lines.length] });
+  }
+
+  /** 学鼠叫【新】（时迁盗甲）：不伤人、不惊动；作用到的起了疑的哨兵疑心消掉，说一句「原来是老鼠」 */
+  private calmCast(u: Unit, skill: SkillDef, targets: Unit[], area: Cell[], cell: Cell) {
+    this.noteDid(u, 'skill');
+    this.emit({ type: 'attack', uid: u.uid, skill, cell, area, facing: u.facing, hits: [], counter: false });
+    if (skill.mpCost) this.emit({ type: 'hp', uid: u.uid, hp: u.hp, mp: u.mp, delta: 0 });
+    this.emit({ type: 'message', text: `${u.name}使出${this.tr(skill.name)}！` });
+    let exp = 0;
+    for (const t of targets) {
+      if (!this.alerts[t.uid]) continue;
+      delete this.alerts[t.uid];
+      this.calmed[t.uid] = this.turn;
+      const lines = this.suspects.get(t.uid)?.calm ?? ['原来是老鼠厮打。', '嗐，老鼠闹梁。', '想是猫儿捉老鼠，没事。'];
+      this.emit({ type: 'status', uid: t.uid, text: '疑心消了' });
+      this.emit({ type: 'say', uid: t.uid, speaker: t.name, text: lines[(this.turn + t.uid) % lines.length] });
+      if (u.side === 'player') exp += hitExp(Math.floor(t.stats.maxHp / 6), this.rng);
+    }
+    if (exp && u.alive) this.gainExp(u, exp, 'hit');
   }
 
   private runCondBlocks() {
@@ -3793,6 +3894,13 @@ export class Battle {
           for (const uid of this.watchers.keys()) if (this.units[uid]) this.units[uid].unaware = false;
           break;
         // 128 剧情受伤（扩展包【新】，李应中祝彪的回马箭）：生命降到最大值的 value%，已经更低就不动，至少留 1 点
+        case 137: {
+          // 剧情起疑【新】（时迁盗甲：娘子问「梁上甚么响」）
+          const t = op.args?.toward !== undefined ? this.unit(this.groups.get(op.args.toward) ?? -1) : undefined;
+          if (!sel?.present || !sel.alive || !t || this.stealthOver) break;
+          this.raiseAlert(sel, t);
+          break;
+        }
         case 136: {
           // 剧情回血【新】：回到最大体力的 value%（已经更高就不动）
           if (!sel?.present || !sel.alive) break;

@@ -57,7 +57,7 @@ export function bestAttack(b: Battle, u: Unit, only?: Unit, budget = u.stats.mov
   const legacy = b.rng.chance(LEGACY_ATTACK_PERCENT);
   const reach = b.reachOf(u, budget);
   const basic = attackSkill(u, b.data);
-  const skills = [basic, ...learnedSkills(u, b.data).filter(s => !isSupportSkill(s) && !s.drug && s.mpCost <= u.mp)];
+  const skills = [basic, ...learnedSkills(u, b.data).filter(s => !isSupportSkill(s) && !s.drug && !s.calm && s.mpCost <= u.mp)];
   const foes = b.aiFoesOf(u);
   const occ = b.occupancy(u);
   const loneVolley: Choice = { best: null, ties: 0 };
@@ -330,7 +330,7 @@ function foesWithin(b: Battle, u: Unit, radius: number) {
  */
 export function alertRadius(b: Battle, u: Unit): number {
   const skills = [attackSkill(u, b.data), ...learnedSkills(u, b.data)].filter(
-    (s): s is SkillDef => !!s && !isSupportSkill(s) && !s.volley && !s.drug && s.mpCost <= u.mp,
+    (s): s is SkillDef => !!s && !isSupportSkill(s) && !s.volley && !s.drug && !s.calm && s.mpCost <= u.mp,
   );
   const reach = Math.max(0, ...skills.map((s) => b.onTower(u, castRange(u, s, b.data))[1] + s.area));
   return u.stats.move + reach;
@@ -344,6 +344,9 @@ export function planAi(b: Battle, u: Unit): AiPlan {
     const cells = [...reach.values()];
     return { path: b.pathOf(reach, cells[b.rng.int(cells.length)]) };
   }
+  // 【新】起了疑的哨兵（时迁盗甲）：走过去查看看见动静的那一格（守着不动的也起身去看），不攻击
+  const spot = (u.ai.mode === 8 || u.ai.mode === 13) && b.alertOf(u);
+  if (spot) return approach(b, u, [spot], 0);
   const [, hi] = b.onTower(u, attackRange(u, b.data));
   // 模式 5 跟随的 w8 = 0 是主角（角色 0）：N12 晁蓋就是这样跟着主角走的【推测：EXE 0x40c360 按角色号查找，0 也是合法角色号】。
   // 其它模式的 0 仍当"没指定"。
