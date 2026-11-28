@@ -2287,8 +2287,8 @@ export class Battle {
         }
       }
       if (isHealSkill(skill) && u.side === 'player') this.gainExp(u, healExp(healed, this.rng), 'heal');
-      // 援气的增益给受援者（神行渡气 加移动，负责人 2026-11-28）
-      if (isAllyChargeSkill(skill)) { for (const t of targets) this.addBuffs(t, skill.selfBuffs, name); return; }
+      // 援气的增益只给受援的队友，对自己用不加（神行渡气 移动 +1，负责人 2026-11-28）
+      if (isAllyChargeSkill(skill)) { for (const t of targets) if (t !== u) this.addBuffs(t, skill.selfBuffs, name); return; }
       return this.addBuffs(u, skill.selfBuffs, name);
     }
     const feint = this.tune?.feint;
