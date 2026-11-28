@@ -142,6 +142,8 @@ export interface PackSkillJson {
   drug?: number;
   /** 劝酒类技能命中后飘的字（默认「麻翻了！」）【新】 */
   drugText?: string;
+  /** 学鼠叫【新】（时迁盗甲）：不伤人、不惊动，范围里起了疑的哨兵疑心消掉 */
+  calm?: boolean;
   /** 暗中才能用【新】：有伪装的关卡里，施放者被识破 / 去掉伪装后就不能用（乐和铁叫子；没有伪装的关卡照常用） */
   covert?: boolean;
   /** 打昏固定几回合【新】（1 = 只误掉对方接下来的一次行动） */
@@ -221,7 +223,8 @@ export interface PackStageJson {
   /** 胜利后进入续篇城镇整备（原版商品表号）。 */
   townAfter?: number;
   /** 潜行关【新】：被哨兵发现后，没在期限内打倒发现的人就判负（lose 是判负文字）；flag 是被发现时设上的剧本标志 */
-  stealth?: { lose: string; flag?: string };
+  /** walls【新】（时迁盗甲）：哨兵的视线被不能走的格子（墙、家具）挡住；hide = 藏身格 [x1, y1, x2, y2]（博风板边），站在里面谁都看不见 */
+  stealth?: { lose: string; flag?: string; walls?: boolean; hide?: [number, number, number, number][] };
   /**
    * 默认装备、药品按每个人的等级表生成。"none" 禁用自动配装（剧情中装备由关卡指定）。
    * 旧存档/包中的主线地图名仍可读取，但不再影响配装。
@@ -382,6 +385,13 @@ export interface PackUnitJson {
   trusts?: (string | number)[];
   /** 认得的人（trusts）走进警戒范围时拦下盘问：不算被发现，但这回合剩下的行动作废（石秀探庄巡庄庄客）【新】 */
   question?: boolean;
+  /** 起疑【新】（时迁盗甲）：警戒半径外、这么多格以内（同样只看正前方）看见人，先起疑一回合：转身看过去，轮到他时走过去查看；
+   *  时迁的「学鼠叫」（技能 calm）能把疑心消掉。suspectSay / calmSay = 起疑、消疑时说的话（轮着说） */
+  suspect?: number;
+  suspectSay?: string[];
+  calmSay?: string[];
+  /** 惊醒就输【新】（时迁盗甲的徐宁、娘子）：他发现了人，或起了疑没被消掉、轮到他查看，当场判负，旁白是这句 */
+  wake?: string;
   /** 伪装【新】（劫牢的顾大嫂、三打的孙立一伙）：敌人认不出、不打他；主动出手打敌人就被识破 */
   disguise?: boolean;
   /** 伪装时移动力加减【新】（负责人 2026-11-24：伪装的顾大嫂 −3，不能走太快）；去掉伪装就恢复 */

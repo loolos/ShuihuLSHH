@@ -2,7 +2,6 @@
 import { text as loc } from '../i18n/index.ts';
 import Phaser from 'phaser';
 import { Battle, type BattleEvent, type StageInput } from '../rules/battle.ts';
-import { watcherSees } from '../rules/combat.ts';
 import { expToNext } from '../rules/exp.ts';
 import type { Cell } from '../rules/board.ts';
 import type { Member } from '../rules/campaign.ts';
@@ -650,6 +649,7 @@ export class BattleScene extends Phaser.Scene {
         const more = hit.length > 1 ? `${name}：范围内 ${hit.length} 人` : name;
         const tip = this.armed && sameCell(this.armed, c) ? `${more}　再点一次施放` : more;
         if (isSupportSkill(m.skill)) this.ui.showUnit(t, null, tip);
+        else if (m.skill.calm) this.ui.showUnit(t, null, `${tip}　消掉他的疑心（不伤人、不惊动）`);
         else if (m.skill.drug) this.ui.showUnit(t, null, `${tip}　${m.skill.drugText ? `${m.skill.drugText.replace(/！$/, '')} ${m.skill.drug} 回合` : `喝下就麻翻 ${m.skill.drug} 回合`}（不伤人）`);
         else this.ui.showUnit(t, b.preview(u, t, m.skill, c), tip);
       } else if (c && b.skillCells(u, m.skill).some((t) => sameCell(t, c))) {
@@ -883,7 +883,7 @@ export class BattleScene extends Phaser.Scene {
     const zs = this.battle.objectiveZones();
     const ws = this.battle.watchZones();
     const cv = this.battle.cartView();
-    const sig = zs.map((z) => `${z.kind}:${z.x1},${z.y1},${z.x2},${z.y2}`).join('|') + ws.map((w) => `/${w.x},${w.y},${w.facing},${w.r},${w.spotted}`).join('') + (cv ? `#${cv.at}` : '');
+    const sig = zs.map((z) => `${z.kind}:${z.x1},${z.y1},${z.x2},${z.y2}`).join('|') + ws.map((w) => `/${w.x},${w.y},${w.facing},${w.r},${w.spotted},${w.r2 ?? 0},${!!w.alert}`).join('') + (cv ? `#${cv.at}` : '');
     if (sig === this.zoneSig) return;
     this.zoneSig = sig;
     this.zones = zs.map((z) => ({ ...z, color: `#${ZONE_STYLE[z.kind].color.toString(16).padStart(6, '0')}`, label: z.label ?? ZONE_STYLE[z.kind].label }));
@@ -896,12 +896,18 @@ export class BattleScene extends Phaser.Scene {
     }
     // 抢囚车【新】：车还要走的路画成一串淡黄格子
     if (cv) for (const c of cv.route.slice(cv.at + 1)) this.diamond(g, c, CART_ROUTE_COLOR, 0.16);
-    // 潜行关的哨兵警戒范围（只有正前方）【新】：黄色 = 还没发现，红色 = 已经发现（要赶快打倒）
+    // 潜行关的哨兵警戒范围（只有正前方）【新】：黄色 = 还没发现，红色 = 已经发现（要赶快打倒）；
+    // 外面一圈淡的是起疑范围（时迁盗甲），起了疑的人那一圈变橙色
     const W = this.battle.board.width, H = this.battle.board.height;
-    for (const w of ws)
-      for (let y = Math.max(0, w.y - w.r); y <= Math.min(H - 1, w.y + w.r); y++)
-        for (let x = Math.max(0, w.x - w.r); x <= Math.min(W - 1, w.x + w.r); x++)
-          if (watcherSees(w, { x, y }, w.r) && this.battle.board.passable(x, y)) this.diamond(g, { x, y }, w.spotted ? 0xff4040 : 0xffd040, 0.2);
+    for (const w of ws) {
+      const R = Math.max(w.r, w.r2 ?? 0);
+      for (let y = Math.max(0, w.y - R); y <= Math.min(H - 1, w.y + R); y++)
+        for (let x = Math.max(0, w.x - R); x <= Math.min(W - 1, w.x + R); x++) {
+          if (!this.battle.board.passable(x, y)) continue;
+          if (this.battle.sees(w, { x, y }, w.r)) this.diamond(g, { x, y }, w.spotted ? 0xff4040 : 0xffd040, 0.2);
+          else if (w.r2 && this.battle.sees(w, { x, y }, w.r2)) this.diamond(g, { x, y }, w.alert ? 0xff9020 : 0xfff0a0, w.alert ? 0.16 : 0.09);
+        }
+    }
   }
 
   /**

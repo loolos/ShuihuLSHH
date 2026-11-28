@@ -71,6 +71,7 @@ if (import.meta.main ?? process.argv[1]?.endsWith('sim-pack.ts')) {
     const goalBlock = input.blocks.find((x) => x.trigger.kind === 'area' && !(x.trigger.side && x.trigger.flagged) && x.ops.some((o) => o.op === 29));
     const gt = goalBlock?.trigger.kind === 'area' ? goalBlock.trigger : null;
     let goal = gt ? { who: gt.chars ?? [gt.char], x: (gt.x1 + gt.x2) >> 1, y: (gt.y1 + gt.y2) >> 1, x1: Math.min(gt.x1, gt.x2), x2: Math.max(gt.x1, gt.x2), y1: Math.min(gt.y1, gt.y2), y2: Math.max(gt.y1, gt.y2) } : null;
+    const gtGoal = goal;
     const inGoal = (c: { x: number; y: number }) => !!goal && c.x >= goal.x1 && c.x <= goal.x2 && c.y >= goal.y1 && c.y <= goal.y2;
     /** 区域里离这人最近、没人站的格子（区域中心被人占了也能进去） */
     const goalCell = (u: Battle['units'][number]) => {
@@ -95,7 +96,10 @@ if (import.meta.main ?? process.argv[1]?.endsWith('sim-pack.ts')) {
     let guard = 0;
     while (b.status === 'playing' && guard++ < 60) {
       // 没有直接过关的区域时，用画面上标出的目标区域（区域只设标志、另有区块再过关，如旱地忽律放号箭）
-      if (!gt) {
+      // 分几步的潜行关（时迁盗甲：先上梁、等五更、再拿皮匣）：过关区域还没轮到，就去画面上标出的当前目标；都没标就原地躲着
+      const phased = !!gt?.flagged && b.watchZones().length > 0 && !(b as unknown as { flagsOk(x: unknown): boolean }).flagsOk(goalBlock);
+      if (gt) goal = gtGoal;
+      if (!gt || phased) {
         const z = b.objectiveZones().find((k) => k.kind === 'goal');
         goal = z ? { who: z.chars, x: (z.x1 + z.x2) >> 1, y: (z.y1 + z.y2) >> 1, x1: z.x1, x2: z.x2, y1: z.y1, y2: z.y2 } : null;
       }
@@ -156,6 +160,14 @@ if (import.meta.main ?? process.argv[1]?.endsWith('sim-pack.ts')) {
         if (b.watchZones().length) {
           // 期限最近的发现者先打，用打他最狠的招
           const spotter = b.units.filter((w) => w.uid in b.spotters && w.alive && w.present).sort((p, q) => b.spotters[p.uid] - b.spotters[q.uid])[0];
+          // 起了疑心的哨兵够得着就学鼠叫（时迁盗甲），先在原地叫，叫不到再走过去叫
+          const tryCalm = () => {
+            const calm = b.canAct(u) && b.skillsOf(u).find((k) => k.skill.calm && k.usable && k.hasTarget);
+            const cell = calm && b.skillTargets(u, calm.skill)[0];
+            if (calm && cell) ev.push(...b.useSkill(u, calm.skill, cell));
+            return !!cell;
+          };
+          if (!spotter && tryCalm()) { if (b.canAct(u)) ev.push(...b.defend(u)); continue; }
           if (spotter) {
             const plan = bestAttack(b, u, spotter);
             const last = plan?.path?.at(-1);
@@ -191,17 +203,18 @@ if (import.meta.main ?? process.argv[1]?.endsWith('sim-pack.ts')) {
             });
             const field = b.board.distanceField([{ x: goal.x, y: goal.y }]);
             const d = (c: { x: number; y: number }) => field[c.y * b.board.width + c.x];
-            const safe = b.moveRange(u).green.filter((c) => !eyes.some((e) => watcherSees(e, c, e.r) || dist(e, c) <= 1));
+            const safe = b.moveRange(u).green.filter((c) => !eyes.some((e) => b.sees(e, c, e.r) || dist(e, c) <= 1));
             const calm = safe.filter((c) => !soft.some((e) => watcherSees(e, c, e.r)));
             const best = (cs: { x: number; y: number }[]) => cs.reduce((a, g) => (d(g) < d(a) ? g : a), { x: u.x, y: u.y });
             const c0 = best(calm);
             const c = d(c0) < d(u) ? c0 : best(safe);
             if (c.x !== u.x || c.y !== u.y) ev.push(...b.move(u, c.x, c.y));
+            tryCalm();
             if (b.canAct(u)) ev.push(...b.defend(u));
             continue;
           }
           // 潜行中没事做的人原地躲着，不去惊动睡着的敌人
-          if (anyZones.length) {
+          if (anyZones.length || phased) {
             ev.push(...b.defend(u));
             continue;
           }
