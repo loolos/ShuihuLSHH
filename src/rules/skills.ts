@@ -5,13 +5,17 @@ import { attackRange, attackSkill, DIRS, facingTowards, type Unit } from './unit
 
 /** 集气 / 援气：回复自身或指定队友的气力。 */
 export const isChargeSkill = (s: SkillDef) => s.type === 8;
-/** 援助回气与自身集气分开，避免回合终了或 AI 把援助当成给自己回气。 */
+/** 援气（chargeTarget ally）：给自己或射程内的一名队友回气；对自己用不耗气（负责人 2026-11-28：戴宗神行渡气取代甲马聚气）。 */
 export const isAllyChargeSkill = (s: SkillDef) => isChargeSkill(s) && s.chargeTarget === 'ally';
 export const isSelfChargeSkill = (s: SkillDef) => isChargeSkill(s) && !isAllyChargeSkill(s) && !s.buffAlly;
 /** 架势技【新】（§6.5.3）：集气类、不回气（power 0），只加增益（buffAlly 的可以给相邻队友）；回合终了的自动回气和 AI 回气都不选它 */
 export const isStanceSkill = (s: SkillDef) => isChargeSkill(s) && !isAllyChargeSkill(s) && s.power <= 0 && !!s.selfBuffs?.length;
-/** 能当回气用的自身集气技（不含架势技） */
-export const isRechargeSkill = (s: SkillDef) => isChargeSkill(s) && !isAllyChargeSkill(s) && !isStanceSkill(s);
+/** 能当回气用的集气技（不含架势技；援气对自己用也算） */
+export const isRechargeSkill = (s: SkillDef) => isChargeSkill(s) && !isStanceSkill(s);
+/** 在 cell 施放要花的气力：援气对自己（施放点就是站位 at）不耗气 */
+export const skillCost = (s: SkillDef, at: Cell, cell: Cell) => (isAllyChargeSkill(s) && cell.x === at.x && cell.y === at.y ? 0 : s.mpCost);
+/** 这招最少花多少气（援气可以对自己免费用） */
+export const minSkillCost = (s: SkillDef) => (isAllyChargeSkill(s) ? 0 : s.mpCost);
 /** 回复技：回复范围内我方的体力（类型 9 与 11 的区别还没解开，都按回复体力处理【待核】） */
 export const isHealSkill = (s: SkillDef) => s.type === 9 || s.type === 11;
 /** 不造成伤害的技能 */
@@ -229,7 +233,7 @@ export function skillBonusText(s: SkillDef): string {
   const sign = (n: number) => (n > 0 ? `+${n}` : `${n}`);
   const parts: string[] = [];
   if (isSupportSkill(s)) {
-    if (s.power > 0) parts.push(`${isAllyChargeSkill(s) ? '友方回气' : isChargeSkill(s) ? '回气' : '回体'}1/${s.power}`);
+    if (s.power > 0) parts.push(`${isAllyChargeSkill(s) ? '自身/友方回气' : isChargeSkill(s) ? '回气' : '回体'}1/${s.power}`);
     if (s.restoreHp) parts.push(`回体1/${s.restoreHp}`);
   } else if (s.power) parts.push(`威${sign(s.power)}`);
   if (s.hitMod) parts.push(`命${sign(s.hitMod)}`);
