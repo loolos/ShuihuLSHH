@@ -158,7 +158,7 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第二十二
     for (const [u, x, y] of [[lk, 40, 13], [cg, 42, 13], [hr, 41, 14]] as const) Object.assign(u, { present: true, alive: true, x, y });
     expect(b.cartView()).toMatchObject({ at: 0, ours: 3, foes: 0 });
     (b as unknown as { cartTick: (w: string) => void }).cartTick('ours');
-    expect(b.cartView()!.at).toBe(3); // 最多推 3 格（负责人 2026-11-28）
+    expect(b.cartView()!.at).toBe(3); // 多 3 人推 3 格（上限 4 格，负责人 2026-11-29）
     expect([sj.x, sj.y]).toEqual([41, 16]);
     expect([hr.x, hr.y]).toEqual([41, 13]);
     // 车前站着官兵就推不动
@@ -168,7 +168,7 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第二十二
     (b as unknown as { cartTick: (w: string) => void }).cartTick('ours');
     expect(b.cartView()!.at).toBe(3);
     expect(ev.some((e) => e.type === 'message' && e.text.includes('推不動'))).toBe(true);
-    // 官兵回合结束时官兵多：往回拉，最多 3 格
+    // 官兵回合结束时官兵多：往回拉，最多 4 格
     for (const u of [lk, cg, hr]) u.present = false;
     const foes = b.units.filter((u) => u.side === 'enemy' && u !== guan).slice(0, 2);
     for (const [u, x, y] of [[foes[0], 40, 17], [foes[1], 42, 17]] as const) Object.assign(u, { x, y, present: true, alive: true });
@@ -320,9 +320,11 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第二十二
     for (const u of b.units) if (u.side !== 'enemy' && u.present && route.has(`${u.x},${u.y}`)) throw new Error(`${u.name} 站在车路上`);
   });
 
-  it('白龙庙主线版：外传的 26 名可控好汉加李俊共 27 人；武龙开场就在庙旁；新做的穆弘等人用主线职业', () => {
+  it('白龙庙主线版：可控好汉 19 人（负责人 2026-11-29：宋万、王英、朱武、陈达、阮小七、林冲、黄信、鲁智深改友军）；武龙开场就在庙旁；新做的穆弘等人用主线职业', () => {
     const { get, s } = open('bailongmiao');
-    expect(s.units.filter((u) => u.side === 'player')).toHaveLength(27);
+    expect(s.units.filter((u) => u.side === 'player')).toHaveLength(19);
+    for (const id of ['songwan', 'wangying', 'zhuwu', 'chenda', 'ruanxiaoqi', 'linchong', 'huangxin', 'luzhishen']) expect(get(id).side, id).toBe('ally');
+    for (const id of ['baisheng', 'duqian', 'yangzhi', 'qinming', 'yangchun']) expect(get(id).side, id).toBe('player');
     expect(get('lijun').side).toBe('player');
     expect(get('zhangshun').side).toBe('ally');
     expect(get('wulong').present).toBe(true);

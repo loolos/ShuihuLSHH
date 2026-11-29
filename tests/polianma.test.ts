@@ -78,15 +78,29 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第三十七
     expect(Math.max(...[...horses].map((uid) => b.units.find((u) => u.uid === uid)!.y))).toBeGreaterThanOrEqual(20);
   });
 
-  it('打倒 12 匹连环马、擒了韩滔就赢，韩滔入伙', () => {
+  it('打倒 15 匹连环马、擒了韩滔就赢，韩滔入伙', () => {
     const { b, get } = open('polianma');
     for (let i = 0; i < 10; i++) { kill(b, get(`ma${i}`)); after(b); }
-    for (let i = 0; i < 2; i++) { kill(b, get(`mb${i}`)); after(b); }
+    for (let i = 0; i < 5; i++) { kill(b, get(`mb${i}`)); after(b); }
     expect(b.status).toBe('playing');
     const ht = get('hantao');
     ht.hp = Math.floor(ht.stats.maxHp * 0.2);
     after(b);
     expect(b.status).toBe('won');
     expect(get('hantao-p').present).toBe(true);
+  });
+
+  it('四队伏兵头领带钩镰枪手藏在芦苇里，第 4 回合（两队连环马都冲过以后）才出场；第一波连环马的冲锋路线上没有挡路的东西', () => {
+    const { s, b, get } = open('polianma');
+    for (const id of ['duqian', 'muhong', 'muchun', 'jiezhen', 'jiebao', 'wangying', 'husanniang', 'gl0']) {
+      expect(s.units.find((u) => u.id === id)?.hidden, id).toBe(true);
+      expect(get(id).present, id).toBe(false);
+    }
+    for (let i = 0; i < 12; i++) {
+      const m = get(`ma${i}`);
+      for (let y = m.y + 1; y <= 24; y++) expect(b.board.passable(m.x, y), `${m.x},${y}`).toBe(true);
+    }
+    // 好汉阵前一排喽啰先扛冲锋
+    expect(s.units.filter((u) => u.id.startsWith('ll') && u.y === 24).length).toBeGreaterThanOrEqual(20);
   });
 });
