@@ -55,6 +55,7 @@ def parse_args():
     p.add_argument('--outfit', help='上色方案 JSON：按骨骼给通用假人模型的各部位上色（见 apply_outfit）')
     p.add_argument('--mount', help='坐骑模型（glb/gltf，带自己的动作，如 Quaternius 的马）：人物骑在上面（见 add_mount）')
     p.add_argument('--mount-length', type=float, default=2.3, help='坐骑身长（米）')
+    p.add_argument('--mount-colors', default='', help='坐骑换色 JSON：{材质名: [r, g, b]}（0–255，sRGB），如把棕马压成黑马')
     p.add_argument('--mount-bulk', type=float, default=0.0, help='坐骑网格沿法线鼓起多少米（腿、身子一起变粗，看着更壮）')
     p.add_argument('--mount-seat', default='Torso2', help='人物跟着坐骑哪根骨骼动（鞍座）')
     p.add_argument('--mount-seat-y', type=float, default=0.0, help='鞍座前后微调（米，−Y 往马头方向）')
@@ -789,6 +790,13 @@ def add_mount(args, scene, rider_root, rider):
     ext = max(max(p.y for p in pts) - min(p.y for p in pts), max(p.x for p in pts) - min(p.x for p in pts))
     hroot.scale = [args.mount_length / ext] * 3
     bpy.context.view_layer.update()
+    if args.mount_colors:
+        lin = lambda c: ((c / 255) / 12.92) if c / 255 <= 0.04045 else (((c / 255) + 0.055) / 1.055) ** 2.4
+        for mname, rgb in json.loads(args.mount_colors).items():
+            mat = bpy.data.materials.get(mname)
+            for n in (mat.node_tree.nodes if mat and mat.node_tree else []):
+                if n.type == 'BSDF_PRINCIPLED':
+                    n.inputs['Base Color'].default_value = (*[lin(c) for c in rgb], 1.0)
     if args.mount_bulk:
         # 沿法线鼓起（Displace 不接贴图 = 整体外扩），细腿、细脖子相对加粗最多
         for o in new:

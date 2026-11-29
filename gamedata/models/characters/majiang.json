@@ -17,7 +17,29 @@
   "model": "animals/Horse.glb",
   "length": 1.8,
   "bulk": 0.025,
-  "default": "Idle"
+  "default": "Idle",
+  "colors": {
+   "Main": [
+    74,
+    42,
+    24
+   ],
+   "Main_Dark": [
+    44,
+    25,
+    14
+   ],
+   "Main_Light": [
+    104,
+    62,
+    36
+   ],
+   "Muzzle": [
+    30,
+    20,
+    14
+   ]
+  }
  },
  "colors": {
   "skin": [
