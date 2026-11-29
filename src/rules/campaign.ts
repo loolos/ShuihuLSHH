@@ -135,7 +135,7 @@ export function recordResult(c: CampaignState, battle: Battle, opts: { keepActiv
     if (u.present || !u.alive || benched.has(u.uid)) active.push(u.classId);
     const slots = [...u.slots], forge = [...u.forge];
     for (const [k, gear] of Object.entries(u.storyGear ?? {})) { slots[Number(k)] = gear.item; forge[Number(k)] = gear.forge; }
-    members.set(u.classId, { classId: u.classId, level: u.level, exp: u.exp, slots, forge, itemKeys: Object.fromEntries(slots.filter(id=>itemKeys[id]).map(id=>[id,itemKeys[id]])) });
+    members.set(u.classId, { classId: u.classId, level: Math.max(1, u.level - (u.levelShift ?? 0)), exp: u.exp, slots, forge, itemKeys: Object.fromEntries(slots.filter(id=>itemKeys[id]).map(id=>[id,itemKeys[id]])) });
   }
   // 没有我方出场的过场（如 Act13-1 只有官军）沿用上一关的出场名单，免得城镇里一个人都不列
   if (opts.keepActive && c.active) for (const id of c.active) if (!active.includes(id)) active.push(id);
