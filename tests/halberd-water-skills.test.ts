@@ -36,13 +36,16 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('吕方、郭
     expect(cls('guosheng').skills[1].stun).toBeGreaterThan(0);
   });
 
-  it('张横补直线破阵和回气，张顺补周身水劲；原有技能保留', () => {
-    expect(cls('zhangheng').skills.map((s) => s.name)).toEqual(['船叉', '掷叉', '断江飞叉', '撑篙歇气']);
-    const po = cls('zhangheng').skills[2];
+  it('张横、张顺有自己的招式（负责人 2026-11-29：不只用渔人 / 阮小五的技能）；原有技能保留', () => {
+    const zh = cls('zhangheng').skills, zs = cls('zhangshun').skills;
+    expect(zh.map((s) => s.name)).toEqual(['船叉', '掷叉', '板刀面', '下馄饨', '撑篙歇气', '断江飞叉', '船火儿', '断江飞叉LV2', '浔阳截江']);
+    const po = zh.find((s) => s.name === '断江飞叉')!;
     expect(areaCells(board, me, po, { x: 5, y: 3 }).map(key)).toEqual(['0,-1', '0,-2', '0,-3', '0,-4']);
-    expect(cls('zhangheng').skills[3].type).toBe(8);
-    expect(cls('zhangshun').skills.map((s) => s.name)).toEqual(['分水刀', '浪里钻', '换气', '白条翻浪']);
-    expect(areaCells(board, me, cls('zhangshun').skills[3], me)).toHaveLength(8);
+    expect(zh.find((s) => s.name === '撑篙歇气')!.type).toBe(8);
+    expect(zh.find((s) => s.name === '下馄饨')!.stunFor).toBe(1);
+    expect(zs.map((s) => s.name)).toEqual(['分水刀', '换气', '江心浸人', '浪里钻', '白条翻浪', '白浪掀天', '浪里钻LV2']);
+    expect(areaCells(board, me, zs.find((s) => s.name === '白条翻浪')!, me)).toHaveLength(8);
+    expect(zs.find((s) => s.name === '江心浸人')!.stunFor).toBe(1);
   });
   it('童威、童猛（负责人 2026-11-20 重做）：2026-11-26 改为童威借刘唐、童猛借阮小七（换色）；各有普攻、单体、远程、回气四招', () => {
     const defs = JSON.parse(fs.readFileSync('packs/mainline/pack.json', 'utf8')).classes as { id: string; sprite: { fromClass: number } }[];

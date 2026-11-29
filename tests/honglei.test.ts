@@ -85,15 +85,33 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第三十五
     expect(b.status).toBe('playing');
   });
 
-  it('推翻两边的炮架、凌振败走就赢', () => {
+  it('推翻两处炮架、凌振败走被阮小二活捉就赢', () => {
     const { b, get } = open('honglei');
-    kill(b, get('pA')); after(b);
-    kill(b, get('pC')); after(b);
-    expect(b.status).toBe('playing');
     const lz = get('lingzhen');
+    // 凌振守东北角的炮位，身边护卫比别处多
+    expect(lz.x).toBeGreaterThan(24);
+    kill(b, get('pA')); after(b);
+    expect(b.status).toBe('playing');
     lz.hp = Math.floor(lz.stats.maxHp * 0.2);
+    const ev: BattleEvent[] = [];
+    const orig = (b as unknown as { emit: (e: BattleEvent) => void }).emit.bind(b);
+    (b as unknown as { emit: (e: BattleEvent) => void }).emit = (e) => { ev.push(e); orig(e); };
     after(b);
+    expect(text(ev)).toContain('下了水可就由不得你了');
+    expect(lz.present).toBe(false);
+    expect(b.liveCannons().length).toBe(1);
+    expect(b.status).toBe('playing');
+    kill(b, get('pB')); after(b);
     expect(b.status).toBe('won');
+  });
+
+  it('火炮威力调低，两个炮手是正常血量', () => {
+    const { b, get } = open('honglei');
+    const pa = get('pA'), lz = get('lingzhen');
+    const pao = (u: Unit) => b.skillsOf(u).find((m) => m.skill.cannon)!.skill.power;
+    expect(pao(pa)).toBeLessThanOrEqual(40);
+    expect(pao(lz)).toBeLessThanOrEqual(45);
+    expect(pa.stats.maxHp).toBeLessThan(lz.stats.maxHp / 1.5);
   });
 
   it('汤隆献计开头凌振入伙', () => {
