@@ -373,11 +373,12 @@ body.storytelling #dialog, body.storytelling #result { z-index: 7; }
 .title-nav button:disabled { opacity: 0.45; cursor: default; }
 .title-confirm { text-align: center; }
 .title-confirm p { margin: 0 0 8px; }
-.title-level-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 12px; }
-.title-level-label { min-width: 8em; text-align: right; }
-.title-level-value { min-width: 3em; font-size: 20px; color: var(--accent); }
-.title-level-row button { font: inherit; font-size: 20px; min-width: 44px; min-height: 44px; cursor: pointer; color: var(--ink); background: rgba(42, 34, 25, 0.9); border: 1px solid #5a4832; border-radius: 6px; }
-.title-level-row button:hover, .title-level-row button:focus-visible { border-color: var(--accent); background: #3a2e20; outline: none; }
+.title-level-row { margin: 0 0 14px; }
+.title-level-label { margin-bottom: 6px; }
+.title-level-ctl { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.title-level-value { min-width: 5.5em; font-size: 18px; color: var(--accent); }
+.title-level-ctl button { font: inherit; font-size: 16px; min-width: 44px; min-height: 40px; padding: 0 8px; cursor: pointer; color: var(--ink); background: rgba(42, 34, 25, 0.9); border: 1px solid #5a4832; border-radius: 6px; }
+.title-level-ctl button:hover, .title-level-ctl button:focus-visible { border-color: var(--accent); background: #3a2e20; outline: none; }
 .title-levels .title-nav { margin-top: 8px; }
 .title-save { color: var(--accent); white-space: pre-line; line-height: 1.6; margin-bottom: 16px !important; }
 .title-stages { display: flex; flex-direction: column; gap: 10px; min-height: 0; flex: 1 1 auto; }

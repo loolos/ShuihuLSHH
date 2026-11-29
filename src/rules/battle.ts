@@ -239,10 +239,12 @@ export interface StageInput {
   /** 酒店请客【新】（src/rules/feast.ts）：开场时在场的我方全员加这些增益 */
   feast?: Buff[];
   /**
-   * 等级调整【新】（负责人 2026-11-29，主菜单「等级调整」）：开场在按规则定好的等级上，我方好汉和友军、敌方（含援军）各加减几级，最低 1 级；
-   * 装备、药品不变。加上的级数记在 Unit.levelShift，结算存档时减回去（campaign.ts recordResult），免得一关关累加
+   * 等级调整【新】（负责人 2026-11-29，主菜单「等级调整」）：直接定我方、敌方的平均等级（不填 = 默认）。开场先按规则定好每个人的等级
+   * （存档、归队补级、入队等级、敌人兵将区间与保底），再算出默认平均等级和设定值差几级，整方每个人都加减这么多，最低 1 级；
+   * 我方 = 我方好汉和友军（平均按我方出战好汉算），敌方含开场就建好的援军、埋伏。装备、药品不变。
+   * 加上的级数记在 Unit.levelShift，结算存档时减回去（campaign.ts recordResult），免得一关关累加
    */
-  levelShift?: { player: number; enemy: number };
+  levelTarget?: { player?: number; enemy?: number };
   /** 仅战斗敌人：最终等级按实际参战好汉均级限制到兵种区间。 */
   enemyRanks?: Record<number, EnemyRank>;
   /** 本关单位体力倍率：ACT索引→倍率。 */
@@ -613,6 +615,16 @@ export class Battle {
     const mine = fighters.map((a) => { const kept = input.party?.get(a.type); return kept ? keptLevel(kept) : playerLevel(a); });
     const heroAverage = mine.length ? mine.reduce((sum,n)=>sum+n,0)/mine.length : 0;
     const floor = enemyFloor(mine);
+    // 主菜单等级调整（levelTarget）：我方默认平均 = 本场出战好汉的平均（与归队补级后的等级一致），敌方默认平均 = 全部敌人（含援军）的平均
+    const target = input.cuju || input.royale ? undefined : input.levelTarget;
+    const ours = mine.length ? mine : input.units.filter((a) => a.side === 'player' && this.data.classes[a.type]).map((a) => { const kept = input.party?.get(a.type); return kept ? keptLevel(kept) : playerLevel(a); });
+    const playerShift = target?.player !== undefined && ours.length ? Math.round(target.player - ours.reduce((x, y) => x + y, 0) / ours.length) : 0;
+    const enemyBase = (a: ActUnit) => {
+      const rank = input.enemyRanks?.[a.index];
+      return rank && heroAverage > 0 && ENEMY_LEVEL.floor ? relativeEnemyLevel(a.level, heroAverage, rank) : a.level > 1 ? Math.max(a.level, floor) : Math.max(1, a.level);
+    };
+    const foes = input.units.filter((a) => a.side === 'enemy' && this.data.classes[a.type]).map(enemyBase);
+    const foeShift = target?.enemy !== undefined && foes.length ? Math.round(target.enemy - foes.reduce((x, y) => x + y, 0) / foes.length) : 0;
     for (const a of input.units) {
       if (a.side === 'object') {
         if (a.type > 0 && a.type <= this.data.items.length) this.items.push({ x: a.x, y: a.y, item: a.type, hidden: (a.flags & 0xff) !== 0 });
@@ -640,9 +652,7 @@ export class Battle {
         ? relativeEnemyLevel(a.level, heroAverage, rank)
         : (kept ? keptLevel(kept) : undefined) ?? (a.side === 'enemy' && a.level > 1 ? Math.max(a.level, floor) : Math.max(1,a.level,join));
       const exp = kept && keptLevel(kept) > kept.level ? 0 : kept?.exp ?? 0;
-      // 我方和友军按「己方」调，敌方按「敌方」调；援军、埋伏一开始就建好了，一样算进去
-      const shift = input.cuju || input.royale ? 0 : a.side === 'enemy' ? input.levelShift?.enemy ?? 0 : input.levelShift?.player ?? 0;
-      const level = Math.max(1, baseLevel + shift);
+      const level = Math.max(1, baseLevel + (a.side === 'enemy' ? foeShift : playerShift));
       // ACT 读入（EXE 0x4032cc 起）：flags 低字节非 0 → 隐藏（0x20000）；模式 7 → 隐藏并改为 0；模式 6/9 → 埋伏（0x40000）
       let mode = a.flags >> 8;
       let hidden = (a.flags & 0xff) !== 0;
