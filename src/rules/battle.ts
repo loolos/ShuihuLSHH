@@ -1420,8 +1420,11 @@ export class Battle {
     }
   }
 
-  /** 整回合结束：比人数定归属 → 攒援军点数、来援军（或复活） → 守的人不够就叫攻的人回来。刷兵在我方 / 敌方回合开始时（ferrySpawn） */
-  private ferryTick() {
+  /**
+   * 比人数定归属（负责人 2026-11-28：两方回合结束都判）：我方（含友军）行动完、敌方回合开始前判一次，敌方行动完、下一回合开始时再判一次。
+   * 判完守的人不够就叫攻的人回来。
+   */
+  private ferryJudge() {
     const f = this.ferries!, st = this.ferry!;
     const before = st.owner.filter((o) => o === 'ours').length;
     f.zones.forEach((z, i) => {
@@ -1436,6 +1439,20 @@ export class Battle {
     const held = st.owner.filter((o) => o === 'ours').length;
     // 刚占齐全部渡口：下个敌方回合开始时都监身边加刷一队马军
     if (held === f.zones.length && before < held && f.allHeld?.length) st.allHeldDue = true;
+    // 守的人不够了：离渡口最近的攻的人回来补位
+    f.zones.forEach((z, i) => {
+      const side = st.owner[i];
+      const away = this.active().filter((u) => st.home[u.uid] === i && st.role[u.uid] === 'a' && this.ferrySide(u) === side).sort((a, b) => zoneDist(z, a) - zoneDist(z, b));
+      for (let k = this.ferryDefenders(i, side).length; k < f.hold && away.length; k++) st.role[away.shift()!.uid] = 'd';
+    });
+    this.ferryFlags();
+  }
+
+  /** 整回合结束（下一回合开始、我方回合之前）：再判一次归属 → 攒援军点数、来援军（或复活）。刷兵在我方 / 敌方回合开始时（ferrySpawn） */
+  private ferryTick() {
+    const f = this.ferries!, st = this.ferry!;
+    this.ferryJudge();
+    const held = st.owner.filter((o) => o === 'ours').length;
     st.points += held;
     while (st.wave < f.waves.length && st.points >= f.waves[st.wave].at) this.landWave(f.waves[st.wave++]);
     // 援军到齐后攒够点数复活一位倒下的好汉（一次一个）
@@ -1451,13 +1468,6 @@ export class Battle {
         this.emit({ type: 'hp', uid: fallen.uid, hp: fallen.hp, mp: fallen.mp, delta: 0 });
       }
     }
-    // 守的人不够了：离渡口最近的攻的人回来补位
-    f.zones.forEach((z, i) => {
-      const side = st.owner[i];
-      const away = this.active().filter((u) => st.home[u.uid] === i && st.role[u.uid] === 'a' && this.ferrySide(u) === side).sort((a, b) => zoneDist(z, a) - zoneDist(z, b));
-      for (let k = this.ferryDefenders(i, side).length; k < f.hold && away.length; k++) st.role[away.shift()!.uid] = 'd';
-    });
-    this.ferryFlags();
   }
 
   /**
@@ -1581,7 +1591,7 @@ export class Battle {
     }
     for (const side of ['ally', 'enemy'] as const) {
       this.startPhase(side);
-      if (this.ferry && side === 'enemy') this.ferrySpawn(side);
+      if (this.ferry && side === 'enemy') { this.ferryJudge(); this.ferrySpawn(side); }
       if (side === 'enemy') this.enemyPhaseTriggers();
       if (side === 'enemy' && this.ferries?.dispatch) this.ferryDispatch();
       if (this.status !== 'playing') return this.flush();

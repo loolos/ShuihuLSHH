@@ -46,6 +46,18 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('白龙庙夺
     expect(b.ferryTaskLabel(g)?.short).toBe('守');
   });
 
+  it('我方回合一结束就判归属：占下的渡口敌方回合开始不刷官兵', () => {
+    const b = make();
+    seize(b, 0, heroes(b).slice(0, 3));
+    const garrison = new Set(b.active().filter((u) => u.side === 'enemy').map((u) => u.uid));
+    for (const u of b.active().filter((x) => x.side === 'player')) if (b.canAct(u)) b.defend(u);
+    const ev = b.endPlayerPhase();
+    expect(ev.some((e) => e.type === 'ferry' && e.zone === 0 && e.owner === 'ours')).toBe(true);
+    const pool = new Set(b.ferries!.pools.enemy[0]);
+    const spawned = b.units.filter((u) => !garrison.has(u.uid) && pool.has(u.uid) && u.present);
+    expect(spawned).toHaveLength(0);
+  });
+
   it('回合末我方人多就夺下渡口：攒点、刷梁山喽啰，攒够了庙旁来援军', () => {
     const b2 = make();
     seize(b2, 0, heroes(b2).slice(0, 3));
