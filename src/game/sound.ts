@@ -66,7 +66,7 @@ class SoundSystem {
     this.master.connect(ctx.destination);
     // 被系统打断（iOS 'interrupted'）或挂起时，页面在前台就马上试着接回来；不行就等下一次点击
     ctx.onstatechange = () => {
-      if (this.ctx === ctx && document.visibilityState === 'visible') setTimeout(() => this.ctx === ctx && this.guard.check(ctx), 300);
+      if (this.ctx === ctx && this.level && document.visibilityState === 'visible') setTimeout(() => this.ctx === ctx && this.level && this.guard.check(ctx), 300);
     };
     // iOS 上音乐的音量要靠 Web Audio 调（见 music.ts 文件头）；只接第一个上下文
     music.attach(ctx);
@@ -74,6 +74,9 @@ class SoundSystem {
   }
   /** 浏览器要求在用户操作里启动音频：每次点击 / 按键都调用，顺便把被打断的上下文接回来 */
   unlock() {
+    // 「♪关」时完全不碰音频：不建、不 resume AudioContext。手机上一个 running 的上下文就会占住音频会话，
+    // 把耳机里别的 App 放的音乐停掉（负责人 2026-11-29 反映）。要预载的音效先记着，开声音时再载
+    if (!this.level) return;
     if (!this.ctx || this.ctx.state === 'closed') {
       if (!this.create()) return;
     }
@@ -83,10 +86,10 @@ class SoundSystem {
   /** 页面回到前台（切回浏览器、解锁屏幕）：iOS 上这时上下文常常 running 却不出声，踢一下（suspend + resume） */
   wake() {
     const ctx = this.ctx;
-    if (!ctx) return;
+    if (!ctx || !this.level) return;
     // 稍等一下再踢，太早 iOS 会出杂音（Phaser 的做法）
     setTimeout(() => {
-      if (this.ctx !== ctx) return;
+      if (this.ctx !== ctx || !this.level) return;
       if (this.guard.check(ctx, true) === 'closed') this.create();
     }, 100);
   }
@@ -99,6 +102,8 @@ class SoundSystem {
       /* 忽略 */
     }
     if (this.master) this.master.gain.value = GAIN[this.level];
+    // 切到「关」：挂起上下文，交还音频会话（别的 App 的音乐可以接着放）；切回来时 cycle() 里的 unlock() 再 resume
+    if (!this.level && this.ctx && this.ctx.state !== 'closed') void this.ctx.suspend().catch(() => {});
     // 背景音乐跟着同一个档位走（负责人 2026-11-13）
     music.setLevel(this.level);
     this.onChange(this.level);
