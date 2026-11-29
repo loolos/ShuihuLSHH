@@ -1,0 +1,287 @@
+{
+ "name": "寨主",
+ "_说明": "大头目档的绿林头领（寨主，不具名的山寨头目）：红布包头、络腮胡，敞怀黑短褂，肩披虎皮（黄底黑纹），宽红腰带，皮护腕，开山大斧。动作借 Mixamo 战斧包（AXE_，见 README）",
+ "body": "male",
+ "height": 1.86,
+ "outfit": [
+  "outfits/male-base.json"
+ ],
+ "remove": [
+  "中衣",
+  "发髻"
+ ],
+ "extraAnims": [
+  "mixamo/mixamo-axe.glb"
+ ],
+ "colors": {
+  "skin": [
+   188,
+   136,
+   92
+  ],
+  "头巾": [
+   170,
+   36,
+   30
+  ],
+  "短褂": {
+   "color": [
+    40,
+    36,
+    34
+   ],
+   "colors": [
+    [
+     150,
+     40,
+     30
+    ],
+    [
+     150,
+     40,
+     30
+    ],
+    [
+     150,
+     40,
+     30
+    ]
+   ]
+  },
+  "腰带": [
+   170,
+   36,
+   30
+  ],
+  "腰带结": [
+   170,
+   36,
+   30
+  ],
+  "腰带垂": [
+   170,
+   36,
+   30
+  ],
+  "宽裤": [
+   70,
+   60,
+   50
+  ],
+  "裹腿": {
+   "color": [
+    110,
+    80,
+    50
+   ],
+   "colors": [
+    [
+     70,
+     50,
+     32
+    ]
+   ]
+  },
+  "鞋": [
+   30,
+   26,
+   24
+  ],
+  "头发": [
+   160,
+   34,
+   28
+  ]
+ },
+ "add": {
+  "layers": [
+   {
+    "name": "虎皮",
+    "bones": [
+     "clavicle_.*",
+     "upperarm_l",
+     "spine_03"
+    ],
+    "when": "z > 1.36 and x > -0.05 and ax < 0.34",
+    "offset": 0.05,
+    "thickness": 0.012,
+    "color": [
+     206,
+     150,
+     60
+    ],
+    "colors": [
+     {
+      "when": "int(x * 30 + z * 20) % 3 == 0",
+      "color": [
+       40,
+       30,
+       24
+      ]
+     }
+    ]
+   },
+   {
+    "name": "护腕",
+    "bones": [
+     "lowerarm_.*"
+    ],
+    "when": "0.30 < ax < 0.52",
+    "offset": 0.02,
+    "thickness": 0.01,
+    "color": [
+     96,
+     62,
+     38
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "name": "胡须",
+    "bones": [
+     "Head"
+    ],
+    "when": "y < -0.02 and z < 1.63",
+    "color": [
+     26,
+     20,
+     18
+    ],
+    "inflate": 0.012
+   }
+  ],
+  "props": [
+   {
+    "name": "斧柄",
+    "bone": "hand_r",
+    "shape": "cylinder",
+    "radius": 0.02,
+    "depth": 0.9,
+    "at": [
+     -0.8,
+     -0.28,
+     1.43
+    ],
+    "rot": [
+     90,
+     0,
+     0
+    ],
+    "color": [
+     96,
+     62,
+     36
+    ]
+   },
+   {
+    "name": "斧箍",
+    "bone": "hand_r",
+    "shape": "cylinder",
+    "radius": 0.026,
+    "depth": 0.04,
+    "at": [
+     -0.8,
+     -0.56,
+     1.43
+    ],
+    "rot": [
+     90,
+     0,
+     0
+    ],
+    "color": [
+     200,
+     160,
+     64
+    ]
+   },
+   {
+    "name": "斧刃",
+    "bone": "hand_r",
+    "shape": "box",
+    "at": [
+     -0.8,
+     -0.6,
+     1.56
+    ],
+    "scale": [
+     0.022,
+     0.26,
+     0.28
+    ],
+    "color": [
+     190,
+     192,
+     202
+    ]
+   },
+   {
+    "name": "斧背",
+    "bone": "hand_r",
+    "shape": "box",
+    "at": [
+     -0.8,
+     -0.62,
+     1.39
+    ],
+    "scale": [
+     0.04,
+     0.08,
+     0.09
+    ],
+    "color": [
+     110,
+     112,
+     124
+    ]
+   },
+   {
+    "name": "斧顶",
+    "bone": "hand_r",
+    "shape": "sphere",
+    "radius": 0.025,
+    "at": [
+     -0.8,
+     -0.74,
+     1.43
+    ],
+    "color": [
+     200,
+     160,
+     64
+    ]
+   }
+  ]
+ },
+ "out": "packs/mainline/sprites/zhaizhu",
+ "frames": 8,
+ "actions": {
+  "idle": "AXE_standing_idle",
+  "walk": "AXE_standing_walk_forward",
+  "hit": {
+   "from": "AXE_standing_react_large_gut",
+   "ms": 110
+  },
+  "defend": "AXE_standing_block_idle",
+  "strike": {
+   "from": "AXE_standing_melee_attack_downward",
+   "ms": 100
+  },
+  "spin": {
+   "from": "AXE_standing_melee_attack_360_high",
+   "frames": 10,
+   "ms": 90
+  },
+  "battlecry": {
+   "from": "AXE_standing_taunt_battlecry",
+   "ms": 110
+  }
+ },
+ "render": {
+  "toonRange": [
+   0.75,
+   1.15
+  ]
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "frame": [
+  160,
+  160
+ ],
+ "anchor": [
+  80,
+  120
+ ],
+ "ppm": 50.0,
+ "actions": {
+  "idle": {
+   "source": "GS_great_sword_idle",
+   "front": {
+    "file": "idle-front.png",
+    "frames": 8,
+    "ms": 250
+   },
+   "back": {
+    "file": "idle-back.png",
+    "frames": 8,
+    "ms": 250
+   }
+  },
+  "walk": {
+   "source": "Walk_Loop",
+   "front": {
+    "file": "walk-front.png",
+    "frames": 8,
+    "ms": 167
+   },
+   "back": {
+    "file": "walk-back.png",
+    "frames": 8,
+    "ms": 167
+   }
+  },
+  "hit": {
+   "source": "GS_great_sword_impact",
+   "front": {
+    "file": "hit-front.png",
+    "frames": 8,
+    "ms": 80
+   },
+   "back": {
+    "file": "hit-back.png",
+    "frames": 8,
+    "ms": 80
+   }
+  },
+  "defend": {
+   "source": "GS_great_sword_blocking",
+   "front": {
+    "file": "defend-front.png",
+    "frames": 8,
+    "ms": 63
+   },
+   "back": {
+    "file": "defend-back.png",
+    "frames": 8,
+    "ms": 63
+   }
+  },
+  "slash": {
+   "source": "GS_great_sword_slash",
+   "front": {
+    "file": "slash-front.png",
+    "frames": 8,
+    "ms": 70
+   },
+   "back": {
+    "file": "slash-back.png",
+    "frames": 8,
+    "ms": 70
+   }
+  },
+  "spin": {
+   "source": "GS_great_sword_high_spin_attack",
+   "front": {
+    "file": "spin-front.png",
+    "frames": 8,
+    "ms": 70
+   },
+   "back": {
+    "file": "spin-back.png",
+    "frames": 8,
+    "ms": 70
+   }
+  },
+  "jump-slash": {
+   "source": "GS_great_sword_jump_attack",
+   "front": {
+    "file": "jump-slash-front.png",
+    "frames": 8,
+    "ms": 70
+   },
+   "back": {
+    "file": "jump-slash-back.png",
+    "frames": 8,
+    "ms": 70
+   }
+  },
+  "power-up": {
+   "source": "GS_great_sword_power_up",
+   "front": {
+    "file": "power-up-front.png",
+    "frames": 8,
+    "ms": 110
+   },
+   "back": {
+    "file": "power-up-back.png",
+    "frames": 8,
+    "ms": 110
+   }
+  }
+ }
+}
