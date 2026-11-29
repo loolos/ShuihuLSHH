@@ -72,7 +72,7 @@
    "id": "ruanxiaoer",
    "class": 7,
    "side": "player",
-   "x": 12,
+   "x": 11,
    "y": 22,
    "level": 30,
    "facing": 0,
@@ -111,7 +111,7 @@
    "id": "ruanxiaowu",
    "class": 8,
    "side": "ally",
-   "x": 17,
+   "x": 16,
    "y": 22,
    "level": 30,
    "facing": 0,
@@ -411,7 +411,7 @@
    "id": "gD0",
    "class": 33,
    "side": "enemy",
-   "x": 26,
+   "x": 24,
    "y": 11,
    "level": 30,
    "facing": 2,
@@ -423,7 +423,7 @@
    "id": "gD1",
    "class": 33,
    "side": "enemy",
-   "x": 27,
+   "x": 25,
    "y": 11,
    "level": 30,
    "facing": 2,
@@ -435,7 +435,7 @@
    "id": "gD2",
    "class": 33,
    "side": "enemy",
-   "x": 28,
+   "x": 26,
    "y": 11,
    "level": 30,
    "facing": 2,
@@ -447,7 +447,7 @@
    "id": "gD3",
    "class": 33,
    "side": "enemy",
-   "x": 29,
+   "x": 27,
    "y": 11,
    "level": 30,
    "facing": 2,
@@ -459,7 +459,7 @@
    "id": "gD4",
    "class": 34,
    "side": "enemy",
-   "x": 27,
+   "x": 25,
    "y": 9,
    "level": 30,
    "facing": 2,
@@ -471,7 +471,7 @@
    "id": "gD5",
    "class": 34,
    "side": "enemy",
-   "x": 28,
+   "x": 26,
    "y": 9,
    "level": 30,
    "facing": 2,
@@ -660,6 +660,182 @@
    "name": "官军弓手",
    "levelOffset": -1,
    "hidden": true
+  },
+  {
+   "id": "rC0",
+   "class": 43,
+   "side": "enemy",
+   "x": 23,
+   "y": 2,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": -1,
+   "hidden": true
+  },
+  {
+   "id": "rC1",
+   "class": 43,
+   "side": "enemy",
+   "x": 28,
+   "y": 2,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": -1,
+   "hidden": true
+  },
+  {
+   "id": "rC2",
+   "class": 33,
+   "side": "enemy",
+   "x": 24,
+   "y": 3,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": -1,
+   "hidden": true
+  },
+  {
+   "id": "rC3",
+   "class": 33,
+   "side": "enemy",
+   "x": 25,
+   "y": 3,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": -1,
+   "hidden": true
+  },
+  {
+   "id": "rC4",
+   "class": 33,
+   "side": "enemy",
+   "x": 26,
+   "y": 3,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": -1,
+   "hidden": true
+  },
+  {
+   "id": "rC5",
+   "class": 33,
+   "side": "enemy",
+   "x": 27,
+   "y": 3,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": -1,
+   "hidden": true
+  },
+  {
+   "id": "rC6",
+   "class": 34,
+   "side": "enemy",
+   "x": 25,
+   "y": 1,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "官军弓手",
+   "levelOffset": -1,
+   "hidden": true
+  },
+  {
+   "id": "rC7",
+   "class": 34,
+   "side": "enemy",
+   "x": 26,
+   "y": 1,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "官军弓手",
+   "levelOffset": -1,
+   "hidden": true
+  },
+  {
+   "id": "gE0",
+   "class": 33,
+   "side": "enemy",
+   "x": 23,
+   "y": 16,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "拦堤官军",
+   "levelOffset": -1
+  },
+  {
+   "id": "gE1",
+   "class": 33,
+   "side": "enemy",
+   "x": 24,
+   "y": 16,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "拦堤官军",
+   "levelOffset": -1
+  },
+  {
+   "id": "gE2",
+   "class": 33,
+   "side": "enemy",
+   "x": 25,
+   "y": 16,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "拦堤官军",
+   "levelOffset": -1
+  },
+  {
+   "id": "gE3",
+   "class": 33,
+   "side": "enemy",
+   "x": 26,
+   "y": 16,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "拦堤官军",
+   "levelOffset": -1
+  },
+  {
+   "id": "gE4",
+   "class": 34,
+   "side": "enemy",
+   "x": 23,
+   "y": 14,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "官军弓手",
+   "levelOffset": -1
+  },
+  {
+   "id": "gE5",
+   "class": 34,
+   "side": "enemy",
+   "x": 24,
+   "y": 14,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "官军弓手",
+   "levelOffset": -1
   }
  ],
  "script": [
@@ -858,6 +1034,50 @@
     [
      "appear",
      "rA6"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 5,
+    "enemyPhase": true
+   },
+   "do": [
+    [
+     "narrate",
+     "呼延灼又差一队马步军从沙堤上压过来。"
+    ],
+    [
+     "appear",
+     "rC0"
+    ],
+    [
+     "appear",
+     "rC1"
+    ],
+    [
+     "appear",
+     "rC2"
+    ],
+    [
+     "appear",
+     "rC3"
+    ],
+    [
+     "appear",
+     "rC4"
+    ],
+    [
+     "appear",
+     "rC5"
+    ],
+    [
+     "appear",
+     "rC6"
+    ],
+    [
+     "appear",
+     "rC7"
     ]
    ]
   },
