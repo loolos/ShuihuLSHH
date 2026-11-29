@@ -229,7 +229,8 @@ function startGame(assets: Assets) {
     // 主线插关 / 续篇：按它关联的原版关卡配主线人物，再把插关排在最前
     if (value.startsWith('itown:')) {
       const ref = value.slice(6), e = inserts.find(x=>x.ref===ref);
-      if (e?.townAfter) return { ...c, ...(fresh(c) ? { gold: presetGold(ref, true) } : {}), inserts: replayInsertProgress(c, inserts, insertAfter(ref) ?? ''), finished: undefined, town: undefined, insert: undefined, insertPreset: undefined, insertTown: { pack: ref.split('/')[0], next: insertAfter(ref) ?? '', town: e.townAfter, seen: false } };
+      // 存档里的人不带进续篇城镇（城镇按下一战的入场等级配人，prepareInsertTown），只留银子
+      if (e?.townAfter) return { ...(fresh(c) ? { ...c, gold: presetGold(ref, true) } : { ...newCampaign(c.stage), gold: c.gold, tales: c.tales }), inserts: replayInsertProgress(c, inserts, insertAfter(ref) ?? ''), finished: undefined, town: undefined, insert: undefined, insertPreset: undefined, insertTown: { pack: ref.split('/')[0], next: insertAfter(ref) ?? '', town: e.townAfter, seen: false } };
     }
     if (value.startsWith('ins:')) {
       const e = inserts.find((x) => x.ref === value.slice(4));
@@ -237,7 +238,9 @@ function startGame(assets: Assets) {
       const s = anchor && stages.find((x) => x.mapName.toLowerCase() === anchor.toLowerCase());
       if (e && s) {
         const done = replayInsertProgress(c, inserts, e.ref);
-        return { ...(!fresh(c) ? { ...c, stage: s.index, town: undefined, insertTown: undefined } : { ...insertJumpLevels(assets.data, jumpTo(assets.files, assets.data, stages, s.index, c, { insertGold }), e.ref), gold: presetGold(e.ref, false) }), insert: e.ref, insertPreset: fresh(c) ? e.ref : undefined, inserts: done, finished: undefined };
+        // 有没有存档都按预设配等级（insertPreset），存档只沿用装备和银子（inheritAssets）
+        const preset = { ...insertJumpLevels(assets.data, jumpTo(assets.files, assets.data, stages, s.index, c, { insertGold }), e.ref), gold: presetGold(e.ref, false) };
+        return { ...inheritAssets(c, preset), insert: e.ref, insertPreset: e.ref, inserts: done, finished: undefined };
       }
     }
     const t = /^town:/.test(value) ? towns.get(Number(value.slice(5))) : undefined;

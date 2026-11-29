@@ -179,13 +179,15 @@ export function parseCampaign(text: string | null): CampaignState | null {
   }
 }
 
-/** 选关可调整等级，但已有资产优先；无记录才采用试玩初始化。 */
+/** 选关：等级和人物名单一律按预设（recommended），存档里只沿用名单上的人的装备和银子；没有存档时就是预设。 */
 export function inheritAssets(previous: CampaignState, recommended: CampaignState): CampaignState {
   if (!previous.members.length && !Object.keys(previous.companions ?? {}).length) return recommended;
-  const members = new Map(previous.members.map(m=>[m.classId,m]));
-  for (const m of recommended.members) {
-    const kept = members.get(m.classId);
-    members.set(m.classId, kept ? { ...m, slots: [...kept.slots], forge: kept.forge ? [...kept.forge] : undefined, itemKeys: kept.itemKeys } : m);
-  }
-  return { ...previous, ...recommended, members: [...members.values()], gold: previous.gold, companions: previous.companions, insertTown: undefined };
+  // 选关 = 按那一关的预设重开：人物名单、等级、出场名单（active）都取预设，存档里不在名单上的人、包人物（companions）、
+  // 请客增益都不带过去，免得上一轮的人马影响这一关（负责人 2026-11-29）；只沿用名单上的人的装备和银子
+  const kept = new Map(previous.members.map((m) => [m.classId, m]));
+  const members = recommended.members.map((m) => {
+    const k = kept.get(m.classId);
+    return k ? { ...m, slots: [...k.slots], forge: k.forge ? [...k.forge] : undefined, itemKeys: k.itemKeys } : m;
+  });
+  return { ...recommended, members, gold: previous.gold, inserts: previous.inserts, tales: previous.tales };
 }

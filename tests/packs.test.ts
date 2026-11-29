@@ -1823,6 +1823,18 @@ describe.skipIf(!has)('孟州续篇：存档、援军与结算', () => {
    expect(jumped.gold).toBe(19);expect(jumped.members[0].slots).toEqual(previous.members[0].slots);expect(jumped.members[0].forge).toEqual(previous.members[0].forge);expect(jumped.members[0].level).toBe(29);
  });
 
+ it('跳关不带上一轮的人马：名单外的人、出场名单、包人物、请客增益都按预设（负责人 2026-11-29）',()=> {
+   const previous:CampaignState={version:1,stage:75,gold:500,active:[0,11,16],
+     members:[{classId:0,level:50,exp:3,slots:[1,2,3,4]},{classId:11,level:45,exp:0,slots:[0,0,0,0]},{classId:16,level:45,exp:0,slots:[0,0,0,0]}],
+     companions:{'mainline/liying':{level:41,exp:0,slots:[0,0,0,0]}},feast:{stages:['x'],drink:1,buffs:[]},tales:['t1']};
+   const preset:CampaignState={version:1,stage:37,gold:900,members:[{classId:0,level:19,exp:0,slots:[5,6,7,8]},{classId:3,level:18,exp:0,slots:[0,0,0,0]}]};
+   const jumped=inheritAssets(previous,preset);
+   expect(jumped.members.map(m=>[m.classId,m.level,m.exp])).toEqual([[0,19,0],[3,18,0]]);
+   expect(jumped.members[0].slots).toEqual([1,2,3,4]);
+   expect(jumped.active).toBeUndefined();expect(jumped.companions).toBeUndefined();expect(jumped.feast).toBeUndefined();
+   expect(jumped.gold).toBe(500);expect(jumped.tales).toEqual(['t1']);
+ });
+
 describe.skipIf(!has)('三打祝家庄：扑天雕李应', () => {
   const files = has ? new NodeFiles(DATA) : (null as unknown as NodeFiles);
   const tr = has ? buildT2S(files) : (s: string) => s;
