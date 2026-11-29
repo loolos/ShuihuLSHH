@@ -766,7 +766,8 @@ function startGame(assets: Assets) {
   if (asked && isPackValue(asked)) return enter(asked);
   // asked 以 ins: 开头时 campaign 已经排好了插关
   if (asked) return begin(campaign);
-  void music.play(['title', 'liangshan']);
+  // 标题画面：上梁山 → 城镇主题，都是纯民乐（负责人 2026-11-29 嫌 title.mp3 芯片音乐电子感太强，不再用）
+  void music.play(['liangshan', 'town']);
   title.show(titleOptions(null));
 
   /** 标题画面的选项；current = 选关列表里要高亮的那一项（游戏里 = 正在玩的，标题画面 = 存档所在的） */
