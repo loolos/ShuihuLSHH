@@ -320,9 +320,10 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第二十二
     for (const u of b.units) if (u.side !== 'enemy' && u.present && route.has(`${u.x},${u.y}`)) throw new Error(`${u.name} 站在车路上`);
   });
 
-  it('白龙庙主线版：外传的 26 名可控好汉加李俊共 27 人；武龙开场就在庙旁；新做的穆弘等人用主线职业', () => {
+  it('白龙庙主线版：可控好汉 18 人（开场 8 人 + 各拨领头的，其余改友军，负责人 2026-11-29）；武龙开场就在庙旁；新做的穆弘等人用主线职业', () => {
     const { get, s } = open('bailongmiao');
-    expect(s.units.filter((u) => u.side === 'player')).toHaveLength(27);
+    expect(s.units.filter((u) => u.side === 'player')).toHaveLength(18);
+    for (const id of ['baisheng', 'duqian', 'songwan', 'wangying', 'zhuwu', 'chenda', 'yangchun', 'yangzhi', 'qinming']) expect(get(id).side, id).toBe('ally');
     expect(get('lijun').side).toBe('player');
     expect(get('zhangshun').side).toBe('ally');
     expect(get('wulong').present).toBe(true);
