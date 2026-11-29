@@ -128,7 +128,7 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第二十二
     // 撤退方向（第 4–9 回合南街）的援兵各队翻倍，右下街口的第 2、3 回合不加
     expect(s.units.filter((u) => u.side === 'enemy' && u.id.endsWith('b')).map((u) => u.id.split('_')[0])).not.toContain('x2');
     // 开场和各回合登场的 76 人，另有 5 个街口各 3 组（每组 4 人）轮着刷出来抢囚车
-    expect(s.units.filter((u) => u.side === 'enemy' && !/^r[a-z]\d_\d$/.test(u.id))).toHaveLength(98); // 76 人 + 开场 4 个江州都头、6 个骑兵，第 3、6 回合车前各 6 个拦路骑兵（负责人 2026-11-28）
+    expect(s.units.filter((u) => u.side === 'enemy' && !/^r[a-z]\d_\d$/.test(u.id))).toHaveLength(99); // 76 人 + 开场 4 个江州都头、6 个骑兵，第 3、6 回合车前各 6 个拦路骑兵（负责人 2026-11-28），第 9 回合加 1 个兵马都监（2026-11-29）
     expect(s.units.filter((u) => /^r[a-z]\d_\d$/.test(u.id))).toHaveLength(70); // 5 个街口各 3 组 × 4 人 + 车后 5 组 × 2 人
     expect(get('wulong').present).toBe(true);
     expect(get('chaogai').present).toBe(true);

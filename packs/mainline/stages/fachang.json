@@ -645,20 +645,20 @@
     },
     {
       "id": "g12",
-      "class": 34,
+      "class": "gongshou",
       "side": "enemy",
       "x": 37,
       "y": 15,
-      "level": 23,
+      "level": 24,
       "levelOffset": 2
     },
     {
       "id": "g13",
-      "class": 34,
+      "class": "gongshou",
       "side": "enemy",
       "x": 47,
       "y": 15,
-      "level": 23,
+      "level": 24,
       "levelOffset": 2
     },
     {
@@ -778,12 +778,12 @@
     },
     {
       "id": "qf2",
-      "class": 43, "enemyRank": "troop",
+      "class": "qibing-chief",
       "side": "enemy",
       "x": 41,
       "y": 23,
       "facing": 0,
-      "level": 24,
+      "level": 26,
       "hidden": true,
       "levelOffset": 2
     },
@@ -844,12 +844,12 @@
     },
     {
       "id": "qg2",
-      "class": 43, "enemyRank": "troop",
+      "class": "qibing-chief",
       "side": "enemy",
       "x": 41,
       "y": 30,
       "facing": 0,
-      "level": 24,
+      "level": 26,
       "hidden": true,
       "levelOffset": 2
     },
@@ -1558,6 +1558,17 @@
       "level": 23,
       "hidden": true,
       "name": "官吏",
+      "levelOffset": 2
+    },
+    {
+      "id": "x9_c",
+      "class": "guanbing-chief",
+      "side": "enemy",
+      "x": 35,
+      "y": 48,
+      "facing": 2,
+      "level": 26,
+      "hidden": true,
       "levelOffset": 2
     },
     {
@@ -4074,6 +4085,10 @@
         [
           "appear",
           "x9_2b"
+        ],
+        [
+          "appear",
+          "x9_c"
         ],
         [
           "respawn",
