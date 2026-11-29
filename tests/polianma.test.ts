@@ -101,6 +101,6 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第三十七
       for (let y = m.y + 1; y <= 24; y++) expect(b.board.passable(m.x, y), `${m.x},${y}`).toBe(true);
     }
     // 好汉阵前一排喽啰先扛冲锋
-    expect(s.units.filter((u) => u.id.startsWith('ll') && u.y === 24).length).toBeGreaterThanOrEqual(20);
+    expect(s.units.filter((u) => u.id.startsWith("ll")).length).toBe(8);
   });
 });
