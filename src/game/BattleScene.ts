@@ -19,7 +19,7 @@ import { multiTouch, releaseStalePointers } from './touch.ts';
 import { coarseMask, OccluderIndex, type CoarseMask } from './occlusion.ts';
 import { dirIndex, FIXED_FX, FX_BLAZE, FX_COUNTER, FX_DEFEND, HIT_FX, type HitFxPreset, fxChain, fxGroups, fxSpots, skillFx } from './effects.ts';
 import { MISS_FLOAT, damageFloat, recoveryFloats } from './float-text.ts';
-import { batchFamily, batchLength } from './event-batch.ts';
+import { batchFamily, batchLength, walkBatch } from './event-batch.ts';
 import { applyTint, isStageTint, type StageTint } from './tint.ts';
 import { actionMs, castPlayMs, castPlaybackRate, castSegmentMs } from './cast-timing.ts';
 import { ACTION, HEAD_STD, ACTION_FRAME_MS, animFor, EFFECT_FRAME_MS, effectAnim, blazeAnim, classHead, idleAction, PACK_IDLE, textureFor } from './sprites.ts';
@@ -171,6 +171,8 @@ export class BattleScene extends Phaser.Scene {
   private fast = false;
   /** 一批人同时播放（playBatch）中：各自的 play 不再单独移镜头 */
   private batching = false;
+  /** 一批人一起走时只响一声脚步（playWalks 自己放） */
+  private quietWalk = false;
   /** 蹴鞠关的球（画面）；不是蹴鞠关为 null */
   private cujuView: CujuView | null = null;
   private lastTap = 0;
@@ -1527,6 +1529,15 @@ export class BattleScene extends Phaser.Scene {
         }
         // 几个人连着的状态变化（收手、归顺、绑缚、增减益、群体回复、一起倒下、剧本里一起走位 / 一起倒地……）同时播放【新】
         //（负责人 2026-11-20：一个个挨着显示太拖沓）
+        // 敌方 / 友军回合里连着好几个人只是走路：一起走，出手仍一个个放【新】（负责人 2026-11-29）
+        if (!this.fast && !this.ui.skipping) {
+          const w = walkBatch(events, i, (cells) => this.fitsView(cells));
+          if (w) {
+            await this.playWalks(w.walks, w.after);
+            i += w.n - 1;
+            continue;
+          }
+        }
         if (!this.fast && !this.ui.skipping) {
           const n = batchLength(events, i);
           if (n > 1) {
@@ -1609,6 +1620,31 @@ export class BattleScene extends Phaser.Scene {
       await Promise.all(group.map((e) => this.play(e)));
     } finally {
       this.batching = false;
+    }
+  }
+
+  /** 这些格子能不能同在一个画面里（留一点边） */
+  private fitsView(cells: Cell[]) {
+    const v = this.cameras.main.worldView;
+    const ps = cells.map((c) => cellToWorld(c.x, c.y));
+    const xs = ps.map((p) => p.x), ys = ps.map((p) => p.y);
+    return Math.max(...xs) - Math.min(...xs) <= v.width * 0.8 && Math.max(...ys) - Math.min(...ys) <= v.height * 0.7;
+  }
+
+  /** 一批 AI 走位同时播放（见 walkBatch）：镜头移到这批人中间一次，大家一起走，走完再一起放各自紧跟的状态变化 */
+  private async playWalks(walks: BattleEvent[], after: BattleEvent[]) {
+    const cells = walks.flatMap((e) => (e.type === 'move' ? [e.path[0], e.path[e.path.length - 1]] : []));
+    const xs = cells.map((c) => c.x), ys = cells.map((c) => c.y);
+    await this.focus(Math.round((Math.min(...xs) + Math.max(...xs)) / 2), Math.round((Math.min(...ys) + Math.max(...ys)) / 2));
+    sound.sfx('m09'); // 开始移动：一批只响一声
+    this.batching = true;
+    this.quietWalk = true;
+    try {
+      await Promise.all(walks.map((e) => this.play(e)));
+      if (after.length) await Promise.all(after.map((e) => this.play(e)));
+    } finally {
+      this.batching = false;
+      this.quietWalk = false;
     }
   }
 
@@ -2000,7 +2036,7 @@ export class BattleScene extends Phaser.Scene {
         const u = b.unit(e.uid)!;
         const v = this.vs(u);
         if (e.path.length > 1) {
-          sound.sfx('m09'); // 开始移动（EXE 0x405f20）
+          if (!this.quietWalk) sound.sfx('m09'); // 开始移动（EXE 0x405f20）
           await this.walkPath(u, e.path);
         }
         const last = e.path[e.path.length - 1];
