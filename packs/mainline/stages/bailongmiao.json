@@ -5233,6 +5233,30 @@
       "level": 30,
       "ai": 0,
       "hidden": true
+    },
+    {
+      "id": "bodyguard-0",
+      "class": "guanbing-chief",
+      "name": "都监保镖步军统领",
+      "side": "enemy",
+      "x": 30,
+      "y": 16,
+      "facing": 2,
+      "level": 32,
+      "levelOffset": 2,
+      "ai": 3
+    },
+    {
+      "id": "bodyguard-1",
+      "class": "qibing-chief",
+      "name": "都监保镖马军统制",
+      "side": "enemy",
+      "x": 32,
+      "y": 16,
+      "facing": 2,
+      "level": 32,
+      "levelOffset": 2,
+      "ai": 3
     }
   ],
   "script": [
