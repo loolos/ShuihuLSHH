@@ -50,6 +50,8 @@ export interface FerryState {
   allHeldDue?: boolean;
   /** 刚被我方夺下、这回合要多派人去夺的渡口 */
   fresh?: number[];
+  /** 上一次好汉援军（或复活的援军好汉）登场的渡口 */
+  lastLand?: number;
   /** 都监派去夺渡口的人（重新刷出来时任务清掉） */
   sent?: Record<number, true>;
   /** 守（d）还是攻（a） */

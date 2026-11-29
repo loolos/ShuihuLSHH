@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { Battle } from '../src/rules/battle.ts';
 import { compileStage } from '../src/packs/build.ts';
 import { planAi, takeFerry } from '../src/rules/ai.ts';
-import { inZone } from '../src/rules/ferry.ts';
+import { inZone, zoneDist } from '../src/rules/ferry.ts';
 import { attackRange } from '../src/rules/unit.ts';
 import { loadPackFromDisk } from '../tools/sim-pack.ts';
 import { DATA, NodeFiles } from '../tools/sim-lib.ts';
@@ -98,6 +98,26 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('白龙庙夺
     expect(byId(b2, 'yanshun').present).toBe(true);
     expect(byId(b2, 'huangxin').present).toBe(true);
     expect(b2.ferryInfo()!.next!.at).toBe(b2.ferry!.points >= 9 ? 14 : 9);
+  });
+
+  it('好汉援军只在我方渡口登场，没有就等；有几处时换一处', () => {
+    const b = make();
+    const tick = tickOf(b);
+    b.ferry!.points = 2;
+    tick();
+    expect(byId(b, 'ruanxiaoer').present).toBe(false);
+    seize(b, 1, heroes(b).slice(0, 3));
+    tick();
+    const r = byId(b, 'ruanxiaoer');
+    expect(r.present).toBe(true);
+    expect(zoneDist(b.ferries!.zones[1], r)).toBeLessThanOrEqual(3);
+    // 两处在手：清风山那拨换另一处（庙前渡）
+    seize(b, 0, heroes(b).slice(3, 6));
+    b.ferry!.points = 4;
+    tick();
+    const y = byId(b, 'yanshun');
+    expect(y.present).toBe(true);
+    expect(zoneDist(b.ferries!.zones[0], y)).toBeLessThanOrEqual(3);
   });
 
   it('守满 3 人后新刷的兵去进攻；人数一样多不换主人', () => {
