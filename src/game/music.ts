@@ -95,6 +95,20 @@ function volumeWritable(): boolean {
   }
 }
 
+/**
+ * 音频会话类型（Safari 16.4+ 的 navigator.audioSession，别的浏览器没有就不管）【新】。
+ * 背景音乐不出声时设成 'ambient'：音效和别的 App 的音乐混着放，不会把耳机里的音乐停掉（负责人 2026-11-29）；
+ * 要放背景音乐时恢复 'auto'（跟以前一样，由系统决定）。
+ */
+export function syncAudioSession(musicAudible: boolean) {
+  try {
+    const s = (navigator as unknown as { audioSession?: { type: string } }).audioSession;
+    if (s) s.type = musicAudible ? 'auto' : 'ambient';
+  } catch {
+    /* 不支持就算了 */
+  }
+}
+
 class Deck {
   el = new Audio();
   level = 0;
@@ -170,6 +184,7 @@ class MusicPlayer {
       /* 隐私模式：默认开 */
     }
     this.on = v;
+    syncAudioSession(this.audible);
     for (const d of this.decks) {
       // 后台标签页里定时器会被放慢，接不上下一遍时至少在结束时马上接
       d.el.addEventListener('ended', () => {
@@ -338,7 +353,10 @@ class MusicPlayer {
     if (this.audible && !was) void this.play(this.current);
     else if (!this.audible && was) for (const d of this.decks) d.fadeTo(0, 0.3), this.ensureTimer();
     else if (this.timer) this.tick();
-    if (was !== this.audible) this.onChange();
+    if (was !== this.audible) {
+      syncAudioSession(this.audible);
+      this.onChange();
+    }
   }
   toggle() {
     this.on = !this.on;
@@ -347,6 +365,7 @@ class MusicPlayer {
     } catch {
       /* 忽略 */
     }
+    syncAudioSession(this.audible);
     if (this.audible) void this.play(this.current);
     else for (const d of this.decks) d.fadeTo(0, 0.3), this.ensureTimer();
     this.onChange();
