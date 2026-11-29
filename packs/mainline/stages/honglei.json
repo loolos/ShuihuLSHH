@@ -215,6 +215,18 @@
   },
   {
    "id": "gA0",
+   "class": 38,
+   "side": "enemy",
+   "x": 4,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "护炮都头",
+   "levelOffset": -1
+  },
+  {
+   "id": "gA1",
    "class": 32,
    "side": "enemy",
    "x": 3,
@@ -226,23 +238,11 @@
    "levelOffset": -1
   },
   {
-   "id": "gA1",
+   "id": "gA2",
    "class": 32,
    "side": "enemy",
    "x": 5,
    "y": 5,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "护炮官军",
-   "levelOffset": -1
-  },
-  {
-   "id": "gA2",
-   "class": 32,
-   "side": "enemy",
-   "x": 4,
-   "y": 6,
    "level": 30,
    "facing": 2,
    "ai": 0,
@@ -262,19 +262,19 @@
    "levelOffset": -1
   },
   {
-   "id": "gA4",
-   "class": 34,
+   "id": "gB0",
+   "class": 38,
    "side": "enemy",
-   "x": 6,
-   "y": 4,
+   "x": 14,
+   "y": 6,
    "level": 30,
    "facing": 2,
    "ai": 0,
-   "name": "官军弓手",
+   "name": "护炮都头",
    "levelOffset": -1
   },
   {
-   "id": "gB0",
+   "id": "gB1",
    "class": 32,
    "side": "enemy",
    "x": 13,
@@ -286,7 +286,7 @@
    "levelOffset": -1
   },
   {
-   "id": "gB1",
+   "id": "gB2",
    "class": 32,
    "side": "enemy",
    "x": 15,
@@ -298,31 +298,7 @@
    "levelOffset": -1
   },
   {
-   "id": "gB2",
-   "class": 32,
-   "side": "enemy",
-   "x": 14,
-   "y": 6,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "护炮官军",
-   "levelOffset": -1
-  },
-  {
    "id": "gB3",
-   "class": 34,
-   "side": "enemy",
-   "x": 12,
-   "y": 4,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "官军弓手",
-   "levelOffset": -1
-  },
-  {
-   "id": "gB4",
    "class": 34,
    "side": "enemy",
    "x": 16,
@@ -335,34 +311,10 @@
   },
   {
    "id": "gC0",
-   "class": 33,
-   "side": "enemy",
-   "x": 24,
-   "y": 6,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "护炮官军",
-   "levelOffset": -1
-  },
-  {
-   "id": "gC1",
-   "class": 33,
-   "side": "enemy",
-   "x": 25,
-   "y": 6,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "护炮官军",
-   "levelOffset": -1
-  },
-  {
-   "id": "gC2",
    "class": 38,
    "side": "enemy",
-   "x": 26,
-   "y": 6,
+   "x": 25,
+   "y": 5,
    "level": 30,
    "facing": 2,
    "ai": 0,
@@ -370,94 +322,46 @@
    "levelOffset": -1
   },
   {
-   "id": "gC3",
-   "class": 33,
+   "id": "gC1",
+   "class": 39,
    "side": "enemy",
    "x": 27,
-   "y": 6,
+   "y": 5,
    "level": 30,
    "facing": 2,
    "ai": 0,
-   "name": "护炮官军",
+   "name": "护炮教头",
    "levelOffset": -1
   },
   {
-   "id": "gC4",
-   "class": 33,
-   "side": "enemy",
-   "x": 28,
-   "y": 6,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "护炮官军",
-   "levelOffset": -1
-  },
-  {
-   "id": "gC5",
-   "class": 34,
+   "id": "gC2",
+   "class": 43,
    "side": "enemy",
    "x": 24,
    "y": 4,
    "level": 30,
    "facing": 2,
    "ai": 0,
-   "name": "官军弓手",
+   "name": "护炮马军",
    "levelOffset": -1
   },
   {
-   "id": "gC6",
-   "class": 34,
+   "id": "gC3",
+   "class": 43,
    "side": "enemy",
    "x": 28,
    "y": 4,
    "level": 30,
    "facing": 2,
    "ai": 0,
-   "name": "官军弓手",
-   "levelOffset": -1
-  },
-  {
-   "id": "gC7",
-   "class": 43,
-   "side": "enemy",
-   "x": 23,
-   "y": 5,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
    "name": "护炮马军",
-   "levelOffset": -1
-  },
-  {
-   "id": "gC8",
-   "class": 43,
-   "side": "enemy",
-   "x": 29,
-   "y": 5,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "护炮马军",
-   "levelOffset": -1
-  },
-  {
-   "id": "gC9",
-   "class": 33,
-   "side": "enemy",
-   "x": 26,
-   "y": 5,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "护炮官军",
    "levelOffset": -1
   },
   {
    "id": "gD0",
    "class": 33,
    "side": "enemy",
-   "x": 24,
+   "x": 25,
    "y": 11,
    "level": 30,
    "facing": 2,
@@ -467,30 +371,18 @@
   },
   {
    "id": "gD1",
-   "class": 33,
-   "side": "enemy",
-   "x": 25,
-   "y": 11,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "拦堤官军",
-   "levelOffset": 0
-  },
-  {
-   "id": "gD2",
-   "class": 33,
+   "class": 38,
    "side": "enemy",
    "x": 26,
    "y": 11,
    "level": 30,
    "facing": 2,
    "ai": 0,
-   "name": "拦堤官军",
+   "name": "拦堤都头",
    "levelOffset": 0
   },
   {
-   "id": "gD3",
+   "id": "gD2",
    "class": 33,
    "side": "enemy",
    "x": 27,
@@ -502,27 +394,15 @@
    "levelOffset": 0
   },
   {
-   "id": "gD4",
-   "class": 34,
-   "side": "enemy",
-   "x": 25,
-   "y": 9,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "官军弓手",
-   "levelOffset": 0
-  },
-  {
-   "id": "gD5",
-   "class": 34,
+   "id": "gD3",
+   "class": "gongshou",
    "side": "enemy",
    "x": 26,
    "y": 9,
    "level": 30,
    "facing": 2,
    "ai": 0,
-   "name": "官军弓手",
+   "name": "弓弩都头",
    "levelOffset": 0
   },
   {
@@ -1126,18 +1006,6 @@
    "id": "gF1",
    "class": 33,
    "side": "enemy",
-   "x": 25,
-   "y": 13,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "拦堤官军",
-   "levelOffset": 0
-  },
-  {
-   "id": "gF2",
-   "class": 33,
-   "side": "enemy",
    "x": 26,
    "y": 13,
    "level": 30,
@@ -1147,19 +1015,19 @@
    "levelOffset": 0
   },
   {
-   "id": "gF3",
-   "class": 38,
+   "id": "gF2",
+   "class": "qibing-chief",
    "side": "enemy",
    "x": 27,
    "y": 13,
    "level": 30,
    "facing": 2,
    "ai": 0,
-   "name": "拦堤都头",
+   "name": "马军统制",
    "levelOffset": 0
   },
   {
-   "id": "gF4",
+   "id": "gF3",
    "class": 33,
    "side": "enemy",
    "x": 28,
@@ -1171,7 +1039,7 @@
    "levelOffset": 0
   },
   {
-   "id": "gF5",
+   "id": "gF4",
    "class": 43,
    "side": "enemy",
    "x": 29,
@@ -1180,30 +1048,6 @@
    "facing": 2,
    "ai": 0,
    "name": "官军马军",
-   "levelOffset": 0
-  },
-  {
-   "id": "gF6",
-   "class": 34,
-   "side": "enemy",
-   "x": 25,
-   "y": 12,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "官军弓手",
-   "levelOffset": 0
-  },
-  {
-   "id": "gF7",
-   "class": 34,
-   "side": "enemy",
-   "x": 28,
-   "y": 12,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "官军弓手",
    "levelOffset": 0
   },
   {
@@ -1220,14 +1064,14 @@
   },
   {
    "id": "gE1",
-   "class": 33,
+   "class": "guanbing-chief",
    "side": "enemy",
    "x": 24,
    "y": 16,
    "level": 30,
    "facing": 2,
    "ai": 0,
-   "name": "拦堤官军",
+   "name": "兵马都监",
    "levelOffset": 0
   },
   {
@@ -1244,30 +1088,6 @@
   },
   {
    "id": "gE3",
-   "class": 33,
-   "side": "enemy",
-   "x": 26,
-   "y": 16,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "拦堤官军",
-   "levelOffset": 0
-  },
-  {
-   "id": "gE4",
-   "class": 34,
-   "side": "enemy",
-   "x": 23,
-   "y": 14,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "官军弓手",
-   "levelOffset": 0
-  },
-  {
-   "id": "gE5",
    "class": 34,
    "side": "enemy",
    "x": 24,
@@ -1687,6 +1507,36 @@
      "say",
      "lingzhen",
      "众军，把炮架都竖起来！看我一炮一炮，轰平他鸭嘴滩上的小寨！"
+    ],
+    [
+     "shoot",
+     "pA",
+     7,
+     15,
+     "扑通！",
+     {
+      "cannon": true
+     }
+    ],
+    [
+     "shoot",
+     "pB",
+     14,
+     17,
+     "扑通！",
+     {
+      "cannon": true
+     }
+    ],
+    [
+     "shoot",
+     "lingzhen",
+     3,
+     27,
+     "轰！",
+     {
+      "cannon": true
+     }
     ],
     [
      "narrate",
