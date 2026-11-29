@@ -1,6 +1,6 @@
 {
  "name": "马将",
- "_说明": "大头目档骑兵将领（马军统制、先锋）：亮钢鱼鳞甲金边、披膊、青披风，银盔白缨，骑白马，使长枪。坐骑 Quaternius「Ultimate Animated Animals」Horse_White（CC0）",
+ "_说明": "大头目档骑兵将领（马军统制、先锋）：亮钢鱼鳞甲金边、披膊、青披风，银盔白缨，骑棕马（负责人 2026-11-29 改棕色），使长枪。坐骑 Quaternius「Ultimate Animated Animals」Horse（CC0）",
  "body": "male",
  "height": 1.8,
  "outfit": [
@@ -14,7 +14,7 @@
  ],
  "poses": "poses/weapons.json",
  "mount": {
-  "model": "animals/Horse_White.glb",
+  "model": "animals/Horse.glb",
   "length": 1.85,
   "default": "Idle"
  },

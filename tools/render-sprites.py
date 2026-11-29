@@ -685,7 +685,7 @@ def outline(img, flat):
 
 LEG_BONES = ('thigh_l', 'thigh_r', 'calf_l', 'calf_r', 'foot_l', 'foot_r', 'ball_l', 'ball_r')
 # 骑姿（世界坐标轴，度，同 make_actions）：大腿往前抬、往外分，小腿往下收；脚尖略下压
-SEAT_POSE = {'thigh_l': [-80, -28, 0], 'thigh_r': [-80, 28, 0], 'calf_l': [95, 0, 0], 'calf_r': [95, 0, 0],
+SEAT_POSE = {'thigh_l': [-50, -30, 0], 'thigh_r': [-50, 30, 0], 'calf_l': [70, 0, 0], 'calf_r': [70, 0, 0],
              'foot_l': [-20, 0, 0], 'foot_r': [-20, 0, 0]}
 
 
