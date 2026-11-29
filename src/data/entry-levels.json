@@ -162,7 +162,8 @@
     "mainline/shijia": {"xuning":54,"tanglong":54},
     "mainline/zhuigan": {"xuning":54,"tanglong":54,"shiqian":53},
     "mainline/zhuanxuning": {"0":57,"sj-fugitive":53,"xuning":54,"tanglong":54,"shiqian":53},
-    "mainline/polianma": {"0":57,"11":55,"17":52,"xuning":54,"qinming":55,"huarong":53,"hantao":54},
+    "mainline/polianma": {"0":58,"11":55,"17":53,"xuning":54,"qinming":55,"huarong":53},
+    "mainline/hantao-guixiang": {"0":57,"sj-fugitive":53,"xuning":54,"pengqi":53,"lingzhen":54,"hantao":55},
     "n-add04b": {"0":10,"3":10,"5":8,"13":8,"15":8},
     "n-add09b": {"0":21,"3":21,"5":19,"11":18,"13":19,"15":19,"16":20}
   }
