@@ -330,4 +330,11 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第二十二
     expect(get('wulong').present).toBe(true);
     for (const id of ['muhong', 'muchun', 'xueyong', 'tongwei', 'tongmeng', 'lili', 'lijun', 'zhangheng', 'zhangshun']) expect(s.units.find((u) => u.id === id)!.class, id).toBe(id);
   });
+  it('白龙庙：都监亲随每回合带一名大头目，步军、马军交替；地图边的援兵少量带弓弩都头（负责人 2026-11-29）', () => {
+    const s = stage('bailongmiao');
+    for (let t = 1; t <= 20; t++) expect(s.units.find((u) => u.id === `boss-support-${t}-3`)!.class, String(t)).toBe(t % 2 ? 'qibing-chief' : 'guanbing-chief');
+    const bows = s.units.filter((u) => u.class === 'gongshou');
+    expect(bows.length).toBeGreaterThanOrEqual(4);
+    expect(bows.length).toBeLessThanOrEqual(8);
+  });
 });
