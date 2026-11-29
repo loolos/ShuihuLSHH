@@ -99,7 +99,8 @@ describe('章节表', () => {
     expect(chapterOf('mainline/leiheng-zhutong')).toBe(34);
     expect(chapterLabel(34)).toBe('第三十四章 大破高唐州');
     expect(chapterLabel(35)).toBe('第三十五章 呼延灼挂帅');
-    expect(CHAPTERS).toHaveLength(36);
+    expect(chapterLabel(37)).toBe('第三十七章 大破连环马');
+    expect(CHAPTERS).toHaveLength(37);
   });
 });
 

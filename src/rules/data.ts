@@ -33,6 +33,8 @@ export interface SkillDef extends ClassSkill {
   covert?: boolean;
   /** 打昏（stun）固定几回合【新】：不填按原规则 2–4 回合随机；1 = 只误掉对方接下来的一次行动（解珍 钢叉叉虎） */
   stunFor?: number;
+  /** 勾连【新】（徐宁 勾连枪法，负责人 2026-11-28）：打中连环马时，它和连着的连环马（4 格内递推）一齐昏迷几回合 */
+  hookChain?: number;
   /** 打昏迷（含被麻翻）的目标伤害倍数【新】（解宝 乘势刺 ×2） */
   vsStunned?: number;
   /** 远程技能的距离伤害系数：[最近、最远]；未指定用通用50%→10%。 */

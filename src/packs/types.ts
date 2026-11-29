@@ -150,6 +150,8 @@ export interface PackSkillJson {
   covert?: boolean;
   /** 打昏固定几回合【新】（1 = 只误掉对方接下来的一次行动） */
   stunFor?: number;
+  /** 勾连【新】：打中连环马时它和连着的连环马（4 格内递推）一齐昏迷几回合 */
+  hookChain?: number;
   /** 打昏迷（含被麻翻）的目标伤害倍数【新】 */
   vsStunned?: number;
   poison?: number;

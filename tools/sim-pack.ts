@@ -4,7 +4,8 @@
 // 我方开局站得太靠前的人先后撤（tools/sim-orders.ts；SIM_AUTO_BACK=0 关掉，TRACE_ORDERS=1 打印）。
 import fs from 'node:fs';
 import path from 'node:path';
-import { Battle } from '../src/rules/battle.ts';
+import { Battle, type BattleEvent } from '../src/rules/battle.ts';
+import type { Unit } from '../src/rules/unit.ts';
 import { bestAttack, holdFerry, mpItemSlot, planAi, takeFerry } from '../src/rules/ai.ts';
 import { zoneDist } from '../src/rules/ferry.ts';
 import { attackSkill, facingTowards } from '../src/rules/unit.ts';
@@ -156,6 +157,8 @@ if (import.meta.main ?? process.argv[1]?.endsWith('sim-pack.ts')) {
         }
         // 关卡给这人这回合下了指令（劫牢：伪装着先去开牢门）就先照指令走
         if (hasOrder(b, stageKey, u.classId, b.turn) && applyOrders(b, u, stageKey, ev, (x, y) => walkTo(b, u, x, y, ev))) continue;
+        // 勾连枪法（钩镰枪破连环马）：够得着一串没昏迷的连环马（3 匹以上）就先钩【新】
+        if (tryHook(b, u, ev)) continue;
         // 潜行关：有人被发现就全力去打倒发现的人；否则要逃的人绕开哨兵现在和下回合看得见的格子往区域走
         if (b.watchZones().length) {
           // 期限最近的发现者先打，用打他最狠的招
@@ -325,4 +328,26 @@ if (import.meta.main ?? process.argv[1]?.endsWith('sim-pack.ts')) {
     console.log(`种子 ${seed}: ${b.status} 第 ${b.turn} 回合  ${me}  ${boss ? hp(boss) : ''}  敌人剩 ${left}${flags}`);
   }
   console.log(`胜 ${wins}/${n}`);
+}
+
+/** 勾连枪法【新】：这回合走得到的格子里，挑一处能钩到最长一串（没昏迷的、3 匹以上）连环马的地方出手 */
+function tryHook(b: Battle, u: Unit, ev: BattleEvent[]): boolean {
+  const k = b.skillsOf(u).find((m) => m.skill.hookChain && m.usable);
+  if (!k) return false;
+  const stands = [{ x: u.x, y: u.y }, ...b.moveRange(u).green.filter((g) => !b.active().some((o) => o !== u && o.x === g.x && o.y === g.y))];
+  let best: { at: { x: number; y: number }; cell: { x: number; y: number }; n: number } | null = null;
+  for (const at of stands)
+    for (const cell of b.skillCells(u, k.skill, at)) {
+      const t = b.affected(u, k.skill, cell, at).find((h) => h.side !== u.side && b.data.classes[h.classId]?.chain);
+      if (!t) continue;
+      const group = b.chainGroup(t), n = group.filter((v) => v.stunTurns === 0).length;
+      // 像真人一样别钻进敌堆：钩完以后 3 格内还能动的别的敌人不超过 1 个
+      const loose = b.foesOf(u).filter((f) => !group.includes(f) && f.stunTurns === 0 && Math.abs(f.x - at.x) + Math.abs(f.y - at.y) <= 3).length;
+      if (n >= 3 && loose <= 1 && (!best || n > best.n)) best = { at, cell, n };
+    }
+  if (!best) return false;
+  if (best.at.x !== u.x || best.at.y !== u.y) ev.push(...b.move(u, best.at.x, best.at.y));
+  if (b.canAct(u)) ev.push(...b.useSkill(u, k.skill, best.cell));
+  if (b.canAct(u)) ev.push(...b.defend(u));
+  return true;
 }
