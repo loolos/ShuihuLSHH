@@ -72,6 +72,11 @@ export interface Unit {
   stunTurns: number;
   /** 逃窜还剩几回合【新】（怒破何观察放火，指令 124）：乱走，不攻击、不防御 */
   panicTurns?: number;
+  /**
+   * 待命【新】（负责人 2026-11-29）：上一次轮到自己时既没移动也没出手的敌人。同伴（其他敌人）能从这格穿过（不能停）。
+   * 还没轮到过时按 AI 模式猜（Battle.STANDBY_MODES），见 Battle.isStandby
+   */
+  standby?: boolean;
   /** 连环马加成（百分比）【新】：Battle.refreshChains 按 4 格内的同伴算，受伤 ×100/(100+它)，防御另用增益「连环马」加 */
   chainBonus?: number;
   /** 道具带来的限时效果（增益、抗毒、抗昏） */

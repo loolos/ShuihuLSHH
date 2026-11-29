@@ -790,7 +790,12 @@ export class Battle {
       if (u.side === 'enemy' && this.doors.has(t.uid)) continue;
       // 蹴鞠：两队一样，队友互相穿过、对手挡路
       // 夺渡口：守渡的官兵让自己人穿过，免得把夺渡、出击的官兵堵死在渡口里（负责人 2026-11-29；我方本来就能穿过自己人）
-      const through = this.cuju ? t.side === u.side : (u.side !== 'enemy' && t.side !== 'enemy') || (!!this.ferry && u.side === 'enemy' && t.side === 'enemy' && this.ferryTask(t)?.kind === 'hold' && !!this.ferryTask(u) && this.ferryTask(u)!.kind !== 'hold');
+      // 待命的敌人（既不移动也不出手，负责人 2026-11-29）：其他敌人能穿过
+      const through = this.cuju
+        ? t.side === u.side
+        : (u.side !== 'enemy' && t.side !== 'enemy') ||
+          (u.side === 'enemy' && t.side === 'enemy' && this.isStandby(t)) ||
+          (!!this.ferry && u.side === 'enemy' && t.side === 'enemy' && this.ferryTask(t)?.kind === 'hold' && !!this.ferryTask(u) && this.ferryTask(u)!.kind !== 'hold');
       (through ? pass : blocked).add(key(t.x, t.y));
     }
     if (this.siege && u.side === 'enemy') {
@@ -804,6 +809,18 @@ export class Battle {
     }
     return this.board.reach(u, budget, blocked, pass, undefined, this.wades(u));
   }
+  /**
+   * 待命【新】（负责人 2026-11-29）：敌人既不移动也不出手（原地守着、没被惊动的迎击兵、都监身边的亲随……）就是待命，
+   * 其他敌人能从他那格穿过（不能停）；在积极行动的照旧挡路。上一次轮到他时有没有移动 / 出手记在 Unit.standby；
+   * 还没轮到过的按 AI 模式猜（STANDBY_MODES）。门、囚车、蹴鞠、吃鸡不算。
+   */
+  isStandby(u: Unit): boolean {
+    if (u.side !== 'enemy' || !u.alive || !u.present || this.cuju || this.royale || u.panicTurns) return false;
+    if (this.isDoor(u.uid) || this.prisonCarts.has(u.uid) || u.uid === this.cart?.uid) return false;
+    return u.standby ?? Battle.STANDBY_MODES.has(u.ai.mode);
+  }
+  /** 一开场就站着不动的 AI 模式：2/6 迎击、3 固守、8 原地不动、11 驻守、12 守屋、17 守渡、19 炮手 */
+  static readonly STANDBY_MODES: ReadonlySet<number> = new Set([2, 3, 6, 8, 11, 12, 17, 19]);
   pathOf(reach: ReturnType<Board['reach']>, c: Cell) {
     return pathTo(reach, c.x, c.y);
   }
@@ -963,7 +980,7 @@ export class Battle {
     const home = this.homes.get(u.uid)!;
     // near【新】（三打祝家庄祝氏三杰复活）：在这个人身边出来，不回开场位置；cell：在这格附近出来（白龙庙援军好汉复活回渡口）
     const at = near && near.alive && near.present ? near : cell ?? home;
-    Object.assign(u, { alive: true, defending: false, poisonTurns: 0, stunTurns: 0, panicTurns: 0, buffs: [], x: at.x, y: at.y, ai: { ...home.ai, point: { ...home.ai.point } } });
+    Object.assign(u, { alive: true, defending: false, poisonTurns: 0, stunTurns: 0, panicTurns: 0, standby: undefined, buffs: [], x: at.x, y: at.y, ai: { ...home.ai, point: { ...home.ai.point } } });
     this.ambushers.delete(u.uid);
     const fs = this.ferry;
     if (fs?.sent?.[u.uid]) { delete fs.sent[u.uid]; delete fs.home[u.uid]; delete fs.role[u.uid]; }
@@ -2857,10 +2874,13 @@ export class Battle {
     const plan = this.royale ? planRoyale(this, u) : planAi(this, u);
     // 起疑的人这一回合去查看过了：疑心消掉（还看见人的话 checkSpotted 已经算发现了）
     if (alert) delete this.alerts[u.uid];
+    // 待命【新】：这一回合既没移动也没出手（吃药、休息、原地给人回血不算出手）
+    let busy = false;
     if (plan.healSlot !== undefined) {
       this.applyItem(u, plan.healSlot);
     } else {
       if (plan.path && plan.path.length > 1) {
+        busy = true;
         // 路程超过移动力就是强行军（跟随型 AI 才会这样走）
         if (plan.path.length - 1 > u.stats.move) u.forcedMarch = true;
         this.walk(u, plan.path);
@@ -2868,10 +2888,14 @@ export class Battle {
       }
       if (this.status === 'playing' && plan.skill && plan.cell && u.alive && u.mp >= skillCost(plan.skill, u, plan.cell)) {
         const ok = this.skillCells(u, plan.skill).some((c) => c.x === plan.cell!.x && c.y === plan.cell!.y);
-        if (ok && this.affected(u, plan.skill, plan.cell).length) this.cast(u, plan.skill, plan.cell, false);
+        if (ok && this.affected(u, plan.skill, plan.cell).length) {
+          if (!isSupportSkill(plan.skill)) busy = true;
+          this.cast(u, plan.skill, plan.cell, false);
+        }
       }
       if (this.status === 'playing' && plan.rest && u.alive) this.applyRest(u);
     }
+    u.standby = !busy;
     u.ended = true;
     this.afterAction();
   }

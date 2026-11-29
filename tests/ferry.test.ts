@@ -144,7 +144,8 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('白龙庙夺
     const g = b.active().find((u) => u.side === 'enemy' && u.ai.mode === 17 && b.ferry!.home[u.uid] === 1)!;
     const plan = planAi(b, g);
     const end = plan.path?.at(-1) ?? g;
-    expect(Math.abs(end.x - g.x) + Math.abs(end.y - g.y)).toBeLessThanOrEqual(3);
+    // 只往自己的渡口走（能穿过待命的同伴，可能走进渡口里），不出渡口
+    expect(zoneDist(b.ferries!.zones[1], end)).toBeLessThanOrEqual(1);
     const boss = b.active().find((u) => u.ai.mode === 18)!;
     expect(b.ferryTask(boss)).toBeNull();
     seize(b, 0, heroes(b).slice(0, 3));
@@ -185,7 +186,8 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('白龙庙夺
     for (const u of b.active()) if (u !== guard && u !== other && Math.abs(u.y - 50) <= 1 && u.x >= 14 && u.x <= 19) { u.present = false; }
     guard.x = 16; guard.y = 50;
     other.x = 15; other.y = 50;
-    // 没有渡口任务的（本阵）照旧被挡
+    // 守渡的刚出过手（不是待命）：没有渡口任务的（本阵）照旧被挡
+    guard.standby = false;
     expect(b.reachOf(other, 2).has('17,50')).toBe(false);
     // 去夺渡口的能穿过守渡的，但不能停在他身上
     st.owner[2] = 'ours';

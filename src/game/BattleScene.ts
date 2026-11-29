@@ -238,6 +238,7 @@ export class BattleScene extends Phaser.Scene {
     this.battle = new Battle({ ...input, ...(this.feast ? { feast: this.feast } : {}), ...(levelTarget ? { levelTarget } : {}) });
     this.ui.spectators = this.battle.spectators;
     this.ui.taskOf = (u) => this.battle.ferryTaskLabel(u)?.text ?? null;
+    this.ui.standbyOf = (u) => this.battle.isStandby(u);
     for (const u of this.battle.units) this.vs(u); // 开场先记下每个人的样子（剧本换职业时画面要等回放到那一步）
     // 网页版：进关时只下载了走路、受击、防御和普通攻击，已学会的技能动画在后台接着下载
     void prefetchSkills(this.assets, this.battle.units.map((u) => ({ classId: u.classId, skills: learnedSkills(u, this.assets.data) })));

@@ -662,7 +662,7 @@ describe('战斗流程', () => {
     // 一条 10×1 的走廊：我方 0，友军 1，我方 2，敌人 6、7
     const b = new Battle({
       name: 't', board: new Board(10, 1),
-      units: [act(0, 0, 'player', 0, 0), act(1, 0, 'ally', 1, 0), act(2, 0, 'player', 2, 0), act(3, 1, 'enemy', 6, 0, 0x800), act(4, 1, 'enemy', 7, 0, 0x800)],
+      units: [act(0, 0, 'player', 0, 0), act(1, 0, 'ally', 1, 0), act(2, 0, 'player', 2, 0), act(3, 1, 'enemy', 6, 0), act(4, 1, 'enemy', 7, 0)],
       blocks: [], data, seed: 1,
     });
     b.begin();
@@ -681,6 +681,46 @@ describe('战斗流程', () => {
     // 友军也能穿过我方
     const a = b.unit(1)!;
     expect([...b.reachOf(a, 6).values()].map((n) => n.x).sort()).toEqual([0, 1, 4, 5]); // 2、3 有我方，穿过但不停留
+  });
+
+  it('待命的敌人（既不移动也不出手）：其他敌人能穿过但不能停，我方照旧被挡；一动起来就不再待命', () => {
+    // 走廊：我方 0；敌人 5（模式 0，积极行动）、6（模式 8 原地不动 = 待命）、7（模式 0）
+    const b = new Battle({
+      name: 't', board: new Board(10, 1),
+      units: [act(0, 0, 'player', 0, 0), act(1, 1, 'enemy', 5, 0), act(2, 1, 'enemy', 6, 0, 0x800), act(3, 1, 'enemy', 7, 0)],
+      blocks: [], data, seed: 1,
+    });
+    b.begin();
+    const [p, e5, e6, e7] = [0, 1, 2, 3].map((i) => b.unit(i)!);
+    expect(b.isStandby(e6)).toBe(true);
+    expect(b.isStandby(e5)).toBe(false);
+    // 7 号能穿过待命的 6 号，但停不到 6 号那格；积极行动的 5 号照旧挡路
+    expect([...b.reachOf(e7, 6).values()].map((n) => n.x).sort()).toEqual([7, 8, 9]);
+    expect(b.isStandby(e5)).toBe(false);
+    e5.x = 3; // 让开，7 号就能穿过 6 号走到 5、4
+    expect([...b.reachOf(e7, 6).values()].map((n) => n.x).sort()).toEqual([4, 5, 7, 8, 9]);
+    // 我方不能穿过待命的敌人
+    e5.present = false;
+    expect([...b.reachOf(p, 6).values()].map((n) => n.x).sort()).toEqual([0, 1, 2, 3, 4, 5]);
+    // 积极行动的敌人轮到时动了 → 不待命；原地没动也没出手 → 待命
+    e5.present = true;
+    e6.standby = false;
+    expect([...b.reachOf(e7, 6).values()].map((n) => n.x).sort()).toEqual([7, 8, 9]);
+    e5.standby = true;
+    expect(b.isStandby(e5)).toBe(true);
+  });
+
+  it('敌人轮到时没移动也没出手就记为待命，动了就不是', () => {
+    const b = new Battle({
+      name: 't', board: new Board(12, 1),
+      units: [act(0, 0, 'player', 0, 0), act(1, 1, 'enemy', 11, 0, 0x800), act(2, 1, 'enemy', 6, 0)],
+      blocks: [], data, seed: 1,
+    });
+    b.begin();
+    const [e8, e0] = [b.unit(1)!, b.unit(2)!];
+    for (const u of [e8, e0]) (b as unknown as { runAi(u: unknown): void }).runAi(u);
+    expect(e8.standby).toBe(true);
+    expect(e0.standby).toBe(false);
   });
 
   it('强行军：走进黄色范围后本回合结束', () => {
