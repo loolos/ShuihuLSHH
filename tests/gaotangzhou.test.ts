@@ -41,6 +41,8 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('大破高唐
     expect(likui.present).toBe(true);
     expect(skill(b, chai, '丹书铁券')).toBeTruthy();
     expect(b.objectiveZones().some((z) => z.kind === 'danger' && z.label === '府门')).toBe(true);
+    // 只看剧本：闲汉能穿过待命的殷天锡围上来，我方什么都不做的话柴进第一回合可能就倒了，这里让他扛住
+    chai.stats.maxHp = chai.hp = 99999;
     b.endPlayerPhase();
     expect(yin.ai.mode).toBe(4);
     kill(b, yin, likui);
