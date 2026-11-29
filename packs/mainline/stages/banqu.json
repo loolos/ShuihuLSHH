@@ -166,14 +166,13 @@
   },
   {
    "id": "a5",
-   "class": 34,
+   "class": "gongshou",
    "side": "enemy",
    "x": 16,
    "y": 9,
    "level": 30,
    "facing": 1,
    "ai": 2,
-   "name": "土兵弓手",
    "levelOffset": -2
   },
   {

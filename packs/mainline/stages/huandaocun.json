@@ -277,14 +277,13 @@
   },
   {
    "id": "b3",
-   "class": 32,
+   "class": "guanbing-chief",
    "side": "enemy",
    "x": 11,
    "y": 12,
    "level": 30,
    "facing": 1,
    "ai": 2,
-   "name": "土兵",
    "levelOffset": -2
   },
   {
@@ -313,14 +312,13 @@
   },
   {
    "id": "b6",
-   "class": 34,
+   "class": "gongshou",
    "side": "enemy",
    "x": 13,
    "y": 12,
    "level": 30,
    "facing": 1,
    "ai": 2,
-   "name": "土兵弓手",
    "levelOffset": -2
   },
   {

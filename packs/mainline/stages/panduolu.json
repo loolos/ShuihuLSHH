@@ -969,7 +969,7 @@
   },
   {
    "id": "g12",
-   "class": "zhuangtou",
+   "class": "lulin-chief", "name": "祝家庄教头",
    "side": "enemy",
    "x": 0,
    "y": 0,
@@ -977,7 +977,6 @@
    "facing": 0,
    "ai": 0,
    "hidden": true,
-   "name": "庄客头目",
    "levelOffset": 2
   },
   {
@@ -1008,7 +1007,7 @@
   },
   {
    "id": "g15",
-   "class": 34,
+   "class": "gongshou", "name": "庄丁弓手头目",
    "side": "enemy",
    "x": 0,
    "y": 0,
@@ -1016,7 +1015,6 @@
    "facing": 0,
    "ai": 0,
    "hidden": true,
-   "name": "庄客弓手",
    "levelOffset": 1
   },
   {
