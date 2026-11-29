@@ -720,15 +720,14 @@
   },
   {
    "id": "nu3",
-   "class": 34,
+   "class": "gongshou",
    "side": "enemy",
    "x": 16,
    "y": 26,
    "level": 30,
    "facing": 0,
    "hidden": true,
-   "levelOffset": 2,
-   "name": "弓弩手"
+   "levelOffset": 2
   },
   {
    "id": "nu4",
@@ -960,15 +959,14 @@
   },
   {
    "id": "nb15",
-   "class": 34,
+   "class": "gongshou",
    "side": "enemy",
    "x": 32,
    "y": 32,
    "level": 30,
    "facing": 0,
    "hidden": true,
-   "levelOffset": 2,
-   "name": "弓手"
+   "levelOffset": 2
   }
  ],
  "script": [

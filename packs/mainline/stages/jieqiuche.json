@@ -251,12 +251,11 @@
     },
     {
       "id": "soldier-9",
-      "class": 32,
+      "class": "guanbing-chief",
       "side": "enemy",
       "x": 16,
       "y": 23,
       "level": 29,
-      "name": "青州军",
       "levelOffset": 0
     },
     {
@@ -361,12 +360,11 @@
     },
     {
       "id": "soldier-13",
-      "class": 34,
+      "class": "gongshou",
       "side": "enemy",
       "x": 18,
       "y": 25,
       "level": 29,
-      "name": "青州军",
       "levelOffset": 0
     },
     {

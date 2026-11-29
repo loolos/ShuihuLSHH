@@ -2269,15 +2269,14 @@
   },
   {
    "id": "ar-front4",
-   "class": 34,
+   "class": "gongshou", "name": "庄丁弓手头目",
    "side": "enemy",
    "x": 29,
    "y": 20,
    "level": 30,
    "facing": 2,
    "ai": 11,
-   "levelOffset": 0,
-   "name": "祝家庄弓手"
+   "levelOffset": 0
   },
   {
    "id": "ar-front5",
@@ -2988,15 +2987,14 @@
   },
   {
    "id": "ar-east3",
-   "class": 34,
+   "class": "gongshou", "name": "庄丁弓手头目",
    "side": "enemy",
    "x": 53,
    "y": 21,
    "level": 30,
    "facing": 2,
    "ai": 11,
-   "levelOffset": 0,
-   "name": "祝家庄弓手"
+   "levelOffset": 0
   },
   {
    "id": "ar-east4",

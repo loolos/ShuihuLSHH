@@ -786,14 +786,13 @@
   },
   {
    "id": "mg3",
-   "class": 34,
+   "class": "gongshou",
    "side": "enemy",
    "x": 18,
    "y": 17,
    "level": 30,
    "facing": 1,
    "hidden": true,
-   "name": "州兵弓手",
    "levelOffset": 1
   },
   {

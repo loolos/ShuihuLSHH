@@ -532,13 +532,12 @@
     },
     {
       "id": "ge-8",
-      "class": 43,
+      "class": "qibing-chief",
       "side": "enemy",
       "x": 11,
       "y": 21,
       "level": 30,
       "facing": 0,
-      "name": "马军",
       "levelOffset": -1,
       "hidden": true
     },

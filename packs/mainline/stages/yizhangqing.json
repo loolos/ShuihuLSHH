@@ -609,14 +609,13 @@
   },
   {
    "id": "f6",
-   "class": 34,
+   "class": "gongshou", "name": "庄丁弓手头目",
    "side": "enemy",
    "x": 18,
    "y": 30,
    "level": 30,
    "facing": 3,
    "ai": 11,
-   "name": "庄客弓手",
    "levelOffset": 1
   },
   {

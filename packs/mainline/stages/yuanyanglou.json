@@ -172,12 +172,11 @@
     },
     {
       "id": "guard-2",
-      "class": 34,
+      "class": "gongshou",
       "side": "enemy",
       "x": 10,
       "y": 10,
-      "level": 28,
-      "name": "北廊弓手"
+      "level": 28
     },
     {
       "id": "guard-3",
