@@ -29,7 +29,7 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第三十六
   const pass = (b: Battle) => b.endPlayerPhase();
 
   it('章号 36；单位站在可通行的格子上、互不重叠；只有时迁一个我方', () => {
-    for (const id of ['xianji', 'daojia', 'zhuanxuning']) {
+    for (const id of ['xianji', 'daojia', 'shijia', 'zhuigan', 'zhuanxuning']) {
       expect(chapterOf(`mainline/${id}`)).toBe(36);
       const s = stage(id), b = new Battle(compileStage(rt, s, files, { seed: 1 }));
       const seen = new Set<string>();
@@ -90,16 +90,25 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第三十六
     const { b, get } = open('daojia');
     const sq = get('shiqian'), xu = get('xuning'), nz = get('niangzi');
     expect(b.board.passable(11, 23)).toBe(false);
+    // 先翻堂屋、厢房两处都没有（负责人 2026-11-28），没翻完上博风板不算躲好
+    put(b, sq, 1, 6);
+    expect((b as unknown as { flags: Set<number> }).flags.size).toBe(0);
+    const ev0: BattleEvent[] = [];
+    const at = (x: number, y: number) => { sq.x = x; sq.y = y; ev0.push(...((b as unknown as { afterAction: () => BattleEvent[] }).afterAction() ?? [])); };
+    at(21, 1); at(9, 1);
+    expect(b.status).toBe('playing');
     put(b, sq, 1, 6);
     // 回合结束躲好：听见夫妻说话，接着下回合开始三更；再下回合开始四更
     let ev = pass(b);
     expect(text(ev)).toContain('明日正是天子驾幸龙符宫');
+    expect(text(ev)).toContain('梁上皮匣');
     expect(text(ev)).toContain('三更');
     expect(text(ev)).not.toContain('捱到四更');
     ev = pass(b);
     expect(text(ev)).toContain('捱到四更');
     expect(b.board.passable(11, 23)).toBe(true);
-    for (let i = 0; i < 12 && xu.present; i++) pass(b);
+    // 徐宁出门快些（负责人 2026-11-28）：四更以后几回合就出了班门
+    for (let i = 0; i < 5 && xu.present; i++) pass(b);
     expect(xu.present).toBe(false);
     expect(b.status).toBe('playing');
     // 皮匣
@@ -120,7 +129,7 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第三十六
   it('解了皮匣不学鼠叫：轮到娘子她就惊醒，判负', () => {
     const { b, get } = open('daojia');
     const sq = get('shiqian'), xu = get('xuning');
-    put(b, sq, 1, 6);
+    put(b, sq, 21, 1); put(b, sq, 9, 1); put(b, sq, 1, 6);
     pass(b); pass(b);
     for (let i = 0; i < 12 && xu.present; i++) pass(b);
     put(b, sq, 1, 1);
@@ -132,5 +141,25 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第三十六
     expect(stage('zhuanxuning').units.find((u) => u.id === 'xuning')!.side).toBe('player');
     const { ev } = open('xianji');
     expect(text(ev)).toContain('雁翎砌就圈金甲');
+  });
+  it('赚徐宁分三处演（负责人 2026-11-28）：徐宁家、东京往山东路上、梁山聚义厅；过场演完就过关', () => {
+    expect(stage('shijia').map).toMatchObject({ custom: 'jinqiangban' });
+    expect(stage('zhuigan').map).toMatchObject({ custom: 'shandong-lu' });
+    expect(stage('zhuanxuning').map).toMatchObject({ base: 'Act14-2' });
+    for (const id of ['xianji', 'shijia', 'zhuigan', 'zhuanxuning']) {
+      const { b, ev } = open(id);
+      expect(b.status, id).toBe('won');
+      // 过场里每个 move 都走到了（没被挡住停在半路）
+      const s = stage(id);
+      const last = new Map<string, [number, number]>();
+      for (const blk of s.script) for (const op of blk.do as unknown[][]) if (op[0] === 'move') last.set(op[1] as string, [op[2] as number, op[3] as number]);
+      for (const [id2, [x, y]] of last) {
+        const u = b.units[s.units.findIndex((x2) => x2.id === id2)];
+        if (u.present) expect([u.x, u.y], `${id} ${id2}`).toEqual([x, y]);
+      }
+      expect(ev.some((e) => e.type === 'say'), id).toBe(true);
+    }
+    expect(text(open('zhuigan').ev)).toContain('白粉圈');
+    expect(text(open('zhuigan').ev)).toContain('铁叫子乐和');
   });
 });
