@@ -8,6 +8,8 @@ export interface Cell {
   y: number;
 }
 export const key = (x: number, y: number) => `${x},${y}`;
+/** 会水的人（单位 wade）在深水里走一格花的移动力【新】（水擒轰天雷，负责人 2026-11-29：水里只走得到一半远，不改移动力） */
+export const WATER_COST = 2;
 
 export class Board {
   readonly blocked: Uint8Array;
@@ -75,15 +77,19 @@ export class Board {
     const startKey = key(start.x, start.y);
     out.set(startKey, { x: start.x, y: start.y, cost: 0, prev: null });
     seen.set(startKey, { x: start.x, y: start.y, prev: null });
-    let frontier: Cell[] = [start];
-    for (let c = 1; c <= budget && frontier.length; c++) {
-      const next: Cell[] = [];
+    // 按花费分桶往外扩：一般每格花 1；会水的人进深水格花 2（水里只走得到一半远，负责人 2026-11-29）【新】
+    const buckets: Cell[][] = [[start]];
+    for (let c0 = 0; c0 < budget; c0++) {
+      const frontier = buckets[c0];
+      if (!frontier) continue;
       for (const f of frontier)
         for (const d of DIRS) {
           const x = f.x + d.x, y = f.y + d.y, k = key(x, y);
           if (seen.has(k) || blocked.has(k) || !(this.walkable(x, y, swim) || ghost?.has(k))) continue;
+          const c = c0 + (swim && this.isWater(x, y) ? WATER_COST : 1);
+          if (c > budget) continue;
           seen.set(k, { x, y, prev: key(f.x, f.y) });
-          next.push({ x, y });
+          (buckets[c] ??= []).push({ x, y });
           if (passThrough.has(k) || ghost?.has(k)) continue;
           // 往回找到最近的落脚格，中间穿过的格子记进 via
           const via: Cell[] = [];
@@ -95,7 +101,6 @@ export class Board {
           }
           out.set(k, via.length ? { x, y, cost: c, prev: pk, via } : { x, y, cost: c, prev: pk });
         }
-      frontier = next;
     }
     return out;
   }
