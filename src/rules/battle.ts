@@ -885,10 +885,19 @@ export class Battle {
     });
   }
   /** 重新刷出（已倒下或还没登场的）一个人：回到开场位置附近，血气回满，AI 照开场 */
-  /** 囚车前方第 k 格（负数 = 后方；夹在路线起点和终点之间）再偏 (dx, dy)；那格走不通就取路线上那格 */
+  /**
+   * 囚车前方第 k 格（负数 = 后方）再偏 (dx, dy)；那格走不通就取路线上那格。超过终点夹在终点；
+   * 后方不够 k 格（囚车还在起点附近）就顺着第一段路线反方向往起点外面延伸，走不通的格子停下
+   * （负责人 2026-11-28：后方刷的兵要离囚车约 5 格，不能挤在车边）
+   */
   private cartCell([k, dx, dy]: [number, number, number]): Cell {
     const r = this.cart!.route;
-    const c = r[Math.max(0, Math.min(this.cartAt + k, r.length - 1))];
+    const i = this.cartAt + k;
+    let c = r[Math.max(0, Math.min(i, r.length - 1))];
+    if (i < 0 && r.length > 1) {
+      const sx = Math.sign(r[0].x - r[1].x), sy = Math.sign(r[0].y - r[1].y);
+      for (let n = 1; n <= -i && this.board.passable(r[0].x + sx * n, r[0].y + sy * n); n++) c = { x: r[0].x + sx * n, y: r[0].y + sy * n };
+    }
     return this.board.passable(c.x + dx, c.y + dy) ? { x: c.x + dx, y: c.y + dy } : { x: c.x, y: c.y };
   }
   private respawn(u: Unit, near?: Unit, cell?: Cell) {
