@@ -588,9 +588,12 @@ export class Battle {
     };
     const fighters = input.units.filter((a) => a.side === 'player' && !this.spectators.has(a.index) && !this.prisonCarts.has(a.index) && this.board.onGround(a.x,a.y) && this.data.classes[a.type]?.skills.length);
     // 归队补级【新】（负责人 2026-11-25）：好几章没出场的老队员（如三打祝家庄才回来的吴用）还是离队时的等级，
-    // 存档里的等级低于本场我方平均 − CATCH_UP_GAP 的，开场抬到这条线（经验清零）；新入伙的人另按 joinLevel
-    const raw = fighters.map(playerLevel);
-    const catchUp = raw.length ? Math.round(raw.reduce((sum,n)=>sum+n,0)/raw.length) - CATCH_UP_GAP : 0;
+    // 存档里的等级低于本场我方较高一半人的平均 − CATCH_UP_GAP 的，开场抬到这条线（经验清零）；新入伙的人另按 joinLevel
+    // 基准取等级较高的一半人的平均：好几个老队员一起归队时（如劫法场的晁盖、三阮、刘唐、白胜，离队时 28 级），
+    // 按全场平均会被他们自己拉低，补不上来（负责人 2026-11-29）
+    const raw = fighters.map(playerLevel).sort((a,b)=>b-a);
+    const top = raw.slice(0, Math.ceil(raw.length/2));
+    const catchUp = top.length ? Math.round(top.reduce((sum,n)=>sum+n,0)/top.length) - CATCH_UP_GAP : 0;
     const keptLevel = (kept: { level: number }) => Math.max(kept.level, catchUp);
     const mine = fighters.map((a) => { const kept = input.party?.get(a.type); return kept ? keptLevel(kept) : playerLevel(a); });
     const heroAverage = mine.length ? mine.reduce((sum,n)=>sum+n,0)/mine.length : 0;
