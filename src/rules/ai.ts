@@ -566,6 +566,10 @@ export function takeFerry(b: Battle, u: Unit, z: FerryZone): AiPlan {
   if (best) return withCharge(b, u, best.x === u.x && best.y === u.y ? {} : { path: b.pathOf(reach, best) });
   const around = bestAttack(b, u, undefined, u.stats.move, (c) => zoneDist(z, c) <= radius);
   if (around) return around;
+  // 离渡口还远：路上普通移动就打得到人、出手的格子不比现在离渡口远（基本顺路），就顺道打一下，只要不往回走（负责人 2026-11-28，两边都一样）
+  const here = zoneDist(z, u);
+  const onWay = bestAttack(b, u, undefined, u.stats.move, (c) => zoneDist(z, c) <= here);
+  if (onWay) return onWay;
   const goals = zoneCells(z);
   return marchPlan(b, u, goals) ?? withCharge(b, u, approach(b, u, goals, 0));
 }
