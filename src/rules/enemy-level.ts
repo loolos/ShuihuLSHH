@@ -15,9 +15,9 @@ export function enemyFloor(playerLevels: number[]): number {
   return Math.round(playerLevels.reduce((a, b) => a + b, 0) / playerLevels.length) - FLOOR_GAP;
 }
 
-/** 战斗关的最终等级区间；剧情演员和陪练不套用。骑兵/刺客是战斗兵种，不因属性模板为officer而算首领。 */
+/** 战斗关的最终等级区间；剧情演员和陪练不套用。刺客按普通兵；骑兵 2026-11-29 起按头领（负责人：后期骑兵太脆）。 */
 export type EnemyRank = 'troop' | 'leader';
-const TROOP_LEVEL_CLASSES = new Set([19,20,21,22,23,32,33,34,36,37,40,41,43,44,45,66,67]);
+const TROOP_LEVEL_CLASSES = new Set([19,20,21,22,23,32,33,34,36,37,40,41,44,45,66,67]);
 export function enemyRank(classId: number): EnemyRank {
   return TROOP_LEVEL_CLASSES.has(classId) ? 'troop' : 'leader';
 }

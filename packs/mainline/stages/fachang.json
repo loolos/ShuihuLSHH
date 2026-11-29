@@ -707,7 +707,7 @@
     },
     {
       "id": "qb1",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 28,
       "y": 11,
@@ -717,7 +717,7 @@
     },
     {
       "id": "qb2",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 28,
       "y": 12,
@@ -727,7 +727,7 @@
     },
     {
       "id": "qb3",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 28,
       "y": 13,
@@ -737,7 +737,7 @@
     },
     {
       "id": "qb4",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 27,
       "y": 11,
@@ -747,7 +747,7 @@
     },
     {
       "id": "qb5",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 27,
       "y": 12,
@@ -757,7 +757,7 @@
     },
     {
       "id": "qb6",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 27,
       "y": 13,
@@ -767,7 +767,7 @@
     },
     {
       "id": "qf1",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 39,
       "y": 23,
@@ -778,7 +778,7 @@
     },
     {
       "id": "qf2",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 41,
       "y": 23,
@@ -789,7 +789,7 @@
     },
     {
       "id": "qf3",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 43,
       "y": 23,
@@ -800,7 +800,7 @@
     },
     {
       "id": "qf4",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 39,
       "y": 25,
@@ -811,7 +811,7 @@
     },
     {
       "id": "qf5",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 41,
       "y": 25,
@@ -822,7 +822,7 @@
     },
     {
       "id": "qf6",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 43,
       "y": 25,
@@ -833,7 +833,7 @@
     },
     {
       "id": "qg1",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 40,
       "y": 30,
@@ -844,7 +844,7 @@
     },
     {
       "id": "qg2",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 41,
       "y": 30,
@@ -855,7 +855,7 @@
     },
     {
       "id": "qg3",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 42,
       "y": 30,
@@ -866,7 +866,7 @@
     },
     {
       "id": "qg4",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 40,
       "y": 31,
@@ -877,7 +877,7 @@
     },
     {
       "id": "qg5",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 41,
       "y": 31,
@@ -888,7 +888,7 @@
     },
     {
       "id": "qg6",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 42,
       "y": 31,
@@ -1019,7 +1019,7 @@
     },
     {
       "id": "w3_1",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 49,
       "y": 21,
@@ -1031,7 +1031,7 @@
     },
     {
       "id": "w3_2",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 47,
       "y": 23,
@@ -1067,7 +1067,7 @@
     },
     {
       "id": "w6_1",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 39,
       "y": 43,
@@ -1079,7 +1079,7 @@
     },
     {
       "id": "w6_1b",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 39,
       "y": 42,
@@ -1161,7 +1161,7 @@
     },
     {
       "id": "w9_1",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 36,
       "y": 48,
@@ -1173,7 +1173,7 @@
     },
     {
       "id": "w9_1b",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 36,
       "y": 47,
@@ -1314,7 +1314,7 @@
     },
     {
       "id": "x5_1",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 43,
       "y": 36,
@@ -1326,7 +1326,7 @@
     },
     {
       "id": "x5_1b",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 43,
       "y": 35,
@@ -1338,7 +1338,7 @@
     },
     {
       "id": "x5_2",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 44,
       "y": 36,
@@ -1350,7 +1350,7 @@
     },
     {
       "id": "x5_2b",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 44,
       "y": 35,
@@ -1444,7 +1444,7 @@
     },
     {
       "id": "x8_2",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 45,
       "y": 40,
@@ -1456,7 +1456,7 @@
     },
     {
       "id": "x8_2b",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 45,
       "y": 39,
@@ -1468,7 +1468,7 @@
     },
     {
       "id": "x8_3",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 46,
       "y": 40,
@@ -1480,7 +1480,7 @@
     },
     {
       "id": "x8_3b",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 46,
       "y": 39,
@@ -1514,7 +1514,7 @@
     },
     {
       "id": "x9_1",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 37,
       "y": 49,
@@ -1526,7 +1526,7 @@
     },
     {
       "id": "x9_1b",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 37,
       "y": 48,
@@ -1632,7 +1632,7 @@
     },
     {
       "id": "s7_1",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 40,
       "y": 40,
@@ -1644,7 +1644,7 @@
     },
     {
       "id": "s7_1b",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 40,
       "y": 39,
@@ -1656,7 +1656,7 @@
     },
     {
       "id": "s7_2",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 42,
       "y": 40,
@@ -1668,7 +1668,7 @@
     },
     {
       "id": "s7_2b",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 42,
       "y": 39,
@@ -1763,7 +1763,7 @@
     },
     {
       "id": "rn0_3",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 46,
       "y": 4,
@@ -1810,7 +1810,7 @@
     },
     {
       "id": "rn1_3",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 46,
       "y": 4,
@@ -1857,7 +1857,7 @@
     },
     {
       "id": "rn2_3",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 46,
       "y": 4,
@@ -1904,7 +1904,7 @@
     },
     {
       "id": "re0_3",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 53,
       "y": 13,
@@ -1951,7 +1951,7 @@
     },
     {
       "id": "re1_3",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 53,
       "y": 13,
@@ -1998,7 +1998,7 @@
     },
     {
       "id": "re2_3",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 53,
       "y": 13,
@@ -2045,7 +2045,7 @@
     },
     {
       "id": "rw0_3",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 22,
       "y": 10,
@@ -2092,7 +2092,7 @@
     },
     {
       "id": "rw1_3",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 22,
       "y": 10,
@@ -2139,7 +2139,7 @@
     },
     {
       "id": "rw2_3",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 22,
       "y": 10,
@@ -2186,7 +2186,7 @@
     },
     {
       "id": "rm0_3",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 23,
       "y": 23,
@@ -2233,7 +2233,7 @@
     },
     {
       "id": "rm1_3",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 23,
       "y": 23,
@@ -2280,7 +2280,7 @@
     },
     {
       "id": "rm2_3",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 23,
       "y": 23,
@@ -2327,7 +2327,7 @@
     },
     {
       "id": "rl0_3",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 22,
       "y": 43,
@@ -2374,7 +2374,7 @@
     },
     {
       "id": "rl1_3",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 22,
       "y": 43,
@@ -2421,7 +2421,7 @@
     },
     {
       "id": "rl2_3",
-      "class": 43,
+      "class": 43, "enemyRank": "troop",
       "side": "enemy",
       "x": 22,
       "y": 43,

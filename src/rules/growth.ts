@@ -89,9 +89,18 @@ export function perLevel(cls: ClassDef, k: StatKey): number {
   return fixed + (baseStat(cls, k) * pct) / 100;
 }
 
-/** 属性(L) = floor(初始值 + L × (固定点数 + 初始值 × 百分比)) */
+/**
+ * 小头目生命倍率【新】（负责人 2026-11-29）：攻防生命都线性成长，"打几下倒"全程不变，后期好汉必杀率涨上去、范围技一扫一片，
+ * 头目显得脆。小头目模板（都頭、教頭、縣尉、騎兵、頭領、刺客）从 OFFICER_HP_RAMP_FROM 级起每级生命多 1%：30 级 ×1.2、50 级 ×1.4。杂兵不变。
+ */
+export const OFFICER_HP_RAMP_FROM = 10;
+export const OFFICER_HP_RAMP = 0.01;
+export const officerHpFactor = (level: number) => 1 + OFFICER_HP_RAMP * Math.max(0, level - OFFICER_HP_RAMP_FROM);
+
+/** 属性(L) = floor(初始值 + L × (固定点数 + 初始值 × 百分比))；小头目生命再乘 officerHpFactor */
 export function statAt(cls: ClassDef, k: StatKey, level: number): number {
-  return Math.floor(baseStat(cls, k) + level * perLevel(cls, k));
+  const v = baseStat(cls, k) + level * perLevel(cls, k);
+  return Math.floor(k === 'hp' && tierOf(cls) === 'officer' ? v * officerHpFactor(level) : v);
 }
 
 export function tierGear(cls: ClassDef): Partial<Record<StatKey, number>> | null {
