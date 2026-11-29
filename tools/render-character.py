@@ -160,7 +160,7 @@ def main():
         if mount:
             cmd += ['--mount', resolve(recipe_dir, mount['model']), '--mount-length', str(mount.get('length', 2.3)),
                     '--mount-default', mount.get('default', 'Idle'), '--mount-seat-z', str(mount.get('seatZ', 0.06)),
-                    '--mount-seat-y', str(mount.get('seatY', 0.0)), '--mount-bulk', str(mount.get('bulk', 0.0)), '--mount-colors', json.dumps(mount.get('colors', {}))]
+                    '--mount-seat-y', str(mount.get('seatY', 0.0)), '--mount-bulk', str(mount.get('bulk', 0.0)), '--mount-spread', str(mount.get('spread', 30)), '--mount-colors', json.dumps(mount.get('colors', {}))]
             if mount.get('ppm'):
                 cmd[cmd.index('--ppm') + 1] = str(mount['ppm'])
         print('渲染', n, '帧：', ', '.join(src), flush=True)

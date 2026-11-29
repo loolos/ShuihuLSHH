@@ -56,6 +56,7 @@ def parse_args():
     p.add_argument('--mount', help='坐骑模型（glb/gltf，带自己的动作，如 Quaternius 的马）：人物骑在上面（见 add_mount）')
     p.add_argument('--mount-length', type=float, default=2.3, help='坐骑身长（米）')
     p.add_argument('--mount-colors', default='', help='坐骑换色 JSON：{材质名: [r, g, b]}（0–255，sRGB），如把棕马压成黑马')
+    p.add_argument('--mount-spread', type=float, default=30, help='骑姿两腿往外分开的角度（度）；马加壮后腿会埋进马身，要分得更开')
     p.add_argument('--mount-bulk', type=float, default=0.0, help='坐骑网格沿法线鼓起多少米（腿、身子一起变粗，看着更壮）')
     p.add_argument('--mount-seat', default='Torso2', help='人物跟着坐骑哪根骨骼动（鞍座）')
     p.add_argument('--mount-seat-y', type=float, default=0.0, help='鞍座前后微调（米，−Y 往马头方向）')
@@ -813,6 +814,7 @@ def add_mount(args, scene, rider_root, rider):
     bpy.context.view_layer.update()
 
     # 骑姿：腿固定，骨盆搬到马背最高点上
+    SEAT_POSE['thigh_l'][1], SEAT_POSE['thigh_r'][1] = -args.mount_spread, args.mount_spread
     quats = seat_quats(rider)
     seat = harm.pose.bones[args.mount_seat]
     sm = harm.matrix_world @ seat.matrix
