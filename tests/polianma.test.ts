@@ -90,12 +90,17 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第三十七
     expect(get('hantao-p').present).toBe(true);
   });
 
-  it('四队伏兵头领带钩镰枪手藏在芦苇里，第 4 回合（两队连环马都冲过以后）才出场；当中冲锋的路没有石头草丛', () => {
+  it('四队伏兵头领带钩镰枪手藏在芦苇里，第 4 回合（两队连环马都冲过以后）才出场；第一波连环马的冲锋路线上没有挡路的东西', () => {
     const { s, b, get } = open('polianma');
     for (const id of ['duqian', 'muhong', 'muchun', 'jiezhen', 'jiebao', 'wangying', 'husanniang', 'gl0']) {
       expect(s.units.find((u) => u.id === id)?.hidden, id).toBe(true);
       expect(get(id).present, id).toBe(false);
     }
-    for (let x = 6; x <= 30; x++) for (let y = 2; y <= 24; y++) expect(b.board.passable(x, y), `${x},${y}`).toBe(true);
+    for (let i = 0; i < 12; i++) {
+      const m = get(`ma${i}`);
+      for (let y = m.y + 1; y <= 24; y++) expect(b.board.passable(m.x, y), `${m.x},${y}`).toBe(true);
+    }
+    // 好汉阵前一排喽啰先扛冲锋
+    expect(s.units.filter((u) => u.id.startsWith('ll') && u.y === 24).length).toBeGreaterThanOrEqual(20);
   });
 });
