@@ -96,7 +96,7 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第三十七
     }
   });
 
-  it('打倒 20 匹连环马、擒了韩滔就赢，韩滔入伙', () => {
+  it('打倒 20 匹连环马、擒了韩滔、打退呼延灼才赢，韩滔入伙', () => {
     const { b, get } = open('polianma');
     for (let i = 0; i < 10; i++) { kill(b, get(`ma${i}`)); after(b); }
     for (let i = 0; i < 10; i++) { kill(b, get(`mb${i}`)); after(b); }
@@ -104,6 +104,11 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第三十七
     const ht = get('hantao');
     ht.hp = Math.floor(ht.stats.maxHp * 0.2);
     after(b);
+    expect(b.status).toBe('playing');
+    const hy = get('huyanzhuo');
+    hy.hp = Math.floor(hy.stats.maxHp * 0.2);
+    after(b);
+    expect(hy.present).toBe(false);
     expect(b.status).toBe('won');
     expect(get('hantao-p').present).toBe(true);
   });
