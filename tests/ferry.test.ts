@@ -165,17 +165,39 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('白龙庙夺
     spawn(b, 'enemy');
     expect(b.active().filter((u) => ids[u.uid].startsWith('ferry-allheld-'))).toHaveLength(6);
     expect((b as unknown as { flags: Set<number> }).flags.size).toBeGreaterThan(0);
-    // 援军到齐（20 点）后再攒 5 点复活一个
+    // 援军到齐（20 点）后每再攒 2 点复活一个（负责人 2026-11-29，原 5 点）
     const dead = byId(b, 'liutang');
     for (let k = 0; k < 7; k++) tick();
     expect(b.ferry!.points).toBe(24);
-    expect(b.ferryInfo()!.next).toEqual({ at: 25, name: '复活一位倒下的好汉' });
+    expect(b.ferryInfo()!.next).toEqual({ at: 22, name: '复活一位倒下的好汉' });
     dead.alive = false;
     dead.present = false;
     tick();
     expect(dead.alive).toBe(true);
     expect(dead.hp).toBe(dead.stats.maxHp);
-    expect(b.ferryInfo()!.next!.at).toBe(30);
+    expect(b.ferryInfo()!.next!.at).toBe(24);
+  });
+  it('守渡的官兵让去夺渡 / 出击的自己人穿过，不会把他们堵死在渡口里（负责人 2026-11-29）', () => {
+    const b = make();
+    const guard = b.active().find((u) => b.ferryTask(u)?.kind === 'hold' && b.ferryTask(u)?.zone === 0)!;
+    const other = b.active().find((u) => u.side === 'enemy' && u !== guard && !b.ferryTask(u))!;
+    const st = b.ferry!;
+    for (const u of b.active()) if (u !== guard && u !== other && Math.abs(u.y - 50) <= 1 && u.x >= 14 && u.x <= 19) { u.present = false; }
+    guard.x = 16; guard.y = 50;
+    other.x = 15; other.y = 50;
+    // 没有渡口任务的（本阵）照旧被挡
+    expect(b.reachOf(other, 2).has('17,50')).toBe(false);
+    // 去夺渡口的能穿过守渡的，但不能停在他身上
+    st.owner[2] = 'ours';
+    other.ai.mode = 18;
+    expect(b.ferryTask(other)?.kind).toBe('take');
+    expect(b.reachOf(other, 2).has('17,50')).toBe(true);
+    expect(b.reachOf(other, 2).has('16,50')).toBe(false);
+    // 守渡的不在守了，就照旧挡路
+    const home = st.home[guard.uid];
+    delete st.home[guard.uid];
+    expect(b.reachOf(other, 2).has('17,50')).toBe(false);
+    st.home[guard.uid] = home;
   });
   it('敌方回合刷完兵后，都监从没任务的戒备兵 / 亲随里就近派人去夺我方渡口（刚丢 3–6 个，之后每回合 2 个）；有任务、在进攻的不再派', () => {
     const b = make();

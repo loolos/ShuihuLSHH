@@ -769,7 +769,8 @@ export class Battle {
       // 攻庄：门由下面的 ghost 管，敌人能穿过
       if (u.side === 'enemy' && this.doors.has(t.uid)) continue;
       // 蹴鞠：两队一样，队友互相穿过、对手挡路
-      const through = this.cuju ? t.side === u.side : u.side !== 'enemy' && t.side !== 'enemy';
+      // 夺渡口：守渡的官兵让自己人穿过，免得把夺渡、出击的官兵堵死在渡口里（负责人 2026-11-29；我方本来就能穿过自己人）
+      const through = this.cuju ? t.side === u.side : (u.side !== 'enemy' && t.side !== 'enemy') || (!!this.ferry && u.side === 'enemy' && t.side === 'enemy' && this.ferryTask(t)?.kind === 'hold' && !!this.ferryTask(u) && this.ferryTask(u)!.kind !== 'hold');
       (through ? pass : blocked).add(key(t.x, t.y));
     }
     if (this.siege && u.side === 'enemy') {
