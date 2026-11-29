@@ -1,5 +1,5 @@
 // 战斗场景（M-B）：渲染地图与单位，接收玩家操作，播放规则引擎输出的事件流。
-import { loadLevelShift } from './level-shift.ts';
+import { battleLevelTarget } from './level-shift.ts';
 import { text as loc } from '../i18n/index.ts';
 import Phaser from 'phaser';
 import { Battle, type BattleEvent, type StageInput } from '../rules/battle.ts';
@@ -234,8 +234,8 @@ export class BattleScene extends Phaser.Scene {
     const { map } = loaded;
     const input = this.makeInput ? this.makeInput() : loadStage(files, this.assets.data, this.stageName, { seed: this.seed, text: this.assets.tr, party: this.party, joinLevel: this.joinLevel });
     // 主菜单的等级调整（level-shift.ts）：每次进关按当时的设置
-    const shift = loadLevelShift();
-    this.battle = new Battle({ ...input, ...(this.feast ? { feast: this.feast } : {}), ...(shift.player || shift.enemy ? { levelShift: shift } : {}) });
+    const levelTarget = battleLevelTarget();
+    this.battle = new Battle({ ...input, ...(this.feast ? { feast: this.feast } : {}), ...(levelTarget ? { levelTarget } : {}) });
     this.ui.spectators = this.battle.spectators;
     this.ui.taskOf = (u) => this.battle.ferryTaskLabel(u)?.text ?? null;
     for (const u of this.battle.units) this.vs(u); // 开场先记下每个人的样子（剧本换职业时画面要等回放到那一步）

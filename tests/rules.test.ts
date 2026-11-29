@@ -1230,15 +1230,16 @@ describe('关卡串联', () => {
     expect(two.unit(1)!.level).toBe(6);
   });
 
-  it('主菜单等级调整：我方友军、敌方（含援军）各加减，最低 1 级；结算存档时减回去（负责人 2026-11-29）', () => {
+  it('主菜单等级调整：设定平均等级，按默认平均算出差几级，我方友军、敌方（含援军）整方加减，最低 1 级；结算存档时减回去（负责人 2026-11-29）', () => {
     const units = [{ ...act(0, 0, 'player', 0, 0), level: 10 }, { ...act(1, 1, 'ally', 1, 0), level: 8 }, { ...act(2, 2, 'enemy', 4, 4), level: 12 }, { ...act(3, 2, 'enemy', 5, 5), level: 3, flags: 1 }];
-    const b = new Battle({ name: 't', board: new Board(6, 6), units, blocks: [], data, seed: 1, levelShift: { player: 3, enemy: -5 } });
-    expect(b.units.map((u) => u.level)).toEqual([13, 11, 7, 1]);
+    const b = new Battle({ name: 't', board: new Board(6, 6), units, blocks: [], data, seed: 1, levelTarget: { player: 13, enemy: 4 } }); // 默认我方平均 10 → +3；敌方平均 (12+5)/2 = 8.5 → −4
+    expect(b.units.map((u) => u.level)).toEqual([13, 11, 8, 1]);
+    expect(b.unit(3)!.levelShift).toBe(-4);
     expect(b.unit(0)!.stats.attack).toBe(computeStats(data.classes[0], 13, b.unit(0)!.slots, data).attack);
     b.unit(0)!.level = 14; // 本关升了一级
     expect(recordResult(newCampaign(), b).members.find((m) => m.classId === 0)!.level).toBe(11);
     const plain = new Battle({ name: 't', board: new Board(6, 6), units, blocks: [], data, seed: 1 });
-    expect(plain.units.map((u) => u.level)).toEqual([10, 8, 12, 5]); // 3 级的援军按敌人保底抬到 5，再 −5 截到 1
+    expect(plain.units.map((u) => u.level)).toEqual([10, 8, 12, 5]); // 3 级的援军按敌人保底抬到 5
   });
 
   it('新入伙的人按当前队伍平均等级入队，不低于剧本等级；等级不封顶', () => {

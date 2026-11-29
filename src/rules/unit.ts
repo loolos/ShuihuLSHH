@@ -35,7 +35,7 @@ export interface Unit {
   y: number;
   facing: number; // 0 = −y，1 = −x，2 = +y，3 = +x
   level: number;
-  /** 主菜单等级调整给我方加上的级数（BattleInput.levelShift，已按最低 1 级截过）；结算存档时减回去 */
+  /** 主菜单等级调整给这个人加上的级数（BattleInput.levelTarget 算出的差，已按最低 1 级截过）；结算存档时减回去 */
   levelShift?: number;
   exp: number;
   hp: number;
