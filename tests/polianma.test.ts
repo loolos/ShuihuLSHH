@@ -69,6 +69,15 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第三十七
     for (let i = 1; i < 9; i++) expect(get(`ma${i}`).stunTurns).toBe(0);
   });
 
+  it('第一队连环马冲进芦苇、冲到我方阵前，冲完顺手刺一枪铁甲长枪', () => {
+    const { b, get } = open('polianma');
+    const ev = b.endPlayerPhase();
+    const horses = new Set(Array.from({ length: 12 }, (_, i) => get(`ma${i}`).uid));
+    const thrusts = ev.filter((e) => e.type === 'attack' && horses.has(e.uid) && e.skill.name === '铁甲长枪');
+    expect(thrusts.length).toBeGreaterThan(0);
+    expect(Math.max(...[...horses].map((uid) => b.units.find((u) => u.uid === uid)!.y))).toBeGreaterThanOrEqual(20);
+  });
+
   it('打倒 12 匹连环马、擒了韩滔就赢，韩滔入伙', () => {
     const { b, get } = open('polianma');
     for (let i = 0; i < 10; i++) { kill(b, get(`ma${i}`)); after(b); }
