@@ -269,17 +269,24 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第二十二
     expect(plan.target).toBe(g);
   });
 
-  it('法场抢囚车：第 6 回合在囚车前方 5、6 格出一队 6 个拦路骑兵（负责人 2026-11-28）', () => {
-    const { b, get } = open('fachang');
+  it('法场抢囚车：第 6 回合在囚车前方 5、7 格出一队 6 个拦路骑兵，行列各隔一格（负责人 2026-11-28 / 11-29）', () => {
+    const { b, get, s } = open('fachang');
     const sj = get('songjiang');
     for (const u of b.units) if (u !== sj && u.present) u.present = false;
-    (b as unknown as { cartAt: number }).cartAt = 4;
-    Object.assign(sj, b.cart!.route[4]);
+    (b as unknown as { cartAt: number }).cartAt = 10;
+    Object.assign(sj, b.cart!.route[10]);
     (b as unknown as { runTurnTriggers: (n: number) => void }).runTurnTriggers(5);
-    const qg = b.units.filter((u) => /^騎兵/.test(u.name) && u.present && u.y >= sj.y + 4 && u.y <= sj.y + 7 && Math.abs(u.x - sj.x) <= 2);
-    expect(qg.length).toBeGreaterThanOrEqual(6);
-    const row5 = b.cart!.route[9], row6 = b.cart!.route[10];
-    for (const c of [row5, row6]) expect(b.units.some((u) => u.present && u.x === c.x && u.y === c.y && u.side === 'enemy')).toBe(true);
+    const qg = s.units.flatMap((u, i) => (/^qg\d$/.test(u.id) ? [b.units[i]] : []));
+    expect(qg.filter((u) => u.present)).toHaveLength(6);
+    const want = [15, 17].flatMap((k) => [-2, 0, 2].map((dx) => ({ x: b.cart!.route[k].x + dx, y: b.cart!.route[k].y })));
+    for (const c of want) expect(qg.some((u) => u.x === c.x && u.y === c.y)).toBe(true);
+  });
+
+  it('法场抢囚车：两队拦路骑兵互不相邻（含斜角），一招范围技能清不掉一整队（负责人 2026-11-29）', () => {
+    const { b, s } = open('fachang');
+    const qf = s.units.flatMap((u, i) => (/^qf\d$/.test(u.id) ? [b.units[i]] : []));
+    expect(qf).toHaveLength(6);
+    for (const a of qf) for (const c of qf) if (a !== c) expect(Math.max(Math.abs(a.x - c.x), Math.abs(a.y - c.y))).toBeGreaterThanOrEqual(2);
   });
 
   it('法场抢囚车：每回合开始在囚车后方约 5 格补 2 个官兵（负责人 2026-11-28）', () => {

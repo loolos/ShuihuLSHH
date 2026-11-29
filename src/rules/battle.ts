@@ -901,7 +901,13 @@ export class Battle {
       const sx = Math.sign(r[0].x - r[1].x), sy = Math.sign(r[0].y - r[1].y);
       for (let n = 1; n <= -i && this.board.passable(r[0].x + sx * n, r[0].y + sy * n); n++) c = { x: r[0].x + sx * n, y: r[0].y + sy * n };
     }
-    return this.board.passable(c.x + dx, c.y + dy) ? { x: c.x + dx, y: c.y + dy } : { x: c.x, y: c.y };
+    if (this.board.passable(c.x + dx, c.y + dy)) return { x: c.x + dx, y: c.y + dy };
+    // 偏出去那格走不通（街边房子）：先在路线上前后挪一格、保持同样的偏移，免得几个人都挤回路线上（法场拦路骑兵隔格站开，负责人 2026-11-29）
+    if (dx || dy) for (const j of [i + 1, i - 1]) {
+      const d = r[j];
+      if (j >= 0 && j < r.length && this.board.passable(d.x + dx, d.y + dy)) return { x: d.x + dx, y: d.y + dy };
+    }
+    return { x: c.x, y: c.y };
   }
   private respawn(u: Unit, near?: Unit, cell?: Cell) {
     const home = this.homes.get(u.uid)!;

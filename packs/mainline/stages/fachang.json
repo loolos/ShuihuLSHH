@@ -769,8 +769,8 @@
       "id": "qf1",
       "class": 43,
       "side": "enemy",
-      "x": 40,
-      "y": 22,
+      "x": 39,
+      "y": 23,
       "facing": 0,
       "level": 24,
       "hidden": true,
@@ -781,7 +781,7 @@
       "class": 43,
       "side": "enemy",
       "x": 41,
-      "y": 22,
+      "y": 23,
       "facing": 0,
       "level": 24,
       "hidden": true,
@@ -791,8 +791,8 @@
       "id": "qf3",
       "class": 43,
       "side": "enemy",
-      "x": 42,
-      "y": 22,
+      "x": 43,
+      "y": 23,
       "facing": 0,
       "level": 24,
       "hidden": true,
@@ -802,8 +802,8 @@
       "id": "qf4",
       "class": 43,
       "side": "enemy",
-      "x": 40,
-      "y": 23,
+      "x": 39,
+      "y": 25,
       "facing": 0,
       "level": 24,
       "hidden": true,
@@ -814,7 +814,7 @@
       "class": 43,
       "side": "enemy",
       "x": 41,
-      "y": 23,
+      "y": 25,
       "facing": 0,
       "level": 24,
       "hidden": true,
@@ -824,8 +824,8 @@
       "id": "qf6",
       "class": 43,
       "side": "enemy",
-      "x": 42,
-      "y": 23,
+      "x": 43,
+      "y": 25,
       "facing": 0,
       "level": 24,
       "hidden": true,
@@ -3576,7 +3576,7 @@
           "appear",
           "qg1",
           {
-            "cartAhead": [5, -1, 0]
+            "cartAhead": [5, -2, 0]
           }
         ],
         [
@@ -3590,28 +3590,28 @@
           "appear",
           "qg3",
           {
-            "cartAhead": [5, 1, 0]
+            "cartAhead": [5, 2, 0]
           }
         ],
         [
           "appear",
           "qg4",
           {
-            "cartAhead": [6, -1, 0]
+            "cartAhead": [7, -2, 0]
           }
         ],
         [
           "appear",
           "qg5",
           {
-            "cartAhead": [6, 0, 0]
+            "cartAhead": [7, 0, 0]
           }
         ],
         [
           "appear",
           "qg6",
           {
-            "cartAhead": [6, 1, 0]
+            "cartAhead": [7, 2, 0]
           }
         ],
         [
