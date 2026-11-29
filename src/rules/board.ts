@@ -1,6 +1,6 @@
 // 棋盘：通行与寻路。格子 4 邻接，每步消耗 1 点移动力（docs/game-design.md §2.2）。
 import type { MapData } from '../formats/map.ts';
-import { cellPassable } from './passability.ts';
+import { attBlocks, cellPassable } from './passability.ts';
 import { DIRS } from './unit.ts';
 
 export interface Cell {
@@ -13,6 +13,8 @@ export class Board {
   readonly blocked: Uint8Array;
   /** 1 = 地表图块号为 0（没有地面，画出来是黑底）。不传时视为全部有地面 */
   readonly voidCells: Uint8Array;
+  /** 1 = 深水：地表本身不能走、上面没有挡路的地上物（会水的人能走，见 Battle.wades）【新】（轰天雷，负责人 2026-11-28） */
+  readonly water: Uint8Array;
   constructor(
     readonly width: number,
     readonly height: number,
@@ -21,6 +23,7 @@ export class Board {
   ) {
     this.blocked = blocked ?? new Uint8Array(width * height);
     this.voidCells = voidCells ?? new Uint8Array(width * height);
+    this.water = new Uint8Array(width * height);
   }
 
   /**
@@ -35,6 +38,7 @@ export class Board {
     map.cells.forEach((layers, i) => {
       if (!cellPassable(layers, groundAtt, upperAtt)) b.blocked[i] = 1;
       if (layers[0].tile === 0) b.voidCells[i] = 1;
+      else if (b.blocked[i] && attBlocks(groundAtt, layers[0].tile) && (!layers[1] || !attBlocks(upperAtt, layers[1].tile))) b.water[i] = 1;
     });
     return b;
   }
@@ -49,6 +53,14 @@ export class Board {
   passable(x: number, y: number) {
     return this.onGround(x, y) && !this.blocked[y * this.width + x];
   }
+  /** 深水格（会水的人能走）【新】 */
+  isWater(x: number, y: number) {
+    return this.inBounds(x, y) && !!this.water[y * this.width + x];
+  }
+  /** swim：会水的人，深水也能走 */
+  walkable(x: number, y: number, swim = false) {
+    return this.passable(x, y) || (swim && this.isWater(x, y));
+  }
 
   /**
    * 从 start 出发、预算 budget 内能到达的格子（BFS）。blocked 中的格子不能进入也不能穿越；
@@ -56,7 +68,7 @@ export class Board {
    * 只记在下一个落脚格的 via 里（pathTo 会把它们放回路径）。返回 key → {cost, prev, via}，含起点。
    * ghost 中的格子不管地形能不能走，都可以穿越、不能停留（三打祝家庄：敌人从关着的庄门里穿过）【新】。
    */
-  reach(start: Cell, budget: number, blocked: Set<string>, passThrough: Set<string> = new Set(), ghost?: Set<string>): Map<string, ReachNode> {
+  reach(start: Cell, budget: number, blocked: Set<string>, passThrough: Set<string> = new Set(), ghost?: Set<string>, swim = false): Map<string, ReachNode> {
     const out = new Map<string, ReachNode>();
     // 所有走到过的格子（含只能穿越的），用来还原路径
     const seen = new Map<string, { x: number; y: number; prev: string | null }>();
@@ -69,7 +81,7 @@ export class Board {
       for (const f of frontier)
         for (const d of DIRS) {
           const x = f.x + d.x, y = f.y + d.y, k = key(x, y);
-          if (seen.has(k) || blocked.has(k) || !(this.passable(x, y) || ghost?.has(k))) continue;
+          if (seen.has(k) || blocked.has(k) || !(this.walkable(x, y, swim) || ghost?.has(k))) continue;
           seen.set(k, { x, y, prev: key(f.x, f.y) });
           next.push({ x, y });
           if (passThrough.has(k) || ghost?.has(k)) continue;
@@ -89,7 +101,7 @@ export class Board {
   }
 
   /** 到目标的地形距离场（忽略单位）。不可达为 Infinity。ghost：这些格子号（y * 宽 + x）也当能走【新】 */
-  distanceField(goals: Cell[], ghost?: ReadonlySet<number>): Float32Array {
+  distanceField(goals: Cell[], ghost?: ReadonlySet<number>, swim = false): Float32Array {
     const d = new Float32Array(this.width * this.height).fill(Infinity);
     let frontier: Cell[] = [];
     for (const g of goals) if (this.inBounds(g.x, g.y)) {
@@ -101,7 +113,7 @@ export class Board {
       for (const f of frontier)
         for (const dir of DIRS) {
           const x = f.x + dir.x, y = f.y + dir.y;
-          if (!(this.passable(x, y) || ghost?.has(y * this.width + x)) || d[y * this.width + x] <= c) continue;
+          if (!(this.walkable(x, y, swim) || ghost?.has(y * this.width + x)) || d[y * this.width + x] <= c) continue;
           d[y * this.width + x] = c;
           next.push({ x, y });
         }

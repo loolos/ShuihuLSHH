@@ -144,6 +144,8 @@ export interface PackSkillJson {
   drugText?: string;
   /** 学鼠叫【新】（时迁盗甲）：不伤人、不惊动，范围里起了疑的哨兵疑心消掉 */
   calm?: boolean;
+  /** 火炮：只有站在关卡的炮位（stage.cannons）上才能放【新】（轰天雷，负责人 2026-11-28） */
+  cannon?: boolean;
   /** 暗中才能用【新】：有伪装的关卡里，施放者被识破 / 去掉伪装后就不能用（乐和铁叫子；没有伪装的关卡照常用） */
   covert?: boolean;
   /** 打昏固定几回合【新】（1 = 只误掉对方接下来的一次行动） */
@@ -240,6 +242,8 @@ export interface PackStageJson {
   map: ({ base: string; custom?: undefined } | { custom: string; base?: undefined }) & { crop?: [number, number, number, number]; open?: [number, number][]; /** 封死的格子（关着的大门），剧本 ["unseal", 格子] 打开【新】（智取无为军）；第三项写地上物图块号时画面上在这格摆它（盘陀路的路障），不写就用地图本来的图块 */ seal?: ([number, number] | [number, number, number])[] };
   /** 城楼【新】（三打祝家庄，§15.34）：站在这些格子上的敌人，射程 ≥ 2 的攻击和招式再远 bonus 格（远程伤害按加长后的射程递减） */
   towers?: { cells: [number, number][]; bonus: number };
+  /** 炮位：站在这些格子上才能放火炮技（skill.cannon）；gunner = 守炮的炮手（单位 id），他倒下炮架就算推翻；地图上标「炮位」【新】（轰天雷，负责人 2026-11-28） */
+  cannons?: { at: [number, number]; gunner?: string }[];
   /**
    * 夺渡口【新】（白龙庙，负责人 2026-11-28，§15.23.1）：zones 渡口（rect = [x1, y1, x2, y2]，含边界）；整回合结束比人数定归属，
    * 占着的一边每回合在渡口从 pools 里刷 spawn[0]–spawn[1] 个兵（pools.ours / enemy 按渡口顺序各一组单位 id，同组同时最多活这么多人）；
@@ -390,6 +394,8 @@ export interface PackUnitJson {
   suspect?: number;
   suspectSay?: string[];
   calmSay?: string[];
+  /** 会水（本关水军）：深水能走；人在水里谁都打不着，自己也不能攻击、用技能，摸上岸才行【新】（轰天雷，负责人 2026-11-28） */
+  wade?: boolean;
   /** 惊醒就输【新】（时迁盗甲的徐宁、娘子）：他发现了人，或起了疑没被消掉、轮到他查看，当场判负，旁白是这句 */
   wake?: string;
   /** 伪装【新】（劫牢的顾大嫂、三打的孙立一伙）：敌人认不出、不打他；主动出手打敌人就被识破 */
