@@ -2444,7 +2444,7 @@
   },
   {
    "id": "w-front21",
-   "class": 19,
+   "class": "gongshou", "name": "庄丁弓手头目",
    "side": "enemy",
    "x": 30,
    "y": 16,
@@ -2452,7 +2452,6 @@
    "facing": 2,
    "ai": 0,
    "levelOffset": 0,
-   "name": "祝家庄庄客",
    "hidden": true
   },
   {
@@ -2726,7 +2725,7 @@
   },
   {
    "id": "wo-front20",
-   "class": "zhuangtou",
+   "class": "lulin-chief", "name": "祝家庄教头",
    "side": "enemy",
    "x": 31,
    "y": 26,
@@ -2734,7 +2733,6 @@
    "facing": 2,
    "ai": 0,
    "levelOffset": 0,
-   "name": "庄客头目",
    "hidden": true,
    "skills": [
     "zt-la"
@@ -5650,7 +5648,7 @@
   },
   {
    "id": "amb8e9",
-   "class": 19,
+   "class": "gongshou", "name": "庄丁弓手头目",
    "side": "enemy",
    "x": 62,
    "y": 19,
@@ -5658,7 +5656,6 @@
    "facing": 2,
    "ai": 16,
    "levelOffset": 0,
-   "name": "祝家庄庄客",
    "target": "songjiang",
    "hidden": true
   },
@@ -5720,7 +5717,7 @@
   },
   {
    "id": "amb11w4",
-   "class": "zhuangtou",
+   "class": "lulin-chief", "name": "祝家庄教头",
    "side": "enemy",
    "x": 1,
    "y": 21,
@@ -5728,7 +5725,6 @@
    "facing": 2,
    "ai": 16,
    "levelOffset": 0,
-   "name": "庄客头目",
    "target": "songjiang",
    "hidden": true,
    "skills": [
@@ -6365,7 +6361,7 @@
   },
   {
    "id": "amb17w9",
-   "class": 19,
+   "class": "gongshou", "name": "庄丁弓手头目",
    "side": "enemy",
    "x": 1,
    "y": 19,
@@ -6373,7 +6369,6 @@
    "facing": 2,
    "ai": 16,
    "levelOffset": 0,
-   "name": "祝家庄庄客",
    "target": "songjiang",
    "hidden": true
   },
@@ -6721,7 +6716,7 @@
   },
   {
    "id": "amb20e4",
-   "class": "zhuangtou",
+   "class": "lulin-chief", "name": "祝家庄教头",
    "side": "enemy",
    "x": 62,
    "y": 21,
@@ -6729,7 +6724,6 @@
    "facing": 2,
    "ai": 16,
    "levelOffset": 0,
-   "name": "庄客头目",
    "target": "songjiang",
    "hidden": true,
    "skills": [

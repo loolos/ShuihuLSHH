@@ -376,13 +376,12 @@
     },
     {
       "id": "gc-3",
-      "class": 34,
+      "class": "gongshou",
       "side": "enemy",
       "x": 27,
       "y": 22,
       "level": 30,
       "facing": 0,
-      "name": "弓手",
       "levelOffset": -2,
       "hidden": true
     },

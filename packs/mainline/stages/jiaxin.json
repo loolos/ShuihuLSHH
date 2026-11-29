@@ -529,13 +529,12 @@
     },
     {
       "id": "m3",
-      "class": 34,
+      "class": "gongshou",
       "side": "enemy",
       "x": 16,
       "y": 35,
       "level": 30,
       "facing": 1,
-      "name": "弓手",
       "levelOffset": -1,
       "hidden": true
     },

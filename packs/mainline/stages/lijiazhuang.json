@@ -515,14 +515,13 @@
   },
   {
    "id": "d7",
-   "class": 34,
+   "class": "gongshou", "name": "庄丁弓手头目",
    "side": "enemy",
    "x": 47,
    "y": 35,
    "level": 30,
    "facing": 1,
    "ai": 0,
-   "name": "庄客弓手",
    "levelOffset": 1,
    "hidden": true
   },
