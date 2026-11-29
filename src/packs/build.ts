@@ -422,6 +422,7 @@ export function compileStage(rt: PackRuntime, stage: PackStageJson, files: FileS
   // 先确定动态等级，再生成默认配装；已有队员装备仍由 party 继承。
   kitPlayers(rt, stage, units, files);
   const byId = new Map(stage.units.map((u, i) => [u.id, { json: u, act: units[i] }]));
+  if (byId.size !== stage.units.length) fail(`${stage.id}: 单位 id 重复：${stage.units.filter((u, i) => stage.units.findIndex((v) => v.id === u.id) !== i).map((u) => u.id).join('、')}`);
   const unitRef = (id: unknown) => byId.get(String(id)) ?? fail(`${stage.id}: 没有单位 ${String(id)}`);
   /** 触发条件按角色号找人，所以同一职业只能有一个人当触发对象 */
   const charOf = (id: string) => {
