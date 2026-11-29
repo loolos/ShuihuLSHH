@@ -44,11 +44,11 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第三十七
     const xn = get('xuning');
     const hook = b.skillsOf(xn).find((m) => m.skill.hookChain)!.skill;
     expect(hook.name).toBe('勾连枪法');
-    // 第一队 12 匹两行交错，彼此 3 格，连成一串；第二队离第一队最近只有 2 格，也连着
+    // 第一队 12 匹锯齿一字阵，每匹紧挨斜前 / 斜后一匹，连成一串；第二队就在后面，也连着
     const ma0 = get('ma0');
-    expect(b.chainGroup(ma0).length).toBe(20);
+    expect(b.chainGroup(ma0).length).toBe(24);
     // 把第二队挪远：只剩第一队一串
-    for (let i = 0; i < 8; i++) { const m = get(`mb${i}`); m.x = 30 + (i % 4); m.y = 26 + (i >> 2); }
+    for (let i = 0; i < 12; i++) { const m = get(`mb${i}`); m.x = 28 + (i % 6); m.y = 26 + Math.floor(i / 6); }
     // 第一队最东边的三匹也挪开，隔 5 格以上就不算连着
     const ma9 = get('ma9');
     ma9.x = 33; ma9.y = 13;
@@ -79,10 +79,10 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第三十七
     expect(Math.max(...[...horses].map((uid) => b.units.find((u) => u.uid === uid)!.y))).toBeGreaterThanOrEqual(20);
   });
 
-  it('打倒 15 匹连环马、擒了韩滔就赢，韩滔入伙', () => {
+  it('打倒 20 匹连环马、擒了韩滔就赢，韩滔入伙', () => {
     const { b, get } = open('polianma');
     for (let i = 0; i < 10; i++) { kill(b, get(`ma${i}`)); after(b); }
-    for (let i = 0; i < 5; i++) { kill(b, get(`mb${i}`)); after(b); }
+    for (let i = 0; i < 10; i++) { kill(b, get(`mb${i}`)); after(b); }
     expect(b.status).toBe('playing');
     const ht = get('hantao');
     ht.hp = Math.floor(ht.stats.maxHp * 0.2);

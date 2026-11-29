@@ -14,7 +14,7 @@
  ],
  "goals": [
   {
-   "win": "打倒 15 匹连环马，生擒韩滔（打到三成体力以下）",
+   "win": "打倒 20 匹连环马，生擒韩滔（打到三成体力以下）",
    "lose": [
     "%N倒下",
     "我方阵亡达到 4 人",
@@ -644,7 +644,7 @@
    "level": 30,
    "facing": 2,
    "ai": 8,
-   "levelOffset": 0,
+   "levelOffset": 2,
    "name": "官兵"
   },
   {
@@ -656,7 +656,7 @@
    "level": 30,
    "facing": 2,
    "ai": 8,
-   "levelOffset": 0,
+   "levelOffset": 2,
    "name": "都头"
   },
   {
@@ -668,7 +668,7 @@
    "level": 30,
    "facing": 2,
    "ai": 8,
-   "levelOffset": 0,
+   "levelOffset": 2,
    "name": "官兵"
   },
   {
@@ -680,7 +680,7 @@
    "level": 30,
    "facing": 2,
    "ai": 8,
-   "levelOffset": 0,
+   "levelOffset": 2,
    "name": "官兵"
   },
   {
@@ -692,7 +692,7 @@
    "level": 30,
    "facing": 2,
    "ai": 8,
-   "levelOffset": 0,
+   "levelOffset": 2,
    "name": "都头"
   },
   {
@@ -704,7 +704,7 @@
    "level": 30,
    "facing": 2,
    "ai": 8,
-   "levelOffset": 0,
+   "levelOffset": 2,
    "name": "官兵"
   },
   {
@@ -716,7 +716,7 @@
    "level": 30,
    "facing": 2,
    "ai": 8,
-   "levelOffset": 0,
+   "levelOffset": 2,
    "name": "弓手"
   },
   {
@@ -728,7 +728,233 @@
    "level": 30,
    "facing": 2,
    "ai": 8,
-   "levelOffset": 0,
+   "levelOffset": 2,
+   "name": "弓手"
+  },
+  {
+   "id": "z8",
+   "class": 32,
+   "side": "enemy",
+   "x": 8,
+   "y": 4,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "levelOffset": 2,
+   "name": "官兵"
+  },
+  {
+   "id": "z9",
+   "class": 43,
+   "side": "enemy",
+   "x": 8,
+   "y": 3,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "levelOffset": 2,
+   "name": "马军"
+  },
+  {
+   "id": "z10",
+   "class": 34,
+   "side": "enemy",
+   "x": 9,
+   "y": 3,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "levelOffset": 2,
+   "name": "弓手"
+  },
+  {
+   "id": "z11",
+   "class": 34,
+   "side": "enemy",
+   "x": 11,
+   "y": 3,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "levelOffset": 2,
+   "name": "弓手"
+  },
+  {
+   "id": "z12",
+   "class": 32,
+   "side": "enemy",
+   "x": 27,
+   "y": 4,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "levelOffset": 2,
+   "name": "官兵"
+  },
+  {
+   "id": "z13",
+   "class": 43,
+   "side": "enemy",
+   "x": 27,
+   "y": 3,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "levelOffset": 2,
+   "name": "马军"
+  },
+  {
+   "id": "z14",
+   "class": 34,
+   "side": "enemy",
+   "x": 26,
+   "y": 3,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "levelOffset": 2,
+   "name": "弓手"
+  },
+  {
+   "id": "z15",
+   "class": 34,
+   "side": "enemy",
+   "x": 24,
+   "y": 3,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "levelOffset": 2,
+   "name": "弓手"
+  },
+  {
+   "id": "x0",
+   "class": 43,
+   "side": "enemy",
+   "x": 13,
+   "y": 2,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "levelOffset": 2,
+   "hidden": true,
+   "name": "马军"
+  },
+  {
+   "id": "x1",
+   "class": 43,
+   "side": "enemy",
+   "x": 22,
+   "y": 2,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "levelOffset": 2,
+   "hidden": true,
+   "name": "马军"
+  },
+  {
+   "id": "x2",
+   "class": 32,
+   "side": "enemy",
+   "x": 14,
+   "y": 2,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "levelOffset": 2,
+   "hidden": true,
+   "name": "官兵"
+  },
+  {
+   "id": "x3",
+   "class": 32,
+   "side": "enemy",
+   "x": 15,
+   "y": 2,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "levelOffset": 2,
+   "hidden": true,
+   "name": "官兵"
+  },
+  {
+   "id": "x4",
+   "class": 38,
+   "side": "enemy",
+   "x": 16,
+   "y": 2,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "levelOffset": 2,
+   "hidden": true,
+   "name": "都头"
+  },
+  {
+   "id": "x5",
+   "class": 32,
+   "side": "enemy",
+   "x": 19,
+   "y": 2,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "levelOffset": 2,
+   "hidden": true,
+   "name": "官兵"
+  },
+  {
+   "id": "x6",
+   "class": 32,
+   "side": "enemy",
+   "x": 20,
+   "y": 2,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "levelOffset": 2,
+   "hidden": true,
+   "name": "官兵"
+  },
+  {
+   "id": "x7",
+   "class": 32,
+   "side": "enemy",
+   "x": 21,
+   "y": 2,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "levelOffset": 2,
+   "hidden": true,
+   "name": "官兵"
+  },
+  {
+   "id": "x8",
+   "class": 34,
+   "side": "enemy",
+   "x": 15,
+   "y": 1,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "levelOffset": 2,
+   "hidden": true,
+   "name": "弓手"
+  },
+  {
+   "id": "x9",
+   "class": 34,
+   "side": "enemy",
+   "x": 20,
+   "y": 1,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "levelOffset": 2,
+   "hidden": true,
    "name": "弓手"
   },
   {
@@ -740,7 +966,7 @@
    "level": 30,
    "facing": 2,
    "ai": 0,
-   "levelOffset": 0,
+   "levelOffset": 2,
    "hidden": true,
    "name": "马军"
   },
@@ -753,7 +979,7 @@
    "level": 30,
    "facing": 2,
    "ai": 0,
-   "levelOffset": 0,
+   "levelOffset": 2,
    "hidden": true,
    "name": "马军"
   },
@@ -766,7 +992,7 @@
    "level": 30,
    "facing": 2,
    "ai": 0,
-   "levelOffset": 0,
+   "levelOffset": 2,
    "hidden": true,
    "name": "官兵"
   },
@@ -779,7 +1005,7 @@
    "level": 30,
    "facing": 2,
    "ai": 0,
-   "levelOffset": 0,
+   "levelOffset": 2,
    "hidden": true,
    "name": "官兵"
   },
@@ -792,7 +1018,7 @@
    "level": 30,
    "facing": 2,
    "ai": 0,
-   "levelOffset": 0,
+   "levelOffset": 2,
    "hidden": true,
    "name": "都头"
   },
@@ -805,7 +1031,7 @@
    "level": 30,
    "facing": 2,
    "ai": 0,
-   "levelOffset": 0,
+   "levelOffset": 2,
    "hidden": true,
    "name": "官兵"
   },
@@ -818,7 +1044,7 @@
    "level": 30,
    "facing": 2,
    "ai": 0,
-   "levelOffset": 0,
+   "levelOffset": 2,
    "hidden": true,
    "name": "官兵"
   },
@@ -831,7 +1057,7 @@
    "level": 30,
    "facing": 2,
    "ai": 0,
-   "levelOffset": 0,
+   "levelOffset": 2,
    "hidden": true,
    "name": "官兵"
   },
@@ -844,7 +1070,7 @@
    "level": 30,
    "facing": 2,
    "ai": 0,
-   "levelOffset": 0,
+   "levelOffset": 2,
    "hidden": true,
    "name": "弓手"
   },
@@ -857,7 +1083,7 @@
    "level": 30,
    "facing": 2,
    "ai": 0,
-   "levelOffset": 0,
+   "levelOffset": 2,
    "hidden": true,
    "name": "弓手"
   },
@@ -865,43 +1091,17 @@
    "id": "ma0",
    "class": "lianhuan",
    "side": "enemy",
-   "x": 7,
+   "x": 12,
    "y": 8,
    "level": 30,
    "facing": 2,
    "ai": 8,
    "enemyRank": "troop",
-   "levelOffset": 1,
+   "levelOffset": 2,
    "name": "连环马"
   },
   {
    "id": "ma1",
-   "class": "lianhuan",
-   "side": "enemy",
-   "x": 9,
-   "y": 9,
-   "level": 30,
-   "facing": 2,
-   "ai": 8,
-   "enemyRank": "troop",
-   "levelOffset": 1,
-   "name": "连环马"
-  },
-  {
-   "id": "ma2",
-   "class": "lianhuan",
-   "side": "enemy",
-   "x": 11,
-   "y": 8,
-   "level": 30,
-   "facing": 2,
-   "ai": 8,
-   "enemyRank": "troop",
-   "levelOffset": 1,
-   "name": "连环马"
-  },
-  {
-   "id": "ma3",
    "class": "lianhuan",
    "side": "enemy",
    "x": 13,
@@ -910,20 +1110,46 @@
    "facing": 2,
    "ai": 8,
    "enemyRank": "troop",
-   "levelOffset": 1,
+   "levelOffset": 2,
+   "name": "连环马"
+  },
+  {
+   "id": "ma2",
+   "class": "lianhuan",
+   "side": "enemy",
+   "x": 14,
+   "y": 8,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "enemyRank": "troop",
+   "levelOffset": 2,
+   "name": "连环马"
+  },
+  {
+   "id": "ma3",
+   "class": "lianhuan",
+   "side": "enemy",
+   "x": 15,
+   "y": 9,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "enemyRank": "troop",
+   "levelOffset": 2,
    "name": "连环马"
   },
   {
    "id": "ma4",
    "class": "lianhuan",
    "side": "enemy",
-   "x": 15,
+   "x": 16,
    "y": 8,
    "level": 30,
    "facing": 2,
    "ai": 8,
    "enemyRank": "troop",
-   "levelOffset": 1,
+   "levelOffset": 2,
    "name": "连环马"
   },
   {
@@ -936,24 +1162,50 @@
    "facing": 2,
    "ai": 8,
    "enemyRank": "troop",
-   "levelOffset": 1,
+   "levelOffset": 2,
    "name": "连环马"
   },
   {
    "id": "ma6",
    "class": "lianhuan",
    "side": "enemy",
-   "x": 19,
+   "x": 18,
    "y": 8,
    "level": 30,
    "facing": 2,
    "ai": 8,
    "enemyRank": "troop",
-   "levelOffset": 1,
+   "levelOffset": 2,
    "name": "连环马"
   },
   {
    "id": "ma7",
+   "class": "lianhuan",
+   "side": "enemy",
+   "x": 19,
+   "y": 9,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "enemyRank": "troop",
+   "levelOffset": 2,
+   "name": "连环马"
+  },
+  {
+   "id": "ma8",
+   "class": "lianhuan",
+   "side": "enemy",
+   "x": 20,
+   "y": 8,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "enemyRank": "troop",
+   "levelOffset": 2,
+   "name": "连环马"
+  },
+  {
+   "id": "ma9",
    "class": "lianhuan",
    "side": "enemy",
    "x": 21,
@@ -962,85 +1214,59 @@
    "facing": 2,
    "ai": 8,
    "enemyRank": "troop",
-   "levelOffset": 1,
-   "name": "连环马"
-  },
-  {
-   "id": "ma8",
-   "class": "lianhuan",
-   "side": "enemy",
-   "x": 23,
-   "y": 8,
-   "level": 30,
-   "facing": 2,
-   "ai": 8,
-   "enemyRank": "troop",
-   "levelOffset": 1,
-   "name": "连环马"
-  },
-  {
-   "id": "ma9",
-   "class": "lianhuan",
-   "side": "enemy",
-   "x": 25,
-   "y": 9,
-   "level": 30,
-   "facing": 2,
-   "ai": 8,
-   "enemyRank": "troop",
-   "levelOffset": 1,
+   "levelOffset": 2,
    "name": "连环马"
   },
   {
    "id": "ma10",
    "class": "lianhuan",
    "side": "enemy",
-   "x": 27,
+   "x": 22,
    "y": 8,
    "level": 30,
    "facing": 2,
    "ai": 8,
    "enemyRank": "troop",
-   "levelOffset": 1,
+   "levelOffset": 2,
    "name": "连环马"
   },
   {
    "id": "ma11",
    "class": "lianhuan",
    "side": "enemy",
-   "x": 29,
+   "x": 23,
    "y": 9,
    "level": 30,
    "facing": 2,
    "ai": 8,
    "enemyRank": "troop",
-   "levelOffset": 1,
+   "levelOffset": 2,
    "name": "连环马"
   },
   {
    "id": "mb0",
    "class": "lianhuan",
    "side": "enemy",
-   "x": 10,
+   "x": 12,
    "y": 6,
    "level": 30,
    "facing": 2,
    "ai": 8,
    "enemyRank": "troop",
-   "levelOffset": 1,
+   "levelOffset": 2,
    "name": "连环马"
   },
   {
    "id": "mb1",
    "class": "lianhuan",
    "side": "enemy",
-   "x": 12,
+   "x": 13,
    "y": 7,
    "level": 30,
    "facing": 2,
    "ai": 8,
    "enemyRank": "troop",
-   "levelOffset": 1,
+   "levelOffset": 2,
    "name": "连环马"
   },
   {
@@ -1053,24 +1279,50 @@
    "facing": 2,
    "ai": 8,
    "enemyRank": "troop",
-   "levelOffset": 1,
+   "levelOffset": 2,
    "name": "连环马"
   },
   {
    "id": "mb3",
    "class": "lianhuan",
    "side": "enemy",
-   "x": 16,
+   "x": 15,
    "y": 7,
    "level": 30,
    "facing": 2,
    "ai": 8,
    "enemyRank": "troop",
-   "levelOffset": 1,
+   "levelOffset": 2,
    "name": "连环马"
   },
   {
    "id": "mb4",
+   "class": "lianhuan",
+   "side": "enemy",
+   "x": 16,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "enemyRank": "troop",
+   "levelOffset": 2,
+   "name": "连环马"
+  },
+  {
+   "id": "mb5",
+   "class": "lianhuan",
+   "side": "enemy",
+   "x": 17,
+   "y": 7,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "enemyRank": "troop",
+   "levelOffset": 2,
+   "name": "连环马"
+  },
+  {
+   "id": "mb6",
    "class": "lianhuan",
    "side": "enemy",
    "x": 18,
@@ -1079,24 +1331,50 @@
    "facing": 2,
    "ai": 8,
    "enemyRank": "troop",
-   "levelOffset": 1,
+   "levelOffset": 2,
    "name": "连环马"
   },
   {
-   "id": "mb5",
+   "id": "mb7",
    "class": "lianhuan",
    "side": "enemy",
-   "x": 20,
+   "x": 19,
    "y": 7,
    "level": 30,
    "facing": 2,
    "ai": 8,
    "enemyRank": "troop",
-   "levelOffset": 1,
+   "levelOffset": 2,
    "name": "连环马"
   },
   {
-   "id": "mb6",
+   "id": "mb8",
+   "class": "lianhuan",
+   "side": "enemy",
+   "x": 20,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "enemyRank": "troop",
+   "levelOffset": 2,
+   "name": "连环马"
+  },
+  {
+   "id": "mb9",
+   "class": "lianhuan",
+   "side": "enemy",
+   "x": 21,
+   "y": 7,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "enemyRank": "troop",
+   "levelOffset": 2,
+   "name": "连环马"
+  },
+  {
+   "id": "mb10",
    "class": "lianhuan",
    "side": "enemy",
    "x": 22,
@@ -1105,20 +1383,20 @@
    "facing": 2,
    "ai": 8,
    "enemyRank": "troop",
-   "levelOffset": 1,
+   "levelOffset": 2,
    "name": "连环马"
   },
   {
-   "id": "mb7",
+   "id": "mb11",
    "class": "lianhuan",
    "side": "enemy",
-   "x": 24,
+   "x": 23,
    "y": 7,
    "level": 30,
    "facing": 2,
    "ai": 8,
    "enemyRank": "troop",
-   "levelOffset": 1,
+   "levelOffset": 2,
    "name": "连环马"
   }
  ],
@@ -1285,7 +1563,11 @@
       "mb4",
       "mb5",
       "mb6",
-      "mb7"
+      "mb7",
+      "mb8",
+      "mb9",
+      "mb10",
+      "mb11"
      ],
      {
       "dir": 2,
@@ -1331,6 +1613,26 @@
     [
      "setAi",
      "mb7",
+     0
+    ],
+    [
+     "setAi",
+     "mb8",
+     0
+    ],
+    [
+     "setAi",
+     "mb9",
+     0
+    ],
+    [
+     "setAi",
+     "mb10",
+     0
+    ],
+    [
+     "setAi",
+     "mb11",
      0
     ],
     [
@@ -1543,6 +1845,46 @@
      "setAi",
      "z7",
      0
+    ],
+    [
+     "setAi",
+     "z8",
+     0
+    ],
+    [
+     "setAi",
+     "z9",
+     0
+    ],
+    [
+     "setAi",
+     "z10",
+     0
+    ],
+    [
+     "setAi",
+     "z11",
+     0
+    ],
+    [
+     "setAi",
+     "z12",
+     0
+    ],
+    [
+     "setAi",
+     "z13",
+     0
+    ],
+    [
+     "setAi",
+     "z14",
+     0
+    ],
+    [
+     "setAi",
+     "z15",
+     0
     ]
    ]
   },
@@ -1595,6 +1937,58 @@
     [
      "appear",
      "y9"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 3,
+    "enemyPhase": true
+   },
+   "do": [
+    [
+     "narrate",
+     "北边尘头又起，呼延灼的后军马步也赶到了。"
+    ],
+    [
+     "appear",
+     "x0"
+    ],
+    [
+     "appear",
+     "x1"
+    ],
+    [
+     "appear",
+     "x2"
+    ],
+    [
+     "appear",
+     "x3"
+    ],
+    [
+     "appear",
+     "x4"
+    ],
+    [
+     "appear",
+     "x5"
+    ],
+    [
+     "appear",
+     "x6"
+    ],
+    [
+     "appear",
+     "x7"
+    ],
+    [
+     "appear",
+     "x8"
+    ],
+    [
+     "appear",
+     "x9"
     ]
    ]
   },
@@ -1665,7 +2059,7 @@
   {
    "on": {
     "killed": "lianhuan",
-    "count": 15
+    "count": 20
    },
    "do": [
     [
