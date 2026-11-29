@@ -1,0 +1,1193 @@
+{
+ "id": "polianma",
+ "title": "宋江大破连环马",
+ "dynamicLevels": true,
+ "rewards": {
+  "gold": 1500
+ },
+ "map": {
+  "custom": "luweilin"
+ },
+ "bgm": [
+  "cavalry",
+  "army"
+ ],
+ "goals": [
+  {
+   "win": "打倒 12 匹连环马，生擒韩滔（打到三成体力以下）",
+   "lose": [
+    "%N倒下",
+    "我方阵亡达到 4 人",
+    "超过 20 回合"
+   ],
+   "hint": "徐宁的「勾连枪法」打中一匹连环马，它和连着的马（4 格以内一匹接一匹算下去）全都被钩倒、昏迷一回合；趁马倒了，众好汉一齐上。芦苇里埋伏着钩镰枪手、挠钩手，马冲进芦苇以后他们才动手"
+  }
+ ],
+ "units": [
+  {
+   "id": "hero",
+   "class": 0,
+   "side": "player",
+   "x": 18,
+   "y": 25,
+   "level": 30,
+   "facing": 0
+  },
+  {
+   "id": "xuning",
+   "class": "xuning",
+   "side": "player",
+   "x": 16,
+   "y": 25,
+   "level": 30,
+   "facing": 0,
+   "name": "金枪手徐宁"
+  },
+  {
+   "id": "linchong",
+   "class": 11,
+   "side": "player",
+   "x": 20,
+   "y": 25,
+   "level": 30,
+   "facing": 0,
+   "name": "林冲"
+  },
+  {
+   "id": "qinming",
+   "class": "qinming",
+   "side": "player",
+   "x": 14,
+   "y": 26,
+   "level": 30,
+   "facing": 0
+  },
+  {
+   "id": "huarong",
+   "class": "huarong",
+   "side": "player",
+   "x": 18,
+   "y": 27,
+   "level": 30,
+   "facing": 0
+  },
+  {
+   "id": "liutang",
+   "class": 17,
+   "side": "player",
+   "x": 22,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "name": "刘唐"
+  },
+  {
+   "id": "duqian",
+   "class": 69,
+   "side": "ally",
+   "x": 23,
+   "y": 27,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "摸着天杜迁"
+  },
+  {
+   "id": "hantao-p",
+   "class": "hantao",
+   "side": "player",
+   "x": 18,
+   "y": 23,
+   "level": 30,
+   "facing": 0,
+   "hidden": true,
+   "name": "百胜将韩滔"
+  },
+  {
+   "id": "gl0",
+   "class": 45,
+   "side": "ally",
+   "x": 5,
+   "y": 19,
+   "level": 30,
+   "facing": 0,
+   "ai": 8,
+   "name": "钩镰枪手",
+   "levelOffset": -1
+  },
+  {
+   "id": "gl1",
+   "class": 44,
+   "side": "ally",
+   "x": 8,
+   "y": 20,
+   "level": 30,
+   "facing": 0,
+   "ai": 8,
+   "name": "挠钩手",
+   "levelOffset": -1
+  },
+  {
+   "id": "gl2",
+   "class": 45,
+   "side": "ally",
+   "x": 10,
+   "y": 19,
+   "level": 30,
+   "facing": 0,
+   "ai": 8,
+   "name": "钩镰枪手",
+   "levelOffset": -1
+  },
+  {
+   "id": "gl3",
+   "class": 44,
+   "side": "ally",
+   "x": 15,
+   "y": 20,
+   "level": 30,
+   "facing": 0,
+   "ai": 8,
+   "name": "挠钩手",
+   "levelOffset": -1
+  },
+  {
+   "id": "gl4",
+   "class": 45,
+   "side": "ally",
+   "x": 17,
+   "y": 19,
+   "level": 30,
+   "facing": 0,
+   "ai": 8,
+   "name": "钩镰枪手",
+   "levelOffset": -1
+  },
+  {
+   "id": "gl5",
+   "class": 44,
+   "side": "ally",
+   "x": 20,
+   "y": 20,
+   "level": 30,
+   "facing": 0,
+   "ai": 8,
+   "name": "挠钩手",
+   "levelOffset": -1
+  },
+  {
+   "id": "gl6",
+   "class": 45,
+   "side": "ally",
+   "x": 23,
+   "y": 19,
+   "level": 30,
+   "facing": 0,
+   "ai": 8,
+   "name": "钩镰枪手",
+   "levelOffset": -1
+  },
+  {
+   "id": "gl7",
+   "class": 44,
+   "side": "ally",
+   "x": 27,
+   "y": 20,
+   "level": 30,
+   "facing": 0,
+   "ai": 8,
+   "name": "挠钩手",
+   "levelOffset": -1
+  },
+  {
+   "id": "gl8",
+   "class": 45,
+   "side": "ally",
+   "x": 30,
+   "y": 19,
+   "level": 30,
+   "facing": 0,
+   "ai": 8,
+   "name": "钩镰枪手",
+   "levelOffset": -1
+  },
+  {
+   "id": "gl9",
+   "class": 44,
+   "side": "ally",
+   "x": 31,
+   "y": 20,
+   "level": 30,
+   "facing": 0,
+   "ai": 8,
+   "name": "挠钩手",
+   "levelOffset": -1
+  },
+  {
+   "id": "huyanzhuo",
+   "class": "huyanzhuo",
+   "side": "enemy",
+   "x": 18,
+   "y": 4,
+   "level": 30,
+   "facing": 2,
+   "enemyRank": "leader",
+   "levelOffset": 2,
+   "hpMultiplier": 2,
+   "name": "双鞭呼延灼"
+  },
+  {
+   "id": "hantao",
+   "class": "hantao",
+   "side": "enemy",
+   "x": 13,
+   "y": 5,
+   "level": 30,
+   "facing": 2,
+   "enemyRank": "leader",
+   "levelOffset": 2,
+   "hpMultiplier": 2,
+   "name": "百胜将韩滔"
+  },
+  {
+   "id": "f0",
+   "class": 32,
+   "side": "enemy",
+   "x": 15,
+   "y": 3,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "levelOffset": 1,
+   "name": "官兵"
+  },
+  {
+   "id": "f1",
+   "class": 38,
+   "side": "enemy",
+   "x": 16,
+   "y": 3,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "levelOffset": 1,
+   "name": "都头"
+  },
+  {
+   "id": "f2",
+   "class": 38,
+   "side": "enemy",
+   "x": 20,
+   "y": 3,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "levelOffset": 1,
+   "name": "都头"
+  },
+  {
+   "id": "f3",
+   "class": 32,
+   "side": "enemy",
+   "x": 21,
+   "y": 3,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "levelOffset": 1,
+   "name": "官兵"
+  },
+  {
+   "id": "f4",
+   "class": 34,
+   "side": "enemy",
+   "x": 17,
+   "y": 2,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "levelOffset": 1,
+   "name": "弓手"
+  },
+  {
+   "id": "f5",
+   "class": 34,
+   "side": "enemy",
+   "x": 19,
+   "y": 2,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "levelOffset": 1,
+   "name": "弓手"
+  },
+  {
+   "id": "w0",
+   "class": 32,
+   "side": "enemy",
+   "x": 4,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "levelOffset": -1,
+   "name": "官兵"
+  },
+  {
+   "id": "w1",
+   "class": 32,
+   "side": "enemy",
+   "x": 5,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "levelOffset": -1,
+   "name": "官兵"
+  },
+  {
+   "id": "w2",
+   "class": 38,
+   "side": "enemy",
+   "x": 6,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "levelOffset": -1,
+   "name": "都头"
+  },
+  {
+   "id": "w3",
+   "class": 32,
+   "side": "enemy",
+   "x": 7,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "levelOffset": -1,
+   "name": "官兵"
+  },
+  {
+   "id": "w4",
+   "class": 34,
+   "side": "enemy",
+   "x": 5,
+   "y": 5,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "levelOffset": -1,
+   "name": "弓手"
+  },
+  {
+   "id": "w5",
+   "class": 34,
+   "side": "enemy",
+   "x": 6,
+   "y": 5,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "levelOffset": -1,
+   "name": "弓手"
+  },
+  {
+   "id": "w6",
+   "class": 32,
+   "side": "enemy",
+   "x": 28,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "levelOffset": -1,
+   "name": "官兵"
+  },
+  {
+   "id": "w7",
+   "class": 32,
+   "side": "enemy",
+   "x": 29,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "levelOffset": -1,
+   "name": "官兵"
+  },
+  {
+   "id": "w8",
+   "class": 38,
+   "side": "enemy",
+   "x": 30,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "levelOffset": -1,
+   "name": "都头"
+  },
+  {
+   "id": "w9",
+   "class": 32,
+   "side": "enemy",
+   "x": 31,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "levelOffset": -1,
+   "name": "官兵"
+  },
+  {
+   "id": "w10",
+   "class": 34,
+   "side": "enemy",
+   "x": 29,
+   "y": 5,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "levelOffset": -1,
+   "name": "弓手"
+  },
+  {
+   "id": "w11",
+   "class": 34,
+   "side": "enemy",
+   "x": 30,
+   "y": 5,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "levelOffset": -1,
+   "name": "弓手"
+  },
+  {
+   "id": "ma0",
+   "class": "lianhuan",
+   "side": "enemy",
+   "x": 9,
+   "y": 8,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "enemyRank": "troop",
+   "levelOffset": 0,
+   "name": "连环马"
+  },
+  {
+   "id": "ma1",
+   "class": "lianhuan",
+   "side": "enemy",
+   "x": 11,
+   "y": 9,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "enemyRank": "troop",
+   "levelOffset": 0,
+   "name": "连环马"
+  },
+  {
+   "id": "ma2",
+   "class": "lianhuan",
+   "side": "enemy",
+   "x": 13,
+   "y": 8,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "enemyRank": "troop",
+   "levelOffset": 0,
+   "name": "连环马"
+  },
+  {
+   "id": "ma3",
+   "class": "lianhuan",
+   "side": "enemy",
+   "x": 15,
+   "y": 9,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "enemyRank": "troop",
+   "levelOffset": 0,
+   "name": "连环马"
+  },
+  {
+   "id": "ma4",
+   "class": "lianhuan",
+   "side": "enemy",
+   "x": 17,
+   "y": 8,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "enemyRank": "troop",
+   "levelOffset": 0,
+   "name": "连环马"
+  },
+  {
+   "id": "ma5",
+   "class": "lianhuan",
+   "side": "enemy",
+   "x": 19,
+   "y": 9,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "enemyRank": "troop",
+   "levelOffset": 0,
+   "name": "连环马"
+  },
+  {
+   "id": "ma6",
+   "class": "lianhuan",
+   "side": "enemy",
+   "x": 21,
+   "y": 8,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "enemyRank": "troop",
+   "levelOffset": 0,
+   "name": "连环马"
+  },
+  {
+   "id": "ma7",
+   "class": "lianhuan",
+   "side": "enemy",
+   "x": 23,
+   "y": 9,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "enemyRank": "troop",
+   "levelOffset": 0,
+   "name": "连环马"
+  },
+  {
+   "id": "ma8",
+   "class": "lianhuan",
+   "side": "enemy",
+   "x": 25,
+   "y": 8,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "enemyRank": "troop",
+   "levelOffset": 0,
+   "name": "连环马"
+  },
+  {
+   "id": "ma9",
+   "class": "lianhuan",
+   "side": "enemy",
+   "x": 27,
+   "y": 9,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "enemyRank": "troop",
+   "levelOffset": 0,
+   "name": "连环马"
+  },
+  {
+   "id": "mb0",
+   "class": "lianhuan",
+   "side": "enemy",
+   "x": 10,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "enemyRank": "troop",
+   "levelOffset": 0,
+   "name": "连环马"
+  },
+  {
+   "id": "mb1",
+   "class": "lianhuan",
+   "side": "enemy",
+   "x": 12,
+   "y": 7,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "enemyRank": "troop",
+   "levelOffset": 0,
+   "name": "连环马"
+  },
+  {
+   "id": "mb2",
+   "class": "lianhuan",
+   "side": "enemy",
+   "x": 14,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "enemyRank": "troop",
+   "levelOffset": 0,
+   "name": "连环马"
+  },
+  {
+   "id": "mb3",
+   "class": "lianhuan",
+   "side": "enemy",
+   "x": 16,
+   "y": 7,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "enemyRank": "troop",
+   "levelOffset": 0,
+   "name": "连环马"
+  },
+  {
+   "id": "mb4",
+   "class": "lianhuan",
+   "side": "enemy",
+   "x": 18,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "enemyRank": "troop",
+   "levelOffset": 0,
+   "name": "连环马"
+  },
+  {
+   "id": "mb5",
+   "class": "lianhuan",
+   "side": "enemy",
+   "x": 20,
+   "y": 7,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "enemyRank": "troop",
+   "levelOffset": 0,
+   "name": "连环马"
+  },
+  {
+   "id": "mb6",
+   "class": "lianhuan",
+   "side": "enemy",
+   "x": 22,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "enemyRank": "troop",
+   "levelOffset": 0,
+   "name": "连环马"
+  },
+  {
+   "id": "mb7",
+   "class": "lianhuan",
+   "side": "enemy",
+   "x": 24,
+   "y": 7,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "enemyRank": "troop",
+   "levelOffset": 0,
+   "name": "连环马"
+  }
+ ],
+ "script": [
+  {
+   "on": "start",
+   "do": [
+    [
+     "title",
+     "梁山泊 · 水边芦苇荆棘林"
+    ],
+    [
+     "turnLimit",
+     20
+    ],
+    [
+     "narrate",
+     "徐宁上山以后，宋江教选军中身材长壮之人，都来聚义厅前，请徐宁教使钩镰枪法。"
+    ],
+    [
+     "say",
+     "xuning",
+     "但凡马上使这般军器，就腰胯里做步上来，上中七路，三钩四拨，一搠一分，共使九个变法。若是步行使这钩镰枪，最好。"
+    ],
+    [
+     "say",
+     "xuning",
+     "四拨三钩通七路，共分九变合神机。二十四步挪前后，一十六翻大转围。"
+    ],
+    [
+     "narrate",
+     "不到半月之间，教成山寨五七百人。吴用便定下破阵之策。"
+    ],
+    [
+     "say",
+     "huyanzhuo",
+     "（横鞭立马）水洼草寇！连日躲在寨里，今日敢出来，正好一发踏平！"
+    ],
+    [
+     "say",
+     "hero",
+     "（低声）军师说了：只引他的马往芦苇里冲，马一进去，就看徐教师的了。"
+    ],
+    [
+     "say",
+     "xuning",
+     "众兄弟只把马脚钩倒。马一倒，连环铁锁一齐绊住，后头的也走不动。"
+    ],
+    [
+     "focus",
+     "huyanzhuo"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 1,
+    "enemyPhase": true
+   },
+   "do": [
+    [
+     "say",
+     "huyanzhuo",
+     "连环马，冲！"
+    ],
+    [
+     "narrate",
+     "官军阵里一声炮响，连环马一齐发作，望着芦苇荆棘林踏将过来。梁山步军望芦苇中乱走。"
+    ],
+    [
+     "charge",
+     [
+      "ma0",
+      "ma1",
+      "ma2",
+      "ma3",
+      "ma4",
+      "ma5",
+      "ma6",
+      "ma7",
+      "ma8",
+      "ma9"
+     ],
+     {
+      "dir": 2,
+      "dist": 10,
+      "hurt": 0.6
+     }
+    ],
+    [
+     "setAi",
+     "ma0",
+     0
+    ],
+    [
+     "setAi",
+     "ma1",
+     0
+    ],
+    [
+     "setAi",
+     "ma2",
+     0
+    ],
+    [
+     "setAi",
+     "ma3",
+     0
+    ],
+    [
+     "setAi",
+     "ma4",
+     0
+    ],
+    [
+     "setAi",
+     "ma5",
+     0
+    ],
+    [
+     "setAi",
+     "ma6",
+     0
+    ],
+    [
+     "setAi",
+     "ma7",
+     0
+    ],
+    [
+     "setAi",
+     "ma8",
+     0
+    ],
+    [
+     "setAi",
+     "ma9",
+     0
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 2
+   },
+   "do": [
+    [
+     "narrate",
+     "芦苇中一声唿哨，埋伏的钩镰枪一齐举手：先钩倒两边马脚，中间的甲马便自咆哮起来；挠钩手搭住，把马上甲士活捉过去。"
+    ],
+    [
+     "setAi",
+     "gl0",
+     0
+    ],
+    [
+     "setAi",
+     "gl1",
+     0
+    ],
+    [
+     "setAi",
+     "gl2",
+     0
+    ],
+    [
+     "setAi",
+     "gl3",
+     0
+    ],
+    [
+     "setAi",
+     "gl4",
+     0
+    ],
+    [
+     "setAi",
+     "gl5",
+     0
+    ],
+    [
+     "setAi",
+     "gl6",
+     0
+    ],
+    [
+     "setAi",
+     "gl7",
+     0
+    ],
+    [
+     "setAi",
+     "gl8",
+     0
+    ],
+    [
+     "setAi",
+     "gl9",
+     0
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 3,
+    "enemyPhase": true
+   },
+   "do": [
+    [
+     "say",
+     "huyanzhuo",
+     "（大怒）后队连环马，一齐上！"
+    ],
+    [
+     "charge",
+     [
+      "mb0",
+      "mb1",
+      "mb2",
+      "mb3",
+      "mb4",
+      "mb5",
+      "mb6",
+      "mb7"
+     ],
+     {
+      "dir": 2,
+      "dist": 10,
+      "hurt": 0.6
+     }
+    ],
+    [
+     "setAi",
+     "mb0",
+     0
+    ],
+    [
+     "setAi",
+     "mb1",
+     0
+    ],
+    [
+     "setAi",
+     "mb2",
+     0
+    ],
+    [
+     "setAi",
+     "mb3",
+     0
+    ],
+    [
+     "setAi",
+     "mb4",
+     0
+    ],
+    [
+     "setAi",
+     "mb5",
+     0
+    ],
+    [
+     "setAi",
+     "mb6",
+     0
+    ],
+    [
+     "setAi",
+     "mb7",
+     0
+    ],
+    [
+     "setAi",
+     "w0",
+     0
+    ],
+    [
+     "setAi",
+     "w1",
+     0
+    ],
+    [
+     "setAi",
+     "w2",
+     0
+    ],
+    [
+     "setAi",
+     "w3",
+     0
+    ],
+    [
+     "setAi",
+     "w4",
+     0
+    ],
+    [
+     "setAi",
+     "w5",
+     0
+    ],
+    [
+     "setAi",
+     "w6",
+     0
+    ],
+    [
+     "setAi",
+     "w7",
+     0
+    ],
+    [
+     "setAi",
+     "w8",
+     0
+    ],
+    [
+     "setAi",
+     "w9",
+     0
+    ],
+    [
+     "setAi",
+     "w10",
+     0
+    ],
+    [
+     "setAi",
+     "w11",
+     0
+    ]
+   ]
+  },
+  {
+   "on": {
+    "killed": "lianhuan",
+    "count": 6
+   },
+   "do": [
+    [
+     "narrate",
+     "那连环马一匹倒了，连着的都绊作一团，满地都是钩倒的甲马。"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "hp": "hantao",
+    "below": 30,
+    "spare": true
+   },
+   "do": [
+    [
+     "say",
+     "hantao",
+     "（马失前蹄）不好……！"
+    ],
+    [
+     "narrate",
+     "刘唐、杜迁拍马赶上，一齐动手，把韩滔拖下马来，众喽啰捆了。"
+    ],
+    [
+     "capture",
+     "hantao"
+    ],
+    [
+     "flag",
+     "ht"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "hp": "huyanzhuo",
+    "below": 30,
+    "spare": true
+   },
+   "do": [
+    [
+     "say",
+     "huyanzhuo",
+     "（看连环马倒了大半）中了草寇的计了！……"
+    ],
+    [
+     "narrate",
+     "呼延灼拨转踢雪乌骓，望西北上便走。"
+    ],
+    [
+     "leave",
+     "huyanzhuo"
+    ],
+    [
+     "flag",
+     "hy"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "killed": "lianhuan",
+    "count": 12
+   },
+   "do": [
+    [
+     "flag",
+     "k"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "flag": "k"
+   },
+   "if": "ht",
+   "do": [
+    [
+     "flag",
+     "win"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "flag": "ht"
+   },
+   "if": "k",
+   "do": [
+    [
+     "flag",
+     "win"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "flag": "win"
+   },
+   "do": [
+    [
+     "narrate",
+     "三千连环甲马，有停半被钩镰枪拨倒，伤损马蹄，剥去皮甲，把来做菜马；二停多好马，牵上山去喂养。五千步军，被三面围得紧急，有望中军躲的，都被钩镰枪拖翻捉了。"
+    ],
+    [
+     "narrate",
+     "呼延灼见势不好，独自一个，奔东北大路走了，一路不敢回梁山泊，投青州慕容知府去了。"
+    ],
+    [
+     "appear",
+     "hantao-p"
+    ],
+    [
+     "narrate",
+     "众喽啰押过韩滔来。宋江亲解其缚，请上聚义厅，彭玘也来相劝。"
+    ],
+    [
+     "say",
+     "hantao-p",
+     "既然彭兄弟已在此，韩滔也愿随众兄弟替天行道。"
+    ],
+    [
+     "say",
+     "xuning",
+     "（笑）这钩镰枪，总算没有白教。"
+    ],
+    [
+     "victory",
+     ""
+    ]
+   ]
+  },
+  {
+   "on": {
+    "dead": "hero"
+   },
+   "do": [
+    [
+     "defeat",
+     "%N倒下了。"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "fallen": 4
+   },
+   "do": [
+    [
+     "defeat",
+     "折了四位头领，梁山大败。"
+    ]
+   ]
+  }
+ ]
+}

@@ -91,6 +91,7 @@ export const CHAPTERS: ChapterDef[] = [
   { name: '呼延灼挂帅', stages: ['mainline/gaotaiwei', 'mainline/guashuai', 'mainline/honglei'] },
   // 负责人 2026-11-28：时迁盗甲（原著第 56 回）新开一章：过场汤隆献计；潜行关鼓上蚤夜盗金甲（起疑 / 学鼠叫、视线被墙挡、博风板藏身，等徐宁四更出门再解皮匣）；过场汤隆赚徐宁上山（徐宁入队）
   { name: '时迁盗甲', stages: ['mainline/xianji', 'mainline/daojia', 'mainline/shijia', 'mainline/zhuigan', 'mainline/zhuanxuning'] },
+  { name: '大破连环马', stages: ['mainline/polianma'] },
 ];
 
 /**

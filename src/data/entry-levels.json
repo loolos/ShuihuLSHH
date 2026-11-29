@@ -162,6 +162,7 @@
     "mainline/shijia": {"xuning":53,"tanglong":53},
     "mainline/zhuigan": {"xuning":53,"tanglong":53,"shiqian":52},
     "mainline/zhuanxuning": {"0":56,"sj-fugitive":52,"xuning":53,"tanglong":53,"shiqian":52},
+    "mainline/polianma": {"0":56,"11":54,"17":51,"xuning":53,"qinming":54,"huarong":52,"hantao":53},
     "n-add04b": {"0":10,"3":10,"5":8,"13":8,"15":8},
     "n-add09b": {"0":21,"3":21,"5":19,"11":18,"13":19,"15":19,"16":20}
   }

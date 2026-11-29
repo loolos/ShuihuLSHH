@@ -2417,6 +2417,7 @@ export class Battle {
         const seg = n > 1 && got < n ? `（${n} 段命中 ${got} 段）` : ''; // 多段攻击每段单独判定【新】
         this.emit({ type: 'message', text: r.damage > 0 ? `${r.crit ? '必殺！' : ''}${r.damage} 點傷害。${seg}` : '未造成敵方傷害。' });
       }
+      if (skill.hookChain && r.hit && this.data.classes[t.classId]?.chain) this.hookChain(t, skill.hookChain);
       if (t.hp === 0) {
         // 击倒的这一下也给伤害经验，与击倒经验合在一起按 65/35 分；溢出的伤害最多算目标最大生命的 20%【新】（负责人 2026-11-13）
         this.kill(u, t, u.side === 'player' ? hitExp(killDamage(r.damage, hp0, t.stats.maxHp), this.rng) : 0);
@@ -2573,6 +2574,29 @@ export class Battle {
       if (bonus) u.buffs.push({ stat: 'defense', value: Math.round((def0 * bonus) / 100), turns: 0, source });
       refreshStats(u, this.data);
     }
+  }
+
+  /** 连在一起的连环马【新】：从 t 起，同阵营的连环马 4 格内一匹接一匹往外找（递推），含 t 自己（活着的） */
+  chainGroup(t: Unit): Unit[] {
+    const pool = this.active().filter((v) => v.side === t.side && !this.spectators.has(v.uid) && this.data.classes[v.classId]?.chain);
+    const seen = new Set<Unit>([t]), queue: Unit[] = [t];
+    while (queue.length) {
+      const a = queue.shift()!;
+      for (const v of pool) if (!seen.has(v) && Math.abs(v.x - a.x) + Math.abs(v.y - a.y) <= CHAIN_RADIUS) { seen.add(v); queue.push(v); }
+    }
+    return [...seen].filter((v) => v.alive && v.present);
+  }
+
+  /** 勾连枪法【新】（负责人 2026-11-28）：打中一匹连环马，连着的整串马一齐昏迷 turns 回合（同 stunFor 的记法） */
+  private hookChain(t: Unit, turns: number) {
+    const group = this.chainGroup(t);
+    for (const v of group) {
+      if (resists(v, 'resistStun')) continue;
+      v.stunTurns = Math.max(v.stunTurns, turns + (this.actsLater(v) ? 0 : 1));
+      if (v.side === this.phase) v.ended = true;
+    }
+    if (group.length) this.emit({ type: 'message', text: `鉤倒了連著的 ${group.length} 匹連環馬！` });
+    for (const v of group) this.emit({ type: 'status', uid: v.uid, text: '被鉤倒了！' });
   }
 
   /** 连环马倒下【新】（负责人 2026-11-28）：铁环连着，紧挨着它的连环马被绊住，移动 −3 一回合（还能出手） */
