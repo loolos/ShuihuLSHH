@@ -1,0 +1,367 @@
+{
+ "name": "马将",
+ "_说明": "大头目档骑兵将领（马军统制、先锋）：亮钢鱼鳞甲金边、披膊、青披风，银盔白缨，骑白马，使长枪。坐骑 Quaternius「Ultimate Animated Animals」Horse_White（CC0）",
+ "body": "male",
+ "height": 1.8,
+ "outfit": [
+  "outfits/male-base.json",
+  "outfits/weapon-spear.json"
+ ],
+ "remove": [
+  "头巾",
+  "发髻",
+  "中衣"
+ ],
+ "poses": "poses/weapons.json",
+ "mount": {
+  "model": "animals/Horse_White.glb",
+  "length": 1.85,
+  "default": "Idle"
+ },
+ "colors": {
+  "skin": [
+   200,
+   156,
+   108
+  ],
+  "短褂": {
+   "color": [
+    40,
+    96,
+    120
+   ],
+   "colors": [
+    [
+     24,
+     60,
+     80
+    ],
+    [
+     24,
+     60,
+     80
+    ],
+    [
+     24,
+     60,
+     80
+    ]
+   ]
+  },
+  "腰带": [
+   200,
+   160,
+   64
+  ],
+  "腰带结": [
+   200,
+   160,
+   64
+  ],
+  "腰带垂": [
+   40,
+   96,
+   120
+  ],
+  "宽裤": [
+   70,
+   70,
+   80
+  ],
+  "裹腿": {
+   "color": [
+    40,
+    36,
+    36
+   ],
+   "colors": [
+    [
+     28,
+     24,
+     24
+    ]
+   ]
+  },
+  "鞋": [
+   28,
+   24,
+   24
+  ]
+ },
+ "add": {
+  "layers": [
+   {
+    "name": "甲身",
+    "bones": [
+     "spine_0[123]",
+     "pelvis"
+    ],
+    "when": "0.96 < z < 1.42 and ax < 0.26",
+    "offset": 0.055,
+    "thickness": 0.014,
+    "color": [
+     176,
+     182,
+     196
+    ],
+    "colors": [
+     {
+      "when": "z < 0.995 or z > 1.395",
+      "color": [
+       210,
+       168,
+       66
+      ]
+     },
+     {
+      "when": "(int(z * 50) + int(ax * 30)) % 2 == 0",
+      "color": [
+       128,
+       134,
+       150
+      ]
+     }
+    ]
+   },
+   {
+    "name": "披膊",
+    "bones": [
+     "clavicle_.*",
+     "upperarm_.*"
+    ],
+    "when": "z > 1.28 and 0.13 < ax < 0.36",
+    "offset": 0.06,
+    "thickness": 0.01,
+    "color": [
+     176,
+     182,
+     196
+    ],
+    "colors": [
+     {
+      "when": "z < 1.295",
+      "color": [
+       210,
+       168,
+       66
+      ]
+     },
+     {
+      "when": "int(ax * 45) % 2 == 0",
+      "color": [
+       128,
+       134,
+       150
+      ]
+     }
+    ]
+   },
+   {
+    "name": "裙甲",
+    "bones": [
+     "pelvis",
+     "thigh_.*"
+    ],
+    "when": "0.70 < z < 0.97 and 0.06 < ax < 0.30",
+    "offset": "0.06 + 0.24 * (0.97 - z)",
+    "thickness": 0.012,
+    "color": [
+     176,
+     182,
+     196
+    ],
+    "colors": [
+     {
+      "when": "z < 0.725",
+      "color": [
+       210,
+       168,
+       66
+      ]
+     },
+     {
+      "when": "int(z * 40) % 2 == 0",
+      "color": [
+       128,
+       134,
+       150
+      ]
+     }
+    ]
+   },
+   {
+    "name": "披风",
+    "bones": [
+     "spine_0[23]",
+     "clavicle_.*"
+    ],
+    "when": "y > 0.02 and 1.05 < z < 1.48 and ax < 0.24",
+    "offset": "0.08 + 0.12 * (1.48 - z)",
+    "thickness": 0.012,
+    "color": [
+     30,
+     110,
+     100
+    ],
+    "folds": 0.8
+   }
+  ],
+  "props": [
+   {
+    "name": "银盔",
+    "bone": "Head",
+    "shape": "sphere",
+    "radius": 0.12,
+    "at": [
+     0,
+     0.01,
+     1.73
+    ],
+    "scale": [
+     1,
+     1.05,
+     0.9
+    ],
+    "color": [
+     196,
+     200,
+     212
+    ]
+   },
+   {
+    "name": "盔檐",
+    "bone": "Head",
+    "shape": "sphere",
+    "radius": 0.13,
+    "at": [
+     0,
+     0.01,
+     1.69
+    ],
+    "scale": [
+     1,
+     1.05,
+     0.14
+    ],
+    "color": [
+     210,
+     168,
+     66
+    ]
+   },
+   {
+    "name": "顿项",
+    "bone": "Head",
+    "shape": "sphere",
+    "radius": 0.12,
+    "at": [
+     0,
+     0.05,
+     1.6
+    ],
+    "scale": [
+     1.05,
+     0.9,
+     0.7
+    ],
+    "color": [
+     128,
+     134,
+     150
+    ]
+   },
+   {
+    "name": "盔顶",
+    "bone": "Head",
+    "shape": "cylinder",
+    "radius": 0.012,
+    "depth": 0.08,
+    "at": [
+     0,
+     0.01,
+     1.86
+    ],
+    "color": [
+     210,
+     168,
+     66
+    ]
+   },
+   {
+    "name": "盔缨",
+    "bone": "Head",
+    "shape": "sphere",
+    "radius": 0.045,
+    "at": [
+     0,
+     0.02,
+     1.92
+    ],
+    "scale": [
+     1,
+     1,
+     1.4
+    ],
+    "color": [
+     236,
+     236,
+     230
+    ]
+   },
+   {
+    "name": "护心镜",
+    "bone": "spine_03",
+    "shape": "sphere",
+    "radius": 0.065,
+    "at": [
+     0,
+     -0.22,
+     1.27
+    ],
+    "scale": [
+     1,
+     0.25,
+     1
+    ],
+    "color": [
+     230,
+     210,
+     140
+    ]
+   }
+  ]
+ },
+ "out": "packs/mainline/sprites/majiang",
+ "frames": 8,
+ "actions": {
+  "idle": "Sword_Idle",
+  "walk": {
+   "from": "Sword_Idle",
+   "mount": "Walk"
+  },
+  "hit": {
+   "from": "Hit_Chest",
+   "mount": "Idle_HitReact1"
+  },
+  "defend": "Sword_Block",
+  "thrust": {
+   "from": "Sword_Attack",
+   "ms": 70
+  },
+  "sweep": {
+   "from": "Sword_Regular_A",
+   "ms": 70
+  },
+  "charge": {
+   "from": "Sword_Attack",
+   "mount": "Gallop",
+   "ms": 70
+  }
+ },
+ "render": {
+  "toonRange": [
+   0.75,
+   1.15
+  ]
+ }
+}

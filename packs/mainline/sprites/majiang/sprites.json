@@ -1,0 +1,104 @@
+{
+ "frame": [
+  160,
+  160
+ ],
+ "anchor": [
+  80,
+  120
+ ],
+ "ppm": 50.0,
+ "actions": {
+  "idle": {
+   "source": "Sword_Idle@Idle",
+   "front": {
+    "file": "idle-front.png",
+    "frames": 8,
+    "ms": 208
+   },
+   "back": {
+    "file": "idle-back.png",
+    "frames": 8,
+    "ms": 208
+   }
+  },
+  "walk": {
+   "source": "Sword_Idle@Walk",
+   "front": {
+    "file": "walk-front.png",
+    "frames": 8,
+    "ms": 208
+   },
+   "back": {
+    "file": "walk-back.png",
+    "frames": 8,
+    "ms": 208
+   }
+  },
+  "hit": {
+   "source": "Hit_Chest@Idle_HitReact1",
+   "front": {
+    "file": "hit-front.png",
+    "frames": 8,
+    "ms": 42
+   },
+   "back": {
+    "file": "hit-back.png",
+    "frames": 8,
+    "ms": 42
+   }
+  },
+  "defend": {
+   "source": "Sword_Block@Idle",
+   "front": {
+    "file": "defend-front.png",
+    "frames": 8,
+    "ms": 154
+   },
+   "back": {
+    "file": "defend-back.png",
+    "frames": 8,
+    "ms": 154
+   }
+  },
+  "thrust": {
+   "source": "Sword_Attack@Idle",
+   "front": {
+    "file": "thrust-front.png",
+    "frames": 8,
+    "ms": 70
+   },
+   "back": {
+    "file": "thrust-back.png",
+    "frames": 8,
+    "ms": 70
+   }
+  },
+  "sweep": {
+   "source": "Sword_Regular_A@Idle",
+   "front": {
+    "file": "sweep-front.png",
+    "frames": 8,
+    "ms": 70
+   },
+   "back": {
+    "file": "sweep-back.png",
+    "frames": 8,
+    "ms": 70
+   }
+  },
+  "charge": {
+   "source": "Sword_Attack@Gallop",
+   "front": {
+    "file": "charge-front.png",
+    "frames": 8,
+    "ms": 70
+   },
+   "back": {
+    "file": "charge-back.png",
+    "frames": 8,
+    "ms": 70
+   }
+  }
+ }
+}
