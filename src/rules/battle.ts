@@ -14,7 +14,7 @@ import { applyBuffs, BAG_SLOTS, buffName, buffShort, type Buff, type BuffStat, c
 import { areaCells, castCells, falloffSkill, castRange, isAllyChargeSkill, isChargeSkill, isRechargeSkill, isSelfChargeSkill, isHealSkill, isStanceSkill, isSupportSkill, learnedSkills, minSkillCost, skillById, skillCost, skillsLearnedAt } from './skills.ts';
 import { Rng } from './rng.ts';
 import { Fire, type FireInput } from './fire.ts';
-import { inZone as inFerry, zoneCenter, zoneDist, type FerryInput, type FerrySide, type FerryState } from './ferry.ts';
+import { inZone as inFerry, zoneCenter, zoneDist, type FerryInput, type FerrySide, type FerryState, type FerryZone } from './ferry.ts';
 import { basicReaches, canStand, inField as fieldHas, kickCritChance, kickDistance, kickHitChance, kickPower, MISS_FACTOR, otherTeam, resolveBall, rollKick, throwIn, traceLine, type BallPlayer, type BallResult, type CujuRules, type Team } from './cuju.ts';
 import { cujuPhase } from './cuju-ai.ts';
 import { firstZone, inZone, mainArea, nextZone, openCells, NPC_TEAM, type RoyaleRules, type RoyaleState, type Zone } from './royale.ts';
@@ -1460,14 +1460,21 @@ export class Battle {
     this.ferryJudge();
     const held = st.owner.filter((o) => o === 'ours').length;
     st.points += held;
-    while (st.wave < f.waves.length && st.points >= f.waves[st.wave].at) this.landWave(f.waves[st.wave++]);
+    // 好汉援军只在我方手里的渡口登场；一处都没有就先等着，下回合再看（负责人 2026-11-28）
+    while (st.wave < f.waves.length && st.points >= f.waves[st.wave].at) {
+      const z = this.ourFerryZone();
+      if (!z) { this.emit({ type: 'message', text: `${f.waves[st.wave].name}已到江邊，渡口卻都在官軍手裡，只得等奪下渡口再上岸。` }); break; }
+      this.landWave(f.waves[st.wave++], z);
+    }
     // 援军到齐后攒够点数复活一位倒下的好汉（一次一个）
     const nr = this.nextRevive();
     if (nr !== null && st.points >= nr) {
-      const fallen = this.units.filter((u) => u.side === 'player' && !u.alive && this.homes.has(u.uid)).sort((a, b) => b.level - a.level)[0];
+      // 开场就在庙旁的好汉回庙旁；后来的援军好汉随机回一处我方渡口，我方一处渡口都没有时援军好汉先不复活
+      const fromWave = (u: Unit) => f.waves.some((w) => w.units.includes(u.uid));
+      const anyOurs = st.owner.includes('ours');
+      const fallen = this.units.filter((u) => u.side === 'player' && !u.alive && this.homes.has(u.uid) && (anyOurs || !fromWave(u))).sort((a, b) => b.level - a.level)[0];
       if (fallen) {
-        // 开场就在庙旁的好汉回庙旁；后来的援军好汉随机回一处渡口
-        const z = f.waves.some((w) => w.units.includes(fallen.uid)) ? f.zones[this.rng.int(f.zones.length)] : null;
+        const z = fromWave(fallen) ? this.ourFerryZone() : null;
         this.respawn(fallen, undefined, z ? zoneCenter(z) : undefined);
         st.revived = (st.revived ?? 0) + 1;
         this.emit({ type: 'message', text: `援軍點數到了 ${nr}：${fallen.name}重整旗鼓，回到${z ? z.name : '廟旁'}再戰！` });
@@ -1534,10 +1541,19 @@ export class Battle {
     st.fresh = [];
   }
 
-  /** 援军随机挑一处渡口，在它旁边登场（不管渡口在哪边手里；负责人 2026-11-28） */
-  private landWave(w: FerryInput['waves'][number]) {
-    const zones = this.ferries!.zones;
-    const z = zones[this.rng.int(zones.length)];
+  /** 随机挑一处我方手里的渡口，有几处时尽量不挑上一次登场的那处（负责人 2026-11-28）；一处都没有是 null */
+  private ourFerryZone(): FerryZone | null {
+    const st = this.ferry!, zones = this.ferries!.zones;
+    const mine = zones.map((_, i) => i).filter((i) => st.owner[i] === 'ours');
+    if (!mine.length) return null;
+    const fresh = mine.length > 1 ? mine.filter((i) => i !== st.lastLand) : mine;
+    const i = fresh[this.rng.int(fresh.length)];
+    st.lastLand = i;
+    return zones[i];
+  }
+
+  /** 一拨好汉援军在渡口 z 旁登场 */
+  private landWave(w: FerryInput['waves'][number], z: FerryZone) {
     const c = zoneCenter(z);
     for (const uid of w.units) {
       const u = this.unit(uid);
