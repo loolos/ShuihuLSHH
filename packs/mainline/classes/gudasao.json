@@ -1,0 +1,373 @@
+{
+  "id": "gudasao",
+  "name": "顾大嫂",
+  "hero": true,
+  "base": {
+    "hp": 120,
+    "mp": 80,
+    "attack": 68,
+    "defense": 24,
+    "hit": 82,
+    "agility": 38,
+    "crit": 14
+  },
+  "move": 5,
+  "weaponType": 6,
+  "items": [
+    0,
+    85,
+    0
+  ],
+  "skills": [
+    {
+      "id": "gds-dao",
+      "name": "双刀",
+      "from": 215,
+      "anim": "slash-a",
+      "hitAt": [
+        0.45
+      ]
+    },
+    {
+      "id": "gds-pu",
+      "selfBuffs": [
+        {
+          "stat": "agility",
+          "value": 25,
+          "turns": 2
+        }
+      ],
+      "name": "母大虫扑食",
+      "from": 218,
+      "anim": "dash",
+      "hitAt": [
+        0.4
+      ],
+      "learnLevel": 1,
+      "power": 30,
+      "mpCost": 25,
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "hitFx": "blood"
+    },
+    {
+      "id": "gds-xuan1",
+      "name": "母大虫旋刀LV1",
+      "from": 219,
+      "anim": "spin",
+      "learnLevel": 4,
+      "rangeMin": 0,
+      "rangeMax": 0,
+      "power": 25,
+      "mpCost": 30,
+      "areaPattern": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "hitAt": [
+        0.3,
+        0.45
+      ],
+      "hitFx": "blood"
+    },
+    {
+      "id": "gds-xuan2",
+      "name": "母大虫旋刀LV2",
+      "from": 219,
+      "anim": "spin",
+      "learnLevel": 14,
+      "rangeMin": 0,
+      "rangeMax": 0,
+      "power": 35,
+      "mpCost": 50,
+      "areaPattern": [
+        [
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "hitAt": [
+        0.3,
+        0.45
+      ],
+      "hitFx": "blood"
+    },
+    {
+      "id": "gds-xuan3",
+      "ringFalloff": 0.15,
+      "name": "母大虫旋刀LV3",
+      "from": 219,
+      "anim": "spin",
+      "learnLevel": 24,
+      "rangeMin": 0,
+      "rangeMax": 0,
+      "power": 45,
+      "mpCost": 75,
+      "areaPattern": [
+        [
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "hitAt": [
+        0.25,
+        0.4,
+        0.55
+      ],
+      "hitFx": "blood"
+    },
+    {
+      "id": "gds-xuan4",
+      "ringFalloff": 0.15,
+      "name": "母大虫旋刀LV4",
+      "from": 219,
+      "anim": "spin",
+      "learnLevel": 34,
+      "rangeMin": 0,
+      "rangeMax": 0,
+      "power": 55,
+      "mpCost": 105,
+      "areaPattern": [
+        [
+          -1,
+          -2
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          1,
+          -2
+        ],
+        [
+          -2,
+          -1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "hitAt": [
+        0.25,
+        0.4,
+        0.55
+      ],
+      "hitFx": "blood"
+    },
+    {
+      "id": "gds-fei",
+      "name": "飞刀",
+      "from": 48,
+      "anim": "throw",
+      "hitAt": [
+        0.5
+      ],
+      "learnLevel": 8,
+      "power": 30,
+      "mpCost": 30,
+      "rangeMin": 2,
+      "rangeMax": 4,
+      "rangedDamage": [
+        1,
+        0.6
+      ]
+    },
+    {
+      "id": "gds-qi",
+      "name": "聚气",
+      "from": 220,
+      "anim": "defend",
+      "learnLevel": 10
+    },
+    {
+      "id": "gds-xian",
+      "name": "石碓翻腿",
+      "from": 219,
+      "anim": "heavy-combo",
+      "hitAt": [
+        0.2,
+        0.45,
+        0.75
+      ],
+      "learnLevel": 16,
+      "power": 60,
+      "mpCost": 60,
+      "stun": 30,
+      "hitFx": "impact"
+    },
+    {
+      "id": "gds-xian-2",
+      "name": "石碓翻腿LV2",
+      "from": 219,
+      "anim": "heavy-combo",
+      "hitAt": [
+        0.2,
+        0.45,
+        0.75
+      ],
+      "learnLevel": 46,
+      "power": 75,
+      "mpCost": 75,
+      "stun": 30,
+      "hitFx": "impact"
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/gudasao",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit-chest",
+    "defend": "defend"
+  },
+  "face": {
+    "file": "faces/gudasao.png"
+  }
+}

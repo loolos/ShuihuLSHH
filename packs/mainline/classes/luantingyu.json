@@ -1,0 +1,62 @@
+{
+  "id": "luantingyu",
+  "name": "栾廷玉",
+  "base": {
+    "hp": 180,
+    "mp": 140,
+    "attack": 80,
+    "defense": 36,
+    "hit": 98,
+    "agility": 40,
+    "crit": 15
+  },
+  "move": 5,
+  "weaponType": 3,
+  "items": [
+    0,
+    84,
+    113
+  ],
+  "skills": [
+    {
+      "id": "lt-bang",
+      "name": "铁棒",
+      "from": 221,
+      "anim": 0
+    },
+    {
+      "id": "lt-chui",
+      "name": "飞锤",
+      "from": 222,
+      "anim": 1,
+      "type": 3,
+      "rangeMin": 2,
+      "rangeMax": 4,
+      "power": 30,
+      "mpCost": 35,
+      "stun": 20,
+      "effect": 32
+    }
+  ],
+  "sprite": {
+    "fromClass": 39,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          16,
+          31
+        ],
+        "k": 0.5
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/luantingyu.png"
+  }
+}

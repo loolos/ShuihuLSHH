@@ -1,0 +1,56 @@
+{
+  "id": "jiebao-jia",
+  "name": "解宝",
+  "hero": true,
+  "base": {
+    "hp": 110,
+    "mp": 75,
+    "attack": 70,
+    "defense": 26,
+    "hit": 84,
+    "agility": 38,
+    "crit": 18
+  },
+  "move": 4,
+  "weaponType": 9,
+  "items": [
+    0,
+    84,
+    0
+  ],
+  "skills": [
+    {
+      "id": "jbj-zhuang",
+      "name": "枷撞",
+      "from": 113,
+      "anim": "ram",
+      "power": 0,
+      "hitAt": [
+        0.15
+      ]
+    },
+    {
+      "id": "jbj-da",
+      "name": "枷打",
+      "from": 225,
+      "anim": "spin",
+      "type": 2,
+      "area": 1,
+      "power": 20,
+      "mpCost": 0,
+      "hitAt": [
+        0.45
+      ]
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/jiebao-jia",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit",
+    "defend": "defend"
+  },
+  "face": {
+    "file": "faces/jiebao.png"
+  }
+}

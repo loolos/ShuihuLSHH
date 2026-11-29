@@ -1,0 +1,60 @@
+{
+  "id": "wolf",
+  "name": "狼",
+  "base": {
+    "hp": 100,
+    "mp": 60,
+    "attack": 40,
+    "defense": 12,
+    "hit": 75,
+    "agility": 50,
+    "crit": 4
+  },
+  "move": 8,
+  "skills": [
+    {
+      "id": "wolf-bite",
+      "name": "扑咬",
+      "from": 179,
+      "anim": "attack",
+      "hitAt": [
+        0.55
+      ],
+      "power": 5
+    },
+    {
+      "id": "wolf-pounce",
+      "name": "飞扑",
+      "from": 8,
+      "anim": "pounce",
+      "hitAt": [
+        0.55
+      ],
+      "power": 25,
+      "mpCost": 20,
+      "rangeMin": 1,
+      "rangeMax": 3
+    },
+    {
+      "id": "wolf-tear",
+      "name": "撕咬",
+      "from": 179,
+      "anim": "attack",
+      "hitAt": [
+        0.4,
+        0.7
+      ],
+      "power": 25,
+      "mpCost": 20
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/wolf",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit",
+    "defend": "defend",
+    "head": 33
+  },
+  "face": null
+}

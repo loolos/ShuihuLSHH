@@ -10,6 +10,7 @@ import { HERO_SELF_BUFFS, type ClassDef, type GameData, type SkillDef } from '..
 import { isRechargeSkill, isStanceSkill, learnedSkills, skillBonusText, skillTags } from '../src/rules/skills.ts';
 import { withCharge } from '../src/rules/ai.ts';
 import { loadPackFromDisk } from '../tools/sim-pack.ts';
+import { readPackDir } from '../src/packs/source-node.ts';
 
 const basic: SkillDef = {
   name: '普通攻擊', skillId: 221, type: 5, group: 0, hidden: false,
@@ -29,7 +30,7 @@ const act = (index: number, type: number, side: ActUnit['side'], x: number, y: n
   items: [0, 0, 0, 0, 0, 0, 0], extra: [0, 0, 0], raw: [],
 });
 
-const pack: PackJson = JSON.parse(fs.readFileSync('packs/mainline/pack.json', 'utf8'));
+const pack: PackJson = readPackDir('mainline').pack;
 /** 戴宗（借职业 38 的动作）：神行法 = 架势技 */
 function daizong() {
   const classes = Array<ClassDef>(72);

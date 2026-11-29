@@ -1,0 +1,57 @@
+{
+  "id": "qibing-chief",
+  "name": "马军统制",
+  "tier": "chief",
+  "tweak": {
+    "pct": {
+      "attack": 10,
+      "agility": 10,
+      "defense": -5
+    }
+  },
+  "move": 8,
+  "weaponType": 4,
+  "items": [
+    0,
+    102,
+    130
+  ],
+  "skills": [
+    {
+      "id": "qbc-qiang",
+      "name": "枪",
+      "from": 221,
+      "anim": "thrust"
+    },
+    {
+      "id": "qbc-tazhen",
+      "name": "铁骑踏阵",
+      "from": 226,
+      "anim": "charge",
+      "type": 1,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "area": 7,
+      "damageScale": 0.4,
+      "stun": 25,
+      "stunFor": 1,
+      "effect": 9,
+      "learnLevel": 15,
+      "mpCost": 180,
+      "power": 0,
+      "critMod": -10,
+      "hitMod": 0,
+      "volley": true
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/majiang",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit",
+    "defend": "defend"
+  },
+  "face": {
+    "file": "faces/qibing-chief.png"
+  }
+}

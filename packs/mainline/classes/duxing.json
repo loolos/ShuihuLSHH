@@ -1,0 +1,76 @@
+{
+  "id": "duxing",
+  "name": "杜兴",
+  "hero": true,
+  "base": {
+    "hp": 100,
+    "mp": 80,
+    "attack": 60,
+    "defense": 25,
+    "hit": 85,
+    "agility": 35,
+    "crit": 12
+  },
+  "move": 5,
+  "weaponType": 0,
+  "items": [
+    0,
+    89,
+    113
+  ],
+  "skills": [
+    {
+      "id": "dx-quan",
+      "name": "鬼脸拳",
+      "from": 221,
+      "anim": 0
+    },
+    {
+      "id": "dx-tui",
+      "name": "连环腿",
+      "from": 222,
+      "anim": 1,
+      "learnLevel": 1,
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "power": 20,
+      "mpCost": 20
+    },
+    {
+      "id": "dx-hui",
+      "name": "石灰包",
+      "from": 222,
+      "anim": 1,
+      "learnLevel": 4,
+      "type": 3,
+      "area": 2,
+      "rangeMin": 2,
+      "rangeMax": 3,
+      "power": 10,
+      "mpCost": 35,
+      "stun": 20,
+      "effect": 32
+    }
+  ],
+  "sprite": {
+    "fromClass": 37,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          80,
+          95
+        ],
+        "k": 0.7
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/duxing.png"
+  }
+}

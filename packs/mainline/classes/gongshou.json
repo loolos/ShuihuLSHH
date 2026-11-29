@@ -1,0 +1,72 @@
+{
+  "id": "gongshou",
+  "name": "弓弩都头",
+  "tier": "officer",
+  "tweak": {
+    "pct": {
+      "hit": 12,
+      "attack": -5,
+      "defense": -10,
+      "agility": 5
+    }
+  },
+  "move": 5,
+  "weaponType": 11,
+  "items": [
+    0,
+    0,
+    0
+  ],
+  "skills": [
+    {
+      "id": "gs-she",
+      "name": "长弓",
+      "from": 222,
+      "anim": "shoot",
+      "hitAt": [
+        0.75
+      ],
+      "type": 10,
+      "rangeMin": 1,
+      "rangeMax": 7,
+      "area": 1,
+      "power": 0,
+      "mpCost": 0,
+      "critMod": 0,
+      "effect": 53
+    },
+    {
+      "id": "gs-yu",
+      "name": "箭雨",
+      "from": 222,
+      "anim": "shoot",
+      "hitAt": [
+        0.75
+      ],
+      "type": 14,
+      "area": 8,
+      "rangeMin": 1,
+      "rangeMax": 8,
+      "learnLevel": 10,
+      "power": 30,
+      "mpCost": 110,
+      "critMod": 0,
+      "effect": 53,
+      "rangedDamage": [
+        0.5,
+        0.1
+      ],
+      "volley": true
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/gongshou",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit",
+    "defend": "defend"
+  },
+  "face": {
+    "file": "faces/gongshou.png"
+  }
+}

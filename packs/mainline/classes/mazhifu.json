@@ -1,0 +1,49 @@
+{
+  "id": "mazhifu",
+  "name": "马知府",
+  "base": {
+    "hp": 80,
+    "mp": 40,
+    "attack": 30,
+    "defense": 15,
+    "hit": 60,
+    "agility": 20,
+    "crit": 0
+  },
+  "move": 4,
+  "weaponType": 0,
+  "items": [
+    0,
+    0,
+    0
+  ],
+  "skills": [
+    {
+      "id": "mzf-0",
+      "name": "惊堂木",
+      "from": 221,
+      "anim": 0
+    }
+  ],
+  "sprite": {
+    "fromClass": 29,
+    "recolor": [
+      {
+        "src": [
+          [
+            64,
+            79
+          ]
+        ],
+        "dst": [
+          32,
+          47
+        ],
+        "k": 0.9
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/mazhifu.png"
+  }
+}

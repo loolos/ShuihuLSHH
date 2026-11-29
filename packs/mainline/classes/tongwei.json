@@ -1,0 +1,115 @@
+{
+  "id": "tongwei",
+  "name": "童威",
+  "hero": true,
+  "base": {
+    "hp": 90,
+    "mp": 80,
+    "attack": 62,
+    "defense": 22,
+    "hit": 72,
+    "agility": 45,
+    "crit": 15
+  },
+  "move": 6,
+  "weaponType": 6,
+  "items": [
+    31,
+    84,
+    114
+  ],
+  "skills": [
+    {
+      "id": "tw-dao",
+      "name": "分波刀",
+      "from": 221,
+      "anim": 0,
+      "hits": [
+        {
+          "frame": 9,
+          "percent": 100,
+          "dir": 0
+        }
+      ]
+    },
+    {
+      "id": "tw-jiao",
+      "name": "蛟龙出洞",
+      "from": 221,
+      "anim": 2,
+      "type": 7,
+      "area": 1,
+      "power": 45,
+      "mpCost": 30,
+      "hitMod": 10,
+      "critMod": 20,
+      "hits": [
+        {
+          "frame": 9,
+          "percent": 30,
+          "dir": 0
+        },
+        {
+          "frame": 18,
+          "percent": 30,
+          "dir": 0
+        },
+        {
+          "frame": 23,
+          "percent": 40,
+          "dir": 0
+        }
+      ]
+    },
+    {
+      "id": "tw-ci",
+      "name": "飞鱼刺",
+      "from": 222,
+      "anim": 1,
+      "learnLevel": 6,
+      "type": 6,
+      "rangeMin": 1,
+      "rangeMax": 4,
+      "area": 1,
+      "power": 30,
+      "mpCost": 25,
+      "hitMod": 10,
+      "critMod": 10,
+      "hits": [
+        {
+          "frame": 11,
+          "percent": 100,
+          "dir": 0
+        }
+      ]
+    },
+    {
+      "id": "tw-qi",
+      "name": "换气",
+      "from": 227,
+      "anim": 3,
+      "learnLevel": 10
+    }
+  ],
+  "sprite": {
+    "fromClass": 61,
+    "recolor": [
+      {
+        "src": [
+          [
+            80,
+            95
+          ]
+        ],
+        "dst": [
+          160,
+          175
+        ],
+        "k": 1
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/tongwei.png"
+  }
+}

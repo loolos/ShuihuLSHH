@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { readPackDir } from '../src/packs/source-node.ts';
 
 const root = path.join(__dirname, '..');
 const man = JSON.parse(fs.readFileSync(path.join(root, 'gamedata/sprites/man.json'), 'utf8')) as { sheets: Record<string, unknown> };
@@ -17,7 +18,7 @@ describe('扩展包技能的出手动作', () => {
     const file = path.join(root, 'packs', dir, 'pack.json');
     if (!fs.existsSync(file)) continue;
     it(dir, () => {
-      const pack = JSON.parse(fs.readFileSync(file, 'utf8')) as { classes?: ClassJson[] };
+      const pack = readPackDir(dir).pack as unknown as { classes?: ClassJson[] };
       const bad: string[] = [];
       for (const c of pack.classes ?? []) {
         const from = c.sprite?.fromClass;

@@ -1,0 +1,63 @@
+{
+  "id": "liyun",
+  "name": "李云",
+  "base": {
+    "hp": 130,
+    "mp": 110,
+    "attack": 66,
+    "defense": 28,
+    "hit": 95,
+    "agility": 40,
+    "crit": 15
+  },
+  "move": 5,
+  "weaponType": 0,
+  "items": [
+    0,
+    85,
+    0
+  ],
+  "skills": [
+    {
+      "id": "ly-quan",
+      "name": "青眼虎拳",
+      "from": 221,
+      "anim": 0
+    },
+    {
+      "id": "ly-xuan",
+      "name": "猛虎回身",
+      "from": 225,
+      "anim": 1,
+      "power": 20,
+      "mpCost": 30
+    },
+    {
+      "id": "ly-qi",
+      "name": "凝神",
+      "from": 227,
+      "anim": 2
+    }
+  ],
+  "sprite": {
+    "fromClass": 38,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          80,
+          95
+        ],
+        "k": 0.85
+      }
+    ]
+  },
+  "face": {
+    "fromHead": 38
+  }
+}

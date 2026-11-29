@@ -1,0 +1,46 @@
+{
+  "id": "cow",
+  "name": "牛",
+  "base": {
+    "hp": 110,
+    "mp": 30,
+    "attack": 28,
+    "defense": 14,
+    "hit": 68,
+    "agility": 25,
+    "crit": 2
+  },
+  "move": 5,
+  "skills": [
+    {
+      "id": "cow-butt",
+      "name": "顶撞",
+      "from": 179,
+      "anim": "headbutt",
+      "hitAt": [
+        0.35
+      ],
+      "power": 5
+    },
+    {
+      "id": "cow-kick",
+      "name": "后踢",
+      "from": 179,
+      "anim": "kick",
+      "hitAt": [
+        0.7
+      ],
+      "power": 15,
+      "mpCost": 15
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/cow",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit",
+    "defend": "defend",
+    "head": 57
+  },
+  "face": null
+}

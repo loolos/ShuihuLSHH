@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { readExeTables } from '../src/formats/exe.ts';
 import { parsePasHeader } from '../src/formats/pas.ts';
 import { CHAPTERS, chapterLabel, chapterOf, chapterSequence, insertPlaces, validateChapters, type ChapterDef } from '../src/rules/chapters.ts';
+import { readPackDir } from '../src/packs/source-node.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -12,10 +13,10 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 function registeredInserts(): string[] {
   const ids = JSON.parse(fs.readFileSync(path.join(ROOT, 'packs/index.json'), 'utf8')) as string[];
   return ids.flatMap((id) => {
-    const pack = JSON.parse(fs.readFileSync(path.join(ROOT, 'packs', id, 'pack.json'), 'utf8'));
+    const { pack, stages } = readPackDir(id);
     if (pack.entry !== 'mainline') return [];
     // sideStory：主线包里的独立外传（蹴鞠），不进章节表
-    return (pack.stages as string[]).map((f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'packs', id, f), 'utf8'))).filter((s) => !s.sideStory).map((s) => `${id}/${s.id}`);
+    return stages.filter((s) => !s.sideStory).map((s) => `${id}/${s.id}`);
   });
 }
 

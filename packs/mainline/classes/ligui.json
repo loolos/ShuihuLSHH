@@ -1,0 +1,40 @@
+{
+  "id": "ligui",
+  "name": "李鬼",
+  "base": {
+    "hp": 60,
+    "mp": 20,
+    "attack": 30,
+    "defense": 12,
+    "hit": 55,
+    "agility": 20,
+    "crit": 0
+  },
+  "move": 5,
+  "skills": [
+    {
+      "id": "lg-fu",
+      "name": "假板斧",
+      "from": 221,
+      "anim": "axe-four",
+      "poison": 0,
+      "stun": 0,
+      "hitAt": [
+        0.1125,
+        0.3625,
+        0.6125,
+        0.8625
+      ]
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/likui",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit-chest",
+    "defend": "crouch-idle"
+  },
+  "face": {
+    "fromHead": 22
+  }
+}

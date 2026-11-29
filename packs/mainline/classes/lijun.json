@@ -1,0 +1,272 @@
+{
+  "id": "lijun",
+  "name": "李俊",
+  "hero": true,
+  "base": {
+    "hp": 105,
+    "mp": 100,
+    "attack": 64,
+    "defense": 25,
+    "hit": 70,
+    "agility": 38,
+    "crit": 15
+  },
+  "move": 6,
+  "weaponType": 10,
+  "items": [
+    0,
+    84,
+    114
+  ],
+  "skills": [
+    {
+      "id": "lj-quan",
+      "name": "混江拳",
+      "from": 179,
+      "anim": 0
+    },
+    {
+      "id": "lj-fan",
+      "name": "翻江掌",
+      "from": 65,
+      "anim": 0,
+      "learnLevel": 4,
+      "power": 30,
+      "mpCost": 25,
+      "hits": [
+        {
+          "frame": 6,
+          "percent": 50,
+          "dir": 0
+        },
+        {
+          "frame": 12,
+          "percent": 50,
+          "dir": 0
+        }
+      ]
+    },
+    {
+      "id": "lj-qin",
+      "name": "浪里擒龙",
+      "from": 65,
+      "anim": 1,
+      "learnLevel": 8,
+      "power": 35,
+      "mpCost": 30,
+      "stun": 30,
+      "hits": [
+        {
+          "frame": 6,
+          "percent": 20,
+          "dir": 0
+        },
+        {
+          "frame": 9,
+          "percent": 20,
+          "dir": 0
+        },
+        {
+          "frame": 12,
+          "percent": 20,
+          "dir": 0
+        },
+        {
+          "frame": 15,
+          "percent": 20,
+          "dir": 0
+        },
+        {
+          "frame": 18,
+          "percent": 20,
+          "dir": 0
+        }
+      ]
+    },
+    {
+      "id": "lj-qi",
+      "name": "混江聚气",
+      "from": 182,
+      "anim": 2,
+      "learnLevel": 10
+    },
+    {
+      "id": "lj-xuan",
+      "selfBuffs": [
+        {
+          "stat": "defense",
+          "value": 25,
+          "turns": 2
+        }
+      ],
+      "name": "江心漩涡",
+      "from": 181,
+      "anim": 1,
+      "learnLevel": 13,
+      "type": 12,
+      "area": 1,
+      "power": 30,
+      "mpCost": 40,
+      "hits": [
+        {
+          "frame": 6,
+          "percent": 50,
+          "dir": 0
+        },
+        {
+          "frame": 14,
+          "percent": 50,
+          "dir": 0
+        }
+      ]
+    },
+    {
+      "id": "lj-wang-1",
+      "name": "天罗地网LV1",
+      "from": 69,
+      "anim": 0,
+      "learnLevel": 16,
+      "mpCost": 45,
+      "hits": [
+        {
+          "frame": 10,
+          "percent": 100,
+          "dir": 0
+        }
+      ]
+    },
+    {
+      "id": "lj-wang-2",
+      "name": "天罗地网LV2",
+      "from": 70,
+      "anim": 0,
+      "learnLevel": 22,
+      "mpCost": 65,
+      "hits": [
+        {
+          "frame": 10,
+          "percent": 100,
+          "dir": 0
+        }
+      ]
+    },
+    {
+      "id": "lj-long",
+      "name": "混江龙卷",
+      "from": 181,
+      "anim": 1,
+      "learnLevel": 25,
+      "power": 55,
+      "mpCost": 85,
+      "hits": [
+        {
+          "frame": 6,
+          "percent": 40,
+          "dir": 0
+        },
+        {
+          "frame": 12,
+          "percent": 30,
+          "dir": 0
+        },
+        {
+          "frame": 18,
+          "percent": 30,
+          "dir": 0
+        }
+      ]
+    },
+    {
+      "id": "lj-long-2",
+      "name": "混江龙卷LV2",
+      "from": 181,
+      "anim": 1,
+      "learnLevel": 42,
+      "power": 70,
+      "mpCost": 100,
+      "hits": [
+        {
+          "frame": 6,
+          "percent": 40,
+          "dir": 0
+        },
+        {
+          "frame": 12,
+          "percent": 30,
+          "dir": 0
+        },
+        {
+          "frame": 18,
+          "percent": 30,
+          "dir": 0
+        }
+      ]
+    },
+    {
+      "id": "lj-wang-3",
+      "name": "天罗地网LV3",
+      "from": 71,
+      "anim": 0,
+      "learnLevel": 28,
+      "mpCost": 90,
+      "hits": [
+        {
+          "frame": 10,
+          "percent": 100,
+          "dir": 0
+        }
+      ]
+    },
+    {
+      "id": "lj-wang-4",
+      "name": "天罗地网LV4",
+      "from": 71,
+      "anim": 0,
+      "learnLevel": 46,
+      "mpCost": 110,
+      "hits": [
+        {
+          "frame": 10,
+          "percent": 100,
+          "dir": 0
+        }
+      ],
+      "area": 4,
+      "power": 75
+    }
+  ],
+  "sprite": {
+    "fromClass": 62,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          144,
+          156
+        ],
+        "k": 0.7
+      },
+      {
+        "src": [
+          [
+            64,
+            95
+          ]
+        ],
+        "dst": [
+          16,
+          31
+        ],
+        "k": 0.5
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/lijun.png"
+  }
+}

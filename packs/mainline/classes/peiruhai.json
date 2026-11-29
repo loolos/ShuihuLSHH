@@ -1,0 +1,41 @@
+{
+  "id": "peiruhai",
+  "name": "裴如海",
+  "base": {
+    "hp": 70,
+    "mp": 40,
+    "attack": 30,
+    "defense": 15,
+    "hit": 60,
+    "agility": 25,
+    "crit": 0
+  },
+  "move": 4,
+  "weaponType": 0,
+  "items": [
+    0,
+    0,
+    0
+  ],
+  "skills": [
+    {
+      "id": "prh-quan",
+      "name": "念珠",
+      "from": 221,
+      "anim": "punch-jab",
+      "hitAt": [
+        0.5
+      ]
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/peiruhai",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit-chest",
+    "defend": "crouch-idle"
+  },
+  "face": {
+    "fromHead": 28
+  }
+}

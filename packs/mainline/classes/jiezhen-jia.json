@@ -1,0 +1,56 @@
+{
+  "id": "jiezhen-jia",
+  "name": "解珍",
+  "hero": true,
+  "base": {
+    "hp": 105,
+    "mp": 80,
+    "attack": 68,
+    "defense": 26,
+    "hit": 88,
+    "agility": 40,
+    "crit": 16
+  },
+  "move": 4,
+  "weaponType": 9,
+  "items": [
+    0,
+    84,
+    0
+  ],
+  "skills": [
+    {
+      "id": "jzj-zhuang",
+      "name": "枷撞",
+      "from": 63,
+      "anim": "ram",
+      "power": 0,
+      "hitAt": [
+        0.15
+      ]
+    },
+    {
+      "id": "jzj-da",
+      "name": "枷打",
+      "from": 225,
+      "anim": "spin",
+      "type": 2,
+      "area": 1,
+      "power": 20,
+      "mpCost": 0,
+      "hitAt": [
+        0.45
+      ]
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/jiezhen-jia",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit",
+    "defend": "defend"
+  },
+  "face": {
+    "file": "faces/jiezhen.png"
+  }
+}

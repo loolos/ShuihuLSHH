@@ -1,0 +1,111 @@
+{
+  "id": "tongmeng",
+  "name": "童猛",
+  "hero": true,
+  "base": {
+    "hp": 95,
+    "mp": 80,
+    "attack": 66,
+    "defense": 24,
+    "hit": 66,
+    "agility": 36,
+    "crit": 8
+  },
+  "move": 5,
+  "weaponType": 10,
+  "items": [
+    77,
+    86,
+    126
+  ],
+  "skills": [
+    {
+      "id": "tm-jiang",
+      "name": "拍浪桨",
+      "from": 221,
+      "anim": 0,
+      "hits": [
+        {
+          "frame": 16,
+          "percent": 100,
+          "dir": 0
+        }
+      ]
+    },
+    {
+      "id": "tm-fan",
+      "name": "翻江桨",
+      "from": 221,
+      "anim": 1,
+      "type": 7,
+      "area": 1,
+      "power": 40,
+      "mpCost": 25,
+      "stun": 25,
+      "hitMod": 0,
+      "critMod": 5,
+      "hits": [
+        {
+          "frame": 13,
+          "percent": 50,
+          "dir": 0
+        },
+        {
+          "frame": 27,
+          "percent": 50,
+          "dir": 0
+        }
+      ]
+    },
+    {
+      "id": "tm-zhi",
+      "name": "浪涌飞桨",
+      "from": 222,
+      "anim": 0,
+      "learnLevel": 6,
+      "type": 6,
+      "rangeMin": 1,
+      "rangeMax": 3,
+      "area": 1,
+      "power": 30,
+      "mpCost": 25,
+      "hitMod": 0,
+      "critMod": 5,
+      "hits": [
+        {
+          "frame": 16,
+          "percent": 100,
+          "dir": 0
+        }
+      ]
+    },
+    {
+      "id": "tm-qi",
+      "name": "闭气",
+      "from": 227,
+      "anim": 2,
+      "learnLevel": 10
+    }
+  ],
+  "sprite": {
+    "fromClass": 52,
+    "recolor": [
+      {
+        "src": [
+          [
+            96,
+            111
+          ]
+        ],
+        "dst": [
+          144,
+          156
+        ],
+        "k": 0.9
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/tongmeng.png"
+  }
+}

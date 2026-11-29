@@ -1,0 +1,49 @@
+{
+  "id": "yintianxi",
+  "name": "殷天锡",
+  "base": {
+    "hp": 80,
+    "mp": 40,
+    "attack": 34,
+    "defense": 12,
+    "hit": 60,
+    "agility": 20,
+    "crit": 0
+  },
+  "move": 3,
+  "weaponType": 0,
+  "items": [
+    0,
+    88,
+    0
+  ],
+  "skills": [
+    {
+      "id": "ytx-bian",
+      "name": "马鞭",
+      "from": 221,
+      "anim": 0
+    }
+  ],
+  "sprite": {
+    "fromClass": 57,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          64,
+          79
+        ],
+        "k": 0.8
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/yintianxi.png"
+  }
+}

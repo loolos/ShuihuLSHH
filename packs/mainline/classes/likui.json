@@ -1,0 +1,314 @@
+{
+  "id": "likui",
+  "name": "李逵",
+  "hero": true,
+  "base": {
+    "hp": 130,
+    "mp": 90,
+    "attack": 80,
+    "defense": 28,
+    "hit": 70,
+    "agility": 30,
+    "crit": 15
+  },
+  "move": 5,
+  "weaponType": 2,
+  "items": [
+    0,
+    84,
+    0,
+    157,
+    157
+  ],
+  "skills": [
+    {
+      "id": "lk-kan",
+      "name": "双斧开山",
+      "from": 221,
+      "anim": "axe-four",
+      "poison": 0,
+      "stun": 0,
+      "hitAt": [
+        0.1125,
+        0.3625,
+        0.6125,
+        0.8625
+      ],
+      "power": 0,
+      "mpCost": 0,
+      "learnLevel": 1
+    },
+    {
+      "id": "lk-kuanglan-lv1",
+      "name": "狂澜裂岳LV1",
+      "from": 42,
+      "anim": "axe-3",
+      "poison": 0,
+      "stun": 20,
+      "hitAt": [
+        0.15,
+        0.483333,
+        0.816667
+      ],
+      "power": 0,
+      "mpCost": 60,
+      "learnLevel": 4,
+      "type": 3,
+      "rangeMin": 1,
+      "rangeMax": 3,
+      "area": 2,
+      "critMod": 20,
+      "hitMod": 0,
+      "effect": 0,
+      "hitFx": "explosion"
+    },
+    {
+      "id": "lk-lianpi",
+      "name": "裂石连斩",
+      "from": 210,
+      "anim": "axe-two",
+      "poison": 0,
+      "stun": 30,
+      "hitAt": [
+        0.225,
+        0.725
+      ],
+      "power": 25,
+      "mpCost": 30,
+      "learnLevel": 8,
+      "type": 7,
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "area": 1,
+      "effect": 0
+    },
+    {
+      "id": "lk-lianpi-2",
+      "name": "裂石连斩LV2",
+      "from": 210,
+      "anim": "axe-3",
+      "poison": 0,
+      "stun": 30,
+      "hitAt": [
+        0.15,
+        0.483333,
+        0.816667
+      ],
+      "power": 40,
+      "mpCost": 40,
+      "learnLevel": 32,
+      "type": 7,
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "area": 1,
+      "effect": 0
+    },
+    {
+      "id": "lk-yunqi",
+      "name": "沉息蓄锋",
+      "from": 227,
+      "anim": "power-up",
+      "poison": 0,
+      "stun": 0,
+      "power": 2,
+      "mpCost": 0,
+      "learnLevel": 12
+    },
+    {
+      "id": "lk-kuanglan-lv2",
+      "name": "狂澜裂岳LV2",
+      "from": 42,
+      "anim": "axe-4",
+      "poison": 0,
+      "stun": 20,
+      "hitAt": [
+        0.1125,
+        0.3625,
+        0.6125,
+        0.8625
+      ],
+      "power": 20,
+      "mpCost": 80,
+      "learnLevel": 16,
+      "type": 3,
+      "rangeMin": 1,
+      "rangeMax": 4,
+      "area": 2,
+      "critMod": 20,
+      "hitMod": 0,
+      "effect": 0,
+      "hitFx": "explosion"
+    },
+    {
+      "id": "lk-xuanfeng",
+      "name": "旋风卷岳",
+      "from": 225,
+      "anim": "axe-sweep",
+      "poison": 0,
+      "stun": 0,
+      "hitAt": [
+        0.45
+      ],
+      "power": 30,
+      "mpCost": 45,
+      "learnLevel": 20,
+      "type": 2,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "area": 1,
+      "effect": 0
+    },
+    {
+      "id": "lk-xuanfeng-2",
+      "name": "旋风卷岳LV2",
+      "from": 225,
+      "anim": "axe-sweep",
+      "poison": 0,
+      "stun": 0,
+      "hitAt": [
+        0.45
+      ],
+      "power": 45,
+      "mpCost": 55,
+      "learnLevel": 36,
+      "type": 12,
+      "rangeMin": 0,
+      "rangeMax": 0,
+      "area": 2,
+      "effect": 0
+    },
+    {
+      "id": "lk-kuanglan-lv3",
+      "name": "狂澜裂岳LV3",
+      "from": 42,
+      "anim": "axe-5",
+      "poison": 0,
+      "stun": 20,
+      "hitAt": [
+        0.09,
+        0.29,
+        0.49,
+        0.69,
+        0.89
+      ],
+      "power": 40,
+      "mpCost": 100,
+      "learnLevel": 24,
+      "type": 3,
+      "rangeMin": 1,
+      "rangeMax": 5,
+      "area": 2,
+      "critMod": 20,
+      "hitMod": 0,
+      "effect": 0,
+      "hitFx": "explosion"
+    },
+    {
+      "id": "lk-kuanglan-lv4",
+      "name": "狂澜裂岳LV4",
+      "from": 42,
+      "anim": "axe-6",
+      "poison": 0,
+      "stun": 20,
+      "hitAt": [
+        0.075,
+        0.241667,
+        0.408333,
+        0.575,
+        0.741667,
+        0.908333
+      ],
+      "power": 60,
+      "mpCost": 120,
+      "learnLevel": 28,
+      "type": 3,
+      "rangeMin": 1,
+      "rangeMax": 6,
+      "area": 2,
+      "critMod": 20,
+      "hitMod": 0,
+      "effect": 0,
+      "hitFx": "explosion"
+    },
+    {
+      "id": "lk-kuanglan-lv5",
+      "name": "狂澜裂岳LV5",
+      "from": 42,
+      "anim": "axe-7",
+      "poison": 0,
+      "stun": 20,
+      "hitAt": [
+        0.071429,
+        0.214286,
+        0.357143,
+        0.5,
+        0.642857,
+        0.785714,
+        0.928571
+      ],
+      "power": 80,
+      "mpCost": 140,
+      "learnLevel": 40,
+      "type": 3,
+      "rangeMin": 1,
+      "rangeMax": 7,
+      "area": 2,
+      "critMod": 20,
+      "hitMod": 0,
+      "effect": 0,
+      "hitFx": "explosion"
+    },
+    {
+      "id": "lk-hengshen",
+      "name": "铁牛横身",
+      "from": 227,
+      "anim": "block",
+      "power": 0,
+      "mpCost": 55,
+      "learnLevel": 24,
+      "selfBuffs": [
+        {
+          "stat": "defense",
+          "value": 35,
+          "turns": 5
+        },
+        {
+          "stat": "regenHp",
+          "value": 15,
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "lk-hengshen-2",
+      "name": "铁牛横身LV2",
+      "from": 227,
+      "anim": "block",
+      "power": 0,
+      "mpCost": 70,
+      "learnLevel": 40,
+      "selfBuffs": [
+        {
+          "stat": "defense",
+          "value": 50,
+          "turns": 5
+        },
+        {
+          "stat": "regenHp",
+          "value": 22,
+          "turns": 5
+        }
+      ]
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/likui",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit-chest",
+    "defend": "block"
+  },
+  "face": {
+    "file": "faces/likui.png"
+  }
+}

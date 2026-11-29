@@ -1,0 +1,87 @@
+{
+  "id": "zhulong",
+  "name": "祝龙",
+  "tier": "chief",
+  "tweak": {
+    "pct": {
+      "hp": 15,
+      "attack": 8,
+      "defense": -5
+    }
+  },
+  "base": {
+    "hp": 150,
+    "mp": 110,
+    "attack": 70,
+    "defense": 32,
+    "hit": 90,
+    "agility": 32,
+    "crit": 12
+  },
+  "move": 5,
+  "weaponType": 4,
+  "items": [
+    0,
+    84,
+    113
+  ],
+  "skills": [
+    {
+      "id": "zl-qiang",
+      "name": "祝家枪",
+      "from": 221,
+      "anim": 0
+    },
+    {
+      "id": "zl-tu",
+      "name": "长枪突刺",
+      "from": 221,
+      "anim": 1,
+      "power": 15,
+      "mpCost": 25,
+      "rangeMin": 1,
+      "rangeMax": 2
+    },
+    {
+      "id": "zhulong-chief",
+      "anim": 1,
+      "name": "啸聚狂风",
+      "from": 22,
+      "type": 3,
+      "rangeMin": 0,
+      "rangeMax": 0,
+      "area": 5,
+      "damageScale": 0.3,
+      "stun": 20,
+      "stunFor": 1,
+      "effect": 7,
+      "learnLevel": 15,
+      "mpCost": 180,
+      "power": 0,
+      "critMod": -10,
+      "hitMod": 0,
+      "volley": true
+    }
+  ],
+  "sprite": {
+    "fromClass": 38,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          176,
+          191
+        ],
+        "k": 0.7
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/zhulong.png"
+  }
+}

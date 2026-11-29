@@ -1,0 +1,43 @@
+{
+  "id": "panjinlian",
+  "name": "潘金莲",
+  "base": {
+    "hp": 40,
+    "mp": 20,
+    "attack": 10,
+    "defense": 5,
+    "hit": 50,
+    "agility": 30,
+    "crit": 0
+  },
+  "move": 4,
+  "skills": [
+    {
+      "id": "pjl-hit",
+      "name": "拉扯",
+      "from": 194,
+      "anim": 0
+    }
+  ],
+  "sprite": {
+    "fromClass": 31,
+    "recolor": [
+      {
+        "src": [
+          [
+            32,
+            47
+          ]
+        ],
+        "dst": [
+          32,
+          47
+        ],
+        "k": 0.7
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/panjinlian.png"
+  }
+}

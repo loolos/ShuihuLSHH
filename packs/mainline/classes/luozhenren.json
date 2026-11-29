@@ -1,0 +1,62 @@
+{
+  "id": "luozhenren",
+  "name": "罗真人",
+  "base": {
+    "hp": 300,
+    "mp": 300,
+    "attack": 60,
+    "defense": 40,
+    "hit": 90,
+    "agility": 40,
+    "crit": 0
+  },
+  "move": 4,
+  "weaponType": 0,
+  "items": [
+    0,
+    0,
+    0
+  ],
+  "skills": [
+    {
+      "id": "lzr-0",
+      "name": "拂尘",
+      "from": 221,
+      "anim": 0
+    },
+    {
+      "id": "gs-tianxin",
+      "name": "五雷天心正法",
+      "from": 29,
+      "anim": 5,
+      "learnLevel": 99,
+      "rangeMin": 1,
+      "rangeMax": 6,
+      "area": 3,
+      "power": 60,
+      "mpCost": 80,
+      "hitFx": "shock"
+    }
+  ],
+  "sprite": {
+    "fromClass": 28,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          160,
+          175
+        ],
+        "k": 0.9
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/luozhenren.png"
+  }
+}

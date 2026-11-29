@@ -1,0 +1,321 @@
+{
+  "id": "zhugui",
+  "name": "朱贵",
+  "hero": true,
+  "base": {
+    "hp": 100,
+    "mp": 90,
+    "attack": 60,
+    "defense": 25,
+    "hit": 70,
+    "agility": 35,
+    "crit": 15
+  },
+  "move": 5,
+  "weaponType": 0,
+  "items": [
+    0,
+    96,
+    115
+  ],
+  "skills": [
+    {
+      "id": "zg-dao",
+      "name": "旱地朴刀",
+      "from": 221,
+      "anim": 0
+    },
+    {
+      "id": "zg-yao",
+      "name": "蒙汗药酒",
+      "from": 221,
+      "anim": 0,
+      "learnLevel": 4,
+      "power": 10,
+      "mpCost": 30,
+      "stun": 60,
+      "hitMod": 20
+    },
+    {
+      "id": "zg-lian",
+      "name": "忽律连环",
+      "from": 224,
+      "anim": 1,
+      "learnLevel": 8,
+      "power": 30,
+      "mpCost": 90,
+      "stun": 0,
+      "type": 3,
+      "rangeMin": 0,
+      "rangeMax": 0,
+      "area": 3,
+      "effect": 35,
+      "effect2": 0,
+      "effect3": 39,
+      "hits": [
+        {
+          "frame": 8,
+          "percent": 30,
+          "dir": 0
+        },
+        {
+          "frame": 16,
+          "percent": 30,
+          "dir": 0
+        },
+        {
+          "frame": 27,
+          "percent": 40,
+          "dir": 0
+        }
+      ]
+    },
+    {
+      "id": "zg-qi",
+      "name": "聚气",
+      "from": 227,
+      "anim": 3,
+      "learnLevel": 12
+    },
+    {
+      "id": "zg-fan",
+      "selfBuffs": [
+        {
+          "stat": "agility",
+          "value": 25,
+          "turns": 2
+        }
+      ],
+      "name": "旱地翻身",
+      "from": 225,
+      "anim": 2,
+      "learnLevel": 16,
+      "power": 30,
+      "mpCost": 45
+    },
+    {
+      "id": "zg-tun1",
+      "name": "忽律吞江LV1",
+      "from": 224,
+      "anim": 1,
+      "learnLevel": 24,
+      "power": 55,
+      "mpCost": 100,
+      "stun": 40,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "areaPattern": [
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "effect": 35,
+      "effect2": 0,
+      "effect3": 39
+    },
+    {
+      "id": "zg-tun2",
+      "name": "忽律吞江LV2",
+      "from": 224,
+      "anim": 1,
+      "learnLevel": 28,
+      "power": 55,
+      "mpCost": 125,
+      "stun": 40,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "areaPattern": [
+        [
+          -2,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -2,
+          2
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          -2,
+          4
+        ],
+        [
+          -1,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "effect": 35,
+      "effect2": 0,
+      "effect3": 39
+    },
+    {
+      "id": "zg-tun3",
+      "name": "忽律吞江LV3",
+      "from": 224,
+      "anim": 1,
+      "learnLevel": 32,
+      "power": 55,
+      "mpCost": 150,
+      "stun": 40,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "areaPattern": [
+        [
+          -2,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          -2,
+          2
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          -2,
+          4
+        ],
+        [
+          -1,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "effect": 35,
+      "effect2": 0,
+      "effect3": 39
+    }
+  ],
+  "sprite": {
+    "fromClass": 65,
+    "recolor": [
+      {
+        "src": [
+          [
+            240,
+            255
+          ],
+          [
+            144,
+            156
+          ],
+          [
+            80,
+            95
+          ]
+        ],
+        "dst": [
+          64,
+          79
+        ],
+        "k": 0.9
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/zhugui.png"
+  }
+}

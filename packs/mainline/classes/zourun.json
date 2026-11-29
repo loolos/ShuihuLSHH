@@ -1,0 +1,59 @@
+{
+  "id": "zourun",
+  "name": "邹润",
+  "hero": true,
+  "base": {
+    "hp": 110,
+    "mp": 70,
+    "attack": 68,
+    "defense": 28,
+    "hit": 86,
+    "agility": 36,
+    "crit": 14
+  },
+  "move": 5,
+  "weaponType": 3,
+  "items": [
+    0,
+    84,
+    0
+  ],
+  "skills": [
+    {
+      "id": "zr-quan",
+      "name": "独角拳",
+      "from": 221,
+      "anim": 0
+    },
+    {
+      "id": "zr-zhuang",
+      "name": "独角撞",
+      "from": 221,
+      "anim": 0,
+      "power": 25,
+      "mpCost": 25,
+      "stun": 30
+    }
+  ],
+  "sprite": {
+    "fromClass": 45,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          208,
+          223
+        ],
+        "k": 0.9
+      }
+    ]
+  },
+  "face": {
+    "fromHead": 45
+  }
+}

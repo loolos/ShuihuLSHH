@@ -7,6 +7,7 @@ import { attackRange, type Unit } from '../src/rules/unit.ts';
 import { Board } from '../src/rules/board.ts';
 import { loadPackFromDisk } from '../tools/sim-pack.ts';
 import { DATA } from '../tools/sim-lib.ts';
+import { readPackDir } from '../src/packs/source-node.ts';
 
 describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('吕方、郭盛、张横、张顺的技能', () => {
   const rt = loadPackFromDisk('mainline');
@@ -48,7 +49,7 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('吕方、郭
     expect(zs.find((s) => s.name === '江心浸人')!.stunFor).toBe(1);
   });
   it('童威、童猛（负责人 2026-11-20 重做）：2026-11-26 改为童威借刘唐、童猛借阮小七（换色）；各有普攻、单体、远程、回气四招', () => {
-    const defs = JSON.parse(fs.readFileSync('packs/mainline/pack.json', 'utf8')).classes as { id: string; sprite: { fromClass: number } }[];
+    const defs = readPackDir('mainline').pack.classes as unknown as { id: string; sprite: { fromClass: number } }[];
     expect(defs.find((c) => c.id === 'tongwei')!.sprite.fromClass).toBe(61);
     expect(defs.find((c) => c.id === 'tongmeng')!.sprite.fromClass).toBe(52);
     for (const id of ['tongwei', 'tongmeng']) {
@@ -63,7 +64,7 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('吕方、郭
     expect(cls('yanshun').skills.map((s) => s.name)).toEqual(['锦毛朴刀', '饿虎扑食', '猛虎下山', '虎踞', '虎跃断魂', '猛虎下山LV2', '虎跃断魂LV2']);
     expect(cls('yanshun').skills[1].hits).toHaveLength(4);
     expect(cls('yanshun').skills[3].type).toBe(8);
-    const defs = JSON.parse(fs.readFileSync('packs/mainline/pack.json', 'utf8')).classes as { id: string; sprite: { fromClass: number } }[];
+    const defs = readPackDir('mainline').pack.classes as unknown as { id: string; sprite: { fromClass: number } }[];
     expect(defs.find((c) => c.id === 'shiyong')!.sprite.fromClass).toBe(19);
     expect(cls('shiyong').skills.map((s) => s.name)).toEqual(['石将军拳', '一拳毙命', '聚气', '孤注一掷', '石破天惊', '石破天惊LV2', '一拳毙命LV2']);
     expect(cls('shiyong').skills[1].critMod).toBeGreaterThan(cls('yanshun').skills[1].critMod);
@@ -73,7 +74,7 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('吕方、郭
     }
   });
   it('燕顺换杨志刀客身体、加虎跃断魂；石勇加孤注一掷、石破天惊（负责人 2026-11-21）', () => {
-    const defs = JSON.parse(fs.readFileSync('packs/mainline/pack.json', 'utf8')).classes as { id: string; sprite: { fromClass: number } }[];
+    const defs = readPackDir('mainline').pack.classes as unknown as { id: string; sprite: { fromClass: number } }[];
     expect(defs.find((c) => c.id === 'yanshun')!.sprite.fromClass).toBe(14);
     const ys = cls('yanshun').skills;
     // 五招各用杨志自己的一套动作（第 0–4 组），不重复

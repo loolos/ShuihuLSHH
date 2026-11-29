@@ -1,0 +1,82 @@
+{
+  "id": "zhuangtou",
+  "name": "庄客头目",
+  "base": {
+    "hp": 95,
+    "mp": 70,
+    "attack": 52,
+    "defense": 22,
+    "hit": 88,
+    "agility": 24,
+    "crit": 6
+  },
+  "move": 4,
+  "weaponType": 1,
+  "items": [
+    0,
+    85,
+    0
+  ],
+  "skills": [
+    {
+      "id": "zt-gun",
+      "name": "齐眉棍",
+      "from": 221,
+      "anim": 0
+    },
+    {
+      "id": "zt-tiao",
+      "name": "棍挑",
+      "from": 222,
+      "anim": 1,
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "power": 20,
+      "mpCost": 20
+    },
+    {
+      "id": "zt-sao",
+      "name": "横扫千军",
+      "from": 222,
+      "anim": 1,
+      "area": 2,
+      "power": 15,
+      "mpCost": 35,
+      "learnLevel": 20
+    },
+    {
+      "id": "zt-la",
+      "name": "挠钩拖翻",
+      "from": 222,
+      "anim": 1,
+      "learnLevel": 99,
+      "rangeMin": 1,
+      "rangeMax": 3,
+      "power": 10,
+      "mpCost": 30,
+      "stun": 60,
+      "hitMod": 15
+    }
+  ],
+  "sprite": {
+    "fromClass": 36,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          32,
+          47
+        ],
+        "k": 0.9
+      }
+    ]
+  },
+  "face": {
+    "fromHead": 36
+  }
+}

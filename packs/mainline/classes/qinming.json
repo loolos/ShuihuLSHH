@@ -1,0 +1,326 @@
+{
+  "id": "qinming",
+  "name": "秦明",
+  "hero": true,
+  "base": {
+    "hp": 110,
+    "mp": 90,
+    "attack": 70,
+    "defense": 28,
+    "hit": 85,
+    "agility": 28,
+    "crit": 15
+  },
+  "move": 6,
+  "weaponType": 1,
+  "items": [
+    0,
+    84,
+    113
+  ],
+  "skills": [
+    {
+      "id": "qm-bang",
+      "name": "狼牙棒",
+      "from": 221,
+      "anim": 0,
+      "learnLevel": 1,
+      "hits": [
+        {
+          "frame": 11,
+          "percent": 30,
+          "dir": 0
+        },
+        {
+          "frame": 14,
+          "percent": 30,
+          "dir": 0
+        },
+        {
+          "frame": 17,
+          "percent": 40,
+          "dir": 0
+        }
+      ]
+    },
+    {
+      "id": "qm-dangtou",
+      "name": "当头一棒",
+      "from": 123,
+      "anim": 0,
+      "learnLevel": 3,
+      "power": 50,
+      "mpCost": 40,
+      "stun": 30,
+      "hitMod": 0,
+      "critMod": 0,
+      "castCycles": 4,
+      "castSpeed": 2,
+      "hits": [
+        {
+          "frame": 11,
+          "percent": 25,
+          "dir": 0
+        },
+        {
+          "frame": 33,
+          "percent": 25,
+          "dir": 0
+        },
+        {
+          "frame": 55,
+          "percent": 25,
+          "dir": 0
+        },
+        {
+          "frame": 77,
+          "percent": 25,
+          "dir": 0
+        }
+      ]
+    },
+    {
+      "id": "qm-dangtou-2",
+      "name": "当头一棒LV2",
+      "from": 123,
+      "anim": 0,
+      "learnLevel": 38,
+      "power": 65,
+      "mpCost": 50,
+      "stun": 30,
+      "hitMod": 0,
+      "critMod": 0,
+      "castCycles": 5,
+      "castSpeed": 2,
+      "hits": [
+        {
+          "frame": 11,
+          "percent": 20,
+          "dir": 0
+        },
+        {
+          "frame": 33,
+          "percent": 20,
+          "dir": 0
+        },
+        {
+          "frame": 55,
+          "percent": 20,
+          "dir": 0
+        },
+        {
+          "frame": 77,
+          "percent": 20,
+          "dir": 0
+        },
+        {
+          "frame": 99,
+          "percent": 20,
+          "dir": 0
+        }
+      ]
+    },
+    {
+      "id": "qm-pili-1",
+      "name": "霹雳火LV1",
+      "from": 226,
+      "anim": 1,
+      "learnLevel": 6,
+      "type": 17,
+      "area": 2,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "power": 20,
+      "mpCost": 30,
+      "effect": 42,
+      "hits": [
+        {
+          "frame": 12,
+          "percent": 50,
+          "dir": 0
+        },
+        {
+          "frame": 17,
+          "percent": 50,
+          "dir": 0
+        }
+      ]
+    },
+    {
+      "id": "qm-nuhuo",
+      "name": "怒火攻心",
+      "from": 227,
+      "anim": 3,
+      "learnLevel": 10
+    },
+    {
+      "id": "qm-hengsao",
+      "selfBuffs": [
+        {
+          "stat": "defense",
+          "value": 25,
+          "turns": 2
+        }
+      ],
+      "name": "横扫千军",
+      "from": 226,
+      "anim": 2,
+      "learnLevel": 14,
+      "type": 12,
+      "area": 2,
+      "rangeMin": 0,
+      "rangeMax": 0,
+      "power": 30,
+      "hitMod": 0,
+      "mpCost": 45,
+      "hits": [
+        {
+          "frame": 11,
+          "percent": 50,
+          "dir": 0
+        },
+        {
+          "frame": 16,
+          "percent": 50,
+          "dir": 0
+        }
+      ]
+    },
+    {
+      "id": "qm-hengsao-2",
+      "selfBuffs": [
+        {
+          "stat": "defense",
+          "value": 35,
+          "turns": 2
+        }
+      ],
+      "name": "横扫千军LV2",
+      "from": 226,
+      "anim": 2,
+      "learnLevel": 42,
+      "type": 12,
+      "area": 2,
+      "rangeMin": 0,
+      "rangeMax": 0,
+      "power": 45,
+      "hitMod": 0,
+      "mpCost": 60,
+      "hits": [
+        {
+          "frame": 11,
+          "percent": 50,
+          "dir": 0
+        },
+        {
+          "frame": 16,
+          "percent": 50,
+          "dir": 0
+        }
+      ]
+    },
+    {
+      "id": "qm-pili-2",
+      "name": "霹雳火LV2",
+      "from": 226,
+      "anim": 1,
+      "learnLevel": 18,
+      "type": 17,
+      "area": 3,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "power": 35,
+      "mpCost": 50,
+      "effect": 42,
+      "hits": [
+        {
+          "frame": 12,
+          "percent": 50,
+          "dir": 0
+        },
+        {
+          "frame": 17,
+          "percent": 50,
+          "dir": 0
+        }
+      ]
+    },
+    {
+      "id": "qm-pili-3",
+      "name": "霹雳火LV3",
+      "from": 226,
+      "anim": 1,
+      "learnLevel": 25,
+      "type": 17,
+      "area": 4,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "power": 50,
+      "mpCost": 75,
+      "effect": 42,
+      "hits": [
+        {
+          "frame": 12,
+          "percent": 50,
+          "dir": 0
+        },
+        {
+          "frame": 17,
+          "percent": 50,
+          "dir": 0
+        }
+      ]
+    },
+    {
+      "id": "qm-pili-4",
+      "name": "霹雳火LV4",
+      "from": 226,
+      "anim": 1,
+      "learnLevel": 32,
+      "type": 17,
+      "area": 5,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "power": 65,
+      "mpCost": 105,
+      "effect": 42,
+      "hits": [
+        {
+          "frame": 12,
+          "percent": 50,
+          "dir": 0
+        },
+        {
+          "frame": 17,
+          "percent": 50,
+          "dir": 0
+        }
+      ]
+    }
+  ],
+  "sprite": {
+    "fromClass": 42,
+    "recolor": [
+      {
+        "src": [
+          [
+            224,
+            239
+          ],
+          [
+            160,
+            175
+          ]
+        ],
+        "dst": [
+          32,
+          47
+        ],
+        "k": 0.8
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/qinming.png"
+  }
+}

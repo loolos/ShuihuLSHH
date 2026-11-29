@@ -1,0 +1,452 @@
+{
+  "id": "leiheng",
+  "name": "雷横",
+  "hero": true,
+  "base": {
+    "hp": 120,
+    "mp": 120,
+    "attack": 66,
+    "defense": 25,
+    "hit": 82,
+    "agility": 42,
+    "crit": 16
+  },
+  "move": 6,
+  "weaponType": 6,
+  "items": [
+    57,
+    104,
+    130,
+    157,
+    157,
+    160
+  ],
+  "sprite": {
+    "fromClass": 60
+  },
+  "face": {
+    "fromHead": 60
+  },
+  "skills": [
+    {
+      "id": "lh-polan",
+      "name": "破澜双锋",
+      "from": 175,
+      "anim": 0
+    },
+    {
+      "id": "lh-fenglei",
+      "name": "风雷振翮",
+      "from": 177,
+      "anim": 1,
+      "power": 38,
+      "mpCost": 42,
+      "stun": 0,
+      "hitMod": 20,
+      "critMod": 10,
+      "hits": [
+        {
+          "frame": 6,
+          "percent": 30,
+          "dir": 0
+        },
+        {
+          "frame": 13,
+          "percent": 20,
+          "dir": 0
+        },
+        {
+          "frame": 19,
+          "percent": 20,
+          "dir": 0
+        },
+        {
+          "frame": 24,
+          "percent": 30,
+          "dir": 0
+        }
+      ],
+      "learnLevel": 8
+    },
+    {
+      "id": "lh-fenglei-2",
+      "name": "风雷振翮LV2",
+      "from": 177,
+      "anim": 1,
+      "power": 52,
+      "mpCost": 55,
+      "stun": 0,
+      "hitMod": 25,
+      "critMod": 15,
+      "hits": [
+        {
+          "frame": 6,
+          "percent": 30,
+          "dir": 0
+        },
+        {
+          "frame": 13,
+          "percent": 20,
+          "dir": 0
+        },
+        {
+          "frame": 19,
+          "percent": 20,
+          "dir": 0
+        },
+        {
+          "frame": 24,
+          "percent": 30,
+          "dir": 0
+        }
+      ],
+      "learnLevel": 26
+    },
+    {
+      "id": "lh-fenglei-3",
+      "name": "风雷振翮LV3",
+      "from": 177,
+      "anim": 1,
+      "power": 68,
+      "mpCost": 70,
+      "stun": 15,
+      "hitMod": 30,
+      "critMod": 20,
+      "hits": [
+        {
+          "frame": 6,
+          "percent": 25,
+          "dir": 0
+        },
+        {
+          "frame": 13,
+          "percent": 25,
+          "dir": 0
+        },
+        {
+          "frame": 19,
+          "percent": 25,
+          "dir": 0
+        },
+        {
+          "frame": 24,
+          "percent": 25,
+          "dir": 0
+        }
+      ],
+      "learnLevel": 40,
+      "selfBuffs": [
+        {
+          "stat": "agility",
+          "value": 30,
+          "turns": 2
+        }
+      ]
+    },
+    {
+      "id": "lh-duanjiang",
+      "name": "朴刀卷雷",
+      "from": 175,
+      "anim": 0,
+      "type": 13,
+      "area": 1,
+      "power": 25,
+      "mpCost": 30,
+      "stun": 0,
+      "learnLevel": 16
+    },
+    {
+      "id": "lh-duanjiang-2",
+      "name": "朴刀卷雷LV2",
+      "from": 175,
+      "anim": 0,
+      "type": 12,
+      "area": 1,
+      "rangeMin": 0,
+      "rangeMax": 0,
+      "power": 40,
+      "mpCost": 60,
+      "stun": 0,
+      "hitFx": "blood",
+      "learnLevel": 32
+    },
+    {
+      "id": "lh-duanjiang-3",
+      "name": "朴刀卷雷LV3",
+      "from": 175,
+      "anim": 0,
+      "type": 12,
+      "area": 1,
+      "rangeMin": 0,
+      "rangeMax": 0,
+      "power": 55,
+      "mpCost": 80,
+      "stun": 0,
+      "hitMod": 10,
+      "hitFx": "blood",
+      "hits": [
+        {
+          "frame": 6,
+          "percent": 50,
+          "dir": 0
+        },
+        {
+          "frame": 12,
+          "percent": 50,
+          "dir": 0
+        }
+      ],
+      "learnLevel": 44
+    },
+    {
+      "id": "lh-feijian",
+      "name": "插翅飞涧",
+      "from": 175,
+      "anim": 0,
+      "targetShape": "diamond",
+      "rangeMin": 2,
+      "rangeMax": 3,
+      "areaPattern": [
+        [
+          0,
+          -1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "power": 35,
+      "mpCost": 50,
+      "stun": 0,
+      "effect": 39,
+      "hitFx": "impact",
+      "hits": [
+        {
+          "frame": 6,
+          "percent": 30,
+          "dir": 0
+        },
+        {
+          "frame": 9,
+          "percent": 30,
+          "dir": 0
+        },
+        {
+          "frame": 12,
+          "percent": 40,
+          "dir": 0
+        }
+      ],
+      "learnLevel": 20
+    },
+    {
+      "id": "lh-feijian-2",
+      "name": "插翅飞涧LV2",
+      "from": 175,
+      "anim": 0,
+      "targetShape": "diamond",
+      "rangeMin": 2,
+      "rangeMax": 4,
+      "areaPattern": [
+        [
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "power": 50,
+      "mpCost": 80,
+      "stun": 0,
+      "hitMod": 5,
+      "effect": 39,
+      "hitFx": "impact",
+      "hits": [
+        {
+          "frame": 6,
+          "percent": 30,
+          "dir": 0
+        },
+        {
+          "frame": 9,
+          "percent": 30,
+          "dir": 0
+        },
+        {
+          "frame": 12,
+          "percent": 40,
+          "dir": 0
+        }
+      ],
+      "learnLevel": 36
+    },
+    {
+      "id": "lh-feijian-3",
+      "name": "插翅飞涧LV3",
+      "from": 175,
+      "anim": 0,
+      "targetShape": "diamond",
+      "rangeMin": 2,
+      "rangeMax": 5,
+      "areaPattern": [
+        [
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "power": 65,
+      "mpCost": 115,
+      "stun": 20,
+      "hitMod": 10,
+      "effect": 39,
+      "hitFx": "impact",
+      "hits": [
+        {
+          "frame": 6,
+          "percent": 30,
+          "dir": 0
+        },
+        {
+          "frame": 9,
+          "percent": 30,
+          "dir": 0
+        },
+        {
+          "frame": 12,
+          "percent": 40,
+          "dir": 0
+        }
+      ],
+      "learnLevel": 48
+    },
+    {
+      "id": "lh-jia",
+      "name": "怒枷击",
+      "from": 175,
+      "anim": 0,
+      "type": 6,
+      "area": 1,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "power": 45,
+      "mpCost": 45,
+      "stun": 50,
+      "hitMod": 10,
+      "effect": 0,
+      "hitFx": "stars",
+      "hits": [
+        {
+          "frame": 12,
+          "percent": 100,
+          "dir": 0
+        }
+      ],
+      "learnLevel": 30
+    },
+    {
+      "id": "lh-lianyi",
+      "name": "敛翼息风",
+      "from": 178,
+      "anim": 2,
+      "learnLevel": 6,
+      "selfBuffs": [
+        {
+          "stat": "agility",
+          "value": 20,
+          "turns": 5
+        }
+      ]
+    }
+  ]
+}

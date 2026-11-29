@@ -2,6 +2,7 @@
 // 选中某个包时再并进原版数据、载入图片。规则部分在 src/packs/build.ts。
 import { buildPack, packStageName, type PackRuntime, type SpriteSheetJson } from '../packs/build.ts';
 import type { PackJson, PackStageJson } from '../packs/types.ts';
+import { resolvePack } from '../packs/source.ts';
 import type { Assets } from './assets.ts';
 import { setCustomMapLoader } from '../rules/load.ts';
 import type { MapJson } from '../formats/map.ts';
@@ -23,14 +24,18 @@ export interface PackEntry {
   stages: PackStageJson[];
 }
 
-/** packs/index.json 里启用的包 */
+/** packs/index.json 里启用的包（目录格式见 src/packs/source.ts） */
 export function listPacks(): PackEntry[] {
   const ids = (JSONS['/packs/index.json'] as string[] | undefined) ?? [];
   return ids.flatMap((id) => {
-    const pack = JSONS[`/packs/${id}/pack.json`] as PackJson | undefined;
-    if (!pack) return [];
-    const stages = pack.stages.map((s) => JSONS[`/packs/${id}/${s}`] as PackStageJson).filter(Boolean);
-    return [{ pack, stages }];
+    if (!JSONS[`/packs/${id}/pack.json`]) return [];
+    const prefix = `/packs/${id}/`;
+    return [
+      resolvePack(
+        (rel) => JSONS[prefix + rel],
+        () => Object.keys(JSONS).filter((k) => /^stages\/[^/]+\.json$/.test(k.slice(prefix.length)) && k.startsWith(prefix)).map((k) => k.slice(prefix.length)),
+      ),
+    ];
   });
 }
 

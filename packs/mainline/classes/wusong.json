@@ -1,0 +1,356 @@
+{
+  "id": "wusong",
+  "name": "武松",
+  "hero": true,
+  "base": {
+    "hp": 130,
+    "mp": 90,
+    "attack": 78,
+    "defense": 30,
+    "hit": 85,
+    "agility": 40,
+    "crit": 18
+  },
+  "move": 5,
+  "weaponType": 0,
+  "items": [
+    1,
+    84,
+    0,
+    157,
+    157
+  ],
+  "skills": [
+    {
+      "id": "quan",
+      "name": "伏虎拳",
+      "from": 201,
+      "anim": "punch-two",
+      "poison": 0,
+      "stun": 0,
+      "hitAt": [
+        0.275,
+        0.775
+      ],
+      "power": 0,
+      "mpCost": 0,
+      "learnLevel": 1,
+      "type": 5,
+      "area": 1,
+      "rangeMin": 1,
+      "rangeMax": 1
+    },
+    {
+      "id": "hengjiang-lv1",
+      "name": "横江断浪LV1",
+      "from": 210,
+      "anim": "punch-wave",
+      "poison": 0,
+      "stun": 0,
+      "hitAt": [
+        0.275,
+        0.775
+      ],
+      "power": 20,
+      "mpCost": 50,
+      "learnLevel": 4,
+      "type": 1,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "area": 3,
+      "hitMod": 0,
+      "critMod": 0,
+      "effect": 0,
+      "hitFx": "impact"
+    },
+    {
+      "id": "antou",
+      "name": "擒虎镇岳LV1",
+      "from": 154,
+      "anim": "punch-three",
+      "poison": 0,
+      "stun": 30,
+      "hitAt": [
+        0.183333,
+        0.516667,
+        0.85
+      ],
+      "power": 50,
+      "mpCost": 40,
+      "learnLevel": 8,
+      "area": 1,
+      "effect": 0,
+      "hitMod": 10,
+      "hitFx": "impact"
+    },
+    {
+      "id": "antou-2",
+      "name": "擒虎镇岳LV2",
+      "from": 154,
+      "anim": "punch-four",
+      "poison": 0,
+      "stun": 30,
+      "hitAt": [
+        0.1375,
+        0.3875,
+        0.6375,
+        0.8875
+      ],
+      "power": 60,
+      "mpCost": 50,
+      "learnLevel": 18,
+      "area": 1,
+      "effect": 0,
+      "hitMod": 20,
+      "hitFx": "impact"
+    },
+    {
+      "id": "antou-3",
+      "name": "擒虎镇岳LV3",
+      "from": 154,
+      "anim": "punch-five",
+      "poison": 0,
+      "stun": 30,
+      "hitAt": [
+        0.11,
+        0.31,
+        0.51,
+        0.71,
+        0.91
+      ],
+      "power": 70,
+      "mpCost": 60,
+      "learnLevel": 28,
+      "area": 1,
+      "effect": 0,
+      "hitMod": 30,
+      "hitFx": "impact"
+    },
+    {
+      "id": "antou-4",
+      "name": "擒虎镇岳LV4",
+      "from": 154,
+      "anim": "punch-six",
+      "poison": 0,
+      "stun": 30,
+      "hitAt": [
+        0.091667,
+        0.258333,
+        0.425,
+        0.591667,
+        0.758333,
+        0.925
+      ],
+      "power": 80,
+      "mpCost": 70,
+      "learnLevel": 36,
+      "area": 1,
+      "effect": 0,
+      "hitMod": 40,
+      "hitFx": "impact"
+    },
+    {
+      "id": "yunqi",
+      "name": "抱元归息",
+      "from": 206,
+      "anim": "crouch-idle",
+      "poison": 0,
+      "stun": 0,
+      "power": 2,
+      "mpCost": 0,
+      "learnLevel": 12
+    },
+    {
+      "id": "hengjiang-lv2",
+      "name": "横江断浪LV2",
+      "from": 210,
+      "anim": "punch-wave",
+      "poison": 0,
+      "stun": 0,
+      "hitAt": [
+        0.275,
+        0.775
+      ],
+      "power": 20,
+      "mpCost": 65,
+      "learnLevel": 16,
+      "type": 1,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "area": 4,
+      "hitMod": 0,
+      "critMod": 0,
+      "effect": 0,
+      "hitFx": "impact"
+    },
+    {
+      "id": "yuanyang-jiao",
+      "name": "玉环鸳鸯脚",
+      "from": 210,
+      "anim": "kick-four",
+      "poison": 0,
+      "stun": 0,
+      "hitAt": [
+        0.1375,
+        0.3875,
+        0.6375,
+        0.8875
+      ],
+      "power": 40,
+      "mpCost": 55,
+      "learnLevel": 20,
+      "type": 3,
+      "rangeMin": 1,
+      "rangeMax": 4,
+      "area": 2,
+      "targetShape": "diamond",
+      "hitFx": "blood",
+      "effect": 0
+    },
+    {
+      "id": "yuanyang-jiao-2",
+      "name": "玉环鸳鸯脚LV2",
+      "from": 210,
+      "anim": "kick-four",
+      "poison": 0,
+      "stun": 0,
+      "hitAt": [
+        0.1375,
+        0.3875,
+        0.6375,
+        0.8875
+      ],
+      "power": 55,
+      "mpCost": 70,
+      "learnLevel": 32,
+      "type": 3,
+      "rangeMin": 1,
+      "rangeMax": 4,
+      "area": 3,
+      "targetShape": "diamond",
+      "hitFx": "blood",
+      "effect": 0
+    },
+    {
+      "id": "hengjiang-lv3",
+      "name": "横江断浪LV3",
+      "from": 210,
+      "anim": "punch-wave",
+      "poison": 0,
+      "stun": 0,
+      "hitAt": [
+        0.275,
+        0.775
+      ],
+      "power": 20,
+      "mpCost": 80,
+      "learnLevel": 24,
+      "type": 1,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "area": 5,
+      "hitMod": 0,
+      "critMod": 0,
+      "effect": 0,
+      "hitFx": "impact"
+    },
+    {
+      "id": "hengjiang-lv4",
+      "name": "横江断浪LV4",
+      "from": 210,
+      "anim": "punch-wave",
+      "poison": 0,
+      "stun": 0,
+      "hitAt": [
+        0.275,
+        0.775
+      ],
+      "power": 20,
+      "mpCost": 95,
+      "learnLevel": 28,
+      "type": 1,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "area": 6,
+      "hitMod": 0,
+      "critMod": 0,
+      "effect": 0,
+      "hitFx": "impact"
+    },
+    {
+      "id": "hengjiang-lv5",
+      "name": "横江断浪LV5",
+      "from": 210,
+      "anim": "punch-wave",
+      "poison": 0,
+      "stun": 0,
+      "hitAt": [
+        0.275,
+        0.775
+      ],
+      "power": 20,
+      "mpCost": 110,
+      "learnLevel": 40,
+      "type": 1,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "area": 7,
+      "hitMod": 0,
+      "critMod": 0,
+      "effect": 0,
+      "hitFx": "impact"
+    },
+    {
+      "id": "ws-zuibu",
+      "name": "醉步闪身",
+      "from": 206,
+      "anim": "crouch-idle",
+      "power": 0,
+      "mpCost": 55,
+      "learnLevel": 24,
+      "selfBuffs": [
+        {
+          "stat": "agility",
+          "value": 35,
+          "turns": 5
+        },
+        {
+          "stat": "defense",
+          "value": 20,
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "ws-zuibu-2",
+      "name": "醉步闪身LV2",
+      "from": 206,
+      "anim": "crouch-idle",
+      "power": 0,
+      "mpCost": 70,
+      "learnLevel": 38,
+      "selfBuffs": [
+        {
+          "stat": "agility",
+          "value": 50,
+          "turns": 5
+        },
+        {
+          "stat": "defense",
+          "value": 30,
+          "turns": 5
+        }
+      ]
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/wusong",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit-chest",
+    "defend": "crouch-idle"
+  },
+  "face": {
+    "file": "faces/wusong.png"
+  }
+}

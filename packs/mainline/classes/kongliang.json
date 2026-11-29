@@ -1,0 +1,80 @@
+{
+  "id": "kongliang",
+  "name": "孔亮",
+  "base": {
+    "hp": 150,
+    "mp": 120,
+    "attack": 66,
+    "defense": 26,
+    "hit": 80,
+    "agility": 40,
+    "crit": 15
+  },
+  "move": 5,
+  "weaponType": 0,
+  "items": [
+    0,
+    98,
+    116,
+    0,
+    0,
+    0,
+    0
+  ],
+  "skills": [
+    {
+      "id": "kl-0",
+      "name": "独火拳",
+      "from": 179,
+      "anim": 0
+    },
+    {
+      "id": "kl-1",
+      "name": "火星乱迸",
+      "from": 181,
+      "anim": 1,
+      "power": 20,
+      "mpCost": 30
+    },
+    {
+      "id": "kl-2",
+      "name": "聚火",
+      "from": 182,
+      "anim": 2
+    }
+  ],
+  "sprite": {
+    "fromClass": 62,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          32,
+          47
+        ],
+        "k": 0.8
+      },
+      {
+        "src": [
+          [
+            64,
+            79
+          ]
+        ],
+        "dst": [
+          16,
+          31
+        ],
+        "k": 0.5
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/kongliang.png"
+  }
+}

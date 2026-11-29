@@ -1,0 +1,142 @@
+{
+  "id": "zhangtuanlian",
+  "name": "张团练",
+  "tier": "chief",
+  "tweak": {
+    "pct": {
+      "defense": 10,
+      "hit": 5
+    }
+  },
+  "base": {
+    "hp": 240,
+    "mp": 140,
+    "attack": 76,
+    "defense": 42,
+    "hit": 100,
+    "agility": 30,
+    "crit": 10
+  },
+  "move": 5,
+  "weaponType": 1,
+  "items": [
+    18,
+    98,
+    118,
+    0,
+    0,
+    0,
+    0
+  ],
+  "skills": [
+    {
+      "id": "zhangtuanlian-0",
+      "name": "铁甲横棍",
+      "from": 215,
+      "anim": 0,
+      "power": 0,
+      "mpCost": 0,
+      "stun": 0,
+      "poison": 0
+    },
+    {
+      "id": "zhangtuanlian-1",
+      "name": "压阵一击",
+      "from": 217,
+      "anim": 1,
+      "power": 20,
+      "mpCost": 25,
+      "stun": 0,
+      "poison": 0
+    },
+    {
+      "id": "zhangtuanlian-2",
+      "name": "蓄锐",
+      "from": 220,
+      "anim": 4,
+      "power": 2,
+      "mpCost": 0,
+      "stun": 0,
+      "poison": 0
+    },
+    {
+      "id": "zhangtuanlian-chief",
+      "anim": 1,
+      "name": "军令·火攻阵",
+      "from": 30,
+      "type": 4,
+      "rangeMin": 2,
+      "rangeMax": 6,
+      "area": 4,
+      "damageScale": 0.35,
+      "poison": 20,
+      "effect": 22,
+      "learnLevel": 15,
+      "mpCost": 180,
+      "power": 0,
+      "critMod": -10,
+      "hitMod": 0,
+      "volley": true
+    }
+  ],
+  "sprite": {
+    "fromClass": 71,
+    "recolor": [
+      {
+        "src": [
+          [
+            48,
+            111
+          ]
+        ],
+        "dst": [
+          16,
+          31
+        ],
+        "k": 0.55
+      },
+      {
+        "src": [
+          [
+            160,
+            175
+          ]
+        ],
+        "dst": [
+          16,
+          31
+        ],
+        "k": 0.55
+      },
+      {
+        "src": [
+          [
+            224,
+            239
+          ]
+        ],
+        "dst": [
+          16,
+          31
+        ],
+        "k": 0.55
+      },
+      {
+        "src": [
+          [
+            32,
+            47
+          ]
+        ],
+        "dst": [
+          176,
+          191
+        ],
+        "k": 0.75
+      }
+    ]
+  },
+  "face": {
+    "fromHead": 71
+  }
+}

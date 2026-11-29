@@ -17,8 +17,8 @@ import type { StageInput } from '../src/rules/battle.ts';
 import { useDiskCustomMaps } from '../src/packs/custom-maps-node.ts';
 import { buildPack, compileStage, type SpriteSheetJson } from '../src/packs/build.ts';
 import { itemOf } from '../src/rules/data.ts';
-import type { PackJson, PackStageJson } from '../src/packs/types.ts';
 import { DATA, NodeFiles } from './sim-lib.ts';
+import { readPackDir } from '../src/packs/source-node.ts';
 import { applyOrders, FIGHT_FIRST, hasOrder } from './sim-orders.ts';
 
 useDiskCustomMaps(); // 自拼地图 packs/maps/*.json（§15.15）
@@ -26,8 +26,7 @@ useDiskCustomMaps(); // 自拼地图 packs/maps/*.json（§15.15）
 export function loadPackFromDisk(id: string, base = loadGameData(new NodeFiles(DATA))) {
   const dir = path.resolve(import.meta.dirname, '../packs', id);
   const read = (p: string) => JSON.parse(fs.readFileSync(path.join(dir, p), 'utf8'));
-  const pack = read('pack.json') as PackJson;
-  const stages = pack.stages.map((s) => read(s) as PackStageJson);
+  const { pack, stages } = readPackDir(id);
   const sheets: Record<string, SpriteSheetJson> = {};
   for (const c of pack.classes) if ('sheet' in c.sprite) sheets[c.sprite.sheet] = read(`${c.sprite.sheet}/sprites.json`);
   return buildPack(base, pack, stages, sheets);

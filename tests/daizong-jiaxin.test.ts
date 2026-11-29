@@ -12,6 +12,7 @@ import { skillFx } from '../src/game/effects.ts';
 import { loadPackFromDisk } from '../tools/sim-pack.ts';
 import { DATA, NodeFiles } from '../tools/sim-lib.ts';
 import { useDiskCustomMaps } from '../src/packs/custom-maps-node.ts';
+import { readPackDir } from '../src/packs/source-node.ts';
 
 describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第二十三章 戴宗传假信', () => {
   useDiskCustomMaps();
@@ -49,7 +50,7 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第二十三
     expect(cls.skills).toHaveLength(8);
     expect(learnedSkills({ classId: cid, level: 30 } as Unit, rt.data)).toHaveLength(5); // 普通攻击不算
     expect(cls.skills.find((s) => s.name === '蒙汗药酒')!.stun).toBe(60);
-    const defs = JSON.parse(fs.readFileSync('packs/mainline/pack.json', 'utf8')).classes as { id: string; sprite: { fromClass: number } }[];
+    const defs = readPackDir('mainline').pack.classes as unknown as { id: string; sprite: { fromClass: number } }[];
     expect(Object.fromEntries(['zhugui', 'xiaorang', 'jindajian'].map((id) => [id, defs.find((c) => c.id === id)!.sprite.fromClass]))).toEqual({ zhugui: 65, xiaorang: 68, jindajian: 70 });
     for (const id of ['xiaorang', 'jindajian']) expect(rt.data.classes[rt.classIds.get(id)!].skills, id).toHaveLength(1);
   });

@@ -1,0 +1,62 @@
+{
+  "id": "gouxue",
+  "name": "公人",
+  "base": {
+    "hp": 60,
+    "mp": 40,
+    "attack": 55,
+    "defense": 20,
+    "hit": 70,
+    "agility": 25,
+    "crit": 5
+  },
+  "move": 4,
+  "weaponType": 1,
+  "items": [
+    0,
+    0,
+    0
+  ],
+  "skills": [
+    {
+      "id": "gx-0",
+      "name": "水火棍",
+      "from": 221,
+      "anim": 0
+    },
+    {
+      "id": "gx-xue",
+      "name": "狗血淋头",
+      "from": 222,
+      "anim": 1,
+      "power": 5,
+      "mpCost": 20,
+      "stun": 25,
+      "stunFor": 1,
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "hitFx": "blood"
+    }
+  ],
+  "sprite": {
+    "fromClass": 33,
+    "recolor": [
+      {
+        "src": [
+          [
+            144,
+            156
+          ]
+        ],
+        "dst": [
+          32,
+          47
+        ],
+        "k": 0.8
+      }
+    ]
+  },
+  "face": {
+    "fromHead": 33
+  }
+}

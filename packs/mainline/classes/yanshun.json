@@ -1,0 +1,194 @@
+{
+  "id": "yanshun",
+  "name": "燕顺",
+  "hero": true,
+  "base": {
+    "hp": 100,
+    "mp": 100,
+    "attack": 60,
+    "defense": 25,
+    "hit": 65,
+    "agility": 35,
+    "crit": 15
+  },
+  "move": 5,
+  "weaponType": 6,
+  "items": [
+    0,
+    96,
+    115
+  ],
+  "skills": [
+    {
+      "id": "ys-dao",
+      "name": "锦毛朴刀",
+      "from": 119,
+      "anim": 0,
+      "critMod": 10
+    },
+    {
+      "id": "ys-pu",
+      "name": "饿虎扑食",
+      "from": 122,
+      "anim": 2,
+      "type": 7,
+      "power": 40,
+      "mpCost": 30,
+      "hitMod": 20,
+      "critMod": 15,
+      "stun": 30,
+      "hits": [
+        {
+          "frame": 6,
+          "percent": 25
+        },
+        {
+          "frame": 10,
+          "percent": 25
+        },
+        {
+          "frame": 16,
+          "percent": 25
+        },
+        {
+          "frame": 20,
+          "percent": 25
+        }
+      ]
+    },
+    {
+      "id": "ys-xia",
+      "selfBuffs": [
+        {
+          "stat": "agility",
+          "value": 25,
+          "turns": 2
+        }
+      ],
+      "name": "猛虎下山",
+      "from": 125,
+      "anim": 1,
+      "type": 14,
+      "area": 2,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "power": 35,
+      "mpCost": 45,
+      "hitMod": 10,
+      "critMod": 5,
+      "learnLevel": 10,
+      "hits": [
+        {
+          "frame": 10,
+          "percent": 30
+        },
+        {
+          "frame": 13,
+          "percent": 30
+        },
+        {
+          "frame": 16,
+          "percent": 40
+        }
+      ]
+    },
+    {
+      "id": "ys-ju",
+      "name": "虎踞",
+      "from": 124,
+      "anim": 4,
+      "learnLevel": 8
+    },
+    {
+      "id": "ys-yue",
+      "name": "虎跃断魂",
+      "from": 123,
+      "anim": 3,
+      "type": 7,
+      "power": 60,
+      "mpCost": 55,
+      "hitMod": 30,
+      "critMod": 40,
+      "stun": 20,
+      "learnLevel": 20
+    },
+    {
+      "id": "ys-xia-2",
+      "selfBuffs": [
+        {
+          "stat": "agility",
+          "value": 35,
+          "turns": 2
+        }
+      ],
+      "name": "猛虎下山LV2",
+      "from": 125,
+      "anim": 1,
+      "type": 14,
+      "area": 3,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "power": 50,
+      "mpCost": 60,
+      "hitMod": 10,
+      "critMod": 5,
+      "learnLevel": 40,
+      "hits": [
+        {
+          "frame": 10,
+          "percent": 30
+        },
+        {
+          "frame": 13,
+          "percent": 30
+        },
+        {
+          "frame": 16,
+          "percent": 40
+        }
+      ]
+    },
+    {
+      "id": "ys-yue-2",
+      "name": "虎跃断魂LV2",
+      "from": 123,
+      "anim": 3,
+      "type": 7,
+      "power": 75,
+      "mpCost": 65,
+      "hitMod": 30,
+      "critMod": 40,
+      "stun": 20,
+      "learnLevel": 44
+    }
+  ],
+  "sprite": {
+    "fromClass": 14,
+    "recolor": [
+      {
+        "src": [
+          [
+            64,
+            79
+          ],
+          [
+            88,
+            95
+          ],
+          [
+            112,
+            119
+          ]
+        ],
+        "dst": [
+          224,
+          239
+        ],
+        "k": 1
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/yanshun.png"
+  }
+}

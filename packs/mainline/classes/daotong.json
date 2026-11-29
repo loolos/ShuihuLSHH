@@ -1,0 +1,49 @@
+{
+  "id": "daotong",
+  "name": "道童",
+  "base": {
+    "hp": 40,
+    "mp": 20,
+    "attack": 20,
+    "defense": 8,
+    "hit": 50,
+    "agility": 20,
+    "crit": 0
+  },
+  "move": 4,
+  "weaponType": 0,
+  "items": [
+    0,
+    0,
+    0
+  ],
+  "skills": [
+    {
+      "id": "dt-0",
+      "name": "推搡",
+      "from": 194,
+      "anim": 0
+    }
+  ],
+  "sprite": {
+    "fromClass": 35,
+    "recolor": [
+      {
+        "src": [
+          [
+            64,
+            79
+          ]
+        ],
+        "dst": [
+          80,
+          95
+        ],
+        "k": 1
+      }
+    ]
+  },
+  "face": {
+    "fromHead": 35
+  }
+}

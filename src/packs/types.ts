@@ -17,9 +17,10 @@ export interface PackJson {
   entry: 'standalone' | 'mainline';
   /** 素材来源与署名（CC-BY 的必须写） */
   credits?: string[];
+  /** 载入后的职业；pack.json 里只写 id，内容在 classes/<id>.json（source.ts） */
   classes: PackClassJson[];
   items?: PackItemJson[];
-  /** 关卡文件（相对包目录，如 stages/jingyanggang.json） */
+  /** 关卡文件（相对包目录，如 stages/jingyanggang.json）。pack.json 里可以不写（按 stages/ 目录自动登记），见 source.ts */
   stages: string[];
 }
 

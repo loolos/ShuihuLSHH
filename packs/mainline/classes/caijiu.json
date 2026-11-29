@@ -1,0 +1,52 @@
+{
+  "id": "caijiu",
+  "name": "蔡九知府",
+  "base": {
+    "hp": 110,
+    "mp": 100,
+    "attack": 50,
+    "defense": 22,
+    "hit": 65,
+    "agility": 30,
+    "crit": 5
+  },
+  "move": 7,
+  "weaponType": 4,
+  "items": [
+    45,
+    108,
+    131
+  ],
+  "skills": [
+    {
+      "id": "cj-ling",
+      "name": "仗势凌人",
+      "from": 155,
+      "anim": 0
+    },
+    {
+      "id": "cj-bi",
+      "name": "官逼民反",
+      "from": 157,
+      "anim": 1
+    },
+    {
+      "id": "cj-min",
+      "name": "民不聊生",
+      "from": 158,
+      "anim": 2
+    },
+    {
+      "id": "cj-li",
+      "name": "名利双收",
+      "from": 159,
+      "anim": 3
+    }
+  ],
+  "sprite": {
+    "fromClass": 54
+  },
+  "face": {
+    "file": "faces/caijiu.png"
+  }
+}

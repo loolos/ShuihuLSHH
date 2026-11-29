@@ -1,0 +1,98 @@
+{
+  "id": "lianhuan",
+  "name": "连环马",
+  "chain": true,
+  "base": {
+    "hp": 100,
+    "mp": 60,
+    "attack": 58,
+    "defense": 30,
+    "hit": 85,
+    "agility": 28,
+    "crit": 8
+  },
+  "move": 7,
+  "weaponType": 4,
+  "items": [
+    0,
+    85,
+    0
+  ],
+  "skills": [
+    {
+      "id": "lhm-qiang",
+      "name": "铁甲长枪",
+      "from": 221,
+      "anim": 0,
+      "rangeMin": 1,
+      "rangeMax": 2
+    },
+    {
+      "id": "lhm-jian",
+      "name": "铁骑践踏",
+      "from": 226,
+      "anim": 1,
+      "power": 20,
+      "mpCost": 30
+    }
+  ],
+  "sprite": {
+    "fromClass": 43,
+    "recolor": [
+      {
+        "src": [
+          [
+            144,
+            156
+          ]
+        ],
+        "dst": [
+          16,
+          31
+        ],
+        "k": 0.75
+      },
+      {
+        "src": [
+          [
+            208,
+            223
+          ],
+          [
+            160,
+            175
+          ],
+          [
+            176,
+            191
+          ]
+        ],
+        "dst": [
+          16,
+          31
+        ],
+        "k": 0.55
+      },
+      {
+        "src": [
+          [
+            224,
+            239
+          ],
+          [
+            48,
+            63
+          ]
+        ],
+        "dst": [
+          16,
+          31
+        ],
+        "k": 0.7
+      }
+    ]
+  },
+  "face": {
+    "fromHead": 43
+  }
+}

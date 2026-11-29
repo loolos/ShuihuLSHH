@@ -1,0 +1,147 @@
+{
+  "id": "liying",
+  "name": "李应",
+  "hero": true,
+  "base": {
+    "hp": 125,
+    "mp": 100,
+    "attack": 70,
+    "defense": 25,
+    "hit": 92,
+    "agility": 36,
+    "crit": 15
+  },
+  "move": 7,
+  "weaponType": 4,
+  "items": [
+    0,
+    84,
+    113
+  ],
+  "skills": [
+    {
+      "id": "ly-qiang",
+      "name": "浑铁点钢枪",
+      "from": 155,
+      "anim": 0
+    },
+    {
+      "id": "ly-feidao-1",
+      "name": "飞刀LV1",
+      "from": 157,
+      "anim": 1,
+      "learnLevel": 1,
+      "type": 10,
+      "area": 1,
+      "rangeMin": 1,
+      "rangeMax": 5,
+      "power": 25,
+      "mpCost": 25,
+      "effect": 57,
+      "rangedDamage": [
+        1,
+        0.6
+      ]
+    },
+    {
+      "id": "ly-diao",
+      "name": "扑天雕",
+      "from": 158,
+      "anim": 2,
+      "learnLevel": 6,
+      "power": 35,
+      "mpCost": 45
+    },
+    {
+      "id": "ly-diao-2",
+      "name": "扑天雕LV2",
+      "from": 158,
+      "anim": 2,
+      "learnLevel": 40,
+      "power": 50,
+      "mpCost": 60
+    },
+    {
+      "id": "ly-xiema",
+      "name": "歇马",
+      "from": 159,
+      "anim": 3,
+      "learnLevel": 10
+    },
+    {
+      "id": "ly-feidao-2",
+      "name": "五口飞刀",
+      "from": 157,
+      "anim": 1,
+      "learnLevel": 14,
+      "type": 10,
+      "area": 2,
+      "rangeMin": 1,
+      "rangeMax": 7,
+      "power": 40,
+      "mpCost": 50,
+      "effect": 57,
+      "rangedDamage": [
+        1,
+        0.6
+      ]
+    },
+    {
+      "id": "ly-feidao-3",
+      "name": "飞刀LV3",
+      "from": 157,
+      "anim": 1,
+      "learnLevel": 24,
+      "type": 10,
+      "area": 3,
+      "rangeMin": 1,
+      "rangeMax": 8,
+      "power": 55,
+      "mpCost": 75,
+      "effect": 57,
+      "rangedDamage": [
+        1,
+        0.6
+      ]
+    },
+    {
+      "id": "ly-feidao-4",
+      "name": "飞刀LV4",
+      "from": 157,
+      "anim": 1,
+      "learnLevel": 44,
+      "type": 10,
+      "area": 4,
+      "rangeMin": 1,
+      "rangeMax": 8,
+      "power": 70,
+      "mpCost": 95,
+      "effect": 57,
+      "rangedDamage": [
+        1,
+        0.6
+      ]
+    }
+  ],
+  "sprite": {
+    "fromClass": 54,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          144,
+          156
+        ],
+        "k": 0.45
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/liying.png"
+  }
+}

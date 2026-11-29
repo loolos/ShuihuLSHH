@@ -1,0 +1,79 @@
+{
+  "id": "houjian",
+  "name": "侯健",
+  "hero": true,
+  "base": {
+    "hp": 75,
+    "mp": 70,
+    "attack": 52,
+    "defense": 20,
+    "hit": 95,
+    "agility": 45,
+    "crit": 15
+  },
+  "move": 6,
+  "weaponType": 0,
+  "items": [
+    0,
+    96,
+    115
+  ],
+  "skills": [
+    {
+      "id": "hj-0",
+      "name": "通臂拳",
+      "from": 183,
+      "anim": 0
+    },
+    {
+      "id": "hj-1",
+      "name": "飞针走线",
+      "from": 186,
+      "anim": 2,
+      "rangedDamage": [
+        1,
+        0.6
+      ]
+    },
+    {
+      "id": "hj-2",
+      "name": "运气",
+      "from": 187,
+      "anim": 3,
+      "learnLevel": 6
+    },
+    {
+      "id": "hj-3",
+      "name": "猿臂连环",
+      "from": 185,
+      "anim": 1,
+      "learnLevel": 13,
+      "power": 30
+    }
+  ],
+  "sprite": {
+    "fromClass": 63,
+    "recolor": [
+      {
+        "src": [
+          [
+            96,
+            111
+          ],
+          [
+            48,
+            55
+          ]
+        ],
+        "dst": [
+          160,
+          175
+        ],
+        "k": 0.7
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/houjian.png"
+  }
+}

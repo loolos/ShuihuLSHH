@@ -1,0 +1,61 @@
+{
+  "id": "guanbing-chief",
+  "name": "兵马都监",
+  "tier": "chief",
+  "tweak": {
+    "pct": {
+      "defense": 10,
+      "hit": 5
+    }
+  },
+  "move": 7,
+  "weaponType": 0,
+  "items": [
+    0,
+    85,
+    0
+  ],
+  "skills": [
+    {
+      "id": "gbc-dao",
+      "name": "刀",
+      "from": 221,
+      "anim": "slash"
+    },
+    {
+      "id": "gbc-huogong",
+      "name": "军令·火攻阵",
+      "from": 30,
+      "anim": "power-up",
+      "type": 4,
+      "rangeMin": 2,
+      "rangeMax": 6,
+      "area": 4,
+      "damageScale": 0.35,
+      "poison": 20,
+      "effect": 22,
+      "learnLevel": 15,
+      "mpCost": 180,
+      "power": 0,
+      "critMod": -10,
+      "hitMod": 0,
+      "volley": true
+    },
+    {
+      "id": "gbc-qi",
+      "name": "调息",
+      "from": 227,
+      "anim": "power-up"
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/bujiang",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit",
+    "defend": "defend"
+  },
+  "face": {
+    "file": "faces/guanbing-chief.png"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "toutuo",
+  "name": "胡道人",
+  "base": {
+    "hp": 60,
+    "mp": 30,
+    "attack": 30,
+    "defense": 12,
+    "hit": 60,
+    "agility": 25,
+    "crit": 0
+  },
+  "move": 4,
+  "weaponType": 0,
+  "items": [
+    0,
+    0,
+    0
+  ],
+  "skills": [
+    {
+      "id": "tt-quan",
+      "name": "木鱼槌",
+      "from": 86,
+      "anim": 0
+    }
+  ],
+  "sprite": {
+    "fromClass": 10,
+    "recolor": [
+      {
+        "src": [
+          [
+            224,
+            239
+          ],
+          [
+            48,
+            63
+          ],
+          [
+            96,
+            111
+          ]
+        ],
+        "dst": [
+          16,
+          31
+        ],
+        "k": 0.6
+      },
+      {
+        "src": [
+          [
+            64,
+            95
+          ]
+        ],
+        "dst": [
+          160,
+          175
+        ],
+        "k": 0.8
+      }
+    ]
+  },
+  "face": {
+    "fromHead": 70
+  }
+}

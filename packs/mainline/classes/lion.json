@@ -1,0 +1,70 @@
+{
+  "id": "lion",
+  "name": "狮子",
+  "base": {
+    "hp": 180,
+    "mp": 100,
+    "attack": 66,
+    "defense": 16,
+    "hit": 80,
+    "agility": 45,
+    "crit": 8
+  },
+  "move": 6,
+  "skills": [
+    {
+      "id": "lion-bite",
+      "name": "扑咬",
+      "from": 179,
+      "anim": "bite",
+      "hitAt": [
+        0.45
+      ],
+      "power": 10
+    },
+    {
+      "id": "lion-paw",
+      "name": "狮爪",
+      "from": 179,
+      "anim": "paw",
+      "hitAt": [
+        0.4
+      ],
+      "power": 25,
+      "mpCost": 20
+    },
+    {
+      "id": "lion-pounce",
+      "name": "飞扑",
+      "from": 8,
+      "anim": "pounce",
+      "hitAt": [
+        0.75
+      ],
+      "power": 40,
+      "mpCost": 25,
+      "rangeMin": 1,
+      "rangeMax": 3
+    },
+    {
+      "id": "lion-roar",
+      "name": "狮吼",
+      "from": 204,
+      "anim": "roar",
+      "hitAt": [
+        0.5
+      ],
+      "power": 20,
+      "mpCost": 30
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/lion",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "recoil",
+    "defend": "roar",
+    "head": 48
+  },
+  "face": null
+}

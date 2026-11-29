@@ -1,0 +1,58 @@
+{
+  "id": "xianwei-chief",
+  "name": "縣尉",
+  "tier": "chief",
+  "tweak": {
+    "pct": {
+      "hit": 10,
+      "mp": 30,
+      "defense": -5
+    }
+  },
+  "move": 7,
+  "weaponType": 2,
+  "items": [
+    0,
+    101,
+    129
+  ],
+  "skills": [
+    {
+      "id": "xwc-0",
+      "name": "刀",
+      "from": 221,
+      "anim": 0
+    },
+    {
+      "id": "xwc-huogong",
+      "name": "火攻令",
+      "from": 226,
+      "anim": 1,
+      "type": 3,
+      "rangeMin": 3,
+      "rangeMax": 6,
+      "area": 3,
+      "targetShape": "diamond",
+      "learnLevel": 13,
+      "mpCost": 210,
+      "power": 0,
+      "critMod": -10,
+      "hitMod": 0,
+      "damageScale": 0.4,
+      "effect": 22,
+      "volley": true
+    },
+    {
+      "id": "xwc-qi",
+      "name": "调息",
+      "from": 227,
+      "anim": 3
+    }
+  ],
+  "sprite": {
+    "fromClass": 42
+  },
+  "face": {
+    "fromHead": 42
+  }
+}

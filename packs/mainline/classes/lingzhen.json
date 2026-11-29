@@ -1,0 +1,128 @@
+{
+  "id": "lingzhen",
+  "name": "凌振",
+  "hero": true,
+  "base": {
+    "hp": 95,
+    "mp": 100,
+    "attack": 62,
+    "defense": 26,
+    "hit": 90,
+    "agility": 35,
+    "crit": 10
+  },
+  "move": 5,
+  "weaponType": 1,
+  "items": [
+    18,
+    0,
+    117
+  ],
+  "skills": [
+    {
+      "id": "lz-qiang",
+      "name": "点钢枪",
+      "from": 94,
+      "anim": 0
+    },
+    {
+      "id": "lz-fenghuo",
+      "name": "风火炮",
+      "from": 226,
+      "anim": 1,
+      "type": 3,
+      "learnLevel": 1,
+      "rangeMin": 4,
+      "rangeMax": 26,
+      "targetShape": "diamond",
+      "area": 3,
+      "power": 42,
+      "mpCost": 0,
+      "hitFx": "fire",
+      "rangedDamage": [
+        1,
+        0.6
+      ],
+      "cannon": true
+    },
+    {
+      "id": "lz-honglei",
+      "name": "轰天雷",
+      "from": 226,
+      "anim": 1,
+      "type": 3,
+      "learnLevel": 1,
+      "rangeMin": 2,
+      "rangeMax": 4,
+      "area": 2,
+      "power": 35,
+      "mpCost": 30,
+      "hitFx": "fire",
+      "rangedDamage": [
+        1,
+        0.6
+      ]
+    },
+    {
+      "id": "lz-jinlun",
+      "name": "金轮炮",
+      "from": 226,
+      "anim": 1,
+      "type": 3,
+      "learnLevel": 20,
+      "rangeMin": 4,
+      "rangeMax": 26,
+      "targetShape": "diamond",
+      "area": 3,
+      "power": 50,
+      "mpCost": 0,
+      "hitFx": "fire",
+      "rangedDamage": [
+        1,
+        0.6
+      ],
+      "cannon": true
+    },
+    {
+      "id": "lz-zimu",
+      "name": "子母炮",
+      "from": 226,
+      "anim": 1,
+      "type": 3,
+      "learnLevel": 30,
+      "rangeMin": 4,
+      "rangeMax": 26,
+      "targetShape": "diamond",
+      "area": 4,
+      "power": 46,
+      "mpCost": 0,
+      "hitFx": "fire",
+      "rangedDamage": [
+        1,
+        0.6
+      ],
+      "cannon": true
+    }
+  ],
+  "sprite": {
+    "fromClass": 38,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          160,
+          175
+        ],
+        "k": 0.85
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/lingzhen.png"
+  }
+}

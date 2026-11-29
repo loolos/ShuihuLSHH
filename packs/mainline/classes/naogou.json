@@ -1,0 +1,63 @@
+{
+  "id": "naogou",
+  "name": "挠钩手",
+  "base": {
+    "hp": 60,
+    "mp": 60,
+    "attack": 40,
+    "defense": 16,
+    "hit": 80,
+    "agility": 22,
+    "crit": 3
+  },
+  "move": 4,
+  "weaponType": 1,
+  "items": [
+    0,
+    85,
+    0
+  ],
+  "skills": [
+    {
+      "id": "ng-gou",
+      "name": "挠钩",
+      "from": 221,
+      "anim": 0,
+      "rangeMin": 1,
+      "rangeMax": 2
+    },
+    {
+      "id": "ng-la",
+      "name": "挠钩拖翻",
+      "from": 222,
+      "anim": 1,
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "power": 10,
+      "mpCost": 30,
+      "stun": 60,
+      "hitMod": 15
+    }
+  ],
+  "sprite": {
+    "fromClass": 20,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          176,
+          191
+        ],
+        "k": 0.8
+      }
+    ]
+  },
+  "face": {
+    "fromHead": 20
+  }
+}

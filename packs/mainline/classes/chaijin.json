@@ -1,0 +1,90 @@
+{
+  "id": "chaijin",
+  "name": "柴进",
+  "hero": true,
+  "base": {
+    "hp": 80,
+    "mp": 55,
+    "attack": 50,
+    "defense": 30,
+    "hit": 70,
+    "agility": 25,
+    "crit": 0
+  },
+  "move": 6,
+  "weaponType": 8,
+  "items": [],
+  "skills": [
+    {
+      "id": "cj-jian",
+      "name": "剑",
+      "from": 18,
+      "anim": 0
+    },
+    {
+      "id": "cj-tiequan",
+      "name": "丹书铁券",
+      "from": 221,
+      "anim": 6,
+      "learnLevel": 1,
+      "power": 0,
+      "mpCost": 30,
+      "drug": 1,
+      "drugText": "不敢上前",
+      "type": 17,
+      "area": 3,
+      "rangeMin": 1,
+      "rangeMax": 1
+    }
+  ],
+  "sprite": {
+    "fromClass": 26,
+    "idle": "walk",
+    "recolors": {
+      "gongsun": [
+        {
+          "src": [
+            [
+              160,
+              175
+            ],
+            [
+              192,
+              207
+            ]
+          ],
+          "dst": [
+            144,
+            156
+          ],
+          "k": 0.85
+        }
+      ]
+    },
+    "parts": {
+      "hurt": {
+        "fromClass": 2,
+        "action": 1,
+        "recolor": "gongsun"
+      },
+      "defend": {
+        "fromClass": 2,
+        "action": 2,
+        "recolor": "gongsun"
+      },
+      "0": {
+        "fromClass": 2,
+        "action": 3,
+        "recolor": "gongsun"
+      },
+      "6": {
+        "fromClass": 2,
+        "action": 9,
+        "recolor": "gongsun"
+      }
+    }
+  },
+  "face": {
+    "fromHead": 26
+  }
+}

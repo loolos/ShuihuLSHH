@@ -1,0 +1,72 @@
+{
+  "id": "tiger",
+  "name": "吊睛白额虎",
+  "base": {
+    "hp": 360,
+    "mp": 150,
+    "attack": 70,
+    "defense": 24,
+    "hit": 80,
+    "agility": 50,
+    "crit": 8
+  },
+  "move": 7,
+  "skills": [
+    {
+      "id": "bite",
+      "name": "扑咬",
+      "from": 179,
+      "anim": "attack",
+      "hitAt": [
+        0.55
+      ],
+      "power": 10
+    },
+    {
+      "id": "pu",
+      "name": "一扑",
+      "from": 8,
+      "anim": "attack",
+      "hitAt": [
+        0.6
+      ],
+      "power": 40,
+      "mpCost": 25,
+      "rangeMin": 1,
+      "rangeMax": 3
+    },
+    {
+      "id": "xian",
+      "name": "一掀",
+      "from": 181,
+      "anim": "attack-paw",
+      "hitAt": [
+        0.5
+      ],
+      "power": 35,
+      "mpCost": 30,
+      "area": 3
+    },
+    {
+      "id": "jian",
+      "name": "一剪",
+      "from": 204,
+      "anim": "attack-paw",
+      "hitAt": [
+        0.4,
+        0.7
+      ],
+      "power": 30,
+      "mpCost": 30
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/tiger",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit-back",
+    "defend": "go-to-sleep",
+    "head": 52
+  },
+  "face": null
+}

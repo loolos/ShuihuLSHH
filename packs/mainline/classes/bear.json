@@ -1,0 +1,59 @@
+{
+  "id": "bear",
+  "name": "熊",
+  "base": {
+    "hp": 320,
+    "mp": 80,
+    "attack": 50,
+    "defense": 26,
+    "hit": 72,
+    "agility": 22,
+    "crit": 5
+  },
+  "move": 4,
+  "skills": [
+    {
+      "id": "bear-swipe",
+      "name": "熊掌",
+      "from": 179,
+      "anim": "rear-swipe",
+      "hitAt": [
+        0.35
+      ],
+      "power": 10
+    },
+    {
+      "id": "bear-smash",
+      "name": "人立重拍",
+      "from": 179,
+      "anim": "rear-swipe",
+      "hitAt": [
+        0.35
+      ],
+      "power": 35,
+      "mpCost": 25
+    },
+    {
+      "id": "bear-hug",
+      "name": "熊抱",
+      "from": 179,
+      "anim": "rear-swipe",
+      "hitAt": [
+        0.35
+      ],
+      "power": 20,
+      "mpCost": 25,
+      "stun": 40,
+      "stunFor": 1
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/bear",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit",
+    "defend": "defend",
+    "head": 48
+  },
+  "face": null
+}

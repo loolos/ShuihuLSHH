@@ -1,0 +1,46 @@
+{
+  "id": "zhangqing",
+  "name": "张青",
+  "base": {
+    "hp": 100,
+    "mp": 80,
+    "attack": 55,
+    "defense": 25,
+    "hit": 60,
+    "agility": 35,
+    "crit": 10
+  },
+  "move": 6,
+  "weaponType": 0,
+  "items": [
+    0,
+    97,
+    122,
+    0,
+    0,
+    0,
+    0
+  ],
+  "skills": [],
+  "sprite": {
+    "fromClass": 49,
+    "recolor": [
+      {
+        "src": [
+          [
+            64,
+            95
+          ]
+        ],
+        "dst": [
+          160,
+          175
+        ],
+        "k": 0.85
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/zhangqing.png"
+  }
+}
