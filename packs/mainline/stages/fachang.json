@@ -400,7 +400,7 @@
     },
     {
       "id": "zhugui_d",
-      "class": 19,
+      "class": 67,
       "side": "ally",
       "x": 42,
       "y": 24,
@@ -424,7 +424,7 @@
     },
     {
       "id": "wangying_d",
-      "class": 19,
+      "class": 67,
       "side": "ally",
       "x": 40,
       "y": 25,
@@ -448,7 +448,7 @@
     },
     {
       "id": "zhengtianshou_d",
-      "class": 19,
+      "class": 67,
       "side": "ally",
       "x": 43,
       "y": 25,
@@ -475,7 +475,7 @@
     },
     {
       "id": "shiyong_d",
-      "class": 19,
+      "class": 67,
       "side": "ally",
       "x": 42,
       "y": 26,
