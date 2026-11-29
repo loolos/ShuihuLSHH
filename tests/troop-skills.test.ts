@@ -144,3 +144,26 @@ describe('骑兵气功技伤害', () => {
     }
   });
 });
+
+describe('敌方头目更耐打、多走 1 格（负责人 2026-11-29）', () => {
+  it('小头目 16 级起移动力至少 6，骑兵不调，杂兵仍是 5', async () => {
+    const { baseMove } = await import('../src/rules/unit.ts');
+    const cls = (id: number, move: number) => ({ id, move }) as never;
+    expect(baseMove(cls(38, 5), 16, 'enemy')).toBe(6); // 都頭
+    expect(baseMove(cls(65, 5), 30, 'enemy')).toBe(6); // 頭領
+    expect(baseMove(cls(38, 5), 15, 'enemy')).toBe(5);
+    expect(baseMove(cls(43, 7), 30, 'enemy')).toBe(7); // 騎兵
+    expect(baseMove(cls(42, 7), 30, 'enemy')).toBe(7); // 縣尉
+    expect(baseMove(cls(32, 4), 30, 'enemy')).toBe(5); // 士兵
+    expect(baseMove(cls(38, 5), 30, 'player')).toBe(5);
+  });
+  it('小头目生命 10 级起每级 +1%，杂兵不变', async () => {
+    const { statAt, officerHpFactor, OFFICER, GRUNT, GROWTH } = await import('../src/rules/growth.ts');
+    expect(officerHpFactor(10)).toBe(1);
+    expect(officerHpFactor(30)).toBeCloseTo(1.2);
+    expect(officerHpFactor(50)).toBeCloseTo(1.4);
+    const per = (b: number) => GROWTH.hp[0] + (b * GROWTH.hp[1]) / 100;
+    expect(statAt({ id: 38 } as never, 'hp', 50)).toBe(Math.floor((OFFICER.hp + 50 * per(OFFICER.hp)) * 1.4));
+    expect(statAt({ id: 32 } as never, 'hp', 50)).toBe(Math.floor(GRUNT.hp + 50 * per(GRUNT.hp)));
+  });
+});

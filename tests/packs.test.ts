@@ -1778,9 +1778,9 @@ describe.skipIf(!has)('孟州续篇：存档、援军与结算', () => {
     for (const u of b.units) expect([...bridgeReach.values()].some(c => c.x === u.x && c.y === u.y), `桥面可达 ${u.name}`).toBe(true);
     expect(foes).toHaveLength(64);
     expect(new Set(foes.map(u => u.classId))).toEqual(new Set([32, 34, 36, 67, 65, 38]));
-    // 默认 28 级模板，移除原先 566 血的自定义精英职业。
+    // 默认 28 级模板（头目生命随等级有倍率，§3），移除原先 566 血的自定义精英职业。
     for (const u of foes) {
-      expect(u.stats.maxHp).toBeLessThan(300);
+      expect(u.stats.maxHp).toBeLessThan(330);
       expect(u.stats.attack).toBeLessThan(200);
     }
     for (const u of b.units) if (u.side === 'player') u.hp = 99999;

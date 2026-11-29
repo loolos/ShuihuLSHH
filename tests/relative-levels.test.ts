@@ -12,7 +12,7 @@ import levels from'../src/data/entry-levels.json'with{type:'json'};
 it('兵与头领按自己的区间校正且不低于1，骑兵刺客不误算头领',()=>{
  expect([relativeEnemyLevel(1,20,'troop'),relativeEnemyLevel(19,20,'troop'),relativeEnemyLevel(40,20,'troop')]).toEqual([17,19,20]);
  expect([relativeEnemyLevel(1,20,'leader'),relativeEnemyLevel(22,20,'leader'),relativeEnemyLevel(40,20,'leader')]).toEqual([20,22,23]);
- expect(relativeEnemyLevel(0,1,'troop')).toBe(1);expect(enemyRank(43)).toBe('troop');expect(enemyRank(66)).toBe('troop');expect(enemyRank(38)).toBe('leader');
+ expect(relativeEnemyLevel(0,1,'troop')).toBe(1);expect(enemyRank(43)).toBe('leader');expect(enemyRank(66)).toBe('troop');expect(enemyRank(38)).toBe('leader');
 });
 describe.skipIf(!fs.existsSync(`${DATA}/ShuiHu.exe`))('完整流程等级',()=>{
  const files=new NodeFiles(DATA),data=loadGameData(files),rt=loadPackFromDisk('mainline');

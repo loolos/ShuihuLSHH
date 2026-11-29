@@ -1,5 +1,5 @@
 // 战场单位与属性计算。成长规则见 growth.ts 与 docs/game-design.md §3。
-import { statAt, tierGear } from './growth.ts';
+import { OFFICER_CLASSES, statAt, tierGear } from './growth.ts';
 import { basicAttack, type Buff, EQUIP_SLOTS, equipHitBonus, equipMoveBonus, forgedStats, isEquipment, itemOf, type ClassDef, type GameData, type SkillDef } from './data.ts';
 
 export type Side = 'player' | 'ally' | 'enemy';
@@ -95,8 +95,15 @@ export function levelMoveBonus(level: number, side: Side): number {
 /** 敌方 16 级起基础移动力至少 5（负责人 2026-11-15）：本来就 ≥ 5 的不变；只看阵营为敌方。 */
 export const ENEMY_MOVE_LEVEL = 16;
 export const ENEMY_MIN_MOVE = 5;
+/**
+ * 敌方头目比小兵多走 1 格（负责人 2026-11-29）：小兵 16 级起被抬到 5，和都頭、教頭、頭領一样了，
+ * 所以小头目模板（不含骑兵，骑兵本来就 7）16 级起至少 ENEMY_OFFICER_MIN_MOVE。縣尉 7、刺客 6 本来就够。
+ */
+export const ENEMY_OFFICER_MIN_MOVE = 6;
 export function baseMove(cls: ClassDef, level: number, side: Side): number {
-  return side === 'enemy' && level >= ENEMY_MOVE_LEVEL ? Math.max(cls.move, ENEMY_MIN_MOVE) : cls.move;
+  if (side !== 'enemy' || level < ENEMY_MOVE_LEVEL) return cls.move;
+  const min = OFFICER_CLASSES.has(cls.id) && cls.id !== 43 ? ENEMY_OFFICER_MIN_MOVE : ENEMY_MIN_MOVE;
+  return Math.max(cls.move, min);
 }
 
 export function computeStats(cls: ClassDef, level: number, slots: number[], data: GameData, poisoned = false, forge: number[] = [], buffs: Buff[] = [], side: Side = 'enemy'): Stats {
