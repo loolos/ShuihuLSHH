@@ -53,6 +53,12 @@ def parse_args():
     p.add_argument('--poses', help='自拼动作 JSON：在已有动作的某一帧上按世界坐标轴转动骨骼、打关键帧，生成新动作（如踢腿，见 make_actions）')
     p.add_argument('--anims', help='从别的 glb/fbx 借动作（逗号分隔）：骨骼名相同的模型直接通用（如 UAL2 女假人 Mannequin_F 没有动作，借 UAL1/UAL2 的）')
     p.add_argument('--outfit', help='上色方案 JSON：按骨骼给通用假人模型的各部位上色（见 apply_outfit）')
+    p.add_argument('--mount', help='坐骑模型（glb/gltf，带自己的动作，如 Quaternius 的马）：人物骑在上面（见 add_mount）')
+    p.add_argument('--mount-length', type=float, default=2.3, help='坐骑身长（米）')
+    p.add_argument('--mount-seat', default='Torso2', help='人物跟着坐骑哪根骨骼动（鞍座）')
+    p.add_argument('--mount-seat-y', type=float, default=0.0, help='鞍座前后微调（米，−Y 往马头方向）')
+    p.add_argument('--mount-seat-z', type=float, default=0.06, help='骨盆比马背最高点再高多少（米）')
+    p.add_argument('--mount-default', default='Idle', help='动作名里没写 @坐骑动作 时，坐骑用哪个动作')
     return p.parse_args(argv)
 
 
@@ -677,6 +683,146 @@ def outline(img, flat):
     return out
 
 
+LEG_BONES = ('thigh_l', 'thigh_r', 'calf_l', 'calf_r', 'foot_l', 'foot_r', 'ball_l', 'ball_r')
+# 骑姿（世界坐标轴，度，同 make_actions）：大腿往前抬、往外分，小腿往下收；脚尖略下压
+SEAT_POSE = {'thigh_l': [-80, -28, 0], 'thigh_r': [-80, 28, 0], 'calf_l': [95, 0, 0], 'calf_r': [95, 0, 0],
+             'foot_l': [-20, 0, 0], 'foot_r': [-20, 0, 0]}
+
+
+def channelbag(action):
+    from bpy_extras import anim_utils
+    slot = action.slots[0] if len(action.slots) else None
+    return anim_utils.action_get_channelbag_for_slot(action, slot) if slot else None
+
+
+def seated_action(src, name):
+    """复制人物动作、去掉腿和骨盆、根骨位移的关键帧（腿由 seat_legs 摆成骑姿、不随动作动；骨盆不再上下走动；根骨位移会让人滑到马头上）"""
+    act = src.copy()
+    act.name = name
+    act.use_fake_user = True
+    cb = channelbag(act)
+    if cb:
+        for fc in list(cb.fcurves):
+            dp = fc.data_path
+            if any(f'"{b}"' in dp for b in LEG_BONES) or (('"pelvis"' in dp or '"root"' in dp) and dp.endswith('location')):
+                cb.fcurves.remove(fc)
+    return act
+
+
+def seat_quats(arm):
+    """骑姿下腿骨的局部旋转（在静止姿势上按世界轴转出来，之后每个动作都套这一组）"""
+    from mathutils import Euler, Matrix
+    arm.animation_data.action = None
+    for pb in arm.pose.bones:
+        pb.rotation_mode = 'QUATERNION'
+        pb.location = (0, 0, 0)
+        pb.rotation_quaternion = (1, 0, 0, 0)
+    bpy.context.view_layer.update()
+    for name, rot in SEAT_POSE.items():
+        pb = arm.pose.bones[name]
+        mw = arm.matrix_world @ pb.matrix
+        head = mw.translation.copy()
+        r = Euler([math.radians(v) for v in rot], 'XYZ').to_matrix().to_4x4()
+        pb.matrix = arm.matrix_world.inverted() @ (Matrix.Translation(head) @ r @ Matrix.Translation(-head) @ mw)
+        bpy.context.view_layer.update()
+    return {b: arm.pose.bones[b].rotation_quaternion.copy() for b in LEG_BONES}
+
+
+def seat_legs(arm, quats):
+    for b, q in quats.items():
+        pb = arm.pose.bones[b]
+        pb.rotation_mode = 'QUATERNION'
+        pb.rotation_quaternion = q
+        pb.location = (0, 0, 0)
+
+
+def set_frame_pair(scene, harm, hact, rf, hf):
+    """场景停在人物的第 rf 帧；坐骑不挂动作，按 hact 在 hf 处的值直接摆姿势（渲染时不会被场景帧覆盖）"""
+    harm.animation_data.action = None
+    scene.frame_set(rf)
+    for fc in channelbag(hact).fcurves:
+        try:
+            prop = harm.path_resolve(fc.data_path)
+        except ValueError:
+            continue
+        try:
+            prop[fc.array_index] = fc.evaluate(hf)
+        except TypeError:
+            setattr(harm.path_resolve(fc.data_path.rsplit('.', 1)[0]), fc.data_path.rsplit('.', 1)[1], fc.evaluate(hf))
+    bpy.context.view_layer.update()
+
+
+def add_mount(args, scene, rider_root, rider):
+    """导入坐骑（自带动作），缩放到 --mount-length、站到原点；人物摆成骑姿，骨盆放到马背上，用 Child Of 跟着鞍座骨骼起伏。
+    返回 (坐骑骨架, 坐骑动作名 → 动作, 腿的骑姿)。"""
+    before = set(bpy.data.objects)
+    have = set(bpy.data.actions)
+    bpy.ops.import_scene.gltf(filepath=args.mount)
+    new = [o for o in bpy.data.objects if o not in before]
+    for o in list(new):  # 没挂骨架的零散网格（Quaternius 动物包里的 Icosphere）不要
+        if o.type == 'MESH' and o.parent is None and not any(m.type == 'ARMATURE' for m in o.modifiers):
+            bpy.data.objects.remove(o, do_unlink=True)
+            new.remove(o)
+    harm = next(o for o in new if o.type == 'ARMATURE')
+    acts = {}
+    for a in [a for a in bpy.data.actions if a not in have]:
+        acts[a.name] = a
+        a.use_fake_user = True
+    hroot = bpy.data.objects.new('MountRoot', None)
+    scene.collection.objects.link(hroot)
+    for o in new:
+        if o.parent is None:
+            o.parent = hroot
+    idle = acts.get(args.mount_default) or next(iter(acts.values()))
+    set_action(harm, idle)
+    scene.frame_set(int(idle.frame_range[0]))
+    bpy.context.view_layer.update()
+
+    def bone_pts():
+        pts = []
+        for pb in harm.pose.bones:
+            if pb.bone.use_deform:
+                pts += [harm.matrix_world @ pb.head, harm.matrix_world @ pb.tail]
+        return pts
+    pts = bone_pts()
+    ext = max(max(p.y for p in pts) - min(p.y for p in pts), max(p.x for p in pts) - min(p.x for p in pts))
+    hroot.scale = [args.mount_length / ext] * 3
+    bpy.context.view_layer.update()
+    pts = bone_pts()
+    hroot.location = -Vector(((max(p.x for p in pts) + min(p.x for p in pts)) / 2, (max(p.y for p in pts) + min(p.y for p in pts)) / 2, min(p.z for p in pts)))
+    bpy.context.view_layer.update()
+
+    # 骑姿：腿固定，骨盆搬到马背最高点上
+    quats = seat_quats(rider)
+    seat = harm.pose.bones[args.mount_seat]
+    sm = harm.matrix_world @ seat.matrix
+    sy = sm.translation.y + args.mount_seat_y
+    dg = bpy.context.evaluated_depsgraph_get()
+    top = None
+    for o in new:
+        if o.type != 'MESH':
+            continue
+        ev = o.evaluated_get(dg)
+        me = ev.to_mesh()
+        for v in me.vertices:
+            w = ev.matrix_world @ v.co
+            if abs(w.x) < 0.08 and abs(w.y - sy) < 0.12:
+                top = w.z if top is None else max(top, w.z)
+        ev.to_mesh_clear()
+    if top is None:
+        top = sm.translation.z + 0.15
+    pelvis = rider.matrix_world @ rider.pose.bones['pelvis'].head
+    rider_root.location += Vector((-pelvis.x, sy - pelvis.y, top + args.mount_seat_z - pelvis.z))
+    bpy.context.view_layer.update()
+    c = rider_root.constraints.new('CHILD_OF')
+    c.target = harm
+    c.subtarget = args.mount_seat
+    c.inverse_matrix = (harm.matrix_world @ seat.matrix).inverted()
+    bpy.context.view_layer.update()
+    print(f'坐骑 {os.path.basename(args.mount)}：身长 {args.mount_length} 米，马背 z={top:.2f}，动作 {sorted(acts)}')
+    return harm, acts, quats
+
+
 def main():
     args = parse_args()
     os.makedirs(args.out, exist_ok=True)
@@ -686,8 +832,18 @@ def main():
         make_actions(args.poses, scene)
     ground(scene, root, args.height, args.length, args.scale_by)
     arm = next((o for o in scene.objects if o.type == 'ARMATURE'), None)
+    mount = add_mount(args, scene, root, arm) if args.mount else None
     actions = list(bpy.data.actions)
-    if args.actions:
+    if mount:
+        # 骑马：动作名「人物动作@坐骑动作」（没写 @ 就用 --mount-default），人物动作去掉腿和骨盆位移
+        harm, macts, quats = mount
+        actions = []
+        for w in (args.actions.split(',') if args.actions else []):
+            src, _, h = w.partition('@')
+            act = seated_action(bpy.data.actions[src], w)
+            act['mount'] = h or args.mount_default
+            actions.append(act)
+    elif args.actions:
         want = args.actions.split(',')
         actions = [a for a in actions if a.name in want]
     if not actions:
@@ -702,6 +858,14 @@ def main():
             f0, f1 = act.frame_range
         else:
             f0, f1 = 1, 1
+        hact = None
+        if mount:
+            seat_legs(arm, quats)
+            hact = macts[act['mount']]
+            set_action(harm, hact)
+            h0, h1 = hact.frame_range
+            if f1 - f0 < 2:  # 人物是定格姿势（自拼的兵器待机等）：帧数、时长跟坐骑动作走
+                f0, f1 = h0, h1
         n = args.frames if act else 1
         fps = scene.render.fps / scene.render.fps_base
         dur_ms = args.ms or max(30, round((f1 - f0) / fps * 1000 / n))
@@ -709,7 +873,11 @@ def main():
             aim_camera(cam, azimuth)
             strip = np.zeros((CH, CW * n, 4), dtype=np.uint8)
             for k in range(n):
-                scene.frame_set(int(round(f0 + (f1 - f0) * k / n)))
+                if hact:
+                    # 人物和坐骑各按自己的动作长度取第 k / n 处
+                    set_frame_pair(scene, harm, hact, int(round(f0 + (f1 - f0) * k / n)), h0 + (h1 - h0) * k / n)
+                else:
+                    scene.frame_set(int(round(f0 + (f1 - f0) * k / n)))
                 if os.environ.get('SPRITE_DEBUG'):
                     from bpy_extras.object_utils import world_to_camera_view
                     lo, hi = evaluated_bounds(scene)

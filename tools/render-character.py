@@ -114,6 +114,9 @@ def main():
         want = args.only.split(',')
         actions = {k: v for k, v in actions.items() if k in want}
     spec = {k: (v if isinstance(v, dict) else {'from': v}) for k, v in actions.items()}
+    mount = r.get('mount')  # 骑马：{"model": 坐骑 glb, "length": 身长, "default": 坐骑默认动作, ...}；动作里写 "mount": 坐骑动作
+    if mount:
+        spec = {k: {**v, 'from': v['from'] + '@' + v.get('mount', mount.get('default', 'Idle'))} for k, v in spec.items()}
     opt = dict(RENDER_DEFAULTS, **r.get('render', {}))
     frames_default = args.frames or r.get('frames', 8)
     if args.samples:
@@ -154,6 +157,12 @@ def main():
             cmd.append('--outline')
         if poses:
             cmd += ['--poses', poses]
+        if mount:
+            cmd += ['--mount', resolve(recipe_dir, mount['model']), '--mount-length', str(mount.get('length', 2.3)),
+                    '--mount-default', mount.get('default', 'Idle'), '--mount-seat-z', str(mount.get('seatZ', 0.06)),
+                    '--mount-seat-y', str(mount.get('seatY', 0.0))]
+            if mount.get('ppm'):
+                cmd[cmd.index('--ppm') + 1] = str(mount['ppm'])
         print('渲染', n, '帧：', ', '.join(src), flush=True)
         subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL if not os.environ.get('VERBOSE') else None)
         m = load_json(os.path.join(sub, 'sprites.json'))

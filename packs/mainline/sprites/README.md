@@ -36,6 +36,7 @@
 - **武松**：Quaternius「Universal Animation Library」`UAL1_Standard.glb`。授权 CC0 1.0（公有领域）。衣服由 `src/outfit-wusong.json` 生成。
 - **李逵**：同一个 `UAL1_Standard.glb`，CC0 1.0。坎肩、红腰带、宽裤、裹腿、发髻、络腮胡、两把板斧由 `src/outfit-likui.json` 生成（原在江州外传包，外传删除后搬到这里）。
 - **狼、狐狸、鹿、驴、牛、公牛**：Quaternius「Ultimate Animated Animals」，CC0 1.0。模型在 `gamedata/models/animals/`。渲染参数：`--frames 8 --length 1.6`（狼）/ `1.0`（狐）/ `1.7`（鹿）/ `1.5`（驴）/ `1.9`（牛）/ `2.1`（公牛），其余默认（不用 `--outfit`，模型自带纯色材质）；`--actions` 只渲染上表用到的动作，再按上表改名。
+- **马将**（`majiang/`）：人物是 UAL 假人（CC0）+ 配方 `gamedata/models/characters/majiang.json`；坐骑白马 Quaternius「Ultimate Animated Animals」Horse_White，CC0 1.0（`gamedata/models/animals/`）。命令：`python3 tools/render-character.py gamedata/models/characters/majiang.json`。
 - **狮子**：Sketchfab「Lion」by planeta-elefante（和老虎同一作者），CC BY 4.0，`--yaw 180 --length 1.7`。
 - **熊**：Sketchfab「Realistic Animated Bear 3D Model」by WildMesh 3D，CC BY 4.0，`--yaw 0 --length 1.4`。
 - **野猪**：Sketchfab「Wild Boar - Male」by Dakta.Grower.Nzl，CC BY 4.0。原文件没有贴图（全白），把材质 `baseColorFactor` 改成深棕 (0.08, 0.055, 0.04) 再渲染，`--yaw 45 --length 1.1`。

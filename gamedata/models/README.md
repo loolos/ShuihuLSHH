@@ -17,6 +17,7 @@
 | `poses/weapons.json` | 自拼的兵器动作：`Spear_` / `Staff_` / `Blade_` 加 `Idle`、`Thrust`（突刺）、`Sweep`（横扫）、`Smash`（下劈），`Bow_Shoot`（拉弓放箭） |
 | `characters/<id>.json` | 人物配方 |
 | `animals/{Wolf,Fox,Stag,Donkey,Cow,Bull}.glb` | Quaternius「Ultimate Animated Animals」（CC0）：狼、狐、鹿、驴、牛、公牛。每只 12–13 个动作：`Idle`、`Walk`、`Gallop`、`Gallop_Jump`、`Idle_HitReact1/2`、`Death`、`Eating`；狼狐有 `Attack`（扑咬），蹄类有 `Attack_Headbutt`（顶）、`Attack_Kick`（后踢）。原包是带内嵌数据的 .gltf，转成 .glb 入库。渲染成 `packs/mainline/sprites/<狼…>`，命令见那里的 README |
+| `animals/Horse.glb`、`Horse_White.glb` | Quaternius「Ultimate Animated Animals」（CC0）：棕马、白马，动作同上（`Idle`、`Walk`、`Gallop`、`Idle_HitReact1/2`…）。负责人 2026-11-29 上传，给骑马的人物当坐骑（见「骑马」） |
 
 所有动作名：`python3 -c "import json,struct;d=open('gamedata/models/UAL2_Standard.glb','rb').read();n=struct.unpack('<I',d[12:16])[0];print([a['name'] for a in json.loads(d[20:20+n])['animations']])"`，也可以在 <https://quaternius.com/animviewer.html> 里看。
 
@@ -49,6 +50,20 @@
 ## 双手兵器
 
 UAL 两个库只有刀剑、拳脚、投掷类动作。枪、棍、大刀、弓用 `poses/weapons.json` 自拼：服装里写了 `weapon` 时，`render-sprites.py` 会在骨架上加两根兵器骨骼——普通动作（走、待机、受击）里兵器挂在手上；带 `weapon` 的自拼动作里兵器按世界坐标单独摆（`at` 握点、`dir` 兵器指向、`up`），两只手的前臂用 IK 自动去握 `grips` 指定的位置（数字 = 沿兵器轴离握点多远；弓的右手写 `[横, 沿弓轴, 前后]`）。要用这些动作，配方里写 `"poses": "poses/weapons.json"`，再在 `actions` 里映射，如 `"spear-thrust": "Spear_Thrust"`。新动作照 `weapons.json` 的写法加关键帧。
+
+## 骑马
+
+配方里写 `mount`，人物就骑在马上渲染（`render-sprites.py --mount`）：
+
+```json
+"mount": {"model": "animals/Horse_White.glb", "length": 1.85, "default": "Idle"},
+"actions": {"idle": "Sword_Idle", "walk": {"from": "Sword_Idle", "mount": "Walk"}, "charge": {"from": "Sword_Attack", "mount": "Gallop", "ms": 70}}
+```
+
+- `length` 马身长（米，按骨骼包围盒缩放；人高 1.8 时 1.85 比例合适），`default` 动作没写 `mount` 时马用哪个动作；可选 `seatY` / `seatZ`（鞍座前后 / 高低微调）。
+- 人物：腿固定成骑姿（不随动作动），动作里骨盆和根骨的位移去掉（否则会滑到马头上），上身照原动作；人物整体用 Child Of 挂在马的 `Torso2` 骨骼上，跟着马起伏。
+- 每条动作的帧数按人物动作取；人物站着不动（待机）时按马的动作长度。
+- 例子：`characters/majiang.json`（马将：银甲、青披风、长枪、白马）。
 
 ## Mixamo 动作（不进 repo）
 
