@@ -57,6 +57,7 @@ src/formats/   原版格式解析器，浏览器与 Node 共用（使用 Buffer 
 src/platform/  gamedata 的 JSON 与图像加载（按需下载、IndexedDB 缓存）
 src/game/      Phaser 场景与表现层
 src/rules/     纯 TypeScript 规则引擎（属性、棋盘、战斗、AI、PAS 事件），不依赖 Phaser
+               battle.ts = 回合流程与出手结算；battle-*.ts = 按玩法拆出的 Battle 方法（剧本、渡口、囚车、吃鸡……）
 src/data/      entry-levels.json 等生成的数据
 tools/         Node 工具脚本
 tests/         Vitest 测试
