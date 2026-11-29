@@ -156,11 +156,12 @@
     "mainline/jiuchai": {"likui":56},
     "mainline/gaotaiwei": {},
     "mainline/guashuai": {"0":55,"11":53,"qinming":53,"huarong":51,"husanniang":52,"sunli":50,"pengqi":52},
-    "mainline/xianji": {"0":55,"sj-fugitive":52,"tanglong":53,"shiqian":50,"pengqi":52},
-    "mainline/daojia": {"shiqian":50},
+    "mainline/honglei": {"7":46,"lijun":50,"zhangheng":46,"zhutong":49,"leiheng":51},
+    "mainline/xianji": {"0":56,"sj-fugitive":52,"tanglong":53,"shiqian":51,"pengqi":52,"lingzhen":53},
+    "mainline/daojia": {"shiqian":51},
     "mainline/shijia": {"xuning":53,"tanglong":53},
-    "mainline/zhuigan": {"xuning":53,"tanglong":53,"shiqian":51},
-    "mainline/zhuanxuning": {"0":56,"sj-fugitive":52,"xuning":53,"tanglong":53,"shiqian":51},
+    "mainline/zhuigan": {"xuning":53,"tanglong":53,"shiqian":52},
+    "mainline/zhuanxuning": {"0":56,"sj-fugitive":52,"xuning":53,"tanglong":53,"shiqian":52},
     "n-add04b": {"0":10,"3":10,"5":8,"13":8,"15":8},
     "n-add09b": {"0":21,"3":21,"5":19,"11":18,"13":19,"15":19,"16":20}
   }

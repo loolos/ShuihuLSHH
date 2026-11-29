@@ -262,6 +262,10 @@ export interface StageInput {
   prisonCarts?: number[];
   /** 城楼【新】（三打祝家庄，负责人 2026-11-25）：站在这些格子上的敌人，射程 ≥ 2 的普通攻击和招式射程再加 bonus 格 */
   towers?: { cells: { x: number; y: number }[]; bonus: number };
+  /** 会水的人（单位序号）：深水能走；人在水里谁都打不着，自己也不能攻击、用技能【新】（轰天雷，负责人 2026-11-28） */
+  waders?: number[];
+  /** 炮位：火炮技（skill.cannon）只有站在这些格子上才能放；gunner = 守这门炮的炮手（单位序号），他倒下炮架就算推翻【新】（轰天雷） */
+  cannons?: { x: number; y: number; gunner?: number }[];
   /** 抢囚车【新】（法场劫人，负责人 2026-11-28）：见 CartInput */
   cart?: CartInput;
   /** 攻庄【新】（三打祝家庄，§15.34）：庄门、门卫、囚车、挠钩拖人 */
@@ -480,6 +484,10 @@ export class Battle {
   private readonly homes = new Map<number, { x: number; y: number; ai: Unit['ai'] }>();
   /** 城楼格子（y * 宽 + x）和射程加成【新】 */
   readonly towerCells: ReadonlySet<number>;
+  /** 会水的人（uid）【新】 */
+  private readonly waders: ReadonlySet<number>;
+  /** 炮位【新】 */
+  private readonly cannons: readonly { x: number; y: number; gunner?: number }[];
   private readonly towerBonus: number;
   /** 抢囚车【新】：配置和车在路线上的位置 */
   readonly cart: CartInput | undefined;
@@ -562,6 +570,8 @@ export class Battle {
     this.prisonCarts = new Set(input.prisonCarts ?? []);
     this.towerCells = new Set((input.towers?.cells ?? []).map((c) => c.y * input.board.width + c.x));
     this.towerBonus = input.towers?.bonus ?? 0;
+    this.waders = new Set(input.waders ?? []);
+    this.cannons = input.cannons ?? [];
     this.cart = input.cart?.route.length ? input.cart : undefined;
     this.siege = input.siege;
     this.ferries = input.ferries;
@@ -717,7 +727,23 @@ export class Battle {
     return this.active().find((u) => u.x === x && u.y === y);
   }
   foesOf(u: Unit) {
-    return this.active().filter((t) => !this.spectators.has(t.uid) && hostile(u, t) && !(t.disguised && u.side === 'enemy'));
+    return this.active().filter((t) => !this.spectators.has(t.uid) && hostile(u, t) && !(t.disguised && u.side === 'enemy') && !this.submerged(t));
+  }
+  /** 会水（本关水军）【新】（轰天雷，负责人 2026-11-28） */
+  wades(u: { uid: number }) {
+    return this.waders.has(u.uid);
+  }
+  /** 人在水里（会水的人站在深水格上）：谁都打不着，自己也不能攻击、用技能【新】 */
+  submerged(u: Unit, at: Cell = u) {
+    return this.waders.has(u.uid) && this.board.isWater(at.x, at.y);
+  }
+  /** 还没推翻的炮位（守炮的炮手还在）【新】 */
+  liveCannons(): Cell[] {
+    return this.cannons.filter((c) => c.gunner === undefined || (this.units[c.gunner]?.alive && this.units[c.gunner]?.present)).map((c) => ({ x: c.x, y: c.y }));
+  }
+  /** 站在还没推翻的炮位上【新】 */
+  onCannon(at: Cell) {
+    return this.liveCannons().some((c) => c.x === at.x && c.y === at.y);
   }
   /** 被剧情绑住（bind）的人：AI 默认跳过，不追、不打、技能也不波及（负责人 2026-11-16，青州道劫囚的宋江）【新】 */
   isBound(u: Unit) {
@@ -748,14 +774,14 @@ export class Battle {
     }
     if (this.siege && u.side === 'enemy') {
       const ghost = new Set(this.closedGateCells().map((i) => key(i % this.board.width, Math.floor(i / this.board.width))));
-      return this.board.reach(u, budget, blocked, pass, ghost);
+      return this.board.reach(u, budget, blocked, pass, ghost, this.wades(u));
     }
     if (this.cuju) {
       // 蹴鞠：球所在的格子能走过、不能停；最多走出球场一格（球门口不能站）
       pass.add(key(this.cuju.ball.x, this.cuju.ball.y));
       for (let y = 0; y < this.board.height; y++) for (let x = 0; x < this.board.width; x++) if (!canStand(this.cuju.rules, { x, y })) blocked.add(key(x, y));
     }
-    return this.board.reach(u, budget, blocked, pass);
+    return this.board.reach(u, budget, blocked, pass, undefined, this.wades(u));
   }
   pathOf(reach: ReturnType<Board['reach']>, c: Cell) {
     return pathTo(reach, c.x, c.y);
@@ -783,7 +809,7 @@ export class Battle {
     return this.status === 'playing' && this.phase === 'player' && !this.units.some((u) => u.side === 'player' && this.canAct(u));
   }
   attackTargets(u: Unit): Unit[] {
-    if (!this.canAct(u) || u.acted || this.cuju) return [];
+    if (!this.canAct(u) || u.acted || this.cuju || this.submerged(u)) return [];
     const r = this.onTower(u, attackRange(u, this.data));
     return this.foesOf(u).filter((t) => inAttackRange(u, t, r));
   }
@@ -812,12 +838,14 @@ export class Battle {
    */
   skillsOf(u: Unit): { skill: SkillDef; usable: boolean; hasTarget: boolean }[] {
     return learnedSkills(u, this.data).map((skill) => {
-      const usable = this.canAct(u) && !u.acted && u.mp >= minSkillCost(skill) && !this.covertLocked(u, skill);
+      const usable = this.canAct(u) && !u.acted && u.mp >= minSkillCost(skill) && !this.covertLocked(u, skill) && !this.submerged(u);
       return { skill, usable, hasTarget: usable && this.skillTargets(u, skill).length > 0 };
     });
   }
   /** 施放距离内的全部格子（显示用）；at 为假设的站位 */
   skillCells(u: Unit, skill: SkillDef, at: Cell = u): Cell[] {
+    // 火炮只有站在炮位上才能放；人在水里什么招都放不了【新】（轰天雷）
+    if ((skill.cannon && !this.onCannon(at)) || this.submerged(u, at)) return [];
     return castCells(this.board, at, this.onTower(u, castRange(u, skill, this.data), at), skill.targetShape);
   }
   // ───────────── 攻庄【新】（三打祝家庄，§15.34） ─────────────
@@ -840,11 +868,12 @@ export class Battle {
     const ghost = this.siege && u.side === 'enemy' ? this.closedGateCells() : undefined;
     // 缓存（负责人 2026-11-28）：敌方回合里好汉不动，几十个敌兵往同一批好汉赶路，距离场每人重算太费；
     // 键 = 目标格子 + 门；地形（blocked）改过就作废。返回的场只读
-    const k = goals.map((g) => g.y * this.board.width + g.x).join(',') + (ghost ? '|' + ghost.join(',') : '');
+    const swim = this.wades(u);
+    const k = goals.map((g) => g.y * this.board.width + g.x).join(',') + (ghost ? '|' + ghost.join(',') : '') + (swim ? '~' : '');
     const hit = this.fieldCache.get(k);
     const bl = this.board.blocked;
     if (hit && hit.snap.length === bl.length && hit.snap.every((v, i) => v === bl[i])) return hit.field;
-    const field = this.board.distanceField(goals, ghost ? new Set(ghost) : undefined);
+    const field = this.board.distanceField(goals, ghost ? new Set(ghost) : undefined, swim);
     if (this.fieldCache.size >= 32) this.fieldCache.delete(this.fieldCache.keys().next().value!);
     this.fieldCache.set(k, { snap: bl.slice(), field });
     return field;
@@ -1125,6 +1154,7 @@ export class Battle {
       const pos = t === u ? at : t;
       if (skill.drug && t.stunTurns > 0) return false; // 已经麻翻的不用再劝
       if (skill.calm && !this.alerts[t.uid]) return false; // 学鼠叫只对起了疑的人
+      if (t !== u && this.submerged(t)) return false; // 人在水里谁都打不着（治疗也够不着）【新】
       if (!heal && t.disguised && u.side === 'enemy') return false; // 敌人认不出伪装的人，招式也不打他【新】
       return area.has(pos.y * w + pos.x) && (heal ? !hostile(u, t) : hostile(u, t))
         && (!allyCharge || t.mp < t.stats.maxMp);
@@ -1231,6 +1261,7 @@ export class Battle {
       }
     }
     // 夺渡口【新】：渡口按归属上色，旁边写渡口名
+    for (const c of this.liveCannons()) out.push({ kind: 'danger', x1: c.x, y1: c.y, x2: c.x, y2: c.y, chars: [], label: '炮位' });
     this.ferries?.zones.forEach((z, i) => out.push({ kind: this.ferry!.owner[i] === 'ours' ? 'ferryOurs' : 'ferryFoe', x1: z.x1, y1: z.y1, x2: z.x2, y2: z.y2, chars: [], label: z.name }));
     // 抢囚车的终点【新】
     const cv = this.cartView();

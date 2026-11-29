@@ -452,6 +452,12 @@ export function planAi(b: Battle, u: Unit): AiPlan {
     case 18:
       // 【新】守渡 / 夺渡（白龙庙，负责人 2026-11-28）：见 ferryPlan；18 = 都监亲随，对方占着渡口就去夺，没有就主动进攻
       return ferryPlan(b, u) ?? defaultPlan(b, u);
+    case 19: {
+      // 【新】炮手（轰天雷，负责人 2026-11-28）：守在炮位上不走，能放炮就挑打得最多的地方轰，炮够不着就打身边的；
+      // 炮架推翻了（不在炮位上）就照常打
+      if (b.onCannon(u)) return bestAttack(b, u, undefined, 0) ?? {};
+      return defaultPlan(b, u);
+    }
     case 8: // 原地不动
       return {};
     default: // 0、7（被事件放出后）、9：原版的默认行为

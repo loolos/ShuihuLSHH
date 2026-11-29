@@ -469,6 +469,8 @@ export class BattleScene extends Phaser.Scene {
     if (done) s.bar.lineStyle(1, ACTED_FRAME, 1).strokeRect(p.x - w / 2 - 1.5, top - 0.5, w + 3, rows.length * 3 + 2);
     // 伪装的人状态条外面套一圈紫框【新】（劫牢、三打）：敌人认不出他
     else if (u.disguised) s.bar.lineStyle(1, DISGUISE_FRAME, 1).strokeRect(p.x - w / 2 - 1.5, top - 0.5, w + 3, rows.length * 3 + 2);
+    // 人在水里的水军状态条外面套一圈蓝框【新】（轰天雷）：谁都打不着，也不能出手
+    else if (this.battle.submerged(u)) s.bar.lineStyle(1, 0x40a8ff, 1).strokeRect(p.x - w / 2 - 1.5, top - 0.5, w + 3, rows.length * 3 + 2);
     s.bar.fillStyle(0x000000, 0.7).fillRect(p.x - w / 2 - 1, top, w + 2, rows.length * 3 + 1);
     rows.forEach(([color, r], i) => s.bar.fillStyle(done ? dimColor(color) : color, 1).fillRect(p.x - w / 2, top + 1 + i * 3, Math.round(w * Math.min(1, Math.max(0, r))), 2));
     // 夺渡口【新】（负责人 2026-11-28）：守渡 / 夺渡的人状态条左边挂一个「守」「夺」字

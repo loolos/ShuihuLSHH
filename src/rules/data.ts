@@ -27,6 +27,8 @@ export interface SkillDef extends ClassSkill {
   drugText?: string;
   /** 学鼠叫【新】：不伤人、不惊动，作用范围里起了疑的哨兵疑心消掉（Battle.calmCast） */
   calm?: boolean;
+  /** 火炮：只有站在炮位（StageInput.cannons）上才能放【新】（轰天雷，负责人 2026-11-28） */
+  cannon?: boolean;
   /** 暗中才能用【新】：有伪装的关卡里，施放者被识破 / 去掉伪装后就不能用（乐和铁叫子） */
   covert?: boolean;
   /** 打昏（stun）固定几回合【新】：不填按原规则 2–4 回合随机；1 = 只误掉对方接下来的一次行动（解珍 钢叉叉虎） */

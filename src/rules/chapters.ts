@@ -88,7 +88,7 @@ export const CHAPTERS: ChapterDef[] = [
   // 负责人 2026-11-28：破高唐州（原著第 54 回后半）：传法之后的城镇武冈镇（酒店里遇汤隆，入伙）；大关入云龙斗法破高廉（公孙胜五雷天心正法破神兵 → 夜劫寨 → 高廉驾云，雷横砍做两段）；小关黑旋风探穴救柴进（枯井迷宫，李逵坐箩下井）
   { name: '大破高唐州', stages: ['mainline/leiheng-zhutong', 'mainline/yintianxi', 'mainline/baoxin', 'mainline/shenbing', 'mainline/jiama', 'mainline/erxianshan', 'mainline/pijian', 'mainline/jizhoufu', 'mainline/chuanfa', 'mainline/polian', 'mainline/jiuchai'] },
   // 负责人 2026-11-28：呼延灼挂帅（原著第 54 回末–55 回）新开一章：过场高太尉大兴三路兵（高俅保举呼延灼、连环马之计提前交代）；中型战斗呼延灼挂帅（车轮战捉彭玘 → 连环马两批冲锋，打倒 8 匹后全员退进水寨）
-  { name: '呼延灼挂帅', stages: ['mainline/gaotaiwei', 'mainline/guashuai'] },
+  { name: '呼延灼挂帅', stages: ['mainline/gaotaiwei', 'mainline/guashuai', 'mainline/honglei'] },
   // 负责人 2026-11-28：时迁盗甲（原著第 56 回）新开一章：过场汤隆献计；潜行关鼓上蚤夜盗金甲（起疑 / 学鼠叫、视线被墙挡、博风板藏身，等徐宁四更出门再解皮匣）；过场汤隆赚徐宁上山（徐宁入队）
   { name: '时迁盗甲', stages: ['mainline/xianji', 'mainline/daojia', 'mainline/shijia', 'mainline/zhuigan', 'mainline/zhuanxuning'] },
 ];
