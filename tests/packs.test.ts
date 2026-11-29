@@ -1319,7 +1319,7 @@ describe.skipIf(!has)('孟州续篇：存档、援军与结算', () => {
       expect(u.x+u.y,u.id).toBeLessThanOrEqual(Math.min(...defenders.map(d=>d.x+d.y))-4);
       expect(Math.min(...defenders.map(d=>Math.abs(u.x-d.x)+Math.abs(u.y-d.y))),u.id).toBeGreaterThanOrEqual(8);
     }
-    expect([...new Set(s.units.filter(u=>u.side==='enemy').map(u=>u.class))].sort()).toEqual([32,33,34,38,43]);
+    expect([...new Set(s.units.filter(u=>u.side==='enemy').map(u=>String(u.class)))].sort()).toEqual(['32','33','34','38','43','gongshou','guanbing-chief']);
     // 朝三将的来路是画面左下；用x-y校验每波前锋、都头、后排的纵深顺序。
     for(const wave of ['w1-','w2-','w3-']){
       const units=s.units.filter(u=>u.id.startsWith(wave));
@@ -1779,10 +1779,11 @@ describe.skipIf(!has)('孟州续篇：存档、援军与结算', () => {
     const bridgeReach = b.board.reach({ x: 21, y: 10 }, 1000, new Set());
     for (const u of b.units) expect([...bridgeReach.values()].some(c => c.x === u.x && c.y === u.y), `桥面可达 ${u.name}`).toBe(true);
     expect(foes).toHaveLength(64);
-    expect(new Set(foes.map(u => u.classId))).toEqual(new Set([32, 34, 36, 67, 65, 38]));
+    // 最后一波的都头换成兵马都监（负责人 2026-11-29）
+    expect(new Set(foes.map(u => u.classId))).toEqual(new Set([32, 34, 36, 67, 65, 38, cid('guanbing-chief')]));
     // 默认 28 级模板（头目生命随等级有倍率，§3），移除原先 566 血的自定义精英职业。
     for (const u of foes) {
-      expect(u.stats.maxHp).toBeLessThan(330);
+      expect(u.stats.maxHp).toBeLessThan(u.classId === cid('guanbing-chief') ? 450 : 330);
       expect(u.stats.attack).toBeLessThan(200);
     }
     for (const u of b.units) if (u.side === 'player') u.hp = 99999;
