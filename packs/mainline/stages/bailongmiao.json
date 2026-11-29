@@ -146,7 +146,7 @@
     {
       "id": "huangxin",
       "class": "huangxin",
-      "side": "player",
+      "side": "ally",
       "x": 29,
       "y": 41,
       "facing": 3,
@@ -3961,7 +3961,7 @@
       "id": "yangchun",
       "class": 15,
       "name": "锦花蛇杨春",
-      "side": "ally",
+      "side": "player",
       "x": 26,
       "y": 40,
       "facing": 3,

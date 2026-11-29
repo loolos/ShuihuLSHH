@@ -320,11 +320,11 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第二十二
     for (const u of b.units) if (u.side !== 'enemy' && u.present && route.has(`${u.x},${u.y}`)) throw new Error(`${u.name} 站在车路上`);
   });
 
-  it('白龙庙主线版：可控好汉 20 人（负责人 2026-11-29：宋万、王英、朱武、陈达、杨春、阮小七、林冲改友军）；武龙开场就在庙旁；新做的穆弘等人用主线职业', () => {
+  it('白龙庙主线版：可控好汉 20 人（负责人 2026-11-29：宋万、王英、朱武、陈达、阮小七、林冲、黄信改友军）；武龙开场就在庙旁；新做的穆弘等人用主线职业', () => {
     const { get, s } = open('bailongmiao');
     expect(s.units.filter((u) => u.side === 'player')).toHaveLength(20);
-    for (const id of ['songwan', 'wangying', 'zhuwu', 'chenda', 'yangchun', 'ruanxiaoqi', 'linchong']) expect(get(id).side, id).toBe('ally');
-    for (const id of ['baisheng', 'duqian', 'yangzhi', 'qinming']) expect(get(id).side, id).toBe('player');
+    for (const id of ['songwan', 'wangying', 'zhuwu', 'chenda', 'ruanxiaoqi', 'linchong', 'huangxin']) expect(get(id).side, id).toBe('ally');
+    for (const id of ['baisheng', 'duqian', 'yangzhi', 'qinming', 'yangchun']) expect(get(id).side, id).toBe('player');
     expect(get('lijun').side).toBe('player');
     expect(get('zhangshun').side).toBe('ally');
     expect(get('wulong').present).toBe(true);
