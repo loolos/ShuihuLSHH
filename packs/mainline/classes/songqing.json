@@ -1,0 +1,49 @@
+{
+  "id": "songqing",
+  "name": "宋清",
+  "base": {
+    "hp": 60,
+    "mp": 40,
+    "attack": 45,
+    "defense": 20,
+    "hit": 70,
+    "agility": 25,
+    "crit": 5
+  },
+  "move": 4,
+  "weaponType": 0,
+  "items": [
+    0,
+    89,
+    113
+  ],
+  "skills": [
+    {
+      "id": "sq-0",
+      "name": "铁扇拳",
+      "from": 221,
+      "anim": 0
+    }
+  ],
+  "sprite": {
+    "fromClass": 37,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          160,
+          175
+        ],
+        "k": 1.0
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/songqing.png"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "id": "zhubiao",
+  "name": "祝彪",
+  "tier": "chief",
+  "tweak": {
+    "pct": {
+      "attack": 10,
+      "agility": 10,
+      "defense": -5
+    }
+  },
+  "base": {
+    "hp": 150,
+    "mp": 120,
+    "attack": 72,
+    "defense": 30,
+    "hit": 95,
+    "agility": 40,
+    "crit": 15
+  },
+  "move": 7,
+  "weaponType": 4,
+  "items": [
+    0,
+    84,
+    113
+  ],
+  "skills": [
+    {
+      "id": "zb-qiang",
+      "name": "祝家枪",
+      "from": 221,
+      "anim": 0
+    },
+    {
+      "id": "zb-tiao",
+      "name": "枪挑连环",
+      "from": 226,
+      "anim": 1,
+      "power": 25,
+      "mpCost": 30
+    },
+    {
+      "id": "zb-huima",
+      "name": "回马箭",
+      "from": 221,
+      "anim": 0,
+      "type": 10,
+      "area": 2,
+      "rangeMin": 2,
+      "rangeMax": 6,
+      "power": 30,
+      "mpCost": 35,
+      "effect": 53
+    },
+    {
+      "id": "zhubiao-chief",
+      "anim": 1,
+      "name": "铁骑踏阵",
+      "from": 226,
+      "type": 1,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "area": 7,
+      "damageScale": 0.4,
+      "stun": 25,
+      "stunFor": 1,
+      "effect": 9,
+      "learnLevel": 15,
+      "mpCost": 180,
+      "power": 0,
+      "critMod": -10,
+      "hitMod": 0,
+      "volley": true
+    }
+  ],
+  "sprite": {
+    "fromClass": 43,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          32,
+          47
+        ],
+        "k": 0.8
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/zhubiao.png"
+  }
+}

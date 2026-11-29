@@ -1,0 +1,49 @@
+{
+  "id": "judeng",
+  "name": "举灯庄客",
+  "base": {
+    "hp": 70,
+    "mp": 40,
+    "attack": 40,
+    "defense": 16,
+    "hit": 75,
+    "agility": 20,
+    "crit": 2
+  },
+  "move": 4,
+  "weaponType": 1,
+  "items": [
+    0,
+    0,
+    0
+  ],
+  "skills": [
+    {
+      "id": "jd-gun",
+      "name": "灯杆",
+      "from": 221,
+      "anim": 0
+    }
+  ],
+  "sprite": {
+    "fromClass": 19,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          32,
+          47
+        ],
+        "k": 0.9
+      }
+    ]
+  },
+  "face": {
+    "fromHead": 19
+  }
+}

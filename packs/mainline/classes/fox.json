@@ -1,0 +1,48 @@
+{
+  "id": "fox",
+  "name": "狐狸",
+  "base": {
+    "hp": 35,
+    "mp": 20,
+    "attack": 18,
+    "defense": 5,
+    "hit": 70,
+    "agility": 45,
+    "crit": 2
+  },
+  "move": 6,
+  "skills": [
+    {
+      "id": "fox-bite",
+      "name": "扑咬",
+      "from": 179,
+      "anim": "attack",
+      "hitAt": [
+        0.55
+      ],
+      "power": 0
+    },
+    {
+      "id": "fox-pounce",
+      "name": "狐扑",
+      "from": 8,
+      "anim": "attack",
+      "hitAt": [
+        0.55
+      ],
+      "power": 15,
+      "mpCost": 15,
+      "rangeMin": 1,
+      "rangeMax": 2
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/fox",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit",
+    "defend": "defend",
+    "head": 21
+  },
+  "face": null
+}

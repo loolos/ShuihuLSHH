@@ -1,0 +1,67 @@
+{
+  "id": "shien",
+  "name": "施恩",
+  "base": {
+    "hp": 140,
+    "mp": 120,
+    "attack": 70,
+    "defense": 25,
+    "hit": 70,
+    "agility": 40,
+    "crit": 15
+  },
+  "move": 5,
+  "weaponType": 0,
+  "items": [
+    0,
+    98,
+    116,
+    0,
+    0,
+    0,
+    0
+  ],
+  "skills": [
+    {
+      "id": "shien-0",
+      "name": "彪锋",
+      "from": 160,
+      "anim": 0,
+      "power": 0,
+      "mpCost": 0,
+      "stun": 0,
+      "poison": 0
+    },
+    {
+      "id": "shien-1",
+      "name": "金眸断流",
+      "from": 162,
+      "anim": 1,
+      "power": 25,
+      "mpCost": 25,
+      "stun": 0,
+      "poison": 0
+    }
+  ],
+  "sprite": {
+    "fromClass": 55,
+    "recolor": [
+      {
+        "src": [
+          [
+            64,
+            95
+          ]
+        ],
+        "dst": [
+          224,
+          239
+        ],
+        "k": 1
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/shien.png"
+  }
+}

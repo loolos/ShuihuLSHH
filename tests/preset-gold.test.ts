@@ -8,6 +8,7 @@ import { exeTables, loadGameData, stageJson } from '../src/rules/load.ts';
 import { mainlineGold, packStageGold } from '../src/rules/preset.ts';
 import type { PackJson, PackStageJson } from '../src/packs/types.ts';
 import { DATA, NodeFiles } from '../tools/sim-lib.ts';
+import { readPackDir } from '../src/packs/source-node.ts';
 
 const has = fs.existsSync(path.join(DATA, 'ShuiHu.exe'));
 
@@ -16,8 +17,7 @@ describe.skipIf(!has)('选关默认银子', () => {
   const data = loadGameData(files);
   const stages = exeTables(files).stages.filter((s) => s.mapName && stageJson(files, s.mapName));
   const dir = path.resolve(import.meta.dirname, '../packs/mainline');
-  const pack = JSON.parse(fs.readFileSync(path.join(dir, 'pack.json'), 'utf8')) as PackJson;
-  const packStages = new Map(pack.stages.map((p) => JSON.parse(fs.readFileSync(path.join(dir, p), 'utf8')) as PackStageJson).map((s) => [`mainline/${s.id}`, s]));
+  const packStages = new Map(readPackDir('mainline').stages.map((s) => [`mainline/${s.id}`, s]));
   const insertGold = (ref: string) => { const s = packStages.get(ref.toLowerCase()); return s ? packStageGold(data, s) : 0; };
   const seq = chapterSequence().map((x) => x.key);
   const first = seq.findIndex((k) => !isInsertKey(k));

@@ -1,0 +1,195 @@
+{
+  "id": "jiebao",
+  "name": "解宝",
+  "hero": true,
+  "base": {
+    "hp": 110,
+    "mp": 75,
+    "attack": 70,
+    "defense": 26,
+    "hit": 84,
+    "agility": 38,
+    "crit": 18
+  },
+  "move": 5,
+  "weaponType": 9,
+  "items": [
+    0,
+    84,
+    0
+  ],
+  "skills": [
+    {
+      "id": "jb-cha",
+      "name": "钢叉",
+      "from": 113,
+      "anim": "thrust",
+      "hitAt": [
+        0.6
+      ]
+    },
+    {
+      "id": "jb-chengshi",
+      "name": "乘势刺",
+      "from": 115,
+      "anim": "smash",
+      "rangeMin": 1,
+      "rangeMax": 3,
+      "power": 30,
+      "mpCost": 20,
+      "vsStunned": 2,
+      "hitAt": [
+        0.55
+      ]
+    },
+    {
+      "id": "jb-qi",
+      "name": "聚气",
+      "from": 227,
+      "anim": "chest-thump",
+      "learnLevel": 5
+    },
+    {
+      "id": "jb-sao1",
+      "selfBuffs": [
+        {
+          "stat": "defense",
+          "value": 25,
+          "turns": 2
+        }
+      ],
+      "name": "横叉扫LV1",
+      "from": 115,
+      "anim": "sweep",
+      "learnLevel": 6,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "areaPattern": [
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "power": 28,
+      "mpCost": 35,
+      "hitAt": [
+        0.5
+      ]
+    },
+    {
+      "id": "jb-xie",
+      "name": "双尾蝎LV1",
+      "from": 116,
+      "anim": "two-tail",
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "targetShape": "diamond",
+      "learnLevel": 8,
+      "power": 35,
+      "mpCost": 40,
+      "hitAt": [
+        0.2,
+        0.78
+      ]
+    },
+    {
+      "id": "jb-sao2",
+      "selfBuffs": [
+        {
+          "stat": "defense",
+          "value": 35,
+          "turns": 2
+        }
+      ],
+      "name": "横叉扫LV2",
+      "from": 115,
+      "anim": "sweep",
+      "learnLevel": 18,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "areaPattern": [
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "power": 40,
+      "mpCost": 55,
+      "hitAt": [
+        0.5
+      ]
+    },
+    {
+      "id": "jb-xie2",
+      "name": "双尾蝎LV2",
+      "from": 116,
+      "anim": "two-tail",
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "targetShape": "diamond",
+      "learnLevel": 24,
+      "power": 55,
+      "mpCost": 65,
+      "stun": 25,
+      "hitAt": [
+        0.2,
+        0.78
+      ]
+    },
+    {
+      "id": "jb-xie3",
+      "name": "双尾蝎LV3",
+      "from": 116,
+      "anim": "two-tail",
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "targetShape": "diamond",
+      "learnLevel": 46,
+      "power": 70,
+      "mpCost": 85,
+      "stun": 30,
+      "hitAt": [
+        0.2,
+        0.78
+      ]
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/jiebao",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit",
+    "defend": "defend"
+  },
+  "face": {
+    "file": "faces/jiebao.png"
+  }
+}

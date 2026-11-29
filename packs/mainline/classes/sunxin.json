@@ -1,0 +1,178 @@
+{
+  "id": "sunxin",
+  "name": "孙新",
+  "hero": true,
+  "base": {
+    "hp": 110,
+    "mp": 90,
+    "attack": 68,
+    "defense": 28,
+    "hit": 90,
+    "agility": 40,
+    "crit": 14
+  },
+  "move": 5,
+  "weaponType": 4,
+  "items": [
+    0,
+    84,
+    0
+  ],
+  "skills": [
+    {
+      "id": "sx-bian",
+      "name": "双鞭",
+      "from": 221,
+      "anim": 0
+    },
+    {
+      "id": "sx-xuan",
+      "name": "小尉迟旋鞭",
+      "from": 225,
+      "anim": 1,
+      "power": 18,
+      "mpCost": 30,
+      "hitFx": "impact"
+    },
+    {
+      "id": "sx-qi",
+      "name": "聚气",
+      "from": 227,
+      "anim": 2,
+      "learnLevel": 5
+    },
+    {
+      "id": "sx-shuang",
+      "selfBuffs": [
+        {
+          "stat": "defense",
+          "value": 25,
+          "turns": 2
+        }
+      ],
+      "name": "双鞭齐下",
+      "from": 224,
+      "anim": 0,
+      "learnLevel": 8,
+      "power": 32,
+      "mpCost": 35,
+      "areaPattern": [
+        [
+          0,
+          0
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "hitFx": "impact"
+    },
+    {
+      "id": "sx-shuang-2",
+      "selfBuffs": [
+        {
+          "stat": "defense",
+          "value": 35,
+          "turns": 2
+        }
+      ],
+      "name": "双鞭齐下LV2",
+      "from": 224,
+      "anim": 0,
+      "learnLevel": 43,
+      "power": 45,
+      "mpCost": 45,
+      "areaPattern": [
+        [
+          0,
+          0
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -2,
+          2
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "hitFx": "impact"
+    },
+    {
+      "id": "sx-suo",
+      "name": "小尉迟锁喉鞭",
+      "from": 221,
+      "anim": 0,
+      "learnLevel": 14,
+      "power": 45,
+      "mpCost": 50,
+      "stun": 20,
+      "hitFx": "impact"
+    },
+    {
+      "id": "sx-suo-2",
+      "name": "小尉迟锁喉鞭LV2",
+      "from": 221,
+      "anim": 0,
+      "learnLevel": 46,
+      "power": 60,
+      "mpCost": 65,
+      "stun": 20,
+      "hitFx": "impact"
+    }
+  ],
+  "sprite": {
+    "fromClass": 38,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          64,
+          79
+        ],
+        "k": 0.8
+      }
+    ]
+  },
+  "face": {
+    "fromHead": 38
+  }
+}

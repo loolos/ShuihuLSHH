@@ -1,0 +1,59 @@
+{
+  "id": "bull",
+  "name": "公牛",
+  "base": {
+    "hp": 160,
+    "mp": 60,
+    "attack": 42,
+    "defense": 18,
+    "hit": 72,
+    "agility": 30,
+    "crit": 5
+  },
+  "move": 5,
+  "skills": [
+    {
+      "id": "bull-butt",
+      "name": "顶角",
+      "from": 179,
+      "anim": "headbutt",
+      "hitAt": [
+        0.35
+      ],
+      "power": 8
+    },
+    {
+      "id": "bull-charge",
+      "name": "蛮牛冲撞",
+      "from": 8,
+      "anim": "headbutt",
+      "hitAt": [
+        0.35
+      ],
+      "power": 35,
+      "mpCost": 25,
+      "rangeMin": 1,
+      "rangeMax": 3
+    },
+    {
+      "id": "bull-kick",
+      "name": "后踢",
+      "from": 179,
+      "anim": "kick",
+      "hitAt": [
+        0.7
+      ],
+      "power": 20,
+      "mpCost": 20
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/bull",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit",
+    "defend": "defend",
+    "head": 62
+  },
+  "face": null
+}

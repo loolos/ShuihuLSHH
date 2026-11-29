@@ -1,0 +1,90 @@
+{
+  "id": "shenbing",
+  "name": "飞天神兵",
+  "base": {
+    "hp": 70,
+    "mp": 60,
+    "attack": 65,
+    "defense": 25,
+    "hit": 85,
+    "agility": 30,
+    "crit": 5
+  },
+  "move": 8,
+  "weaponType": 4,
+  "items": [
+    0,
+    85,
+    0
+  ],
+  "skills": [
+    {
+      "id": "sb-dao",
+      "name": "神兵枪",
+      "from": 221,
+      "anim": 0
+    },
+    {
+      "id": "sb-huo",
+      "name": "火葫芦",
+      "from": 226,
+      "anim": 1,
+      "pierce": true,
+      "area": 2,
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "power": 15,
+      "mpCost": 30,
+      "hitFx": "fire"
+    },
+    {
+      "id": "sb-shao",
+      "name": "芦哨",
+      "from": 221,
+      "anim": 0,
+      "power": 5,
+      "mpCost": 25,
+      "stun": 12,
+      "stunFor": 1,
+      "type": 17,
+      "area": 2,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "hitFx": "stars"
+    }
+  ],
+  "sprite": {
+    "fromClass": 43,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          144,
+          156
+        ],
+        "k": 0.7
+      },
+      {
+        "src": [
+          [
+            208,
+            223
+          ]
+        ],
+        "dst": [
+          16,
+          31
+        ],
+        "k": 1.15
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/shenbing.png"
+  }
+}

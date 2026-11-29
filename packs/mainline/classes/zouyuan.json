@@ -1,0 +1,58 @@
+{
+  "id": "zouyuan",
+  "name": "邹渊",
+  "hero": true,
+  "base": {
+    "hp": 105,
+    "mp": 80,
+    "attack": 66,
+    "defense": 26,
+    "hit": 88,
+    "agility": 38,
+    "crit": 14
+  },
+  "move": 5,
+  "weaponType": 5,
+  "items": [
+    0,
+    84,
+    0
+  ],
+  "skills": [
+    {
+      "id": "zy-dao",
+      "name": "出林刀",
+      "from": 221,
+      "anim": 0
+    },
+    {
+      "id": "zy-lian",
+      "name": "出林龙",
+      "from": 224,
+      "anim": 1,
+      "power": 22,
+      "mpCost": 30
+    }
+  ],
+  "sprite": {
+    "fromClass": 44,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          160,
+          175
+        ],
+        "k": 0.8
+      }
+    ]
+  },
+  "face": {
+    "fromHead": 44
+  }
+}

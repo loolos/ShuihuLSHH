@@ -1,0 +1,46 @@
+{
+  "id": "stag",
+  "name": "鹿",
+  "base": {
+    "hp": 70,
+    "mp": 30,
+    "attack": 22,
+    "defense": 10,
+    "hit": 70,
+    "agility": 48,
+    "crit": 2
+  },
+  "move": 7,
+  "skills": [
+    {
+      "id": "stag-butt",
+      "name": "角顶",
+      "from": 179,
+      "anim": "headbutt",
+      "hitAt": [
+        0.35
+      ],
+      "power": 5
+    },
+    {
+      "id": "stag-kick",
+      "name": "后踢",
+      "from": 179,
+      "anim": "kick",
+      "hitAt": [
+        0.7
+      ],
+      "power": 15,
+      "mpCost": 15
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/stag",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit",
+    "defend": "defend",
+    "head": 66
+  },
+  "face": null
+}

@@ -1,0 +1,54 @@
+{
+  "id": "husanniang-bu",
+  "name": "扈三娘",
+  "base": {
+    "hp": 135,
+    "mp": 120,
+    "attack": 74,
+    "defense": 28,
+    "hit": 98,
+    "agility": 48,
+    "crit": 18
+  },
+  "move": 5,
+  "weaponType": 6,
+  "items": [
+    0,
+    84,
+    0
+  ],
+  "skills": [
+    {
+      "id": "hsb-dao",
+      "name": "日月双刀",
+      "from": 215,
+      "anim": "slash-a",
+      "hitAt": [
+        0.45
+      ]
+    },
+    {
+      "id": "hsb-lian",
+      "name": "双刀连斩",
+      "from": 218,
+      "anim": "slash-combo",
+      "hitAt": [
+        0.27,
+        0.52,
+        0.77
+      ],
+      "power": 22,
+      "mpCost": 30
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/husanniang",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit-chest",
+    "defend": "defend"
+  },
+  "face": {
+    "file": "faces/husanniang.png"
+  }
+}

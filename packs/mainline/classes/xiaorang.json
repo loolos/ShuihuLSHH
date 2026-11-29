@@ -1,0 +1,73 @@
+{
+  "id": "xiaorang",
+  "name": "萧让",
+  "base": {
+    "hp": 70,
+    "mp": 40,
+    "attack": 35,
+    "defense": 18,
+    "hit": 50,
+    "agility": 25,
+    "crit": 0
+  },
+  "move": 5,
+  "weaponType": 0,
+  "items": [
+    0,
+    92,
+    121
+  ],
+  "skills": [
+    {
+      "id": "xr-bi",
+      "name": "判官笔",
+      "from": 194,
+      "anim": 0
+    }
+  ],
+  "sprite": {
+    "fromClass": 68,
+    "recolor": [
+      {
+        "src": [
+          [
+            1,
+            7
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            16,
+            31
+          ],
+          [
+            240,
+            254
+          ],
+          [
+            224,
+            228
+          ],
+          [
+            48,
+            49
+          ],
+          [
+            96,
+            98
+          ]
+        ],
+        "dst": [
+          144,
+          156
+        ],
+        "k": 0.85
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/xiaorang.png"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "malin",
+  "name": "马麟",
+  "hero": true,
+  "base": {
+    "hp": 95,
+    "mp": 85,
+    "attack": 62,
+    "defense": 24,
+    "hit": 90,
+    "agility": 40,
+    "crit": 14
+  },
+  "move": 6,
+  "weaponType": 1,
+  "items": [
+    0,
+    85,
+    113
+  ],
+  "skills": [
+    {
+      "id": "ml-dao",
+      "name": "大滚刀",
+      "from": 221,
+      "anim": 0
+    },
+    {
+      "id": "ml-gun",
+      "name": "双刀滚斩",
+      "from": 226,
+      "anim": 1,
+      "learnLevel": 1,
+      "power": 22,
+      "mpCost": 25
+    },
+    {
+      "id": "ml-di",
+      "name": "铁笛",
+      "from": 222,
+      "anim": 1,
+      "learnLevel": 6,
+      "type": 3,
+      "area": 2,
+      "rangeMin": 1,
+      "rangeMax": 3,
+      "power": 8,
+      "mpCost": 35,
+      "stun": 20,
+      "effect": 32
+    }
+  ],
+  "sprite": {
+    "fromClass": 41,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          80,
+          95
+        ],
+        "k": 0.6
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/malin.png"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "laozhang",
+  "name": "老丈",
+  "base": {
+    "hp": 50,
+    "mp": 20,
+    "attack": 15,
+    "defense": 10,
+    "hit": 50,
+    "agility": 15,
+    "crit": 0
+  },
+  "move": 4,
+  "weaponType": 0,
+  "items": [
+    0,
+    0,
+    0
+  ],
+  "skills": [
+    {
+      "id": "lzh-0",
+      "name": "拐杖",
+      "from": 86,
+      "anim": 0
+    }
+  ],
+  "sprite": {
+    "fromClass": 27,
+    "recolor": [
+      {
+        "src": [
+          [
+            224,
+            239
+          ]
+        ],
+        "dst": [
+          208,
+          223
+        ],
+        "k": 0.9
+      }
+    ]
+  },
+  "face": {
+    "fromHead": 27
+  }
+}

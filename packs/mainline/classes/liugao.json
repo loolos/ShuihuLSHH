@@ -1,0 +1,81 @@
+{
+  "id": "liugao",
+  "name": "刘高",
+  "base": {
+    "hp": 90,
+    "mp": 80,
+    "attack": 52,
+    "defense": 22,
+    "hit": 80,
+    "agility": 26,
+    "crit": 8
+  },
+  "move": 5,
+  "weaponType": 0,
+  "items": [
+    0,
+    84,
+    0
+  ],
+  "skills": [
+    {
+      "id": "lg-bi",
+      "name": "刀笔",
+      "from": 194,
+      "anim": 0
+    },
+    {
+      "id": "lg-wugao",
+      "name": "罗织罪名",
+      "from": 196,
+      "anim": 1,
+      "power": 20,
+      "mpCost": 40
+    }
+  ],
+  "sprite": {
+    "fromClass": 68,
+    "recolor": [
+      {
+        "src": [
+          [
+            1,
+            7
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            16,
+            31
+          ],
+          [
+            240,
+            254
+          ],
+          [
+            224,
+            228
+          ],
+          [
+            48,
+            49
+          ],
+          [
+            96,
+            98
+          ]
+        ],
+        "dst": [
+          160,
+          175
+        ],
+        "k": 0.6
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/liugao.png"
+  }
+}

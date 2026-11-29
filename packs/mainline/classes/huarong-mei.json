@@ -1,0 +1,42 @@
+{
+  "id": "huarong-mei",
+  "name": "花婉清",
+  "base": {
+    "hp": 40,
+    "mp": 20,
+    "attack": 10,
+    "defense": 8,
+    "hit": 50,
+    "agility": 20,
+    "crit": 0
+  },
+  "move": 4,
+  "weaponType": 0,
+  "items": [
+    0,
+    0,
+    0
+  ],
+  "skills": [],
+  "sprite": {
+    "fromClass": 31,
+    "recolor": [
+      {
+        "src": [
+          [
+            32,
+            47
+          ]
+        ],
+        "dst": [
+          120,
+          127
+        ],
+        "k": 1.2
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/huarong-mei.png"
+  }
+}

@@ -1,0 +1,383 @@
+{
+  "id": "sunli",
+  "name": "孙立",
+  "hero": true,
+  "base": {
+    "hp": 130,
+    "mp": 110,
+    "attack": 76,
+    "defense": 32,
+    "hit": 94,
+    "agility": 38,
+    "crit": 16
+  },
+  "move": 6,
+  "weaponType": 4,
+  "items": [
+    0,
+    84,
+    113
+  ],
+  "skills": [
+    {
+      "id": "sl-bian",
+      "name": "钢鞭",
+      "from": 221,
+      "anim": "strike",
+      "hitAt": [
+        0.55
+      ]
+    },
+    {
+      "id": "sl-lian",
+      "name": "单鞭连环",
+      "from": 224,
+      "anim": "combo",
+      "power": 25,
+      "mpCost": 30,
+      "hitAt": [
+        0.2,
+        0.62
+      ]
+    },
+    {
+      "id": "sl-qi",
+      "name": "聚气",
+      "from": 227,
+      "anim": "battlecry",
+      "learnLevel": 5
+    },
+    {
+      "id": "sl-qiang",
+      "name": "病尉迟枪LV1",
+      "from": 221,
+      "anim": "leap",
+      "learnLevel": 8,
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "power": 30,
+      "mpCost": 40,
+      "areaPattern": [
+        [
+          0,
+          -1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "hitAt": [
+        0.55
+      ],
+      "effect": 2,
+      "effect3": 12,
+      "hitFx": "impact"
+    },
+    {
+      "id": "sl-qiang2",
+      "name": "病尉迟枪LV2",
+      "from": 221,
+      "anim": "leap",
+      "learnLevel": 18,
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "power": 40,
+      "mpCost": 65,
+      "areaPattern": [
+        [
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "hitAt": [
+        0.55
+      ],
+      "effect": 2,
+      "effect3": 12,
+      "hitFx": "impact",
+      "hitMod": 5
+    },
+    {
+      "id": "sl-qiang3",
+      "name": "病尉迟枪LV3",
+      "from": 221,
+      "anim": "leap",
+      "learnLevel": 28,
+      "rangeMin": 1,
+      "rangeMax": 3,
+      "power": 50,
+      "mpCost": 95,
+      "areaPattern": [
+        [
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "hitAt": [
+        0.55
+      ],
+      "effect": 2,
+      "effect3": 12,
+      "hitFx": "impact",
+      "hitMod": 5
+    },
+    {
+      "id": "sl-qiang4",
+      "name": "病尉迟枪LV4",
+      "from": 221,
+      "anim": "leap",
+      "learnLevel": 36,
+      "rangeMin": 1,
+      "rangeMax": 3,
+      "power": 60,
+      "mpCost": 130,
+      "areaPattern": [
+        [
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          -2,
+          -2
+        ],
+        [
+          2,
+          -2
+        ],
+        [
+          -2,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          -3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          -3,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "hitAt": [
+        0.55
+      ],
+      "effect": 2,
+      "effect3": 12,
+      "hitFx": "impact",
+      "hitMod": 10,
+      "stun": 20
+    },
+    {
+      "id": "sl-shuang",
+      "name": "鞭枪双绝",
+      "from": 224,
+      "anim": "spin",
+      "learnLevel": 16,
+      "power": 50,
+      "mpCost": 60,
+      "stun": 25,
+      "hitAt": [
+        0.4,
+        0.75
+      ]
+    },
+    {
+      "id": "sl-shuang-2",
+      "name": "鞭枪双绝LV2",
+      "from": 224,
+      "anim": "spin",
+      "learnLevel": 46,
+      "power": 65,
+      "mpCost": 75,
+      "stun": 30,
+      "hitAt": [
+        0.4,
+        0.75
+      ]
+    },
+    {
+      "id": "sl-gong",
+      "selfBuffs": [
+        {
+          "stat": "agility",
+          "value": 25,
+          "turns": 2
+        }
+      ],
+      "name": "弯弓压阵",
+      "from": 222,
+      "anim": "shoot",
+      "learnLevel": 10,
+      "rangeMin": 2,
+      "rangeMax": 6,
+      "area": 1,
+      "power": 25,
+      "mpCost": 40,
+      "hitAt": [
+        0.7
+      ]
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/sunli",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit",
+    "defend": "defend"
+  },
+  "face": {
+    "file": "faces/sunli.png"
+  }
+}

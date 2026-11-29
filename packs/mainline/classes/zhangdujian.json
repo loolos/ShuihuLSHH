@@ -1,0 +1,116 @@
+{
+  "id": "zhangdujian",
+  "name": "张都监",
+  "tier": "chief",
+  "tweak": {
+    "pct": {
+      "defense": 10,
+      "hit": 5
+    }
+  },
+  "base": {
+    "hp": 240,
+    "mp": 200,
+    "attack": 75,
+    "defense": 40,
+    "hit": 80,
+    "agility": 40,
+    "crit": 30
+  },
+  "move": 5,
+  "weaponType": 0,
+  "items": [
+    0,
+    85,
+    125,
+    0,
+    0,
+    0,
+    0
+  ],
+  "skills": [
+    {
+      "id": "zhangdujian-0",
+      "name": "镇营手",
+      "from": 164,
+      "anim": 1,
+      "power": 0,
+      "mpCost": 0,
+      "stun": 0,
+      "poison": 0
+    },
+    {
+      "id": "zhangdujian-1",
+      "name": "铁幕摧锋",
+      "from": 167,
+      "anim": 2,
+      "power": 25,
+      "mpCost": 45,
+      "stun": 0,
+      "poison": 0
+    },
+    {
+      "id": "zhangdujian-2",
+      "name": "敛势调息",
+      "from": 168,
+      "anim": 3,
+      "power": 2,
+      "mpCost": 0,
+      "stun": 0,
+      "poison": 0
+    },
+    {
+      "id": "zhangdujian-chief",
+      "anim": 2,
+      "name": "军令·火攻阵",
+      "from": 30,
+      "type": 4,
+      "rangeMin": 2,
+      "rangeMax": 6,
+      "area": 4,
+      "damageScale": 0.35,
+      "poison": 20,
+      "effect": 22,
+      "learnLevel": 15,
+      "mpCost": 180,
+      "power": 0,
+      "critMod": -10,
+      "hitMod": 0,
+      "volley": true
+    }
+  ],
+  "sprite": {
+    "fromClass": 56,
+    "recolor": [
+      {
+        "src": [
+          [
+            32,
+            47
+          ]
+        ],
+        "dst": [
+          64,
+          79
+        ],
+        "k": 0.65
+      },
+      {
+        "src": [
+          [
+            176,
+            191
+          ]
+        ],
+        "dst": [
+          64,
+          79
+        ],
+        "k": 0.65
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/zhangdujian.png"
+  }
+}

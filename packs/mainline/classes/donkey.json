@@ -1,0 +1,47 @@
+{
+  "id": "donkey",
+  "name": "驴",
+  "base": {
+    "hp": 70,
+    "mp": 20,
+    "attack": 20,
+    "defense": 10,
+    "hit": 68,
+    "agility": 30,
+    "crit": 2
+  },
+  "move": 5,
+  "skills": [
+    {
+      "id": "donkey-kick",
+      "name": "尥蹶子",
+      "from": 179,
+      "anim": "kick",
+      "hitAt": [
+        0.7
+      ],
+      "power": 5
+    },
+    {
+      "id": "donkey-kick2",
+      "name": "双蹄连踢",
+      "from": 179,
+      "anim": "kick",
+      "hitAt": [
+        0.5,
+        0.8
+      ],
+      "power": 15,
+      "mpCost": 15
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/donkey",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit",
+    "defend": "defend",
+    "head": 50
+  },
+  "face": null
+}

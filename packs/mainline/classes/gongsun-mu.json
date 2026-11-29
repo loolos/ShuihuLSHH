@@ -1,0 +1,49 @@
+{
+  "id": "gongsun-mu",
+  "name": "公孙胜老母",
+  "base": {
+    "hp": 40,
+    "mp": 20,
+    "attack": 10,
+    "defense": 8,
+    "hit": 50,
+    "agility": 10,
+    "crit": 0
+  },
+  "move": 3,
+  "weaponType": 0,
+  "items": [
+    0,
+    0,
+    0
+  ],
+  "skills": [
+    {
+      "id": "gsm-0",
+      "name": "拐杖",
+      "from": 86,
+      "anim": 0
+    }
+  ],
+  "sprite": {
+    "fromClass": 18,
+    "recolor": [
+      {
+        "src": [
+          [
+            120,
+            127
+          ]
+        ],
+        "dst": [
+          176,
+          191
+        ],
+        "k": 0.8
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/gongsun-mu.png"
+  }
+}

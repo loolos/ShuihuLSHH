@@ -1,0 +1,57 @@
+{
+  "id": "huangwenbing",
+  "name": "黄文炳",
+  "base": {
+    "hp": 60,
+    "mp": 40,
+    "attack": 50,
+    "defense": 20,
+    "hit": 85,
+    "agility": 20,
+    "crit": 5
+  },
+  "move": 4,
+  "weaponType": 0,
+  "items": [
+    0,
+    88,
+    118
+  ],
+  "skills": [
+    {
+      "id": "hwb-quan",
+      "name": "拳脚",
+      "from": 188,
+      "anim": 0
+    }
+  ],
+  "sprite": {
+    "fromClass": 64,
+    "recolor": [
+      {
+        "src": [
+          [
+            224,
+            239
+          ],
+          [
+            48,
+            63
+          ],
+          [
+            160,
+            175
+          ]
+        ],
+        "dst": [
+          64,
+          79
+        ],
+        "k": 0.75
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/huangwenbing.png"
+  }
+}

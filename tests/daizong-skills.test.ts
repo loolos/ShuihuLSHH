@@ -9,6 +9,7 @@ import type { ClassDef, GameData, SkillDef } from '../src/rules/data.ts';
 import { areaCells, learnedSkills, skillBonusText } from '../src/rules/skills.ts';
 import { planAi } from '../src/rules/ai.ts';
 import { FX_CHARGE, fxSpots, skillFx } from '../src/game/effects.ts';
+import { readPackDir } from '../src/packs/source-node.ts';
 
 const basic: SkillDef = {
   name: '普通攻擊', skillId: 221, type: 5, group: 0, hidden: false,
@@ -22,7 +23,7 @@ const cls = (id: number): ClassDef => ({
   agility: { base: 10, growth: 100 }, crit: { base: 10, growth: 100 }, move: 5,
   weaponType: 0, goldCap: 0, defaultItems: [], skills: [basic],
 });
-const packOf = (pack: string): PackJson => JSON.parse(fs.readFileSync(`packs/${pack}/pack.json`, 'utf8'));
+const packOf = (pack: string): PackJson => readPackDir(pack).pack;
 const configOf = (pack: string): PackClassJson => packOf(pack).classes.find((c) => c.id === 'daizong')!;
 
 function runtime(pack: string) {

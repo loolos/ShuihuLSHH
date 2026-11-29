@@ -1,0 +1,49 @@
+{
+  "id": "zhuchaofeng",
+  "name": "祝朝奉",
+  "base": {
+    "hp": 120,
+    "mp": 90,
+    "attack": 50,
+    "defense": 26,
+    "hit": 82,
+    "agility": 20,
+    "crit": 8
+  },
+  "move": 4,
+  "weaponType": 0,
+  "items": [
+    0,
+    84,
+    0
+  ],
+  "skills": [
+    {
+      "id": "zcf-zhang",
+      "name": "拐杖",
+      "from": 221,
+      "anim": 0
+    }
+  ],
+  "sprite": {
+    "fromClass": 24,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          160,
+          175
+        ],
+        "k": 0.9
+      }
+    ]
+  },
+  "face": {
+    "fromHead": 24
+  }
+}

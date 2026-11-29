@@ -1,0 +1,47 @@
+{
+  "id": "jiubao",
+  "name": "酒保",
+  "hero": true,
+  "base": {
+    "hp": 60,
+    "mp": 60,
+    "attack": 30,
+    "defense": 12,
+    "hit": 60,
+    "agility": 25,
+    "crit": 0
+  },
+  "move": 4,
+  "weaponType": 0,
+  "items": [
+    0,
+    89,
+    0
+  ],
+  "skills": [
+    {
+      "id": "jb-tui",
+      "name": "推搡",
+      "from": 194,
+      "anim": 0
+    },
+    {
+      "id": "jb-jiu",
+      "name": "劝酒",
+      "from": 194,
+      "anim": 0,
+      "power": 0,
+      "mpCost": 45,
+      "drug": 8,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "area": 1
+    }
+  ],
+  "sprite": {
+    "fromClass": 35
+  },
+  "face": {
+    "fromHead": 35
+  }
+}

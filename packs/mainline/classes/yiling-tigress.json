@@ -1,0 +1,60 @@
+{
+  "id": "yiling-tigress",
+  "name": "母大虫",
+  "base": {
+    "hp": 140,
+    "mp": 80,
+    "attack": 44,
+    "defense": 14,
+    "hit": 75,
+    "agility": 40,
+    "crit": 5
+  },
+  "move": 6,
+  "skills": [
+    {
+      "id": "ylm-bite",
+      "name": "扑咬",
+      "from": 179,
+      "anim": "attack",
+      "hitAt": [
+        0.55
+      ],
+      "power": 5
+    },
+    {
+      "id": "ylm-pu",
+      "name": "一扑",
+      "from": 8,
+      "anim": "attack",
+      "hitAt": [
+        0.6
+      ],
+      "power": 30,
+      "mpCost": 25,
+      "rangeMin": 1,
+      "rangeMax": 3
+    },
+    {
+      "id": "ylm-jian",
+      "name": "一剪",
+      "from": 204,
+      "anim": "attack-paw",
+      "hitAt": [
+        0.4,
+        0.7
+      ],
+      "power": 25,
+      "mpCost": 30
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/tiger",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit-back",
+    "defend": "go-to-sleep",
+    "head": 52
+  },
+  "face": null
+}

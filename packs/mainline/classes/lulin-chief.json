@@ -1,0 +1,63 @@
+{
+  "id": "lulin-chief",
+  "name": "寨主",
+  "tier": "chief",
+  "tweak": {
+    "pct": {
+      "hp": 15,
+      "attack": 8,
+      "defense": -5
+    }
+  },
+  "move": 7,
+  "weaponType": 0,
+  "items": [
+    0,
+    96,
+    115
+  ],
+  "skills": [
+    {
+      "id": "llc-dao",
+      "name": "斧",
+      "from": 221,
+      "anim": "strike"
+    },
+    {
+      "id": "llc-kuangfeng",
+      "name": "啸聚狂风",
+      "from": 22,
+      "anim": "spin",
+      "type": 3,
+      "rangeMin": 0,
+      "rangeMax": 0,
+      "area": 5,
+      "damageScale": 0.3,
+      "stun": 20,
+      "stunFor": 1,
+      "effect": 7,
+      "learnLevel": 15,
+      "mpCost": 180,
+      "power": 0,
+      "critMod": -10,
+      "hitMod": 0,
+      "volley": true
+    },
+    {
+      "id": "llc-qi",
+      "name": "调息",
+      "from": 227,
+      "anim": "battlecry"
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/zhaizhu",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit",
+    "defend": "defend"
+  },
+  "face": {
+    "file": "faces/lulin-chief.png"
+  }
+}

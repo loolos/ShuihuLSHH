@@ -1,0 +1,165 @@
+{
+  "id": "zhangshun",
+  "name": "张顺",
+  "hero": true,
+  "base": {
+    "hp": 90,
+    "mp": 100,
+    "attack": 60,
+    "defense": 20,
+    "hit": 80,
+    "agility": 45,
+    "crit": 20
+  },
+  "move": 6,
+  "weaponType": 6,
+  "items": [
+    31,
+    84,
+    114
+  ],
+  "skills": [
+    {
+      "id": "zs-dao",
+      "name": "分水刀",
+      "from": 72,
+      "anim": 0
+    },
+    {
+      "id": "zs-qi",
+      "name": "换气",
+      "from": 75,
+      "anim": 2
+    },
+    {
+      "id": "zs-jin",
+      "name": "江心浸人",
+      "from": 74,
+      "anim": 0,
+      "learnLevel": 6,
+      "type": 6,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "area": 1,
+      "power": 20,
+      "mpCost": 40,
+      "hitMod": 15,
+      "stun": 0,
+      "stunFor": 1,
+      "vsStunned": 1.3,
+      "hitFx": "frost"
+    },
+    {
+      "id": "zs-lang",
+      "name": "浪里钻",
+      "from": 74,
+      "anim": 1,
+      "learnLevel": 15,
+      "mpCost": 45,
+      "hitAt": [
+        0.25,
+        0.55,
+        0.85
+      ],
+      "hitFx": "blood"
+    },
+    {
+      "id": "zs-xuan",
+      "name": "白条翻浪",
+      "from": 74,
+      "anim": 1,
+      "learnLevel": 18,
+      "type": 12,
+      "area": 1,
+      "rangeMin": 0,
+      "rangeMax": 0,
+      "power": 35,
+      "mpCost": 50,
+      "stun": 0,
+      "hitMod": 10,
+      "critMod": 20,
+      "hitAt": [
+        0.3,
+        0.6,
+        0.9
+      ],
+      "selfBuffs": [
+        {
+          "stat": "agility",
+          "value": 20,
+          "turns": 2
+        }
+      ]
+    },
+    {
+      "id": "zs-tao",
+      "name": "白浪掀天",
+      "from": 74,
+      "anim": 1,
+      "learnLevel": 24,
+      "type": 14,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "area": 4,
+      "power": 45,
+      "mpCost": 70,
+      "stun": 0,
+      "effect": 35,
+      "hitFx": "frost"
+    },
+    {
+      "id": "zs-lang-2",
+      "name": "浪里钻LV2",
+      "from": 74,
+      "anim": 1,
+      "learnLevel": 32,
+      "power": 55,
+      "mpCost": 55,
+      "critMod": 20,
+      "hitAt": [
+        0.2,
+        0.45,
+        0.7,
+        0.9
+      ],
+      "hitFx": "blood"
+    }
+  ],
+  "sprite": {
+    "fromClass": 51,
+    "recolor": [
+      {
+        "src": [
+          [
+            96,
+            111
+          ],
+          [
+            240,
+            255
+          ],
+          [
+            160,
+            175
+          ],
+          [
+            48,
+            63
+          ],
+          [
+            224,
+            239
+          ]
+        ],
+        "dst": [
+          16,
+          31
+        ],
+        "k": 1.25
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/zhangshun.png"
+  }
+}

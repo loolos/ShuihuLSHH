@@ -1,0 +1,49 @@
+{
+  "id": "lishi",
+  "name": "黄巾力士",
+  "base": {
+    "hp": 400,
+    "mp": 100,
+    "attack": 90,
+    "defense": 50,
+    "hit": 90,
+    "agility": 40,
+    "crit": 10
+  },
+  "move": 6,
+  "weaponType": 0,
+  "items": [
+    0,
+    0,
+    0
+  ],
+  "skills": [
+    {
+      "id": "ls-0",
+      "name": "金刚拳",
+      "from": 221,
+      "anim": 0
+    }
+  ],
+  "sprite": {
+    "fromClass": 39,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          224,
+          239
+        ],
+        "k": 0.8
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/lishi.png"
+  }
+}

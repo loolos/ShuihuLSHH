@@ -1,0 +1,243 @@
+{
+  "id": "lehe",
+  "name": "乐和",
+  "hero": true,
+  "base": {
+    "hp": 85,
+    "mp": 100,
+    "attack": 54,
+    "defense": 22,
+    "hit": 86,
+    "agility": 44,
+    "crit": 10
+  },
+  "move": 5,
+  "weaponType": 1,
+  "items": [
+    0,
+    85,
+    0
+  ],
+  "skills": [
+    {
+      "id": "lh-gun",
+      "name": "铁尺",
+      "from": 221,
+      "anim": 0
+    },
+    {
+      "id": "lh-jiaozi",
+      "healRegen": {
+        "divisor": 10,
+        "turns": 3
+      },
+      "name": "吹铁叫子",
+      "from": 88,
+      "anim": 1,
+      "type": 11,
+      "rangeMin": 0,
+      "rangeMax": 2,
+      "areaPattern": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "power": 3,
+      "mpCost": 25,
+      "effect": 32
+    },
+    {
+      "id": "lh-jiaozi-lao",
+      "name": "长吹铁叫子",
+      "from": 222,
+      "anim": 1,
+      "type": 3,
+      "learnLevel": 99,
+      "rangeMin": 1,
+      "rangeMax": 3,
+      "area": 3,
+      "power": 0,
+      "mpCost": 25,
+      "drug": 2,
+      "covert": true,
+      "drugText": "听得入神！",
+      "effect": 32
+    },
+    {
+      "id": "lh-tiao",
+      "name": "铁尺挑",
+      "from": 222,
+      "anim": 1,
+      "learnLevel": 4,
+      "rangeMax": 2,
+      "power": 28,
+      "mpCost": 20,
+      "stun": 30,
+      "hits": [
+        {
+          "frame": 8,
+          "percent": 30,
+          "dir": 0
+        },
+        {
+          "frame": 11,
+          "percent": 30,
+          "dir": 0
+        },
+        {
+          "frame": 14,
+          "percent": 40,
+          "dir": 0
+        }
+      ],
+      "hitFx": "impact"
+    },
+    {
+      "id": "lh-duqi",
+      "name": "清歌渡气",
+      "from": 227,
+      "anim": 0,
+      "learnLevel": 6,
+      "mpCost": 25,
+      "power": 2,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "area": 0,
+      "chargeTarget": "ally"
+    },
+    {
+      "id": "lh-qi",
+      "name": "调息",
+      "from": 227,
+      "anim": 0,
+      "learnLevel": 5
+    },
+    {
+      "id": "lh-haoling",
+      "name": "铁叫子发号",
+      "from": 227,
+      "anim": 1,
+      "learnLevel": 99,
+      "mpCost": 0,
+      "covert": true
+    },
+    {
+      "id": "lh-sao",
+      "name": "铁尺横扫LV1",
+      "from": 222,
+      "anim": 1,
+      "learnLevel": 8,
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "area": 1,
+      "power": 25,
+      "mpCost": 30,
+      "hitFx": "impact"
+    },
+    {
+      "id": "lh-liesh",
+      "name": "裂石穿云",
+      "from": 222,
+      "anim": 1,
+      "learnLevel": 12,
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "area": 2,
+      "power": 20,
+      "mpCost": 40,
+      "stun": 100,
+      "stunFor": 1,
+      "effect": 32
+    },
+    {
+      "id": "lh-sao2",
+      "name": "铁尺横扫LV2",
+      "from": 222,
+      "anim": 1,
+      "learnLevel": 20,
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "areaPattern": [
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "power": 38,
+      "mpCost": 50,
+      "hitFx": "impact"
+    },
+    {
+      "id": "lh-sao3",
+      "name": "铁尺横扫LV3",
+      "from": 222,
+      "anim": 1,
+      "learnLevel": 46,
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "areaPattern": [
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "power": 50,
+      "mpCost": 65,
+      "hitFx": "impact"
+    }
+  ],
+  "sprite": {
+    "fromClass": 36,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          80,
+          95
+        ],
+        "k": 0.9
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/lehe.png"
+  }
+}

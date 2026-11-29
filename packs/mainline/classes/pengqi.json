@@ -1,0 +1,203 @@
+{
+  "id": "pengqi",
+  "name": "彭玘",
+  "hero": true,
+  "base": {
+    "hp": 120,
+    "mp": 100,
+    "attack": 70,
+    "defense": 28,
+    "hit": 90,
+    "agility": 38,
+    "crit": 15
+  },
+  "move": 6,
+  "weaponType": 6,
+  "items": [
+    0,
+    84,
+    113
+  ],
+  "skills": [
+    {
+      "id": "pq-dao",
+      "name": "三尖两刃刀",
+      "from": 175,
+      "anim": 0
+    },
+    {
+      "id": "pq-tianmu",
+      "name": "天目斩",
+      "from": 177,
+      "anim": 1,
+      "learnLevel": 1,
+      "power": 35,
+      "mpCost": 40,
+      "stun": 0,
+      "hits": [
+        {
+          "frame": 6,
+          "percent": 30,
+          "dir": 0
+        },
+        {
+          "frame": 13,
+          "percent": 20,
+          "dir": 0
+        },
+        {
+          "frame": 19,
+          "percent": 20,
+          "dir": 0
+        },
+        {
+          "frame": 24,
+          "percent": 30,
+          "dir": 0
+        }
+      ]
+    },
+    {
+      "id": "pq-ningshen",
+      "name": "凝神",
+      "from": 178,
+      "anim": 2,
+      "learnLevel": 6,
+      "selfBuffs": [
+        {
+          "stat": "hit",
+          "value": 20,
+          "turns": 3
+        }
+      ]
+    },
+    {
+      "id": "pq-liangren",
+      "name": "两刃分风",
+      "from": 175,
+      "anim": 0,
+      "type": 12,
+      "area": 1,
+      "rangeMin": 0,
+      "rangeMax": 0,
+      "power": 30,
+      "mpCost": 45,
+      "stun": 0,
+      "hitFx": "blood",
+      "learnLevel": 10
+    },
+    {
+      "id": "pq-tianmu-2",
+      "name": "天目斩LV2",
+      "from": 177,
+      "anim": 1,
+      "learnLevel": 26,
+      "power": 52,
+      "mpCost": 55,
+      "stun": 0,
+      "hits": [
+        {
+          "frame": 6,
+          "percent": 30,
+          "dir": 0
+        },
+        {
+          "frame": 13,
+          "percent": 20,
+          "dir": 0
+        },
+        {
+          "frame": 19,
+          "percent": 20,
+          "dir": 0
+        },
+        {
+          "frame": 24,
+          "percent": 30,
+          "dir": 0
+        }
+      ]
+    },
+    {
+      "id": "pq-liangren-2",
+      "name": "两刃分风LV2",
+      "from": 175,
+      "anim": 0,
+      "type": 12,
+      "area": 1,
+      "rangeMin": 0,
+      "rangeMax": 0,
+      "power": 45,
+      "mpCost": 65,
+      "stun": 0,
+      "hitFx": "blood",
+      "learnLevel": 34
+    },
+    {
+      "id": "pq-tianmu-3",
+      "name": "天目斩LV3",
+      "from": 177,
+      "anim": 1,
+      "learnLevel": 42,
+      "power": 68,
+      "mpCost": 75,
+      "stun": 15,
+      "hits": [
+        {
+          "frame": 6,
+          "percent": 25,
+          "dir": 0
+        },
+        {
+          "frame": 13,
+          "percent": 25,
+          "dir": 0
+        },
+        {
+          "frame": 19,
+          "percent": 25,
+          "dir": 0
+        },
+        {
+          "frame": 24,
+          "percent": 25,
+          "dir": 0
+        }
+      ]
+    }
+  ],
+  "sprite": {
+    "fromClass": 60,
+    "recolor": [
+      {
+        "src": [
+          [
+            192,
+            207
+          ]
+        ],
+        "dst": [
+          144,
+          156
+        ],
+        "k": 0.75
+      },
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          16,
+          31
+        ],
+        "k": 0.6
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/pengqi.png"
+  }
+}

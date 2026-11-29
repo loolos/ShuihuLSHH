@@ -747,7 +747,7 @@ export const ITEM_OVERRIDES: Record<number, Partial<Item>> = {
 /**
  * 新增装备【新：负责人 2026-11-26，补商店断档】：放在原版道具表的空位上（原版这几格没有名字、不在任何地方出现），
  * 其余字段照 from 那件同类货（打铁、图标框等），图标是换色的新图（gamedata/icons 200 起，tools/recolor-icon.py）。
- * 续篇商店的新货在 mainline 包（packs/mainline/pack.json，按 shopTier 分档）。
+ * 续篇商店的新货在 mainline 包（packs/mainline/pack.json 的 items，按 shopTier 分档）。
  */
 const NEW_ITEMS: Record<number, { from: number } & Partial<Item>> = {
   71: { from: 69, name: '雌雄寶劍', type: 8, icon: 204, attack: 37, hit: 5, description: '攻擊力加37，可提升', ...shopItem(2910, 10), agility: 12, crit: 6 }, // 双剑：原到顶鴛鴦劍 攻 33；雌雄寶劍

@@ -1,0 +1,36 @@
+{
+  "id": "likui-niang",
+  "name": "李逵娘",
+  "base": {
+    "hp": 40,
+    "mp": 10,
+    "attack": 10,
+    "defense": 8,
+    "hit": 30,
+    "agility": 10,
+    "crit": 0
+  },
+  "move": 3,
+  "skills": [],
+  "sprite": {
+    "fromClass": 18,
+    "recolor": [
+      {
+        "src": [
+          [
+            120,
+            127
+          ]
+        ],
+        "dst": [
+          240,
+          254
+        ],
+        "k": 0.85
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/likui-niang.png"
+  }
+}

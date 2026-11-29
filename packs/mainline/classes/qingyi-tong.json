@@ -1,0 +1,59 @@
+{
+  "id": "qingyi-tong",
+  "name": "青衣女童",
+  "base": {
+    "hp": 40,
+    "mp": 20,
+    "attack": 10,
+    "defense": 8,
+    "hit": 50,
+    "agility": 20,
+    "crit": 0
+  },
+  "move": 4,
+  "weaponType": 0,
+  "items": [
+    0,
+    0,
+    0
+  ],
+  "skills": [],
+  "sprite": {
+    "fromClass": 31,
+    "recolor": [
+      {
+        "src": [
+          [
+            32,
+            47
+          ],
+          [
+            203,
+            212
+          ]
+        ],
+        "dst": [
+          80,
+          95
+        ],
+        "k": 1
+      },
+      {
+        "src": [
+          [
+            120,
+            127
+          ]
+        ],
+        "dst": [
+          64,
+          79
+        ],
+        "k": 1
+      }
+    ]
+  },
+  "face": {
+    "fromHead": 31
+  }
+}

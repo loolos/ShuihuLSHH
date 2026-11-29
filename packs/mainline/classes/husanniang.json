@@ -1,0 +1,92 @@
+{
+  "id": "husanniang",
+  "name": "扈三娘",
+  "hero": true,
+  "base": {
+    "hp": 135,
+    "mp": 120,
+    "attack": 74,
+    "defense": 28,
+    "hit": 98,
+    "agility": 48,
+    "crit": 18
+  },
+  "move": 7,
+  "weaponType": 1,
+  "items": [
+    0,
+    84,
+    113
+  ],
+  "skills": [
+    {
+      "id": "hs-dao",
+      "name": "日月双刀",
+      "from": 221,
+      "anim": 0
+    },
+    {
+      "id": "hs-shuang",
+      "name": "双刀连斩",
+      "from": 226,
+      "anim": 1,
+      "power": 22,
+      "mpCost": 30
+    },
+    {
+      "id": "hs-suo",
+      "name": "红锦套索",
+      "from": 222,
+      "anim": 1,
+      "type": 3,
+      "rangeMin": 1,
+      "rangeMax": 3,
+      "power": 12,
+      "mpCost": 35,
+      "stun": 30,
+      "effect": 32
+    },
+    {
+      "id": "hs-huichun",
+      "name": "红颜回春",
+      "from": 9,
+      "anim": 1,
+      "power": 2,
+      "mpCost": 0,
+      "rangeMin": 0,
+      "rangeMax": 1,
+      "area": 0,
+      "learnLevel": 1,
+      "buffAlly": true,
+      "restoreHp": 3,
+      "selfBuffs": [
+        {
+          "stat": "agility",
+          "value": 30,
+          "turns": 5
+        }
+      ]
+    }
+  ],
+  "sprite": {
+    "fromClass": 43,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          80,
+          95
+        ],
+        "k": 0.9
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/husanniang.png"
+  }
+}

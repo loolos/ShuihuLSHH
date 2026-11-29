@@ -1,0 +1,65 @@
+{
+  "id": "kongming",
+  "name": "孔明",
+  "base": {
+    "hp": 160,
+    "mp": 110,
+    "attack": 64,
+    "defense": 28,
+    "hit": 78,
+    "agility": 36,
+    "crit": 10
+  },
+  "move": 5,
+  "weaponType": 0,
+  "items": [
+    0,
+    98,
+    116,
+    0,
+    0,
+    0,
+    0
+  ],
+  "skills": [
+    {
+      "id": "km-0",
+      "name": "毛头拳",
+      "from": 183,
+      "anim": 0
+    },
+    {
+      "id": "km-1",
+      "name": "扫星腿",
+      "from": 185,
+      "anim": 1,
+      "power": 20,
+      "mpCost": 30
+    }
+  ],
+  "sprite": {
+    "fromClass": 63,
+    "recolor": [
+      {
+        "src": [
+          [
+            48,
+            63
+          ],
+          [
+            96,
+            111
+          ]
+        ],
+        "dst": [
+          176,
+          191
+        ],
+        "k": 0.8
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/kongming.png"
+  }
+}

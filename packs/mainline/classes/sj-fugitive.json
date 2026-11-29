@@ -1,0 +1,358 @@
+{
+  "id": "sj-fugitive",
+  "name": "宋江",
+  "hero": true,
+  "base": {
+    "hp": 90,
+    "mp": 90,
+    "attack": 60,
+    "defense": 25,
+    "hit": 85,
+    "agility": 30,
+    "crit": 10
+  },
+  "move": 5,
+  "weaponType": 7,
+  "items": [
+    63,
+    89,
+    119,
+    157,
+    157,
+    160
+  ],
+  "skills": [
+    {
+      "id": "escape-sj-jian",
+      "name": "孝义剑",
+      "from": 194,
+      "anim": 0
+    },
+    {
+      "id": "escape-sj-sihai",
+      "name": "四海归心",
+      "from": 225,
+      "anim": 3,
+      "power": 20,
+      "mpCost": 30,
+      "hits": [
+        {
+          "frame": 10,
+          "percent": 100,
+          "dir": 2
+        },
+        {
+          "frame": 11,
+          "percent": 100,
+          "dir": 1
+        },
+        {
+          "frame": 13,
+          "percent": 100,
+          "dir": 0
+        },
+        {
+          "frame": 14,
+          "percent": 100,
+          "dir": 3
+        }
+      ],
+      "hitFx": "pillar"
+    },
+    {
+      "id": "escape-sj-sihai-2",
+      "name": "四海归心LV2",
+      "from": 225,
+      "anim": 3,
+      "power": 35,
+      "mpCost": 40,
+      "hits": [
+        {
+          "frame": 10,
+          "percent": 100,
+          "dir": 2
+        },
+        {
+          "frame": 11,
+          "percent": 100,
+          "dir": 1
+        },
+        {
+          "frame": 13,
+          "percent": 100,
+          "dir": 0
+        },
+        {
+          "frame": 14,
+          "percent": 100,
+          "dir": 3
+        }
+      ],
+      "learnLevel": 32,
+      "hitFx": "pillar"
+    },
+    {
+      "id": "escape-sj-wohu",
+      "name": "卧虎藏锋",
+      "from": 199,
+      "anim": 5
+    },
+    {
+      "id": "escape-sj-xueran",
+      "name": "血染浔阳",
+      "from": 197,
+      "anim": 6,
+      "type": 14,
+      "area": 6,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "power": 35,
+      "mpCost": 60,
+      "effect": 46,
+      "learnLevel": 20
+    },
+    {
+      "id": "escape-sj-xueran-2",
+      "name": "血染浔阳LV2",
+      "from": 197,
+      "anim": 6,
+      "type": 14,
+      "area": 7,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "power": 50,
+      "mpCost": 80,
+      "effect": 46,
+      "learnLevel": 40
+    },
+    {
+      "id": "escape-sj-jishiyu",
+      "healRegen": {
+        "divisor": 10,
+        "turns": 3
+      },
+      "name": "及时雨",
+      "from": 200,
+      "anim": 4,
+      "area": 3,
+      "power": 3,
+      "mpCost": 40
+    },
+    {
+      "id": "escape-sj-jishiyu-2",
+      "healRegen": {
+        "divisor": 10,
+        "turns": 3
+      },
+      "name": "及时雨LV2",
+      "from": 200,
+      "anim": 4,
+      "area": 4,
+      "power": 2,
+      "mpCost": 60,
+      "learnLevel": 36
+    },
+    {
+      "id": "sj-hubaoyi",
+      "name": "呼保义",
+      "from": 199,
+      "anim": 4,
+      "power": 0,
+      "buffAlly": true,
+      "rangeMin": 0,
+      "rangeMax": 1,
+      "mpCost": 55,
+      "learnLevel": 24,
+      "selfBuffs": [
+        {
+          "stat": "defense",
+          "value": 30,
+          "turns": 5
+        },
+        {
+          "stat": "regenHp",
+          "value": 18,
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "sj-hubaoyi-2",
+      "name": "呼保义LV2",
+      "from": 199,
+      "anim": 4,
+      "power": 0,
+      "buffAlly": true,
+      "rangeMin": 0,
+      "rangeMax": 1,
+      "mpCost": 70,
+      "learnLevel": 40,
+      "selfBuffs": [
+        {
+          "stat": "defense",
+          "value": 45,
+          "turns": 5
+        },
+        {
+          "stat": "regenHp",
+          "value": 25,
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "id": "sj-huifeng",
+      "name": "回风返火",
+      "from": 199,
+      "anim": 5,
+      "power": 0,
+      "mpCost": 30,
+      "learnLevel": 99,
+      "selfBuffs": [
+        {
+          "stat": "defense",
+          "value": 10,
+          "turns": 2
+        }
+      ]
+    }
+  ],
+  "sprite": {
+    "fromClass": 6,
+    "idle": "walk",
+    "recolors": {
+      "wanglun": [
+        {
+          "src": [
+            [
+              16,
+              31
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              11,
+              11
+            ],
+            [
+              224,
+              239
+            ],
+            [
+              48,
+              63
+            ],
+            [
+              96,
+              111
+            ],
+            [
+              144,
+              156
+            ]
+          ],
+          "dst": [
+            144,
+            156
+          ],
+          "k": 0.72
+        }
+      ],
+      "gongsun": [
+        {
+          "src": [
+            [
+              240,
+              255
+            ],
+            [
+              144,
+              156
+            ],
+            [
+              16,
+              31
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              11,
+              11
+            ],
+            [
+              224,
+              239
+            ],
+            [
+              96,
+              111
+            ]
+          ],
+          "dst": [
+            144,
+            156
+          ],
+          "k": 0.85
+        }
+      ]
+    },
+    "shoes": {
+      "dst": [
+        36,
+        46
+      ],
+      "k": 1.0
+    },
+    "parts": {
+      "hurt": {
+        "fromClass": 68,
+        "action": 1,
+        "recolor": "wanglun",
+        "shoes": true
+      },
+      "defend": {
+        "fromClass": 68,
+        "action": 2,
+        "recolor": "wanglun",
+        "shoes": true
+      },
+      "0": {
+        "fromClass": 68,
+        "action": 3,
+        "recolor": "wanglun",
+        "shoes": true
+      },
+      "3": {
+        "fromClass": 2,
+        "action": 6,
+        "recolor": "gongsun",
+        "shoes": true
+      },
+      "4": {
+        "fromClass": 68,
+        "action": 8,
+        "recolor": "wanglun",
+        "shoes": true
+      },
+      "5": {
+        "fromClass": 68,
+        "action": 7,
+        "recolor": "wanglun",
+        "shoes": true
+      },
+      "6": {
+        "fromClass": 68,
+        "action": 5,
+        "recolor": "wanglun",
+        "shoes": true
+      }
+    }
+  },
+  "face": {
+    "fromHead": 6
+  }
+}

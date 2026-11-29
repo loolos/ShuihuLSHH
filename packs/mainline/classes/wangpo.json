@@ -1,0 +1,43 @@
+{
+  "id": "wangpo",
+  "name": "王婆",
+  "base": {
+    "hp": 60,
+    "mp": 30,
+    "attack": 35,
+    "defense": 30,
+    "hit": 40,
+    "agility": 20,
+    "crit": 1
+  },
+  "move": 4,
+  "skills": [
+    {
+      "id": "wp-guai",
+      "name": "拐杖",
+      "from": 221,
+      "anim": 0
+    }
+  ],
+  "sprite": {
+    "fromClass": 18,
+    "recolor": [
+      {
+        "src": [
+          [
+            120,
+            127
+          ]
+        ],
+        "dst": [
+          160,
+          175
+        ],
+        "k": 1
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/wangpo.png"
+  }
+}

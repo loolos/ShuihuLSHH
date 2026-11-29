@@ -1,0 +1,59 @@
+{
+  "id": "boar",
+  "name": "野猪",
+  "base": {
+    "hp": 160,
+    "mp": 60,
+    "attack": 44,
+    "defense": 18,
+    "hit": 74,
+    "agility": 38,
+    "crit": 5
+  },
+  "move": 6,
+  "skills": [
+    {
+      "id": "boar-gore",
+      "name": "獠牙拱",
+      "from": 179,
+      "anim": "gore",
+      "hitAt": [
+        0.5
+      ],
+      "power": 5
+    },
+    {
+      "id": "boar-toss",
+      "name": "挑翻",
+      "from": 179,
+      "anim": "gore-up",
+      "hitAt": [
+        0.5
+      ],
+      "power": 20,
+      "mpCost": 15
+    },
+    {
+      "id": "boar-charge",
+      "name": "野猪冲撞",
+      "from": 8,
+      "anim": "charge",
+      "hitAt": [
+        0.7
+      ],
+      "power": 30,
+      "mpCost": 25,
+      "rangeMin": 1,
+      "rangeMax": 3
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/boar",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit",
+    "defend": "hit",
+    "head": 38
+  },
+  "face": null
+}

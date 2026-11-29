@@ -1,0 +1,58 @@
+{
+  "id": "hantao",
+  "name": "韩滔",
+  "hero": true,
+  "base": {
+    "hp": 140,
+    "mp": 100,
+    "attack": 72,
+    "defense": 30,
+    "hit": 90,
+    "agility": 36,
+    "crit": 14
+  },
+  "move": 6,
+  "weaponType": 4,
+  "items": [
+    0,
+    84,
+    113
+  ],
+  "skills": [
+    {
+      "id": "ht-shuo",
+      "name": "枣木槊",
+      "from": 221,
+      "anim": 0
+    },
+    {
+      "id": "ht-baisheng",
+      "name": "百胜槊",
+      "from": 226,
+      "anim": 1,
+      "power": 25,
+      "mpCost": 30
+    }
+  ],
+  "sprite": {
+    "fromClass": 54,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          64,
+          79
+        ],
+        "k": 0.55
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/hantao.png"
+  }
+}

@@ -9,7 +9,7 @@ import { Board } from '../src/rules/board.ts';
 import { fxSpots, skillFx } from '../src/game/effects.ts';
 import { Battle, type BattleEvent } from '../src/rules/battle.ts';
 import { buildT2S, loadGameData, loadStage } from '../src/rules/load.ts';
-import { compileStage } from '../src/packs/build.ts';
+import { compileStage, stageKind } from '../src/packs/build.ts';
 import { CHARGE_DIVISOR } from '../src/rules/data.ts';
 import { paintShoes, recolorLut } from '../src/packs/recolor.ts';
 import { DIRS, attackSkill, type Unit } from '../src/rules/unit.ts';
@@ -349,24 +349,10 @@ describe.skipIf(!has)('主线插关：火烧瓦罐寺、说三阮撞筹（§15.8
   };
 
   it('主线插关及终章后剧情都已登记，遭遇关开场单位都站在可通行格上', () => {
-    expect(rt.stages.filter((s) => !s.sideStory).map((s) => [s.id, placeOf(s.id)?.before, !!s.pov])).toEqual([
-      ['jiaochang', 'N01', false],
-      ['xihuamen', 'N01', false],
-      ['wawasi', 'N-add06', false],
-      ['daming-duel', 'Act10-1', true],
-      ['chifagui', 'Act10-1', true],
-      ['sanruan', 'Act10-1', true],
-      ['zhizhulin', 'Act7-1a', false],
-      ['songjiang-yanshixi', undefined, false],
-      ['songjiazhuang', undefined, true],
-      ['chaijin-liubin', undefined, true],
-      ['jingyanggang', undefined, true],
-      ['tiaolian', undefined, true],
-      ['shizilou', undefined, false],
-      ...['shizipo','anpingzhai','kuaihuolin','zhangfu','feiyunpu','yuanyanglou','xingzhe','wugongling','kongliang','kongjiazhuang','qingfengshan','xingjiutang','yuanxiao','qianghuarong','zhizhan','jieqiuche','yekun','yeshuo','gongpo','duiyingshan','liufeng','shiyong','bensang','toushou','liangshan-jielu','liangshan-songbie','jieyangling','jieyangzhen','mujiazhuang','chuanhuoer','jiangzhou-laocheng','dufang','pipating','xunyanglou','zhuguidian','liangshan-dingji','zhuanshang','jiaxin','fachang','bailongmiao','wuweijun','jiehuang','banqu','huandaocun','tuanyuan','yiling','caozhuang','zhufu','yinmachuan','changjie','jieyi','shapeiruhai','cuipingshan','zhujiadian','lijiazhuang','yibing','tanzhuang','panduolu','yizhangqing','hucheng','shehu','laihu','qingsunli','jielao','ruzhuang','sanda','zhongli','liying-shangshan','leiheng-zhutong','yintianxi','baoxin','shenbing', 'jiama', 'erxianshan', 'pijian', 'jizhoufu', 'chuanfa', 'polian', 'jiuchai', 'gaotaiwei', 'guashuai', 'honglei', 'xianji', 'daojia', 'shijia', 'zhuigan', 'zhuanxuning', 'polianma', 'hantao-guixiang'].map(id => [id,undefined,false]),
-    ]);
-    const cutscenes = ['xihuamen', 'songjiang-yanshixi', 'chaijin-liubin', 'tiaolian', 'shizipo','anpingzhai','zhangfu','xingzhe','kongjiazhuang','xingjiutang','yuanxiao','zhizhan','yeshuo','duiyingshan','shiyong','toushou','liangshan-songbie','chuanhuoer','jiangzhou-laocheng','xunyanglou','liangshan-dingji', 'jiehuang', 'tuanyuan', 'caozhuang', 'jieyi', 'cuipingshan', 'yibing', 'hucheng', 'laihu', 'qingsunli', 'ruzhuang', 'zhongli', 'liying-shangshan', 'leiheng-zhutong', 'baoxin', 'chuanfa', 'gaotaiwei', 'xianji', 'shijia', 'zhuigan', 'zhuanxuning', 'polianma', 'hantao-guixiang'];
-    for (const s of rt.stages.filter((x) => !cutscenes.includes(x.id))) {
+    // 关卡按 stages/ 目录自动登记；每一关（外传除外）都要在章节表里有位置
+    expect(rt.stages.filter((s) => !s.sideStory && !placeOf(s.id)).map((s) => s.id)).toEqual([]);
+    // 纯剧情过场（stageKind）里的演员可以站在布景上，只查要打的关
+    for (const s of rt.stages.filter((x) => stageKind(x) === '战役')) {
       const b = new Battle(compileStage(rt, s, files, { seed: 1, text: tr }));
       b.begin();
       expect(b.status).toBe('playing');

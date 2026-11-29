@@ -1,0 +1,91 @@
+{
+  "id": "huyanzhuo",
+  "name": "呼延灼",
+  "base": {
+    "hp": 170,
+    "mp": 120,
+    "attack": 80,
+    "defense": 36,
+    "hit": 96,
+    "agility": 38,
+    "crit": 16
+  },
+  "move": 6,
+  "weaponType": 4,
+  "items": [
+    0,
+    84,
+    113
+  ],
+  "skills": [
+    {
+      "id": "hyz-bian",
+      "name": "水磨八棱钢鞭",
+      "from": 221,
+      "anim": "strike",
+      "hitAt": [
+        0.55
+      ]
+    },
+    {
+      "id": "hyz-shuangbian",
+      "name": "双鞭连环",
+      "from": 224,
+      "anim": "combo",
+      "power": 30,
+      "mpCost": 35,
+      "hitAt": [
+        0.2,
+        0.62
+      ]
+    },
+    {
+      "id": "hyz-wuzhui",
+      "name": "踢雪乌骓",
+      "from": 221,
+      "anim": "leap",
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "power": 35,
+      "mpCost": 50,
+      "areaPattern": [
+        [
+          0,
+          -1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "hitAt": [
+        0.55
+      ],
+      "effect": 2,
+      "effect3": 12,
+      "hitFx": "impact"
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/huyanzhuo",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit",
+    "defend": "defend"
+  },
+  "face": {
+    "file": "faces/huyanzhuo.png"
+  }
+}

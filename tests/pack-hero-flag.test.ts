@@ -4,7 +4,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const dir = path.resolve(import.meta.dirname, '../packs/mainline');
-const pack = JSON.parse(fs.readFileSync(path.join(dir, 'pack.json'), 'utf8'));
+const pack = readPackDir('mainline').pack;
 
 /** 关卡里所有带 class 和 side 的对象（开场单位和剧本里增援、入队的） */
 function sides(node: unknown, out: Map<string, Set<string>>) {
@@ -30,6 +30,7 @@ describe('扩展包好汉标记', () => {
 
 import { loadPackFromDisk } from '../tools/sim-pack.ts';
 import { isHeroClass } from '../src/rules/data.ts';
+import { readPackDir } from '../src/packs/source-node.ts';
 
 describe.skipIf(!fs.existsSync(path.resolve(import.meta.dirname, '../gamedata/tables')))('好汉技能没有负面修正', () => {
   it('好汉（原版 0–17、杜遷、宋萬、包里标 hero 的）技能不扣命中、不扣必杀、不带敌兵固定伤害系数', () => {

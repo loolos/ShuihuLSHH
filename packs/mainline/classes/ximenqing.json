@@ -1,0 +1,82 @@
+{
+  "id": "ximenqing",
+  "name": "西门庆",
+  "base": {
+    "hp": 220,
+    "mp": 110,
+    "attack": 56,
+    "defense": 30,
+    "hit": 78,
+    "agility": 42,
+    "crit": 6
+  },
+  "move": 5,
+  "weaponType": 0,
+  "items": [
+    8,
+    90,
+    119,
+    157,
+    157
+  ],
+  "skills": [
+    {
+      "id": "xmq-quan",
+      "name": "拳脚",
+      "from": 170,
+      "anim": 0
+    },
+    {
+      "id": "xmq-feijiao",
+      "name": "飞脚",
+      "from": 172,
+      "anim": 1,
+      "power": 20,
+      "mpCost": 30,
+      "poison": 0,
+      "stun": 0,
+      "critMod": -50
+    },
+    {
+      "id": "xmq-saotui",
+      "name": "旋身扫腿",
+      "from": 173,
+      "anim": 2,
+      "power": 20,
+      "mpCost": 30,
+      "poison": 0,
+      "stun": 0
+    },
+    {
+      "id": "xmq-qi",
+      "name": "聚气",
+      "from": 174,
+      "anim": 3
+    }
+  ],
+  "sprite": {
+    "fromClass": 57,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ],
+          [
+            160,
+            175
+          ]
+        ],
+        "dst": [
+          144,
+          156
+        ],
+        "k": 0.6
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/ximenqing.png"
+  }
+}

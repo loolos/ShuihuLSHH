@@ -1,0 +1,154 @@
+{
+  "id": "jiangmenshen",
+  "name": "蒋门神",
+  "tier": "chief",
+  "tweak": {
+    "pct": {
+      "hp": 15,
+      "attack": 8,
+      "defense": -5
+    }
+  },
+  "base": {
+    "hp": 230,
+    "mp": 150,
+    "attack": 70,
+    "defense": 38,
+    "hit": 80,
+    "agility": 25,
+    "crit": 10
+  },
+  "move": 4,
+  "weaponType": 0,
+  "items": [
+    0,
+    98,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "skills": [
+    {
+      "id": "jiangmenshen-0",
+      "name": "门神掌",
+      "from": 201,
+      "anim": 0,
+      "power": 0,
+      "mpCost": 0,
+      "stun": 0,
+      "poison": 0
+    },
+    {
+      "id": "jiangmenshen-1",
+      "name": "横江连擂",
+      "from": 203,
+      "anim": 1,
+      "power": 25,
+      "mpCost": 30,
+      "stun": 0,
+      "poison": 0
+    },
+    {
+      "id": "jiangmenshen-2",
+      "name": "撼岳回环",
+      "from": 204,
+      "anim": 2,
+      "power": 20,
+      "mpCost": 35,
+      "stun": 0,
+      "poison": 0
+    },
+    {
+      "id": "jiangmenshen-3",
+      "name": "抱元息",
+      "from": 206,
+      "anim": 4,
+      "power": 2,
+      "mpCost": 0,
+      "stun": 0,
+      "poison": 0
+    },
+    {
+      "id": "jiangmenshen-chief",
+      "anim": 2,
+      "name": "啸聚狂风",
+      "from": 22,
+      "type": 3,
+      "rangeMin": 0,
+      "rangeMax": 0,
+      "area": 5,
+      "damageScale": 0.3,
+      "stun": 20,
+      "stunFor": 1,
+      "effect": 7,
+      "learnLevel": 15,
+      "mpCost": 180,
+      "power": 0,
+      "critMod": -10,
+      "hitMod": 0,
+      "volley": true
+    }
+  ],
+  "sprite": {
+    "fromClass": 69,
+    "recolor": [
+      {
+        "src": [
+          [
+            224,
+            239
+          ]
+        ],
+        "dst": [
+          160,
+          175
+        ],
+        "k": 0.55
+      },
+      {
+        "src": [
+          [
+            128,
+            156
+          ]
+        ],
+        "dst": [
+          16,
+          31
+        ],
+        "k": 0.55
+      },
+      {
+        "src": [
+          [
+            240,
+            255
+          ]
+        ],
+        "dst": [
+          16,
+          31
+        ],
+        "k": 0.55
+      },
+      {
+        "src": [
+          [
+            64,
+            95
+          ]
+        ],
+        "dst": [
+          16,
+          31
+        ],
+        "k": 0.55
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/jiangmenshen.png"
+  }
+}

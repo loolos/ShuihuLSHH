@@ -1,0 +1,86 @@
+{
+  "id": "gaolian",
+  "name": "高廉",
+  "base": {
+    "hp": 200,
+    "mp": 200,
+    "attack": 70,
+    "defense": 30,
+    "hit": 90,
+    "agility": 35,
+    "crit": 10
+  },
+  "move": 5,
+  "weaponType": 8,
+  "items": [
+    0,
+    0,
+    0
+  ],
+  "skills": [
+    {
+      "id": "gl-jian",
+      "name": "太阿宝剑",
+      "from": 18,
+      "anim": 0
+    },
+    {
+      "id": "gl-heiqi",
+      "name": "黑气冲天",
+      "from": 20,
+      "anim": 1,
+      "power": 25,
+      "mpCost": 40
+    },
+    {
+      "id": "gl-shazhen",
+      "name": "黄砂阵",
+      "from": 28,
+      "anim": 5,
+      "power": 20,
+      "mpCost": 50
+    },
+    {
+      "id": "gl-tuna",
+      "name": "吐纳调息",
+      "from": 25,
+      "anim": 6,
+      "power": 2,
+      "mpCost": 0
+    }
+  ],
+  "sprite": {
+    "fromClass": 46,
+    "recolor": [
+      {
+        "src": [
+          [
+            240,
+            255
+          ]
+        ],
+        "dst": [
+          32,
+          47
+        ],
+        "k": 0.6
+      },
+      {
+        "src": [
+          [
+            144,
+            156
+          ]
+        ],
+        "dst": [
+          208,
+          223
+        ],
+        "k": 0.5
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/gaolian.png"
+  }
+}

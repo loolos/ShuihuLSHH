@@ -1,0 +1,72 @@
+{
+  "id": "yiling-tiger",
+  "name": "沂岭公虎",
+  "base": {
+    "hp": 180,
+    "mp": 100,
+    "attack": 52,
+    "defense": 16,
+    "hit": 78,
+    "agility": 45,
+    "crit": 6
+  },
+  "move": 6,
+  "skills": [
+    {
+      "id": "ylt-bite",
+      "name": "扑咬",
+      "from": 179,
+      "anim": "attack",
+      "hitAt": [
+        0.55
+      ],
+      "power": 8
+    },
+    {
+      "id": "ylt-pu",
+      "name": "一扑",
+      "from": 8,
+      "anim": "attack",
+      "hitAt": [
+        0.6
+      ],
+      "power": 35,
+      "mpCost": 25,
+      "rangeMin": 1,
+      "rangeMax": 3
+    },
+    {
+      "id": "ylt-xian",
+      "name": "一掀",
+      "from": 181,
+      "anim": "attack-paw",
+      "hitAt": [
+        0.5
+      ],
+      "power": 30,
+      "mpCost": 30,
+      "area": 3
+    },
+    {
+      "id": "ylt-jian",
+      "name": "一剪",
+      "from": 204,
+      "anim": "attack-paw",
+      "hitAt": [
+        0.4,
+        0.7
+      ],
+      "power": 25,
+      "mpCost": 30
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/tiger",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit-back",
+    "defend": "go-to-sleep",
+    "head": 52
+  },
+  "face": null
+}

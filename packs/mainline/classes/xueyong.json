@@ -1,0 +1,75 @@
+{
+  "id": "xueyong",
+  "name": "薛永",
+  "hero": true,
+  "base": {
+    "hp": 85,
+    "mp": 70,
+    "attack": 60,
+    "defense": 24,
+    "hit": 95,
+    "agility": 34,
+    "crit": 12
+  },
+  "move": 5,
+  "weaponType": 4,
+  "items": [
+    0,
+    96,
+    115
+  ],
+  "skills": [
+    {
+      "id": "xy-0",
+      "name": "使拳棒",
+      "from": 221,
+      "anim": 0
+    },
+    {
+      "id": "xy-1",
+      "name": "卖艺连环",
+      "from": 224,
+      "anim": 1,
+      "power": 25
+    },
+    {
+      "id": "xy-2",
+      "name": "运气",
+      "from": 227,
+      "anim": 2,
+      "learnLevel": 6
+    },
+    {
+      "id": "xy-3",
+      "name": "病大虫掌",
+      "from": 1109,
+      "anim": 0,
+      "learnLevel": 13,
+      "rangedDamage": [
+        1,
+        0.6
+      ]
+    }
+  ],
+  "sprite": {
+    "fromClass": 39,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          176,
+          191
+        ],
+        "k": 0.8
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/xueyong.png"
+  }
+}

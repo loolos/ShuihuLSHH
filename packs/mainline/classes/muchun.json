@@ -1,0 +1,67 @@
+{
+  "id": "muchun",
+  "name": "穆春",
+  "base": {
+    "hp": 120,
+    "mp": 100,
+    "attack": 62,
+    "defense": 24,
+    "hit": 75,
+    "agility": 32,
+    "crit": 12
+  },
+  "move": 5,
+  "weaponType": 0,
+  "items": [
+    0,
+    90,
+    119
+  ],
+  "skills": [
+    {
+      "id": "mc-0",
+      "name": "乱拳",
+      "from": 170,
+      "anim": 0
+    },
+    {
+      "id": "mc-1",
+      "name": "小遮拦",
+      "from": 172,
+      "anim": 1
+    },
+    {
+      "id": "mc-2",
+      "name": "横冲直撞",
+      "from": 173,
+      "anim": 2
+    },
+    {
+      "id": "mc-3",
+      "name": "使性子",
+      "from": 174,
+      "anim": 3
+    }
+  ],
+  "sprite": {
+    "fromClass": 57,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          64,
+          79
+        ],
+        "k": 0.8
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/muchun.png"
+  }
+}

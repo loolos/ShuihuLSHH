@@ -1,0 +1,126 @@
+{
+  "id": "zhangheng",
+  "name": "张横",
+  "hero": true,
+  "base": {
+    "hp": 80,
+    "mp": 50,
+    "attack": 58,
+    "defense": 25,
+    "hit": 80,
+    "agility": 26,
+    "crit": 8
+  },
+  "move": 5,
+  "weaponType": 9,
+  "items": [
+    73,
+    86,
+    114
+  ],
+  "skills": [
+    {
+      "id": "zh-cha",
+      "name": "船叉",
+      "from": 221,
+      "anim": 0
+    },
+    {
+      "id": "zh-ban",
+      "name": "板刀面",
+      "from": 74,
+      "anim": 0,
+      "learnLevel": 4,
+      "type": 7,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "area": 1,
+      "power": 35,
+      "mpCost": 30,
+      "critMod": 15,
+      "hitAt": [
+        0.35,
+        0.8
+      ],
+      "hitFx": "blood"
+    },
+    {
+      "id": "zh-hun",
+      "name": "下馄饨",
+      "from": 74,
+      "anim": 0,
+      "learnLevel": 6,
+      "type": 6,
+      "rangeMin": 1,
+      "rangeMax": 1,
+      "area": 1,
+      "power": 25,
+      "mpCost": 35,
+      "hitMod": 10,
+      "stun": 0,
+      "stunFor": 1,
+      "hitFx": "frost"
+    },
+    {
+      "id": "zh-qi",
+      "name": "撑篙歇气",
+      "from": 227,
+      "anim": 0,
+      "learnLevel": 8
+    },
+    {
+      "id": "zh-po",
+      "name": "断江飞叉",
+      "from": 222,
+      "anim": 1,
+      "learnLevel": 10,
+      "pierce": true,
+      "type": 0,
+      "area": 4,
+      "rangeMin": 1,
+      "rangeMax": 4,
+      "power": 40,
+      "mpCost": 40,
+      "hitMod": 10,
+      "critMod": 5,
+      "hitFx": "impact"
+    },
+    {
+      "id": "zh-huo",
+      "name": "船火儿",
+      "from": 222,
+      "anim": 1,
+      "learnLevel": 16,
+      "type": 3,
+      "targetShape": "diamond",
+      "rangeMin": 2,
+      "rangeMax": 4,
+      "area": 2,
+      "power": 40,
+      "mpCost": 60,
+      "effect": 22,
+      "hitFx": "fire"
+    }
+  ],
+  "sprite": {
+    "fromClass": 21,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          176,
+          191
+        ],
+        "k": 1
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/zhangheng.png"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "yiling-cub",
+  "name": "小虎",
+  "base": {
+    "hp": 45,
+    "mp": 20,
+    "attack": 24,
+    "defense": 8,
+    "hit": 70,
+    "agility": 30,
+    "crit": 0
+  },
+  "move": 4,
+  "skills": [
+    {
+      "id": "ylc-bite",
+      "name": "扑咬",
+      "from": 179,
+      "anim": "attack",
+      "hitAt": [
+        0.55
+      ],
+      "power": 0
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/tiger",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit-back",
+    "defend": "go-to-sleep",
+    "head": 52
+  },
+  "face": null
+}

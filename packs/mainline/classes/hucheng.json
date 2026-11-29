@@ -1,0 +1,49 @@
+{
+  "id": "hucheng",
+  "name": "扈成",
+  "base": {
+    "hp": 110,
+    "mp": 80,
+    "attack": 60,
+    "defense": 26,
+    "hit": 85,
+    "agility": 32,
+    "crit": 10
+  },
+  "move": 6,
+  "weaponType": 4,
+  "items": [
+    0,
+    0,
+    0
+  ],
+  "skills": [
+    {
+      "id": "hc-qiang",
+      "name": "枪",
+      "from": 221,
+      "anim": 0
+    }
+  ],
+  "sprite": {
+    "fromClass": 54,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          160,
+          175
+        ],
+        "k": 0.9
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/hucheng.png"
+  }
+}

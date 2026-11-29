@@ -1,0 +1,71 @@
+{
+  "id": "paoshou",
+  "name": "炮手",
+  "base": {
+    "hp": 70,
+    "mp": 40,
+    "attack": 50,
+    "defense": 22,
+    "hit": 80,
+    "agility": 25,
+    "crit": 5
+  },
+  "move": 4,
+  "weaponType": 7,
+  "items": [
+    0,
+    0,
+    0
+  ],
+  "skills": [
+    {
+      "id": "ps-jian",
+      "name": "火箭",
+      "from": 222,
+      "anim": 0,
+      "rangeMin": 1,
+      "rangeMax": 5
+    },
+    {
+      "id": "ps-pao",
+      "name": "风火炮",
+      "from": 226,
+      "anim": 0,
+      "type": 3,
+      "learnLevel": 1,
+      "rangeMin": 4,
+      "rangeMax": 26,
+      "targetShape": "diamond",
+      "area": 3,
+      "power": 34,
+      "mpCost": 0,
+      "hitFx": "fire",
+      "rangedDamage": [
+        1,
+        0.6
+      ],
+      "cannon": true
+    }
+  ],
+  "sprite": {
+    "fromClass": 34,
+    "recolor": [
+      {
+        "src": [
+          [
+            64,
+            95
+          ]
+        ],
+        "dst": [
+          208,
+          223
+        ],
+        "k": 0.8
+      }
+    ]
+  },
+  "face": {
+    "fromHead": 34
+  }
+}

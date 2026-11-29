@@ -1,0 +1,61 @@
+{
+  "id": "tianzi",
+  "name": "天子",
+  "base": {
+    "hp": 60,
+    "mp": 40,
+    "attack": 20,
+    "defense": 10,
+    "hit": 50,
+    "agility": 10,
+    "crit": 0
+  },
+  "move": 4,
+  "weaponType": 0,
+  "items": [
+    0,
+    0,
+    0
+  ],
+  "skills": [
+    {
+      "id": "tz-none",
+      "name": "拂袖",
+      "from": 221,
+      "anim": 0
+    }
+  ],
+  "sprite": {
+    "fromClass": 29,
+    "recolor": [
+      {
+        "src": [
+          [
+            64,
+            79
+          ],
+          [
+            112,
+            127
+          ],
+          [
+            80,
+            95
+          ],
+          [
+            96,
+            111
+          ]
+        ],
+        "dst": [
+          224,
+          239
+        ],
+        "k": 1.35
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/tianzi.png"
+  }
+}

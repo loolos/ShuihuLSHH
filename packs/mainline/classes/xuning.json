@@ -1,0 +1,111 @@
+{
+  "id": "xuning",
+  "name": "徐宁",
+  "hero": true,
+  "base": {
+    "hp": 110,
+    "mp": 100,
+    "attack": 68,
+    "defense": 30,
+    "hit": 95,
+    "agility": 42,
+    "crit": 15
+  },
+  "move": 5,
+  "weaponType": 1,
+  "items": [
+    18,
+    111,
+    117
+  ],
+  "skills": [
+    {
+      "id": "xn-qiang",
+      "name": "金枪",
+      "from": 94,
+      "anim": 0
+    },
+    {
+      "id": "xn-dian",
+      "name": "金枪点刺",
+      "from": 96,
+      "anim": 1,
+      "type": 6,
+      "learnLevel": 1,
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "power": 30,
+      "mpCost": 25
+    },
+    {
+      "id": "xn-goulian",
+      "name": "勾连枪法",
+      "from": 96,
+      "anim": 1,
+      "type": 6,
+      "learnLevel": 1,
+      "rangeMin": 1,
+      "rangeMax": 2,
+      "power": 25,
+      "mpCost": 20,
+      "hookChain": 1
+    },
+    {
+      "id": "xn-yanling",
+      "name": "雁翎护体",
+      "from": 100,
+      "anim": 4,
+      "learnLevel": 1,
+      "selfBuffs": [
+        {
+          "stat": "defense",
+          "value": 15,
+          "turns": 3
+        }
+      ]
+    },
+    {
+      "id": "xn-bayun",
+      "name": "拨云见日",
+      "from": 97,
+      "anim": 2,
+      "learnLevel": 10,
+      "power": 40,
+      "mpCost": 45
+    },
+    {
+      "id": "xn-lianhuan",
+      "name": "金枪连环",
+      "from": 99,
+      "anim": 3,
+      "learnLevel": 30,
+      "power": 60,
+      "mpCost": 70
+    }
+  ],
+  "sprite": {
+    "fromClass": 71,
+    "recolor": [
+      {
+        "src": [
+          [
+            64,
+            95
+          ],
+          [
+            119,
+            119
+          ]
+        ],
+        "dst": [
+          32,
+          47
+        ],
+        "k": 0.9
+      }
+    ]
+  },
+  "face": {
+    "file": "faces/xuning.png"
+  }
+}

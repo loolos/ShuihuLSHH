@@ -1,0 +1,86 @@
+{
+  "id": "zhuhu",
+  "name": "祝虎",
+  "tier": "chief",
+  "tweak": {
+    "pct": {
+      "hp": 15,
+      "attack": 8,
+      "defense": -5
+    }
+  },
+  "base": {
+    "hp": 150,
+    "mp": 110,
+    "attack": 72,
+    "defense": 30,
+    "hit": 90,
+    "agility": 30,
+    "crit": 12
+  },
+  "move": 5,
+  "weaponType": 4,
+  "items": [
+    0,
+    84,
+    113
+  ],
+  "skills": [
+    {
+      "id": "zh-dao",
+      "name": "祝家刀",
+      "from": 221,
+      "anim": 0
+    },
+    {
+      "id": "zh-pi",
+      "name": "猛虎劈山",
+      "from": 221,
+      "anim": 1,
+      "power": 25,
+      "mpCost": 30,
+      "stun": 15
+    },
+    {
+      "id": "zhuhu-chief",
+      "anim": 1,
+      "name": "啸聚狂风",
+      "from": 22,
+      "type": 3,
+      "rangeMin": 0,
+      "rangeMax": 0,
+      "area": 5,
+      "damageScale": 0.3,
+      "stun": 20,
+      "stunFor": 1,
+      "effect": 7,
+      "learnLevel": 15,
+      "mpCost": 180,
+      "power": 0,
+      "critMod": -10,
+      "hitMod": 0,
+      "volley": true
+    }
+  ],
+  "sprite": {
+    "fromClass": 38,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          128,
+          143
+        ],
+        "k": 0.7
+      }
+    ]
+  },
+  "face": {
+    "fromHead": 38
+  }
+}
