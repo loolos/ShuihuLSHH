@@ -897,15 +897,16 @@ export class BattleScene extends Phaser.Scene {
     // 抢囚车【新】：车还要走的路画成一串淡黄格子
     if (cv) for (const c of cv.route.slice(cv.at + 1)) this.diamond(g, c, CART_ROUTE_COLOR, 0.16);
     // 潜行关的哨兵警戒范围（只有正前方）【新】：黄色 = 还没发现，红色 = 已经发现（要赶快打倒）；
-    // 外面一圈淡的是起疑范围（时迁盗甲），起了疑的人那一圈变橙色
+    // 外面一圈淡蓝的是起疑范围（时迁盗甲），起了疑的人那一圈变橙色
     const W = this.battle.board.width, H = this.battle.board.height;
     for (const w of ws) {
       const R = Math.max(w.r, w.r2 ?? 0);
       for (let y = Math.max(0, w.y - R); y <= Math.min(H - 1, w.y + R); y++)
         for (let x = Math.max(0, w.x - R); x <= Math.min(W - 1, w.x + R); x++) {
           if (!this.battle.board.passable(x, y)) continue;
-          if (this.battle.sees(w, { x, y }, w.r)) this.diamond(g, { x, y }, w.spotted ? 0xff4040 : 0xffd040, 0.2);
-          else if (w.r2 && this.battle.sees(w, { x, y }, w.r2)) this.diamond(g, { x, y }, w.alert ? 0xff9020 : 0xfff0a0, w.alert ? 0.16 : 0.09);
+          // 负责人 2026-11-28：两圈要一眼分得开——警戒圈加深，起疑圈换成淡蓝
+          if (this.battle.sees(w, { x, y }, w.r)) this.diamond(g, { x, y }, w.spotted ? 0xff4040 : 0xffd040, w.r2 ? 0.34 : 0.2);
+          else if (w.r2 && this.battle.sees(w, { x, y }, w.r2)) this.diamond(g, { x, y }, w.alert ? 0xff9020 : 0x8cc8ff, w.alert ? 0.24 : 0.14);
         }
     }
   }

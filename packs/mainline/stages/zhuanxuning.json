@@ -6,120 +6,100 @@
   "gold": 0
  },
  "map": {
-  "custom": "jinqiangban"
+  "base": "Act14-2"
  },
  "bgm": [
-  "story",
-  "join",
+  "liangshan",
   "brothers"
  ],
  "units": [
   {
-   "id": "xuning",
-   "class": "xuning",
-   "side": "player",
-   "x": 4,
-   "y": 9,
-   "level": 30,
-   "facing": 2,
-   "name": "金枪手徐宁"
-  },
-  {
-   "id": "niangzi",
-   "class": 30,
+   "id": "chaogai",
+   "class": 12,
    "side": "ally",
-   "x": 5,
+   "x": 9,
    "y": 8,
    "level": 30,
-   "facing": 1,
-   "ai": 8,
-   "name": "徐宁娘子"
-  },
-  {
-   "id": "yahuan",
-   "class": 31,
-   "side": "ally",
-   "x": 3,
-   "y": 10,
-   "level": 30,
-   "facing": 0,
-   "ai": 8,
-   "name": "丫鬟"
-  },
-  {
-   "id": "tanglong",
-   "class": "tanglong",
-   "side": "player",
-   "x": 11,
-   "y": 25,
-   "level": 30,
-   "facing": 0,
-   "hidden": true
-  },
-  {
-   "id": "shiqian",
-   "class": "shiqian",
-   "side": "player",
-   "x": 1,
-   "y": 25,
-   "level": 30,
-   "facing": 3,
-   "hidden": true
-  },
-  {
-   "id": "lehe",
-   "class": "lehe",
-   "side": "ally",
-   "x": 3,
-   "y": 25,
-   "level": 30,
-   "facing": 1,
-   "ai": 8,
-   "hidden": true,
-   "name": "乐和（李荣）"
-  },
-  {
-   "id": "songjiang",
-   "class": "sj-fugitive",
-   "side": "player",
-   "x": 18,
-   "y": 6,
-   "level": 30,
    "facing": 2,
-   "hidden": true
+   "ai": 8,
+   "name": "晁盖"
   },
   {
    "id": "wuyong",
    "class": 10,
    "side": "ally",
-   "x": 17,
-   "y": 5,
+   "x": 8,
+   "y": 8,
    "level": 30,
    "facing": 2,
    "ai": 8,
-   "hidden": true,
    "name": "吴用"
+  },
+  {
+   "id": "songjiang",
+   "class": "sj-fugitive",
+   "side": "player",
+   "x": 10,
+   "y": 8,
+   "level": 30,
+   "facing": 2
   },
   {
    "id": "hero",
    "class": 0,
    "side": "player",
-   "x": 19,
-   "y": 7,
+   "x": 11,
+   "y": 9,
    "level": 30,
-   "facing": 2,
-   "hidden": true
+   "facing": 1
   },
   {
    "id": "daizong",
    "class": "daizong",
    "side": "ally",
-   "x": 20,
-   "y": 8,
+   "x": 7,
+   "y": 10,
    "level": 30,
-   "facing": 1,
-   "ai": 8,
-   "hidden": true
+   "facing": 3,
+   "ai": 8
+  },
+  {
+   "id": "xuning",
+   "class": "xuning",
+   "side": "player",
+   "x": 9,
+   "y": 10,
+   "level": 30,
+   "facing": 0,
+   "name": "金枪手徐宁"
+  },
+  {
+   "id": "tanglong",
+   "class": "tanglong",
+   "side": "player",
+   "x": 8,
+   "y": 11,
+   "level": 30,
+   "facing": 0
+  },
+  {
+   "id": "shiqian",
+   "class": "shiqian",
+   "side": "player",
+   "x": 10,
+   "y": 11,
+   "level": 30,
+   "facing": 0
+  },
+  {
+   "id": "lehe",
+   "class": "lehe",
+   "side": "ally",
+   "x": 7,
+   "y": 11,
+   "level": 30,
+   "facing": 3,
+   "ai": 8
   }
  ],
  "script": [
@@ -128,184 +108,11 @@
    "do": [
     [
      "title",
-     "东京 · 金枪班徐宁家"
-    ],
-    [
-     "narrate",
-     "徐宁黄昏随驾回来，丫鬟迎着说了失盗的事。徐宁叫苦不迭，跌足道……"
-    ],
-    [
-     "say",
-     "xuning",
-     "别的都不打紧，这副雁翎甲乃是祖宗留下四代之宝！花儿王太尉曾还我三万贯钱，我不曾卖与他，恐怕久后军前阵后要用。"
-    ],
-    [
-     "say",
-     "niangzi",
-     "官人且慢慢地访，不要打草惊蛇。"
-    ],
-    [
-     "narrate",
-     "次日早饭后，只听得门首有人来，自说姓汤，前来拜望。"
-    ],
-    [
-     "appear",
-     "tanglong"
-    ],
-    [
-     "move",
-     "tanglong",
-     6,
-     11
-    ],
-    [
-     "face",
-     "xuning",
-     "tanglong"
-    ],
-    [
-     "say",
-     "tanglong",
-     "哥哥！兄弟自从先父亡后，时乖运蹇，一向流落江湖。今从山东径来京师探望哥哥。这两锭蒜条金，是先父临终留下，教寄与哥哥做遗念。"
-    ],
-    [
-     "say",
-     "xuning",
-     "多感兄弟。只是我昨夜失了一件东西，正没理会处。"
-    ],
-    [
-     "say",
-     "tanglong",
-     "（佯惊）哥哥失了甚么？……兄弟夜来离城四十里，在一个村店里，见个鲜眼黑瘦汉子，担儿上挑着一个红羊皮匣子，上面白线刺着绿云头如意。"
-    ],
-    [
-     "say",
-     "xuning",
-     "正是我的！兄弟，你与我去赶上这厮！"
-    ],
-    [
-     "title",
-     "东京往山东路上"
-    ],
-    [
-     "leave",
-     "niangzi"
-    ],
-    [
-     "leave",
-     "yahuan"
-    ],
-    [
-     "narrate",
-     "两个出了东郭门，拽开脚步，迤逦赶来。但见酒店、饭店、客店门上有个白粉圈儿，汤隆便道：「这里有些蹊跷，问一声。」店家都说：「昨晚有个鲜眼黑瘦汉子，挑个红羊皮匣子，在此歇来。」"
-    ],
-    [
-     "narrate",
-     "赶到傍晚，望见一座古庙，庙前树下，时迁放着担儿在那里坐地。"
-    ],
-    [
-     "appear",
-     "shiqian"
-    ],
-    [
-     "move",
-     "xuning",
-     3,
-     25
-    ],
-    [
-     "move",
-     "tanglong",
-     2,
-     26
-    ],
-    [
-     "say",
-     "xuning",
-     "（揪住）你这厮好大胆！如何盗了我这副甲来？"
-    ],
-    [
-     "say",
-     "shiqian",
-     "住！住！不要叫！小人姓张，排行第一，泰安州人氏。是本州有名的郭大官人，出一万贯钱央小人和李三两个来偷甲。小人闪肭了腿，走不得，先教李三拿了甲去，只剩得这个空匣子。"
-    ],
-    [
-     "say",
-     "tanglong",
-     "哥哥，不怕他飞上天去。且押着这厮，去讨了甲来。"
-    ],
-    [
-     "narrate",
-     "三个又行了几程，路上撞见一辆空车子，车上坐着个客人。"
-    ],
-    [
-     "appear",
-     "lehe"
-    ],
-    [
-     "say",
-     "tanglong",
-     "李荣哥，你一向在那里？去年在泰安州烧香，结识的兄弟。"
-    ],
-    [
-     "say",
-     "lehe",
-     "（假做李荣）我正要回泰安州去。那郭大官人，我也认得的。三位上车同行罢，省些脚力。"
-    ],
-    [
-     "narrate",
-     "看看近梁山泊不远了，李荣叫车客把葫芦去沽些酒来，车客假做手脱，把葫芦酒都倾翻了；李荣喝骂了一回，另取一壶劝徐宁吃。徐宁吃了，口角流涎，扑地倒在车上。"
-    ],
-    [
-     "say",
-     "lehe",
-     "（掀了帽子）徐教师，得罪了。小弟乃是梁山泊铁叫子乐和。"
-    ],
-    [
-     "narrate",
-     "三人把徐宁扶上车子，赶到旱地忽律朱贵酒店里，取船渡过金沙滩。宋江与众头领早在山下迎接。"
-    ],
-    [
-     "title",
      "梁山泊 · 聚义厅"
     ],
     [
-     "leave",
-     "lehe"
-    ],
-    [
-     "appear",
-     "songjiang"
-    ],
-    [
-     "appear",
-     "wuyong"
-    ],
-    [
-     "appear",
-     "hero"
-    ],
-    [
-     "appear",
-     "daizong"
-    ],
-    [
-     "move",
-     "xuning",
-     16,
-     9
-    ],
-    [
-     "move",
-     "tanglong",
-     15,
-     10
-    ],
-    [
-     "move",
-     "shiqian",
-     17,
-     10
+     "narrate",
+     "宋江与众头领早在山下迎接，把徐宁扶上聚义厅来，用解药救醒。"
     ],
     [
      "face",
@@ -334,8 +141,8 @@
     ],
     [
      "face",
-     "songjiang",
-     "xuning"
+     "xuning",
+     "songjiang"
     ],
     [
      "say",
@@ -360,6 +167,11 @@
      "say",
      "hero",
      "徐教师来了，连环马就好破了！"
+    ],
+    [
+     "face",
+     "xuning",
+     "shiqian"
     ],
     [
      "say",

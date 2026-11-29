@@ -1,0 +1,250 @@
+{
+ "id": "zhuigan",
+ "title": "古庙前赶上时迁",
+ "dynamicLevels": true,
+ "rewards": {
+  "gold": 0
+ },
+ "map": {
+  "custom": "shandong-lu"
+ },
+ "tint": "dusk",
+ "bgm": [
+  "story",
+  "inn",
+  "intrigue"
+ ],
+ "units": [
+  {
+   "id": "xuning",
+   "class": "xuning",
+   "side": "player",
+   "x": 29,
+   "y": 11,
+   "level": 30,
+   "facing": 1,
+   "hidden": true,
+   "name": "金枪手徐宁"
+  },
+  {
+   "id": "tanglong",
+   "class": "tanglong",
+   "side": "player",
+   "x": 29,
+   "y": 12,
+   "level": 30,
+   "facing": 1,
+   "hidden": true
+  },
+  {
+   "id": "dianjia",
+   "class": 35,
+   "side": "ally",
+   "x": 18,
+   "y": 12,
+   "level": 30,
+   "facing": 3,
+   "ai": 8,
+   "name": "店小二"
+  },
+  {
+   "id": "shiqian",
+   "class": "shiqian",
+   "side": "player",
+   "x": 4,
+   "y": 9,
+   "level": 30,
+   "facing": 3
+  },
+  {
+   "id": "lehe",
+   "class": "lehe",
+   "side": "ally",
+   "x": 17,
+   "y": 20,
+   "level": 30,
+   "facing": 0,
+   "ai": 8,
+   "hidden": true,
+   "name": "乐和（李荣）"
+  }
+ ],
+ "script": [
+  {
+   "on": "start",
+   "do": [
+    [
+     "title",
+     "东京往山东路上"
+    ],
+    [
+     "appear",
+     "xuning"
+    ],
+    [
+     "appear",
+     "tanglong"
+    ],
+    [
+     "move",
+     "xuning",
+     20,
+     11
+    ],
+    [
+     "move",
+     "tanglong",
+     20,
+     12
+    ],
+    [
+     "say",
+     "tanglong",
+     "哥哥你看，这店门上有个白粉圈儿。这里有些蹊跷，问一声。"
+    ],
+    [
+     "face",
+     "dianjia",
+     "xuning"
+    ],
+    [
+     "say",
+     "dianjia",
+     "昨晚有个鲜眼黑瘦汉子，挑个红羊皮匣子，在小店里歇来，一早往东去了。"
+    ],
+    [
+     "say",
+     "xuning",
+     "兄弟，赶上去！"
+    ],
+    [
+     "narrate",
+     "一路但见酒店、饭店、客店门上有个白粉圈儿，店家都说见那汉子挑着皮匣子过去。两个赶到傍晚，望见一座古庙，庙前树下，一个人放着担儿在那里坐地。"
+    ],
+    [
+     "move",
+     "xuning",
+     5,
+     10
+    ],
+    [
+     "move",
+     "tanglong",
+     6,
+     9
+    ],
+    [
+     "face",
+     "shiqian",
+     "xuning"
+    ],
+    [
+     "say",
+     "xuning",
+     "（揪住）你这厮好大胆！如何盗了我这副甲来？"
+    ],
+    [
+     "say",
+     "shiqian",
+     "住！住！不要叫！是我盗了你的甲来，你如今要怎地？"
+    ],
+    [
+     "say",
+     "xuning",
+     "畜生无礼！倒问我要怎地！"
+    ],
+    [
+     "say",
+     "shiqian",
+     "你且看匣子里有甲也无？"
+    ],
+    [
+     "narrate",
+     "汤隆打开匣子看时，却是空的。"
+    ],
+    [
+     "say",
+     "shiqian",
+     "小人姓张，排行第一，泰安州人氏。是本州有名的郭大官人，出一万贯钱央小人和李三两个来偷甲。小人闪肭了腿，走不得，先教李三拿了甲去，只剩得这个空匣子。你若要甲时，我和你去讨来还你。"
+    ],
+    [
+     "say",
+     "tanglong",
+     "哥哥，不怕他飞上天去。且押着这厮，去讨了甲来。"
+    ],
+    [
+     "narrate",
+     "三个又行了几程，路上撞见一辆空车子，车上坐着个客人。"
+    ],
+    [
+     "move",
+     "xuning",
+     15,
+     19
+    ],
+    [
+     "move",
+     "tanglong",
+     15,
+     20
+    ],
+    [
+     "move",
+     "shiqian",
+     16,
+     20
+    ],
+    [
+     "appear",
+     "lehe"
+    ],
+    [
+     "face",
+     "lehe",
+     "tanglong"
+    ],
+    [
+     "say",
+     "tanglong",
+     "李荣哥，你一向在那里？——哥哥，这是去年在泰安州烧香结识的兄弟。"
+    ],
+    [
+     "say",
+     "lehe",
+     "（假做李荣）我正要回泰安州去。那郭大官人，我也认得的。三位上车同行罢，省些脚力。"
+    ],
+    [
+     "narrate",
+     "看看近梁山泊不远了，李荣叫车客把葫芦去沽些酒来，车客假做手脱，把葫芦酒都倾翻了；李荣喝骂了一回，另取一壶劝徐宁吃。"
+    ],
+    [
+     "say",
+     "lehe",
+     "教师，路上辛苦，且吃一碗。"
+    ],
+    [
+     "narrate",
+     "徐宁吃了，口角流涎，扑地倒在车上。"
+    ],
+    [
+     "say",
+     "lehe",
+     "（掀了帽子）徐教师，得罪了。小弟乃是梁山泊铁叫子乐和。"
+    ],
+    [
+     "say",
+     "shiqian",
+     "（拍拍腿，哪里有甚么闪肭）走罢，朱贵哥哥的酒店就在前头。"
+    ],
+    [
+     "narrate",
+     "三人把徐宁扶上车子，赶到旱地忽律朱贵酒店里，取船渡过金沙滩。"
+    ],
+    [
+     "victory",
+     ""
+    ]
+   ]
+  }
+ ]
+}

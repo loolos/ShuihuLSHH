@@ -201,6 +201,10 @@ if (import.meta.main ?? process.argv[1]?.endsWith('sim-pack.ts')) {
               if (x === pt.x && y === pt.y) out.push({ x, y, facing: (f + 2) % 4, r: w.r + pad });
               return out;
             });
+            // 回合结束才过关的区域这回合走得进就直接进去（出班门：回合结束就过关，被看见也来不及了）
+            const g0 = goal;
+            const into = gt?.atTurnEnd && !phased && b.moveRange(u).green.find((c) => c.x >= g0.x1 && c.x <= g0.x2 && c.y >= g0.y1 && c.y <= g0.y2 && !b.active().some((o) => o !== u && o.x === c.x && o.y === c.y));
+            if (into) { ev.push(...b.move(u, into.x, into.y)); tryCalm(); if (b.canAct(u)) ev.push(...b.defend(u)); continue; }
             const field = b.board.distanceField([{ x: goal.x, y: goal.y }]);
             const d = (c: { x: number; y: number }) => field[c.y * b.board.width + c.x];
             const safe = b.moveRange(u).green.filter((c) => !eyes.some((e) => b.sees(e, c, e.r) || dist(e, c) <= 1));
