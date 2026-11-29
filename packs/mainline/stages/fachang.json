@@ -1420,7 +1420,7 @@
     },
     {
       "id": "x8_1",
-      "class": 42,
+      "class": "xianwei-chief",
       "side": "enemy",
       "x": 44,
       "y": 40,
@@ -1432,7 +1432,7 @@
     },
     {
       "id": "x8_1b",
-      "class": 42,
+      "class": "xianwei-chief",
       "side": "enemy",
       "x": 44,
       "y": 39,

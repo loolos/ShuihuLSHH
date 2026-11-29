@@ -96,6 +96,10 @@ export interface ClassDef {
   skills: SkillDef[];
   /** 连环马【新】（呼延灼挂帅，负责人 2026-11-28）：4 格内有同阵营的连环马就加防御、减受伤（Battle.refreshChains） */
   chain?: boolean;
+  /** 套敌兵模板【新】（扩展包职业，负责人 2026-11-29）：按模板算属性（不看自己的 base）。'officer' = 小头目（和都頭同一档，弓手头目）；'chief' = 大头目（官兵 / 绿林 / 骑兵大头目）。生命倍率、装备档、必杀固定、16 级起移动力至少 6 */
+  tier?: 'officer' | 'chief';
+  /** 套模板时的职业偏移（同 growth.ts CLASS_TWEAKS） */
+  tweak?: { pct?: Partial<Record<'hp' | 'mp' | 'attack' | 'defense' | 'hit' | 'agility' | 'crit', number>>; add?: Partial<Record<'hp' | 'mp' | 'attack' | 'defense' | 'hit' | 'agility' | 'crit', number>> };
 }
 
 export interface GameData {

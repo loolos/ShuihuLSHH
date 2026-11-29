@@ -538,7 +538,7 @@
     },
     {
       "id": "dujian",
-      "class": 42,
+      "class": "xianwei-chief",
       "side": "enemy",
       "x": 31,
       "y": 17,
@@ -546,7 +546,7 @@
       "level": 34,
       "ai": 8,
       "name": "江州兵马都监",
-      "hpMultiplier": 4,
+      "hpMultiplier": 2.6,
       "levelOffset": 2
     },
     {

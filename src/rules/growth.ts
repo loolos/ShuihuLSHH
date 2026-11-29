@@ -25,14 +25,19 @@ export const OFFICER: Record<StatKey, number> = { hp: 95, mp: 80, attack: 66, de
 /** 模板兵的装备不加属性，改为每档固定加成（各关原版配装的平均值），不随等级成长 */
 export const GRUNT_GEAR: Partial<Record<StatKey, number>> = { hp: 3, mp: 5, attack: 15, defense: 13, agility: 5 };
 export const OFFICER_GEAR: Partial<Record<StatKey, number>> = { hp: 3, mp: 8, attack: 6, defense: 16, agility: 8 };
+/**
+ * 大头目模板【新】（负责人 2026-11-29）：比小头目再硬一档，只给扩展包职业用（ClassDef.tier 'chief'：官兵、绿林、骑兵三种大头目）。
+ * 我方约 5–6 下打倒一个（小头目约 3 下）；装备加成同小头目档。
+ */
+export const CHIEF: Record<StatKey, number> = { hp: 150, mp: 110, attack: 72, defense: 32, hit: 75, agility: 32, crit: 15 };
 
 /** 职业号：士兵、囉嘍、莊客、漁人、官吏、家人、弓箭手、徒弟 */
 export const GRUNT_CLASSES = new Set([19, 20, 21, 22, 23, 32, 33, 34, 36, 37, 40, 41, 44, 45, 67]);
 /** 职业号：都頭、教頭、縣尉、騎兵、頭領、刺客 */
 export const OFFICER_CLASSES = new Set([38, 39, 42, 43, 65, 66]);
 
-export type Tier = 'grunt' | 'officer' | null;
-export const tierOf = (cls: ClassDef): Tier => (GRUNT_CLASSES.has(cls.id) ? 'grunt' : OFFICER_CLASSES.has(cls.id) ? 'officer' : null);
+export type Tier = 'grunt' | 'officer' | 'chief' | null;
+export const tierOf = (cls: ClassDef): Tier => cls.tier ?? (GRUNT_CLASSES.has(cls.id) ? 'grunt' : OFFICER_CLASSES.has(cls.id) ? 'officer' : null);
 
 /** 个别职业的初始值调整（职业号 → 属性），覆盖职业表原值 */
 export const CLASS_OVERRIDES: Record<number, Partial<Record<StatKey, number>>> = {
@@ -76,8 +81,8 @@ export const CLASS_TWEAKS: Record<number, Tweak> = {
 /** 初始值：模板兵用模板，其余（好汉、有名有姓的敌人、平民）用原版职业表（个别有调整） */
 export function baseStat(cls: ClassDef, k: StatKey): number {
   const t = tierOf(cls);
-  const v = t === 'grunt' ? GRUNT[k] : t === 'officer' ? OFFICER[k] : (CLASS_OVERRIDES[cls.id]?.[k] ?? cls[k].base);
-  const tw = CLASS_TWEAKS[cls.id];
+  const v = t === 'grunt' ? GRUNT[k] : t === 'officer' ? OFFICER[k] : t === 'chief' ? CHIEF[k] : (CLASS_OVERRIDES[cls.id]?.[k] ?? cls[k].base);
+  const tw = cls.tier ? cls.tweak : CLASS_TWEAKS[cls.id];
   return tw ? Math.max(0, Math.round(v * (1 + (tw.pct?.[k] ?? 0) / 100) + (tw.add?.[k] ?? 0))) : v;
 }
 
@@ -96,14 +101,18 @@ export function perLevel(cls: ClassDef, k: StatKey): number {
 export const OFFICER_HP_RAMP_FROM = 10;
 export const OFFICER_HP_RAMP = 0.01;
 export const officerHpFactor = (level: number) => 1 + OFFICER_HP_RAMP * Math.max(0, level - OFFICER_HP_RAMP_FROM);
+/** 大头目生命倍率：同样 10 级起，每级多 1.5%：30 级 ×1.3、50 级 ×1.6 */
+export const CHIEF_HP_RAMP = 0.015;
+export const chiefHpFactor = (level: number) => 1 + CHIEF_HP_RAMP * Math.max(0, level - OFFICER_HP_RAMP_FROM);
 
 /** 属性(L) = floor(初始值 + L × (固定点数 + 初始值 × 百分比))；小头目生命再乘 officerHpFactor */
 export function statAt(cls: ClassDef, k: StatKey, level: number): number {
   const v = baseStat(cls, k) + level * perLevel(cls, k);
-  return Math.floor(k === 'hp' && tierOf(cls) === 'officer' ? v * officerHpFactor(level) : v);
+  const t = k === 'hp' ? tierOf(cls) : null;
+  return Math.floor(t === 'officer' ? v * officerHpFactor(level) : t === 'chief' ? v * chiefHpFactor(level) : v);
 }
 
 export function tierGear(cls: ClassDef): Partial<Record<StatKey, number>> | null {
   const t = tierOf(cls);
-  return t === 'grunt' ? GRUNT_GEAR : t === 'officer' ? OFFICER_GEAR : null;
+  return t === 'grunt' ? GRUNT_GEAR : t === 'officer' || t === 'chief' ? OFFICER_GEAR : null;
 }

@@ -1,0 +1,294 @@
+{
+ "name": "弓手头目",
+ "_说明": "头目档的弓手军官（与都头同一级）：赭红抹额、褐色皮甲（甲片横纹、铜边）、披膊，墨绿战袍，背后箭壶，左手长弓。动作借 Mixamo 长弓包（BOW_，见 README）",
+ "body": "male",
+ "height": 1.8,
+ "outfit": [
+  "outfits/male-base.json",
+  "outfits/weapon-bow-mixamo.json"
+ ],
+ "remove": [
+  "发髻",
+  "中衣"
+ ],
+ "extraAnims": [
+  "mixamo/mixamo-longbow.glb"
+ ],
+ "colors": {
+  "skin": [
+   200,
+   156,
+   108
+  ],
+  "头巾": [
+   150,
+   50,
+   36
+  ],
+  "短褂": {
+   "color": [
+    52,
+    82,
+    64
+   ],
+   "colors": [
+    [
+     30,
+     50,
+     38
+    ],
+    [
+     30,
+     50,
+     38
+    ],
+    [
+     30,
+     50,
+     38
+    ]
+   ]
+  },
+  "腰带": [
+   120,
+   80,
+   44
+  ],
+  "腰带结": [
+   120,
+   80,
+   44
+  ],
+  "腰带垂": [
+   52,
+   82,
+   64
+  ],
+  "宽裤": [
+   96,
+   84,
+   70
+  ],
+  "裹腿": {
+   "color": [
+    60,
+    50,
+    42
+   ],
+   "colors": [
+    [
+     40,
+     32,
+     28
+    ]
+   ]
+  },
+  "鞋": [
+   30,
+   26,
+   24
+  ]
+ },
+ "add": {
+  "layers": [
+   {
+    "name": "皮甲",
+    "bones": [
+     "spine_0[123]",
+     "pelvis"
+    ],
+    "when": "0.98 < z < 1.40 and ax < 0.25",
+    "offset": 0.05,
+    "thickness": 0.012,
+    "color": [
+     132,
+     88,
+     52
+    ],
+    "colors": [
+     {
+      "when": "z < 1.0 or z > 1.385",
+      "color": [
+       190,
+       140,
+       70
+      ]
+     },
+     {
+      "when": "int(z * 40) % 2 == 0",
+      "color": [
+       96,
+       62,
+       38
+      ]
+     }
+    ]
+   },
+   {
+    "name": "披膊",
+    "bones": [
+     "clavicle_.*",
+     "upperarm_.*"
+    ],
+    "when": "z > 1.30 and 0.13 < ax < 0.32",
+    "offset": 0.055,
+    "thickness": 0.01,
+    "color": [
+     132,
+     88,
+     52
+    ],
+    "colors": [
+     {
+      "when": "int(ax * 40) % 2 == 0",
+      "color": [
+       96,
+       62,
+       38
+      ]
+     }
+    ]
+   }
+  ],
+  "props": [
+   {
+    "name": "抹额结",
+    "bone": "Head",
+    "shape": "sphere",
+    "radius": 0.03,
+    "at": [
+     0,
+     0.11,
+     1.72
+    ],
+    "scale": [
+     1,
+     0.6,
+     1.6
+    ],
+    "color": [
+     150,
+     50,
+     36
+    ]
+   },
+   {
+    "name": "箭壶",
+    "bone": "spine_03",
+    "shape": "cylinder",
+    "radius": 0.055,
+    "depth": 0.46,
+    "at": [
+     0.08,
+     0.2,
+     1.28
+    ],
+    "rot": [
+     0,
+     -20,
+     0
+    ],
+    "color": [
+     110,
+     70,
+     40
+    ]
+   },
+   {
+    "name": "箭壶口",
+    "bone": "spine_03",
+    "shape": "cylinder",
+    "radius": 0.06,
+    "depth": 0.04,
+    "at": [
+     0.155,
+     0.2,
+     1.49
+    ],
+    "rot": [
+     0,
+     -20,
+     0
+    ],
+    "color": [
+     190,
+     140,
+     70
+    ]
+   },
+   {
+    "name": "箭羽",
+    "bone": "spine_03",
+    "shape": "sphere",
+    "radius": 0.05,
+    "at": [
+     0.18,
+     0.2,
+     1.56
+    ],
+    "scale": [
+     1,
+     1,
+     1.4
+    ],
+    "color": [
+     220,
+     216,
+     200
+    ]
+   },
+   {
+    "name": "护腕",
+    "bone": "lowerarm_l",
+    "shape": "cylinder",
+    "radius": 0.045,
+    "depth": 0.12,
+    "at": [
+     0.62,
+     -0.02,
+     1.43
+    ],
+    "rot": [
+     0,
+     90,
+     0
+    ],
+    "color": [
+     96,
+     62,
+     38
+    ]
+   }
+  ]
+ },
+ "out": "packs/mainline/sprites/gongshou",
+ "frames": 8,
+ "actions": {
+  "idle": "BOW_standing_idle_01",
+  "walk": "BOW_standing_walk_forward",
+  "hit": "BOW_standing_react_small_from_front",
+  "defend": "BOW_standing_block",
+  "draw": {
+   "from": "BOW_standing_draw_arrow",
+   "ms": 80
+  },
+  "recoil": {
+   "from": "BOW_standing_aim_recoil",
+   "ms": 80
+  }
+ },
+ "concat": {
+  "shoot": {
+   "of": [
+    "draw",
+    "recoil"
+   ]
+  }
+ },
+ "render": {
+  "toonRange": [
+   0.75,
+   1.15
+  ]
+ }
+}
