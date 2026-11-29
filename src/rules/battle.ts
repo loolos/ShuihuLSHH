@@ -99,7 +99,7 @@ export type BattleEvent =
   /** 剧本临时摆路障（指令 129，盘陀路）：这些格子被路障堵住，画面上摆 tile 号地上物【新】 */
   | { type: 'seal'; cells: { x: number; y: number }[]; tile?: number }
   | { type: 'flourish'; uid: number; facing: number }
-  | { type: 'shot'; uid: number; x: number; y: number; facing: number; target?: number; text: string }
+  | { type: 'shot'; uid: number; x: number; y: number; facing: number; target?: number; text: string; /** 火炮（剧情炮击，不结算伤害） */ cannon?: boolean }
   | { type: 'act'; uid: number; action: 'attack' | 'hurt' | 'defend'; facing: number }
   | { type: 'tint'; tint: string }
   /** 火势蔓延【新】：现在正在烧的全部格子（画面照这份同步） */
@@ -3691,7 +3691,7 @@ export class Battle {
           const x = t?.x ?? op.args?.x ?? -1, y = t?.y ?? op.args?.y ?? -1;
           if (!this.board.inBounds(x, y)) break;
           sel.facing = facingTowards(sel, { x, y }, sel.facing);
-          this.emit({ type: 'shot', uid: sel.uid, x, y, facing: sel.facing, target: t?.uid, text: op.text ?? '' });
+          this.emit({ type: 'shot', uid: sel.uid, x, y, facing: sel.facing, target: t?.uid, text: op.text ?? '', ...(op.args?.cannon ? { cannon: true } : {}) });
           break;
         }
         // 110 换天色（text = night / dusk / snow，空 = 恢复白天）

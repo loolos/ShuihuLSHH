@@ -736,7 +736,9 @@ function compileBlock(b: PackBlockJson, index: number, r: Refs): PasBlock {
         select(a[0]);
         const target = typeof a[1] === 'string';
         if (!target && (!Number.isInteger(a[1]) || !Number.isInteger(a[2]) || Number(a[1]) < 0 || Number(a[2]) < 0)) fail(`第 ${index} 个区块：shoot 目标坐标必须是非负整数`);
-        ops.push({ op: 117, flag: null, value: 0, text: String(a[target ? 2 : 3] ?? ''), args: target ? { toward: r.unitRef(a[1]).act.group } : { x: Number(a[1]), y: Number(a[2]) } });
+        // 最后一项可以是选项 { cannon: true }：放火炮（轰天雷开场三炮）
+        const opts = a[target ? 3 : 4] as { cannon?: boolean } | undefined;
+        ops.push({ op: 117, flag: null, value: 0, text: String(a[target ? 2 : 3] ?? ''), args: { ...(target ? { toward: r.unitRef(a[1]).act.group } : { x: Number(a[1]), y: Number(a[2]) }), ...(opts?.cannon ? { cannon: true } : {}) } });
         break;
       }
       case 'act': {

@@ -42,6 +42,16 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第三十五
     expect(b.objectiveZones().filter((z) => z.label === '炮位').length).toBe(3);
   });
 
+  it('开场凌振和两个炮手各放一炮（剧情炮击，不伤人），凌振身边 2 个头目、2 个骑兵', () => {
+    const { b, ev, get } = open('honglei');
+    const shots = ev.filter((e) => e.type === 'shot' && e.cannon);
+    expect(shots.map((e) => e.type === 'shot' && e.uid)).toEqual([get('pA').uid, get('pB').uid, get('lingzhen').uid]);
+    expect(b.units.filter((u) => u.side !== 'enemy' && u.present).every((u) => u.hp === u.stats.maxHp)).toBe(true);
+    const lz = get('lingzhen');
+    const guards = b.units.filter((u) => u.side === 'enemy' && u.present && u !== lz && Math.abs(u.x - lz.x) + Math.abs(u.y - lz.y) <= 2);
+    expect(guards.length).toBe(4);
+  });
+
   it('陆路友军好汉每回合从沙堤南头来一个（第 2 回合燕顺，第 3 回合王英）', () => {
     const { b, get } = open('honglei');
     expect(get('lh-yanshun').present).toBe(false);

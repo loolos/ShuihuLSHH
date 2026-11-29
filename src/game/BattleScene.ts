@@ -2242,7 +2242,8 @@ export class BattleScene extends Phaser.Scene {
         const u = b.unit(e.uid)!;
         const v = this.vs(u);
         v.facing = e.facing;
-        const skill = attackSkill(u, this.assets.data);
+        // 剧情炮击：用这人会的火炮技能的动作和声音（没有就退回普通攻击）
+        const skill = (e.cannon && learnedSkills(u, this.assets.data).find((k) => k.cannon)) || attackSkill(u, this.assets.data);
         await ensureSkill(this.assets, v.cls, skill);
         await this.focusOn(u, 250);
         const action = ACTION.firstSkill + skill.group;
@@ -2254,9 +2255,15 @@ export class BattleScene extends Phaser.Scene {
         const from = cellToWorld(v.x, v.y), to = cellToWorld(e.x, e.y);
         // 简洁箭影，箭头、箭杆、尾羽沿真实起点到落点飞行；高层绘制避免被屋檐遮掉。
         const arrow = this.add.graphics().setDepth(100000);
-        arrow.lineStyle(2, 0xe8d4a0).lineBetween(-24, 0, 7, 0);
-        arrow.fillStyle(0xd9e2eb).fillTriangle(11, 0, 3, -4, 3, 4);
-        arrow.lineStyle(2, 0xf2eee0).lineBetween(-23, -4, -17, 0).lineBetween(-23, 4, -17, 0);
+        if (e.cannon) {
+          // 炮弹：黑铁弹拖一道火尾
+          arrow.fillStyle(0xff8a2a, 0.8).fillCircle(-9, 0, 6).fillStyle(0xffd27a, 0.7).fillCircle(-4, 0, 5);
+          arrow.fillStyle(0x2a2420).fillCircle(0, 0, 6);
+        } else {
+          arrow.lineStyle(2, 0xe8d4a0).lineBetween(-24, 0, 7, 0);
+          arrow.fillStyle(0xd9e2eb).fillTriangle(11, 0, 3, -4, 3, 4);
+          arrow.lineStyle(2, 0xf2eee0).lineBetween(-23, -4, -17, 0).lineBetween(-23, 4, -17, 0);
+        }
         arrow.setPosition(from.x, from.y - 40).setRotation(Math.atan2(to.y - from.y, to.x - from.x));
         try {
           // 镜头随箭向目标移动，手机也能看到落点。
@@ -2265,7 +2272,12 @@ export class BattleScene extends Phaser.Scene {
             this.tweens.add({ targets: arrow, x: to.x, y: to.y - 40, duration: 500, onComplete: () => resolve() });
           });
           await flight;
-          sound.hurt(false);
+          if (e.cannon) {
+            // 落点炸开：火光爆炸 + 一圈火苗（只是演出，不伤人）
+            void this.hitEffect({ x: e.x, y: e.y }, HIT_FX.fire!, true);
+            this.flames(to.x, to.y - 20, depthOf(e.x, e.y, 11), 16, true);
+            this.cameras.main.shake(250, 0.006);
+          } else sound.hurt(false);
           this.float(e.x, e.y, e.text, '#ffe6a3');
           const spark = this.add.graphics().setPosition(to.x, to.y - 40).setDepth(100001);
           spark.lineStyle(2, 0xffe6a3);
