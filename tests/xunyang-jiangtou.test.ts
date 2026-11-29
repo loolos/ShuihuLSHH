@@ -282,18 +282,28 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第二十二
     for (const c of [row5, row6]) expect(b.units.some((u) => u.present && u.x === c.x && u.y === c.y && u.side === 'enemy')).toBe(true);
   });
 
-  it('法场抢囚车：每回合开始在囚车后方 6 格补 2 个官兵（负责人 2026-11-28）', () => {
+  it('法场抢囚车：每回合开始在囚车后方约 5 格补 2 个官兵（负责人 2026-11-28）', () => {
     const { b, get, s } = open('fachang');
     const sj = get('songjiang');
     (b as unknown as { cartAt: number }).cartAt = 10;
     Object.assign(sj, b.cart!.route[10]);
-    const back = b.cart!.route[4];
+    const back = b.cart!.route[5];
     const rb = s.units.flatMap((u, i) => (/^rb\d_\d$/.test(u.id) ? [b.units[i]] : []));
     expect(rb.filter((u) => u.present)).toHaveLength(0);
     (b as unknown as { runTurnTriggers: (n: number) => void }).runTurnTriggers(3);
     const up = rb.filter((u) => u.present);
     expect(up).toHaveLength(2);
     for (const u of up) expect(Math.abs(u.x - back.x) + Math.abs(u.y - back.y)).toBeLessThanOrEqual(2);
+  });
+
+  it('法场：囚车还在起点时，车后补的兵往法场北边让开，离车 4 格以上（负责人 2026-11-28）', () => {
+    const { b, s } = open('fachang');
+    const cart = b.cart!.route[0];
+    const rb = s.units.flatMap((u, i) => (/^rb\d_\d$/.test(u.id) ? [b.units[i]] : []));
+    (b as unknown as { runTurnTriggers: (n: number) => void }).runTurnTriggers(2);
+    const up = rb.filter((u) => u.present);
+    expect(up).toHaveLength(2);
+    for (const u of up) expect(Math.abs(u.x - cart.x) + Math.abs(u.y - cart.y)).toBeGreaterThanOrEqual(4);
   });
 
   it('法场：乔装的好汉和登场位置都不站在囚车要走的路上（负责人 2026-11-28）', () => {
