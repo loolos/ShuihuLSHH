@@ -79,6 +79,23 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第三十七
     expect(Math.max(...[...horses].map((uid) => b.units.find((u) => u.uid === uid)!.y))).toBeGreaterThanOrEqual(20);
   });
 
+  it('第一队倒下一半，接下来的敌方回合第二队就冲；没到一半就等第 3 回合', () => {
+    {
+      const { b, get } = open('polianma');
+      const y0 = get('mb0').y;
+      for (let i = 0; i < 6; i++) { kill(b, get(`ma${i}`)); after(b); }
+      b.endPlayerPhase();
+      expect(get('mb0').y).toBeGreaterThan(y0 + 5);
+    }
+    {
+      const { b, get } = open('polianma');
+      const y0 = get('mb0').y;
+      for (let i = 0; i < 5; i++) { kill(b, get(`ma${i}`)); after(b); }
+      b.endPlayerPhase();
+      expect(get('mb0').y).toBe(y0);
+    }
+  });
+
   it('打倒 20 匹连环马、擒了韩滔就赢，韩滔入伙', () => {
     const { b, get } = open('polianma');
     for (let i = 0; i < 10; i++) { kill(b, get(`ma${i}`)); after(b); }

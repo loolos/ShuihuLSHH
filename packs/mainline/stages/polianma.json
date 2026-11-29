@@ -500,7 +500,7 @@
    "level": 30,
    "facing": 2,
    "ai": 8,
-   "levelOffset": -1,
+   "levelOffset": 1,
    "name": "官兵"
   },
   {
@@ -512,7 +512,7 @@
    "level": 30,
    "facing": 2,
    "ai": 8,
-   "levelOffset": -1,
+   "levelOffset": 1,
    "name": "官兵"
   },
   {
@@ -524,7 +524,7 @@
    "level": 30,
    "facing": 2,
    "ai": 8,
-   "levelOffset": -1,
+   "levelOffset": 1,
    "name": "都头"
   },
   {
@@ -536,7 +536,7 @@
    "level": 30,
    "facing": 2,
    "ai": 8,
-   "levelOffset": -1,
+   "levelOffset": 1,
    "name": "官兵"
   },
   {
@@ -548,7 +548,7 @@
    "level": 30,
    "facing": 2,
    "ai": 8,
-   "levelOffset": -1,
+   "levelOffset": 1,
    "name": "弓手"
   },
   {
@@ -560,11 +560,35 @@
    "level": 30,
    "facing": 2,
    "ai": 8,
-   "levelOffset": -1,
+   "levelOffset": 1,
    "name": "弓手"
   },
   {
    "id": "w6",
+   "class": 43,
+   "side": "enemy",
+   "x": 4,
+   "y": 5,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "levelOffset": 1,
+   "name": "马军"
+  },
+  {
+   "id": "w7",
+   "class": 43,
+   "side": "enemy",
+   "x": 7,
+   "y": 5,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "levelOffset": 1,
+   "name": "马军"
+  },
+  {
+   "id": "w8",
    "class": 32,
    "side": "enemy",
    "x": 28,
@@ -572,11 +596,11 @@
    "level": 30,
    "facing": 2,
    "ai": 8,
-   "levelOffset": -1,
+   "levelOffset": 1,
    "name": "官兵"
   },
   {
-   "id": "w7",
+   "id": "w9",
    "class": 32,
    "side": "enemy",
    "x": 29,
@@ -584,11 +608,11 @@
    "level": 30,
    "facing": 2,
    "ai": 8,
-   "levelOffset": -1,
+   "levelOffset": 1,
    "name": "官兵"
   },
   {
-   "id": "w8",
+   "id": "w10",
    "class": 38,
    "side": "enemy",
    "x": 30,
@@ -596,11 +620,11 @@
    "level": 30,
    "facing": 2,
    "ai": 8,
-   "levelOffset": -1,
+   "levelOffset": 1,
    "name": "都头"
   },
   {
-   "id": "w9",
+   "id": "w11",
    "class": 32,
    "side": "enemy",
    "x": 31,
@@ -608,11 +632,11 @@
    "level": 30,
    "facing": 2,
    "ai": 8,
-   "levelOffset": -1,
+   "levelOffset": 1,
    "name": "官兵"
   },
   {
-   "id": "w10",
+   "id": "w12",
    "class": 34,
    "side": "enemy",
    "x": 29,
@@ -620,11 +644,11 @@
    "level": 30,
    "facing": 2,
    "ai": 8,
-   "levelOffset": -1,
+   "levelOffset": 1,
    "name": "弓手"
   },
   {
-   "id": "w11",
+   "id": "w13",
    "class": 34,
    "side": "enemy",
    "x": 30,
@@ -632,8 +656,32 @@
    "level": 30,
    "facing": 2,
    "ai": 8,
-   "levelOffset": -1,
+   "levelOffset": 1,
    "name": "弓手"
+  },
+  {
+   "id": "w14",
+   "class": 43,
+   "side": "enemy",
+   "x": 28,
+   "y": 5,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "levelOffset": 1,
+   "name": "马军"
+  },
+  {
+   "id": "w15",
+   "class": 43,
+   "side": "enemy",
+   "x": 31,
+   "y": 5,
+   "level": 30,
+   "facing": 2,
+   "ai": 8,
+   "levelOffset": 1,
+   "name": "马军"
   },
   {
    "id": "z0",
@@ -1544,9 +1592,224 @@
   },
   {
    "on": {
+    "killed": "lianhuan",
+    "count": 6
+   },
+   "do": [
+    [
+     "flag",
+     "mbgo"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 1,
+    "enemyPhase": true
+   },
+   "if": "mbgo",
+   "unless": "mbdone",
+   "do": [
+    [
+     "say",
+     "huyanzhuo",
+     "（大怒）前队折了一半！后队连环马，一齐上！"
+    ],
+    [
+     "charge",
+     [
+      "mb0",
+      "mb1",
+      "mb2",
+      "mb3",
+      "mb4",
+      "mb5",
+      "mb6",
+      "mb7",
+      "mb8",
+      "mb9",
+      "mb10",
+      "mb11"
+     ],
+     {
+      "dir": 2,
+      "dist": 13,
+      "hurt": 0.6
+     }
+    ],
+    [
+     "setAi",
+     "mb0",
+     0
+    ],
+    [
+     "setAi",
+     "mb1",
+     0
+    ],
+    [
+     "setAi",
+     "mb2",
+     0
+    ],
+    [
+     "setAi",
+     "mb3",
+     0
+    ],
+    [
+     "setAi",
+     "mb4",
+     0
+    ],
+    [
+     "setAi",
+     "mb5",
+     0
+    ],
+    [
+     "setAi",
+     "mb6",
+     0
+    ],
+    [
+     "setAi",
+     "mb7",
+     0
+    ],
+    [
+     "setAi",
+     "mb8",
+     0
+    ],
+    [
+     "setAi",
+     "mb9",
+     0
+    ],
+    [
+     "setAi",
+     "mb10",
+     0
+    ],
+    [
+     "setAi",
+     "mb11",
+     0
+    ],
+    [
+     "flag",
+     "mbdone"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 2,
+    "enemyPhase": true
+   },
+   "if": "mbgo",
+   "unless": "mbdone",
+   "do": [
+    [
+     "say",
+     "huyanzhuo",
+     "（大怒）前队折了一半！后队连环马，一齐上！"
+    ],
+    [
+     "charge",
+     [
+      "mb0",
+      "mb1",
+      "mb2",
+      "mb3",
+      "mb4",
+      "mb5",
+      "mb6",
+      "mb7",
+      "mb8",
+      "mb9",
+      "mb10",
+      "mb11"
+     ],
+     {
+      "dir": 2,
+      "dist": 13,
+      "hurt": 0.6
+     }
+    ],
+    [
+     "setAi",
+     "mb0",
+     0
+    ],
+    [
+     "setAi",
+     "mb1",
+     0
+    ],
+    [
+     "setAi",
+     "mb2",
+     0
+    ],
+    [
+     "setAi",
+     "mb3",
+     0
+    ],
+    [
+     "setAi",
+     "mb4",
+     0
+    ],
+    [
+     "setAi",
+     "mb5",
+     0
+    ],
+    [
+     "setAi",
+     "mb6",
+     0
+    ],
+    [
+     "setAi",
+     "mb7",
+     0
+    ],
+    [
+     "setAi",
+     "mb8",
+     0
+    ],
+    [
+     "setAi",
+     "mb9",
+     0
+    ],
+    [
+     "setAi",
+     "mb10",
+     0
+    ],
+    [
+     "setAi",
+     "mb11",
+     0
+    ],
+    [
+     "flag",
+     "mbdone"
+    ]
+   ]
+  },
+  {
+   "on": {
     "turn": 3,
     "enemyPhase": true
    },
+   "unless": "mbdone",
    "do": [
     [
      "say",
@@ -1636,6 +1899,18 @@
      0
     ],
     [
+     "flag",
+     "mbdone"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 3,
+    "enemyPhase": true
+   },
+   "do": [
+    [
      "setAi",
      "w0",
      0
@@ -1693,6 +1968,26 @@
     [
      "setAi",
      "w11",
+     0
+    ],
+    [
+     "setAi",
+     "w12",
+     0
+    ],
+    [
+     "setAi",
+     "w13",
+     0
+    ],
+    [
+     "setAi",
+     "w14",
+     0
+    ],
+    [
+     "setAi",
+     "w15",
      0
     ]
    ]
