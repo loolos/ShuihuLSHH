@@ -4341,7 +4341,7 @@
     "stages/fachang.json",
     "stages/bailongmiao.json", "stages/wuweijun.json", "stages/jiehuang.json", "stages/banqu.json", "stages/huandaocun.json", "stages/tuanyuan.json", "stages/yiling.json", "stages/caozhuang.json", "stages/zhufu.json",
     "stages/yinmachuan.json", "stages/changjie.json", "stages/jieyi.json", "stages/shapeiruhai.json", "stages/cuipingshan.json", "stages/zhujiadian.json", "stages/lijiazhuang.json", "stages/yibing.json", "stages/tanzhuang.json", "stages/panduolu.json", "stages/yizhangqing.json", "stages/hucheng.json", "stages/shehu.json", "stages/laihu.json", "stages/qingsunli.json", "stages/jielao.json", "stages/ruzhuang.json", "stages/sanda.json", "stages/zhongli.json", "stages/liying-shangshan.json", "stages/leiheng-zhutong.json", "stages/yintianxi.json", "stages/baoxin.json", "stages/shenbing.json", "stages/jiama.json", "stages/erxianshan.json", "stages/pijian.json", "stages/jizhoufu.json", "stages/chuanfa.json", "stages/polian.json", "stages/jiuchai.json", "stages/gaotaiwei.json", "stages/guashuai.json", "stages/honglei.json", "stages/xianji.json", "stages/daojia.json", "stages/shijia.json", "stages/zhuigan.json", "stages/zhuanxuning.json",
-    "stages/polianma.json",
+    "stages/polianma.json", "stages/hantao-guixiang.json",
     "stages/cuju.json",
     "stages/juyi.json"
   ]

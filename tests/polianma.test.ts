@@ -96,7 +96,7 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第三十七
     }
   });
 
-  it('打倒 20 匹连环马、擒了韩滔、打退呼延灼才赢，韩滔入伙', () => {
+  it('打倒 20 匹连环马、擒了韩滔、打退呼延灼才赢（韩滔归降在下一关过场）', () => {
     const { b, get } = open('polianma');
     for (let i = 0; i < 10; i++) { kill(b, get(`ma${i}`)); after(b); }
     for (let i = 0; i < 10; i++) { kill(b, get(`mb${i}`)); after(b); }
@@ -110,7 +110,6 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第三十七
     after(b);
     expect(hy.present).toBe(false);
     expect(b.status).toBe('won');
-    expect(get('hantao-p').present).toBe(true);
   });
 
   it('四队伏兵头领带钩镰枪手藏在芦苇里，第 4 回合（两队连环马都冲过以后）才出场；第一波连环马的冲锋路线上没有挡路的东西', () => {
