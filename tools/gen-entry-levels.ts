@@ -7,6 +7,10 @@ import {exeTables}from'../src/rules/load.ts';
 import {estimateCampaign}from'./estimate-campaign.ts';
 import {DATA,NodeFiles}from'./sim-lib.ts';
 const rows=estimateCampaign(),levels:Record<string,Record<string,number>>={};
+// 选关时同一关出场的人等级相差不超过 JUMP_SPREAD（负责人 2026-11-29）：以中位数（偶数个取偏高的那个）+ 3 为上限（武龙这种每关都上场、
+// 比别人高六七级的往下收），低于上限 − JUMP_SPREAD 的抬上来。只改选关预设；照常打过来仍是估算等级（由开场的归队补级兜底）
+const JUMP_SPREAD=5,JUMP_TOP=3;
+for(const r of rows){if(!r.entry.size)continue;const v=[...r.entry.values()].sort((a,b)=>a-b),mid=v[Math.floor(v.length/2)],top=Math.min(v[v.length-1],mid+JUMP_TOP);for(const[id,level]of r.entry)r.entry.set(id,Math.min(top,Math.max(level,top-JUMP_SPREAD)));}
 for(const r of rows){const own:Record<string,number>={};for(const[id,level]of r.entry)own[r.map.includes('/')?(r.keys.get(id)??String(id)):String(id)]=level;levels[r.map.toLowerCase()]=own;}
 const files=new NodeFiles(DATA),stages=exeTables(files).stages;
 for(const{alt}of Object.values(ROUTES)){const a=stages.find(s=>s.index===alt),main=stages.find(s=>s.index===alt-1);if(a&&main&&levels[main.mapName.toLowerCase()])levels[a.mapName.toLowerCase()]={...levels[main.mapName.toLowerCase()]};}
