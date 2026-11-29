@@ -26,22 +26,22 @@
     14,
     4
    ],
-   "gunner": "lingzhen"
+   "gunner": "pB"
   },
   {
    "at": [
-    22,
+    26,
     4
    ],
-   "gunner": "pC"
+   "gunner": "lingzhen"
   }
  ],
  "goals": [
   {
-   "win": "打倒三处「炮位」上的炮手（凌振、两个炮手），推翻炮架"
+   "win": "打倒左边、中间两处「炮位」上的炮手，推翻炮架；把守在东北角炮位的凌振打到三成体力以下（他会逃上船，被水军活捉）"
   },
   {
-   "lose": "我方五人全部倒下；超过 15 回合"
+   "lose": "我方五人全部倒下；超过 13 回合"
   },
   {
    "hint": "炮手站在炮位上才能放炮，射程极远、一炸一大片。李俊、张横、阮小二会水：能从水里走（水里一格算两格的移动力，只走得到岸上一半远），人在水里谁也打不着（状态条套蓝框），但在水里也不能出手，要摸上岸才能打；朱仝、雷横从东边沙堤往前推"
@@ -181,7 +181,7 @@
    "id": "lingzhen",
    "class": "lingzhen",
    "side": "enemy",
-   "x": 14,
+   "x": 26,
    "y": 4,
    "level": 30,
    "facing": 2,
@@ -200,20 +200,18 @@
    "level": 30,
    "facing": 2,
    "ai": 19,
-   "levelOffset": 0,
-   "hpMultiplier": 1.5
+   "levelOffset": 0
   },
   {
-   "id": "pC",
+   "id": "pB",
    "class": "paoshou",
    "side": "enemy",
-   "x": 22,
+   "x": 14,
    "y": 4,
    "level": 30,
    "facing": 2,
    "ai": 19,
-   "levelOffset": 0,
-   "hpMultiplier": 1.5
+   "levelOffset": 0
   },
   {
    "id": "gA0",
@@ -336,46 +334,10 @@
    "levelOffset": -1
   },
   {
-   "id": "gB5",
-   "class": 34,
-   "side": "enemy",
-   "x": 14,
-   "y": 2,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "官军弓手",
-   "levelOffset": -1
-  },
-  {
    "id": "gC0",
-   "class": 32,
+   "class": 33,
    "side": "enemy",
-   "x": 21,
-   "y": 5,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "护炮官军",
-   "levelOffset": -1
-  },
-  {
-   "id": "gC1",
-   "class": 32,
-   "side": "enemy",
-   "x": 23,
-   "y": 5,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "护炮官军",
-   "levelOffset": -1
-  },
-  {
-   "id": "gC2",
-   "class": 32,
-   "side": "enemy",
-   "x": 22,
+   "x": 24,
    "y": 6,
    "level": 30,
    "facing": 2,
@@ -384,19 +346,55 @@
    "levelOffset": -1
   },
   {
-   "id": "gC3",
-   "class": 34,
+   "id": "gC1",
+   "class": 33,
    "side": "enemy",
-   "x": 21,
-   "y": 3,
+   "x": 25,
+   "y": 6,
    "level": 30,
    "facing": 2,
    "ai": 0,
-   "name": "官军弓手",
+   "name": "护炮官军",
+   "levelOffset": -1
+  },
+  {
+   "id": "gC2",
+   "class": 38,
+   "side": "enemy",
+   "x": 26,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "护炮都头",
+   "levelOffset": -1
+  },
+  {
+   "id": "gC3",
+   "class": 33,
+   "side": "enemy",
+   "x": 27,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "护炮官军",
    "levelOffset": -1
   },
   {
    "id": "gC4",
+   "class": 33,
+   "side": "enemy",
+   "x": 28,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "护炮官军",
+   "levelOffset": -1
+  },
+  {
+   "id": "gC5",
    "class": 34,
    "side": "enemy",
    "x": 24,
@@ -405,6 +403,54 @@
    "facing": 2,
    "ai": 0,
    "name": "官军弓手",
+   "levelOffset": -1
+  },
+  {
+   "id": "gC6",
+   "class": 34,
+   "side": "enemy",
+   "x": 28,
+   "y": 4,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "官军弓手",
+   "levelOffset": -1
+  },
+  {
+   "id": "gC7",
+   "class": 43,
+   "side": "enemy",
+   "x": 23,
+   "y": 5,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "护炮马军",
+   "levelOffset": -1
+  },
+  {
+   "id": "gC8",
+   "class": 43,
+   "side": "enemy",
+   "x": 29,
+   "y": 5,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "护炮马军",
+   "levelOffset": -1
+  },
+  {
+   "id": "gC9",
+   "class": 33,
+   "side": "enemy",
+   "x": 26,
+   "y": 5,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "护炮官军",
    "levelOffset": -1
   },
   {
@@ -417,7 +463,7 @@
    "facing": 2,
    "ai": 0,
    "name": "拦堤官军",
-   "levelOffset": -1
+   "levelOffset": 0
   },
   {
    "id": "gD1",
@@ -429,7 +475,7 @@
    "facing": 2,
    "ai": 0,
    "name": "拦堤官军",
-   "levelOffset": -1
+   "levelOffset": 0
   },
   {
    "id": "gD2",
@@ -441,7 +487,7 @@
    "facing": 2,
    "ai": 0,
    "name": "拦堤官军",
-   "levelOffset": -1
+   "levelOffset": 0
   },
   {
    "id": "gD3",
@@ -453,7 +499,7 @@
    "facing": 2,
    "ai": 0,
    "name": "拦堤官军",
-   "levelOffset": -1
+   "levelOffset": 0
   },
   {
    "id": "gD4",
@@ -465,7 +511,7 @@
    "facing": 2,
    "ai": 0,
    "name": "官军弓手",
-   "levelOffset": -1
+   "levelOffset": 0
   },
   {
    "id": "gD5",
@@ -477,19 +523,19 @@
    "facing": 2,
    "ai": 0,
    "name": "官军弓手",
-   "levelOffset": -1
+   "levelOffset": 0
   },
   {
    "id": "rA0",
    "class": 43,
    "side": "enemy",
-   "x": 25,
-   "y": 6,
+   "x": 24,
+   "y": 8,
    "level": 30,
    "facing": 2,
    "ai": 0,
    "name": "呼延灼马步军",
-   "levelOffset": -1,
+   "levelOffset": 0,
    "hidden": true
   },
   {
@@ -497,77 +543,77 @@
    "class": 43,
    "side": "enemy",
    "x": 29,
-   "y": 6,
+   "y": 8,
    "level": 30,
    "facing": 2,
    "ai": 0,
    "name": "呼延灼马步军",
-   "levelOffset": -1,
+   "levelOffset": 0,
    "hidden": true
   },
   {
    "id": "rA2",
    "class": 33,
    "side": "enemy",
-   "x": 26,
-   "y": 6,
+   "x": 25,
+   "y": 8,
    "level": 30,
    "facing": 2,
    "ai": 0,
    "name": "呼延灼马步军",
-   "levelOffset": -1,
+   "levelOffset": 0,
    "hidden": true
   },
   {
    "id": "rA3",
    "class": 33,
    "side": "enemy",
-   "x": 27,
-   "y": 6,
+   "x": 26,
+   "y": 8,
    "level": 30,
    "facing": 2,
    "ai": 0,
    "name": "呼延灼马步军",
-   "levelOffset": -1,
+   "levelOffset": 0,
    "hidden": true
   },
   {
    "id": "rA4",
    "class": 33,
    "side": "enemy",
-   "x": 28,
-   "y": 6,
+   "x": 27,
+   "y": 8,
    "level": 30,
    "facing": 2,
    "ai": 0,
    "name": "呼延灼马步军",
-   "levelOffset": -1,
+   "levelOffset": 0,
    "hidden": true
   },
   {
    "id": "rA5",
    "class": 34,
    "side": "enemy",
-   "x": 26,
-   "y": 5,
+   "x": 25,
+   "y": 7,
    "level": 30,
    "facing": 2,
    "ai": 0,
    "name": "官军弓手",
-   "levelOffset": -1,
+   "levelOffset": 0,
    "hidden": true
   },
   {
    "id": "rA6",
    "class": 34,
    "side": "enemy",
-   "x": 28,
-   "y": 5,
+   "x": 27,
+   "y": 7,
    "level": 30,
    "facing": 2,
    "ai": 0,
    "name": "官军弓手",
-   "levelOffset": -1,
+   "levelOffset": 0,
    "hidden": true
   },
   {
@@ -580,7 +626,7 @@
    "facing": 2,
    "ai": 0,
    "name": "护炮官军",
-   "levelOffset": -1,
+   "levelOffset": 0,
    "hidden": true
   },
   {
@@ -593,7 +639,7 @@
    "facing": 2,
    "ai": 0,
    "name": "护炮官军",
-   "levelOffset": -1,
+   "levelOffset": 0,
    "hidden": true
   },
   {
@@ -606,7 +652,7 @@
    "facing": 2,
    "ai": 0,
    "name": "护炮官军",
-   "levelOffset": -1,
+   "levelOffset": 0,
    "hidden": true
   },
   {
@@ -619,7 +665,7 @@
    "facing": 2,
    "ai": 0,
    "name": "护炮官军",
-   "levelOffset": -1,
+   "levelOffset": 0,
    "hidden": true
   },
   {
@@ -632,7 +678,7 @@
    "facing": 2,
    "ai": 0,
    "name": "护炮官军",
-   "levelOffset": -1,
+   "levelOffset": 0,
    "hidden": true
   },
   {
@@ -645,7 +691,7 @@
    "facing": 2,
    "ai": 0,
    "name": "官军弓手",
-   "levelOffset": -1,
+   "levelOffset": 0,
    "hidden": true
   },
   {
@@ -658,12 +704,38 @@
    "facing": 2,
    "ai": 0,
    "name": "官军弓手",
-   "levelOffset": -1,
+   "levelOffset": 0,
    "hidden": true
   },
   {
    "id": "rC0",
    "class": 43,
+   "side": "enemy",
+   "x": 22,
+   "y": 3,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rC1",
+   "class": 43,
+   "side": "enemy",
+   "x": 29,
+   "y": 3,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rC2",
+   "class": 33,
    "side": "enemy",
    "x": 23,
    "y": 2,
@@ -671,12 +743,25 @@
    "facing": 2,
    "ai": 0,
    "name": "呼延灼马步军",
-   "levelOffset": -1,
+   "levelOffset": 0,
    "hidden": true
   },
   {
-   "id": "rC1",
-   "class": 43,
+   "id": "rC3",
+   "class": 33,
+   "side": "enemy",
+   "x": 24,
+   "y": 2,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rC4",
+   "class": 33,
    "side": "enemy",
    "x": 28,
    "y": 2,
@@ -684,86 +769,260 @@
    "facing": 2,
    "ai": 0,
    "name": "呼延灼马步军",
-   "levelOffset": -1,
-   "hidden": true
-  },
-  {
-   "id": "rC2",
-   "class": 33,
-   "side": "enemy",
-   "x": 24,
-   "y": 3,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "呼延灼马步军",
-   "levelOffset": -1,
-   "hidden": true
-  },
-  {
-   "id": "rC3",
-   "class": 33,
-   "side": "enemy",
-   "x": 25,
-   "y": 3,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "呼延灼马步军",
-   "levelOffset": -1,
-   "hidden": true
-  },
-  {
-   "id": "rC4",
-   "class": 33,
-   "side": "enemy",
-   "x": 26,
-   "y": 3,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "呼延灼马步军",
-   "levelOffset": -1,
+   "levelOffset": 0,
    "hidden": true
   },
   {
    "id": "rC5",
    "class": 33,
    "side": "enemy",
-   "x": 27,
-   "y": 3,
+   "x": 29,
+   "y": 2,
    "level": 30,
    "facing": 2,
    "ai": 0,
    "name": "呼延灼马步军",
-   "levelOffset": -1,
+   "levelOffset": 0,
    "hidden": true
   },
   {
    "id": "rC6",
    "class": 34,
    "side": "enemy",
-   "x": 25,
+   "x": 23,
    "y": 1,
    "level": 30,
    "facing": 2,
    "ai": 0,
    "name": "官军弓手",
-   "levelOffset": -1,
+   "levelOffset": 0,
    "hidden": true
   },
   {
    "id": "rC7",
    "class": 34,
    "side": "enemy",
-   "x": 26,
+   "x": 28,
    "y": 1,
    "level": 30,
    "facing": 2,
    "ai": 0,
    "name": "官军弓手",
-   "levelOffset": -1,
+   "levelOffset": 0,
    "hidden": true
+  },
+  {
+   "id": "rD0",
+   "class": 43,
+   "side": "enemy",
+   "x": 22,
+   "y": 7,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rD1",
+   "class": 43,
+   "side": "enemy",
+   "x": 29,
+   "y": 7,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rD2",
+   "class": 33,
+   "side": "enemy",
+   "x": 23,
+   "y": 7,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rD3",
+   "class": 33,
+   "side": "enemy",
+   "x": 24,
+   "y": 7,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rD4",
+   "class": 38,
+   "side": "enemy",
+   "x": 25,
+   "y": 7,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rD5",
+   "class": 33,
+   "side": "enemy",
+   "x": 26,
+   "y": 7,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rD6",
+   "class": 33,
+   "side": "enemy",
+   "x": 27,
+   "y": 7,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rD7",
+   "class": 34,
+   "side": "enemy",
+   "x": 24,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "官军弓手",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rD8",
+   "class": 34,
+   "side": "enemy",
+   "x": 27,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "官军弓手",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "gF0",
+   "class": 43,
+   "side": "enemy",
+   "x": 24,
+   "y": 13,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "官军马军",
+   "levelOffset": 0
+  },
+  {
+   "id": "gF1",
+   "class": 33,
+   "side": "enemy",
+   "x": 25,
+   "y": 13,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "拦堤官军",
+   "levelOffset": 0
+  },
+  {
+   "id": "gF2",
+   "class": 33,
+   "side": "enemy",
+   "x": 26,
+   "y": 13,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "拦堤官军",
+   "levelOffset": 0
+  },
+  {
+   "id": "gF3",
+   "class": 38,
+   "side": "enemy",
+   "x": 27,
+   "y": 13,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "拦堤都头",
+   "levelOffset": 0
+  },
+  {
+   "id": "gF4",
+   "class": 33,
+   "side": "enemy",
+   "x": 28,
+   "y": 13,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "拦堤官军",
+   "levelOffset": 0
+  },
+  {
+   "id": "gF5",
+   "class": 43,
+   "side": "enemy",
+   "x": 29,
+   "y": 13,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "官军马军",
+   "levelOffset": 0
+  },
+  {
+   "id": "gF6",
+   "class": 34,
+   "side": "enemy",
+   "x": 25,
+   "y": 12,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "官军弓手",
+   "levelOffset": 0
+  },
+  {
+   "id": "gF7",
+   "class": 34,
+   "side": "enemy",
+   "x": 28,
+   "y": 12,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "官军弓手",
+   "levelOffset": 0
   },
   {
    "id": "gE0",
@@ -775,7 +1034,7 @@
    "facing": 2,
    "ai": 0,
    "name": "拦堤官军",
-   "levelOffset": -1
+   "levelOffset": 0
   },
   {
    "id": "gE1",
@@ -787,7 +1046,7 @@
    "facing": 2,
    "ai": 0,
    "name": "拦堤官军",
-   "levelOffset": -1
+   "levelOffset": 0
   },
   {
    "id": "gE2",
@@ -799,7 +1058,7 @@
    "facing": 2,
    "ai": 0,
    "name": "拦堤官军",
-   "levelOffset": -1
+   "levelOffset": 0
   },
   {
    "id": "gE3",
@@ -811,7 +1070,7 @@
    "facing": 2,
    "ai": 0,
    "name": "拦堤官军",
-   "levelOffset": -1
+   "levelOffset": 0
   },
   {
    "id": "gE4",
@@ -823,7 +1082,7 @@
    "facing": 2,
    "ai": 0,
    "name": "官军弓手",
-   "levelOffset": -1
+   "levelOffset": 0
   },
   {
    "id": "gE5",
@@ -835,7 +1094,202 @@
    "facing": 2,
    "ai": 0,
    "name": "官军弓手",
-   "levelOffset": -1
+   "levelOffset": 0
+  },
+  {
+   "id": "wA0",
+   "class": 23,
+   "side": "ally",
+   "x": 23,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "wA1",
+   "class": 22,
+   "side": "ally",
+   "x": 24,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "wA2",
+   "class": 23,
+   "side": "ally",
+   "x": 25,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "wA3",
+   "class": 22,
+   "side": "ally",
+   "x": 26,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "wA4",
+   "class": 23,
+   "side": "ally",
+   "x": 27,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "wB0",
+   "class": 23,
+   "side": "ally",
+   "x": 23,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "wB1",
+   "class": 22,
+   "side": "ally",
+   "x": 24,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "wB2",
+   "class": 23,
+   "side": "ally",
+   "x": 25,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "wB3",
+   "class": 22,
+   "side": "ally",
+   "x": 26,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "wB4",
+   "class": 23,
+   "side": "ally",
+   "x": 27,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "wC0",
+   "class": 23,
+   "side": "ally",
+   "x": 23,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "wC1",
+   "class": 22,
+   "side": "ally",
+   "x": 24,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "wC2",
+   "class": 23,
+   "side": "ally",
+   "x": 25,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "wC3",
+   "class": 22,
+   "side": "ally",
+   "x": 26,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "wC4",
+   "class": 23,
+   "side": "ally",
+   "x": 27,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
   }
  ],
  "script": [
@@ -848,7 +1302,7 @@
     ],
     [
      "turnLimit",
-     15
+     13
     ],
     [
      "narrate",
@@ -886,6 +1340,160 @@
   },
   {
    "on": {
+    "turn": 2
+   },
+   "do": [
+    [
+     "say",
+     "zhutong",
+     "好厉害的火炮！一炮落下来，沙堤上就倒了一片……"
+    ],
+    [
+     "say",
+     "leiheng",
+     "这轰天雷果然名不虚传，地皮都震得发麻！弟兄们散开些，别挤作一堆挨炸！"
+    ],
+    [
+     "narrate",
+     "沙堤南头又一排喽啰呐喊着冲上来。"
+    ],
+    [
+     "appear",
+     "wA0"
+    ],
+    [
+     "appear",
+     "wA1"
+    ],
+    [
+     "appear",
+     "wA2"
+    ],
+    [
+     "appear",
+     "wA3"
+    ],
+    [
+     "appear",
+     "wA4"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 4
+   },
+   "do": [
+    [
+     "say",
+     "leiheng",
+     "又是一炮！前头一排弟兄连人带枪都掀翻了……水里的兄弟可得快些推了那炮架！"
+    ],
+    [
+     "narrate",
+     "第二排喽啰顶着炮火，踩着烟尘往前冲。"
+    ],
+    [
+     "appear",
+     "wB0"
+    ],
+    [
+     "appear",
+     "wB1"
+    ],
+    [
+     "appear",
+     "wB2"
+    ],
+    [
+     "appear",
+     "wB3"
+    ],
+    [
+     "appear",
+     "wB4"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 6
+   },
+   "do": [
+    [
+     "say",
+     "zhutong",
+     "只要那几门炮还在响，咱们这边就冲不过去。再上一排，压住堤上的官军！"
+    ],
+    [
+     "appear",
+     "wC0"
+    ],
+    [
+     "appear",
+     "wC1"
+    ],
+    [
+     "appear",
+     "wC2"
+    ],
+    [
+     "appear",
+     "wC3"
+    ],
+    [
+     "appear",
+     "wC4"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "enter": "ours",
+    "area": [
+     0,
+     0,
+     20,
+     8
+    ]
+   },
+   "unless": "spot",
+   "do": [
+    [
+     "flag",
+     "spot"
+    ],
+    [
+     "narrate",
+     "芦苇丛里水花一翻，几条精赤的汉子湿淋淋爬上岸来，直奔炮架。"
+    ],
+    [
+     "say",
+     "pA",
+     "（回头一看）水……水里钻出人来了！"
+    ],
+    [
+     "say",
+     "pB",
+     "不好，是梁山的水贼！他们是冲着炮架来的！"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "flag": "spot"
+   },
+   "unless": "lz",
+   "do": [
+    [
+     "say",
+     "lingzhen",
+     "什么？！炮打得着岸上，打不着水底下……好奸猾的草寇！护炮的都给我围上去，不许他们近炮架！"
+    ]
+   ]
+  },
+  {
+   "on": {
     "killed": "paoshou",
     "count": 1
    },
@@ -897,7 +1505,20 @@
     ],
     [
      "narrate",
-     "一处炮架被推翻了，炮手滚下土坡。"
+     "水里钻出来的好汉一拥而上，炮手滚下土坡，一处炮架被推翻了。"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "flag": "p1"
+   },
+   "unless": "lz",
+   "do": [
+    [
+     "say",
+     "lingzhen",
+     "（远远望见）那边的炮怎么哑了？……炮架倒了！是水里摸上来的贼人偷袭！"
     ]
    ]
   },
@@ -914,7 +1535,20 @@
     ],
     [
      "narrate",
-     "又一处炮架被推翻了。"
+     "又一处炮架被推翻了，火药撒了一地。"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "flag": "p2"
+   },
+   "unless": "lz",
+   "do": [
+    [
+     "say",
+     "lingzhen",
+     "（大怒）两处炮架都叫水贼掀了！好大胆的草寇，看我亲手轰死你们！"
     ]
    ]
   },
@@ -933,15 +1567,48 @@
     [
      "say",
      "lingzhen",
-     "（大怒）贼人推我的炮架！众军随我来，拿了这伙水贼！"
+     "（浑身是血）贼人推我的炮架……这里守不住了！快，上船，回对岸去！"
     ],
     [
-     "leave",
-     "lingzhen"
+     "move",
+     "lingzhen",
+     20,
+     7,
+     {
+      "nearest": true,
+      "through": true
+     }
     ],
     [
      "narrate",
-     "凌振拿枪上马，引了一千余人，追到芦苇滩边，见一字儿摆着四十余只小船，众军争抢上船来赶。"
+     "凌振拖着枪奔到芦苇滩边，见一字儿摆着几只小船，带着几个亲随争抢上船，望对岸便逃。"
+    ],
+    [
+     "narrate",
+     "船到波心，水底下钻出人来，把船尾楔子都拔了，水都滚入船里来，外边就把船扳翻。凌振一个倒栽葱，扑通落下水去。"
+    ],
+    [
+     "approach",
+     "ruanxiaoer",
+     "lingzhen"
+    ],
+    [
+     "say",
+     "ruanxiaoer",
+     "（从水里钻出来，一把抱住）轰天雷，你炮打得响，下了水可就由不得你了！"
+    ],
+    [
+     "say",
+     "lingzhen",
+     "（呛了几口水）放……放手！咕噜……"
+    ],
+    [
+     "narrate",
+     "阮小二拦腰抱住凌振，直拖到岸边，众喽啰一拥上前，把他绑了。"
+    ],
+    [
+     "capture",
+     "lingzhen"
     ]
    ]
   },
@@ -976,20 +1643,11 @@
    "do": [
     [
      "narrate",
-     "船到波心，岸上朱仝、雷横鸣起锣来，水底下钻出四五十个水军，把船尾楔子都拔了，水都滚入船里来，外边就把船扳翻，军士都撞在水里。"
+     "三处炮架都推翻了。岸上朱仝、雷横鸣起锣来，水底下钻出四五十个水军，把追来的官船都扳翻了。"
     ],
     [
      "narrate",
-     "凌振急要回船，船尾舵橹已自被拔去了——水底下却是阮小二，一把抱住，直拖到对岸来。"
-    ],
-    [
-     "say",
-     "ruanxiaoer",
-     "（从水里钻出来）轰天雷，你炮打得响，下了水可就由不得你了！"
-    ],
-    [
-     "narrate",
-     "水里生擒了二百余人，一半淹死；凌振被绑了，解上山来。"
+     "水里生擒了二百余人，一半淹死，些少逃得性命回去。凌振被绑了，解上山来。"
     ],
     [
      "victory",
@@ -1045,7 +1703,7 @@
    "do": [
     [
      "narrate",
-     "呼延灼又差一队马步军从沙堤上压过来。"
+     "呼延灼又差一队马步军赶到凌振的炮位上护炮。"
     ],
     [
      "appear",
@@ -1118,6 +1776,54 @@
     [
      "appear",
      "rB6"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 8,
+    "enemyPhase": true
+   },
+   "do": [
+    [
+     "narrate",
+     "呼延灼怕炮位有失，又拨一队马步军从北边抢上沙堤。"
+    ],
+    [
+     "appear",
+     "rD0"
+    ],
+    [
+     "appear",
+     "rD1"
+    ],
+    [
+     "appear",
+     "rD2"
+    ],
+    [
+     "appear",
+     "rD3"
+    ],
+    [
+     "appear",
+     "rD4"
+    ],
+    [
+     "appear",
+     "rD5"
+    ],
+    [
+     "appear",
+     "rD6"
+    ],
+    [
+     "appear",
+     "rD7"
+    ],
+    [
+     "appear",
+     "rD8"
     ]
    ]
   },
