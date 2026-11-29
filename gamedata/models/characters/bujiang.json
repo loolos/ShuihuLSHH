@@ -1,0 +1,334 @@
+{
+ "name": "步将",
+ "_说明": "将校档步战军官（提辖、团练、都监、统制等不具名的将领）：乌铁兜鍪红缨、顿项，铁札甲（甲片横纹、金边）、铜披膊，护心镜，深红战袍（下摆露在甲外），黑靴，长柄大刀。动作借 Mixamo 双手大剑包（GS_）",
+ "body": "male",
+ "height": 1.84,
+ "outfit": [
+  "outfits/male-base.json",
+  "outfits/weapon-dadao.json"
+ ],
+ "remove": [
+  "头巾",
+  "发髻",
+  "中衣"
+ ],
+ "poses": "poses/weapons.json",
+ "colors": {
+  "skin": [
+   196,
+   150,
+   104
+  ],
+  "短褂": {
+   "color": [
+    150,
+    30,
+    32
+   ],
+   "colors": [
+    [
+     96,
+     20,
+     22
+    ],
+    [
+     96,
+     20,
+     22
+    ],
+    [
+     96,
+     20,
+     22
+    ]
+   ]
+  },
+  "腰带": [
+   190,
+   150,
+   60
+  ],
+  "腰带结": [
+   190,
+   150,
+   60
+  ],
+  "腰带垂": [
+   150,
+   30,
+   32
+  ],
+  "宽裤": [
+   60,
+   52,
+   50
+  ],
+  "裹腿": {
+   "color": [
+    36,
+    32,
+    32
+   ],
+   "colors": [
+    [
+     24,
+     22,
+     22
+    ]
+   ]
+  },
+  "鞋": [
+   24,
+   22,
+   22
+  ]
+ },
+ "add": {
+  "layers": [
+   {
+    "name": "战袍下摆",
+    "bones": [
+     "pelvis",
+     "thigh_.*"
+    ],
+    "when": "0.48 < z < 0.97 and ax < 0.30",
+    "offset": "0.07 + 0.26 * (0.97 - z)",
+    "thickness": 0.01,
+    "color": [
+     160,
+     28,
+     30
+    ],
+    "folds": 0.8,
+    "colors": [
+     {
+      "when": "z < 0.51",
+      "color": [
+       100,
+       18,
+       20
+      ]
+     }
+    ]
+   },
+   {
+    "name": "甲身",
+    "bones": [
+     "spine_0[123]",
+     "pelvis"
+    ],
+    "when": "0.96 < z < 1.42 and ax < 0.26",
+    "offset": 0.055,
+    "thickness": 0.014,
+    "color": [
+     70,
+     68,
+     76
+    ],
+    "colors": [
+     {
+      "when": "z < 1.0 or z > 1.385",
+      "color": [
+       200,
+       160,
+       64
+      ]
+     },
+     {
+      "when": "int(z * 40) % 2 == 0",
+      "color": [
+       48,
+       46,
+       54
+      ]
+     }
+    ]
+   },
+   {
+    "name": "披膊",
+    "bones": [
+     "clavicle_.*",
+     "upperarm_.*"
+    ],
+    "when": "z > 1.30 and 0.13 < ax < 0.36",
+    "offset": 0.06,
+    "thickness": 0.01,
+    "color": [
+     176,
+     128,
+     52
+    ],
+    "colors": [
+     {
+      "when": "int(ax * 40) % 2 == 0",
+      "color": [
+       132,
+       92,
+       36
+      ]
+     }
+    ]
+   }
+  ],
+  "props": [
+   {
+    "name": "兜鍪",
+    "bone": "Head",
+    "shape": "sphere",
+    "radius": 0.12,
+    "at": [
+     0,
+     0.01,
+     1.73
+    ],
+    "scale": [
+     1,
+     1.05,
+     0.9
+    ],
+    "color": [
+     58,
+     58,
+     66
+    ]
+   },
+   {
+    "name": "盔檐",
+    "bone": "Head",
+    "shape": "sphere",
+    "radius": 0.13,
+    "at": [
+     0,
+     0.01,
+     1.69
+    ],
+    "scale": [
+     1,
+     1.05,
+     0.14
+    ],
+    "color": [
+     190,
+     150,
+     60
+    ]
+   },
+   {
+    "name": "顿项",
+    "bone": "Head",
+    "shape": "sphere",
+    "radius": 0.12,
+    "at": [
+     0,
+     0.05,
+     1.6
+    ],
+    "scale": [
+     1.05,
+     0.9,
+     0.7
+    ],
+    "color": [
+     36,
+     36,
+     42
+    ]
+   },
+   {
+    "name": "盔顶",
+    "bone": "Head",
+    "shape": "cylinder",
+    "radius": 0.012,
+    "depth": 0.08,
+    "at": [
+     0,
+     0.01,
+     1.86
+    ],
+    "color": [
+     190,
+     150,
+     60
+    ]
+   },
+   {
+    "name": "盔缨",
+    "bone": "Head",
+    "shape": "sphere",
+    "radius": 0.045,
+    "at": [
+     0,
+     0.02,
+     1.92
+    ],
+    "scale": [
+     1,
+     1,
+     1.4
+    ],
+    "color": [
+     200,
+     34,
+     30
+    ]
+   },
+   {
+    "name": "护心镜",
+    "bone": "spine_03",
+    "shape": "sphere",
+    "radius": 0.065,
+    "at": [
+     0,
+     -0.22,
+     1.27
+    ],
+    "scale": [
+     1,
+     0.25,
+     1
+    ],
+    "color": [
+     214,
+     200,
+     150
+    ]
+   }
+  ]
+ },
+ "out": "packs/mainline/sprites/bujiang",
+ "frames": 8,
+ "actions": {
+  "idle": "GS_great_sword_idle",
+  "walk": "Walk_Loop",
+  "hit": {
+   "from": "GS_great_sword_impact",
+   "ms": 80
+  },
+  "defend": "GS_great_sword_blocking",
+  "slash": {
+   "from": "GS_great_sword_slash",
+   "ms": 70
+  },
+  "spin": {
+   "from": "GS_great_sword_high_spin_attack",
+   "ms": 70
+  },
+  "jump-slash": {
+   "from": "GS_great_sword_jump_attack",
+   "ms": 70
+  },
+  "power-up": {
+   "from": "GS_great_sword_power_up",
+   "ms": 110
+  }
+ },
+ "render": {
+  "toonRange": [
+   0.75,
+   1.15
+  ]
+ },
+ "extraAnims": [
+  "mixamo/mixamo-great-sword.glb"
+ ]
+}
