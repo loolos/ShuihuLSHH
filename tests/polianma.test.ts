@@ -38,7 +38,9 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第三十七
   });
 
   it('勾连枪法：打中一匹连环马，4 格内递推连着的整串都昏迷，隔得远的那串不受影响', () => {
-    const { b, get } = open('polianma');
+    const { s, b, get } = open('polianma');
+    // 第一队开场就冲过来了；这里把它们放回冲锋前的队形再试钩
+    for (let i = 0; i < 12; i++) { const m = get(`ma${i}`), u = s.units.find((x) => x.id === `ma${i}`)!; m.x = u.x; m.y = u.y; m.stunTurns = 0; }
     const xn = get('xuning');
     const hook = b.skillsOf(xn).find((m) => m.skill.hookChain)!.skill;
     expect(hook.name).toBe('勾连枪法');
@@ -57,7 +59,7 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第三十七
     xn.mp = xn.stats.maxMp;
     let ev: BattleEvent[] = [];
     for (let k = 0; k < 20 && !ev.some((e) => e.type === 'message' && e.text.includes('鉤倒')); k++) {
-      (xn as { acted: boolean }).acted = false; xn.mp = xn.stats.maxMp;
+      (xn as { acted: boolean; ended: boolean }).acted = false; (xn as { ended: boolean }).ended = false; xn.mp = xn.stats.maxMp;
       ev = b.useSkill(xn, hook, { x: ma0.x, y: ma0.y });
     }
     expect(ev.some((e) => e.type === 'message' && e.text.includes('鉤倒了連著的 9 匹'))).toBe(true);
@@ -69,9 +71,8 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第三十七
     for (let i = 1; i < 9; i++) expect(get(`ma${i}`).stunTurns).toBe(0);
   });
 
-  it('第一队连环马冲进芦苇、冲到我方阵前，冲完顺手刺一枪铁甲长枪', () => {
-    const { b, get } = open('polianma');
-    const ev = b.endPlayerPhase();
+  it('第一队连环马在开场对白后（我方回合之前）就冲进芦苇、冲到阵前喽啰跟前，冲完顺手刺一枪铁甲长枪', () => {
+    const { b, get, ev } = open('polianma');
     const horses = new Set(Array.from({ length: 12 }, (_, i) => get(`ma${i}`).uid));
     const thrusts = ev.filter((e) => e.type === 'attack' && horses.has(e.uid) && e.skill.name === '铁甲长枪');
     expect(thrusts.length).toBeGreaterThan(0);

@@ -540,9 +540,9 @@
   },
   {
    "id": "rA1",
-   "class": 43,
+   "class": 33,
    "side": "enemy",
-   "x": 29,
+   "x": 25,
    "y": 8,
    "level": 30,
    "facing": 2,
@@ -555,7 +555,7 @@
    "id": "rA2",
    "class": 33,
    "side": "enemy",
-   "x": 25,
+   "x": 26,
    "y": 8,
    "level": 30,
    "facing": 2,
@@ -568,7 +568,7 @@
    "id": "rA3",
    "class": 33,
    "side": "enemy",
-   "x": 26,
+   "x": 27,
    "y": 8,
    "level": 30,
    "facing": 2,
@@ -579,35 +579,9 @@
   },
   {
    "id": "rA4",
-   "class": 33,
-   "side": "enemy",
-   "x": 27,
-   "y": 8,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "呼延灼马步军",
-   "levelOffset": 0,
-   "hidden": true
-  },
-  {
-   "id": "rA5",
    "class": 34,
    "side": "enemy",
-   "x": 25,
-   "y": 7,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "官军弓手",
-   "levelOffset": 0,
-   "hidden": true
-  },
-  {
-   "id": "rA6",
-   "class": 34,
-   "side": "enemy",
-   "x": 27,
+   "x": 26,
    "y": 7,
    "level": 30,
    "facing": 2,
@@ -670,35 +644,9 @@
   },
   {
    "id": "rB4",
-   "class": 32,
-   "side": "enemy",
-   "x": 19,
-   "y": 6,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "护炮官军",
-   "levelOffset": 0,
-   "hidden": true
-  },
-  {
-   "id": "rB5",
    "class": 34,
    "side": "enemy",
    "x": 9,
-   "y": 5,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "官军弓手",
-   "levelOffset": 0,
-   "hidden": true
-  },
-  {
-   "id": "rB6",
-   "class": 34,
-   "side": "enemy",
-   "x": 19,
    "y": 5,
    "level": 30,
    "facing": 2,
@@ -722,19 +670,6 @@
   },
   {
    "id": "rC1",
-   "class": 43,
-   "side": "enemy",
-   "x": 29,
-   "y": 3,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "呼延灼马步军",
-   "levelOffset": 0,
-   "hidden": true
-  },
-  {
-   "id": "rC2",
    "class": 33,
    "side": "enemy",
    "x": 23,
@@ -747,7 +682,7 @@
    "hidden": true
   },
   {
-   "id": "rC3",
+   "id": "rC2",
    "class": 33,
    "side": "enemy",
    "x": 24,
@@ -760,7 +695,7 @@
    "hidden": true
   },
   {
-   "id": "rC4",
+   "id": "rC3",
    "class": 33,
    "side": "enemy",
    "x": 28,
@@ -773,36 +708,10 @@
    "hidden": true
   },
   {
-   "id": "rC5",
-   "class": 33,
-   "side": "enemy",
-   "x": 29,
-   "y": 2,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "呼延灼马步军",
-   "levelOffset": 0,
-   "hidden": true
-  },
-  {
-   "id": "rC6",
+   "id": "rC4",
    "class": 34,
    "side": "enemy",
    "x": 23,
-   "y": 1,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "官军弓手",
-   "levelOffset": 0,
-   "hidden": true
-  },
-  {
-   "id": "rC7",
-   "class": 34,
-   "side": "enemy",
-   "x": 28,
    "y": 1,
    "level": 30,
    "facing": 2,
@@ -826,32 +735,6 @@
   },
   {
    "id": "rD1",
-   "class": 43,
-   "side": "enemy",
-   "x": 29,
-   "y": 7,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "呼延灼马步军",
-   "levelOffset": 0,
-   "hidden": true
-  },
-  {
-   "id": "rD2",
-   "class": 33,
-   "side": "enemy",
-   "x": 23,
-   "y": 7,
-   "level": 30,
-   "facing": 2,
-   "ai": 0,
-   "name": "呼延灼马步军",
-   "levelOffset": 0,
-   "hidden": true
-  },
-  {
-   "id": "rD3",
    "class": 33,
    "side": "enemy",
    "x": 24,
@@ -864,7 +747,7 @@
    "hidden": true
   },
   {
-   "id": "rD4",
+   "id": "rD2",
    "class": 38,
    "side": "enemy",
    "x": 25,
@@ -877,7 +760,7 @@
    "hidden": true
   },
   {
-   "id": "rD5",
+   "id": "rD3",
    "class": 33,
    "side": "enemy",
    "x": 26,
@@ -890,7 +773,33 @@
    "hidden": true
   },
   {
-   "id": "rD6",
+   "id": "rD4",
+   "class": 34,
+   "side": "enemy",
+   "x": 25,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "官军弓手",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rE0",
+   "class": 43,
+   "side": "enemy",
+   "x": 28,
+   "y": 8,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rE1",
    "class": 33,
    "side": "enemy",
    "x": 27,
@@ -903,10 +812,36 @@
    "hidden": true
   },
   {
-   "id": "rD7",
+   "id": "rE2",
+   "class": 33,
+   "side": "enemy",
+   "x": 28,
+   "y": 7,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rE3",
+   "class": 33,
+   "side": "enemy",
+   "x": 29,
+   "y": 7,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rE4",
    "class": 34,
    "side": "enemy",
-   "x": 24,
+   "x": 28,
    "y": 6,
    "level": 30,
    "facing": 2,
@@ -916,11 +851,63 @@
    "hidden": true
   },
   {
-   "id": "rD8",
+   "id": "rF0",
+   "class": 32,
+   "side": "enemy",
+   "x": 5,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "护炮官军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rF1",
+   "class": 32,
+   "side": "enemy",
+   "x": 6,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "护炮官军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rF2",
+   "class": 32,
+   "side": "enemy",
+   "x": 15,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "护炮官军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rF3",
+   "class": 32,
+   "side": "enemy",
+   "x": 16,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "护炮官军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rF4",
    "class": 34,
    "side": "enemy",
-   "x": 27,
-   "y": 6,
+   "x": 5,
+   "y": 5,
    "level": 30,
    "facing": 2,
    "ai": 0,
@@ -1097,7 +1084,7 @@
    "levelOffset": 0
   },
   {
-   "id": "wA0",
+   "id": "w2_0",
    "class": 23,
    "side": "ally",
    "x": 23,
@@ -1110,7 +1097,7 @@
    "hidden": true
   },
   {
-   "id": "wA1",
+   "id": "w2_1",
    "class": 22,
    "side": "ally",
    "x": 24,
@@ -1123,7 +1110,7 @@
    "hidden": true
   },
   {
-   "id": "wA2",
+   "id": "w2_2",
    "class": 23,
    "side": "ally",
    "x": 25,
@@ -1136,33 +1123,7 @@
    "hidden": true
   },
   {
-   "id": "wA3",
-   "class": 22,
-   "side": "ally",
-   "x": 26,
-   "y": 26,
-   "level": 30,
-   "facing": 0,
-   "ai": 0,
-   "name": "梁山喽啰",
-   "levelOffset": -6,
-   "hidden": true
-  },
-  {
-   "id": "wA4",
-   "class": 23,
-   "side": "ally",
-   "x": 27,
-   "y": 26,
-   "level": 30,
-   "facing": 0,
-   "ai": 0,
-   "name": "梁山喽啰",
-   "levelOffset": -6,
-   "hidden": true
-  },
-  {
-   "id": "wB0",
+   "id": "w3_0",
    "class": 23,
    "side": "ally",
    "x": 23,
@@ -1175,7 +1136,7 @@
    "hidden": true
   },
   {
-   "id": "wB1",
+   "id": "w3_1",
    "class": 22,
    "side": "ally",
    "x": 24,
@@ -1188,7 +1149,7 @@
    "hidden": true
   },
   {
-   "id": "wB2",
+   "id": "w3_2",
    "class": 23,
    "side": "ally",
    "x": 25,
@@ -1201,33 +1162,7 @@
    "hidden": true
   },
   {
-   "id": "wB3",
-   "class": 22,
-   "side": "ally",
-   "x": 26,
-   "y": 26,
-   "level": 30,
-   "facing": 0,
-   "ai": 0,
-   "name": "梁山喽啰",
-   "levelOffset": -6,
-   "hidden": true
-  },
-  {
-   "id": "wB4",
-   "class": 23,
-   "side": "ally",
-   "x": 27,
-   "y": 26,
-   "level": 30,
-   "facing": 0,
-   "ai": 0,
-   "name": "梁山喽啰",
-   "levelOffset": -6,
-   "hidden": true
-  },
-  {
-   "id": "wC0",
+   "id": "w4_0",
    "class": 23,
    "side": "ally",
    "x": 23,
@@ -1240,7 +1175,7 @@
    "hidden": true
   },
   {
-   "id": "wC1",
+   "id": "w4_1",
    "class": 22,
    "side": "ally",
    "x": 24,
@@ -1253,7 +1188,7 @@
    "hidden": true
   },
   {
-   "id": "wC2",
+   "id": "w4_2",
    "class": 23,
    "side": "ally",
    "x": 25,
@@ -1266,10 +1201,10 @@
    "hidden": true
   },
   {
-   "id": "wC3",
-   "class": 22,
+   "id": "w5_0",
+   "class": 23,
    "side": "ally",
-   "x": 26,
+   "x": 23,
    "y": 26,
    "level": 30,
    "facing": 0,
@@ -1279,10 +1214,179 @@
    "hidden": true
   },
   {
-   "id": "wC4",
+   "id": "w5_1",
+   "class": 22,
+   "side": "ally",
+   "x": 24,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "w5_2",
    "class": 23,
    "side": "ally",
-   "x": 27,
+   "x": 25,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "w6_0",
+   "class": 23,
+   "side": "ally",
+   "x": 23,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "w6_1",
+   "class": 22,
+   "side": "ally",
+   "x": 24,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "w6_2",
+   "class": 23,
+   "side": "ally",
+   "x": 25,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "w7_0",
+   "class": 23,
+   "side": "ally",
+   "x": 23,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "w7_1",
+   "class": 22,
+   "side": "ally",
+   "x": 24,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "w7_2",
+   "class": 23,
+   "side": "ally",
+   "x": 25,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "w8_0",
+   "class": 23,
+   "side": "ally",
+   "x": 23,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "w8_1",
+   "class": 22,
+   "side": "ally",
+   "x": 24,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "w8_2",
+   "class": 23,
+   "side": "ally",
+   "x": 25,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "w9_0",
+   "class": 23,
+   "side": "ally",
+   "x": 23,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "w9_1",
+   "class": 22,
+   "side": "ally",
+   "x": 24,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "name": "梁山喽啰",
+   "levelOffset": -6,
+   "hidden": true
+  },
+  {
+   "id": "w9_2",
+   "class": 23,
+   "side": "ally",
+   "x": 25,
    "y": 26,
    "level": 30,
    "facing": 0,
@@ -1356,26 +1460,6 @@
     [
      "narrate",
      "沙堤南头又一排喽啰呐喊着冲上来。"
-    ],
-    [
-     "appear",
-     "wA0"
-    ],
-    [
-     "appear",
-     "wA1"
-    ],
-    [
-     "appear",
-     "wA2"
-    ],
-    [
-     "appear",
-     "wA3"
-    ],
-    [
-     "appear",
-     "wA4"
     ]
    ]
   },
@@ -1391,27 +1475,7 @@
     ],
     [
      "narrate",
-     "第二排喽啰顶着炮火，踩着烟尘往前冲。"
-    ],
-    [
-     "appear",
-     "wB0"
-    ],
-    [
-     "appear",
-     "wB1"
-    ],
-    [
-     "appear",
-     "wB2"
-    ],
-    [
-     "appear",
-     "wB3"
-    ],
-    [
-     "appear",
-     "wB4"
+     "又一排喽啰顶着炮火，踩着烟尘往前冲。"
     ]
    ]
   },
@@ -1424,26 +1488,158 @@
      "say",
      "zhutong",
      "只要那几门炮还在响，咱们这边就冲不过去。再上一排，压住堤上的官军！"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 2
+   },
+   "do": [
+    [
+     "appear",
+     "w2_0"
     ],
     [
      "appear",
-     "wC0"
+     "w2_1"
     ],
     [
      "appear",
-     "wC1"
+     "w2_2"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 3
+   },
+   "do": [
+    [
+     "appear",
+     "w3_0"
     ],
     [
      "appear",
-     "wC2"
+     "w3_1"
     ],
     [
      "appear",
-     "wC3"
+     "w3_2"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 4
+   },
+   "do": [
+    [
+     "appear",
+     "w4_0"
     ],
     [
      "appear",
-     "wC4"
+     "w4_1"
+    ],
+    [
+     "appear",
+     "w4_2"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 5
+   },
+   "do": [
+    [
+     "appear",
+     "w5_0"
+    ],
+    [
+     "appear",
+     "w5_1"
+    ],
+    [
+     "appear",
+     "w5_2"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 6
+   },
+   "do": [
+    [
+     "appear",
+     "w6_0"
+    ],
+    [
+     "appear",
+     "w6_1"
+    ],
+    [
+     "appear",
+     "w6_2"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 7
+   },
+   "do": [
+    [
+     "appear",
+     "w7_0"
+    ],
+    [
+     "appear",
+     "w7_1"
+    ],
+    [
+     "appear",
+     "w7_2"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 8
+   },
+   "do": [
+    [
+     "appear",
+     "w8_0"
+    ],
+    [
+     "appear",
+     "w8_1"
+    ],
+    [
+     "appear",
+     "w8_2"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 9
+   },
+   "do": [
+    [
+     "appear",
+     "w9_0"
+    ],
+    [
+     "appear",
+     "w9_1"
+    ],
+    [
+     "appear",
+     "w9_2"
     ]
    ]
   },
@@ -1684,14 +1880,6 @@
     [
      "appear",
      "rA4"
-    ],
-    [
-     "appear",
-     "rA5"
-    ],
-    [
-     "appear",
-     "rA6"
     ]
    ]
   },
@@ -1724,18 +1912,6 @@
     [
      "appear",
      "rC4"
-    ],
-    [
-     "appear",
-     "rC5"
-    ],
-    [
-     "appear",
-     "rC6"
-    ],
-    [
-     "appear",
-     "rC7"
     ]
    ]
   },
@@ -1768,14 +1944,6 @@
     [
      "appear",
      "rB4"
-    ],
-    [
-     "appear",
-     "rB5"
-    ],
-    [
-     "appear",
-     "rB6"
     ]
    ]
   },
@@ -1808,22 +1976,70 @@
     [
      "appear",
      "rD4"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 4,
+    "enemyPhase": true
+   },
+   "do": [
+    [
+     "narrate",
+     "沙堤北头又抢上来一队官军。"
     ],
     [
      "appear",
-     "rD5"
+     "rE0"
     ],
     [
      "appear",
-     "rD6"
+     "rE1"
     ],
     [
      "appear",
-     "rD7"
+     "rE2"
     ],
     [
      "appear",
-     "rD8"
+     "rE3"
+    ],
+    [
+     "appear",
+     "rE4"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 7,
+    "enemyPhase": true
+   },
+   "do": [
+    [
+     "narrate",
+     "炮架那边又赶来一队护炮官军。"
+    ],
+    [
+     "appear",
+     "rF0"
+    ],
+    [
+     "appear",
+     "rF1"
+    ],
+    [
+     "appear",
+     "rF2"
+    ],
+    [
+     "appear",
+     "rF3"
+    ],
+    [
+     "appear",
+     "rF4"
     ]
    ]
   },
