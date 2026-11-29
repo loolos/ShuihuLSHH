@@ -48,6 +48,13 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第三十五
     const water = (u: Unit) => [...b.reachOf(u, 6).keys()].filter((k) => { const [x, y] = k.split(',').map(Number); return b.board.isWater(x, y); });
     expect(water(lj).length).toBeGreaterThan(0);
     expect(water(zt).length).toBe(0);
+    // 水里一格花 2：站在深水正中，6 点移动力只走得到 3 格远；移动力本身不变
+    const mv = lj.stats.move;
+    lj.x = 10; lj.y = 15;
+    const far = Math.max(...[...b.reachOf(lj, 6).values()].map((n) => Math.abs(n.x - 10) + Math.abs(n.y - 15)));
+    expect(far).toBe(3);
+    expect(b.reachOf(lj, 6).get('10,12')?.cost).toBe(6);
+    expect(lj.stats.move).toBe(mv);
     // 李俊下水，贴着一个敌人
     lj.x = 14; lj.y = 9;
     const foe = get('gB2');
