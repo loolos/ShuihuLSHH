@@ -15,7 +15,8 @@
  "poses": "poses/weapons.json",
  "mount": {
   "model": "animals/Horse.glb",
-  "length": 1.85,
+  "length": 1.8,
+  "bulk": 0.025,
   "default": "Idle"
  },
  "colors": {
