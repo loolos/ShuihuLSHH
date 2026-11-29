@@ -42,14 +42,16 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第三十七
     const xn = get('xuning');
     const hook = b.skillsOf(xn).find((m) => m.skill.hookChain)!.skill;
     expect(hook.name).toBe('勾连枪法');
-    // 第一队 10 匹两行交错，彼此 3 格，连成一串；第二队离第一队最近只有 2 格，也连着
+    // 第一队 12 匹两行交错，彼此 3 格，连成一串；第二队离第一队最近只有 2 格，也连着
     const ma0 = get('ma0');
-    expect(b.chainGroup(ma0).length).toBe(18);
+    expect(b.chainGroup(ma0).length).toBe(20);
     // 把第二队挪远：只剩第一队一串
     for (let i = 0; i < 8; i++) { const m = get(`mb${i}`); m.x = 30 + (i % 4); m.y = 26 + (i >> 2); }
-    // 第一队最东边的一匹也挪开，隔 5 格就不算连着
+    // 第一队最东边的三匹也挪开，隔 5 格以上就不算连着
     const ma9 = get('ma9');
     ma9.x = 33; ma9.y = 13;
+    get('ma10').x = 32; get('ma10').y = 27;
+    get('ma11').x = 33; get('ma11').y = 27;
     expect(b.chainGroup(ma0).length).toBe(9);
     xn.x = ma0.x; xn.y = ma0.y + 1;
     xn.mp = xn.stats.maxMp;
