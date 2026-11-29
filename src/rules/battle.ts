@@ -663,6 +663,7 @@ export class Battle {
         uid: a.index, classId: a.type, name: input.names?.[a.index] ?? this.charName(a.type), side: a.side, x: a.x, y: a.y, facing: a.facing & 3,
         level, exp, hp: stats.maxHp, mp: stats.maxMp, stats, slots, forge, gold: 0,
         ...(hpMultiplier !== 1 ? { hpMultiplier } : {}),
+        ...(cls.tier ? { officer: true } : {}),
         ...(input.extraSkills?.[a.index]?.length ? { extraSkills: [...input.extraSkills[a.index]] } : {}),
         ...(statSide !== a.side ? { statSide } : {}),
         ...(team !== undefined ? { team } : {}),

@@ -26,8 +26,12 @@ export interface PackJson {
 export interface PackClassJson {
   id: string;
   name: string;
-  /** 1 级时的属性；之后按 §5 的成长公式（growth.ts）涨 */
-  base: StatBlock;
+  /** 1 级时的属性；之后按 §5 的成长公式（growth.ts）涨。写了 tier 就不用写（写了也不看） */
+  base?: StatBlock;
+  /** 套敌兵模板【新】：'officer' = 小头目模板（和都頭同一档）；'chief' = 大头目模板（再硬一档）。属性、生命倍率、移动力都按模板算 */
+  tier?: 'officer' | 'chief';
+  /** 套模板时的属性偏移（百分比 pct / 点数 add），同 growth.ts CLASS_TWEAKS */
+  tweak?: { pct?: Partial<StatBlock>; add?: Partial<StatBlock> };
   move: number;
   /** 武器类型（同原版职业表，1 = 棍） */
   weaponType?: number;
@@ -146,6 +150,10 @@ export interface PackSkillJson {
   calm?: boolean;
   /** 火炮：只有站在关卡的炮位（stage.cannons）上才能放【新】（轰天雷，负责人 2026-11-28） */
   cannon?: boolean;
+  /** 齐射类范围技【新】（弓手头目 箭雨）：AI 只在打得到 2 人以上时用（同敌兵远射技） */
+  volley?: boolean;
+  /** 敌兵远射技式的固定伤害系数【新】（大头目大招）：正常公式 × 它，不再按距离打折 */
+  damageScale?: number;
   /** 暗中才能用【新】：有伪装的关卡里，施放者被识破 / 去掉伪装后就不能用（乐和铁叫子；没有伪装的关卡照常用） */
   covert?: boolean;
   /** 打昏固定几回合【新】（1 = 只误掉对方接下来的一次行动） */

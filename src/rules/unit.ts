@@ -1,5 +1,5 @@
 // 战场单位与属性计算。成长规则见 growth.ts 与 docs/game-design.md §3。
-import { OFFICER_CLASSES, statAt, tierGear } from './growth.ts';
+import { statAt, tierGear, tierOf } from './growth.ts';
 import { basicAttack, type Buff, EQUIP_SLOTS, equipHitBonus, equipMoveBonus, forgedStats, isEquipment, itemOf, type ClassDef, type GameData, type SkillDef } from './data.ts';
 
 export type Side = 'player' | 'ally' | 'enemy';
@@ -49,6 +49,8 @@ export interface Unit {
   disguised?: boolean;
   /** 伪装时移动力加减【新】（伪装的顾大嫂 −3）：refreshStats 按 disguised 算进 stats.move，最低 1 */
   disguiseMove?: number;
+  /** 扩展包里套小头目模板的职业（ClassDef.tier）：不算敌方名将（必杀不打折） */
+  officer?: boolean;
   mp: number;
   /** 本关临时会的技能号【新】（朱贵扮酒保会劝酒）：不随结算带出本关 */
   extraSkills?: number[];
@@ -102,7 +104,7 @@ export const ENEMY_MIN_MOVE = 5;
 export const ENEMY_OFFICER_MIN_MOVE = 6;
 export function baseMove(cls: ClassDef, level: number, side: Side): number {
   if (side !== 'enemy' || level < ENEMY_MOVE_LEVEL) return cls.move;
-  const min = OFFICER_CLASSES.has(cls.id) && cls.id !== 43 ? ENEMY_OFFICER_MIN_MOVE : ENEMY_MIN_MOVE;
+  const min = (tierOf(cls) === 'officer' || tierOf(cls) === 'chief') && cls.id !== 43 ? ENEMY_OFFICER_MIN_MOVE : ENEMY_MIN_MOVE;
   return Math.max(cls.move, min);
 }
 

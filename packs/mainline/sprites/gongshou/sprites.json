@@ -1,0 +1,104 @@
+{
+ "frame": [
+  160,
+  160
+ ],
+ "anchor": [
+  80,
+  120
+ ],
+ "ppm": 50.0,
+ "actions": {
+  "idle": {
+   "source": "BOW_standing_idle_01",
+   "front": {
+    "file": "idle-front.png",
+    "frames": 8,
+    "ms": 637
+   },
+   "back": {
+    "file": "idle-back.png",
+    "frames": 8,
+    "ms": 637
+   }
+  },
+  "walk": {
+   "source": "BOW_standing_walk_forward",
+   "front": {
+    "file": "walk-front.png",
+    "frames": 8,
+    "ms": 150
+   },
+   "back": {
+    "file": "walk-back.png",
+    "frames": 8,
+    "ms": 150
+   }
+  },
+  "hit": {
+   "source": "BOW_standing_react_small_from_front",
+   "front": {
+    "file": "hit-front.png",
+    "frames": 8,
+    "ms": 158
+   },
+   "back": {
+    "file": "hit-back.png",
+    "frames": 8,
+    "ms": 158
+   }
+  },
+  "defend": {
+   "source": "BOW_standing_block",
+   "front": {
+    "file": "defend-front.png",
+    "frames": 8,
+    "ms": 242
+   },
+   "back": {
+    "file": "defend-back.png",
+    "frames": 8,
+    "ms": 242
+   }
+  },
+  "draw": {
+   "source": "BOW_standing_draw_arrow",
+   "front": {
+    "file": "draw-front.png",
+    "frames": 8,
+    "ms": 80
+   },
+   "back": {
+    "file": "draw-back.png",
+    "frames": 8,
+    "ms": 80
+   }
+  },
+  "recoil": {
+   "source": "BOW_standing_aim_recoil",
+   "front": {
+    "file": "recoil-front.png",
+    "frames": 8,
+    "ms": 80
+   },
+   "back": {
+    "file": "recoil-back.png",
+    "frames": 8,
+    "ms": 80
+   }
+  },
+  "shoot": {
+   "source": "BOW_standing_draw_arrow + BOW_standing_aim_recoil",
+   "front": {
+    "file": "shoot-front.png",
+    "frames": 16,
+    "ms": 80
+   },
+   "back": {
+    "file": "shoot-back.png",
+    "frames": 16,
+    "ms": 80
+   }
+  }
+ }
+}

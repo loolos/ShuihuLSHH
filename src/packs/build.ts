@@ -229,24 +229,27 @@ function compileGoals(stage: PackStageJson, used: Map<string, number>, flagRef: 
 
 function packClass(c: PackClassJson, id: number, skills: SkillDef[], itemRef: (v: number | string) => number): ClassDef {
   const g = (base: number) => ({ base, growth: 100 });
+  // 套模板的职业属性由 growth.ts 按模板算，这里的 base 只是占位
+  const b = c.base ?? (c.tier ? { hp: 0, mp: 0, attack: 0, defense: 0, hit: 0, agility: 0, crit: 0 } : fail(`职业 ${c.id} 没写 base`));
   const items = (c.items ?? []).map(itemRef);
   while (items.length < 7) items.push(0);
   return {
     id,
     name: c.name,
-    hp: g(c.base.hp),
-    mp: g(c.base.mp),
-    attack: g(c.base.attack),
-    defense: g(c.base.defense),
-    hit: g(c.base.hit),
-    agility: g(c.base.agility),
-    crit: g(c.base.crit),
+    hp: g(b.hp),
+    mp: g(b.mp),
+    attack: g(b.attack),
+    defense: g(b.defense),
+    hit: g(b.hit),
+    agility: g(b.agility),
+    crit: g(b.crit),
     move: c.move,
     weaponType: c.weaponType ?? 0,
     goldCap: 0,
     defaultItems: items,
     skills: c.hero ? skills.map(heroPackSkill) : skills,
     ...(c.chain ? { chain: true } : {}),
+    ...(c.tier ? { tier: c.tier, ...(c.tweak ? { tweak: c.tweak } : {}) } : {}),
   };
 }
 
@@ -307,6 +310,8 @@ function packSkill(s: PackSkillJson, skillId: number, group: number | null, temp
     ...(s.drugText ? { drugText: s.drugText } : {}),
     ...(s.calm ? { calm: true } : {}),
     ...(s.cannon ? { cannon: true } : {}),
+    ...(s.volley ? { volley: true } : {}),
+    ...(s.damageScale !== undefined ? { damageScale: s.damageScale } : {}),
     ...(s.covert ? { covert: true } : {}),
     ...(s.stunFor ? { stunFor: s.stunFor } : {}),
     ...(s.vsStunned ? { vsStunned: s.vsStunned } : {}),
