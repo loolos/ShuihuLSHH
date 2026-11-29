@@ -9,7 +9,10 @@
     "custom": "dukou-chuan"
   },
   "tint": "night",
-  "bgm": ["naval", "eerie"],
+  "bgm": [
+    "naval",
+    "eerie"
+  ],
   "units": [
     {
       "id": "songjiang",
@@ -126,7 +129,10 @@
       "ai": 8,
       "facing": 2,
       "name": "庄客",
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "zhuangke-"
+      ]
     },
     {
       "id": "zhuangke-2",
@@ -138,7 +144,10 @@
       "ai": 8,
       "facing": 2,
       "name": "庄客",
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "zhuangke-"
+      ]
     },
     {
       "id": "zhuangke-3",
@@ -150,7 +159,10 @@
       "ai": 8,
       "facing": 2,
       "name": "庄客",
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "zhuangke-"
+      ]
     }
   ],
   "script": [
@@ -179,15 +191,7 @@
         ],
         [
           "appear",
-          "zhuangke-1"
-        ],
-        [
-          "appear",
-          "zhuangke-2"
-        ],
-        [
-          "appear",
-          "zhuangke-3"
+          "@zhuangke-"
         ],
         [
           "move",

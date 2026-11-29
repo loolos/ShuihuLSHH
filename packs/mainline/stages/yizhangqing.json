@@ -197,7 +197,10 @@
    "ai": 0,
    "name": "梁山喽啰",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "ll"
+   ]
   },
   {
    "id": "ll2",
@@ -210,7 +213,10 @@
    "ai": 0,
    "name": "梁山喽啰",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "ll"
+   ]
   },
   {
    "id": "ll3",
@@ -223,7 +229,10 @@
    "ai": 0,
    "name": "梁山喽啰",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "ll"
+   ]
   },
   {
    "id": "ll4",
@@ -236,7 +245,10 @@
    "ai": 0,
    "name": "梁山喽啰",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "ll"
+   ]
   },
   {
    "id": "ll5",
@@ -249,7 +261,10 @@
    "ai": 0,
    "name": "梁山喽啰",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "ll"
+   ]
   },
   {
    "id": "ll6",
@@ -262,7 +277,10 @@
    "ai": 0,
    "name": "梁山喽啰",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "ll"
+   ]
   },
   {
    "id": "ll7",
@@ -275,7 +293,10 @@
    "ai": 0,
    "name": "梁山喽啰",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "ll"
+   ]
   },
   {
    "id": "ll8",
@@ -288,7 +309,10 @@
    "ai": 0,
    "name": "梁山喽啰",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "ll"
+   ]
   },
   {
    "id": "ll9",
@@ -301,7 +325,10 @@
    "ai": 0,
    "name": "梁山喽啰",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "ll"
+   ]
   },
   {
    "id": "ll10",
@@ -314,7 +341,10 @@
    "ai": 0,
    "name": "梁山喽啰",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "ll"
+   ]
   },
   {
    "id": "linchong",
@@ -339,7 +369,7 @@
    "name": "祝龙",
    "enemyRank": "leader",
    "levelOffset": 2,
-   "hpMultiplier": 1.0
+   "hpMultiplier": 1
   },
   {
    "id": "luan",
@@ -365,7 +395,10 @@
    "facing": 3,
    "ai": 11,
    "name": "祝龙护卫",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "a2",
@@ -377,7 +410,10 @@
    "facing": 3,
    "ai": 11,
    "name": "祝龙护卫",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "a3",
@@ -389,7 +425,10 @@
    "facing": 3,
    "ai": 11,
    "name": "祝龙护卫",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "a4",
@@ -401,7 +440,10 @@
    "facing": 3,
    "ai": 11,
    "name": "祝龙护卫",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "a5",
@@ -413,7 +455,10 @@
    "facing": 3,
    "ai": 11,
    "name": "祝龙护卫",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "a6",
@@ -425,7 +470,10 @@
    "facing": 3,
    "ai": 11,
    "name": "祝龙护卫",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "a7",
@@ -437,7 +485,10 @@
    "facing": 3,
    "ai": 11,
    "name": "祝龙护卫",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "a8",
@@ -449,7 +500,10 @@
    "facing": 3,
    "ai": 11,
    "name": "祝龙护卫",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "e1",
@@ -461,7 +515,10 @@
    "facing": 3,
    "ai": 11,
    "name": "祝家庄庄客",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "e"
+   ]
   },
   {
    "id": "e2",
@@ -473,7 +530,10 @@
    "facing": 3,
    "ai": 11,
    "name": "祝家庄庄客",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "e"
+   ]
   },
   {
    "id": "e3",
@@ -485,7 +545,10 @@
    "facing": 3,
    "ai": 11,
    "name": "祝家庄庄客",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "e"
+   ]
   },
   {
    "id": "e4",
@@ -497,7 +560,10 @@
    "facing": 3,
    "ai": 11,
    "name": "祝家庄庄客",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "e"
+   ]
   },
   {
    "id": "e5",
@@ -509,7 +575,10 @@
    "facing": 3,
    "ai": 11,
    "name": "庄客弓手",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "e"
+   ]
   },
   {
    "id": "e6",
@@ -521,7 +590,10 @@
    "facing": 3,
    "ai": 11,
    "name": "庄客弓手",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "e"
+   ]
   },
   {
    "id": "e7",
@@ -533,7 +605,10 @@
    "facing": 3,
    "ai": 11,
    "name": "祝家庄庄客",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "e"
+   ]
   },
   {
    "id": "e8",
@@ -545,7 +620,10 @@
    "facing": 3,
    "ai": 11,
    "name": "祝家庄教头",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "e"
+   ]
   },
   {
    "id": "f1",
@@ -557,7 +635,10 @@
    "facing": 3,
    "ai": 11,
    "name": "祝家庄庄客",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "f"
+   ]
   },
   {
    "id": "f2",
@@ -569,7 +650,10 @@
    "facing": 3,
    "ai": 11,
    "name": "祝家庄庄客",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "f"
+   ]
   },
   {
    "id": "f3",
@@ -581,7 +665,10 @@
    "facing": 3,
    "ai": 11,
    "name": "祝家庄庄客",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "f"
+   ]
   },
   {
    "id": "f4",
@@ -593,7 +680,10 @@
    "facing": 3,
    "ai": 11,
    "name": "祝家庄庄客",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "f"
+   ]
   },
   {
    "id": "f5",
@@ -605,7 +695,10 @@
    "facing": 3,
    "ai": 11,
    "name": "庄客弓手",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "f"
+   ]
   },
   {
    "id": "f6",
@@ -617,7 +710,10 @@
    "level": 30,
    "facing": 3,
    "ai": 11,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "f"
+   ]
   },
   {
    "id": "f7",
@@ -629,7 +725,10 @@
    "facing": 3,
    "ai": 11,
    "name": "祝家庄庄客",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "f"
+   ]
   },
   {
    "id": "f8",
@@ -641,7 +740,10 @@
    "facing": 3,
    "ai": 11,
    "name": "祝家庄庄客",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "f"
+   ]
   },
   {
    "id": "ng1",
@@ -707,7 +809,7 @@
    "name": "祝彪",
    "enemyRank": "leader",
    "levelOffset": 2,
-   "hpMultiplier": 2.0,
+   "hpMultiplier": 2,
    "hidden": true
   },
   {
@@ -721,7 +823,10 @@
    "ai": 0,
    "name": "祝家庄马军",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "b"
+   ]
   },
   {
    "id": "b2",
@@ -734,7 +839,10 @@
    "ai": 0,
    "name": "祝家庄马军",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "b"
+   ]
   },
   {
    "id": "b3",
@@ -747,7 +855,10 @@
    "ai": 0,
    "name": "祝家庄马军",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "b"
+   ]
   },
   {
    "id": "b4",
@@ -760,7 +871,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "b"
+   ]
   },
   {
    "id": "b5",
@@ -773,7 +887,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "b"
+   ]
   },
   {
    "id": "b6",
@@ -786,7 +903,10 @@
    "ai": 0,
    "name": "庄客弓手",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "b"
+   ]
   },
   {
    "id": "b7",
@@ -799,7 +919,10 @@
    "ai": 0,
    "name": "祝家庄马军",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "b"
+   ]
   },
   {
    "id": "b8",
@@ -812,7 +935,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "b"
+   ]
   },
   {
    "id": "husanniang",
@@ -827,7 +953,7 @@
    "name": "一丈青扈三娘",
    "enemyRank": "leader",
    "levelOffset": 2,
-   "hpMultiplier": 1.0,
+   "hpMultiplier": 1,
    "hidden": true
   },
   {
@@ -842,7 +968,10 @@
    "name": "扈家庄马军",
    "levelOffset": 1,
    "hidden": true,
-   "target": "songjiang"
+   "target": "songjiang",
+   "tags": [
+    "h"
+   ]
   },
   {
    "id": "h2",
@@ -856,7 +985,10 @@
    "name": "扈家庄马军",
    "levelOffset": 1,
    "hidden": true,
-   "target": "songjiang"
+   "target": "songjiang",
+   "tags": [
+    "h"
+   ]
   },
   {
    "id": "h3",
@@ -869,7 +1001,10 @@
    "ai": 0,
    "name": "扈家庄马军",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "h"
+   ]
   },
   {
    "id": "h4",
@@ -882,7 +1017,10 @@
    "ai": 0,
    "name": "扈家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "h"
+   ]
   },
   {
    "id": "h5",
@@ -895,7 +1033,10 @@
    "ai": 0,
    "name": "扈家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "h"
+   ]
   },
   {
    "id": "h6",
@@ -908,7 +1049,10 @@
    "ai": 0,
    "name": "扈家庄弓手",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "h"
+   ]
   },
   {
    "id": "h7",
@@ -921,7 +1065,10 @@
    "ai": 0,
    "name": "扈家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "h"
+   ]
   },
   {
    "id": "h8",
@@ -934,7 +1081,10 @@
    "ai": 0,
    "name": "扈家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "h"
+   ]
   },
   {
    "id": "c1",
@@ -947,7 +1097,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "c2",
@@ -960,7 +1113,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "c3",
@@ -973,7 +1129,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "c4",
@@ -986,7 +1145,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "c5",
@@ -999,7 +1161,10 @@
    "ai": 0,
    "name": "庄客弓手",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "c6",
@@ -1012,7 +1177,10 @@
    "ai": 0,
    "name": "祝家庄教头",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "g1",
@@ -1025,7 +1193,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "g"
+   ]
   },
   {
    "id": "g2",
@@ -1038,7 +1209,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "g"
+   ]
   },
   {
    "id": "g3",
@@ -1051,7 +1225,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "g"
+   ]
   },
   {
    "id": "g4",
@@ -1064,7 +1241,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "g"
+   ]
   },
   {
    "id": "g5",
@@ -1077,7 +1257,10 @@
    "facing": 0,
    "ai": 0,
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "g"
+   ]
   },
   {
    "id": "g6",
@@ -1090,7 +1273,10 @@
    "ai": 0,
    "name": "庄客弓手",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "g"
+   ]
   },
   {
    "id": "g7",
@@ -1103,7 +1289,10 @@
    "ai": 0,
    "name": "祝家庄马军",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "g"
+   ]
   },
   {
    "id": "g8",
@@ -1116,7 +1305,10 @@
    "ai": 0,
    "name": "祝家庄马军",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "g"
+   ]
   },
   {
    "id": "k1",
@@ -1130,7 +1322,10 @@
    "target": "songjiang",
    "name": "扈家庄庄客",
    "levelOffset": 2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "k"
+   ]
   },
   {
    "id": "k2",
@@ -1144,7 +1339,10 @@
    "target": "songjiang",
    "name": "扈家庄庄客",
    "levelOffset": 2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "k"
+   ]
   },
   {
    "id": "k3",
@@ -1158,7 +1356,10 @@
    "target": "songjiang",
    "name": "扈家庄庄客",
    "levelOffset": 2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "k"
+   ]
   },
   {
    "id": "k4",
@@ -1172,7 +1373,10 @@
    "target": "songjiang",
    "name": "祝家庄教头",
    "levelOffset": 2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "k"
+   ]
   },
   {
    "id": "k5",
@@ -1186,7 +1390,10 @@
    "target": "songjiang",
    "name": "扈家庄弓手",
    "levelOffset": 2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "k"
+   ]
   },
   {
    "id": "k6",
@@ -1200,7 +1407,10 @@
    "target": "songjiang",
    "name": "扈家庄弓手",
    "levelOffset": 2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "k"
+   ]
   },
   {
    "id": "k7",
@@ -1214,7 +1424,10 @@
    "target": "songjiang",
    "name": "扈家庄马军",
    "levelOffset": 2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "k"
+   ]
   },
   {
    "id": "k8",
@@ -1228,7 +1441,10 @@
    "target": "songjiang",
    "name": "扈家庄马军",
    "levelOffset": 2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "k"
+   ]
   },
   {
    "id": "j1",
@@ -1241,7 +1457,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "j"
+   ]
   },
   {
    "id": "j2",
@@ -1254,7 +1473,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "j"
+   ]
   },
   {
    "id": "j3",
@@ -1267,7 +1489,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "j"
+   ]
   },
   {
    "id": "j4",
@@ -1280,7 +1505,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "j"
+   ]
   },
   {
    "id": "j5",
@@ -1293,7 +1521,10 @@
    "ai": 0,
    "name": "庄客弓手",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "j"
+   ]
   },
   {
    "id": "j6",
@@ -1306,7 +1537,10 @@
    "ai": 0,
    "name": "庄客弓手",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "j"
+   ]
   },
   {
    "id": "d1",
@@ -1319,7 +1553,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "d"
+   ]
   },
   {
    "id": "d2",
@@ -1332,7 +1569,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "d"
+   ]
   },
   {
    "id": "d3",
@@ -1345,7 +1585,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "d"
+   ]
   },
   {
    "id": "d4",
@@ -1358,7 +1601,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "d"
+   ]
   },
   {
    "id": "d5",
@@ -1371,7 +1617,10 @@
    "ai": 0,
    "name": "庄客弓手",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "d"
+   ]
   },
   {
    "id": "d6",
@@ -1384,7 +1633,10 @@
    "ai": 0,
    "name": "庄客弓手",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "d"
+   ]
   },
   {
    "id": "d7",
@@ -1397,7 +1649,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "d"
+   ]
   },
   {
    "id": "d8",
@@ -1410,7 +1665,10 @@
    "facing": 3,
    "ai": 0,
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "d"
+   ]
   }
  ],
  "script": [
@@ -1498,43 +1756,7 @@
     ],
     [
      "appear",
-     "ll1"
-    ],
-    [
-     "appear",
-     "ll2"
-    ],
-    [
-     "appear",
-     "ll3"
-    ],
-    [
-     "appear",
-     "ll4"
-    ],
-    [
-     "appear",
-     "ll5"
-    ],
-    [
-     "appear",
-     "ll6"
-    ],
-    [
-     "appear",
-     "ll7"
-    ],
-    [
-     "appear",
-     "ll8"
-    ],
-    [
-     "appear",
-     "ll9"
-    ],
-    [
-     "appear",
-     "ll10"
+     "@ll"
     ],
     [
      "say",
@@ -1584,35 +1806,7 @@
     ],
     [
      "appear",
-     "h1"
-    ],
-    [
-     "appear",
-     "h2"
-    ],
-    [
-     "appear",
-     "h3"
-    ],
-    [
-     "appear",
-     "h4"
-    ],
-    [
-     "appear",
-     "h5"
-    ],
-    [
-     "appear",
-     "h6"
-    ],
-    [
-     "appear",
-     "h7"
-    ],
-    [
-     "appear",
-     "h8"
+     "@h"
     ],
     [
      "move",
@@ -2066,131 +2260,21 @@
     ],
     [
      "setAi",
-     "e1",
+     "@e",
      0
     ],
     [
      "setAi",
-     "e2",
-     0
-    ],
-    [
-     "setAi",
-     "e3",
-     0
-    ],
-    [
-     "setAi",
-     "e4",
-     0
-    ],
-    [
-     "setAi",
-     "e5",
-     0
-    ],
-    [
-     "setAi",
-     "e6",
-     0
-    ],
-    [
-     "setAi",
-     "e7",
-     0
-    ],
-    [
-     "setAi",
-     "e8",
-     0
-    ],
-    [
-     "setAi",
-     "f1",
-     0
-    ],
-    [
-     "setAi",
-     "f2",
-     0
-    ],
-    [
-     "setAi",
-     "f3",
-     0
-    ],
-    [
-     "setAi",
-     "f4",
-     0
-    ],
-    [
-     "setAi",
-     "f5",
-     0
-    ],
-    [
-     "setAi",
-     "f6",
-     0
-    ],
-    [
-     "setAi",
-     "f7",
-     0
-    ],
-    [
-     "setAi",
-     "f8",
+     "@f",
      0
     ],
     [
      "appear",
-     "c1"
+     "@c"
     ],
     [
      "appear",
-     "c2"
-    ],
-    [
-     "appear",
-     "c3"
-    ],
-    [
-     "appear",
-     "c4"
-    ],
-    [
-     "appear",
-     "c5"
-    ],
-    [
-     "appear",
-     "c6"
-    ],
-    [
-     "appear",
-     "j1"
-    ],
-    [
-     "appear",
-     "j2"
-    ],
-    [
-     "appear",
-     "j3"
-    ],
-    [
-     "appear",
-     "j4"
-    ],
-    [
-     "appear",
-     "j5"
-    ],
-    [
-     "appear",
-     "j6"
+     "@j"
     ],
     [
      "say",
@@ -2214,35 +2298,7 @@
     ],
     [
      "appear",
-     "k1"
-    ],
-    [
-     "appear",
-     "k2"
-    ],
-    [
-     "appear",
-     "k3"
-    ],
-    [
-     "appear",
-     "k4"
-    ],
-    [
-     "appear",
-     "k5"
-    ],
-    [
-     "appear",
-     "k6"
-    ],
-    [
-     "appear",
-     "k7"
-    ],
-    [
-     "appear",
-     "k8"
+     "@k"
     ]
    ]
   },
@@ -2257,35 +2313,7 @@
     ],
     [
      "appear",
-     "b1"
-    ],
-    [
-     "appear",
-     "b2"
-    ],
-    [
-     "appear",
-     "b3"
-    ],
-    [
-     "appear",
-     "b4"
-    ],
-    [
-     "appear",
-     "b5"
-    ],
-    [
-     "appear",
-     "b6"
-    ],
-    [
-     "appear",
-     "b7"
-    ],
-    [
-     "appear",
-     "b8"
+     "@b"
     ],
     [
      "say",
@@ -2344,35 +2372,7 @@
     ],
     [
      "appear",
-     "d1"
-    ],
-    [
-     "appear",
-     "d2"
-    ],
-    [
-     "appear",
-     "d3"
-    ],
-    [
-     "appear",
-     "d4"
-    ],
-    [
-     "appear",
-     "d5"
-    ],
-    [
-     "appear",
-     "d6"
-    ],
-    [
-     "appear",
-     "d7"
-    ],
-    [
-     "appear",
-     "d8"
+     "@d"
     ]
    ]
   },
@@ -2498,67 +2498,11 @@
     ],
     [
      "appear",
-     "g1"
+     "@g"
     ],
     [
      "appear",
-     "g2"
-    ],
-    [
-     "appear",
-     "g3"
-    ],
-    [
-     "appear",
-     "g4"
-    ],
-    [
-     "appear",
-     "g5"
-    ],
-    [
-     "appear",
-     "g6"
-    ],
-    [
-     "appear",
-     "g7"
-    ],
-    [
-     "appear",
-     "g8"
-    ],
-    [
-     "appear",
-     "k1"
-    ],
-    [
-     "appear",
-     "k2"
-    ],
-    [
-     "appear",
-     "k3"
-    ],
-    [
-     "appear",
-     "k4"
-    ],
-    [
-     "appear",
-     "k5"
-    ],
-    [
-     "appear",
-     "k6"
-    ],
-    [
-     "appear",
-     "k7"
-    ],
-    [
-     "appear",
-     "k8"
+     "@k"
     ],
     [
      "say",
@@ -2718,67 +2662,11 @@
     ],
     [
      "appear",
-     "g1"
+     "@g"
     ],
     [
      "appear",
-     "g2"
-    ],
-    [
-     "appear",
-     "g3"
-    ],
-    [
-     "appear",
-     "g4"
-    ],
-    [
-     "appear",
-     "g5"
-    ],
-    [
-     "appear",
-     "g6"
-    ],
-    [
-     "appear",
-     "g7"
-    ],
-    [
-     "appear",
-     "g8"
-    ],
-    [
-     "appear",
-     "k1"
-    ],
-    [
-     "appear",
-     "k2"
-    ],
-    [
-     "appear",
-     "k3"
-    ],
-    [
-     "appear",
-     "k4"
-    ],
-    [
-     "appear",
-     "k5"
-    ],
-    [
-     "appear",
-     "k6"
-    ],
-    [
-     "appear",
-     "k7"
-    ],
-    [
-     "appear",
-     "k8"
+     "@k"
     ],
     [
      "say",
@@ -2843,70 +2731,7 @@
     ],
     [
      "standDown",
-     "a1",
-     {
-      "leave": true,
-      "reward": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "a2",
-     {
-      "leave": true,
-      "reward": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "a3",
-     {
-      "leave": true,
-      "reward": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "a4",
-     {
-      "leave": true,
-      "reward": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "a5",
-     {
-      "leave": true,
-      "reward": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "a6",
-     {
-      "leave": true,
-      "reward": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "a7",
-     {
-      "leave": true,
-      "reward": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "a8",
+     "@a",
      {
       "leave": true,
       "reward": true,

@@ -47,7 +47,10 @@
    "facing": 3,
    "ai": 8,
    "hidden": true,
-   "name": "文官"
+   "name": "文官",
+   "tags": [
+    "guan"
+   ]
   },
   {
    "id": "guan1",
@@ -59,7 +62,10 @@
    "facing": 3,
    "ai": 8,
    "hidden": true,
-   "name": "文官"
+   "name": "文官",
+   "tags": [
+    "guan"
+   ]
   },
   {
    "id": "guan2",
@@ -71,7 +77,10 @@
    "facing": 1,
    "ai": 8,
    "hidden": true,
-   "name": "武官"
+   "name": "武官",
+   "tags": [
+    "guan"
+   ]
   },
   {
    "id": "guan3",
@@ -83,7 +92,10 @@
    "facing": 1,
    "ai": 8,
    "hidden": true,
-   "name": "武官"
+   "name": "武官",
+   "tags": [
+    "guan"
+   ]
   },
   {
    "id": "huyanzhuo",
@@ -148,19 +160,7 @@
     ],
     [
      "appear",
-     "guan0"
-    ],
-    [
-     "appear",
-     "guan1"
-    ],
-    [
-     "appear",
-     "guan2"
-    ],
-    [
-     "appear",
-     "guan3"
+     "@guan"
     ],
     [
      "narrate",
@@ -204,19 +204,7 @@
     ],
     [
      "leave",
-     "guan0"
-    ],
-    [
-     "leave",
-     "guan1"
-    ],
-    [
-     "leave",
-     "guan2"
-    ],
-    [
-     "leave",
-     "guan3"
+     "@guan"
     ],
     [
      "title",

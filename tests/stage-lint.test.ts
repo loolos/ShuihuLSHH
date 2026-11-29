@@ -5,7 +5,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { Battle } from '../src/rules/battle.ts';
 import { buildT2S, loadGameData } from '../src/rules/load.ts';
-import { compileStage, stageKind } from '../src/packs/build.ts';
+import { compileStage, expandScript, stageKind } from '../src/packs/build.ts';
 import { packIds, readPackDir } from '../src/packs/source-node.ts';
 import type { PackStageJson } from '../src/packs/types.ts';
 import { DATA, NodeFiles } from '../tools/sim-lib.ts';
@@ -64,8 +64,8 @@ describe('每关体检：关卡 JSON', () => {
         // 判断过的标志都有地方设上（写错名字的话那个区块永远不触发 / 永远触发）
         const set = flagsSet(s);
         expect([...flagsRead(s)].filter((f) => !set.has(f)), '判断了但从来没设上的标志').toEqual([]);
-        // 隐藏单位总要被剧本点到名才会登场，没点到的是多余的
-        const named = strings([s.script, { ...s, units: undefined, script: undefined }]);
+        // 隐藏单位总要被剧本点到名才会登场，没点到的是多余的（"@标签" 按展开后的算）
+        const named = strings([expandScript(s), { ...s, units: undefined, script: undefined }]);
         expect(s.units.filter((u) => u.hidden && !named.has(u.id)).map((u) => u.id), '从不登场的隐藏单位').toEqual([]);
       });
 });

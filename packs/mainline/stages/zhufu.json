@@ -158,7 +158,10 @@
       "facing": 2,
       "name": "土兵",
       "ai": 8,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "a"
+      ]
     },
     {
       "id": "a2",
@@ -170,7 +173,10 @@
       "facing": 2,
       "name": "土兵",
       "ai": 8,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "a"
+      ]
     },
     {
       "id": "a3",
@@ -182,7 +188,10 @@
       "facing": 0,
       "name": "土兵",
       "ai": 8,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "a"
+      ]
     },
     {
       "id": "a4",
@@ -194,7 +203,10 @@
       "facing": 0,
       "name": "土兵",
       "ai": 8,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "a"
+      ]
     },
     {
       "id": "a5",
@@ -206,7 +218,10 @@
       "facing": 1,
       "name": "土兵",
       "ai": 8,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "a"
+      ]
     },
     {
       "id": "a6",
@@ -218,7 +233,10 @@
       "facing": 1,
       "name": "土兵弓手",
       "ai": 8,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "a"
+      ]
     },
     {
       "id": "b1",
@@ -230,7 +248,10 @@
       "facing": 0,
       "name": "土兵",
       "ai": 8,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "b"
+      ]
     },
     {
       "id": "b2",
@@ -242,7 +263,10 @@
       "facing": 0,
       "name": "土兵",
       "ai": 8,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "b"
+      ]
     },
     {
       "id": "b3",
@@ -254,7 +278,10 @@
       "facing": 0,
       "name": "土兵",
       "ai": 8,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "b"
+      ]
     },
     {
       "id": "b4",
@@ -266,7 +293,10 @@
       "facing": 0,
       "name": "土兵弓手",
       "ai": 8,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "b"
+      ]
     },
     {
       "id": "b5",
@@ -278,7 +308,10 @@
       "facing": 0,
       "name": "土兵",
       "ai": 8,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "b"
+      ]
     },
     {
       "id": "b6",
@@ -290,7 +323,10 @@
       "facing": 0,
       "name": "土兵弓手",
       "ai": 8,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "b"
+      ]
     },
     {
       "id": "c1",
@@ -302,7 +338,10 @@
       "facing": 3,
       "name": "猎户",
       "ai": 8,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "c"
+      ]
     },
     {
       "id": "c2",
@@ -314,7 +353,10 @@
       "facing": 3,
       "name": "猎户",
       "ai": 8,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "c"
+      ]
     },
     {
       "id": "c3",
@@ -326,7 +368,10 @@
       "facing": 3,
       "name": "猎户",
       "ai": 8,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "c"
+      ]
     },
     {
       "id": "c4",
@@ -338,7 +383,10 @@
       "facing": 3,
       "name": "猎户",
       "ai": 8,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "c"
+      ]
     },
     {
       "id": "c5",
@@ -350,7 +398,10 @@
       "facing": 3,
       "name": "猎户",
       "ai": 8,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "c"
+      ]
     },
     {
       "id": "c6",
@@ -362,7 +413,10 @@
       "facing": 3,
       "name": "猎户",
       "ai": 8,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "c"
+      ]
     },
     {
       "id": "caotaigong",
@@ -541,92 +595,17 @@
         ],
         [
           "setAi",
-          "a1",
+          "@a",
           0
         ],
         [
           "setAi",
-          "a2",
+          "@b",
           0
         ],
         [
           "setAi",
-          "a3",
-          0
-        ],
-        [
-          "setAi",
-          "a4",
-          0
-        ],
-        [
-          "setAi",
-          "a5",
-          0
-        ],
-        [
-          "setAi",
-          "a6",
-          0
-        ],
-        [
-          "setAi",
-          "b1",
-          0
-        ],
-        [
-          "setAi",
-          "b2",
-          0
-        ],
-        [
-          "setAi",
-          "b3",
-          0
-        ],
-        [
-          "setAi",
-          "b4",
-          0
-        ],
-        [
-          "setAi",
-          "b5",
-          0
-        ],
-        [
-          "setAi",
-          "b6",
-          0
-        ],
-        [
-          "setAi",
-          "c1",
-          0
-        ],
-        [
-          "setAi",
-          "c2",
-          0
-        ],
-        [
-          "setAi",
-          "c3",
-          0
-        ],
-        [
-          "setAi",
-          "c4",
-          0
-        ],
-        [
-          "setAi",
-          "c5",
-          0
-        ],
-        [
-          "setAi",
-          "c6",
+          "@c",
           0
         ],
         [
@@ -658,92 +637,17 @@
         ],
         [
           "setAi",
-          "a1",
+          "@a",
           0
         ],
         [
           "setAi",
-          "a2",
+          "@b",
           0
         ],
         [
           "setAi",
-          "a3",
-          0
-        ],
-        [
-          "setAi",
-          "a4",
-          0
-        ],
-        [
-          "setAi",
-          "a5",
-          0
-        ],
-        [
-          "setAi",
-          "a6",
-          0
-        ],
-        [
-          "setAi",
-          "b1",
-          0
-        ],
-        [
-          "setAi",
-          "b2",
-          0
-        ],
-        [
-          "setAi",
-          "b3",
-          0
-        ],
-        [
-          "setAi",
-          "b4",
-          0
-        ],
-        [
-          "setAi",
-          "b5",
-          0
-        ],
-        [
-          "setAi",
-          "b6",
-          0
-        ],
-        [
-          "setAi",
-          "c1",
-          0
-        ],
-        [
-          "setAi",
-          "c2",
-          0
-        ],
-        [
-          "setAi",
-          "c3",
-          0
-        ],
-        [
-          "setAi",
-          "c4",
-          0
-        ],
-        [
-          "setAi",
-          "c5",
-          0
-        ],
-        [
-          "setAi",
-          "c6",
+          "@c",
           0
         ],
         [
@@ -1042,84 +946,14 @@
         ],
         [
           "leave",
-          "a1",
+          "@a",
           {
             "awake": true
           }
         ],
         [
           "leave",
-          "a2",
-          {
-            "awake": true
-          }
-        ],
-        [
-          "leave",
-          "a3",
-          {
-            "awake": true
-          }
-        ],
-        [
-          "leave",
-          "a4",
-          {
-            "awake": true
-          }
-        ],
-        [
-          "leave",
-          "a5",
-          {
-            "awake": true
-          }
-        ],
-        [
-          "leave",
-          "a6",
-          {
-            "awake": true
-          }
-        ],
-        [
-          "leave",
-          "b1",
-          {
-            "awake": true
-          }
-        ],
-        [
-          "leave",
-          "b2",
-          {
-            "awake": true
-          }
-        ],
-        [
-          "leave",
-          "b3",
-          {
-            "awake": true
-          }
-        ],
-        [
-          "leave",
-          "b4",
-          {
-            "awake": true
-          }
-        ],
-        [
-          "leave",
-          "b5",
-          {
-            "awake": true
-          }
-        ],
-        [
-          "leave",
-          "b6",
+          "@b",
           {
             "awake": true
           }
@@ -1131,32 +965,7 @@
         ],
         [
           "setAi",
-          "c1",
-          0
-        ],
-        [
-          "setAi",
-          "c2",
-          0
-        ],
-        [
-          "setAi",
-          "c3",
-          0
-        ],
-        [
-          "setAi",
-          "c4",
-          0
-        ],
-        [
-          "setAi",
-          "c5",
-          0
-        ],
-        [
-          "setAi",
-          "c6",
+          "@c",
           0
         ],
         [

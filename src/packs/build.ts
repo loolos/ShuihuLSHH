@@ -14,7 +14,7 @@ import { withTierFalloff } from '../rules/tier-falloff.ts';
 import type { Member } from '../rules/campaign.ts';
 import type { RecolorGroup } from './recolor.ts';
 import { royaleInput, royaleStage } from './royale.ts';
-import type { PackBlockJson, PackClassJson, PackJson, PackSkillJson, PackStageJson, PackUnitJson } from './types.ts';
+import type { PackBlockJson, PackClassJson, PackJson, PackOpJson, PackSkillJson, PackStageJson, PackTrigger, PackUnitJson } from './types.ts';
 
 /** 精灵图条的说明文件（tools/render-sprites.py 输出的 sprites.json） */
 export interface SpriteSheetJson {
@@ -434,7 +434,7 @@ export function compileStage(rt: PackRuntime, stage: PackStageJson, files: FileS
   const classRef = (v: unknown) => (typeof v === 'number' ? v : (rt.classIds.get(String(v)) ?? fail(`${stage.id}: 没有职业 ${String(v)}`)));
   const flagIds = new Map<string, number>();
   const flagRef = (v: unknown) => flagIds.get(String(v)) ?? flagIds.set(String(v), flagIds.size + 1).get(String(v))!;
-  const blocks = stage.script.map((b, i) => compileBlock(b, i, { flagRef, charOf, classRef, unitRef, skillRef, hasUnit: (id) => byId.has(id), traps: stage.traps, tidBase: `${rt.id}/${stage.id}`, itemRef: (v) => (typeof v === 'number' ? v : (rt.itemIds.get(String(v)) ?? fail(`${stage.id}: 没有道具 ${String(v)}`))) }));
+  const blocks = expandScript(stage).map((b, i) => compileBlock(b, i, { flagRef, charOf, classRef, unitRef, skillRef, hasUnit: (id) => byId.has(id), traps: stage.traps, tidBase: `${rt.id}/${stage.id}`, itemRef: (v) => (typeof v === 'number' ? v : (rt.itemIds.get(String(v)) ?? fail(`${stage.id}: 没有道具 ${String(v)}`))) }));
   const idx = (id: unknown) => unitRef(id).act.index;
   const cell = ([x, y]: [number, number]) => ({ x, y });
   const sg = stage.siege;
@@ -532,6 +532,44 @@ interface Refs {
 
 /** 步骤（或剧情选项）末尾的多语言编号 "#n"（§10.3）：拿掉并返回编号 */
 export const LINE_ID = /^#\d+$/;
+/**
+ * 剧本简写【新】（可维护性改进第 1 条，负责人 2026-11-29；§15.2「剧本简写」），编译前展开成普通区块，引擎不用改：
+ * - on.turn 写 [从, 到]：区间里每回合抄一份区块。没写 repeat 的只执行一次：每份都加一个内部标志，执行时设上，其余几份就不再执行。
+ * - 指令第一项写 "@标签"：对 units[].tags 含这个标签的每个人各写一条（按 units 里的先后）。
+ */
+export function expandScript(stage: PackStageJson): PackBlockJson[] {
+  const tagged = new Map<string, string[]>();
+  for (const u of stage.units) for (const t of u.tags ?? []) tagged.set(t, [...(tagged.get(t) ?? []), u.id]);
+  const expandOps = (ops: PackOpJson[]) =>
+    ops.flatMap((step) => {
+      const who = step[1];
+      if (typeof who !== 'string' || !who.startsWith('@')) return [step];
+      const ids = tagged.get(who.slice(1)) ?? fail(`${stage.id}: 没有带标签 ${who.slice(1)} 的单位`);
+      return ids.map((id) => [step[0], id, ...step.slice(2)] as PackOpJson);
+    });
+  const out: PackBlockJson[] = [];
+  stage.script.forEach((b, i) => {
+    const on = b.on;
+    const range = typeof on === 'object' && 'turn' in on && Array.isArray(on.turn) ? on.turn : undefined;
+    if (b.repeat && !range) fail(`${stage.id}: 第 ${i} 个区块：repeat 只能配 on.turn 的 [从, 到]`);
+    const ops = expandOps(b.do);
+    if (!range) return void out.push(ops === b.do ? b : { ...b, do: ops });
+    const [from, to] = range;
+    if (!(Number.isInteger(from) && Number.isInteger(to) && from >= 1 && to >= from)) fail(`${stage.id}: 第 ${i} 个区块：on.turn 的 [从, 到] 写错了`);
+    const once = `$once${i}`;
+    for (let t = from; t <= to; t++) {
+      const copy: PackBlockJson = { ...b, on: { ...(on as object), turn: t } as PackTrigger, do: ops };
+      delete copy.repeat;
+      if (!b.repeat) {
+        copy.unless = [...(b.unless === undefined ? [] : typeof b.unless === 'string' ? [b.unless] : b.unless), once];
+        copy.do = [['flag', once], ...ops];
+      }
+      out.push(copy);
+    }
+  });
+  return out;
+}
+
 function takeLineId(step: unknown[]): string | undefined {
   const last = step[step.length - 1];
   if (step.length > 1 && typeof last === 'string' && LINE_ID.test(last)) return (step.pop() as string).slice(1);
@@ -570,7 +608,7 @@ function compileBlock(b: PackBlockJson, index: number, r: Refs): PasBlock {
     cond = andAll([{ type: 100, arg: r.flagRef(on.flag) }, ...flagConds(b, r)]);
   }
   else if ((b.if !== undefined || b.unless !== undefined) && !('killed' in on) && !('fallen' in on) && !('near' in on) && !('hp' in on) && !('turn' in on) && !('did' in on) && !('enter' in on)) fail(`第 ${index} 个区块：if / unless 只能配 enemiesDefeated / allEnemiesDefeated / near / hp / turn / flag / did / enter`);
-  else if ('turn' in on) trigger = { kind: 'turn', turn: on.turn - 1, ...(b.if !== undefined || b.unless !== undefined ? { flagged: true } : {}), ...(on.enemyPhase ? { enemyPhase: true } : {}) };
+  else if ('turn' in on) trigger = { kind: 'turn', turn: (typeof on.turn === 'number' ? on.turn : fail(`第 ${index} 个区块：回合区间没展开`)) - 1, ...(b.if !== undefined || b.unless !== undefined ? { flagged: true } : {}), ...(on.enemyPhase ? { enemyPhase: true } : {}) };
   // dead 写单位 id；没有这个单位时当职业名（劫牢带枷的解珍：换了职业也要判负）【新】
   else if ('dead' in on) trigger = { kind: 'death', char: r.hasUnit?.(on.dead) === false ? r.classRef(on.dead) : r.charOf(on.dead) };
   else if ('enter' in on) {

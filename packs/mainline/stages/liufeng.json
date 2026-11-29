@@ -15,7 +15,10 @@
       20
     ]
   },
-  "bgm": ["march", "battle"],
+  "bgm": [
+    "march",
+    "battle"
+  ],
   "units": [
     {
       "id": "huarong",
@@ -146,7 +149,10 @@
       "facing": 2,
       "hidden": true,
       "levelOffset": -1,
-      "name": "青州追军都头"
+      "name": "青州追军都头",
+      "tags": [
+        "w2-"
+      ]
     },
     {
       "id": "w2-2",
@@ -158,7 +164,10 @@
       "facing": 2,
       "hidden": true,
       "levelOffset": -1,
-      "name": "青州押队都头"
+      "name": "青州押队都头",
+      "tags": [
+        "w2-"
+      ]
     },
     {
       "id": "w2-3",
@@ -170,7 +179,10 @@
       "facing": 2,
       "hidden": true,
       "levelOffset": -2,
-      "name": "青州追兵"
+      "name": "青州追兵",
+      "tags": [
+        "w2-"
+      ]
     },
     {
       "id": "w2-4",
@@ -182,7 +194,10 @@
       "facing": 2,
       "hidden": true,
       "levelOffset": -2,
-      "name": "青州追兵"
+      "name": "青州追兵",
+      "tags": [
+        "w2-"
+      ]
     },
     {
       "id": "w2-5",
@@ -194,7 +209,10 @@
       "facing": 2,
       "hidden": true,
       "levelOffset": -2,
-      "name": "青州追兵"
+      "name": "青州追兵",
+      "tags": [
+        "w2-"
+      ]
     },
     {
       "id": "w2-6",
@@ -206,7 +224,10 @@
       "facing": 2,
       "hidden": true,
       "levelOffset": -2,
-      "name": "青州弓手"
+      "name": "青州弓手",
+      "tags": [
+        "w2-"
+      ]
     },
     {
       "id": "w2-7",
@@ -218,7 +239,10 @@
       "facing": 2,
       "hidden": true,
       "levelOffset": -2,
-      "name": "青州弓手"
+      "name": "青州弓手",
+      "tags": [
+        "w2-"
+      ]
     },
     {
       "id": "w3-1",
@@ -294,7 +318,8 @@
     },
     {
       "id": "w3-7",
-      "class": "gongshou", "name": "青州弓弩都头",
+      "class": "gongshou",
+      "name": "青州弓弩都头",
       "side": "enemy",
       "x": 11,
       "y": 2,
@@ -317,7 +342,8 @@
     },
     {
       "id": "w3-9",
-      "class": "guanbing-chief", "name": "青州兵马都监",
+      "class": "guanbing-chief",
+      "name": "青州兵马都监",
       "side": "enemy",
       "x": 10,
       "y": 2,
@@ -360,7 +386,10 @@
       "levelOffset": -3,
       "facing": 2,
       "hidden": true,
-      "name": "青州追兵"
+      "name": "青州追兵",
+      "tags": [
+        "w2-"
+      ]
     },
     {
       "id": "w3-14",
@@ -511,35 +540,7 @@
         ],
         [
           "appear",
-          "w2-1"
-        ],
-        [
-          "appear",
-          "w2-2"
-        ],
-        [
-          "appear",
-          "w2-3"
-        ],
-        [
-          "appear",
-          "w2-4"
-        ],
-        [
-          "appear",
-          "w2-5"
-        ],
-        [
-          "appear",
-          "w2-6"
-        ],
-        [
-          "appear",
-          "w2-7"
-        ],
-        [
-          "appear",
-          "w2-8"
+          "@w2-"
         ],
         [
           "say",

@@ -92,7 +92,10 @@
       "ai": 0,
       "facing": 3,
       "name": "渔人",
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "yuren-"
+      ]
     },
     {
       "id": "yuren-2",
@@ -104,7 +107,10 @@
       "ai": 0,
       "facing": 3,
       "name": "渔人",
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "yuren-"
+      ]
     },
     {
       "id": "yuren-3",
@@ -116,7 +122,10 @@
       "ai": 0,
       "facing": 3,
       "name": "渔人",
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "yuren-"
+      ]
     },
     {
       "id": "yuren-4",
@@ -128,7 +137,10 @@
       "ai": 0,
       "facing": 3,
       "name": "渔人",
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "yuren-"
+      ]
     },
     {
       "id": "yuren-5",
@@ -140,7 +152,10 @@
       "ai": 0,
       "facing": 3,
       "name": "渔人",
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "yuren-"
+      ]
     },
     {
       "id": "yuren-6",
@@ -152,7 +167,10 @@
       "ai": 0,
       "facing": 3,
       "name": "渔人",
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "yuren-"
+      ]
     },
     {
       "id": "lan-1",
@@ -165,7 +183,10 @@
       "facing": 3,
       "name": "渔人",
       "hidden": true,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "lan-"
+      ]
     },
     {
       "id": "lan-2",
@@ -178,7 +199,10 @@
       "facing": 3,
       "name": "渔人",
       "hidden": true,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "lan-"
+      ]
     },
     {
       "id": "lan-3",
@@ -191,7 +215,10 @@
       "facing": 3,
       "name": "渔人",
       "hidden": true,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "lan-"
+      ]
     },
     {
       "id": "lan-4",
@@ -204,7 +231,10 @@
       "facing": 3,
       "name": "渔人",
       "hidden": true,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "lan-"
+      ]
     }
   ],
   "script": [
@@ -312,27 +342,7 @@
         ],
         [
           "leave",
-          "yuren-1"
-        ],
-        [
-          "leave",
-          "yuren-2"
-        ],
-        [
-          "leave",
-          "yuren-3"
-        ],
-        [
-          "leave",
-          "yuren-4"
-        ],
-        [
-          "leave",
-          "yuren-5"
-        ],
-        [
-          "leave",
-          "yuren-6"
+          "@yuren-"
         ],
         [
           "move",
@@ -449,19 +459,7 @@
         ],
         [
           "appear",
-          "lan-1"
-        ],
-        [
-          "appear",
-          "lan-2"
-        ],
-        [
-          "appear",
-          "lan-3"
-        ],
-        [
-          "appear",
-          "lan-4"
+          "@lan-"
         ],
         [
           "narrate",

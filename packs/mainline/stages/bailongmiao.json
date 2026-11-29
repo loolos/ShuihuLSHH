@@ -619,7 +619,10 @@
       "hidden": true,
       "name": "骑兵",
       "ai": 0,
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "r2_"
+      ]
     },
     {
       "id": "r2_2",
@@ -631,7 +634,10 @@
       "level": 27,
       "hidden": true,
       "ai": 0,
-      "levelOffset": -1
+      "levelOffset": -1,
+      "tags": [
+        "r2_"
+      ]
     },
     {
       "id": "r2_3",
@@ -644,7 +650,10 @@
       "hidden": true,
       "name": "官兵",
       "ai": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r2_"
+      ]
     },
     {
       "id": "r3_1",
@@ -657,7 +666,10 @@
       "hidden": true,
       "name": "骑兵",
       "ai": 0,
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "r3_"
+      ]
     },
     {
       "id": "r3_2",
@@ -670,7 +682,10 @@
       "hidden": true,
       "name": "官兵",
       "ai": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r3_"
+      ]
     },
     {
       "id": "r3_3",
@@ -682,7 +697,10 @@
       "level": 27,
       "hidden": true,
       "ai": 0,
-      "levelOffset": -1
+      "levelOffset": -1,
+      "tags": [
+        "r3_"
+      ]
     },
     {
       "id": "r4_1",
@@ -695,7 +713,10 @@
       "hidden": true,
       "name": "官兵",
       "ai": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r4_"
+      ]
     },
     {
       "id": "r4_2",
@@ -708,7 +729,10 @@
       "hidden": true,
       "name": "骑兵",
       "ai": 0,
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "r4_"
+      ]
     },
     {
       "id": "r4_3",
@@ -721,7 +745,10 @@
       "hidden": true,
       "name": "官兵",
       "ai": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r4_"
+      ]
     },
     {
       "id": "r5_1",
@@ -733,7 +760,10 @@
       "level": 27,
       "hidden": true,
       "ai": 0,
-      "levelOffset": -1
+      "levelOffset": -1,
+      "tags": [
+        "r5_"
+      ]
     },
     {
       "id": "r5_2",
@@ -746,7 +776,10 @@
       "hidden": true,
       "name": "骑兵",
       "ai": 0,
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "r5_"
+      ]
     },
     {
       "id": "r5_3",
@@ -759,7 +792,10 @@
       "hidden": true,
       "name": "官兵",
       "ai": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r5_"
+      ]
     },
     {
       "id": "r6_1",
@@ -772,7 +808,10 @@
       "hidden": true,
       "name": "骑兵",
       "ai": 0,
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "r6_"
+      ]
     },
     {
       "id": "r6_2",
@@ -784,7 +823,10 @@
       "level": 27,
       "hidden": true,
       "ai": 0,
-      "levelOffset": -1
+      "levelOffset": -1,
+      "tags": [
+        "r6_"
+      ]
     },
     {
       "id": "r6_3",
@@ -797,7 +839,10 @@
       "hidden": true,
       "name": "官兵",
       "ai": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r6_"
+      ]
     },
     {
       "id": "r7_1",
@@ -810,7 +855,10 @@
       "hidden": true,
       "name": "骑兵",
       "ai": 0,
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "r7_"
+      ]
     },
     {
       "id": "r7_2",
@@ -823,7 +871,10 @@
       "hidden": true,
       "name": "官兵",
       "ai": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r7_"
+      ]
     },
     {
       "id": "r7_3",
@@ -835,7 +886,10 @@
       "level": 27,
       "hidden": true,
       "ai": 0,
-      "levelOffset": -1
+      "levelOffset": -1,
+      "tags": [
+        "r7_"
+      ]
     },
     {
       "id": "r8_1",
@@ -848,7 +902,10 @@
       "hidden": true,
       "name": "官兵",
       "ai": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r8_"
+      ]
     },
     {
       "id": "r8_2",
@@ -861,7 +918,10 @@
       "hidden": true,
       "name": "骑兵",
       "ai": 0,
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "r8_"
+      ]
     },
     {
       "id": "r8_3",
@@ -874,7 +934,10 @@
       "hidden": true,
       "name": "官兵",
       "ai": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r8_"
+      ]
     },
     {
       "id": "r9_1",
@@ -886,7 +949,10 @@
       "level": 27,
       "hidden": true,
       "ai": 0,
-      "levelOffset": -1
+      "levelOffset": -1,
+      "tags": [
+        "r9_"
+      ]
     },
     {
       "id": "r9_2",
@@ -899,7 +965,10 @@
       "hidden": true,
       "name": "骑兵",
       "ai": 0,
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "r9_"
+      ]
     },
     {
       "id": "r9_3",
@@ -912,7 +981,10 @@
       "hidden": true,
       "name": "官兵",
       "ai": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r9_"
+      ]
     },
     {
       "id": "r10_1",
@@ -925,7 +997,10 @@
       "hidden": true,
       "name": "骑兵",
       "ai": 0,
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "r10_"
+      ]
     },
     {
       "id": "r10_2",
@@ -937,7 +1012,10 @@
       "level": 27,
       "hidden": true,
       "ai": 0,
-      "levelOffset": -1
+      "levelOffset": -1,
+      "tags": [
+        "r10_"
+      ]
     },
     {
       "id": "r10_3",
@@ -950,7 +1028,10 @@
       "hidden": true,
       "name": "官兵",
       "ai": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r10_"
+      ]
     },
     {
       "id": "r11_1",
@@ -963,7 +1044,10 @@
       "hidden": true,
       "name": "骑兵",
       "ai": 0,
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "r11_"
+      ]
     },
     {
       "id": "r11_2",
@@ -976,7 +1060,10 @@
       "hidden": true,
       "name": "官兵",
       "ai": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r11_"
+      ]
     },
     {
       "id": "r11_3",
@@ -988,7 +1075,10 @@
       "level": 27,
       "hidden": true,
       "ai": 0,
-      "levelOffset": -1
+      "levelOffset": -1,
+      "tags": [
+        "r11_"
+      ]
     },
     {
       "id": "r12_1",
@@ -1001,7 +1091,10 @@
       "hidden": true,
       "name": "官兵",
       "ai": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r12_"
+      ]
     },
     {
       "id": "r12_2",
@@ -1014,7 +1107,10 @@
       "hidden": true,
       "name": "骑兵",
       "ai": 0,
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "r12_"
+      ]
     },
     {
       "id": "r12_3",
@@ -1027,7 +1123,10 @@
       "hidden": true,
       "name": "官兵",
       "ai": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r12_"
+      ]
     },
     {
       "id": "g1",
@@ -1348,7 +1447,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r2_"
+      ]
     },
     {
       "id": "r2_5",
@@ -1361,7 +1463,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r2_"
+      ]
     },
     {
       "id": "r3_4",
@@ -1374,7 +1479,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r3_"
+      ]
     },
     {
       "id": "r3_5",
@@ -1387,7 +1495,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r3_"
+      ]
     },
     {
       "id": "r4_4",
@@ -1400,7 +1511,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r4_"
+      ]
     },
     {
       "id": "r4_5",
@@ -1413,7 +1527,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r4_"
+      ]
     },
     {
       "id": "r5_4",
@@ -1426,7 +1543,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r5_"
+      ]
     },
     {
       "id": "r5_5",
@@ -1439,7 +1559,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r5_"
+      ]
     },
     {
       "id": "r6_4",
@@ -1452,7 +1575,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r6_"
+      ]
     },
     {
       "id": "r6_5",
@@ -1465,7 +1591,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r6_"
+      ]
     },
     {
       "id": "r7_4",
@@ -1478,7 +1607,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r7_"
+      ]
     },
     {
       "id": "r7_5",
@@ -1491,7 +1623,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r7_"
+      ]
     },
     {
       "id": "r8_4",
@@ -1504,7 +1639,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r8_"
+      ]
     },
     {
       "id": "r8_5",
@@ -1517,7 +1655,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r8_"
+      ]
     },
     {
       "id": "r9_4",
@@ -1530,7 +1671,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r9_"
+      ]
     },
     {
       "id": "r9_5",
@@ -1543,7 +1687,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r9_"
+      ]
     },
     {
       "id": "r10_4",
@@ -1556,7 +1703,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r10_"
+      ]
     },
     {
       "id": "r10_5",
@@ -1569,7 +1719,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r10_"
+      ]
     },
     {
       "id": "r11_4",
@@ -1582,7 +1735,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r11_"
+      ]
     },
     {
       "id": "r11_5",
@@ -1595,7 +1751,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r11_"
+      ]
     },
     {
       "id": "r12_4",
@@ -1608,7 +1767,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r12_"
+      ]
     },
     {
       "id": "r12_5",
@@ -1621,7 +1783,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r12_"
+      ]
     },
     {
       "id": "r13_1",
@@ -1634,7 +1799,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r13_"
+      ]
     },
     {
       "id": "r13_2",
@@ -1647,7 +1815,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "r13_"
+      ]
     },
     {
       "id": "r13_3",
@@ -1660,7 +1831,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r13_"
+      ]
     },
     {
       "id": "r13_4",
@@ -1673,7 +1847,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r13_"
+      ]
     },
     {
       "id": "r13_5",
@@ -1686,7 +1863,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r13_"
+      ]
     },
     {
       "id": "r14_1",
@@ -1699,7 +1879,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r14_"
+      ]
     },
     {
       "id": "r14_2",
@@ -1712,7 +1895,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "r14_"
+      ]
     },
     {
       "id": "r14_3",
@@ -1725,7 +1911,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r14_"
+      ]
     },
     {
       "id": "r14_4",
@@ -1738,7 +1927,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r14_"
+      ]
     },
     {
       "id": "r14_5",
@@ -1751,7 +1943,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r14_"
+      ]
     },
     {
       "id": "r15_1",
@@ -1764,7 +1959,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r15_"
+      ]
     },
     {
       "id": "r15_2",
@@ -1777,7 +1975,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "r15_"
+      ]
     },
     {
       "id": "r15_3",
@@ -1790,7 +1991,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r15_"
+      ]
     },
     {
       "id": "r15_4",
@@ -1803,7 +2007,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r15_"
+      ]
     },
     {
       "id": "r15_5",
@@ -1816,7 +2023,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r15_"
+      ]
     },
     {
       "id": "r16_1",
@@ -1829,7 +2039,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r16_"
+      ]
     },
     {
       "id": "r16_2",
@@ -1842,7 +2055,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "r16_"
+      ]
     },
     {
       "id": "r16_3",
@@ -1855,7 +2071,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r16_"
+      ]
     },
     {
       "id": "r16_4",
@@ -1868,7 +2087,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r16_"
+      ]
     },
     {
       "id": "r16_5",
@@ -1881,7 +2103,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r16_"
+      ]
     },
     {
       "id": "r17_1",
@@ -1894,7 +2119,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r17_"
+      ]
     },
     {
       "id": "r17_2",
@@ -1907,7 +2135,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "r17_"
+      ]
     },
     {
       "id": "r17_3",
@@ -1920,7 +2151,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r17_"
+      ]
     },
     {
       "id": "r17_4",
@@ -1933,7 +2167,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r17_"
+      ]
     },
     {
       "id": "r17_5",
@@ -1946,7 +2183,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r17_"
+      ]
     },
     {
       "id": "r18_1",
@@ -1959,7 +2199,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r18_"
+      ]
     },
     {
       "id": "r18_2",
@@ -1972,7 +2215,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "r18_"
+      ]
     },
     {
       "id": "r18_3",
@@ -1985,7 +2231,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r18_"
+      ]
     },
     {
       "id": "r18_4",
@@ -1998,7 +2247,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r18_"
+      ]
     },
     {
       "id": "r18_5",
@@ -2011,7 +2263,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r18_"
+      ]
     },
     {
       "id": "r19_1",
@@ -2024,7 +2279,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r19_"
+      ]
     },
     {
       "id": "r19_2",
@@ -2037,7 +2295,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "r19_"
+      ]
     },
     {
       "id": "r19_3",
@@ -2050,7 +2311,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r19_"
+      ]
     },
     {
       "id": "r19_4",
@@ -2063,7 +2327,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r19_"
+      ]
     },
     {
       "id": "r19_5",
@@ -2076,7 +2343,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r19_"
+      ]
     },
     {
       "id": "r20_1",
@@ -2089,7 +2359,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r20_"
+      ]
     },
     {
       "id": "r20_2",
@@ -2102,7 +2375,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "r20_"
+      ]
     },
     {
       "id": "r20_3",
@@ -2115,7 +2391,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r20_"
+      ]
     },
     {
       "id": "r20_4",
@@ -2128,7 +2407,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r20_"
+      ]
     },
     {
       "id": "r20_5",
@@ -2141,7 +2423,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r20_"
+      ]
     },
     {
       "id": "boss-cav-1-1",
@@ -2674,7 +2959,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r2_"
+      ]
     },
     {
       "id": "r3_6",
@@ -2687,7 +2975,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r3_"
+      ]
     },
     {
       "id": "r4_6",
@@ -2700,7 +2991,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r4_"
+      ]
     },
     {
       "id": "r5_6",
@@ -2713,7 +3007,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r5_"
+      ]
     },
     {
       "id": "r6_6",
@@ -2726,7 +3023,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r6_"
+      ]
     },
     {
       "id": "r7_6",
@@ -2739,7 +3039,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r7_"
+      ]
     },
     {
       "id": "r8_6",
@@ -2752,7 +3055,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r8_"
+      ]
     },
     {
       "id": "r9_6",
@@ -2765,7 +3071,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r9_"
+      ]
     },
     {
       "id": "r10_6",
@@ -2778,7 +3087,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r10_"
+      ]
     },
     {
       "id": "r11_6",
@@ -2791,7 +3103,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r11_"
+      ]
     },
     {
       "id": "r12_6",
@@ -2804,7 +3119,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r12_"
+      ]
     },
     {
       "id": "r13_6",
@@ -2817,7 +3135,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r13_"
+      ]
     },
     {
       "id": "r14_6",
@@ -2830,7 +3151,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r14_"
+      ]
     },
     {
       "id": "r15_6",
@@ -2843,7 +3167,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r15_"
+      ]
     },
     {
       "id": "r16_6",
@@ -2856,7 +3183,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r16_"
+      ]
     },
     {
       "id": "r17_6",
@@ -2869,7 +3199,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r17_"
+      ]
     },
     {
       "id": "r18_6",
@@ -2882,7 +3215,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r18_"
+      ]
     },
     {
       "id": "r19_6",
@@ -2895,7 +3231,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r19_"
+      ]
     },
     {
       "id": "r20_6",
@@ -2908,7 +3247,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "r20_"
+      ]
     },
     {
       "id": "spike3_1",
@@ -2921,7 +3263,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "spike3_"
+      ]
     },
     {
       "id": "spike3_2",
@@ -2934,7 +3279,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "spike3_"
+      ]
     },
     {
       "id": "spike3_3",
@@ -2947,7 +3295,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "spike3_"
+      ]
     },
     {
       "id": "spike3_4",
@@ -2960,7 +3311,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "spike3_"
+      ]
     },
     {
       "id": "spike3_5",
@@ -2973,7 +3327,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "spike3_"
+      ]
     },
     {
       "id": "spike3_6",
@@ -2986,7 +3343,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "spike3_"
+      ]
     },
     {
       "id": "spike7_1",
@@ -2999,7 +3359,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "spike7_"
+      ]
     },
     {
       "id": "spike7_2",
@@ -3012,7 +3375,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "spike7_"
+      ]
     },
     {
       "id": "spike7_3",
@@ -3025,7 +3391,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "spike7_"
+      ]
     },
     {
       "id": "spike7_4",
@@ -3038,7 +3407,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "spike7_"
+      ]
     },
     {
       "id": "spike7_5",
@@ -3051,7 +3423,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "spike7_"
+      ]
     },
     {
       "id": "spike7_6",
@@ -3064,7 +3439,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 1,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "spike7_"
+      ]
     },
     {
       "id": "spike11_1",
@@ -3077,7 +3455,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "spike11_"
+      ]
     },
     {
       "id": "spike11_2",
@@ -3090,7 +3471,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "spike11_"
+      ]
     },
     {
       "id": "spike11_3",
@@ -3103,7 +3487,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "spike11_"
+      ]
     },
     {
       "id": "spike11_4",
@@ -3116,7 +3503,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "spike11_"
+      ]
     },
     {
       "id": "spike11_5",
@@ -3129,7 +3519,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "spike11_"
+      ]
     },
     {
       "id": "spike11_6",
@@ -3142,7 +3535,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 2,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "spike11_"
+      ]
     },
     {
       "id": "boss-support-1-1",
@@ -3155,7 +3551,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-1-"
+      ]
     },
     {
       "id": "boss-support-1-2",
@@ -3168,7 +3567,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-1-"
+      ]
     },
     {
       "id": "boss-support-1-3",
@@ -3181,7 +3583,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随马军统制",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-1-"
+      ]
     },
     {
       "id": "boss-support-2-1",
@@ -3194,7 +3599,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-2-"
+      ]
     },
     {
       "id": "boss-support-2-2",
@@ -3207,7 +3615,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-2-"
+      ]
     },
     {
       "id": "boss-support-2-3",
@@ -3220,7 +3631,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随步军统领",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-2-"
+      ]
     },
     {
       "id": "boss-support-3-1",
@@ -3233,7 +3647,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-3-"
+      ]
     },
     {
       "id": "boss-support-3-2",
@@ -3246,7 +3663,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-3-"
+      ]
     },
     {
       "id": "boss-support-3-3",
@@ -3259,7 +3679,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随马军统制",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-3-"
+      ]
     },
     {
       "id": "boss-support-4-1",
@@ -3272,7 +3695,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-4-"
+      ]
     },
     {
       "id": "boss-support-4-2",
@@ -3285,7 +3711,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-4-"
+      ]
     },
     {
       "id": "boss-support-4-3",
@@ -3298,7 +3727,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随步军统领",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-4-"
+      ]
     },
     {
       "id": "boss-support-5-1",
@@ -3311,7 +3743,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-5-"
+      ]
     },
     {
       "id": "boss-support-5-2",
@@ -3324,7 +3759,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-5-"
+      ]
     },
     {
       "id": "boss-support-5-3",
@@ -3337,7 +3775,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随马军统制",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-5-"
+      ]
     },
     {
       "id": "boss-support-6-1",
@@ -3350,7 +3791,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-6-"
+      ]
     },
     {
       "id": "boss-support-6-2",
@@ -3363,7 +3807,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-6-"
+      ]
     },
     {
       "id": "boss-support-6-3",
@@ -3376,7 +3823,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随步军统领",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-6-"
+      ]
     },
     {
       "id": "boss-support-7-1",
@@ -3389,7 +3839,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-7-"
+      ]
     },
     {
       "id": "boss-support-7-2",
@@ -3402,7 +3855,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-7-"
+      ]
     },
     {
       "id": "boss-support-7-3",
@@ -3415,7 +3871,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随马军统制",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-7-"
+      ]
     },
     {
       "id": "boss-support-8-1",
@@ -3428,7 +3887,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-8-"
+      ]
     },
     {
       "id": "boss-support-8-2",
@@ -3441,7 +3903,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-8-"
+      ]
     },
     {
       "id": "boss-support-8-3",
@@ -3454,7 +3919,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随步军统领",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-8-"
+      ]
     },
     {
       "id": "boss-support-9-1",
@@ -3467,7 +3935,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-9-"
+      ]
     },
     {
       "id": "boss-support-9-2",
@@ -3480,7 +3951,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-9-"
+      ]
     },
     {
       "id": "boss-support-9-3",
@@ -3493,7 +3967,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随马军统制",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-9-"
+      ]
     },
     {
       "id": "boss-support-10-1",
@@ -3506,7 +3983,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-10-"
+      ]
     },
     {
       "id": "boss-support-10-2",
@@ -3519,7 +3999,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-10-"
+      ]
     },
     {
       "id": "boss-support-10-3",
@@ -3532,7 +4015,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随步军统领",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-10-"
+      ]
     },
     {
       "id": "boss-support-11-1",
@@ -3545,7 +4031,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-11-"
+      ]
     },
     {
       "id": "boss-support-11-2",
@@ -3558,7 +4047,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-11-"
+      ]
     },
     {
       "id": "boss-support-11-3",
@@ -3571,7 +4063,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随马军统制",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-11-"
+      ]
     },
     {
       "id": "boss-support-12-1",
@@ -3584,7 +4079,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-12-"
+      ]
     },
     {
       "id": "boss-support-12-2",
@@ -3597,7 +4095,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-12-"
+      ]
     },
     {
       "id": "boss-support-12-3",
@@ -3610,7 +4111,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随步军统领",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-12-"
+      ]
     },
     {
       "id": "boss-support-13-1",
@@ -3623,7 +4127,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-13-"
+      ]
     },
     {
       "id": "boss-support-13-2",
@@ -3636,7 +4143,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-13-"
+      ]
     },
     {
       "id": "boss-support-13-3",
@@ -3649,7 +4159,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随马军统制",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-13-"
+      ]
     },
     {
       "id": "boss-support-14-1",
@@ -3662,7 +4175,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-14-"
+      ]
     },
     {
       "id": "boss-support-14-2",
@@ -3675,7 +4191,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-14-"
+      ]
     },
     {
       "id": "boss-support-14-3",
@@ -3688,7 +4207,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随步军统领",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-14-"
+      ]
     },
     {
       "id": "boss-support-15-1",
@@ -3701,7 +4223,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-15-"
+      ]
     },
     {
       "id": "boss-support-15-2",
@@ -3714,7 +4239,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-15-"
+      ]
     },
     {
       "id": "boss-support-15-3",
@@ -3727,7 +4255,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随马军统制",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-15-"
+      ]
     },
     {
       "id": "boss-support-16-1",
@@ -3740,7 +4271,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-16-"
+      ]
     },
     {
       "id": "boss-support-16-2",
@@ -3753,7 +4287,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-16-"
+      ]
     },
     {
       "id": "boss-support-16-3",
@@ -3766,7 +4303,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随步军统领",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-16-"
+      ]
     },
     {
       "id": "boss-support-17-1",
@@ -3779,7 +4319,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-17-"
+      ]
     },
     {
       "id": "boss-support-17-2",
@@ -3792,7 +4335,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-17-"
+      ]
     },
     {
       "id": "boss-support-17-3",
@@ -3805,7 +4351,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随马军统制",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-17-"
+      ]
     },
     {
       "id": "boss-support-18-1",
@@ -3818,7 +4367,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-18-"
+      ]
     },
     {
       "id": "boss-support-18-2",
@@ -3831,7 +4383,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-18-"
+      ]
     },
     {
       "id": "boss-support-18-3",
@@ -3844,7 +4399,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随步军统领",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-18-"
+      ]
     },
     {
       "id": "boss-support-19-1",
@@ -3857,7 +4415,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-19-"
+      ]
     },
     {
       "id": "boss-support-19-2",
@@ -3870,7 +4431,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-19-"
+      ]
     },
     {
       "id": "boss-support-19-3",
@@ -3883,7 +4447,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随马军统制",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-19-"
+      ]
     },
     {
       "id": "boss-support-20-1",
@@ -3896,7 +4463,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-20-"
+      ]
     },
     {
       "id": "boss-support-20-2",
@@ -3909,7 +4479,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-20-"
+      ]
     },
     {
       "id": "boss-support-20-3",
@@ -3922,7 +4495,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随步军统领",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-20-"
+      ]
     },
     {
       "id": "gongsunsheng",
@@ -4055,7 +4631,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "left3_"
+      ]
     },
     {
       "id": "left3_2",
@@ -4068,7 +4647,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "left3_"
+      ]
     },
     {
       "id": "left3_3",
@@ -4081,7 +4663,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "left3_"
+      ]
     },
     {
       "id": "left3_4",
@@ -4094,7 +4679,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "left3_"
+      ]
     },
     {
       "id": "left3_5",
@@ -4107,7 +4695,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 0,
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "left3_"
+      ]
     },
     {
       "id": "left3_6",
@@ -4120,7 +4711,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "left3_"
+      ]
     },
     {
       "id": "left7_1",
@@ -4133,7 +4727,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "left7_"
+      ]
     },
     {
       "id": "left7_2",
@@ -4146,7 +4743,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "left7_"
+      ]
     },
     {
       "id": "left7_3",
@@ -4159,7 +4759,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "left7_"
+      ]
     },
     {
       "id": "left7_4",
@@ -4172,7 +4775,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "left7_"
+      ]
     },
     {
       "id": "left7_5",
@@ -4185,7 +4791,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 0,
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "left7_"
+      ]
     },
     {
       "id": "left7_6",
@@ -4198,7 +4807,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "left7_"
+      ]
     },
     {
       "id": "left11_1",
@@ -4211,7 +4823,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "left11_"
+      ]
     },
     {
       "id": "left11_2",
@@ -4224,7 +4839,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "left11_"
+      ]
     },
     {
       "id": "left11_3",
@@ -4237,7 +4855,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "left11_"
+      ]
     },
     {
       "id": "left11_4",
@@ -4250,7 +4871,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "left11_"
+      ]
     },
     {
       "id": "left11_5",
@@ -4263,7 +4887,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 0,
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "left11_"
+      ]
     },
     {
       "id": "left11_6",
@@ -4276,7 +4903,10 @@
       "hidden": true,
       "ai": 0,
       "facing": 0,
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "left11_"
+      ]
     },
     {
       "id": "boss-support-1-4",
@@ -4289,7 +4919,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随士兵",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-1-"
+      ]
     },
     {
       "id": "boss-support-2-4",
@@ -4302,7 +4935,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随士兵",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-2-"
+      ]
     },
     {
       "id": "boss-support-3-4",
@@ -4315,7 +4951,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随士兵",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-3-"
+      ]
     },
     {
       "id": "boss-support-4-4",
@@ -4328,7 +4967,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随士兵",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-4-"
+      ]
     },
     {
       "id": "boss-support-5-4",
@@ -4341,7 +4983,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随士兵",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-5-"
+      ]
     },
     {
       "id": "boss-support-6-4",
@@ -4354,7 +4999,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随士兵",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-6-"
+      ]
     },
     {
       "id": "boss-support-7-4",
@@ -4367,7 +5015,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随士兵",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-7-"
+      ]
     },
     {
       "id": "boss-support-8-4",
@@ -4380,7 +5031,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随士兵",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-8-"
+      ]
     },
     {
       "id": "boss-support-9-4",
@@ -4393,7 +5047,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随士兵",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-9-"
+      ]
     },
     {
       "id": "boss-support-10-4",
@@ -4406,7 +5063,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随士兵",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-10-"
+      ]
     },
     {
       "id": "boss-support-11-4",
@@ -4419,7 +5079,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随士兵",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-11-"
+      ]
     },
     {
       "id": "boss-support-12-4",
@@ -4432,7 +5095,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随士兵",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-12-"
+      ]
     },
     {
       "id": "boss-support-13-4",
@@ -4445,7 +5111,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随士兵",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-13-"
+      ]
     },
     {
       "id": "boss-support-14-4",
@@ -4458,7 +5127,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随士兵",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-14-"
+      ]
     },
     {
       "id": "boss-support-15-4",
@@ -4471,7 +5143,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随士兵",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-15-"
+      ]
     },
     {
       "id": "boss-support-16-4",
@@ -4484,7 +5159,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随士兵",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-16-"
+      ]
     },
     {
       "id": "boss-support-17-4",
@@ -4497,7 +5175,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随士兵",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-17-"
+      ]
     },
     {
       "id": "boss-support-18-4",
@@ -4510,7 +5191,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随士兵",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-18-"
+      ]
     },
     {
       "id": "boss-support-19-4",
@@ -4523,7 +5207,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随士兵",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-19-"
+      ]
     },
     {
       "id": "boss-support-20-4",
@@ -4536,7 +5223,10 @@
       "hidden": true,
       "ai": 18,
       "name": "都监亲随士兵",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "boss-support-20-"
+      ]
     },
     {
       "id": "ferry-庙前渡-1",
@@ -5383,19 +6073,7 @@
         ],
         [
           "appear",
-          "boss-support-1-1"
-        ],
-        [
-          "appear",
-          "boss-support-1-2"
-        ],
-        [
-          "appear",
-          "boss-support-1-3"
-        ],
-        [
-          "appear",
-          "boss-support-1-4"
+          "@boss-support-1-"
         ],
         [
           "focus",
@@ -5449,27 +6127,7 @@
         ],
         [
           "appear",
-          "r2_1"
-        ],
-        [
-          "appear",
-          "r2_2"
-        ],
-        [
-          "appear",
-          "r2_3"
-        ],
-        [
-          "appear",
-          "r2_4"
-        ],
-        [
-          "appear",
-          "r2_5"
-        ],
-        [
-          "appear",
-          "r2_6"
+          "@r2_"
         ],
         [
           "appear",
@@ -5481,19 +6139,7 @@
         ],
         [
           "appear",
-          "boss-support-2-1"
-        ],
-        [
-          "appear",
-          "boss-support-2-2"
-        ],
-        [
-          "appear",
-          "boss-support-2-3"
-        ],
-        [
-          "appear",
-          "boss-support-2-4"
+          "@boss-support-2-"
         ]
       ]
     },
@@ -5558,27 +6204,7 @@
         ],
         [
           "appear",
-          "r3_1"
-        ],
-        [
-          "appear",
-          "r3_2"
-        ],
-        [
-          "appear",
-          "r3_3"
-        ],
-        [
-          "appear",
-          "r3_4"
-        ],
-        [
-          "appear",
-          "r3_5"
-        ],
-        [
-          "appear",
-          "r3_6"
+          "@r3_"
         ],
         [
           "appear",
@@ -5590,19 +6216,7 @@
         ],
         [
           "appear",
-          "boss-support-3-1"
-        ],
-        [
-          "appear",
-          "boss-support-3-2"
-        ],
-        [
-          "appear",
-          "boss-support-3-3"
-        ],
-        [
-          "appear",
-          "boss-support-3-4"
+          "@boss-support-3-"
         ],
         [
           "narrate",
@@ -5610,27 +6224,7 @@
         ],
         [
           "appear",
-          "spike3_1"
-        ],
-        [
-          "appear",
-          "spike3_2"
-        ],
-        [
-          "appear",
-          "spike3_3"
-        ],
-        [
-          "appear",
-          "spike3_4"
-        ],
-        [
-          "appear",
-          "spike3_5"
-        ],
-        [
-          "appear",
-          "spike3_6"
+          "@spike3_"
         ],
         [
           "narrate",
@@ -5638,27 +6232,7 @@
         ],
         [
           "appear",
-          "left3_1"
-        ],
-        [
-          "appear",
-          "left3_2"
-        ],
-        [
-          "appear",
-          "left3_3"
-        ],
-        [
-          "appear",
-          "left3_4"
-        ],
-        [
-          "appear",
-          "left3_5"
-        ],
-        [
-          "appear",
-          "left3_6"
+          "@left3_"
         ]
       ]
     },
@@ -5723,27 +6297,7 @@
         ],
         [
           "appear",
-          "r4_1"
-        ],
-        [
-          "appear",
-          "r4_2"
-        ],
-        [
-          "appear",
-          "r4_3"
-        ],
-        [
-          "appear",
-          "r4_4"
-        ],
-        [
-          "appear",
-          "r4_5"
-        ],
-        [
-          "appear",
-          "r4_6"
+          "@r4_"
         ],
         [
           "appear",
@@ -5755,19 +6309,7 @@
         ],
         [
           "appear",
-          "boss-support-4-1"
-        ],
-        [
-          "appear",
-          "boss-support-4-2"
-        ],
-        [
-          "appear",
-          "boss-support-4-3"
-        ],
-        [
-          "appear",
-          "boss-support-4-4"
+          "@boss-support-4-"
         ]
       ]
     },
@@ -5832,27 +6374,7 @@
         ],
         [
           "appear",
-          "r5_1"
-        ],
-        [
-          "appear",
-          "r5_2"
-        ],
-        [
-          "appear",
-          "r5_3"
-        ],
-        [
-          "appear",
-          "r5_4"
-        ],
-        [
-          "appear",
-          "r5_5"
-        ],
-        [
-          "appear",
-          "r5_6"
+          "@r5_"
         ],
         [
           "appear",
@@ -5864,19 +6386,7 @@
         ],
         [
           "appear",
-          "boss-support-5-1"
-        ],
-        [
-          "appear",
-          "boss-support-5-2"
-        ],
-        [
-          "appear",
-          "boss-support-5-3"
-        ],
-        [
-          "appear",
-          "boss-support-5-4"
+          "@boss-support-5-"
         ]
       ]
     },
@@ -5941,27 +6451,7 @@
         ],
         [
           "appear",
-          "r6_1"
-        ],
-        [
-          "appear",
-          "r6_2"
-        ],
-        [
-          "appear",
-          "r6_3"
-        ],
-        [
-          "appear",
-          "r6_4"
-        ],
-        [
-          "appear",
-          "r6_5"
-        ],
-        [
-          "appear",
-          "r6_6"
+          "@r6_"
         ],
         [
           "appear",
@@ -5973,19 +6463,7 @@
         ],
         [
           "appear",
-          "boss-support-6-1"
-        ],
-        [
-          "appear",
-          "boss-support-6-2"
-        ],
-        [
-          "appear",
-          "boss-support-6-3"
-        ],
-        [
-          "appear",
-          "boss-support-6-4"
+          "@boss-support-6-"
         ]
       ]
     },
@@ -6050,27 +6528,7 @@
         ],
         [
           "appear",
-          "r7_1"
-        ],
-        [
-          "appear",
-          "r7_2"
-        ],
-        [
-          "appear",
-          "r7_3"
-        ],
-        [
-          "appear",
-          "r7_4"
-        ],
-        [
-          "appear",
-          "r7_5"
-        ],
-        [
-          "appear",
-          "r7_6"
+          "@r7_"
         ],
         [
           "appear",
@@ -6082,19 +6540,7 @@
         ],
         [
           "appear",
-          "boss-support-7-1"
-        ],
-        [
-          "appear",
-          "boss-support-7-2"
-        ],
-        [
-          "appear",
-          "boss-support-7-3"
-        ],
-        [
-          "appear",
-          "boss-support-7-4"
+          "@boss-support-7-"
         ],
         [
           "narrate",
@@ -6102,27 +6548,7 @@
         ],
         [
           "appear",
-          "spike7_1"
-        ],
-        [
-          "appear",
-          "spike7_2"
-        ],
-        [
-          "appear",
-          "spike7_3"
-        ],
-        [
-          "appear",
-          "spike7_4"
-        ],
-        [
-          "appear",
-          "spike7_5"
-        ],
-        [
-          "appear",
-          "spike7_6"
+          "@spike7_"
         ],
         [
           "narrate",
@@ -6130,27 +6556,7 @@
         ],
         [
           "appear",
-          "left7_1"
-        ],
-        [
-          "appear",
-          "left7_2"
-        ],
-        [
-          "appear",
-          "left7_3"
-        ],
-        [
-          "appear",
-          "left7_4"
-        ],
-        [
-          "appear",
-          "left7_5"
-        ],
-        [
-          "appear",
-          "left7_6"
+          "@left7_"
         ]
       ]
     },
@@ -6166,27 +6572,7 @@
         ],
         [
           "appear",
-          "r8_1"
-        ],
-        [
-          "appear",
-          "r8_2"
-        ],
-        [
-          "appear",
-          "r8_3"
-        ],
-        [
-          "appear",
-          "r8_4"
-        ],
-        [
-          "appear",
-          "r8_5"
-        ],
-        [
-          "appear",
-          "r8_6"
+          "@r8_"
         ],
         [
           "focus",
@@ -6202,19 +6588,7 @@
         ],
         [
           "appear",
-          "boss-support-8-1"
-        ],
-        [
-          "appear",
-          "boss-support-8-2"
-        ],
-        [
-          "appear",
-          "boss-support-8-3"
-        ],
-        [
-          "appear",
-          "boss-support-8-4"
+          "@boss-support-8-"
         ]
       ]
     },
@@ -6230,27 +6604,7 @@
         ],
         [
           "appear",
-          "r9_1"
-        ],
-        [
-          "appear",
-          "r9_2"
-        ],
-        [
-          "appear",
-          "r9_3"
-        ],
-        [
-          "appear",
-          "r9_4"
-        ],
-        [
-          "appear",
-          "r9_5"
-        ],
-        [
-          "appear",
-          "r9_6"
+          "@r9_"
         ],
         [
           "focus",
@@ -6266,19 +6620,7 @@
         ],
         [
           "appear",
-          "boss-support-9-1"
-        ],
-        [
-          "appear",
-          "boss-support-9-2"
-        ],
-        [
-          "appear",
-          "boss-support-9-3"
-        ],
-        [
-          "appear",
-          "boss-support-9-4"
+          "@boss-support-9-"
         ]
       ]
     },
@@ -6294,27 +6636,7 @@
         ],
         [
           "appear",
-          "r10_1"
-        ],
-        [
-          "appear",
-          "r10_2"
-        ],
-        [
-          "appear",
-          "r10_3"
-        ],
-        [
-          "appear",
-          "r10_4"
-        ],
-        [
-          "appear",
-          "r10_5"
-        ],
-        [
-          "appear",
-          "r10_6"
+          "@r10_"
         ],
         [
           "focus",
@@ -6330,19 +6652,7 @@
         ],
         [
           "appear",
-          "boss-support-10-1"
-        ],
-        [
-          "appear",
-          "boss-support-10-2"
-        ],
-        [
-          "appear",
-          "boss-support-10-3"
-        ],
-        [
-          "appear",
-          "boss-support-10-4"
+          "@boss-support-10-"
         ]
       ]
     },
@@ -6358,27 +6668,7 @@
         ],
         [
           "appear",
-          "r11_1"
-        ],
-        [
-          "appear",
-          "r11_2"
-        ],
-        [
-          "appear",
-          "r11_3"
-        ],
-        [
-          "appear",
-          "r11_4"
-        ],
-        [
-          "appear",
-          "r11_5"
-        ],
-        [
-          "appear",
-          "r11_6"
+          "@r11_"
         ],
         [
           "focus",
@@ -6394,19 +6684,7 @@
         ],
         [
           "appear",
-          "boss-support-11-1"
-        ],
-        [
-          "appear",
-          "boss-support-11-2"
-        ],
-        [
-          "appear",
-          "boss-support-11-3"
-        ],
-        [
-          "appear",
-          "boss-support-11-4"
+          "@boss-support-11-"
         ],
         [
           "narrate",
@@ -6414,27 +6692,7 @@
         ],
         [
           "appear",
-          "spike11_1"
-        ],
-        [
-          "appear",
-          "spike11_2"
-        ],
-        [
-          "appear",
-          "spike11_3"
-        ],
-        [
-          "appear",
-          "spike11_4"
-        ],
-        [
-          "appear",
-          "spike11_5"
-        ],
-        [
-          "appear",
-          "spike11_6"
+          "@spike11_"
         ],
         [
           "narrate",
@@ -6442,27 +6700,7 @@
         ],
         [
           "appear",
-          "left11_1"
-        ],
-        [
-          "appear",
-          "left11_2"
-        ],
-        [
-          "appear",
-          "left11_3"
-        ],
-        [
-          "appear",
-          "left11_4"
-        ],
-        [
-          "appear",
-          "left11_5"
-        ],
-        [
-          "appear",
-          "left11_6"
+          "@left11_"
         ]
       ]
     },
@@ -6478,27 +6716,7 @@
         ],
         [
           "appear",
-          "r12_1"
-        ],
-        [
-          "appear",
-          "r12_2"
-        ],
-        [
-          "appear",
-          "r12_3"
-        ],
-        [
-          "appear",
-          "r12_4"
-        ],
-        [
-          "appear",
-          "r12_5"
-        ],
-        [
-          "appear",
-          "r12_6"
+          "@r12_"
         ],
         [
           "focus",
@@ -6514,19 +6732,7 @@
         ],
         [
           "appear",
-          "boss-support-12-1"
-        ],
-        [
-          "appear",
-          "boss-support-12-2"
-        ],
-        [
-          "appear",
-          "boss-support-12-3"
-        ],
-        [
-          "appear",
-          "boss-support-12-4"
+          "@boss-support-12-"
         ]
       ]
     },
@@ -6542,27 +6748,7 @@
         ],
         [
           "appear",
-          "r13_1"
-        ],
-        [
-          "appear",
-          "r13_2"
-        ],
-        [
-          "appear",
-          "r13_3"
-        ],
-        [
-          "appear",
-          "r13_4"
-        ],
-        [
-          "appear",
-          "r13_5"
-        ],
-        [
-          "appear",
-          "r13_6"
+          "@r13_"
         ],
         [
           "focus",
@@ -6578,19 +6764,7 @@
         ],
         [
           "appear",
-          "boss-support-13-1"
-        ],
-        [
-          "appear",
-          "boss-support-13-2"
-        ],
-        [
-          "appear",
-          "boss-support-13-3"
-        ],
-        [
-          "appear",
-          "boss-support-13-4"
+          "@boss-support-13-"
         ]
       ]
     },
@@ -6606,27 +6780,7 @@
         ],
         [
           "appear",
-          "r14_1"
-        ],
-        [
-          "appear",
-          "r14_2"
-        ],
-        [
-          "appear",
-          "r14_3"
-        ],
-        [
-          "appear",
-          "r14_4"
-        ],
-        [
-          "appear",
-          "r14_5"
-        ],
-        [
-          "appear",
-          "r14_6"
+          "@r14_"
         ],
         [
           "focus",
@@ -6642,19 +6796,7 @@
         ],
         [
           "appear",
-          "boss-support-14-1"
-        ],
-        [
-          "appear",
-          "boss-support-14-2"
-        ],
-        [
-          "appear",
-          "boss-support-14-3"
-        ],
-        [
-          "appear",
-          "boss-support-14-4"
+          "@boss-support-14-"
         ]
       ]
     },
@@ -6670,27 +6812,7 @@
         ],
         [
           "appear",
-          "r15_1"
-        ],
-        [
-          "appear",
-          "r15_2"
-        ],
-        [
-          "appear",
-          "r15_3"
-        ],
-        [
-          "appear",
-          "r15_4"
-        ],
-        [
-          "appear",
-          "r15_5"
-        ],
-        [
-          "appear",
-          "r15_6"
+          "@r15_"
         ],
         [
           "focus",
@@ -6706,19 +6828,7 @@
         ],
         [
           "appear",
-          "boss-support-15-1"
-        ],
-        [
-          "appear",
-          "boss-support-15-2"
-        ],
-        [
-          "appear",
-          "boss-support-15-3"
-        ],
-        [
-          "appear",
-          "boss-support-15-4"
+          "@boss-support-15-"
         ]
       ]
     },
@@ -6734,27 +6844,7 @@
         ],
         [
           "appear",
-          "r16_1"
-        ],
-        [
-          "appear",
-          "r16_2"
-        ],
-        [
-          "appear",
-          "r16_3"
-        ],
-        [
-          "appear",
-          "r16_4"
-        ],
-        [
-          "appear",
-          "r16_5"
-        ],
-        [
-          "appear",
-          "r16_6"
+          "@r16_"
         ],
         [
           "focus",
@@ -6770,19 +6860,7 @@
         ],
         [
           "appear",
-          "boss-support-16-1"
-        ],
-        [
-          "appear",
-          "boss-support-16-2"
-        ],
-        [
-          "appear",
-          "boss-support-16-3"
-        ],
-        [
-          "appear",
-          "boss-support-16-4"
+          "@boss-support-16-"
         ]
       ]
     },
@@ -6798,27 +6876,7 @@
         ],
         [
           "appear",
-          "r17_1"
-        ],
-        [
-          "appear",
-          "r17_2"
-        ],
-        [
-          "appear",
-          "r17_3"
-        ],
-        [
-          "appear",
-          "r17_4"
-        ],
-        [
-          "appear",
-          "r17_5"
-        ],
-        [
-          "appear",
-          "r17_6"
+          "@r17_"
         ],
         [
           "focus",
@@ -6834,19 +6892,7 @@
         ],
         [
           "appear",
-          "boss-support-17-1"
-        ],
-        [
-          "appear",
-          "boss-support-17-2"
-        ],
-        [
-          "appear",
-          "boss-support-17-3"
-        ],
-        [
-          "appear",
-          "boss-support-17-4"
+          "@boss-support-17-"
         ]
       ]
     },
@@ -6862,27 +6908,7 @@
         ],
         [
           "appear",
-          "r18_1"
-        ],
-        [
-          "appear",
-          "r18_2"
-        ],
-        [
-          "appear",
-          "r18_3"
-        ],
-        [
-          "appear",
-          "r18_4"
-        ],
-        [
-          "appear",
-          "r18_5"
-        ],
-        [
-          "appear",
-          "r18_6"
+          "@r18_"
         ],
         [
           "focus",
@@ -6898,19 +6924,7 @@
         ],
         [
           "appear",
-          "boss-support-18-1"
-        ],
-        [
-          "appear",
-          "boss-support-18-2"
-        ],
-        [
-          "appear",
-          "boss-support-18-3"
-        ],
-        [
-          "appear",
-          "boss-support-18-4"
+          "@boss-support-18-"
         ]
       ]
     },
@@ -6926,27 +6940,7 @@
         ],
         [
           "appear",
-          "r19_1"
-        ],
-        [
-          "appear",
-          "r19_2"
-        ],
-        [
-          "appear",
-          "r19_3"
-        ],
-        [
-          "appear",
-          "r19_4"
-        ],
-        [
-          "appear",
-          "r19_5"
-        ],
-        [
-          "appear",
-          "r19_6"
+          "@r19_"
         ],
         [
           "focus",
@@ -6962,19 +6956,7 @@
         ],
         [
           "appear",
-          "boss-support-19-1"
-        ],
-        [
-          "appear",
-          "boss-support-19-2"
-        ],
-        [
-          "appear",
-          "boss-support-19-3"
-        ],
-        [
-          "appear",
-          "boss-support-19-4"
+          "@boss-support-19-"
         ]
       ]
     },
@@ -6990,27 +6972,7 @@
         ],
         [
           "appear",
-          "r20_1"
-        ],
-        [
-          "appear",
-          "r20_2"
-        ],
-        [
-          "appear",
-          "r20_3"
-        ],
-        [
-          "appear",
-          "r20_4"
-        ],
-        [
-          "appear",
-          "r20_5"
-        ],
-        [
-          "appear",
-          "r20_6"
+          "@r20_"
         ],
         [
           "focus",
@@ -7026,19 +6988,7 @@
         ],
         [
           "appear",
-          "boss-support-20-1"
-        ],
-        [
-          "appear",
-          "boss-support-20-2"
-        ],
-        [
-          "appear",
-          "boss-support-20-3"
-        ],
-        [
-          "appear",
-          "boss-support-20-4"
+          "@boss-support-20-"
         ]
       ]
     },

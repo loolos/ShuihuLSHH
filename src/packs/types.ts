@@ -361,6 +361,8 @@ export interface PackGoalJson {
 }
 
 export interface PackUnitJson {
+  /** 分组标签【新】：剧本指令的第一项写 "@标签" 就对组里每个人各执行一次（如 ["appear", "@连环马"]、["setAi", "@伏兵", 0]） */
+  tags?: string[];
   id: string;
   /** 本包职业的字符串 id，或原版职业号 */
   class: string | number;
@@ -440,7 +442,8 @@ export type PackTrigger =
   /** 同 enemiesDefeated，但被蒙汗药麻翻、还睡着的敌人不算【新】（杯酒救铁牛） */
   | 'awakeEnemiesDefeated'
   /** enemyPhase【新】：第 turn 回合的敌军回合开始时触发（敌人行动之前；破高廉作法，招出来的当回合就动） */
-  | { turn: number; enemyPhase?: boolean }
+  /** turn 写 [从, 到]【新】：从第「从」回合到第「到」回合，每回合开始（或敌军回合开始）都检查一次，默认第一次条件满足时执行一次；区块写 repeat: true 时每回合都可以再执行 */
+  | { turn: number | [number, number]; enemyPhase?: boolean }
   | { dead: string }
   /** 进入区域；写数组时这几个人都到了区域里才触发 */
   /** label：这个区域算过关目标、在地图上标出时旁边写的字（默认「撤退」，教学关写「目标」「将台」） */
@@ -494,6 +497,8 @@ export interface PackBlockJson {
   /** 写数组时每个标志都要满足（AND）【新】 */
   if?: string | string[];
   unless?: string | string[];
+  /** 配 on.turn 的 [从, 到]：区间里每回合都可以执行（相当于每回合抄一份区块）；不写只执行一次【新】 */
+  repeat?: boolean;
   do: PackOpJson[];
 }
 

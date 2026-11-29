@@ -4,6 +4,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { resolvePack } from '../src/packs/source.ts';
 import { PACKS_DIR, packIds, readPackDir } from '../src/packs/source-node.ts';
+import { listPacks } from '../src/game/packs.ts';
 
 describe('扩展包目录', () => {
   for (const id of packIds()) {
@@ -31,5 +32,14 @@ describe('扩展包目录', () => {
     expect(resolvePack((p) => files[p], list).stages).toEqual([{ id: 'b' }]);
     (files['pack.json'] as { classes: string[] }).classes = ['missing'];
     expect(() => resolvePack((p) => files[p], list)).toThrow(/missing/);
+  });
+
+  it('浏览器那边（import.meta.glob）读到的包和磁盘上一样', () => {
+    for (const e of listPacks()) {
+      const disk = readPackDir(e.pack.id);
+      expect(e.pack.classes.map((c) => c.id)).toEqual(disk.pack.classes.map((c) => c.id));
+      expect(e.stages.map((s) => s.id)).toEqual(disk.stages.map((s) => s.id));
+    }
+    expect(listPacks().map((e) => e.pack.id)).toEqual(packIds());
   });
 });

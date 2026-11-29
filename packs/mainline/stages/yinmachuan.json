@@ -14,7 +14,10 @@
    22
   ]
  },
- "bgm": ["march", "battle2"],
+ "bgm": [
+  "march",
+  "battle2"
+ ],
  "units": [
   {
    "id": "hero",
@@ -90,7 +93,10 @@
    "facing": 2,
    "ai": 0,
    "name": "邓飞亲随",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "a2",
@@ -102,7 +108,10 @@
    "facing": 2,
    "ai": 0,
    "name": "邓飞亲随",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "a3",
@@ -114,7 +123,10 @@
    "facing": 2,
    "ai": 0,
    "name": "邓飞亲随",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "a4",
@@ -126,7 +138,10 @@
    "facing": 2,
    "ai": 0,
    "name": "邓飞亲随",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "a5",
@@ -138,7 +153,10 @@
    "facing": 2,
    "ai": 0,
    "name": "邓飞亲随",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "a6",
@@ -150,7 +168,10 @@
    "facing": 2,
    "ai": 0,
    "name": "邓飞亲随",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "a7",
@@ -162,7 +183,10 @@
    "facing": 2,
    "ai": 0,
    "name": "邓飞亲随",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "mengkang",
@@ -189,7 +213,10 @@
    "ai": 0,
    "name": "饮马川喽啰",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "b"
+   ]
   },
   {
    "id": "b2",
@@ -202,7 +229,10 @@
    "ai": 0,
    "name": "饮马川喽啰",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "b"
+   ]
   },
   {
    "id": "b3",
@@ -215,7 +245,10 @@
    "ai": 0,
    "name": "饮马川喽啰",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "b"
+   ]
   },
   {
    "id": "b4",
@@ -228,7 +261,10 @@
    "ai": 0,
    "name": "饮马川喽啰",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "b"
+   ]
   },
   {
    "id": "b5",
@@ -241,7 +277,10 @@
    "ai": 0,
    "name": "喽啰弓手",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "b"
+   ]
   },
   {
    "id": "b6",
@@ -254,7 +293,10 @@
    "ai": 0,
    "name": "喽啰弓手",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "b"
+   ]
   },
   {
    "id": "c1",
@@ -267,7 +309,10 @@
    "ai": 0,
    "name": "饮马川喽啰",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "c2",
@@ -280,7 +325,10 @@
    "ai": 0,
    "name": "饮马川喽啰",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "c3",
@@ -293,7 +341,10 @@
    "ai": 0,
    "name": "饮马川喽啰",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "c4",
@@ -306,7 +357,10 @@
    "ai": 0,
    "name": "饮马川喽啰",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "c5",
@@ -319,7 +373,10 @@
    "ai": 0,
    "name": "喽啰弓手",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "c6",
@@ -332,7 +389,10 @@
    "ai": 0,
    "name": "喽啰弓手",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   }
  ],
  "script": [
@@ -401,27 +461,7 @@
     ],
     [
      "appear",
-     "b1"
-    ],
-    [
-     "appear",
-     "b2"
-    ],
-    [
-     "appear",
-     "b3"
-    ],
-    [
-     "appear",
-     "b4"
-    ],
-    [
-     "appear",
-     "b5"
-    ],
-    [
-     "appear",
-     "b6"
+     "@b"
     ],
     [
      "say",
@@ -451,27 +491,7 @@
     ],
     [
      "appear",
-     "c1"
-    ],
-    [
-     "appear",
-     "c2"
-    ],
-    [
-     "appear",
-     "c3"
-    ],
-    [
-     "appear",
-     "c4"
-    ],
-    [
-     "appear",
-     "c5"
-    ],
-    [
-     "appear",
-     "c6"
+     "@c"
     ],
     [
      "say",
@@ -570,55 +590,7 @@
     ],
     [
      "standDown",
-     "a1",
-     {
-      "reward": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "a2",
-     {
-      "reward": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "a3",
-     {
-      "reward": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "a4",
-     {
-      "reward": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "a5",
-     {
-      "reward": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "a6",
-     {
-      "reward": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "a7",
+     "@a",
      {
       "reward": true,
       "quiet": true
@@ -634,7 +606,7 @@
     ],
     [
      "standDown",
-     "b1",
+     "@b",
      {
       "reward": true,
       "quiet": true
@@ -642,87 +614,7 @@
     ],
     [
      "standDown",
-     "b2",
-     {
-      "reward": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "b3",
-     {
-      "reward": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "b4",
-     {
-      "reward": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "b5",
-     {
-      "reward": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "b6",
-     {
-      "reward": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "c1",
-     {
-      "reward": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "c2",
-     {
-      "reward": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "c3",
-     {
-      "reward": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "c4",
-     {
-      "reward": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "c5",
-     {
-      "reward": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "c6",
+     "@c",
      {
       "reward": true,
       "quiet": true

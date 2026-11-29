@@ -307,7 +307,10 @@
    "facing": 2,
    "ai": 2,
    "name": "弓手",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "gw"
+   ]
   },
   {
    "id": "gw1",
@@ -319,7 +322,10 @@
    "facing": 2,
    "ai": 2,
    "name": "官吏",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "gw"
+   ]
   },
   {
    "id": "gw2",
@@ -331,7 +337,10 @@
    "facing": 2,
    "ai": 2,
    "name": "弓手",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "gw"
+   ]
   },
   {
    "id": "gw3",
@@ -343,7 +352,10 @@
    "facing": 2,
    "ai": 2,
    "name": "弓手",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "gw"
+   ]
   },
   {
    "id": "yuzhi",
@@ -369,7 +381,10 @@
    "facing": 2,
    "ai": 0,
    "name": "官兵",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "ya"
+   ]
   },
   {
    "id": "ya1",
@@ -381,7 +396,10 @@
    "facing": 2,
    "ai": 0,
    "name": "官兵",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "ya"
+   ]
   },
   {
    "id": "ya2",
@@ -393,7 +411,10 @@
    "facing": 2,
    "ai": 0,
    "name": "都头",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "ya"
+   ]
   },
   {
    "id": "ya3",
@@ -405,7 +426,10 @@
    "facing": 2,
    "ai": 0,
    "name": "官兵",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "ya"
+   ]
   },
   {
    "id": "ya4",
@@ -417,7 +441,10 @@
    "facing": 2,
    "ai": 0,
    "name": "官兵",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "ya"
+   ]
   },
   {
    "id": "yb0",
@@ -467,7 +494,10 @@
    "facing": 2,
    "ai": 0,
    "name": "官兵",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "wa"
+   ]
   },
   {
    "id": "wa1",
@@ -479,7 +509,10 @@
    "facing": 2,
    "ai": 0,
    "name": "都头",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "wa"
+   ]
   },
   {
    "id": "wa2",
@@ -491,7 +524,10 @@
    "facing": 2,
    "ai": 0,
    "name": "官兵",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "wa"
+   ]
   },
   {
    "id": "wb0",
@@ -503,7 +539,10 @@
    "facing": 2,
    "ai": 0,
    "name": "马军",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "wb"
+   ]
   },
   {
    "id": "wb1",
@@ -515,7 +554,10 @@
    "facing": 2,
    "ai": 0,
    "name": "马军",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "wb"
+   ]
   },
   {
    "id": "wb2",
@@ -527,7 +569,10 @@
    "facing": 2,
    "ai": 0,
    "name": "马军",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "wb"
+   ]
   },
   {
    "id": "la0",
@@ -539,7 +584,10 @@
    "facing": 2,
    "ai": 0,
    "name": "官兵",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "la"
+   ]
   },
   {
    "id": "la1",
@@ -551,7 +599,10 @@
    "facing": 2,
    "ai": 0,
    "name": "都头",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "la"
+   ]
   },
   {
    "id": "la2",
@@ -563,7 +614,10 @@
    "facing": 2,
    "ai": 0,
    "name": "官兵",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "la"
+   ]
   },
   {
    "id": "la3",
@@ -575,7 +629,10 @@
    "facing": 2,
    "ai": 0,
    "name": "马军",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "la"
+   ]
   },
   {
    "id": "la4",
@@ -587,7 +644,10 @@
    "facing": 2,
    "ai": 0,
    "name": "马军",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "la"
+   ]
   },
   {
    "id": "la5",
@@ -599,7 +659,10 @@
    "facing": 2,
    "ai": 0,
    "name": "官吏",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "la"
+   ]
   },
   {
    "id": "la6",
@@ -611,7 +674,10 @@
    "facing": 2,
    "ai": 0,
    "name": "弓手",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "la"
+   ]
   },
   {
    "id": "la7",
@@ -623,7 +689,10 @@
    "facing": 2,
    "ai": 0,
    "name": "弓手",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "la"
+   ]
   },
   {
    "id": "ra0",
@@ -635,7 +704,10 @@
    "facing": 2,
    "ai": 0,
    "name": "马军",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "ra"
+   ]
   },
   {
    "id": "ra1",
@@ -647,7 +719,10 @@
    "facing": 2,
    "ai": 0,
    "name": "官兵",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "ra"
+   ]
   },
   {
    "id": "ra2",
@@ -659,7 +734,10 @@
    "facing": 2,
    "ai": 0,
    "name": "都头",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "ra"
+   ]
   },
   {
    "id": "ra3",
@@ -671,7 +749,10 @@
    "facing": 2,
    "ai": 0,
    "name": "官兵",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "ra"
+   ]
   },
   {
    "id": "ra4",
@@ -683,7 +764,10 @@
    "facing": 2,
    "ai": 0,
    "name": "马军",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "ra"
+   ]
   },
   {
    "id": "ra5",
@@ -695,7 +779,10 @@
    "facing": 2,
    "ai": 0,
    "name": "官吏",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "ra"
+   ]
   },
   {
    "id": "ra6",
@@ -707,7 +794,10 @@
    "facing": 2,
    "ai": 0,
    "name": "弓手",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "ra"
+   ]
   },
   {
    "id": "ra7",
@@ -719,7 +809,10 @@
    "facing": 2,
    "ai": 0,
    "name": "弓手",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "ra"
+   ]
   },
   {
    "id": "sb00",
@@ -1019,7 +1112,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "hw"
+   ]
   },
   {
    "id": "hw1",
@@ -1031,7 +1127,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "hw"
+   ]
   },
   {
    "id": "hw2",
@@ -1043,7 +1142,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "hw"
+   ]
   },
   {
    "id": "hw3",
@@ -1055,7 +1157,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "hw"
+   ]
   },
   {
    "id": "hw4",
@@ -1067,7 +1172,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "hw"
+   ]
   },
   {
    "id": "hw5",
@@ -1079,7 +1187,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "hw"
+   ]
   },
   {
    "id": "hw6",
@@ -1091,7 +1202,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "hw"
+   ]
   },
   {
    "id": "hw7",
@@ -1103,7 +1217,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "hw"
+   ]
   },
   {
    "id": "bk0",
@@ -1115,7 +1232,10 @@
    "facing": 0,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "bk"
+   ]
   },
   {
    "id": "bk1",
@@ -1127,7 +1247,10 @@
    "facing": 0,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "bk"
+   ]
   },
   {
    "id": "bk2",
@@ -1139,7 +1262,10 @@
    "facing": 0,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "bk"
+   ]
   },
   {
    "id": "bk3",
@@ -1151,7 +1277,10 @@
    "facing": 0,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "bk"
+   ]
   },
   {
    "id": "bk4",
@@ -1163,7 +1292,10 @@
    "facing": 0,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "bk"
+   ]
   },
   {
    "id": "bk7",
@@ -1175,7 +1307,10 @@
    "facing": 0,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "bk"
+   ]
   },
   {
    "id": "bk8",
@@ -1187,7 +1322,10 @@
    "facing": 0,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "bk"
+   ]
   },
   {
    "id": "bk9",
@@ -1199,7 +1337,10 @@
    "facing": 0,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "bk"
+   ]
   },
   {
    "id": "fl0",
@@ -1211,7 +1352,10 @@
    "facing": 3,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "fl"
+   ]
   },
   {
    "id": "fl1",
@@ -1223,7 +1367,10 @@
    "facing": 3,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "fl"
+   ]
   },
   {
    "id": "fl2",
@@ -1235,7 +1382,10 @@
    "facing": 1,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "fl"
+   ]
   },
   {
    "id": "fl3",
@@ -1247,7 +1397,10 @@
    "facing": 1,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "fl"
+   ]
   },
   {
    "id": "mb0",
@@ -1538,39 +1691,11 @@
     ],
     [
      "spectate",
-     "gw0"
+     "@gw"
     ],
     [
      "spectate",
-     "gw1"
-    ],
-    [
-     "spectate",
-     "gw2"
-    ],
-    [
-     "spectate",
-     "gw3"
-    ],
-    [
-     "spectate",
-     "ya0"
-    ],
-    [
-     "spectate",
-     "ya1"
-    ],
-    [
-     "spectate",
-     "ya2"
-    ],
-    [
-     "spectate",
-     "ya3"
-    ],
-    [
-     "spectate",
-     "ya4"
+     "@ya"
     ],
     [
      "spectate",
@@ -1582,27 +1707,11 @@
     ],
     [
      "spectate",
-     "wa0"
+     "@wa"
     ],
     [
      "spectate",
-     "wa1"
-    ],
-    [
-     "spectate",
-     "wa2"
-    ],
-    [
-     "spectate",
-     "wb0"
-    ],
-    [
-     "spectate",
-     "wb1"
-    ],
-    [
-     "spectate",
-     "wb2"
+     "@wb"
     ],
     [
      "spectate",
@@ -1630,67 +1739,11 @@
     ],
     [
      "spectate",
-     "la0"
+     "@la"
     ],
     [
      "spectate",
-     "la1"
-    ],
-    [
-     "spectate",
-     "la2"
-    ],
-    [
-     "spectate",
-     "la3"
-    ],
-    [
-     "spectate",
-     "la4"
-    ],
-    [
-     "spectate",
-     "la5"
-    ],
-    [
-     "spectate",
-     "la6"
-    ],
-    [
-     "spectate",
-     "la7"
-    ],
-    [
-     "spectate",
-     "ra0"
-    ],
-    [
-     "spectate",
-     "ra1"
-    ],
-    [
-     "spectate",
-     "ra2"
-    ],
-    [
-     "spectate",
-     "ra3"
-    ],
-    [
-     "spectate",
-     "ra4"
-    ],
-    [
-     "spectate",
-     "ra5"
-    ],
-    [
-     "spectate",
-     "ra6"
-    ],
-    [
-     "spectate",
-     "ra7"
+     "@ra"
     ],
     [
      "narrate",
@@ -1917,47 +1970,12 @@
     ],
     [
      "spectate",
-     "gw0",
+     "@gw",
      false
     ],
     [
      "spectate",
-     "gw1",
-     false
-    ],
-    [
-     "spectate",
-     "gw2",
-     false
-    ],
-    [
-     "spectate",
-     "gw3",
-     false
-    ],
-    [
-     "spectate",
-     "ya0",
-     false
-    ],
-    [
-     "spectate",
-     "ya1",
-     false
-    ],
-    [
-     "spectate",
-     "ya2",
-     false
-    ],
-    [
-     "spectate",
-     "ya3",
-     false
-    ],
-    [
-     "spectate",
-     "ya4",
+     "@ya",
      false
     ],
     [
@@ -1972,32 +1990,12 @@
     ],
     [
      "spectate",
-     "wa0",
+     "@wa",
      false
     ],
     [
      "spectate",
-     "wa1",
-     false
-    ],
-    [
-     "spectate",
-     "wa2",
-     false
-    ],
-    [
-     "spectate",
-     "wb0",
-     false
-    ],
-    [
-     "spectate",
-     "wb1",
-     false
-    ],
-    [
-     "spectate",
-     "wb2",
+     "@wb",
      false
     ],
     [
@@ -2032,82 +2030,12 @@
     ],
     [
      "spectate",
-     "la0",
+     "@la",
      false
     ],
     [
      "spectate",
-     "la1",
-     false
-    ],
-    [
-     "spectate",
-     "la2",
-     false
-    ],
-    [
-     "spectate",
-     "la3",
-     false
-    ],
-    [
-     "spectate",
-     "la4",
-     false
-    ],
-    [
-     "spectate",
-     "la5",
-     false
-    ],
-    [
-     "spectate",
-     "la6",
-     false
-    ],
-    [
-     "spectate",
-     "la7",
-     false
-    ],
-    [
-     "spectate",
-     "ra0",
-     false
-    ],
-    [
-     "spectate",
-     "ra1",
-     false
-    ],
-    [
-     "spectate",
-     "ra2",
-     false
-    ],
-    [
-     "spectate",
-     "ra3",
-     false
-    ],
-    [
-     "spectate",
-     "ra4",
-     false
-    ],
-    [
-     "spectate",
-     "ra5",
-     false
-    ],
-    [
-     "spectate",
-     "ra6",
-     false
-    ],
-    [
-     "spectate",
-     "ra7",
+     "@ra",
      false
     ],
     [
@@ -2275,35 +2203,7 @@
     ],
     [
      "appear",
-     "bk0"
-    ],
-    [
-     "appear",
-     "bk1"
-    ],
-    [
-     "appear",
-     "bk2"
-    ],
-    [
-     "appear",
-     "bk3"
-    ],
-    [
-     "appear",
-     "bk4"
-    ],
-    [
-     "appear",
-     "bk7"
-    ],
-    [
-     "appear",
-     "bk8"
-    ],
-    [
-     "appear",
-     "bk9"
+     "@bk"
     ],
     [
      "narrate",
@@ -2311,19 +2211,7 @@
     ],
     [
      "appear",
-     "fl0"
-    ],
-    [
-     "appear",
-     "fl1"
-    ],
-    [
-     "appear",
-     "fl2"
-    ],
-    [
-     "appear",
-     "fl3"
+     "@fl"
     ],
     [
      "flag",
@@ -2444,47 +2332,12 @@
     ],
     [
      "spectate",
-     "gw0",
+     "@gw",
      false
     ],
     [
      "spectate",
-     "gw1",
-     false
-    ],
-    [
-     "spectate",
-     "gw2",
-     false
-    ],
-    [
-     "spectate",
-     "gw3",
-     false
-    ],
-    [
-     "spectate",
-     "ya0",
-     false
-    ],
-    [
-     "spectate",
-     "ya1",
-     false
-    ],
-    [
-     "spectate",
-     "ya2",
-     false
-    ],
-    [
-     "spectate",
-     "ya3",
-     false
-    ],
-    [
-     "spectate",
-     "ya4",
+     "@ya",
      false
     ],
     [
@@ -2499,32 +2352,12 @@
     ],
     [
      "spectate",
-     "wa0",
+     "@wa",
      false
     ],
     [
      "spectate",
-     "wa1",
-     false
-    ],
-    [
-     "spectate",
-     "wa2",
-     false
-    ],
-    [
-     "spectate",
-     "wb0",
-     false
-    ],
-    [
-     "spectate",
-     "wb1",
-     false
-    ],
-    [
-     "spectate",
-     "wb2",
+     "@wb",
      false
     ],
     [
@@ -2559,82 +2392,12 @@
     ],
     [
      "spectate",
-     "la0",
+     "@la",
      false
     ],
     [
      "spectate",
-     "la1",
-     false
-    ],
-    [
-     "spectate",
-     "la2",
-     false
-    ],
-    [
-     "spectate",
-     "la3",
-     false
-    ],
-    [
-     "spectate",
-     "la4",
-     false
-    ],
-    [
-     "spectate",
-     "la5",
-     false
-    ],
-    [
-     "spectate",
-     "la6",
-     false
-    ],
-    [
-     "spectate",
-     "la7",
-     false
-    ],
-    [
-     "spectate",
-     "ra0",
-     false
-    ],
-    [
-     "spectate",
-     "ra1",
-     false
-    ],
-    [
-     "spectate",
-     "ra2",
-     false
-    ],
-    [
-     "spectate",
-     "ra3",
-     false
-    ],
-    [
-     "spectate",
-     "ra4",
-     false
-    ],
-    [
-     "spectate",
-     "ra5",
-     false
-    ],
-    [
-     "spectate",
-     "ra6",
-     false
-    ],
-    [
-     "spectate",
-     "ra7",
+     "@ra",
      false
     ],
     [
@@ -2802,35 +2565,7 @@
     ],
     [
      "appear",
-     "bk0"
-    ],
-    [
-     "appear",
-     "bk1"
-    ],
-    [
-     "appear",
-     "bk2"
-    ],
-    [
-     "appear",
-     "bk3"
-    ],
-    [
-     "appear",
-     "bk4"
-    ],
-    [
-     "appear",
-     "bk7"
-    ],
-    [
-     "appear",
-     "bk8"
-    ],
-    [
-     "appear",
-     "bk9"
+     "@bk"
     ],
     [
      "narrate",
@@ -2838,19 +2573,7 @@
     ],
     [
      "appear",
-     "fl0"
-    ],
-    [
-     "appear",
-     "fl1"
-    ],
-    [
-     "appear",
-     "fl2"
-    ],
-    [
-     "appear",
-     "fl3"
+     "@fl"
     ],
     [
      "flag",
@@ -2927,3394 +2650,10 @@
   },
   {
    "on": {
-    "turn": 2
-   },
-   "if": [
-    "dueled",
-    "k1"
-   ],
-   "unless": [
-    "k2",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k2"
+    "turn": [
+     12,
+     14
     ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 2
-   },
-   "if": [
-    "dueled",
-    "huifeng"
-   ],
-   "unless": "retreat",
-   "do": [
-    [
-     "flag",
-     "huifeng",
-     false
-    ],
-    [
-     "narrate",
-     "高廉又要作法，却被天书上的回风返火之法一逼，那风倒卷回去，刮得高廉阵中飞沙走石，人马乱撞！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "back": true,
-      "radius": 4,
-      "panic": 8,
-      "turns": 2,
-      "style": "wind",
-      "spare": [
-       "gaolian"
-      ]
-     }
-    ],
-    [
-     "say",
-     "gaolian",
-     "好个宋江，也会些法术！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 3
-   },
-   "if": [
-    "dueled",
-    "k2"
-   ],
-   "unless": [
-    "k3",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "那风越刮越大，天昏地暗，冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "say",
-     "songjiang",
-     "好大的风！众兄弟睁不开眼，且休硬冲，避过这阵风头再上！"
-    ],
-    [
-     "flag",
-     "k3"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 3
-   },
-   "if": [
-    "dueled",
-    "k1"
-   ],
-   "unless": [
-    "k2",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k2"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 3
-   },
-   "if": [
-    "dueled",
-    "huifeng"
-   ],
-   "unless": "retreat",
-   "do": [
-    [
-     "flag",
-     "huifeng",
-     false
-    ],
-    [
-     "narrate",
-     "高廉又要作法，却被天书上的回风返火之法一逼，那风倒卷回去，刮得高廉阵中飞沙走石，人马乱撞！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "back": true,
-      "radius": 4,
-      "panic": 8,
-      "turns": 2,
-      "style": "wind",
-      "spare": [
-       "gaolian"
-      ]
-     }
-    ],
-    [
-     "say",
-     "gaolian",
-     "好个宋江，也会些法术！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 4
-   },
-   "if": [
-    "dueled",
-    "k3"
-   ],
-   "unless": [
-    "k4",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黑气里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb0",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb1",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb2",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb3",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb4",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k4"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 4
-   },
-   "if": [
-    "dueled",
-    "k2"
-   ],
-   "unless": [
-    "k3",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "那风越刮越大，天昏地暗，冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "say",
-     "songjiang",
-     "好大的风！众兄弟睁不开眼，且休硬冲，避过这阵风头再上！"
-    ],
-    [
-     "flag",
-     "k3"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 4
-   },
-   "if": [
-    "dueled",
-    "k1"
-   ],
-   "unless": [
-    "k2",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k2"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 4
-   },
-   "if": [
-    "dueled",
-    "huifeng"
-   ],
-   "unless": "retreat",
-   "do": [
-    [
-     "flag",
-     "huifeng",
-     false
-    ],
-    [
-     "narrate",
-     "高廉又要作法，却被天书上的回风返火之法一逼，那风倒卷回去，刮得高廉阵中飞沙走石，人马乱撞！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "back": true,
-      "radius": 4,
-      "panic": 8,
-      "turns": 2,
-      "style": "wind",
-      "spare": [
-       "gaolian"
-      ]
-     }
-    ],
-    [
-     "say",
-     "gaolian",
-     "好个宋江，也会些法术！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 5
-   },
-   "if": [
-    "dueled",
-    "k4"
-   ],
-   "unless": [
-    "k5",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，口衔芦哨，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb10",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb11",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb12",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb13",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb14",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb15",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb16",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb17",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k5"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 5
-   },
-   "if": [
-    "dueled",
-    "k3"
-   ],
-   "unless": [
-    "k4",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黑气里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb0",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb1",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb2",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb3",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb4",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k4"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 5
-   },
-   "if": [
-    "dueled",
-    "k2"
-   ],
-   "unless": [
-    "k3",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "那风越刮越大，天昏地暗，冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "say",
-     "songjiang",
-     "好大的风！众兄弟睁不开眼，且休硬冲，避过这阵风头再上！"
-    ],
-    [
-     "flag",
-     "k3"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 5
-   },
-   "if": [
-    "dueled",
-    "k1"
-   ],
-   "unless": [
-    "k2",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k2"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 5
-   },
-   "if": [
-    "dueled",
-    "huifeng"
-   ],
-   "unless": "retreat",
-   "do": [
-    [
-     "flag",
-     "huifeng",
-     false
-    ],
-    [
-     "narrate",
-     "高廉又要作法，却被天书上的回风返火之法一逼，那风倒卷回去，刮得高廉阵中飞沙走石，人马乱撞！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "back": true,
-      "radius": 4,
-      "panic": 8,
-      "turns": 2,
-      "style": "wind",
-      "spare": [
-       "gaolian"
-      ]
-     }
-    ],
-    [
-     "say",
-     "gaolian",
-     "好个宋江，也会些法术！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 6
-   },
-   "if": [
-    "dueled",
-    "k5"
-   ],
-   "unless": [
-    "k6",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k6"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 6
-   },
-   "if": [
-    "dueled",
-    "k4"
-   ],
-   "unless": [
-    "k5",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，口衔芦哨，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb10",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb11",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb12",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb13",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb14",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb15",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb16",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb17",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k5"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 6
-   },
-   "if": [
-    "dueled",
-    "k3"
-   ],
-   "unless": [
-    "k4",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黑气里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb0",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb1",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb2",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb3",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb4",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k4"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 6
-   },
-   "if": [
-    "dueled",
-    "k2"
-   ],
-   "unless": [
-    "k3",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "那风越刮越大，天昏地暗，冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "say",
-     "songjiang",
-     "好大的风！众兄弟睁不开眼，且休硬冲，避过这阵风头再上！"
-    ],
-    [
-     "flag",
-     "k3"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 6
-   },
-   "if": [
-    "dueled",
-    "k1"
-   ],
-   "unless": [
-    "k2",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k2"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 6
-   },
-   "if": [
-    "dueled",
-    "huifeng"
-   ],
-   "unless": "retreat",
-   "do": [
-    [
-     "flag",
-     "huifeng",
-     false
-    ],
-    [
-     "narrate",
-     "高廉又要作法，却被天书上的回风返火之法一逼，那风倒卷回去，刮得高廉阵中飞沙走石，人马乱撞！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "back": true,
-      "radius": 4,
-      "panic": 8,
-      "turns": 2,
-      "style": "wind",
-      "spare": [
-       "gaolian"
-      ]
-     }
-    ],
-    [
-     "say",
-     "gaolian",
-     "好个宋江，也会些法术！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 7
-   },
-   "if": [
-    "dueled",
-    "k6"
-   ],
-   "unless": [
-    "k7",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "那风越刮越大，天昏地暗，冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "say",
-     "songjiang",
-     "好大的风！众兄弟睁不开眼，且休硬冲，避过这阵风头再上！"
-    ],
-    [
-     "flag",
-     "k7"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 7
-   },
-   "if": [
-    "dueled",
-    "k5"
-   ],
-   "unless": [
-    "k6",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k6"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 7
-   },
-   "if": [
-    "dueled",
-    "k4"
-   ],
-   "unless": [
-    "k5",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，口衔芦哨，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb10",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb11",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb12",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb13",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb14",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb15",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb16",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb17",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k5"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 7
-   },
-   "if": [
-    "dueled",
-    "k3"
-   ],
-   "unless": [
-    "k4",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黑气里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb0",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb1",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb2",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb3",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb4",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k4"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 7
-   },
-   "if": [
-    "dueled",
-    "k2"
-   ],
-   "unless": [
-    "k3",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "那风越刮越大，天昏地暗，冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "say",
-     "songjiang",
-     "好大的风！众兄弟睁不开眼，且休硬冲，避过这阵风头再上！"
-    ],
-    [
-     "flag",
-     "k3"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 7
-   },
-   "if": [
-    "dueled",
-    "k1"
-   ],
-   "unless": [
-    "k2",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k2"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 7
-   },
-   "if": [
-    "dueled",
-    "huifeng"
-   ],
-   "unless": "retreat",
-   "do": [
-    [
-     "flag",
-     "huifeng",
-     false
-    ],
-    [
-     "narrate",
-     "高廉又要作法，却被天书上的回风返火之法一逼，那风倒卷回去，刮得高廉阵中飞沙走石，人马乱撞！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "back": true,
-      "radius": 4,
-      "panic": 8,
-      "turns": 2,
-      "style": "wind",
-      "spare": [
-       "gaolian"
-      ]
-     }
-    ],
-    [
-     "say",
-     "gaolian",
-     "好个宋江，也会些法术！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8
-   },
-   "if": [
-    "dueled",
-    "k7"
-   ],
-   "unless": [
-    "k8",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黑气里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb5",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb6",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb7",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb8",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb9",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k8"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8
-   },
-   "if": [
-    "dueled",
-    "k6"
-   ],
-   "unless": [
-    "k7",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "那风越刮越大，天昏地暗，冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "say",
-     "songjiang",
-     "好大的风！众兄弟睁不开眼，且休硬冲，避过这阵风头再上！"
-    ],
-    [
-     "flag",
-     "k7"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8
-   },
-   "if": [
-    "dueled",
-    "k5"
-   ],
-   "unless": [
-    "k6",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k6"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8
-   },
-   "if": [
-    "dueled",
-    "k4"
-   ],
-   "unless": [
-    "k5",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，口衔芦哨，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb10",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb11",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb12",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb13",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb14",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb15",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb16",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb17",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k5"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8
-   },
-   "if": [
-    "dueled",
-    "k3"
-   ],
-   "unless": [
-    "k4",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黑气里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb0",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb1",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb2",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb3",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb4",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k4"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8
-   },
-   "if": [
-    "dueled",
-    "k2"
-   ],
-   "unless": [
-    "k3",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "那风越刮越大，天昏地暗，冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "say",
-     "songjiang",
-     "好大的风！众兄弟睁不开眼，且休硬冲，避过这阵风头再上！"
-    ],
-    [
-     "flag",
-     "k3"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8
-   },
-   "if": [
-    "dueled",
-    "k1"
-   ],
-   "unless": [
-    "k2",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k2"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8
-   },
-   "if": [
-    "dueled",
-    "huifeng"
-   ],
-   "unless": "retreat",
-   "do": [
-    [
-     "flag",
-     "huifeng",
-     false
-    ],
-    [
-     "narrate",
-     "高廉又要作法，却被天书上的回风返火之法一逼，那风倒卷回去，刮得高廉阵中飞沙走石，人马乱撞！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "back": true,
-      "radius": 4,
-      "panic": 8,
-      "turns": 2,
-      "style": "wind",
-      "spare": [
-       "gaolian"
-      ]
-     }
-    ],
-    [
-     "say",
-     "gaolian",
-     "好个宋江，也会些法术！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9
-   },
-   "if": [
-    "dueled",
-    "k8"
-   ],
-   "unless": [
-    "k9",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，口衔芦哨，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb20",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb21",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb22",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb23",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb24",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb25",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb26",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb27",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k9"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9
-   },
-   "if": [
-    "dueled",
-    "k7"
-   ],
-   "unless": [
-    "k8",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黑气里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb5",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb6",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb7",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb8",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb9",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k8"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9
-   },
-   "if": [
-    "dueled",
-    "k6"
-   ],
-   "unless": [
-    "k7",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "那风越刮越大，天昏地暗，冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "say",
-     "songjiang",
-     "好大的风！众兄弟睁不开眼，且休硬冲，避过这阵风头再上！"
-    ],
-    [
-     "flag",
-     "k7"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9
-   },
-   "if": [
-    "dueled",
-    "k5"
-   ],
-   "unless": [
-    "k6",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k6"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9
-   },
-   "if": [
-    "dueled",
-    "k4"
-   ],
-   "unless": [
-    "k5",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，口衔芦哨，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb10",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb11",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb12",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb13",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb14",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb15",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb16",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb17",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k5"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9
-   },
-   "if": [
-    "dueled",
-    "k3"
-   ],
-   "unless": [
-    "k4",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黑气里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb0",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb1",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb2",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb3",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb4",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k4"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9
-   },
-   "if": [
-    "dueled",
-    "k2"
-   ],
-   "unless": [
-    "k3",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "那风越刮越大，天昏地暗，冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "say",
-     "songjiang",
-     "好大的风！众兄弟睁不开眼，且休硬冲，避过这阵风头再上！"
-    ],
-    [
-     "flag",
-     "k3"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9
-   },
-   "if": [
-    "dueled",
-    "k1"
-   ],
-   "unless": [
-    "k2",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k2"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9
-   },
-   "if": [
-    "dueled",
-    "huifeng"
-   ],
-   "unless": "retreat",
-   "do": [
-    [
-     "flag",
-     "huifeng",
-     false
-    ],
-    [
-     "narrate",
-     "高廉又要作法，却被天书上的回风返火之法一逼，那风倒卷回去，刮得高廉阵中飞沙走石，人马乱撞！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "back": true,
-      "radius": 4,
-      "panic": 8,
-      "turns": 2,
-      "style": "wind",
-      "spare": [
-       "gaolian"
-      ]
-     }
-    ],
-    [
-     "say",
-     "gaolian",
-     "好个宋江，也会些法术！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10
-   },
-   "if": [
-    "dueled",
-    "k9"
-   ],
-   "unless": [
-    "k10",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k10"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10
-   },
-   "if": [
-    "dueled",
-    "k8"
-   ],
-   "unless": [
-    "k9",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，口衔芦哨，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb20",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb21",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb22",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb23",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb24",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb25",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb26",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb27",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k9"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10
-   },
-   "if": [
-    "dueled",
-    "k7"
-   ],
-   "unless": [
-    "k8",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黑气里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb5",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb6",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb7",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb8",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb9",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k8"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10
-   },
-   "if": [
-    "dueled",
-    "k6"
-   ],
-   "unless": [
-    "k7",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "那风越刮越大，天昏地暗，冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "say",
-     "songjiang",
-     "好大的风！众兄弟睁不开眼，且休硬冲，避过这阵风头再上！"
-    ],
-    [
-     "flag",
-     "k7"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10
-   },
-   "if": [
-    "dueled",
-    "k5"
-   ],
-   "unless": [
-    "k6",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k6"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10
-   },
-   "if": [
-    "dueled",
-    "k4"
-   ],
-   "unless": [
-    "k5",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，口衔芦哨，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb10",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb11",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb12",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb13",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb14",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb15",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb16",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb17",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k5"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10
-   },
-   "if": [
-    "dueled",
-    "k3"
-   ],
-   "unless": [
-    "k4",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黑气里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb0",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb1",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb2",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb3",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb4",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k4"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10
-   },
-   "if": [
-    "dueled",
-    "k2"
-   ],
-   "unless": [
-    "k3",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "那风越刮越大，天昏地暗，冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "say",
-     "songjiang",
-     "好大的风！众兄弟睁不开眼，且休硬冲，避过这阵风头再上！"
-    ],
-    [
-     "flag",
-     "k3"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10
-   },
-   "if": [
-    "dueled",
-    "k1"
-   ],
-   "unless": [
-    "k2",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k2"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10
-   },
-   "if": [
-    "dueled",
-    "huifeng"
-   ],
-   "unless": "retreat",
-   "do": [
-    [
-     "flag",
-     "huifeng",
-     false
-    ],
-    [
-     "narrate",
-     "高廉又要作法，却被天书上的回风返火之法一逼，那风倒卷回去，刮得高廉阵中飞沙走石，人马乱撞！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "back": true,
-      "radius": 4,
-      "panic": 8,
-      "turns": 2,
-      "style": "wind",
-      "spare": [
-       "gaolian"
-      ]
-     }
-    ],
-    [
-     "say",
-     "gaolian",
-     "好个宋江，也会些法术！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11
-   },
-   "if": [
-    "dueled",
-    "k10"
-   ],
-   "unless": [
-    "k11",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "那风越刮越大，天昏地暗，冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "say",
-     "songjiang",
-     "好大的风！众兄弟睁不开眼，且休硬冲，避过这阵风头再上！"
-    ],
-    [
-     "flag",
-     "k11"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11
-   },
-   "if": [
-    "dueled",
-    "k9"
-   ],
-   "unless": [
-    "k10",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k10"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11
-   },
-   "if": [
-    "dueled",
-    "k8"
-   ],
-   "unless": [
-    "k9",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，口衔芦哨，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb20",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb21",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb22",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb23",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb24",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb25",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb26",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb27",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k9"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11
-   },
-   "if": [
-    "dueled",
-    "k7"
-   ],
-   "unless": [
-    "k8",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黑气里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb5",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb6",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb7",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb8",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb9",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k8"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11
-   },
-   "if": [
-    "dueled",
-    "k6"
-   ],
-   "unless": [
-    "k7",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "那风越刮越大，天昏地暗，冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "say",
-     "songjiang",
-     "好大的风！众兄弟睁不开眼，且休硬冲，避过这阵风头再上！"
-    ],
-    [
-     "flag",
-     "k7"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11
-   },
-   "if": [
-    "dueled",
-    "k5"
-   ],
-   "unless": [
-    "k6",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k6"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11
-   },
-   "if": [
-    "dueled",
-    "k4"
-   ],
-   "unless": [
-    "k5",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，口衔芦哨，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb10",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb11",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb12",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb13",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb14",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb15",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb16",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb17",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k5"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11
-   },
-   "if": [
-    "dueled",
-    "k3"
-   ],
-   "unless": [
-    "k4",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黑气里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb0",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb1",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb2",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb3",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb4",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k4"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11
-   },
-   "if": [
-    "dueled",
-    "k2"
-   ],
-   "unless": [
-    "k3",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "那风越刮越大，天昏地暗，冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "say",
-     "songjiang",
-     "好大的风！众兄弟睁不开眼，且休硬冲，避过这阵风头再上！"
-    ],
-    [
-     "flag",
-     "k3"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11
-   },
-   "if": [
-    "dueled",
-    "k1"
-   ],
-   "unless": [
-    "k2",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k2"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11
-   },
-   "if": [
-    "dueled",
-    "huifeng"
-   ],
-   "unless": "retreat",
-   "do": [
-    [
-     "flag",
-     "huifeng",
-     false
-    ],
-    [
-     "narrate",
-     "高廉又要作法，却被天书上的回风返火之法一逼，那风倒卷回去，刮得高廉阵中飞沙走石，人马乱撞！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "back": true,
-      "radius": 4,
-      "panic": 8,
-      "turns": 2,
-      "style": "wind",
-      "spare": [
-       "gaolian"
-      ]
-     }
-    ],
-    [
-     "say",
-     "gaolian",
-     "好个宋江，也会些法术！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 12
    },
    "if": [
     "dueled",
@@ -6369,11 +2708,15 @@
      "flag",
      "k12"
     ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
-    "turn": 12
+    "turn": [
+     11,
+     14
+    ]
    },
    "if": [
     "dueled",
@@ -6412,11 +2755,15 @@
      "flag",
      "k11"
     ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
-    "turn": 12
+    "turn": [
+     10,
+     14
+    ]
    },
    "if": [
     "dueled",
@@ -6445,11 +2792,15 @@
      "flag",
      "k10"
     ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
-    "turn": 12
+    "turn": [
+     9,
+     14
+    ]
    },
    "if": [
     "dueled",
@@ -6549,11 +2900,15 @@
      "flag",
      "k9"
     ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
-    "turn": 12
+    "turn": [
+     8,
+     14
+    ]
    },
    "if": [
     "dueled",
@@ -6608,11 +2963,15 @@
      "flag",
      "k8"
     ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
-    "turn": 12
+    "turn": [
+     7,
+     14
+    ]
    },
    "if": [
     "dueled",
@@ -6651,11 +3010,15 @@
      "flag",
      "k7"
     ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
-    "turn": 12
+    "turn": [
+     6,
+     14
+    ]
    },
    "if": [
     "dueled",
@@ -6684,11 +3047,15 @@
      "flag",
      "k6"
     ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
-    "turn": 12
+    "turn": [
+     5,
+     14
+    ]
    },
    "if": [
     "dueled",
@@ -6788,11 +3155,15 @@
      "flag",
      "k5"
     ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
-    "turn": 12
+    "turn": [
+     4,
+     14
+    ]
    },
    "if": [
     "dueled",
@@ -6847,11 +3218,15 @@
      "flag",
      "k4"
     ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
-    "turn": 12
+    "turn": [
+     3,
+     14
+    ]
    },
    "if": [
     "dueled",
@@ -6890,11 +3265,15 @@
      "flag",
      "k3"
     ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
-    "turn": 12
+    "turn": [
+     2,
+     14
+    ]
    },
    "if": [
     "dueled",
@@ -6923,11 +3302,15 @@
      "flag",
      "k2"
     ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
-    "turn": 12
+    "turn": [
+     2,
+     14
+    ]
    },
    "if": [
     "dueled",
@@ -6963,1313 +3346,8 @@
      "gaolian",
      "好个宋江，也会些法术！"
     ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13
-   },
-   "if": [
-    "dueled",
-    "k11"
    ],
-   "unless": [
-    "k12",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黑气里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb10",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb11",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb12",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb13",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb14",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k12"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13
-   },
-   "if": [
-    "dueled",
-    "k10"
-   ],
-   "unless": [
-    "k11",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "那风越刮越大，天昏地暗，冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "say",
-     "songjiang",
-     "好大的风！众兄弟睁不开眼，且休硬冲，避过这阵风头再上！"
-    ],
-    [
-     "flag",
-     "k11"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13
-   },
-   "if": [
-    "dueled",
-    "k9"
-   ],
-   "unless": [
-    "k10",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k10"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13
-   },
-   "if": [
-    "dueled",
-    "k8"
-   ],
-   "unless": [
-    "k9",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，口衔芦哨，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb20",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb21",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb22",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb23",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb24",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb25",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb26",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb27",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k9"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13
-   },
-   "if": [
-    "dueled",
-    "k7"
-   ],
-   "unless": [
-    "k8",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黑气里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb5",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb6",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb7",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb8",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb9",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k8"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13
-   },
-   "if": [
-    "dueled",
-    "k6"
-   ],
-   "unless": [
-    "k7",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "那风越刮越大，天昏地暗，冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "say",
-     "songjiang",
-     "好大的风！众兄弟睁不开眼，且休硬冲，避过这阵风头再上！"
-    ],
-    [
-     "flag",
-     "k7"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13
-   },
-   "if": [
-    "dueled",
-    "k5"
-   ],
-   "unless": [
-    "k6",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k6"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13
-   },
-   "if": [
-    "dueled",
-    "k4"
-   ],
-   "unless": [
-    "k5",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，口衔芦哨，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb10",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb11",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb12",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb13",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb14",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb15",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb16",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb17",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k5"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13
-   },
-   "if": [
-    "dueled",
-    "k3"
-   ],
-   "unless": [
-    "k4",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黑气里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb0",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb1",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb2",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb3",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb4",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k4"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13
-   },
-   "if": [
-    "dueled",
-    "k2"
-   ],
-   "unless": [
-    "k3",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "那风越刮越大，天昏地暗，冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "say",
-     "songjiang",
-     "好大的风！众兄弟睁不开眼，且休硬冲，避过这阵风头再上！"
-    ],
-    [
-     "flag",
-     "k3"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13
-   },
-   "if": [
-    "dueled",
-    "k1"
-   ],
-   "unless": [
-    "k2",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k2"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13
-   },
-   "if": [
-    "dueled",
-    "huifeng"
-   ],
-   "unless": "retreat",
-   "do": [
-    [
-     "flag",
-     "huifeng",
-     false
-    ],
-    [
-     "narrate",
-     "高廉又要作法，却被天书上的回风返火之法一逼，那风倒卷回去，刮得高廉阵中飞沙走石，人马乱撞！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "back": true,
-      "radius": 4,
-      "panic": 8,
-      "turns": 2,
-      "style": "wind",
-      "spare": [
-       "gaolian"
-      ]
-     }
-    ],
-    [
-     "say",
-     "gaolian",
-     "好个宋江，也会些法术！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14
-   },
-   "if": [
-    "dueled",
-    "k11"
-   ],
-   "unless": [
-    "k12",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黑气里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb10",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb11",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb12",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb13",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb14",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k12"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14
-   },
-   "if": [
-    "dueled",
-    "k10"
-   ],
-   "unless": [
-    "k11",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "那风越刮越大，天昏地暗，冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "say",
-     "songjiang",
-     "好大的风！众兄弟睁不开眼，且休硬冲，避过这阵风头再上！"
-    ],
-    [
-     "flag",
-     "k11"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14
-   },
-   "if": [
-    "dueled",
-    "k9"
-   ],
-   "unless": [
-    "k10",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k10"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14
-   },
-   "if": [
-    "dueled",
-    "k8"
-   ],
-   "unless": [
-    "k9",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，口衔芦哨，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb20",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb21",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb22",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb23",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb24",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb25",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb26",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb27",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k9"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14
-   },
-   "if": [
-    "dueled",
-    "k7"
-   ],
-   "unless": [
-    "k8",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黑气里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb5",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb6",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb7",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb8",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb9",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k8"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14
-   },
-   "if": [
-    "dueled",
-    "k6"
-   ],
-   "unless": [
-    "k7",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "那风越刮越大，天昏地暗，冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "say",
-     "songjiang",
-     "好大的风！众兄弟睁不开眼，且休硬冲，避过这阵风头再上！"
-    ],
-    [
-     "flag",
-     "k7"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14
-   },
-   "if": [
-    "dueled",
-    "k5"
-   ],
-   "unless": [
-    "k6",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k6"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14
-   },
-   "if": [
-    "dueled",
-    "k4"
-   ],
-   "unless": [
-    "k5",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，口衔芦哨，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb10",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb11",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb12",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb13",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb14",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb15",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb16",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb17",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k5"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14
-   },
-   "if": [
-    "dueled",
-    "k3"
-   ],
-   "unless": [
-    "k4",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黑气里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb0",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb1",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb2",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb3",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb4",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k4"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14
-   },
-   "if": [
-    "dueled",
-    "k2"
-   ],
-   "unless": [
-    "k3",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "那风越刮越大，天昏地暗，冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "say",
-     "songjiang",
-     "好大的风！众兄弟睁不开眼，且休硬冲，避过这阵风头再上！"
-    ],
-    [
-     "flag",
-     "k3"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14
-   },
-   "if": [
-    "dueled",
-    "k1"
-   ],
-   "unless": [
-    "k2",
-    "huifeng",
-    "retreat"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k2"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14
-   },
-   "if": [
-    "dueled",
-    "huifeng"
-   ],
-   "unless": "retreat",
-   "do": [
-    [
-     "flag",
-     "huifeng",
-     false
-    ],
-    [
-     "narrate",
-     "高廉又要作法，却被天书上的回风返火之法一逼，那风倒卷回去，刮得高廉阵中飞沙走石，人马乱撞！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "back": true,
-      "radius": 4,
-      "panic": 8,
-      "turns": 2,
-      "style": "wind",
-      "spare": [
-       "gaolian"
-      ]
-     }
-    ],
-    [
-     "say",
-     "gaolian",
-     "好个宋江，也会些法术！"
-    ]
-   ]
+   "repeat": true
   },
   {
    "on": {
@@ -8294,84 +3372,7 @@
     ],
     [
      "appear",
-     "hw0",
-     {
-      "near": "gaolian",
-      "ring": [
-       2,
-       4
-      ]
-     }
-    ],
-    [
-     "appear",
-     "hw1",
-     {
-      "near": "gaolian",
-      "ring": [
-       2,
-       4
-      ]
-     }
-    ],
-    [
-     "appear",
-     "hw2",
-     {
-      "near": "gaolian",
-      "ring": [
-       2,
-       4
-      ]
-     }
-    ],
-    [
-     "appear",
-     "hw3",
-     {
-      "near": "gaolian",
-      "ring": [
-       2,
-       4
-      ]
-     }
-    ],
-    [
-     "appear",
-     "hw4",
-     {
-      "near": "gaolian",
-      "ring": [
-       2,
-       4
-      ]
-     }
-    ],
-    [
-     "appear",
-     "hw5",
-     {
-      "near": "gaolian",
-      "ring": [
-       2,
-       4
-      ]
-     }
-    ],
-    [
-     "appear",
-     "hw6",
-     {
-      "near": "gaolian",
-      "ring": [
-       2,
-       4
-      ]
-     }
-    ],
-    [
-     "appear",
-     "hw7",
+     "@hw",
      {
       "near": "gaolian",
       "ring": [
@@ -8631,47 +3632,12 @@
     ],
     [
      "spectate",
-     "gw0",
+     "@gw",
      false
     ],
     [
      "spectate",
-     "gw1",
-     false
-    ],
-    [
-     "spectate",
-     "gw2",
-     false
-    ],
-    [
-     "spectate",
-     "gw3",
-     false
-    ],
-    [
-     "spectate",
-     "ya0",
-     false
-    ],
-    [
-     "spectate",
-     "ya1",
-     false
-    ],
-    [
-     "spectate",
-     "ya2",
-     false
-    ],
-    [
-     "spectate",
-     "ya3",
-     false
-    ],
-    [
-     "spectate",
-     "ya4",
+     "@ya",
      false
     ],
     [
@@ -8686,32 +3652,12 @@
     ],
     [
      "spectate",
-     "wa0",
+     "@wa",
      false
     ],
     [
      "spectate",
-     "wa1",
-     false
-    ],
-    [
-     "spectate",
-     "wa2",
-     false
-    ],
-    [
-     "spectate",
-     "wb0",
-     false
-    ],
-    [
-     "spectate",
-     "wb1",
-     false
-    ],
-    [
-     "spectate",
-     "wb2",
+     "@wb",
      false
     ],
     [
@@ -8746,82 +3692,12 @@
     ],
     [
      "spectate",
-     "la0",
+     "@la",
      false
     ],
     [
      "spectate",
-     "la1",
-     false
-    ],
-    [
-     "spectate",
-     "la2",
-     false
-    ],
-    [
-     "spectate",
-     "la3",
-     false
-    ],
-    [
-     "spectate",
-     "la4",
-     false
-    ],
-    [
-     "spectate",
-     "la5",
-     false
-    ],
-    [
-     "spectate",
-     "la6",
-     false
-    ],
-    [
-     "spectate",
-     "la7",
-     false
-    ],
-    [
-     "spectate",
-     "ra0",
-     false
-    ],
-    [
-     "spectate",
-     "ra1",
-     false
-    ],
-    [
-     "spectate",
-     "ra2",
-     false
-    ],
-    [
-     "spectate",
-     "ra3",
-     false
-    ],
-    [
-     "spectate",
-     "ra4",
-     false
-    ],
-    [
-     "spectate",
-     "ra5",
-     false
-    ],
-    [
-     "spectate",
-     "ra6",
-     false
-    ],
-    [
-     "spectate",
-     "ra7",
+     "@ra",
      false
     ],
     [
@@ -8989,35 +3865,7 @@
     ],
     [
      "appear",
-     "bk0"
-    ],
-    [
-     "appear",
-     "bk1"
-    ],
-    [
-     "appear",
-     "bk2"
-    ],
-    [
-     "appear",
-     "bk3"
-    ],
-    [
-     "appear",
-     "bk4"
-    ],
-    [
-     "appear",
-     "bk7"
-    ],
-    [
-     "appear",
-     "bk8"
-    ],
-    [
-     "appear",
-     "bk9"
+     "@bk"
     ],
     [
      "narrate",
@@ -9025,19 +3873,7 @@
     ],
     [
      "appear",
-     "fl0"
-    ],
-    [
-     "appear",
-     "fl1"
-    ],
-    [
-     "appear",
-     "fl2"
-    ],
-    [
-     "appear",
-     "fl3"
+     "@fl"
     ],
     [
      "flag",

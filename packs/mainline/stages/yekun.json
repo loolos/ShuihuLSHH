@@ -108,7 +108,10 @@
       "y": 11,
       "level": 29,
       "name": "清风山喽啰",
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "ally-"
+      ]
     },
     {
       "id": "ally-2",
@@ -118,7 +121,10 @@
       "y": 13,
       "level": 29,
       "name": "清风山喽啰",
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "ally-"
+      ]
     },
     {
       "id": "ally-3",
@@ -128,7 +134,10 @@
       "y": 12,
       "level": 29,
       "name": "清风山喽啰",
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "ally-"
+      ]
     },
     {
       "id": "qinming",
@@ -271,7 +280,10 @@
       "level": 29,
       "hidden": true,
       "name": "青州军",
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "wave-"
+      ]
     },
     {
       "id": "wave-2",
@@ -282,7 +294,10 @@
       "level": 29,
       "hidden": true,
       "name": "青州军",
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "wave-"
+      ]
     },
     {
       "id": "wave-3",
@@ -293,7 +308,10 @@
       "level": 29,
       "hidden": true,
       "name": "青州军",
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "wave-"
+      ]
     },
     {
       "id": "wave-4",
@@ -304,7 +322,10 @@
       "level": 29,
       "hidden": true,
       "name": "青州军",
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "wave-"
+      ]
     },
     {
       "id": "wave-5",
@@ -315,7 +336,10 @@
       "level": 29,
       "hidden": true,
       "name": "青州军",
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "wave-"
+      ]
     },
     {
       "id": "wave-6",
@@ -326,7 +350,10 @@
       "level": 29,
       "hidden": true,
       "name": "青州军",
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "wave-"
+      ]
     },
     {
       "id": "wave-7",
@@ -337,7 +364,10 @@
       "level": 29,
       "hidden": true,
       "name": "青州军",
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "wave-"
+      ]
     },
     {
       "id": "wave-8",
@@ -348,7 +378,10 @@
       "level": 29,
       "hidden": true,
       "name": "青州军",
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "wave-"
+      ]
     },
     {
       "id": "wave-9",
@@ -359,7 +392,10 @@
       "level": 29,
       "hidden": true,
       "name": "青州军",
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "wave-"
+      ]
     },
     {
       "id": "wave-10",
@@ -370,7 +406,10 @@
       "level": 29,
       "hidden": true,
       "name": "青州军",
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "wave-"
+      ]
     },
     {
       "id": "wave-11",
@@ -381,7 +420,10 @@
       "level": 29,
       "hidden": true,
       "name": "青州军",
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "wave-"
+      ]
     },
     {
       "id": "wave-12",
@@ -392,7 +434,10 @@
       "level": 29,
       "hidden": true,
       "name": "青州军",
-      "levelOffset": 0
+      "levelOffset": 0,
+      "tags": [
+        "wave-"
+      ]
     }
   ],
   "script": [
@@ -536,51 +581,7 @@
         ],
         [
           "appear",
-          "wave-1"
-        ],
-        [
-          "appear",
-          "wave-2"
-        ],
-        [
-          "appear",
-          "wave-3"
-        ],
-        [
-          "appear",
-          "wave-4"
-        ],
-        [
-          "appear",
-          "wave-5"
-        ],
-        [
-          "appear",
-          "wave-6"
-        ],
-        [
-          "appear",
-          "wave-7"
-        ],
-        [
-          "appear",
-          "wave-8"
-        ],
-        [
-          "appear",
-          "wave-9"
-        ],
-        [
-          "appear",
-          "wave-10"
-        ],
-        [
-          "appear",
-          "wave-11"
-        ],
-        [
-          "appear",
-          "wave-12"
+          "@wave-"
         ],
         [
           "flag",
@@ -622,15 +623,7 @@
         ],
         [
           "appear",
-          "ally-1"
-        ],
-        [
-          "appear",
-          "ally-2"
-        ],
-        [
-          "appear",
-          "ally-3"
+          "@ally-"
         ],
         [
           "flag",
@@ -678,15 +671,7 @@
         ],
         [
           "appear",
-          "ally-1"
-        ],
-        [
-          "appear",
-          "ally-2"
-        ],
-        [
-          "appear",
-          "ally-3"
+          "@ally-"
         ],
         [
           "flag",

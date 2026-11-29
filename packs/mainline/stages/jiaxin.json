@@ -9,7 +9,11 @@
   "map": {
     "base": "N-add08"
   },
-  "bgm": ["intrigue", "tense", "jiangzhou"],
+  "bgm": [
+    "intrigue",
+    "tense",
+    "jiangzhou"
+  ],
   "units": [
     {
       "id": "daizong",
@@ -321,7 +325,10 @@
       "facing": 2,
       "name": "公人",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "n"
+      ]
     },
     {
       "id": "n2",
@@ -333,7 +340,10 @@
       "facing": 2,
       "name": "公人",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "n"
+      ]
     },
     {
       "id": "n3",
@@ -345,7 +355,10 @@
       "facing": 2,
       "name": "弓手",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "n"
+      ]
     },
     {
       "id": "n4",
@@ -357,7 +370,10 @@
       "facing": 2,
       "name": "公人",
       "levelOffset": -1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "n"
+      ]
     },
     {
       "id": "n5",
@@ -369,7 +385,10 @@
       "facing": 2,
       "name": "马军",
       "levelOffset": -1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "n"
+      ]
     },
     {
       "id": "n6",
@@ -381,7 +400,10 @@
       "facing": 2,
       "name": "公人",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "n"
+      ]
     },
     {
       "id": "g1",
@@ -393,7 +415,10 @@
       "facing": 2,
       "name": "公人",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "g"
+      ]
     },
     {
       "id": "g2",
@@ -405,7 +430,10 @@
       "facing": 2,
       "name": "公人",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "g"
+      ]
     },
     {
       "id": "g3",
@@ -417,7 +445,10 @@
       "facing": 2,
       "name": "公人",
       "levelOffset": -1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "g"
+      ]
     },
     {
       "id": "g4",
@@ -429,7 +460,10 @@
       "facing": 2,
       "name": "公人",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "g"
+      ]
     },
     {
       "id": "g5",
@@ -441,7 +475,10 @@
       "facing": 2,
       "name": "弓手",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "g"
+      ]
     },
     {
       "id": "g6",
@@ -453,7 +490,10 @@
       "facing": 2,
       "name": "公人",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "g"
+      ]
     },
     {
       "id": "g7",
@@ -465,7 +505,10 @@
       "facing": 2,
       "name": "公人",
       "levelOffset": -1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "g"
+      ]
     },
     {
       "id": "g8",
@@ -477,7 +520,10 @@
       "facing": 2,
       "name": "马军",
       "levelOffset": -1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "g"
+      ]
     },
     {
       "id": "g9",
@@ -489,7 +535,10 @@
       "facing": 2,
       "name": "马军",
       "levelOffset": -1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "g"
+      ]
     },
     {
       "id": "g10",
@@ -501,7 +550,10 @@
       "facing": 2,
       "name": "弓手",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "g"
+      ]
     },
     {
       "id": "m1",
@@ -513,7 +565,10 @@
       "facing": 1,
       "name": "马军",
       "levelOffset": 0,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "m"
+      ]
     },
     {
       "id": "m2",
@@ -525,7 +580,10 @@
       "facing": 1,
       "name": "马军",
       "levelOffset": 0,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "m"
+      ]
     },
     {
       "id": "m3",
@@ -536,7 +594,10 @@
       "level": 30,
       "facing": 1,
       "levelOffset": -1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "m"
+      ]
     },
     {
       "id": "m4",
@@ -548,7 +609,10 @@
       "facing": 1,
       "name": "弓手",
       "levelOffset": -1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "m"
+      ]
     },
     {
       "id": "m5",
@@ -560,7 +624,10 @@
       "facing": 1,
       "name": "公人",
       "levelOffset": 0,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "m"
+      ]
     },
     {
       "id": "m6",
@@ -572,7 +639,10 @@
       "facing": 1,
       "name": "公人",
       "levelOffset": -1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "m"
+      ]
     },
     {
       "id": "m7",
@@ -584,7 +654,10 @@
       "facing": 1,
       "name": "公人",
       "levelOffset": -1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "m"
+      ]
     },
     {
       "id": "k1",
@@ -596,7 +669,10 @@
       "facing": 1,
       "name": "马军",
       "levelOffset": -1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "k"
+      ]
     },
     {
       "id": "k2",
@@ -608,7 +684,10 @@
       "facing": 1,
       "name": "公人",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "k"
+      ]
     },
     {
       "id": "k3",
@@ -620,7 +699,10 @@
       "facing": 1,
       "name": "弓手",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "k"
+      ]
     },
     {
       "id": "k4",
@@ -632,7 +714,10 @@
       "facing": 1,
       "name": "公人",
       "levelOffset": -1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "k"
+      ]
     },
     {
       "id": "k5",
@@ -644,7 +729,10 @@
       "facing": 1,
       "name": "公人",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "k"
+      ]
     },
     {
       "id": "k6",
@@ -656,7 +744,10 @@
       "facing": 1,
       "name": "公人",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "k"
+      ]
     }
   ],
   "script": [
@@ -734,43 +825,7 @@
         ],
         [
           "appear",
-          "g1"
-        ],
-        [
-          "appear",
-          "g2"
-        ],
-        [
-          "appear",
-          "g3"
-        ],
-        [
-          "appear",
-          "g4"
-        ],
-        [
-          "appear",
-          "g5"
-        ],
-        [
-          "appear",
-          "g6"
-        ],
-        [
-          "appear",
-          "g7"
-        ],
-        [
-          "appear",
-          "g8"
-        ],
-        [
-          "appear",
-          "g9"
-        ],
-        [
-          "appear",
-          "g10"
+          "@g"
         ],
         [
           "say",
@@ -813,27 +868,7 @@
         ],
         [
           "appear",
-          "k1"
-        ],
-        [
-          "appear",
-          "k2"
-        ],
-        [
-          "appear",
-          "k3"
-        ],
-        [
-          "appear",
-          "k4"
-        ],
-        [
-          "appear",
-          "k5"
-        ],
-        [
-          "appear",
-          "k6"
+          "@k"
         ]
       ]
     },
@@ -848,27 +883,7 @@
         ],
         [
           "appear",
-          "n1"
-        ],
-        [
-          "appear",
-          "n2"
-        ],
-        [
-          "appear",
-          "n3"
-        ],
-        [
-          "appear",
-          "n4"
-        ],
-        [
-          "appear",
-          "n5"
-        ],
-        [
-          "appear",
-          "n6"
+          "@n"
         ]
       ]
     },
@@ -883,31 +898,7 @@
         ],
         [
           "appear",
-          "m1"
-        ],
-        [
-          "appear",
-          "m2"
-        ],
-        [
-          "appear",
-          "m3"
-        ],
-        [
-          "appear",
-          "m4"
-        ],
-        [
-          "appear",
-          "m5"
-        ],
-        [
-          "appear",
-          "m6"
-        ],
-        [
-          "appear",
-          "m7"
+          "@m"
         ]
       ]
     },
