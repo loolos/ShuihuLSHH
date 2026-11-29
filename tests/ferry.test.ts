@@ -97,7 +97,7 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('白龙庙夺
     // 5 点：清风山众好汉登场
     expect(byId(b2, 'yanshun').present).toBe(true);
     expect(byId(b2, 'huangxin').present).toBe(true);
-    expect(b2.ferryInfo()!.next!.at).toBe(b2.ferry!.points >= 9 ? 14 : 9);
+    expect(b2.ferryInfo()!.next!.at).toBe(b2.ferry!.points >= 12 ? 16 : b2.ferry!.points >= 9 ? 12 : 9);
   });
 
   it('好汉援军只在我方渡口登场，没有就等；有几处时换一处', () => {
