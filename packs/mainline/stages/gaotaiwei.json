@@ -120,18 +120,6 @@
    "ai": 8,
    "hidden": true,
    "name": "天目将彭玘"
-  },
-  {
-   "id": "zuohou",
-   "class": 32,
-   "side": "ally",
-   "x": 11,
-   "y": 12,
-   "level": 30,
-   "facing": 3,
-   "ai": 8,
-   "hidden": true,
-   "name": "虞候"
   }
  ],
  "script": [

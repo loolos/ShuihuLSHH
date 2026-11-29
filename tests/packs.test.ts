@@ -9,7 +9,7 @@ import { Board } from '../src/rules/board.ts';
 import { fxSpots, skillFx } from '../src/game/effects.ts';
 import { Battle, type BattleEvent } from '../src/rules/battle.ts';
 import { buildT2S, loadGameData, loadStage } from '../src/rules/load.ts';
-import { compileStage, stageKind } from '../src/packs/build.ts';
+import { compileStage } from '../src/packs/build.ts';
 import { CHARGE_DIVISOR } from '../src/rules/data.ts';
 import { paintShoes, recolorLut } from '../src/packs/recolor.ts';
 import { DIRS, attackSkill, type Unit } from '../src/rules/unit.ts';
@@ -348,16 +348,9 @@ describe.skipIf(!has)('主线插关：火烧瓦罐寺、说三阮撞筹（§15.8
     return ev;
   };
 
-  it('主线插关及终章后剧情都已登记，遭遇关开场单位都站在可通行格上', () => {
+  it('主线插关及终章后剧情都已登记（每关的站位、可达等体检见 stage-lint.test.ts）', () => {
     // 关卡按 stages/ 目录自动登记；每一关（外传除外）都要在章节表里有位置
     expect(rt.stages.filter((s) => !s.sideStory && !placeOf(s.id)).map((s) => s.id)).toEqual([]);
-    // 纯剧情过场（stageKind）里的演员可以站在布景上，只查要打的关
-    for (const s of rt.stages.filter((x) => stageKind(x) === '战役')) {
-      const b = new Battle(compileStage(rt, s, files, { seed: 1, text: tr }));
-      b.begin();
-      expect(b.status).toBe('playing');
-      for (const u of b.units.filter((x) => x.present && !b.isDoor(x.uid))) expect(b.board.passable(u.x, u.y), `${s.id} ${u.name} (${u.x},${u.y})`).toBe(true);
-    }
   });
 
   it('一打祝家庄盘陀路（§15.32）：伏兵在好汉附近设路障、站在好汉这边；石秀第五回合到，打倒举灯庄客后不再刷伏兵', () => {
