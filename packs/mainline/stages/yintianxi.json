@@ -84,7 +84,10 @@
    "name": "闲汉",
    "ai": 1,
    "target": "chaijin",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "xh"
+   ]
   },
   {
    "id": "xh1",
@@ -98,7 +101,10 @@
    "name": "闲汉",
    "ai": 1,
    "target": "chaijin",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "xh"
+   ]
   },
   {
    "id": "xh2",
@@ -112,7 +118,10 @@
    "name": "闲汉",
    "ai": 1,
    "target": "chaijin",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "xh"
+   ]
   },
   {
    "id": "xh3",
@@ -125,7 +134,10 @@
    "levelOffset": -6,
    "name": "闲汉",
    "ai": 0,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "xh"
+   ]
   },
   {
    "id": "xh4",
@@ -138,7 +150,10 @@
    "levelOffset": -6,
    "name": "闲汉",
    "ai": 0,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "xh"
+   ]
   },
   {
    "id": "xh5",
@@ -151,7 +166,10 @@
    "levelOffset": -6,
    "name": "闲汉",
    "ai": 0,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "xh"
+   ]
   },
   {
    "id": "xs0",
@@ -164,7 +182,10 @@
    "ai": 0,
    "levelOffset": -6,
    "name": "闲汉",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "xs"
+   ]
   },
   {
    "id": "xs1",
@@ -177,7 +198,10 @@
    "ai": 0,
    "levelOffset": -6,
    "name": "闲汉",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "xs"
+   ]
   },
   {
    "id": "xs2",
@@ -190,7 +214,10 @@
    "ai": 0,
    "levelOffset": -6,
    "name": "闲汉",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "xs"
+   ]
   },
   {
    "id": "xs3",
@@ -203,7 +230,10 @@
    "ai": 0,
    "levelOffset": -6,
    "name": "闲汉",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "xs"
+   ]
   },
   {
    "id": "xs4",
@@ -216,7 +246,10 @@
    "ai": 0,
    "levelOffset": -6,
    "name": "闲汉",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "xs"
+   ]
   },
   {
    "id": "gr0",
@@ -328,7 +361,10 @@
    "ai": 8,
    "hidden": true,
    "levelOffset": -4,
-   "name": "公人"
+   "name": "公人",
+   "tags": [
+    "ng"
+   ]
   },
   {
    "id": "ng1",
@@ -341,7 +377,10 @@
    "ai": 8,
    "hidden": true,
    "levelOffset": -4,
-   "name": "公人"
+   "name": "公人",
+   "tags": [
+    "ng"
+   ]
   },
   {
    "id": "ng2",
@@ -354,7 +393,10 @@
    "ai": 8,
    "hidden": true,
    "levelOffset": -4,
-   "name": "公人"
+   "name": "公人",
+   "tags": [
+    "ng"
+   ]
   },
   {
    "id": "ng3",
@@ -367,7 +409,10 @@
    "ai": 8,
    "hidden": true,
    "levelOffset": -4,
-   "name": "公人"
+   "name": "公人",
+   "tags": [
+    "ng"
+   ]
   }
  ],
  "script": [
@@ -438,47 +483,11 @@
     ],
     [
      "appear",
-     "xh0"
+     "@xh"
     ],
     [
      "appear",
-     "xh1"
-    ],
-    [
-     "appear",
-     "xh2"
-    ],
-    [
-     "appear",
-     "xh3"
-    ],
-    [
-     "appear",
-     "xh4"
-    ],
-    [
-     "appear",
-     "xh5"
-    ],
-    [
-     "appear",
-     "xs0"
-    ],
-    [
-     "appear",
-     "xs1"
-    ],
-    [
-     "appear",
-     "xs2"
-    ],
-    [
-     "appear",
-     "xs3"
-    ],
-    [
-     "appear",
-     "xs4"
+     "@xs"
     ],
     [
      "say",
@@ -613,7 +622,7 @@
     ],
     [
      "standDown",
-     "xh0",
+     "@xh",
      {
       "leave": true,
       "quiet": true
@@ -621,79 +630,7 @@
     ],
     [
      "standDown",
-     "xh1",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "xh2",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "xh3",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "xh4",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "xh5",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "xs0",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "xs1",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "xs2",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "xs3",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "xs4",
+     "@xs",
      {
       "leave": true,
       "quiet": true
@@ -809,19 +746,7 @@
     ],
     [
      "appear",
-     "ng0"
-    ],
-    [
-     "appear",
-     "ng1"
-    ],
-    [
-     "appear",
-     "ng2"
-    ],
-    [
-     "appear",
-     "ng3"
+     "@ng"
     ],
     [
      "approach",

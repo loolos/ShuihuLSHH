@@ -350,7 +350,10 @@
    "facing": 1,
    "ai": 8,
    "name": "狱卒",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "ya"
+   ]
   },
   {
    "id": "ya1",
@@ -362,7 +365,10 @@
    "facing": 1,
    "ai": 8,
    "name": "狱卒",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "ya"
+   ]
   },
   {
    "id": "ya2",
@@ -374,7 +380,10 @@
    "facing": 1,
    "ai": 8,
    "name": "狱卒",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "ya"
+   ]
   },
   {
    "id": "ya3",
@@ -386,7 +395,10 @@
    "facing": 1,
    "ai": 8,
    "name": "狱卒",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "ya"
+   ]
   },
   {
    "id": "ya4",
@@ -398,7 +410,10 @@
    "facing": 1,
    "ai": 8,
    "name": "狱卒",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "ya"
+   ]
   },
   {
    "id": "ya5",
@@ -410,7 +425,10 @@
    "facing": 1,
    "ai": 8,
    "name": "狱卒",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "ya"
+   ]
   },
   {
    "id": "yb0",
@@ -422,7 +440,10 @@
    "facing": 2,
    "ai": 8,
    "name": "狱卒",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "yb"
+   ]
   },
   {
    "id": "yb1",
@@ -434,7 +455,10 @@
    "facing": 2,
    "ai": 8,
    "name": "狱卒",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "yb"
+   ]
   },
   {
    "id": "yb2",
@@ -446,7 +470,10 @@
    "facing": 2,
    "ai": 8,
    "name": "狱卒",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "yb"
+   ]
   },
   {
    "id": "yb3",
@@ -458,7 +485,10 @@
    "facing": 2,
    "ai": 8,
    "name": "狱卒",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "yb"
+   ]
   },
   {
    "id": "yb4",
@@ -470,7 +500,10 @@
    "facing": 2,
    "ai": 8,
    "name": "弓手",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "yb"
+   ]
   },
   {
    "id": "yb5",
@@ -482,7 +515,10 @@
    "facing": 2,
    "ai": 8,
    "name": "弓手",
-   "levelOffset": 0
+   "levelOffset": 0,
+   "tags": [
+    "yb"
+   ]
   },
   {
    "id": "zb0",
@@ -494,7 +530,10 @@
    "facing": 1,
    "hidden": true,
    "name": "州兵",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "zb"
+   ]
   },
   {
    "id": "zb1",
@@ -506,7 +545,10 @@
    "facing": 1,
    "hidden": true,
    "name": "州兵",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "zb"
+   ]
   },
   {
    "id": "zb2",
@@ -518,7 +560,10 @@
    "facing": 1,
    "hidden": true,
    "name": "州兵",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "zb"
+   ]
   },
   {
    "id": "zb3",
@@ -530,7 +575,10 @@
    "facing": 1,
    "hidden": true,
    "name": "州兵骑兵",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "zb"
+   ]
   },
   {
    "id": "zb4",
@@ -542,7 +590,10 @@
    "facing": 1,
    "hidden": true,
    "name": "州兵弓手",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "zb"
+   ]
   },
   {
    "id": "zb5",
@@ -554,7 +605,10 @@
    "facing": 1,
    "hidden": true,
    "name": "州兵弓手",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "zb"
+   ]
   },
   {
    "id": "zb6",
@@ -566,7 +620,10 @@
    "facing": 1,
    "hidden": true,
    "name": "州兵骑兵",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "zb"
+   ]
   },
   {
    "id": "zw0",
@@ -578,7 +635,10 @@
    "facing": 1,
    "hidden": true,
    "name": "州兵",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "zw"
+   ]
   },
   {
    "id": "zw1",
@@ -590,7 +650,10 @@
    "facing": 1,
    "hidden": true,
    "name": "州兵",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "zw"
+   ]
   },
   {
    "id": "zw2",
@@ -602,7 +665,10 @@
    "facing": 1,
    "hidden": true,
    "name": "州兵",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "zw"
+   ]
   },
   {
    "id": "zw3",
@@ -614,7 +680,10 @@
    "facing": 1,
    "hidden": true,
    "name": "州兵弓手",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "zw"
+   ]
   },
   {
    "id": "zw4",
@@ -626,7 +695,10 @@
    "facing": 1,
    "hidden": true,
    "name": "州兵弓手",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "zw"
+   ]
   },
   {
    "id": "zw5",
@@ -638,7 +710,10 @@
    "facing": 1,
    "hidden": true,
    "name": "州兵骑兵",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "zw"
+   ]
   },
   {
    "id": "zw6",
@@ -650,7 +725,10 @@
    "facing": 1,
    "hidden": true,
    "name": "州兵骑兵",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "zw"
+   ]
   },
   {
    "id": "zx0",
@@ -662,7 +740,10 @@
    "facing": 3,
    "hidden": true,
    "name": "州兵",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "zx"
+   ]
   },
   {
    "id": "zx1",
@@ -674,7 +755,10 @@
    "facing": 3,
    "hidden": true,
    "name": "州兵",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "zx"
+   ]
   },
   {
    "id": "zx2",
@@ -686,7 +770,10 @@
    "facing": 3,
    "hidden": true,
    "name": "州兵",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "zx"
+   ]
   },
   {
    "id": "zx3",
@@ -698,7 +785,10 @@
    "facing": 3,
    "hidden": true,
    "name": "州兵骑兵",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "zx"
+   ]
   },
   {
    "id": "zx4",
@@ -710,7 +800,10 @@
    "facing": 3,
    "hidden": true,
    "name": "州兵弓手",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "zx"
+   ]
   },
   {
    "id": "zx5",
@@ -722,7 +815,10 @@
    "facing": 3,
    "hidden": true,
    "name": "州兵弓手",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "zx"
+   ]
   },
   {
    "id": "zx6",
@@ -734,7 +830,10 @@
    "facing": 3,
    "hidden": true,
    "name": "州兵骑兵",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "zx"
+   ]
   },
   {
    "id": "menguan",
@@ -758,7 +857,10 @@
    "facing": 1,
    "hidden": true,
    "name": "州兵",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "mg"
+   ]
   },
   {
    "id": "mg1",
@@ -770,7 +872,10 @@
    "facing": 1,
    "hidden": true,
    "name": "州兵",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "mg"
+   ]
   },
   {
    "id": "mg2",
@@ -782,7 +887,10 @@
    "facing": 1,
    "hidden": true,
    "name": "州兵",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "mg"
+   ]
   },
   {
    "id": "mg3",
@@ -793,7 +901,10 @@
    "level": 30,
    "facing": 1,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "mg"
+   ]
   },
   {
    "id": "mg4",
@@ -805,7 +916,10 @@
    "facing": 1,
    "hidden": true,
    "name": "州兵弓手",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "mg"
+   ]
   }
  ],
  "script": [
@@ -1066,62 +1180,12 @@
     ],
     [
      "setAi",
-     "ya0",
+     "@ya",
      0
     ],
     [
      "setAi",
-     "ya1",
-     0
-    ],
-    [
-     "setAi",
-     "ya2",
-     0
-    ],
-    [
-     "setAi",
-     "ya3",
-     0
-    ],
-    [
-     "setAi",
-     "ya4",
-     0
-    ],
-    [
-     "setAi",
-     "ya5",
-     0
-    ],
-    [
-     "setAi",
-     "yb0",
-     0
-    ],
-    [
-     "setAi",
-     "yb1",
-     0
-    ],
-    [
-     "setAi",
-     "yb2",
-     0
-    ],
-    [
-     "setAi",
-     "yb3",
-     0
-    ],
-    [
-     "setAi",
-     "yb4",
-     0
-    ],
-    [
-     "setAi",
-     "yb5",
+     "@yb",
      0
     ],
     [
@@ -1245,31 +1309,7 @@
     ],
     [
      "appear",
-     "zb0"
-    ],
-    [
-     "appear",
-     "zb1"
-    ],
-    [
-     "appear",
-     "zb2"
-    ],
-    [
-     "appear",
-     "zb3"
-    ],
-    [
-     "appear",
-     "zb4"
-    ],
-    [
-     "appear",
-     "zb5"
-    ],
-    [
-     "appear",
-     "zb6"
+     "@zb"
     ],
     [
      "flag",
@@ -1294,31 +1334,7 @@
     ],
     [
      "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
+     "@zw"
     ],
     [
      "focus",
@@ -1331,31 +1347,7 @@
     ],
     [
      "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
+     "@zx"
     ],
     [
      "trap",
@@ -1379,23 +1371,7 @@
     ],
     [
      "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
+     "@mg"
     ],
     [
      "flag",
@@ -1405,7 +1381,10 @@
   },
   {
    "on": {
-    "turn": 3
+    "turn": [
+     3,
+     18
+    ]
    },
    "if": "go",
    "unless": "rear",
@@ -1421,791 +1400,21 @@
     ],
     [
      "appear",
-     "zb0"
-    ],
-    [
-     "appear",
-     "zb1"
-    ],
-    [
-     "appear",
-     "zb2"
-    ],
-    [
-     "appear",
-     "zb3"
-    ],
-    [
-     "appear",
-     "zb4"
-    ],
-    [
-     "appear",
-     "zb5"
-    ],
-    [
-     "appear",
-     "zb6"
+     "@zb"
     ],
     [
      "flag",
      "rear"
     ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
-    "turn": 4
-   },
-   "if": "go",
-   "unless": "rear",
-   "do": [
-    [
-     "focus",
-     20,
-     11
-    ],
-    [
-     "narrate",
-     "州衙里得了消息，一队州兵从营后杀到！"
-    ],
-    [
-     "appear",
-     "zb0"
-    ],
-    [
-     "appear",
-     "zb1"
-    ],
-    [
-     "appear",
-     "zb2"
-    ],
-    [
-     "appear",
-     "zb3"
-    ],
-    [
-     "appear",
-     "zb4"
-    ],
-    [
-     "appear",
-     "zb5"
-    ],
-    [
-     "appear",
-     "zb6"
-    ],
-    [
-     "flag",
-     "rear"
+    "turn": [
+     5,
+     18
     ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 5
-   },
-   "if": "go",
-   "unless": "rear",
-   "do": [
-    [
-     "focus",
-     20,
-     11
-    ],
-    [
-     "narrate",
-     "州衙里得了消息，一队州兵从营后杀到！"
-    ],
-    [
-     "appear",
-     "zb0"
-    ],
-    [
-     "appear",
-     "zb1"
-    ],
-    [
-     "appear",
-     "zb2"
-    ],
-    [
-     "appear",
-     "zb3"
-    ],
-    [
-     "appear",
-     "zb4"
-    ],
-    [
-     "appear",
-     "zb5"
-    ],
-    [
-     "appear",
-     "zb6"
-    ],
-    [
-     "flag",
-     "rear"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 6
-   },
-   "if": "go",
-   "unless": "rear",
-   "do": [
-    [
-     "focus",
-     20,
-     11
-    ],
-    [
-     "narrate",
-     "州衙里得了消息，一队州兵从营后杀到！"
-    ],
-    [
-     "appear",
-     "zb0"
-    ],
-    [
-     "appear",
-     "zb1"
-    ],
-    [
-     "appear",
-     "zb2"
-    ],
-    [
-     "appear",
-     "zb3"
-    ],
-    [
-     "appear",
-     "zb4"
-    ],
-    [
-     "appear",
-     "zb5"
-    ],
-    [
-     "appear",
-     "zb6"
-    ],
-    [
-     "flag",
-     "rear"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 7
-   },
-   "if": "go",
-   "unless": "rear",
-   "do": [
-    [
-     "focus",
-     20,
-     11
-    ],
-    [
-     "narrate",
-     "州衙里得了消息，一队州兵从营后杀到！"
-    ],
-    [
-     "appear",
-     "zb0"
-    ],
-    [
-     "appear",
-     "zb1"
-    ],
-    [
-     "appear",
-     "zb2"
-    ],
-    [
-     "appear",
-     "zb3"
-    ],
-    [
-     "appear",
-     "zb4"
-    ],
-    [
-     "appear",
-     "zb5"
-    ],
-    [
-     "appear",
-     "zb6"
-    ],
-    [
-     "flag",
-     "rear"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8
-   },
-   "if": "go",
-   "unless": "rear",
-   "do": [
-    [
-     "focus",
-     20,
-     11
-    ],
-    [
-     "narrate",
-     "州衙里得了消息，一队州兵从营后杀到！"
-    ],
-    [
-     "appear",
-     "zb0"
-    ],
-    [
-     "appear",
-     "zb1"
-    ],
-    [
-     "appear",
-     "zb2"
-    ],
-    [
-     "appear",
-     "zb3"
-    ],
-    [
-     "appear",
-     "zb4"
-    ],
-    [
-     "appear",
-     "zb5"
-    ],
-    [
-     "appear",
-     "zb6"
-    ],
-    [
-     "flag",
-     "rear"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9
-   },
-   "if": "go",
-   "unless": "rear",
-   "do": [
-    [
-     "focus",
-     20,
-     11
-    ],
-    [
-     "narrate",
-     "州衙里得了消息，一队州兵从营后杀到！"
-    ],
-    [
-     "appear",
-     "zb0"
-    ],
-    [
-     "appear",
-     "zb1"
-    ],
-    [
-     "appear",
-     "zb2"
-    ],
-    [
-     "appear",
-     "zb3"
-    ],
-    [
-     "appear",
-     "zb4"
-    ],
-    [
-     "appear",
-     "zb5"
-    ],
-    [
-     "appear",
-     "zb6"
-    ],
-    [
-     "flag",
-     "rear"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10
-   },
-   "if": "go",
-   "unless": "rear",
-   "do": [
-    [
-     "focus",
-     20,
-     11
-    ],
-    [
-     "narrate",
-     "州衙里得了消息，一队州兵从营后杀到！"
-    ],
-    [
-     "appear",
-     "zb0"
-    ],
-    [
-     "appear",
-     "zb1"
-    ],
-    [
-     "appear",
-     "zb2"
-    ],
-    [
-     "appear",
-     "zb3"
-    ],
-    [
-     "appear",
-     "zb4"
-    ],
-    [
-     "appear",
-     "zb5"
-    ],
-    [
-     "appear",
-     "zb6"
-    ],
-    [
-     "flag",
-     "rear"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11
-   },
-   "if": "go",
-   "unless": "rear",
-   "do": [
-    [
-     "focus",
-     20,
-     11
-    ],
-    [
-     "narrate",
-     "州衙里得了消息，一队州兵从营后杀到！"
-    ],
-    [
-     "appear",
-     "zb0"
-    ],
-    [
-     "appear",
-     "zb1"
-    ],
-    [
-     "appear",
-     "zb2"
-    ],
-    [
-     "appear",
-     "zb3"
-    ],
-    [
-     "appear",
-     "zb4"
-    ],
-    [
-     "appear",
-     "zb5"
-    ],
-    [
-     "appear",
-     "zb6"
-    ],
-    [
-     "flag",
-     "rear"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 12
-   },
-   "if": "go",
-   "unless": "rear",
-   "do": [
-    [
-     "focus",
-     20,
-     11
-    ],
-    [
-     "narrate",
-     "州衙里得了消息，一队州兵从营后杀到！"
-    ],
-    [
-     "appear",
-     "zb0"
-    ],
-    [
-     "appear",
-     "zb1"
-    ],
-    [
-     "appear",
-     "zb2"
-    ],
-    [
-     "appear",
-     "zb3"
-    ],
-    [
-     "appear",
-     "zb4"
-    ],
-    [
-     "appear",
-     "zb5"
-    ],
-    [
-     "appear",
-     "zb6"
-    ],
-    [
-     "flag",
-     "rear"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13
-   },
-   "if": "go",
-   "unless": "rear",
-   "do": [
-    [
-     "focus",
-     20,
-     11
-    ],
-    [
-     "narrate",
-     "州衙里得了消息，一队州兵从营后杀到！"
-    ],
-    [
-     "appear",
-     "zb0"
-    ],
-    [
-     "appear",
-     "zb1"
-    ],
-    [
-     "appear",
-     "zb2"
-    ],
-    [
-     "appear",
-     "zb3"
-    ],
-    [
-     "appear",
-     "zb4"
-    ],
-    [
-     "appear",
-     "zb5"
-    ],
-    [
-     "appear",
-     "zb6"
-    ],
-    [
-     "flag",
-     "rear"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14
-   },
-   "if": "go",
-   "unless": "rear",
-   "do": [
-    [
-     "focus",
-     20,
-     11
-    ],
-    [
-     "narrate",
-     "州衙里得了消息，一队州兵从营后杀到！"
-    ],
-    [
-     "appear",
-     "zb0"
-    ],
-    [
-     "appear",
-     "zb1"
-    ],
-    [
-     "appear",
-     "zb2"
-    ],
-    [
-     "appear",
-     "zb3"
-    ],
-    [
-     "appear",
-     "zb4"
-    ],
-    [
-     "appear",
-     "zb5"
-    ],
-    [
-     "appear",
-     "zb6"
-    ],
-    [
-     "flag",
-     "rear"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 15
-   },
-   "if": "go",
-   "unless": "rear",
-   "do": [
-    [
-     "focus",
-     20,
-     11
-    ],
-    [
-     "narrate",
-     "州衙里得了消息，一队州兵从营后杀到！"
-    ],
-    [
-     "appear",
-     "zb0"
-    ],
-    [
-     "appear",
-     "zb1"
-    ],
-    [
-     "appear",
-     "zb2"
-    ],
-    [
-     "appear",
-     "zb3"
-    ],
-    [
-     "appear",
-     "zb4"
-    ],
-    [
-     "appear",
-     "zb5"
-    ],
-    [
-     "appear",
-     "zb6"
-    ],
-    [
-     "flag",
-     "rear"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 16
-   },
-   "if": "go",
-   "unless": "rear",
-   "do": [
-    [
-     "focus",
-     20,
-     11
-    ],
-    [
-     "narrate",
-     "州衙里得了消息，一队州兵从营后杀到！"
-    ],
-    [
-     "appear",
-     "zb0"
-    ],
-    [
-     "appear",
-     "zb1"
-    ],
-    [
-     "appear",
-     "zb2"
-    ],
-    [
-     "appear",
-     "zb3"
-    ],
-    [
-     "appear",
-     "zb4"
-    ],
-    [
-     "appear",
-     "zb5"
-    ],
-    [
-     "appear",
-     "zb6"
-    ],
-    [
-     "flag",
-     "rear"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 17
-   },
-   "if": "go",
-   "unless": "rear",
-   "do": [
-    [
-     "focus",
-     20,
-     11
-    ],
-    [
-     "narrate",
-     "州衙里得了消息，一队州兵从营后杀到！"
-    ],
-    [
-     "appear",
-     "zb0"
-    ],
-    [
-     "appear",
-     "zb1"
-    ],
-    [
-     "appear",
-     "zb2"
-    ],
-    [
-     "appear",
-     "zb3"
-    ],
-    [
-     "appear",
-     "zb4"
-    ],
-    [
-     "appear",
-     "zb5"
-    ],
-    [
-     "appear",
-     "zb6"
-    ],
-    [
-     "flag",
-     "rear"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 18
-   },
-   "if": "go",
-   "unless": "rear",
-   "do": [
-    [
-     "focus",
-     20,
-     11
-    ],
-    [
-     "narrate",
-     "州衙里得了消息，一队州兵从营后杀到！"
-    ],
-    [
-     "appear",
-     "zb0"
-    ],
-    [
-     "appear",
-     "zb1"
-    ],
-    [
-     "appear",
-     "zb2"
-    ],
-    [
-     "appear",
-     "zb3"
-    ],
-    [
-     "appear",
-     "zb4"
-    ],
-    [
-     "appear",
-     "zb5"
-    ],
-    [
-     "appear",
-     "zb6"
-    ],
-    [
-     "flag",
-     "rear"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 5
    },
    "if": "q2",
    "unless": "zhoubing",
@@ -2225,31 +1434,7 @@
     ],
     [
      "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
+     "@zw"
     ],
     [
      "focus",
@@ -2262,31 +1447,7 @@
     ],
     [
      "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
+     "@zx"
     ],
     [
      "trap",
@@ -2310,1732 +1471,14 @@
     ],
     [
      "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
+     "@mg"
     ],
     [
      "flag",
      "zhoubing"
     ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 6
-   },
-   "if": "q2",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "narrate",
-     "州衙这才得了消息，大队州兵赶来了！"
-    ],
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 7
-   },
-   "if": "q2",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "narrate",
-     "州衙这才得了消息，大队州兵赶来了！"
-    ],
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8
-   },
-   "if": "q2",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "narrate",
-     "州衙这才得了消息，大队州兵赶来了！"
-    ],
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9
-   },
-   "if": "q2",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "narrate",
-     "州衙这才得了消息，大队州兵赶来了！"
-    ],
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10
-   },
-   "if": "q2",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "narrate",
-     "州衙这才得了消息，大队州兵赶来了！"
-    ],
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11
-   },
-   "if": "q2",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "narrate",
-     "州衙这才得了消息，大队州兵赶来了！"
-    ],
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 12
-   },
-   "if": "q2",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "narrate",
-     "州衙这才得了消息，大队州兵赶来了！"
-    ],
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13
-   },
-   "if": "q2",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "narrate",
-     "州衙这才得了消息，大队州兵赶来了！"
-    ],
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14
-   },
-   "if": "q2",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "narrate",
-     "州衙这才得了消息，大队州兵赶来了！"
-    ],
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 15
-   },
-   "if": "q2",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "narrate",
-     "州衙这才得了消息，大队州兵赶来了！"
-    ],
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 16
-   },
-   "if": "q2",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "narrate",
-     "州衙这才得了消息，大队州兵赶来了！"
-    ],
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 17
-   },
-   "if": "q2",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "narrate",
-     "州衙这才得了消息，大队州兵赶来了！"
-    ],
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 18
-   },
-   "if": "q2",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "narrate",
-     "州衙这才得了消息，大队州兵赶来了！"
-    ],
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
@@ -4065,7 +1508,10 @@
   },
   {
    "on": {
-    "turn": 3
+    "turn": [
+     3,
+     18
+    ]
    },
    "if": "loud",
    "unless": "zhoubing",
@@ -4081,31 +1527,7 @@
     ],
     [
      "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
+     "@zw"
     ],
     [
      "focus",
@@ -4118,31 +1540,7 @@
     ],
     [
      "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
+     "@zx"
     ],
     [
      "trap",
@@ -4166,1934 +1564,14 @@
     ],
     [
      "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
+     "@mg"
     ],
     [
      "flag",
      "zhoubing"
     ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 4
-   },
-   "if": "loud",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 5
-   },
-   "if": "loud",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 6
-   },
-   "if": "loud",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 7
-   },
-   "if": "loud",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8
-   },
-   "if": "loud",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9
-   },
-   "if": "loud",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10
-   },
-   "if": "loud",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11
-   },
-   "if": "loud",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 12
-   },
-   "if": "loud",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13
-   },
-   "if": "loud",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14
-   },
-   "if": "loud",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 15
-   },
-   "if": "loud",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 16
-   },
-   "if": "loud",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 17
-   },
-   "if": "loud",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 18
-   },
-   "if": "loud",
-   "unless": "zhoubing",
-   "do": [
-    [
-     "focus",
-     20,
-     15
-    ],
-    [
-     "narrate",
-     "营东角门也撞进一队州兵来！"
-    ],
-    [
-     "appear",
-     "zw0"
-    ],
-    [
-     "appear",
-     "zw1"
-    ],
-    [
-     "appear",
-     "zw2"
-    ],
-    [
-     "appear",
-     "zw3"
-    ],
-    [
-     "appear",
-     "zw4"
-    ],
-    [
-     "appear",
-     "zw5"
-    ],
-    [
-     "appear",
-     "zw6"
-    ],
-    [
-     "focus",
-     3,
-     15
-    ],
-    [
-     "narrate",
-     "营西边也有一队州兵围了上来！"
-    ],
-    [
-     "appear",
-     "zx0"
-    ],
-    [
-     "appear",
-     "zx1"
-    ],
-    [
-     "appear",
-     "zx2"
-    ],
-    [
-     "appear",
-     "zx3"
-    ],
-    [
-     "appear",
-     "zx4"
-    ],
-    [
-     "appear",
-     "zx5"
-    ],
-    [
-     "appear",
-     "zx6"
-    ],
-    [
-     "trap",
-     [],
-     {
-      "min": 0
-     }
-    ],
-    [
-     "focus",
-     19,
-     18
-    ],
-    [
-     "narrate",
-     "州兵都头又领一队人马从营东杀到，先叫人把营门关了，门口横上拒马，堵住去路！"
-    ],
-    [
-     "appear",
-     "menguan"
-    ],
-    [
-     "appear",
-     "mg0"
-    ],
-    [
-     "appear",
-     "mg1"
-    ],
-    [
-     "appear",
-     "mg2"
-    ],
-    [
-     "appear",
-     "mg3"
-    ],
-    [
-     "appear",
-     "mg4"
-    ],
-    [
-     "flag",
-     "zhoubing"
-    ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {

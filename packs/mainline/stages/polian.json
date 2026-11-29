@@ -399,7 +399,10 @@
    "facing": 2,
    "hidden": true,
    "ai": 2,
-   "name": "弓手"
+   "name": "弓手",
+   "tags": [
+    "gw"
+   ]
   },
   {
    "id": "gw1",
@@ -411,7 +414,10 @@
    "facing": 2,
    "hidden": true,
    "ai": 2,
-   "name": "弓手"
+   "name": "弓手",
+   "tags": [
+    "gw"
+   ]
   },
   {
    "id": "gw2",
@@ -423,7 +429,10 @@
    "facing": 2,
    "hidden": true,
    "ai": 2,
-   "name": "弓手"
+   "name": "弓手",
+   "tags": [
+    "gw"
+   ]
   },
   {
    "id": "gw3",
@@ -435,7 +444,10 @@
    "facing": 2,
    "hidden": true,
    "ai": 2,
-   "name": "弓手"
+   "name": "弓手",
+   "tags": [
+    "gw"
+   ]
   },
   {
    "id": "tongzhi",
@@ -460,7 +472,10 @@
    "facing": 2,
    "hidden": true,
    "levelOffset": 2,
-   "name": "官兵"
+   "name": "官兵",
+   "tags": [
+    "za"
+   ]
   },
   {
    "id": "za1",
@@ -472,7 +487,10 @@
    "facing": 2,
    "hidden": true,
    "levelOffset": 2,
-   "name": "都头"
+   "name": "都头",
+   "tags": [
+    "za"
+   ]
   },
   {
    "id": "za2",
@@ -484,7 +502,10 @@
    "facing": 2,
    "hidden": true,
    "levelOffset": 2,
-   "name": "官兵"
+   "name": "官兵",
+   "tags": [
+    "za"
+   ]
   },
   {
    "id": "za3",
@@ -496,7 +517,10 @@
    "facing": 2,
    "hidden": true,
    "levelOffset": 2,
-   "name": "弓手"
+   "name": "弓手",
+   "tags": [
+    "za"
+   ]
   },
   {
    "id": "za4",
@@ -508,7 +532,10 @@
    "facing": 2,
    "hidden": true,
    "levelOffset": 2,
-   "name": "弓手"
+   "name": "弓手",
+   "tags": [
+    "za"
+   ]
   },
   {
    "id": "xueyuanhui",
@@ -533,7 +560,10 @@
    "facing": 2,
    "hidden": true,
    "levelOffset": 2,
-   "name": "都头"
+   "name": "都头",
+   "tags": [
+    "ya"
+   ]
   },
   {
    "id": "ya1",
@@ -545,7 +575,10 @@
    "facing": 2,
    "hidden": true,
    "levelOffset": 2,
-   "name": "官兵"
+   "name": "官兵",
+   "tags": [
+    "ya"
+   ]
   },
   {
    "id": "ya2",
@@ -557,7 +590,10 @@
    "facing": 2,
    "hidden": true,
    "levelOffset": 2,
-   "name": "马军"
+   "name": "马军",
+   "tags": [
+    "ya"
+   ]
   },
   {
    "id": "ya3",
@@ -569,7 +605,10 @@
    "facing": 2,
    "hidden": true,
    "levelOffset": 2,
-   "name": "马军"
+   "name": "马军",
+   "tags": [
+    "ya"
+   ]
   },
   {
    "id": "ya4",
@@ -581,7 +620,10 @@
    "facing": 2,
    "hidden": true,
    "levelOffset": 2,
-   "name": "官兵"
+   "name": "官兵",
+   "tags": [
+    "ya"
+   ]
   },
   {
    "id": "os00",
@@ -594,7 +636,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "os"
+   ]
   },
   {
    "id": "os01",
@@ -607,7 +652,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "os"
+   ]
   },
   {
    "id": "os02",
@@ -620,7 +668,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "os"
+   ]
   },
   {
    "id": "os03",
@@ -633,7 +684,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "os"
+   ]
   },
   {
    "id": "os04",
@@ -646,7 +700,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "os"
+   ]
   },
   {
    "id": "os05",
@@ -659,7 +716,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "os"
+   ]
   },
   {
    "id": "os06",
@@ -672,7 +732,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "os"
+   ]
   },
   {
    "id": "os07",
@@ -685,7 +748,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "os"
+   ]
   },
   {
    "id": "os10",
@@ -698,7 +764,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "os"
+   ]
   },
   {
    "id": "os11",
@@ -711,7 +780,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "os"
+   ]
   },
   {
    "id": "os12",
@@ -724,7 +796,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "os"
+   ]
   },
   {
    "id": "os13",
@@ -737,7 +812,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "os"
+   ]
   },
   {
    "id": "os14",
@@ -750,7 +828,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "os"
+   ]
   },
   {
    "id": "os15",
@@ -763,7 +844,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "os"
+   ]
   },
   {
    "id": "os16",
@@ -776,7 +860,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "os"
+   ]
   },
   {
    "id": "os17",
@@ -789,7 +876,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "os"
+   ]
   },
   {
    "id": "om00",
@@ -801,7 +891,10 @@
    "facing": 3,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "om"
+   ]
   },
   {
    "id": "om01",
@@ -813,7 +906,10 @@
    "facing": 3,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "om"
+   ]
   },
   {
    "id": "om02",
@@ -825,7 +921,10 @@
    "facing": 3,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "om"
+   ]
   },
   {
    "id": "om03",
@@ -837,7 +936,10 @@
    "facing": 3,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "om"
+   ]
   },
   {
    "id": "om04",
@@ -849,7 +951,10 @@
    "facing": 3,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "om"
+   ]
   },
   {
    "id": "om10",
@@ -861,7 +966,10 @@
    "facing": 3,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "om"
+   ]
   },
   {
    "id": "om11",
@@ -873,7 +981,10 @@
    "facing": 3,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "om"
+   ]
   },
   {
    "id": "om12",
@@ -885,7 +996,10 @@
    "facing": 3,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "om"
+   ]
   },
   {
    "id": "om13",
@@ -897,7 +1011,10 @@
    "facing": 3,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "om"
+   ]
   },
   {
    "id": "om14",
@@ -909,7 +1026,10 @@
    "facing": 3,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "om"
+   ]
   },
   {
    "id": "om20",
@@ -921,7 +1041,10 @@
    "facing": 1,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "om"
+   ]
   },
   {
    "id": "om21",
@@ -933,7 +1056,10 @@
    "facing": 1,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "om"
+   ]
   },
   {
    "id": "om22",
@@ -945,7 +1071,10 @@
    "facing": 1,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "om"
+   ]
   },
   {
    "id": "om23",
@@ -957,7 +1086,10 @@
    "facing": 1,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "om"
+   ]
   },
   {
    "id": "om24",
@@ -969,7 +1101,10 @@
    "facing": 1,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "om"
+   ]
   },
   {
    "id": "om30",
@@ -981,7 +1116,10 @@
    "facing": 1,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "om"
+   ]
   },
   {
    "id": "om31",
@@ -993,7 +1131,10 @@
    "facing": 1,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "om"
+   ]
   },
   {
    "id": "om32",
@@ -1005,7 +1146,10 @@
    "facing": 1,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "om"
+   ]
   },
   {
    "id": "om33",
@@ -1017,7 +1161,10 @@
    "facing": 1,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "om"
+   ]
   },
   {
    "id": "om34",
@@ -1029,7 +1176,10 @@
    "facing": 1,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "om"
+   ]
   },
   {
    "id": "sb00",
@@ -1042,7 +1192,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "sb"
+   ]
   },
   {
    "id": "sb01",
@@ -1055,7 +1208,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "sb"
+   ]
   },
   {
    "id": "sb02",
@@ -1068,7 +1224,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "sb"
+   ]
   },
   {
    "id": "sb03",
@@ -1081,7 +1240,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "sb"
+   ]
   },
   {
    "id": "sb04",
@@ -1094,7 +1256,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "sb"
+   ]
   },
   {
    "id": "sb05",
@@ -1107,7 +1272,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "sb"
+   ]
   },
   {
    "id": "sb06",
@@ -1120,7 +1288,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "sb"
+   ]
   },
   {
    "id": "sb07",
@@ -1133,7 +1304,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "sb"
+   ]
   },
   {
    "id": "sb10",
@@ -1146,7 +1320,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "sb"
+   ]
   },
   {
    "id": "sb11",
@@ -1159,7 +1336,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "sb"
+   ]
   },
   {
    "id": "sb12",
@@ -1172,7 +1352,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "sb"
+   ]
   },
   {
    "id": "sb13",
@@ -1185,7 +1368,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "sb"
+   ]
   },
   {
    "id": "sb14",
@@ -1198,7 +1384,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "sb"
+   ]
   },
   {
    "id": "sb15",
@@ -1211,7 +1400,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "sb"
+   ]
   },
   {
    "id": "sb16",
@@ -1224,7 +1416,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "sb"
+   ]
   },
   {
    "id": "sb17",
@@ -1237,7 +1432,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "sb"
+   ]
   },
   {
    "id": "sb20",
@@ -1250,7 +1448,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "sb"
+   ]
   },
   {
    "id": "sb21",
@@ -1263,7 +1464,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "sb"
+   ]
   },
   {
    "id": "sb22",
@@ -1276,7 +1480,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "sb"
+   ]
   },
   {
    "id": "sb23",
@@ -1289,7 +1496,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "sb"
+   ]
   },
   {
    "id": "sb24",
@@ -1302,7 +1512,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "sb"
+   ]
   },
   {
    "id": "sb25",
@@ -1315,7 +1528,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "sb"
+   ]
   },
   {
    "id": "sb26",
@@ -1328,7 +1544,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "sb"
+   ]
   },
   {
    "id": "sb27",
@@ -1341,7 +1560,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "sb"
+   ]
   },
   {
    "id": "mb00",
@@ -1353,7 +1575,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "mb"
+   ]
   },
   {
    "id": "mb01",
@@ -1365,7 +1590,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "mb"
+   ]
   },
   {
    "id": "mb02",
@@ -1377,7 +1605,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "mb"
+   ]
   },
   {
    "id": "mb03",
@@ -1389,7 +1620,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "mb"
+   ]
   },
   {
    "id": "mb04",
@@ -1401,7 +1635,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "mb"
+   ]
   },
   {
    "id": "mb10",
@@ -1413,7 +1650,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "mb"
+   ]
   },
   {
    "id": "mb11",
@@ -1425,7 +1665,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "mb"
+   ]
   },
   {
    "id": "mb12",
@@ -1437,7 +1680,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "mb"
+   ]
   },
   {
    "id": "mb13",
@@ -1449,7 +1695,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "mb"
+   ]
   },
   {
    "id": "mb14",
@@ -1461,7 +1710,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "mb"
+   ]
   },
   {
    "id": "mb20",
@@ -1473,7 +1725,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "mb"
+   ]
   },
   {
    "id": "mb21",
@@ -1485,7 +1740,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "mb"
+   ]
   },
   {
    "id": "mb22",
@@ -1497,7 +1755,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "mb"
+   ]
   },
   {
    "id": "mb23",
@@ -1509,7 +1770,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "mb"
+   ]
   },
   {
    "id": "mb24",
@@ -1521,7 +1785,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "mb"
+   ]
   },
   {
    "id": "ls0",
@@ -1534,7 +1801,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "ls"
+   ]
   },
   {
    "id": "ls1",
@@ -1547,7 +1817,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "ls"
+   ]
   },
   {
    "id": "ls2",
@@ -1560,7 +1833,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "ls"
+   ]
   },
   {
    "id": "ls3",
@@ -1573,7 +1849,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "ls"
+   ]
   },
   {
    "id": "ls4",
@@ -1586,7 +1865,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "ls"
+   ]
   },
   {
    "id": "ls5",
@@ -1599,7 +1881,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "ls"
+   ]
   },
   {
    "id": "lm0",
@@ -1611,7 +1896,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "lm"
+   ]
   },
   {
    "id": "lm1",
@@ -1623,7 +1911,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "lm"
+   ]
   },
   {
    "id": "lm2",
@@ -1635,7 +1926,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "lm"
+   ]
   },
   {
    "id": "lm3",
@@ -1647,7 +1941,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "lm"
+   ]
   },
   {
    "id": "lm4",
@@ -1659,7 +1956,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "lm"
+   ]
   },
   {
    "id": "ns0",
@@ -1672,7 +1972,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "ns"
+   ]
   },
   {
    "id": "ns1",
@@ -1685,7 +1988,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "ns"
+   ]
   },
   {
    "id": "ns2",
@@ -1698,7 +2004,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "ns"
+   ]
   },
   {
    "id": "ns3",
@@ -1711,7 +2020,10 @@
    "ai": 0,
    "hidden": true,
    "levelOffset": 1,
-   "name": "飞天神兵"
+   "name": "飞天神兵",
+   "tags": [
+    "ns"
+   ]
   },
   {
    "id": "nb0",
@@ -1723,7 +2035,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "nb"
+   ]
   },
   {
    "id": "nb1",
@@ -1735,7 +2050,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "nb"
+   ]
   },
   {
    "id": "nb2",
@@ -1747,7 +2065,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "nb"
+   ]
   },
   {
    "id": "nb3",
@@ -1759,7 +2080,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "nb"
+   ]
   },
   {
    "id": "nb4",
@@ -1771,7 +2095,10 @@
    "facing": 2,
    "ai": 0,
    "hidden": true,
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "nb"
+   ]
   },
   {
    "id": "lvfang",
@@ -1866,7 +2193,10 @@
    "level": 30,
    "facing": 2,
    "hidden": true,
-   "name": "梁山喽啰"
+   "name": "梁山喽啰",
+   "tags": [
+    "ab"
+   ]
   },
   {
    "id": "ab1",
@@ -1877,7 +2207,10 @@
    "level": 30,
    "facing": 2,
    "hidden": true,
-   "name": "梁山喽啰"
+   "name": "梁山喽啰",
+   "tags": [
+    "ab"
+   ]
   },
   {
    "id": "ab2",
@@ -1888,7 +2221,10 @@
    "level": 30,
    "facing": 2,
    "hidden": true,
-   "name": "梁山喽啰"
+   "name": "梁山喽啰",
+   "tags": [
+    "ab"
+   ]
   },
   {
    "id": "ab3",
@@ -1899,7 +2235,10 @@
    "level": 30,
    "facing": 2,
    "hidden": true,
-   "name": "梁山喽啰"
+   "name": "梁山喽啰",
+   "tags": [
+    "ab"
+   ]
   }
  ],
  "script": [
@@ -2024,19 +2363,7 @@
     ],
     [
      "appear",
-     "gw0"
-    ],
-    [
-     "appear",
-     "gw1"
-    ],
-    [
-     "appear",
-     "gw2"
-    ],
-    [
-     "appear",
-     "gw3"
+     "@gw"
     ],
     [
      "appear",
@@ -2044,23 +2371,7 @@
     ],
     [
      "appear",
-     "za0"
-    ],
-    [
-     "appear",
-     "za1"
-    ],
-    [
-     "appear",
-     "za2"
-    ],
-    [
-     "appear",
-     "za3"
-    ],
-    [
-     "appear",
-     "za4"
+     "@za"
     ],
     [
      "appear",
@@ -2068,23 +2379,7 @@
     ],
     [
      "appear",
-     "ya0"
-    ],
-    [
-     "appear",
-     "ya1"
-    ],
-    [
-     "appear",
-     "ya2"
-    ],
-    [
-     "appear",
-     "ya3"
-    ],
-    [
-     "appear",
-     "ya4"
+     "@ya"
     ],
     [
      "say",
@@ -2148,147 +2443,11 @@
     ],
     [
      "appear",
-     "os00"
+     "@os"
     ],
     [
      "appear",
-     "os01"
-    ],
-    [
-     "appear",
-     "os02"
-    ],
-    [
-     "appear",
-     "os03"
-    ],
-    [
-     "appear",
-     "os04"
-    ],
-    [
-     "appear",
-     "os05"
-    ],
-    [
-     "appear",
-     "os06"
-    ],
-    [
-     "appear",
-     "os07"
-    ],
-    [
-     "appear",
-     "os10"
-    ],
-    [
-     "appear",
-     "os11"
-    ],
-    [
-     "appear",
-     "os12"
-    ],
-    [
-     "appear",
-     "os13"
-    ],
-    [
-     "appear",
-     "os14"
-    ],
-    [
-     "appear",
-     "os15"
-    ],
-    [
-     "appear",
-     "os16"
-    ],
-    [
-     "appear",
-     "os17"
-    ],
-    [
-     "appear",
-     "om00"
-    ],
-    [
-     "appear",
-     "om01"
-    ],
-    [
-     "appear",
-     "om02"
-    ],
-    [
-     "appear",
-     "om03"
-    ],
-    [
-     "appear",
-     "om04"
-    ],
-    [
-     "appear",
-     "om10"
-    ],
-    [
-     "appear",
-     "om11"
-    ],
-    [
-     "appear",
-     "om12"
-    ],
-    [
-     "appear",
-     "om13"
-    ],
-    [
-     "appear",
-     "om14"
-    ],
-    [
-     "appear",
-     "om20"
-    ],
-    [
-     "appear",
-     "om21"
-    ],
-    [
-     "appear",
-     "om22"
-    ],
-    [
-     "appear",
-     "om23"
-    ],
-    [
-     "appear",
-     "om24"
-    ],
-    [
-     "appear",
-     "om30"
-    ],
-    [
-     "appear",
-     "om31"
-    ],
-    [
-     "appear",
-     "om32"
-    ],
-    [
-     "appear",
-     "om33"
-    ],
-    [
-     "appear",
-     "om34"
+     "@om"
     ],
     [
      "say",
@@ -2312,4488 +2471,10 @@
   },
   {
    "on": {
-    "turn": 1,
-    "enemyPhase": true
-   },
-   "unless": [
-    "k1",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
+    "turn": [
+     12,
+     16
     ],
-    [
-     "appear",
-     "sb00",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb01",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb02",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb03",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb04",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb05",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb06",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb07",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k1"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 2,
-    "enemyPhase": true
-   },
-   "if": [
-    "k1"
-   ],
-   "unless": [
-    "k2",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k2"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 2,
-    "enemyPhase": true
-   },
-   "unless": [
-    "k1",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb00",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb01",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb02",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb03",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb04",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb05",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb06",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb07",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k1"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 2,
-    "enemyPhase": true
-   },
-   "if": "huifeng",
-   "unless": "dead",
-   "do": [
-    [
-     "flag",
-     "huifeng",
-     false
-    ],
-    [
-     "narrate",
-     "高廉又要作法，那法却被五雷天心正法破了，黄砂黑气倒卷回去，刮得高廉阵中人马乱撞！"
-    ],
-    [
-     "rout",
-     {
-      "panic": 20,
-      "turns": 2
-     }
-    ],
-    [
-     "say",
-     "gaolian",
-     "这道士是哪里来的？怎地我的法反倒不灵了！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 3,
-    "enemyPhase": true
-   },
-   "if": [
-    "k2"
-   ],
-   "unless": [
-    "k3",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb00",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb01",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb02",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb03",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb04",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k3"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 3,
-    "enemyPhase": true
-   },
-   "if": [
-    "k1"
-   ],
-   "unless": [
-    "k2",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k2"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 3,
-    "enemyPhase": true
-   },
-   "unless": [
-    "k1",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb00",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb01",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb02",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb03",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb04",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb05",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb06",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb07",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k1"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 3,
-    "enemyPhase": true
-   },
-   "if": "huifeng",
-   "unless": "dead",
-   "do": [
-    [
-     "flag",
-     "huifeng",
-     false
-    ],
-    [
-     "narrate",
-     "高廉又要作法，那法却被五雷天心正法破了，黄砂黑气倒卷回去，刮得高廉阵中人马乱撞！"
-    ],
-    [
-     "rout",
-     {
-      "panic": 20,
-      "turns": 2
-     }
-    ],
-    [
-     "say",
-     "gaolian",
-     "这道士是哪里来的？怎地我的法反倒不灵了！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 4,
-    "enemyPhase": true
-   },
-   "if": [
-    "k3"
-   ],
-   "unless": [
-    "k4",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k4"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 4,
-    "enemyPhase": true
-   },
-   "if": [
-    "k2"
-   ],
-   "unless": [
-    "k3",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb00",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb01",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb02",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb03",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb04",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k3"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 4,
-    "enemyPhase": true
-   },
-   "if": [
-    "k1"
-   ],
-   "unless": [
-    "k2",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k2"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 4,
-    "enemyPhase": true
-   },
-   "unless": [
-    "k1",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb00",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb01",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb02",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb03",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb04",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb05",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb06",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb07",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k1"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 4,
-    "enemyPhase": true
-   },
-   "if": "huifeng",
-   "unless": "dead",
-   "do": [
-    [
-     "flag",
-     "huifeng",
-     false
-    ],
-    [
-     "narrate",
-     "高廉又要作法，那法却被五雷天心正法破了，黄砂黑气倒卷回去，刮得高廉阵中人马乱撞！"
-    ],
-    [
-     "rout",
-     {
-      "panic": 20,
-      "turns": 2
-     }
-    ],
-    [
-     "say",
-     "gaolian",
-     "这道士是哪里来的？怎地我的法反倒不灵了！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 5,
-    "enemyPhase": true
-   },
-   "if": [
-    "k4"
-   ],
-   "unless": [
-    "k5",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb10",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb11",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb12",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb13",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb14",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb15",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb16",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb17",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k5"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 5,
-    "enemyPhase": true
-   },
-   "if": [
-    "k3"
-   ],
-   "unless": [
-    "k4",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k4"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 5,
-    "enemyPhase": true
-   },
-   "if": [
-    "k2"
-   ],
-   "unless": [
-    "k3",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb00",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb01",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb02",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb03",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb04",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k3"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 5,
-    "enemyPhase": true
-   },
-   "if": [
-    "k1"
-   ],
-   "unless": [
-    "k2",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k2"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 5,
-    "enemyPhase": true
-   },
-   "unless": [
-    "k1",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb00",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb01",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb02",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb03",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb04",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb05",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb06",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb07",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k1"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 5,
-    "enemyPhase": true
-   },
-   "if": "huifeng",
-   "unless": "dead",
-   "do": [
-    [
-     "flag",
-     "huifeng",
-     false
-    ],
-    [
-     "narrate",
-     "高廉又要作法，那法却被五雷天心正法破了，黄砂黑气倒卷回去，刮得高廉阵中人马乱撞！"
-    ],
-    [
-     "rout",
-     {
-      "panic": 20,
-      "turns": 2
-     }
-    ],
-    [
-     "say",
-     "gaolian",
-     "这道士是哪里来的？怎地我的法反倒不灵了！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 6,
-    "enemyPhase": true
-   },
-   "if": [
-    "k5"
-   ],
-   "unless": [
-    "k6",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k6"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 6,
-    "enemyPhase": true
-   },
-   "if": [
-    "k4"
-   ],
-   "unless": [
-    "k5",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb10",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb11",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb12",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb13",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb14",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb15",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb16",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb17",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k5"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 6,
-    "enemyPhase": true
-   },
-   "if": [
-    "k3"
-   ],
-   "unless": [
-    "k4",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k4"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 6,
-    "enemyPhase": true
-   },
-   "if": [
-    "k2"
-   ],
-   "unless": [
-    "k3",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb00",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb01",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb02",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb03",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb04",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k3"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 6,
-    "enemyPhase": true
-   },
-   "if": [
-    "k1"
-   ],
-   "unless": [
-    "k2",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k2"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 6,
-    "enemyPhase": true
-   },
-   "unless": [
-    "k1",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb00",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb01",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb02",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb03",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb04",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb05",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb06",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb07",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k1"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 6,
-    "enemyPhase": true
-   },
-   "if": "huifeng",
-   "unless": "dead",
-   "do": [
-    [
-     "flag",
-     "huifeng",
-     false
-    ],
-    [
-     "narrate",
-     "高廉又要作法，那法却被五雷天心正法破了，黄砂黑气倒卷回去，刮得高廉阵中人马乱撞！"
-    ],
-    [
-     "rout",
-     {
-      "panic": 20,
-      "turns": 2
-     }
-    ],
-    [
-     "say",
-     "gaolian",
-     "这道士是哪里来的？怎地我的法反倒不灵了！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 7,
-    "enemyPhase": true
-   },
-   "if": [
-    "k6"
-   ],
-   "unless": [
-    "k7",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb10",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb11",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb12",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb13",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb14",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k7"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 7,
-    "enemyPhase": true
-   },
-   "if": [
-    "k5"
-   ],
-   "unless": [
-    "k6",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k6"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 7,
-    "enemyPhase": true
-   },
-   "if": [
-    "k4"
-   ],
-   "unless": [
-    "k5",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb10",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb11",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb12",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb13",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb14",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb15",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb16",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb17",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k5"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 7,
-    "enemyPhase": true
-   },
-   "if": [
-    "k3"
-   ],
-   "unless": [
-    "k4",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k4"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 7,
-    "enemyPhase": true
-   },
-   "if": [
-    "k2"
-   ],
-   "unless": [
-    "k3",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb00",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb01",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb02",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb03",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb04",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k3"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 7,
-    "enemyPhase": true
-   },
-   "if": [
-    "k1"
-   ],
-   "unless": [
-    "k2",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k2"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 7,
-    "enemyPhase": true
-   },
-   "unless": [
-    "k1",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb00",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb01",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb02",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb03",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb04",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb05",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb06",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb07",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k1"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 7,
-    "enemyPhase": true
-   },
-   "if": "huifeng",
-   "unless": "dead",
-   "do": [
-    [
-     "flag",
-     "huifeng",
-     false
-    ],
-    [
-     "narrate",
-     "高廉又要作法，那法却被五雷天心正法破了，黄砂黑气倒卷回去，刮得高廉阵中人马乱撞！"
-    ],
-    [
-     "rout",
-     {
-      "panic": 20,
-      "turns": 2
-     }
-    ],
-    [
-     "say",
-     "gaolian",
-     "这道士是哪里来的？怎地我的法反倒不灵了！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8,
-    "enemyPhase": true
-   },
-   "if": [
-    "k7"
-   ],
-   "unless": [
-    "k8",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k8"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8,
-    "enemyPhase": true
-   },
-   "if": [
-    "k6"
-   ],
-   "unless": [
-    "k7",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb10",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb11",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb12",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb13",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb14",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k7"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8,
-    "enemyPhase": true
-   },
-   "if": [
-    "k5"
-   ],
-   "unless": [
-    "k6",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k6"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8,
-    "enemyPhase": true
-   },
-   "if": [
-    "k4"
-   ],
-   "unless": [
-    "k5",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb10",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb11",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb12",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb13",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb14",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb15",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb16",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb17",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k5"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8,
-    "enemyPhase": true
-   },
-   "if": [
-    "k3"
-   ],
-   "unless": [
-    "k4",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k4"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8,
-    "enemyPhase": true
-   },
-   "if": [
-    "k2"
-   ],
-   "unless": [
-    "k3",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb00",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb01",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb02",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb03",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb04",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k3"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8,
-    "enemyPhase": true
-   },
-   "if": [
-    "k1"
-   ],
-   "unless": [
-    "k2",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k2"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8,
-    "enemyPhase": true
-   },
-   "unless": [
-    "k1",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb00",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb01",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb02",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb03",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb04",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb05",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb06",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb07",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k1"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8,
-    "enemyPhase": true
-   },
-   "if": "huifeng",
-   "unless": "dead",
-   "do": [
-    [
-     "flag",
-     "huifeng",
-     false
-    ],
-    [
-     "narrate",
-     "高廉又要作法，那法却被五雷天心正法破了，黄砂黑气倒卷回去，刮得高廉阵中人马乱撞！"
-    ],
-    [
-     "rout",
-     {
-      "panic": 20,
-      "turns": 2
-     }
-    ],
-    [
-     "say",
-     "gaolian",
-     "这道士是哪里来的？怎地我的法反倒不灵了！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9,
-    "enemyPhase": true
-   },
-   "if": [
-    "k8"
-   ],
-   "unless": [
-    "k9",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb20",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb21",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb22",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb23",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb24",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb25",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb26",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb27",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k9"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9,
-    "enemyPhase": true
-   },
-   "if": [
-    "k7"
-   ],
-   "unless": [
-    "k8",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k8"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9,
-    "enemyPhase": true
-   },
-   "if": [
-    "k6"
-   ],
-   "unless": [
-    "k7",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb10",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb11",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb12",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb13",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb14",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k7"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9,
-    "enemyPhase": true
-   },
-   "if": [
-    "k5"
-   ],
-   "unless": [
-    "k6",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k6"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9,
-    "enemyPhase": true
-   },
-   "if": [
-    "k4"
-   ],
-   "unless": [
-    "k5",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb10",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb11",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb12",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb13",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb14",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb15",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb16",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb17",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k5"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9,
-    "enemyPhase": true
-   },
-   "if": [
-    "k3"
-   ],
-   "unless": [
-    "k4",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k4"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9,
-    "enemyPhase": true
-   },
-   "if": [
-    "k2"
-   ],
-   "unless": [
-    "k3",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb00",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb01",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb02",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb03",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb04",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k3"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9,
-    "enemyPhase": true
-   },
-   "if": [
-    "k1"
-   ],
-   "unless": [
-    "k2",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k2"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9,
-    "enemyPhase": true
-   },
-   "unless": [
-    "k1",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb00",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb01",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb02",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb03",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb04",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb05",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb06",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb07",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k1"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9,
-    "enemyPhase": true
-   },
-   "if": "huifeng",
-   "unless": "dead",
-   "do": [
-    [
-     "flag",
-     "huifeng",
-     false
-    ],
-    [
-     "narrate",
-     "高廉又要作法，那法却被五雷天心正法破了，黄砂黑气倒卷回去，刮得高廉阵中人马乱撞！"
-    ],
-    [
-     "rout",
-     {
-      "panic": 20,
-      "turns": 2
-     }
-    ],
-    [
-     "say",
-     "gaolian",
-     "这道士是哪里来的？怎地我的法反倒不灵了！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10,
-    "enemyPhase": true
-   },
-   "if": [
-    "k9"
-   ],
-   "unless": [
-    "k10",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k10"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10,
-    "enemyPhase": true
-   },
-   "if": [
-    "k8"
-   ],
-   "unless": [
-    "k9",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb20",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb21",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb22",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb23",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb24",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb25",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb26",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb27",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k9"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10,
-    "enemyPhase": true
-   },
-   "if": [
-    "k7"
-   ],
-   "unless": [
-    "k8",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k8"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10,
-    "enemyPhase": true
-   },
-   "if": [
-    "k6"
-   ],
-   "unless": [
-    "k7",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb10",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb11",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb12",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb13",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb14",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k7"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10,
-    "enemyPhase": true
-   },
-   "if": [
-    "k5"
-   ],
-   "unless": [
-    "k6",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k6"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10,
-    "enemyPhase": true
-   },
-   "if": [
-    "k4"
-   ],
-   "unless": [
-    "k5",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb10",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb11",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb12",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb13",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb14",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb15",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb16",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb17",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k5"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10,
-    "enemyPhase": true
-   },
-   "if": [
-    "k3"
-   ],
-   "unless": [
-    "k4",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k4"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10,
-    "enemyPhase": true
-   },
-   "if": [
-    "k2"
-   ],
-   "unless": [
-    "k3",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb00",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb01",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb02",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb03",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb04",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k3"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10,
-    "enemyPhase": true
-   },
-   "if": [
-    "k1"
-   ],
-   "unless": [
-    "k2",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k2"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10,
-    "enemyPhase": true
-   },
-   "unless": [
-    "k1",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb00",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb01",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb02",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb03",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb04",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb05",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb06",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb07",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k1"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10,
-    "enemyPhase": true
-   },
-   "if": "huifeng",
-   "unless": "dead",
-   "do": [
-    [
-     "flag",
-     "huifeng",
-     false
-    ],
-    [
-     "narrate",
-     "高廉又要作法，那法却被五雷天心正法破了，黄砂黑气倒卷回去，刮得高廉阵中人马乱撞！"
-    ],
-    [
-     "rout",
-     {
-      "panic": 20,
-      "turns": 2
-     }
-    ],
-    [
-     "say",
-     "gaolian",
-     "这道士是哪里来的？怎地我的法反倒不灵了！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11,
-    "enemyPhase": true
-   },
-   "if": [
-    "k10"
-   ],
-   "unless": [
-    "k11",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb20",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb21",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb22",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb23",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb24",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k11"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11,
-    "enemyPhase": true
-   },
-   "if": [
-    "k9"
-   ],
-   "unless": [
-    "k10",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k10"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11,
-    "enemyPhase": true
-   },
-   "if": [
-    "k8"
-   ],
-   "unless": [
-    "k9",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb20",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb21",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb22",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb23",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb24",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb25",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb26",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb27",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k9"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11,
-    "enemyPhase": true
-   },
-   "if": [
-    "k7"
-   ],
-   "unless": [
-    "k8",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k8"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11,
-    "enemyPhase": true
-   },
-   "if": [
-    "k6"
-   ],
-   "unless": [
-    "k7",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb10",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb11",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb12",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb13",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb14",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k7"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11,
-    "enemyPhase": true
-   },
-   "if": [
-    "k5"
-   ],
-   "unless": [
-    "k6",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k6"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11,
-    "enemyPhase": true
-   },
-   "if": [
-    "k4"
-   ],
-   "unless": [
-    "k5",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb10",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb11",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb12",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb13",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb14",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb15",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb16",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb17",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k5"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11,
-    "enemyPhase": true
-   },
-   "if": [
-    "k3"
-   ],
-   "unless": [
-    "k4",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k4"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11,
-    "enemyPhase": true
-   },
-   "if": [
-    "k2"
-   ],
-   "unless": [
-    "k3",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb00",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb01",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb02",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb03",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb04",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k3"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11,
-    "enemyPhase": true
-   },
-   "if": [
-    "k1"
-   ],
-   "unless": [
-    "k2",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k2"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11,
-    "enemyPhase": true
-   },
-   "unless": [
-    "k1",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb00",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb01",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb02",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb03",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb04",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb05",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb06",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb07",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k1"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11,
-    "enemyPhase": true
-   },
-   "if": "huifeng",
-   "unless": "dead",
-   "do": [
-    [
-     "flag",
-     "huifeng",
-     false
-    ],
-    [
-     "narrate",
-     "高廉又要作法，那法却被五雷天心正法破了，黄砂黑气倒卷回去，刮得高廉阵中人马乱撞！"
-    ],
-    [
-     "rout",
-     {
-      "panic": 20,
-      "turns": 2
-     }
-    ],
-    [
-     "say",
-     "gaolian",
-     "这道士是哪里来的？怎地我的法反倒不灵了！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 12,
     "enemyPhase": true
    },
    "if": [
@@ -6823,11 +2504,15 @@
      "flag",
      "k12"
     ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
-    "turn": 12,
+    "turn": [
+     11,
+     16
+    ],
     "enemyPhase": true
    },
    "if": [
@@ -6883,11 +2568,15 @@
      "flag",
      "k11"
     ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
-    "turn": 12,
+    "turn": [
+     10,
+     16
+    ],
     "enemyPhase": true
    },
    "if": [
@@ -6922,11 +2611,15 @@
      "flag",
      "k10"
     ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
-    "turn": 12,
+    "turn": [
+     9,
+     16
+    ],
     "enemyPhase": true
    },
    "if": [
@@ -7027,11 +2720,15 @@
      "flag",
      "k9"
     ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
-    "turn": 12,
+    "turn": [
+     8,
+     16
+    ],
     "enemyPhase": true
    },
    "if": [
@@ -7061,11 +2758,15 @@
      "flag",
      "k8"
     ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
-    "turn": 12,
+    "turn": [
+     7,
+     16
+    ],
     "enemyPhase": true
    },
    "if": [
@@ -7121,11 +2822,15 @@
      "flag",
      "k7"
     ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
-    "turn": 12,
+    "turn": [
+     6,
+     16
+    ],
     "enemyPhase": true
    },
    "if": [
@@ -7160,11 +2865,15 @@
      "flag",
      "k6"
     ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
-    "turn": 12,
+    "turn": [
+     5,
+     16
+    ],
     "enemyPhase": true
    },
    "if": [
@@ -7265,11 +2974,15 @@
      "flag",
      "k5"
     ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
-    "turn": 12,
+    "turn": [
+     4,
+     16
+    ],
     "enemyPhase": true
    },
    "if": [
@@ -7299,11 +3012,15 @@
      "flag",
      "k4"
     ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
-    "turn": 12,
+    "turn": [
+     3,
+     16
+    ],
     "enemyPhase": true
    },
    "if": [
@@ -7359,11 +3076,15 @@
      "flag",
      "k3"
     ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
-    "turn": 12,
+    "turn": [
+     2,
+     16
+    ],
     "enemyPhase": true
    },
    "if": [
@@ -7398,11 +3119,15 @@
      "flag",
      "k2"
     ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
-    "turn": 12,
+    "turn": [
+     1,
+     16
+    ],
     "enemyPhase": true
    },
    "unless": [
@@ -7499,11 +3224,15 @@
      "flag",
      "k1"
     ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
-    "turn": 12,
+    "turn": [
+     2,
+     16
+    ],
     "enemyPhase": true
    },
    "if": "huifeng",
@@ -7530,2971 +3259,8 @@
      "gaolian",
      "这道士是哪里来的？怎地我的法反倒不灵了！"
     ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13,
-    "enemyPhase": true
-   },
-   "if": [
-    "k11"
    ],
-   "unless": [
-    "k12",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k12"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13,
-    "enemyPhase": true
-   },
-   "if": [
-    "k10"
-   ],
-   "unless": [
-    "k11",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb20",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb21",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb22",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb23",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb24",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k11"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13,
-    "enemyPhase": true
-   },
-   "if": [
-    "k9"
-   ],
-   "unless": [
-    "k10",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k10"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13,
-    "enemyPhase": true
-   },
-   "if": [
-    "k8"
-   ],
-   "unless": [
-    "k9",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb20",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb21",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb22",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb23",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb24",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb25",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb26",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb27",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k9"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13,
-    "enemyPhase": true
-   },
-   "if": [
-    "k7"
-   ],
-   "unless": [
-    "k8",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k8"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13,
-    "enemyPhase": true
-   },
-   "if": [
-    "k6"
-   ],
-   "unless": [
-    "k7",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb10",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb11",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb12",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb13",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb14",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k7"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13,
-    "enemyPhase": true
-   },
-   "if": [
-    "k5"
-   ],
-   "unless": [
-    "k6",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k6"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13,
-    "enemyPhase": true
-   },
-   "if": [
-    "k4"
-   ],
-   "unless": [
-    "k5",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb10",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb11",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb12",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb13",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb14",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb15",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb16",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb17",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k5"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13,
-    "enemyPhase": true
-   },
-   "if": [
-    "k3"
-   ],
-   "unless": [
-    "k4",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k4"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13,
-    "enemyPhase": true
-   },
-   "if": [
-    "k2"
-   ],
-   "unless": [
-    "k3",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb00",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb01",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb02",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb03",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb04",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k3"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13,
-    "enemyPhase": true
-   },
-   "if": [
-    "k1"
-   ],
-   "unless": [
-    "k2",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k2"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13,
-    "enemyPhase": true
-   },
-   "unless": [
-    "k1",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb00",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb01",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb02",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb03",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb04",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb05",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb06",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb07",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k1"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13,
-    "enemyPhase": true
-   },
-   "if": "huifeng",
-   "unless": "dead",
-   "do": [
-    [
-     "flag",
-     "huifeng",
-     false
-    ],
-    [
-     "narrate",
-     "高廉又要作法，那法却被五雷天心正法破了，黄砂黑气倒卷回去，刮得高廉阵中人马乱撞！"
-    ],
-    [
-     "rout",
-     {
-      "panic": 20,
-      "turns": 2
-     }
-    ],
-    [
-     "say",
-     "gaolian",
-     "这道士是哪里来的？怎地我的法反倒不灵了！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14,
-    "enemyPhase": true
-   },
-   "if": [
-    "k11"
-   ],
-   "unless": [
-    "k12",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k12"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14,
-    "enemyPhase": true
-   },
-   "if": [
-    "k10"
-   ],
-   "unless": [
-    "k11",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb20",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb21",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb22",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb23",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb24",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k11"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14,
-    "enemyPhase": true
-   },
-   "if": [
-    "k9"
-   ],
-   "unless": [
-    "k10",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k10"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14,
-    "enemyPhase": true
-   },
-   "if": [
-    "k8"
-   ],
-   "unless": [
-    "k9",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb20",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb21",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb22",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb23",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb24",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb25",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb26",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb27",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k9"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14,
-    "enemyPhase": true
-   },
-   "if": [
-    "k7"
-   ],
-   "unless": [
-    "k8",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k8"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14,
-    "enemyPhase": true
-   },
-   "if": [
-    "k6"
-   ],
-   "unless": [
-    "k7",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb10",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb11",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb12",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb13",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb14",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k7"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14,
-    "enemyPhase": true
-   },
-   "if": [
-    "k5"
-   ],
-   "unless": [
-    "k6",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k6"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14,
-    "enemyPhase": true
-   },
-   "if": [
-    "k4"
-   ],
-   "unless": [
-    "k5",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb10",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb11",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb12",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb13",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb14",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb15",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb16",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb17",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k5"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14,
-    "enemyPhase": true
-   },
-   "if": [
-    "k3"
-   ],
-   "unless": [
-    "k4",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k4"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14,
-    "enemyPhase": true
-   },
-   "if": [
-    "k2"
-   ],
-   "unless": [
-    "k3",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb00",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb01",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb02",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb03",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb04",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k3"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14,
-    "enemyPhase": true
-   },
-   "if": [
-    "k1"
-   ],
-   "unless": [
-    "k2",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k2"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14,
-    "enemyPhase": true
-   },
-   "unless": [
-    "k1",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb00",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb01",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb02",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb03",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb04",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb05",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb06",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb07",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k1"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14,
-    "enemyPhase": true
-   },
-   "if": "huifeng",
-   "unless": "dead",
-   "do": [
-    [
-     "flag",
-     "huifeng",
-     false
-    ],
-    [
-     "narrate",
-     "高廉又要作法，那法却被五雷天心正法破了，黄砂黑气倒卷回去，刮得高廉阵中人马乱撞！"
-    ],
-    [
-     "rout",
-     {
-      "panic": 20,
-      "turns": 2
-     }
-    ],
-    [
-     "say",
-     "gaolian",
-     "这道士是哪里来的？怎地我的法反倒不灵了！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 15,
-    "enemyPhase": true
-   },
-   "if": [
-    "k11"
-   ],
-   "unless": [
-    "k12",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k12"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 15,
-    "enemyPhase": true
-   },
-   "if": [
-    "k10"
-   ],
-   "unless": [
-    "k11",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb20",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb21",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb22",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb23",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb24",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k11"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 15,
-    "enemyPhase": true
-   },
-   "if": [
-    "k9"
-   ],
-   "unless": [
-    "k10",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k10"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 15,
-    "enemyPhase": true
-   },
-   "if": [
-    "k8"
-   ],
-   "unless": [
-    "k9",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb20",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb21",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb22",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb23",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb24",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb25",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb26",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb27",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k9"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 15,
-    "enemyPhase": true
-   },
-   "if": [
-    "k7"
-   ],
-   "unless": [
-    "k8",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k8"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 15,
-    "enemyPhase": true
-   },
-   "if": [
-    "k6"
-   ],
-   "unless": [
-    "k7",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb10",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb11",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb12",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb13",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb14",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k7"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 15,
-    "enemyPhase": true
-   },
-   "if": [
-    "k5"
-   ],
-   "unless": [
-    "k6",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k6"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 15,
-    "enemyPhase": true
-   },
-   "if": [
-    "k4"
-   ],
-   "unless": [
-    "k5",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb10",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb11",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb12",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb13",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb14",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb15",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb16",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb17",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k5"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 15,
-    "enemyPhase": true
-   },
-   "if": [
-    "k3"
-   ],
-   "unless": [
-    "k4",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k4"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 15,
-    "enemyPhase": true
-   },
-   "if": [
-    "k2"
-   ],
-   "unless": [
-    "k3",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb00",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb01",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb02",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb03",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb04",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k3"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 15,
-    "enemyPhase": true
-   },
-   "if": [
-    "k1"
-   ],
-   "unless": [
-    "k2",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k2"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 15,
-    "enemyPhase": true
-   },
-   "unless": [
-    "k1",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb00",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb01",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb02",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb03",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb04",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb05",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb06",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb07",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k1"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 15,
-    "enemyPhase": true
-   },
-   "if": "huifeng",
-   "unless": "dead",
-   "do": [
-    [
-     "flag",
-     "huifeng",
-     false
-    ],
-    [
-     "narrate",
-     "高廉又要作法，那法却被五雷天心正法破了，黄砂黑气倒卷回去，刮得高廉阵中人马乱撞！"
-    ],
-    [
-     "rout",
-     {
-      "panic": 20,
-      "turns": 2
-     }
-    ],
-    [
-     "say",
-     "gaolian",
-     "这道士是哪里来的？怎地我的法反倒不灵了！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 16,
-    "enemyPhase": true
-   },
-   "if": [
-    "k11"
-   ],
-   "unless": [
-    "k12",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k12"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 16,
-    "enemyPhase": true
-   },
-   "if": [
-    "k10"
-   ],
-   "unless": [
-    "k11",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb20",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb21",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb22",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb23",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb24",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k11"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 16,
-    "enemyPhase": true
-   },
-   "if": [
-    "k9"
-   ],
-   "unless": [
-    "k10",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k10"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 16,
-    "enemyPhase": true
-   },
-   "if": [
-    "k8"
-   ],
-   "unless": [
-    "k9",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb20",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb21",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb22",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb23",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb24",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb25",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb26",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb27",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k9"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 16,
-    "enemyPhase": true
-   },
-   "if": [
-    "k7"
-   ],
-   "unless": [
-    "k8",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k8"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 16,
-    "enemyPhase": true
-   },
-   "if": [
-    "k6"
-   ],
-   "unless": [
-    "k7",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb10",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb11",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb12",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb13",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb14",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k7"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 16,
-    "enemyPhase": true
-   },
-   "if": [
-    "k5"
-   ],
-   "unless": [
-    "k6",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k6"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 16,
-    "enemyPhase": true
-   },
-   "if": [
-    "k4"
-   ],
-   "unless": [
-    "k5",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb10",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb11",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb12",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb13",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb14",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb15",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb16",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb17",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k5"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 16,
-    "enemyPhase": true
-   },
-   "if": [
-    "k3"
-   ],
-   "unless": [
-    "k4",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把太阿宝剑望空一指，口中念念有词，喝声「疾！」，平地里升起一道黑气，罩住了梁山阵中好些人马！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "poison": 3,
-      "style": "dust"
-     }
-    ],
-    [
-     "flag",
-     "k4"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 16,
-    "enemyPhase": true
-   },
-   "if": [
-    "k2"
-   ],
-   "unless": [
-    "k3",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又敲铜牌，黄砂里窜出一群猛兽来：狮子、老虎、豺狼、黑熊、野猪，张牙舞爪扑向好汉们！"
-    ],
-    [
-     "appear",
-     "mb00",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb01",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb02",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb03",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "mb04",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "flag",
-     "k3"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 16,
-    "enemyPhase": true
-   },
-   "if": [
-    "k1"
-   ],
-   "unless": [
-    "k2",
-    "huifeng",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉又喝一声「疾！」，卷起一阵怪风，飞沙走石，劈面打来！"
-    ],
-    [
-     "gust",
-     {
-      "caster": "gaolian",
-      "pick": 33,
-      "stun": 2,
-      "style": "wind",
-      "push": 5
-     }
-    ],
-    [
-     "narrate",
-     "冲在前头的好汉被吹得站立不住，连人带马倒退出去，哪里近得高廉身边！"
-    ],
-    [
-     "flag",
-     "k2"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 16,
-    "enemyPhase": true
-   },
-   "unless": [
-    "k1",
-    "pofa",
-    "dead"
-   ],
-   "do": [
-    [
-     "narrate",
-     "高廉把剑在聚兽铜牌上一敲，梁山人马四下里忽地卷起一阵黄砂，黄砂里杀出一彪飞天神兵，个个戴着鬼脸面具，把好汉们围在当中！"
-    ],
-    [
-     "appear",
-     "sb00",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb01",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb02",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb03",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb04",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb05",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb06",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "appear",
-     "sb07",
-     {
-      "ring": [
-       4,
-       7
-      ]
-     }
-    ],
-    [
-     "flag",
-     "k1"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 16,
-    "enemyPhase": true
-   },
-   "if": "huifeng",
-   "unless": "dead",
-   "do": [
-    [
-     "flag",
-     "huifeng",
-     false
-    ],
-    [
-     "narrate",
-     "高廉又要作法，那法却被五雷天心正法破了，黄砂黑气倒卷回去，刮得高廉阵中人马乱撞！"
-    ],
-    [
-     "rout",
-     {
-      "panic": 20,
-      "turns": 2
-     }
-    ],
-    [
-     "say",
-     "gaolian",
-     "这道士是哪里来的？怎地我的法反倒不灵了！"
-    ]
-   ]
+   "repeat": true
   },
   {
    "on": {
@@ -10517,63 +3283,14 @@
     ],
     [
      "appear",
-     "ns0",
+     "@ns",
      {
       "near": "gaolian"
      }
     ],
     [
      "appear",
-     "ns1",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "ns2",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "ns3",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "nb0",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "nb1",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "nb2",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "nb3",
-     {
-      "near": "gaolian"
-     }
-    ],
-    [
-     "appear",
-     "nb4",
+     "@nb",
      {
       "near": "gaolian"
      }
@@ -10785,383 +3502,35 @@
    "do": [
     [
      "leave",
-     "ns0"
+     "@ns"
     ],
     [
      "leave",
-     "ns1"
+     "@nb"
     ],
     [
      "leave",
-     "ns2"
+     "@os"
     ],
     [
      "leave",
-     "ns3"
+     "@om"
     ],
     [
      "leave",
-     "nb0"
+     "@sb"
     ],
     [
      "leave",
-     "nb1"
+     "@mb"
     ],
     [
      "leave",
-     "nb2"
+     "@ls"
     ],
     [
      "leave",
-     "nb3"
-    ],
-    [
-     "leave",
-     "nb4"
-    ],
-    [
-     "leave",
-     "os00"
-    ],
-    [
-     "leave",
-     "os01"
-    ],
-    [
-     "leave",
-     "os02"
-    ],
-    [
-     "leave",
-     "os03"
-    ],
-    [
-     "leave",
-     "os04"
-    ],
-    [
-     "leave",
-     "os05"
-    ],
-    [
-     "leave",
-     "os06"
-    ],
-    [
-     "leave",
-     "os07"
-    ],
-    [
-     "leave",
-     "os10"
-    ],
-    [
-     "leave",
-     "os11"
-    ],
-    [
-     "leave",
-     "os12"
-    ],
-    [
-     "leave",
-     "os13"
-    ],
-    [
-     "leave",
-     "os14"
-    ],
-    [
-     "leave",
-     "os15"
-    ],
-    [
-     "leave",
-     "os16"
-    ],
-    [
-     "leave",
-     "os17"
-    ],
-    [
-     "leave",
-     "om00"
-    ],
-    [
-     "leave",
-     "om01"
-    ],
-    [
-     "leave",
-     "om02"
-    ],
-    [
-     "leave",
-     "om03"
-    ],
-    [
-     "leave",
-     "om04"
-    ],
-    [
-     "leave",
-     "om10"
-    ],
-    [
-     "leave",
-     "om11"
-    ],
-    [
-     "leave",
-     "om12"
-    ],
-    [
-     "leave",
-     "om13"
-    ],
-    [
-     "leave",
-     "om14"
-    ],
-    [
-     "leave",
-     "om20"
-    ],
-    [
-     "leave",
-     "om21"
-    ],
-    [
-     "leave",
-     "om22"
-    ],
-    [
-     "leave",
-     "om23"
-    ],
-    [
-     "leave",
-     "om24"
-    ],
-    [
-     "leave",
-     "om30"
-    ],
-    [
-     "leave",
-     "om31"
-    ],
-    [
-     "leave",
-     "om32"
-    ],
-    [
-     "leave",
-     "om33"
-    ],
-    [
-     "leave",
-     "om34"
-    ],
-    [
-     "leave",
-     "sb00"
-    ],
-    [
-     "leave",
-     "sb01"
-    ],
-    [
-     "leave",
-     "sb02"
-    ],
-    [
-     "leave",
-     "sb03"
-    ],
-    [
-     "leave",
-     "sb04"
-    ],
-    [
-     "leave",
-     "sb05"
-    ],
-    [
-     "leave",
-     "sb06"
-    ],
-    [
-     "leave",
-     "sb07"
-    ],
-    [
-     "leave",
-     "sb10"
-    ],
-    [
-     "leave",
-     "sb11"
-    ],
-    [
-     "leave",
-     "sb12"
-    ],
-    [
-     "leave",
-     "sb13"
-    ],
-    [
-     "leave",
-     "sb14"
-    ],
-    [
-     "leave",
-     "sb15"
-    ],
-    [
-     "leave",
-     "sb16"
-    ],
-    [
-     "leave",
-     "sb17"
-    ],
-    [
-     "leave",
-     "sb20"
-    ],
-    [
-     "leave",
-     "sb21"
-    ],
-    [
-     "leave",
-     "sb22"
-    ],
-    [
-     "leave",
-     "sb23"
-    ],
-    [
-     "leave",
-     "sb24"
-    ],
-    [
-     "leave",
-     "sb25"
-    ],
-    [
-     "leave",
-     "sb26"
-    ],
-    [
-     "leave",
-     "sb27"
-    ],
-    [
-     "leave",
-     "mb00"
-    ],
-    [
-     "leave",
-     "mb01"
-    ],
-    [
-     "leave",
-     "mb02"
-    ],
-    [
-     "leave",
-     "mb03"
-    ],
-    [
-     "leave",
-     "mb04"
-    ],
-    [
-     "leave",
-     "mb10"
-    ],
-    [
-     "leave",
-     "mb11"
-    ],
-    [
-     "leave",
-     "mb12"
-    ],
-    [
-     "leave",
-     "mb13"
-    ],
-    [
-     "leave",
-     "mb14"
-    ],
-    [
-     "leave",
-     "mb20"
-    ],
-    [
-     "leave",
-     "mb21"
-    ],
-    [
-     "leave",
-     "mb22"
-    ],
-    [
-     "leave",
-     "mb23"
-    ],
-    [
-     "leave",
-     "mb24"
-    ],
-    [
-     "leave",
-     "ls0"
-    ],
-    [
-     "leave",
-     "ls1"
-    ],
-    [
-     "leave",
-     "ls2"
-    ],
-    [
-     "leave",
-     "ls3"
-    ],
-    [
-     "leave",
-     "ls4"
-    ],
-    [
-     "leave",
-     "ls5"
-    ],
-    [
-     "leave",
-     "lm0"
-    ],
-    [
-     "leave",
-     "lm1"
-    ],
-    [
-     "leave",
-     "lm2"
-    ],
-    [
-     "leave",
-     "lm3"
-    ],
-    [
-     "leave",
-     "lm4"
+     "@lm"
     ],
     [
      "narrate",
@@ -11262,7 +3631,7 @@
     ],
     [
      "appear",
-     "ls0",
+     "@ls",
      {
       "ring": [
        2,
@@ -11272,97 +3641,7 @@
     ],
     [
      "appear",
-     "ls1",
-     {
-      "ring": [
-       2,
-       4
-      ]
-     }
-    ],
-    [
-     "appear",
-     "ls2",
-     {
-      "ring": [
-       2,
-       4
-      ]
-     }
-    ],
-    [
-     "appear",
-     "ls3",
-     {
-      "ring": [
-       2,
-       4
-      ]
-     }
-    ],
-    [
-     "appear",
-     "ls4",
-     {
-      "ring": [
-       2,
-       4
-      ]
-     }
-    ],
-    [
-     "appear",
-     "ls5",
-     {
-      "ring": [
-       2,
-       4
-      ]
-     }
-    ],
-    [
-     "appear",
-     "lm0",
-     {
-      "ring": [
-       2,
-       4
-      ]
-     }
-    ],
-    [
-     "appear",
-     "lm1",
-     {
-      "ring": [
-       2,
-       4
-      ]
-     }
-    ],
-    [
-     "appear",
-     "lm2",
-     {
-      "ring": [
-       2,
-       4
-      ]
-     }
-    ],
-    [
-     "appear",
-     "lm3",
-     {
-      "ring": [
-       2,
-       4
-      ]
-     }
-    ],
-    [
-     "appear",
-     "lm4",
+     "@lm",
      {
       "ring": [
        2,
@@ -11406,19 +3685,7 @@
     ],
     [
      "appear",
-     "ab0"
-    ],
-    [
-     "appear",
-     "ab1"
-    ],
-    [
-     "appear",
-     "ab2"
-    ],
-    [
-     "appear",
-     "ab3"
+     "@ab"
     ],
     [
      "appear",
@@ -11539,411 +3806,39 @@
     ],
     [
      "leave",
-     "ns0"
+     "@ns"
     ],
     [
      "leave",
-     "ns1"
+     "@nb"
     ],
     [
      "leave",
-     "ns2"
+     "@os"
     ],
     [
      "leave",
-     "ns3"
+     "@om"
     ],
     [
      "leave",
-     "nb0"
+     "@sb"
     ],
     [
      "leave",
-     "nb1"
+     "@mb"
     ],
     [
      "leave",
-     "nb2"
+     "@ls"
     ],
     [
      "leave",
-     "nb3"
-    ],
-    [
-     "leave",
-     "nb4"
-    ],
-    [
-     "leave",
-     "os00"
-    ],
-    [
-     "leave",
-     "os01"
-    ],
-    [
-     "leave",
-     "os02"
-    ],
-    [
-     "leave",
-     "os03"
-    ],
-    [
-     "leave",
-     "os04"
-    ],
-    [
-     "leave",
-     "os05"
-    ],
-    [
-     "leave",
-     "os06"
-    ],
-    [
-     "leave",
-     "os07"
-    ],
-    [
-     "leave",
-     "os10"
-    ],
-    [
-     "leave",
-     "os11"
-    ],
-    [
-     "leave",
-     "os12"
-    ],
-    [
-     "leave",
-     "os13"
-    ],
-    [
-     "leave",
-     "os14"
-    ],
-    [
-     "leave",
-     "os15"
-    ],
-    [
-     "leave",
-     "os16"
-    ],
-    [
-     "leave",
-     "os17"
-    ],
-    [
-     "leave",
-     "om00"
-    ],
-    [
-     "leave",
-     "om01"
-    ],
-    [
-     "leave",
-     "om02"
-    ],
-    [
-     "leave",
-     "om03"
-    ],
-    [
-     "leave",
-     "om04"
-    ],
-    [
-     "leave",
-     "om10"
-    ],
-    [
-     "leave",
-     "om11"
-    ],
-    [
-     "leave",
-     "om12"
-    ],
-    [
-     "leave",
-     "om13"
-    ],
-    [
-     "leave",
-     "om14"
-    ],
-    [
-     "leave",
-     "om20"
-    ],
-    [
-     "leave",
-     "om21"
-    ],
-    [
-     "leave",
-     "om22"
-    ],
-    [
-     "leave",
-     "om23"
-    ],
-    [
-     "leave",
-     "om24"
-    ],
-    [
-     "leave",
-     "om30"
-    ],
-    [
-     "leave",
-     "om31"
-    ],
-    [
-     "leave",
-     "om32"
-    ],
-    [
-     "leave",
-     "om33"
-    ],
-    [
-     "leave",
-     "om34"
-    ],
-    [
-     "leave",
-     "sb00"
-    ],
-    [
-     "leave",
-     "sb01"
-    ],
-    [
-     "leave",
-     "sb02"
-    ],
-    [
-     "leave",
-     "sb03"
-    ],
-    [
-     "leave",
-     "sb04"
-    ],
-    [
-     "leave",
-     "sb05"
-    ],
-    [
-     "leave",
-     "sb06"
-    ],
-    [
-     "leave",
-     "sb07"
-    ],
-    [
-     "leave",
-     "sb10"
-    ],
-    [
-     "leave",
-     "sb11"
-    ],
-    [
-     "leave",
-     "sb12"
-    ],
-    [
-     "leave",
-     "sb13"
-    ],
-    [
-     "leave",
-     "sb14"
-    ],
-    [
-     "leave",
-     "sb15"
-    ],
-    [
-     "leave",
-     "sb16"
-    ],
-    [
-     "leave",
-     "sb17"
-    ],
-    [
-     "leave",
-     "sb20"
-    ],
-    [
-     "leave",
-     "sb21"
-    ],
-    [
-     "leave",
-     "sb22"
-    ],
-    [
-     "leave",
-     "sb23"
-    ],
-    [
-     "leave",
-     "sb24"
-    ],
-    [
-     "leave",
-     "sb25"
-    ],
-    [
-     "leave",
-     "sb26"
-    ],
-    [
-     "leave",
-     "sb27"
-    ],
-    [
-     "leave",
-     "mb00"
-    ],
-    [
-     "leave",
-     "mb01"
-    ],
-    [
-     "leave",
-     "mb02"
-    ],
-    [
-     "leave",
-     "mb03"
-    ],
-    [
-     "leave",
-     "mb04"
-    ],
-    [
-     "leave",
-     "mb10"
-    ],
-    [
-     "leave",
-     "mb11"
-    ],
-    [
-     "leave",
-     "mb12"
-    ],
-    [
-     "leave",
-     "mb13"
-    ],
-    [
-     "leave",
-     "mb14"
-    ],
-    [
-     "leave",
-     "mb20"
-    ],
-    [
-     "leave",
-     "mb21"
-    ],
-    [
-     "leave",
-     "mb22"
-    ],
-    [
-     "leave",
-     "mb23"
-    ],
-    [
-     "leave",
-     "mb24"
-    ],
-    [
-     "leave",
-     "ls0"
-    ],
-    [
-     "leave",
-     "ls1"
-    ],
-    [
-     "leave",
-     "ls2"
-    ],
-    [
-     "leave",
-     "ls3"
-    ],
-    [
-     "leave",
-     "ls4"
-    ],
-    [
-     "leave",
-     "ls5"
-    ],
-    [
-     "leave",
-     "lm0"
-    ],
-    [
-     "leave",
-     "lm1"
-    ],
-    [
-     "leave",
-     "lm2"
-    ],
-    [
-     "leave",
-     "lm3"
-    ],
-    [
-     "leave",
-     "lm4"
+     "@lm"
     ],
     [
      "standDown",
-     "gw0",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "gw1",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "gw2",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "gw3",
+     "@gw",
      {
       "leave": true,
       "quiet": true
@@ -11959,7 +3854,7 @@
     ],
     [
      "standDown",
-     "za0",
+     "@za",
      {
       "leave": true,
       "quiet": true
@@ -11967,71 +3862,7 @@
     ],
     [
      "standDown",
-     "za1",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "za2",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "za3",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "za4",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "ya0",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "ya1",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "ya2",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "ya3",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "ya4",
+     "@ya",
      {
       "leave": true,
       "quiet": true

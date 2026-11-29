@@ -53,7 +53,10 @@
    "facing": 1,
    "levelOffset": -8,
    "enemyRank": "troop",
-   "name": "公人"
+   "name": "公人",
+   "tags": [
+    "h"
+   ]
   },
   {
    "id": "h1",
@@ -65,7 +68,10 @@
    "facing": 1,
    "levelOffset": -8,
    "enemyRank": "troop",
-   "name": "公人"
+   "name": "公人",
+   "tags": [
+    "h"
+   ]
   },
   {
    "id": "h2",
@@ -77,7 +83,10 @@
    "facing": 1,
    "levelOffset": -8,
    "enemyRank": "troop",
-   "name": "公人"
+   "name": "公人",
+   "tags": [
+    "h"
+   ]
   },
   {
    "id": "h3",
@@ -89,7 +98,10 @@
    "facing": 1,
    "levelOffset": -8,
    "enemyRank": "troop",
-   "name": "弓手"
+   "name": "弓手",
+   "tags": [
+    "h"
+   ]
   },
   {
    "id": "g0",
@@ -102,7 +114,10 @@
    "hidden": true,
    "levelOffset": -8,
    "enemyRank": "troop",
-   "name": "公人"
+   "name": "公人",
+   "tags": [
+    "g"
+   ]
   },
   {
    "id": "g1",
@@ -115,7 +130,10 @@
    "hidden": true,
    "levelOffset": -8,
    "enemyRank": "troop",
-   "name": "公人"
+   "name": "公人",
+   "tags": [
+    "g"
+   ]
   },
   {
    "id": "g2",
@@ -128,7 +146,10 @@
    "hidden": true,
    "levelOffset": -8,
    "enemyRank": "troop",
-   "name": "公人"
+   "name": "公人",
+   "tags": [
+    "g"
+   ]
   },
   {
    "id": "g3",
@@ -141,7 +162,10 @@
    "hidden": true,
    "levelOffset": -8,
    "enemyRank": "leader",
-   "name": "节级"
+   "name": "节级",
+   "tags": [
+    "g"
+   ]
   },
   {
    "id": "w0",
@@ -154,7 +178,10 @@
    "hidden": true,
    "levelOffset": -8,
    "enemyRank": "troop",
-   "name": "公人"
+   "name": "公人",
+   "tags": [
+    "w"
+   ]
   },
   {
    "id": "w1",
@@ -167,7 +194,10 @@
    "hidden": true,
    "levelOffset": -8,
    "enemyRank": "troop",
-   "name": "公人"
+   "name": "公人",
+   "tags": [
+    "w"
+   ]
   },
   {
    "id": "w2",
@@ -180,7 +210,10 @@
    "hidden": true,
    "levelOffset": -8,
    "enemyRank": "troop",
-   "name": "公人"
+   "name": "公人",
+   "tags": [
+    "w"
+   ]
   },
   {
    "id": "jieji",
@@ -258,19 +291,7 @@
     ],
     [
      "appear",
-     "g0"
-    ],
-    [
-     "appear",
-     "g1"
-    ],
-    [
-     "appear",
-     "g2"
-    ],
-    [
-     "appear",
-     "g3"
+     "@g"
     ]
    ]
   },
@@ -285,15 +306,7 @@
     ],
     [
      "appear",
-     "w0"
-    ],
-    [
-     "appear",
-     "w1"
-    ],
-    [
-     "appear",
-     "w2"
+     "@w"
     ]
    ]
   },
@@ -368,7 +381,7 @@
     ],
     [
      "standDown",
-     "h0",
+     "@h",
      {
       "leave": true,
       "quiet": true
@@ -376,7 +389,7 @@
     ],
     [
      "standDown",
-     "h1",
+     "@g",
      {
       "leave": true,
       "quiet": true
@@ -384,71 +397,7 @@
     ],
     [
      "standDown",
-     "h2",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "h3",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "g0",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "g1",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "g2",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "g3",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "w0",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "w1",
-     {
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "w2",
+     "@w",
      {
       "leave": true,
       "quiet": true

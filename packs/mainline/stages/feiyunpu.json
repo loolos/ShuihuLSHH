@@ -9,7 +9,10 @@
   "map": {
     "custom": "dukou"
   },
-  "bgm": ["escape", "battle2"],
+  "bgm": [
+    "escape",
+    "battle2"
+  ],
   "units": [
     {
       "id": "wusong",
@@ -89,7 +92,8 @@
       "hidden": true
     },
     {
-      "id": "huarong", "facing": 0,
+      "id": "huarong",
+      "facing": 0,
       "class": "huarong",
       "side": "player",
       "x": 18,
@@ -186,7 +190,10 @@
       "y": 10,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave2-"
+      ]
     },
     {
       "id": "wave2-2",
@@ -196,7 +203,10 @@
       "y": 11,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave2-"
+      ]
     },
     {
       "id": "wave2-3",
@@ -206,7 +216,10 @@
       "y": 9,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave2-"
+      ]
     },
     {
       "id": "wave2-4",
@@ -216,7 +229,10 @@
       "y": 12,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave2-"
+      ]
     },
     {
       "id": "wave1se-1",
@@ -226,7 +242,10 @@
       "y": 20,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave1se-"
+      ]
     },
     {
       "id": "wave1se-2",
@@ -236,7 +255,10 @@
       "y": 21,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave1se-"
+      ]
     },
     {
       "id": "wave1se-3",
@@ -246,7 +268,10 @@
       "y": 19,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave1se-"
+      ]
     },
     {
       "id": "wave1n-1",
@@ -256,7 +281,10 @@
       "y": 1,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave1n-"
+      ]
     },
     {
       "id": "wave1n-2",
@@ -266,7 +294,10 @@
       "y": 0,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave1n-"
+      ]
     },
     {
       "id": "wave1n-3",
@@ -276,7 +307,10 @@
       "y": 1,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave1n-"
+      ]
     },
     {
       "id": "wave1s-1",
@@ -286,7 +320,10 @@
       "y": 22,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave1s-"
+      ]
     },
     {
       "id": "wave1s-2",
@@ -296,7 +333,10 @@
       "y": 22,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave1s-"
+      ]
     },
     {
       "id": "wave1s-3",
@@ -306,7 +346,10 @@
       "y": 21,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave1s-"
+      ]
     },
     {
       "id": "wave1ne-1",
@@ -316,7 +359,10 @@
       "y": 4,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave1ne-"
+      ]
     },
     {
       "id": "wave1ne-2",
@@ -326,7 +372,10 @@
       "y": 2,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave1ne-"
+      ]
     },
     {
       "id": "wave1ne-3",
@@ -336,7 +385,10 @@
       "y": 2,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave1ne-"
+      ]
     },
     {
       "id": "wave3-1",
@@ -346,7 +398,10 @@
       "y": 20,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave3-"
+      ]
     },
     {
       "id": "wave3-2",
@@ -356,7 +411,10 @@
       "y": 20,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave3-"
+      ]
     },
     {
       "id": "wave3-3",
@@ -366,7 +424,10 @@
       "y": 20,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave3-"
+      ]
     },
     {
       "id": "wave3-4",
@@ -376,7 +437,10 @@
       "y": 21,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave3-"
+      ]
     },
     {
       "id": "wave3-5",
@@ -386,7 +450,10 @@
       "y": 18,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave3-"
+      ]
     },
     {
       "id": "wave3-6",
@@ -396,7 +463,10 @@
       "y": 19,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave3-"
+      ]
     },
     {
       "id": "wave3-7",
@@ -406,7 +476,10 @@
       "y": 21,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave3-"
+      ]
     },
     {
       "id": "wave3-8",
@@ -416,7 +489,10 @@
       "y": 22,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave3-"
+      ]
     },
     {
       "id": "wave4-1",
@@ -426,7 +502,10 @@
       "y": 1,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave4-"
+      ]
     },
     {
       "id": "wave4-2",
@@ -436,7 +515,10 @@
       "y": 0,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave4-"
+      ]
     },
     {
       "id": "wave4-3",
@@ -446,7 +528,10 @@
       "y": 1,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave4-"
+      ]
     },
     {
       "id": "wave4-4",
@@ -456,7 +541,10 @@
       "y": 1,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave4-"
+      ]
     },
     {
       "id": "wave4-5",
@@ -466,7 +554,10 @@
       "y": 2,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave4-"
+      ]
     },
     {
       "id": "wave4-6",
@@ -476,7 +567,10 @@
       "y": 0,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave4-"
+      ]
     },
     {
       "id": "wave4-7",
@@ -486,7 +580,10 @@
       "y": 0,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave4-"
+      ]
     },
     {
       "id": "wave4-8",
@@ -496,7 +593,10 @@
       "y": 0,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave4-"
+      ]
     },
     {
       "id": "wave5-1",
@@ -506,7 +606,10 @@
       "y": 21,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave5-"
+      ]
     },
     {
       "id": "wave5-2",
@@ -516,7 +619,10 @@
       "y": 22,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave5-"
+      ]
     },
     {
       "id": "wave5-3",
@@ -526,7 +632,10 @@
       "y": 21,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave5-"
+      ]
     },
     {
       "id": "wave5-4",
@@ -536,7 +645,10 @@
       "y": 22,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave5-"
+      ]
     },
     {
       "id": "wave5-5",
@@ -546,7 +658,10 @@
       "y": 22,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave5-"
+      ]
     },
     {
       "id": "wave5-6",
@@ -556,7 +671,10 @@
       "y": 23,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave5-"
+      ]
     },
     {
       "id": "wave5-7",
@@ -566,7 +684,10 @@
       "y": 21,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave5-"
+      ]
     },
     {
       "id": "wave5-8",
@@ -576,7 +697,10 @@
       "y": 23,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave5-"
+      ]
     },
     {
       "id": "wave6-1",
@@ -586,7 +710,10 @@
       "y": 4,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave6-"
+      ]
     },
     {
       "id": "wave6-2",
@@ -596,7 +723,10 @@
       "y": 4,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave6-"
+      ]
     },
     {
       "id": "wave6-3",
@@ -606,7 +736,10 @@
       "y": 5,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave6-"
+      ]
     },
     {
       "id": "wave6-4",
@@ -616,7 +749,10 @@
       "y": 2,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave6-"
+      ]
     },
     {
       "id": "wave6-5",
@@ -626,7 +762,10 @@
       "y": 3,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave6-"
+      ]
     },
     {
       "id": "wave6-6",
@@ -636,7 +775,10 @@
       "y": 4,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave6-"
+      ]
     },
     {
       "id": "wave6-7",
@@ -646,7 +788,10 @@
       "y": 3,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave6-"
+      ]
     },
     {
       "id": "wave6-8",
@@ -656,7 +801,10 @@
       "y": 5,
       "level": 28,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave6-"
+      ]
     },
     {
       "id": "wave7-1",
@@ -667,7 +815,10 @@
       "level": 28,
       "facing": 3,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave7-"
+      ]
     },
     {
       "id": "wave7-2",
@@ -678,7 +829,10 @@
       "level": 28,
       "facing": 3,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave7-"
+      ]
     },
     {
       "id": "wave7-3",
@@ -689,7 +843,10 @@
       "level": 28,
       "facing": 3,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave7-"
+      ]
     },
     {
       "id": "wave7-4",
@@ -700,7 +857,10 @@
       "level": 28,
       "facing": 3,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave7-"
+      ]
     },
     {
       "id": "wave7-5",
@@ -711,7 +871,10 @@
       "level": 28,
       "facing": 3,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave7-"
+      ]
     },
     {
       "id": "wave7-6",
@@ -722,7 +885,10 @@
       "level": 28,
       "facing": 3,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave7-"
+      ]
     },
     {
       "id": "wave7-7",
@@ -733,7 +899,10 @@
       "level": 28,
       "facing": 3,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave7-"
+      ]
     },
     {
       "id": "wave7-8",
@@ -744,7 +913,10 @@
       "level": 28,
       "facing": 3,
       "levelOffset": 1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave7-"
+      ]
     }
   ],
   "script": [
@@ -753,12 +925,14 @@
       "do": [
         [
           "narrate",
-          "且说武松被张都监诬作盗贼，改配恩州。孟州另派两个差人押送，施恩送行时叮嘱他提防途中暗算。宋江等人分作几路远远照应，却被差人借口官差不许闲人紧跟拦在后头，张团练手下几个军汉又一路缀着，专挡跟来的人。"
-        , "#1"],
+          "且说武松被张都监诬作盗贼，改配恩州。孟州另派两个差人押送，施恩送行时叮嘱他提防途中暗算。宋江等人分作几路远远照应，却被差人借口官差不许闲人紧跟拦在后头，张团练手下几个军汉又一路缀着，专挡跟来的人。",
+          "#1"
+        ],
         [
           "narrate",
-          "出城八九里，路边早有两个提朴刀的汉子等候，搭伴同行，常与差人挤眉弄眼。将到飞云浦，那两人先抢过桥去了。武松看在眼里，到得桥上，便停了脚步。"
-        , "#2"],
+          "出城八九里，路边早有两个提朴刀的汉子等候，搭伴同行，常与差人挤眉弄眼。将到飞云浦，那两人先抢过桥去了。武松看在眼里，到得桥上，便停了脚步。",
+          "#2"
+        ],
         [
           "focus",
           "wusong"
@@ -776,46 +950,55 @@
         [
           "say",
           "wusong",
-          "这里地名唤做甚么去处？"
-        , "#3"],
+          "这里地名唤做甚么去处？",
+          "#3"
+        ],
         [
           "say",
           "escort-a",
-          "你又不眼瞎，须见桥边牌额上写道‘飞云浦’！"
-        , "#4"],
+          "你又不眼瞎，须见桥边牌额上写道‘飞云浦’！",
+          "#4"
+        ],
         [
           "say",
           "wusong",
-          "我要净手则个。"
-        , "#5"],
+          "我要净手则个。",
+          "#5"
+        ],
         [
           "narrate",
-          "两个差人不答，互相使个眼色，一个堵在前头，一个横身拦住归路，手都按在了刀柄上。"
-        , "#6"],
+          "两个差人不答，互相使个眼色，一个堵在前头，一个横身拦住归路，手都按在了刀柄上。",
+          "#6"
+        ],
         [
           "say",
           "wusong",
-          "你两个舍了大路，专拣这僻静去处；那两个提朴刀的先过桥去，后头又有人跟着，却是做甚么勾当？"
-        , "#7"],
+          "你两个舍了大路，专拣这僻静去处；那两个提朴刀的先过桥去，后头又有人跟着，却是做甚么勾当？",
+          "#7"
+        ],
         [
           "say",
           "escort-a",
-          "事到如今，也不怕你知道！张都监府里早有分付，张团练又替蒋门神出了银子，要我们在路上结果你。"
-        , "#8"],
+          "事到如今，也不怕你知道！张都监府里早有分付，张团练又替蒋门神出了银子，要我们在路上结果你。",
+          "#8"
+        ],
         [
           "say",
           "escort-b",
-          "那两个是蒋门神的徒弟，在桥那头封着路；后面是张团练的人，断住来路。杀了你，只报失脚落水，谁还来追问！"
-        , "#9"],
+          "那两个是蒋门神的徒弟，在桥那头封着路；后面是张团练的人，断住来路。杀了你，只报失脚落水，谁还来追问！",
+          "#9"
+        ],
         [
           "say",
           "wusong",
-          "原来张都监假意抬举我，却和蒋门神做一路来害我性命！"
-        , "#10"],
+          "原来张都监假意抬举我，却和蒋门神做一路来害我性命！",
+          "#10"
+        ],
         [
           "narrate",
-          "两个差人见话已说破，一前一后拔刀逼上，要趁他戴枷一齐下手。"
-        , "#11"],
+          "两个差人见话已说破，一前一后拔刀逼上，要趁他戴枷一齐下手。",
+          "#11"
+        ],
         [
           "act",
           "escort-a",
@@ -836,8 +1019,9 @@
         ],
         [
           "narrate",
-          "武松叫声“下去！”飞起一脚，踢得那差人踉跄倒退，险些翻下桥去。几乎同时，四下小路上一齐有人大喝，直奔浦边而来。"
-        , "#12"],
+          "武松叫声“下去！”飞起一脚，踢得那差人踉跄倒退，险些翻下桥去。几乎同时，四下小路上一齐有人大喝，直奔浦边而来。",
+          "#12"
+        ],
         [
           "appear",
           "hero"
@@ -849,13 +1033,15 @@
         [
           "say",
           "hero",
-          "住手！口口声声公差不许人跟，原来是要把武二哥骗到这里下毒手！"
-        , "#13"],
+          "住手！口口声声公差不许人跟，原来是要把武二哥骗到这里下毒手！",
+          "#13"
+        ],
         [
           "say",
           "songjiang",
-          "武二郎愿依法服刑，我等才不拦押解；如今你们受人买嘱谋害性命，宋江怎能袖手！"
-        , "#14"],
+          "武二郎愿依法服刑，我等才不拦押解；如今你们受人买嘱谋害性命，宋江怎能袖手！",
+          "#14"
+        ],
         [
           "appear",
           "daizong"
@@ -867,13 +1053,15 @@
         [
           "say",
           "daizong",
-          "我见你们舍了大路越走越偏，便带铁牛从北边小路抄过来。方才那番杀人灭口的话，听得明明白白！"
-        , "#15"],
+          "我见你们舍了大路越走越偏，便带铁牛从北边小路抄过来。方才那番杀人灭口的话，听得明明白白！",
+          "#15"
+        ],
         [
           "say",
           "likui",
-          "拿了贼人的银子，还敢装作官差害好汉！吃俺一斧！"
-        , "#16"],
+          "拿了贼人的银子，还敢装作官差害好汉！吃俺一斧！",
+          "#16"
+        ],
         [
           "appear",
           "huarong"
@@ -881,13 +1069,15 @@
         [
           "say",
           "huarong",
-          "二郎留心身后！南边我已占住了，谁敢上桥，先吃我一箭。"
-        , "#17"],
+          "二郎留心身后！南边我已占住了，谁敢上桥，先吃我一箭。",
+          "#17"
+        ],
         [
           "say",
           "wusong",
-          "多谢诸位赶来！这木枷困不住武松，待我挣开，再问他们一问！"
-        , "#18"],
+          "多谢诸位赶来！这木枷困不住武松，待我挣开，再问他们一问！",
+          "#18"
+        ],
         [
           "borrowEquip",
           "wusong",
@@ -904,8 +1094,9 @@
         ],
         [
           "objective",
-          "击败所有敌人（含增援）；第2至第6回合每回合有一波增援。武松倒下或超过15回合失败。"
-        , "#19"],
+          "击败所有敌人（含增援）；第2至第6回合每回合有一波增援。武松倒下或超过15回合失败。",
+          "#19"
+        ],
         [
           "turnLimit",
           15
@@ -923,8 +1114,9 @@
         ],
         [
           "narrate",
-          "武松把枷只一扭，折做两半个，扯开封皮，将来撇在水里。"
-        , "#20"],
+          "武松把枷只一扭，折做两半个，扯开封皮，将来撇在水里。",
+          "#20"
+        ],
         [
           "cleanse",
           "wusong"
@@ -935,8 +1127,9 @@
         ],
         [
           "narrate",
-          "桥东前路上，蒋门神那两个徒弟见事不谐，提着朴刀，引一伙打手抢回桥头来！"
-        , "#21"],
+          "桥东前路上，蒋门神那两个徒弟见事不谐，提着朴刀，引一伙打手抢回桥头来！",
+          "#21"
+        ],
         [
           "appear",
           "disciple-a"
@@ -947,71 +1140,28 @@
         ],
         [
           "appear",
-          "wave2-1"
-        ],
-        [
-          "appear",
-          "wave2-2"
-        ],
-        [
-          "appear",
-          "wave2-3"
-        ],
-        [
-          "appear",
-          "wave2-4"
+          "@wave2-"
         ],
         [
           "narrate",
-          "与此同时，东南芦苇荡、北面小路、南边码头和东北岸上，各有三个张团练的人手听得动静，一齐围拢过来！"
-        , "#22"],
-        [
-          "appear",
-          "wave1se-1"
+          "与此同时，东南芦苇荡、北面小路、南边码头和东北岸上，各有三个张团练的人手听得动静，一齐围拢过来！",
+          "#22"
         ],
         [
           "appear",
-          "wave1se-2"
+          "@wave1se-"
         ],
         [
           "appear",
-          "wave1se-3"
+          "@wave1n-"
         ],
         [
           "appear",
-          "wave1n-1"
+          "@wave1s-"
         ],
         [
           "appear",
-          "wave1n-2"
-        ],
-        [
-          "appear",
-          "wave1n-3"
-        ],
-        [
-          "appear",
-          "wave1s-1"
-        ],
-        [
-          "appear",
-          "wave1s-2"
-        ],
-        [
-          "appear",
-          "wave1s-3"
-        ],
-        [
-          "appear",
-          "wave1ne-1"
-        ],
-        [
-          "appear",
-          "wave1ne-2"
-        ],
-        [
-          "appear",
-          "wave1ne-3"
+          "@wave1ne-"
         ],
         [
           "focus",
@@ -1019,8 +1169,9 @@
         ],
         [
           "narrate",
-          "西边浦口，一只船撑近岸来，船上几条好汉跳上岸。"
-        , "#23"],
+          "西边浦口，一只船撑近岸来，船上几条好汉跳上岸。",
+          "#23"
+        ],
         [
           "appear",
           "shijin"
@@ -1040,18 +1191,21 @@
         [
           "say",
           "shijin",
-          "宋三哥，武二哥！我回山禀过晁天王，请来林教头、杜迁、宋万相助。打听得押送的往这条路来，便雇船沿河赶来了！"
-        , "#24"],
+          "宋三哥，武二哥！我回山禀过晁天王，请来林教头、杜迁、宋万相助。打听得押送的往这条路来，便雇船沿河赶来了！",
+          "#24"
+        ],
         [
           "say",
           "linchong",
-          "我也受过这般押解暗害，野猪林险些送了性命，岂容他们再伤好汉！"
-        , "#25"],
+          "我也受过这般押解暗害，野猪林险些送了性命，岂容他们再伤好汉！",
+          "#25"
+        ],
         [
           "say",
           "songjiang",
-          "来得正好！众位先护住二郎，莫教贼人前后夹攻。"
-        , "#26"]
+          "来得正好！众位先护住二郎，莫教贼人前后夹攻。",
+          "#26"
+        ]
       ]
     },
     {
@@ -1059,35 +1213,42 @@
       "do": [
         [
           "narrate",
-          "武松赶上一个徒弟，只一拳打翻，夺过朴刀来揪住喝问。那人只得招道：“小人两个是蒋门神徒弟。今被师父和张团练定计，使小人两个来相帮防送公人，一处来害好汉。”"
-        , "#27"],
+          "武松赶上一个徒弟，只一拳打翻，夺过朴刀来揪住喝问。那人只得招道：“小人两个是蒋门神徒弟。今被师父和张团练定计，使小人两个来相帮防送公人，一处来害好汉。”",
+          "#27"
+        ],
         [
           "say",
           "wusong",
-          "你师父蒋门神今在何处？"
-        , "#28"],
+          "你师父蒋门神今在何处？",
+          "#28"
+        ],
         [
           "narrate",
-          "“小人临来时，和张团练都在张都监家里后堂鸳鸯楼上吃酒，专等小人回报。”"
-        , "#29"],
+          "“小人临来时，和张团练都在张都监家里后堂鸳鸯楼上吃酒，专等小人回报。”",
+          "#29"
+        ],
         [
           "say",
           "wusong",
-          "不杀得张都监、张团练、蒋门神，如何出得这口恨气！"
-        , "#30"],
+          "不杀得张都监、张团练、蒋门神，如何出得这口恨气！",
+          "#30"
+        ],
         [
           "say",
           "songjiang",
-          "本想依律求个公道，不想他们竟要沿路害命。二郎既要回去，我等一同护你走这一遭。"
-        , "#31"],
+          "本想依律求个公道，不想他们竟要沿路害命。二郎既要回去，我等一同护你走这一遭。",
+          "#31"
+        ],
         [
           "narrate",
-          "武松提了朴刀，同众人连夜折回孟州城下；林冲、杜迁、宋万自此一同接应。"
-        , "#32"],
+          "武松提了朴刀，同众人连夜折回孟州城下；林冲、杜迁、宋万自此一同接应。",
+          "#32"
+        ],
         [
           "victory",
-          "脱险飞云浦，回城辨主谋。"
-        , "#33"]
+          "脱险飞云浦，回城辨主谋。",
+          "#33"
+        ]
       ],
       "if": "all-waves-arrived"
     },
@@ -1098,8 +1259,9 @@
       "do": [
         [
           "defeat",
-          "武松倒下，众人未能脱险。"
-        , "#34"]
+          "武松倒下，众人未能脱险。",
+          "#34"
+        ]
       ]
     },
     {
@@ -1113,39 +1275,12 @@
         ],
         [
           "narrate",
-          "东岸南边芦苇荡里一声呼哨，又钻出一伙张团练的军汉！"
-        , "#35"],
-        [
-          "appear",
-          "wave3-1"
+          "东岸南边芦苇荡里一声呼哨，又钻出一伙张团练的军汉！",
+          "#35"
         ],
         [
           "appear",
-          "wave3-2"
-        ],
-        [
-          "appear",
-          "wave3-3"
-        ],
-        [
-          "appear",
-          "wave3-4"
-        ],
-        [
-          "appear",
-          "wave3-5"
-        ],
-        [
-          "appear",
-          "wave3-6"
-        ],
-        [
-          "appear",
-          "wave3-7"
-        ],
-        [
-          "appear",
-          "wave3-8"
+          "@wave3-"
         ]
       ]
     },
@@ -1160,39 +1295,12 @@
         ],
         [
           "narrate",
-          "北面小路上尘头大起，蒋门神又差一伙徒弟赶来！"
-        , "#36"],
-        [
-          "appear",
-          "wave4-1"
+          "北面小路上尘头大起，蒋门神又差一伙徒弟赶来！",
+          "#36"
         ],
         [
           "appear",
-          "wave4-2"
-        ],
-        [
-          "appear",
-          "wave4-3"
-        ],
-        [
-          "appear",
-          "wave4-4"
-        ],
-        [
-          "appear",
-          "wave4-5"
-        ],
-        [
-          "appear",
-          "wave4-6"
-        ],
-        [
-          "appear",
-          "wave4-7"
-        ],
-        [
-          "appear",
-          "wave4-8"
+          "@wave4-"
         ]
       ]
     },
@@ -1207,39 +1315,12 @@
         ],
         [
           "narrate",
-          "南边码头背后转出一伙人，要截住众人的退路！"
-        , "#37"],
-        [
-          "appear",
-          "wave5-1"
+          "南边码头背后转出一伙人，要截住众人的退路！",
+          "#37"
         ],
         [
           "appear",
-          "wave5-2"
-        ],
-        [
-          "appear",
-          "wave5-3"
-        ],
-        [
-          "appear",
-          "wave5-4"
-        ],
-        [
-          "appear",
-          "wave5-5"
-        ],
-        [
-          "appear",
-          "wave5-6"
-        ],
-        [
-          "appear",
-          "wave5-7"
-        ],
-        [
-          "appear",
-          "wave5-8"
+          "@wave5-"
         ]
       ]
     },
@@ -1254,71 +1335,16 @@
         ],
         [
           "narrate",
-          "东北岸上又来一伙，西边来路上也杀出一队，看来是张团练手里最后的人手。"
-        , "#38"],
-        [
-          "appear",
-          "wave6-1"
+          "东北岸上又来一伙，西边来路上也杀出一队，看来是张团练手里最后的人手。",
+          "#38"
         ],
         [
           "appear",
-          "wave6-2"
+          "@wave6-"
         ],
         [
           "appear",
-          "wave6-3"
-        ],
-        [
-          "appear",
-          "wave6-4"
-        ],
-        [
-          "appear",
-          "wave6-5"
-        ],
-        [
-          "appear",
-          "wave6-6"
-        ],
-        [
-          "appear",
-          "wave6-7"
-        ],
-        [
-          "appear",
-          "wave6-8"
-        ],
-        [
-          "appear",
-          "wave7-1"
-        ],
-        [
-          "appear",
-          "wave7-2"
-        ],
-        [
-          "appear",
-          "wave7-3"
-        ],
-        [
-          "appear",
-          "wave7-4"
-        ],
-        [
-          "appear",
-          "wave7-5"
-        ],
-        [
-          "appear",
-          "wave7-6"
-        ],
-        [
-          "appear",
-          "wave7-7"
-        ],
-        [
-          "appear",
-          "wave7-8"
+          "@wave7-"
         ],
         [
           "flag",
@@ -1326,8 +1352,9 @@
         ],
         [
           "narrate",
-          "四面八方的追兵都已现身，击败所有敌人便可脱险！"
-        , "#39"]
+          "四面八方的追兵都已现身，击败所有敌人便可脱险！",
+          "#39"
+        ]
       ]
     }
   ]

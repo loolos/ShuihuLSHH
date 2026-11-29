@@ -185,7 +185,10 @@
    "ai": 0,
    "name": "钩镰枪手",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "gl"
+   ]
   },
   {
    "id": "gl1",
@@ -198,7 +201,10 @@
    "ai": 0,
    "name": "挠钩手",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "gl"
+   ]
   },
   {
    "id": "gl2",
@@ -211,7 +217,10 @@
    "ai": 0,
    "name": "钩镰枪手",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "gl"
+   ]
   },
   {
    "id": "muhong",
@@ -250,7 +259,10 @@
    "ai": 0,
    "name": "挠钩手",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "gl"
+   ]
   },
   {
    "id": "gl4",
@@ -263,7 +275,10 @@
    "ai": 0,
    "name": "钩镰枪手",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "gl"
+   ]
   },
   {
    "id": "jiezhen",
@@ -302,7 +317,10 @@
    "ai": 0,
    "name": "挠钩手",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "gl"
+   ]
   },
   {
    "id": "gl6",
@@ -315,7 +333,10 @@
    "ai": 0,
    "name": "钩镰枪手",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "gl"
+   ]
   },
   {
    "id": "wangying",
@@ -354,7 +375,10 @@
    "ai": 0,
    "name": "挠钩手",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "gl"
+   ]
   },
   {
    "id": "gl8",
@@ -367,7 +391,10 @@
    "ai": 0,
    "name": "钩镰枪手",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "gl"
+   ]
   },
   {
    "id": "gl9",
@@ -380,7 +407,10 @@
    "ai": 0,
    "name": "挠钩手",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "gl"
+   ]
   },
   {
    "id": "huyanzhuo",
@@ -490,7 +520,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 1,
-   "name": "官兵"
+   "name": "官兵",
+   "tags": [
+    "w"
+   ]
   },
   {
    "id": "w1",
@@ -502,7 +535,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 1,
-   "name": "官兵"
+   "name": "官兵",
+   "tags": [
+    "w"
+   ]
   },
   {
    "id": "w2",
@@ -514,7 +550,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 1,
-   "name": "都头"
+   "name": "都头",
+   "tags": [
+    "w"
+   ]
   },
   {
    "id": "w3",
@@ -526,7 +565,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 1,
-   "name": "官兵"
+   "name": "官兵",
+   "tags": [
+    "w"
+   ]
   },
   {
    "id": "w4",
@@ -538,7 +580,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 1,
-   "name": "弓手"
+   "name": "弓手",
+   "tags": [
+    "w"
+   ]
   },
   {
    "id": "w5",
@@ -550,7 +595,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 1,
-   "name": "弓手"
+   "name": "弓手",
+   "tags": [
+    "w"
+   ]
   },
   {
    "id": "w6",
@@ -562,7 +610,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 1,
-   "name": "马军"
+   "name": "马军",
+   "tags": [
+    "w"
+   ]
   },
   {
    "id": "w7",
@@ -574,7 +625,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 1,
-   "name": "马军"
+   "name": "马军",
+   "tags": [
+    "w"
+   ]
   },
   {
    "id": "w8",
@@ -586,7 +640,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 1,
-   "name": "官兵"
+   "name": "官兵",
+   "tags": [
+    "w"
+   ]
   },
   {
    "id": "w9",
@@ -598,7 +655,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 1,
-   "name": "官兵"
+   "name": "官兵",
+   "tags": [
+    "w"
+   ]
   },
   {
    "id": "w10",
@@ -610,7 +670,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 1,
-   "name": "都头"
+   "name": "都头",
+   "tags": [
+    "w"
+   ]
   },
   {
    "id": "w11",
@@ -622,7 +685,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 1,
-   "name": "官兵"
+   "name": "官兵",
+   "tags": [
+    "w"
+   ]
   },
   {
    "id": "w12",
@@ -634,7 +700,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 1,
-   "name": "弓手"
+   "name": "弓手",
+   "tags": [
+    "w"
+   ]
   },
   {
    "id": "w13",
@@ -646,7 +715,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 1,
-   "name": "弓手"
+   "name": "弓手",
+   "tags": [
+    "w"
+   ]
   },
   {
    "id": "w14",
@@ -658,7 +730,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 1,
-   "name": "马军"
+   "name": "马军",
+   "tags": [
+    "w"
+   ]
   },
   {
    "id": "w15",
@@ -670,7 +745,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 1,
-   "name": "马军"
+   "name": "马军",
+   "tags": [
+    "w"
+   ]
   },
   {
    "id": "z0",
@@ -682,7 +760,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 2,
-   "name": "官兵"
+   "name": "官兵",
+   "tags": [
+    "z"
+   ]
   },
   {
    "id": "z1",
@@ -694,7 +775,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 2,
-   "name": "都头"
+   "name": "都头",
+   "tags": [
+    "z"
+   ]
   },
   {
    "id": "z2",
@@ -706,7 +790,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 2,
-   "name": "官兵"
+   "name": "官兵",
+   "tags": [
+    "z"
+   ]
   },
   {
    "id": "z3",
@@ -718,7 +805,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 2,
-   "name": "官兵"
+   "name": "官兵",
+   "tags": [
+    "z"
+   ]
   },
   {
    "id": "z4",
@@ -730,7 +820,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 2,
-   "name": "都头"
+   "name": "都头",
+   "tags": [
+    "z"
+   ]
   },
   {
    "id": "z5",
@@ -742,7 +835,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 2,
-   "name": "官兵"
+   "name": "官兵",
+   "tags": [
+    "z"
+   ]
   },
   {
    "id": "z6",
@@ -754,7 +850,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 2,
-   "name": "弓手"
+   "name": "弓手",
+   "tags": [
+    "z"
+   ]
   },
   {
    "id": "z7",
@@ -766,7 +865,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 2,
-   "name": "弓手"
+   "name": "弓手",
+   "tags": [
+    "z"
+   ]
   },
   {
    "id": "z8",
@@ -778,7 +880,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 2,
-   "name": "官兵"
+   "name": "官兵",
+   "tags": [
+    "z"
+   ]
   },
   {
    "id": "z9",
@@ -790,7 +895,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 2,
-   "name": "马军"
+   "name": "马军",
+   "tags": [
+    "z"
+   ]
   },
   {
    "id": "z10",
@@ -802,7 +910,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 2,
-   "name": "弓手"
+   "name": "弓手",
+   "tags": [
+    "z"
+   ]
   },
   {
    "id": "z11",
@@ -814,7 +925,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 2,
-   "name": "弓手"
+   "name": "弓手",
+   "tags": [
+    "z"
+   ]
   },
   {
    "id": "z12",
@@ -826,7 +940,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 2,
-   "name": "官兵"
+   "name": "官兵",
+   "tags": [
+    "z"
+   ]
   },
   {
    "id": "z13",
@@ -838,7 +955,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 2,
-   "name": "马军"
+   "name": "马军",
+   "tags": [
+    "z"
+   ]
   },
   {
    "id": "z14",
@@ -850,7 +970,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 2,
-   "name": "弓手"
+   "name": "弓手",
+   "tags": [
+    "z"
+   ]
   },
   {
    "id": "z15",
@@ -862,7 +985,10 @@
    "facing": 2,
    "ai": 8,
    "levelOffset": 2,
-   "name": "弓手"
+   "name": "弓手",
+   "tags": [
+    "z"
+   ]
   },
   {
    "id": "x0",
@@ -875,7 +1001,10 @@
    "ai": 0,
    "levelOffset": 2,
    "hidden": true,
-   "name": "马军"
+   "name": "马军",
+   "tags": [
+    "x"
+   ]
   },
   {
    "id": "x1",
@@ -888,7 +1017,10 @@
    "ai": 0,
    "levelOffset": 2,
    "hidden": true,
-   "name": "马军"
+   "name": "马军",
+   "tags": [
+    "x"
+   ]
   },
   {
    "id": "x2",
@@ -901,7 +1033,10 @@
    "ai": 0,
    "levelOffset": 2,
    "hidden": true,
-   "name": "官兵"
+   "name": "官兵",
+   "tags": [
+    "x"
+   ]
   },
   {
    "id": "x3",
@@ -914,7 +1049,10 @@
    "ai": 0,
    "levelOffset": 2,
    "hidden": true,
-   "name": "官兵"
+   "name": "官兵",
+   "tags": [
+    "x"
+   ]
   },
   {
    "id": "x4",
@@ -927,7 +1065,10 @@
    "ai": 0,
    "levelOffset": 2,
    "hidden": true,
-   "name": "都头"
+   "name": "都头",
+   "tags": [
+    "x"
+   ]
   },
   {
    "id": "x5",
@@ -940,7 +1081,10 @@
    "ai": 0,
    "levelOffset": 2,
    "hidden": true,
-   "name": "官兵"
+   "name": "官兵",
+   "tags": [
+    "x"
+   ]
   },
   {
    "id": "x6",
@@ -953,7 +1097,10 @@
    "ai": 0,
    "levelOffset": 2,
    "hidden": true,
-   "name": "官兵"
+   "name": "官兵",
+   "tags": [
+    "x"
+   ]
   },
   {
    "id": "x7",
@@ -966,7 +1113,10 @@
    "ai": 0,
    "levelOffset": 2,
    "hidden": true,
-   "name": "官兵"
+   "name": "官兵",
+   "tags": [
+    "x"
+   ]
   },
   {
    "id": "x8",
@@ -979,7 +1129,10 @@
    "ai": 0,
    "levelOffset": 2,
    "hidden": true,
-   "name": "弓手"
+   "name": "弓手",
+   "tags": [
+    "x"
+   ]
   },
   {
    "id": "x9",
@@ -992,7 +1145,10 @@
    "ai": 0,
    "levelOffset": 2,
    "hidden": true,
-   "name": "弓手"
+   "name": "弓手",
+   "tags": [
+    "x"
+   ]
   },
   {
    "id": "y0",
@@ -1005,7 +1161,10 @@
    "ai": 0,
    "levelOffset": 2,
    "hidden": true,
-   "name": "马军"
+   "name": "马军",
+   "tags": [
+    "y"
+   ]
   },
   {
    "id": "y1",
@@ -1018,7 +1177,10 @@
    "ai": 0,
    "levelOffset": 2,
    "hidden": true,
-   "name": "马军"
+   "name": "马军",
+   "tags": [
+    "y"
+   ]
   },
   {
    "id": "y2",
@@ -1031,7 +1193,10 @@
    "ai": 0,
    "levelOffset": 2,
    "hidden": true,
-   "name": "官兵"
+   "name": "官兵",
+   "tags": [
+    "y"
+   ]
   },
   {
    "id": "y3",
@@ -1044,7 +1209,10 @@
    "ai": 0,
    "levelOffset": 2,
    "hidden": true,
-   "name": "官兵"
+   "name": "官兵",
+   "tags": [
+    "y"
+   ]
   },
   {
    "id": "y4",
@@ -1057,7 +1225,10 @@
    "ai": 0,
    "levelOffset": 2,
    "hidden": true,
-   "name": "都头"
+   "name": "都头",
+   "tags": [
+    "y"
+   ]
   },
   {
    "id": "y5",
@@ -1070,7 +1241,10 @@
    "ai": 0,
    "levelOffset": 2,
    "hidden": true,
-   "name": "官兵"
+   "name": "官兵",
+   "tags": [
+    "y"
+   ]
   },
   {
    "id": "y6",
@@ -1083,7 +1257,10 @@
    "ai": 0,
    "levelOffset": 2,
    "hidden": true,
-   "name": "官兵"
+   "name": "官兵",
+   "tags": [
+    "y"
+   ]
   },
   {
    "id": "y7",
@@ -1096,7 +1273,10 @@
    "ai": 0,
    "levelOffset": 2,
    "hidden": true,
-   "name": "官兵"
+   "name": "官兵",
+   "tags": [
+    "y"
+   ]
   },
   {
    "id": "y8",
@@ -1109,7 +1289,10 @@
    "ai": 0,
    "levelOffset": 2,
    "hidden": true,
-   "name": "弓手"
+   "name": "弓手",
+   "tags": [
+    "y"
+   ]
   },
   {
    "id": "y9",
@@ -1122,7 +1305,10 @@
    "ai": 0,
    "levelOffset": 2,
    "hidden": true,
-   "name": "弓手"
+   "name": "弓手",
+   "tags": [
+    "y"
+   ]
   },
   {
    "id": "ma0",
@@ -1135,7 +1321,10 @@
    "ai": 8,
    "enemyRank": "troop",
    "levelOffset": 2,
-   "name": "连环马"
+   "name": "连环马",
+   "tags": [
+    "ma"
+   ]
   },
   {
    "id": "ma1",
@@ -1148,7 +1337,10 @@
    "ai": 8,
    "enemyRank": "troop",
    "levelOffset": 2,
-   "name": "连环马"
+   "name": "连环马",
+   "tags": [
+    "ma"
+   ]
   },
   {
    "id": "ma2",
@@ -1161,7 +1353,10 @@
    "ai": 8,
    "enemyRank": "troop",
    "levelOffset": 2,
-   "name": "连环马"
+   "name": "连环马",
+   "tags": [
+    "ma"
+   ]
   },
   {
    "id": "ma3",
@@ -1174,7 +1369,10 @@
    "ai": 8,
    "enemyRank": "troop",
    "levelOffset": 2,
-   "name": "连环马"
+   "name": "连环马",
+   "tags": [
+    "ma"
+   ]
   },
   {
    "id": "ma4",
@@ -1187,7 +1385,10 @@
    "ai": 8,
    "enemyRank": "troop",
    "levelOffset": 2,
-   "name": "连环马"
+   "name": "连环马",
+   "tags": [
+    "ma"
+   ]
   },
   {
    "id": "ma5",
@@ -1200,7 +1401,10 @@
    "ai": 8,
    "enemyRank": "troop",
    "levelOffset": 2,
-   "name": "连环马"
+   "name": "连环马",
+   "tags": [
+    "ma"
+   ]
   },
   {
    "id": "ma6",
@@ -1213,7 +1417,10 @@
    "ai": 8,
    "enemyRank": "troop",
    "levelOffset": 2,
-   "name": "连环马"
+   "name": "连环马",
+   "tags": [
+    "ma"
+   ]
   },
   {
    "id": "ma7",
@@ -1226,7 +1433,10 @@
    "ai": 8,
    "enemyRank": "troop",
    "levelOffset": 2,
-   "name": "连环马"
+   "name": "连环马",
+   "tags": [
+    "ma"
+   ]
   },
   {
    "id": "ma8",
@@ -1239,7 +1449,10 @@
    "ai": 8,
    "enemyRank": "troop",
    "levelOffset": 2,
-   "name": "连环马"
+   "name": "连环马",
+   "tags": [
+    "ma"
+   ]
   },
   {
    "id": "ma9",
@@ -1252,7 +1465,10 @@
    "ai": 8,
    "enemyRank": "troop",
    "levelOffset": 2,
-   "name": "连环马"
+   "name": "连环马",
+   "tags": [
+    "ma"
+   ]
   },
   {
    "id": "ma10",
@@ -1265,7 +1481,10 @@
    "ai": 8,
    "enemyRank": "troop",
    "levelOffset": 2,
-   "name": "连环马"
+   "name": "连环马",
+   "tags": [
+    "ma"
+   ]
   },
   {
    "id": "ma11",
@@ -1278,7 +1497,10 @@
    "ai": 8,
    "enemyRank": "troop",
    "levelOffset": 2,
-   "name": "连环马"
+   "name": "连环马",
+   "tags": [
+    "ma"
+   ]
   },
   {
    "id": "mb0",
@@ -1291,7 +1513,10 @@
    "ai": 8,
    "enemyRank": "troop",
    "levelOffset": 2,
-   "name": "连环马"
+   "name": "连环马",
+   "tags": [
+    "mb"
+   ]
   },
   {
    "id": "mb1",
@@ -1304,7 +1529,10 @@
    "ai": 8,
    "enemyRank": "troop",
    "levelOffset": 2,
-   "name": "连环马"
+   "name": "连环马",
+   "tags": [
+    "mb"
+   ]
   },
   {
    "id": "mb2",
@@ -1317,7 +1545,10 @@
    "ai": 8,
    "enemyRank": "troop",
    "levelOffset": 2,
-   "name": "连环马"
+   "name": "连环马",
+   "tags": [
+    "mb"
+   ]
   },
   {
    "id": "mb3",
@@ -1330,7 +1561,10 @@
    "ai": 8,
    "enemyRank": "troop",
    "levelOffset": 2,
-   "name": "连环马"
+   "name": "连环马",
+   "tags": [
+    "mb"
+   ]
   },
   {
    "id": "mb4",
@@ -1343,7 +1577,10 @@
    "ai": 8,
    "enemyRank": "troop",
    "levelOffset": 2,
-   "name": "连环马"
+   "name": "连环马",
+   "tags": [
+    "mb"
+   ]
   },
   {
    "id": "mb5",
@@ -1356,7 +1593,10 @@
    "ai": 8,
    "enemyRank": "troop",
    "levelOffset": 2,
-   "name": "连环马"
+   "name": "连环马",
+   "tags": [
+    "mb"
+   ]
   },
   {
    "id": "mb6",
@@ -1369,7 +1609,10 @@
    "ai": 8,
    "enemyRank": "troop",
    "levelOffset": 2,
-   "name": "连环马"
+   "name": "连环马",
+   "tags": [
+    "mb"
+   ]
   },
   {
    "id": "mb7",
@@ -1382,7 +1625,10 @@
    "ai": 8,
    "enemyRank": "troop",
    "levelOffset": 2,
-   "name": "连环马"
+   "name": "连环马",
+   "tags": [
+    "mb"
+   ]
   },
   {
    "id": "mb8",
@@ -1395,7 +1641,10 @@
    "ai": 8,
    "enemyRank": "troop",
    "levelOffset": 2,
-   "name": "连环马"
+   "name": "连环马",
+   "tags": [
+    "mb"
+   ]
   },
   {
    "id": "mb9",
@@ -1408,7 +1657,10 @@
    "ai": 8,
    "enemyRank": "troop",
    "levelOffset": 2,
-   "name": "连环马"
+   "name": "连环马",
+   "tags": [
+    "mb"
+   ]
   },
   {
    "id": "mb10",
@@ -1421,7 +1673,10 @@
    "ai": 8,
    "enemyRank": "troop",
    "levelOffset": 2,
-   "name": "连环马"
+   "name": "连环马",
+   "tags": [
+    "mb"
+   ]
   },
   {
    "id": "mb11",
@@ -1434,7 +1689,10 @@
    "ai": 8,
    "enemyRank": "troop",
    "levelOffset": 2,
-   "name": "连环马"
+   "name": "连环马",
+   "tags": [
+    "mb"
+   ]
   }
  ],
  "script": [
@@ -1515,62 +1773,7 @@
     ],
     [
      "setAi",
-     "ma0",
-     0
-    ],
-    [
-     "setAi",
-     "ma1",
-     0
-    ],
-    [
-     "setAi",
-     "ma2",
-     0
-    ],
-    [
-     "setAi",
-     "ma3",
-     0
-    ],
-    [
-     "setAi",
-     "ma4",
-     0
-    ],
-    [
-     "setAi",
-     "ma5",
-     0
-    ],
-    [
-     "setAi",
-     "ma6",
-     0
-    ],
-    [
-     "setAi",
-     "ma7",
-     0
-    ],
-    [
-     "setAi",
-     "ma8",
-     0
-    ],
-    [
-     "setAi",
-     "ma9",
-     0
-    ],
-    [
-     "setAi",
-     "ma10",
-     0
-    ],
-    [
-     "setAi",
-     "ma11",
+     "@ma",
      0
     ],
     [
@@ -1593,7 +1796,10 @@
   },
   {
    "on": {
-    "turn": 1,
+    "turn": [
+     1,
+     2
+    ],
     "enemyPhase": true
    },
    "if": "mbgo",
@@ -1628,170 +1834,15 @@
     ],
     [
      "setAi",
-     "mb0",
-     0
-    ],
-    [
-     "setAi",
-     "mb1",
-     0
-    ],
-    [
-     "setAi",
-     "mb2",
-     0
-    ],
-    [
-     "setAi",
-     "mb3",
-     0
-    ],
-    [
-     "setAi",
-     "mb4",
-     0
-    ],
-    [
-     "setAi",
-     "mb5",
-     0
-    ],
-    [
-     "setAi",
-     "mb6",
-     0
-    ],
-    [
-     "setAi",
-     "mb7",
-     0
-    ],
-    [
-     "setAi",
-     "mb8",
-     0
-    ],
-    [
-     "setAi",
-     "mb9",
-     0
-    ],
-    [
-     "setAi",
-     "mb10",
-     0
-    ],
-    [
-     "setAi",
-     "mb11",
+     "@mb",
      0
     ],
     [
      "flag",
      "mbdone"
     ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 2,
-    "enemyPhase": true
-   },
-   "if": "mbgo",
-   "unless": "mbdone",
-   "do": [
-    [
-     "say",
-     "huyanzhuo",
-     "（大怒）前队折了一半！后队连环马，一齐上！"
-    ],
-    [
-     "charge",
-     [
-      "mb0",
-      "mb1",
-      "mb2",
-      "mb3",
-      "mb4",
-      "mb5",
-      "mb6",
-      "mb7",
-      "mb8",
-      "mb9",
-      "mb10",
-      "mb11"
-     ],
-     {
-      "dir": 2,
-      "dist": 13,
-      "hurt": 0.6
-     }
-    ],
-    [
-     "setAi",
-     "mb0",
-     0
-    ],
-    [
-     "setAi",
-     "mb1",
-     0
-    ],
-    [
-     "setAi",
-     "mb2",
-     0
-    ],
-    [
-     "setAi",
-     "mb3",
-     0
-    ],
-    [
-     "setAi",
-     "mb4",
-     0
-    ],
-    [
-     "setAi",
-     "mb5",
-     0
-    ],
-    [
-     "setAi",
-     "mb6",
-     0
-    ],
-    [
-     "setAi",
-     "mb7",
-     0
-    ],
-    [
-     "setAi",
-     "mb8",
-     0
-    ],
-    [
-     "setAi",
-     "mb9",
-     0
-    ],
-    [
-     "setAi",
-     "mb10",
-     0
-    ],
-    [
-     "setAi",
-     "mb11",
-     0
-    ],
-    [
-     "flag",
-     "mbdone"
-    ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
@@ -1829,62 +1880,7 @@
     ],
     [
      "setAi",
-     "mb0",
-     0
-    ],
-    [
-     "setAi",
-     "mb1",
-     0
-    ],
-    [
-     "setAi",
-     "mb2",
-     0
-    ],
-    [
-     "setAi",
-     "mb3",
-     0
-    ],
-    [
-     "setAi",
-     "mb4",
-     0
-    ],
-    [
-     "setAi",
-     "mb5",
-     0
-    ],
-    [
-     "setAi",
-     "mb6",
-     0
-    ],
-    [
-     "setAi",
-     "mb7",
-     0
-    ],
-    [
-     "setAi",
-     "mb8",
-     0
-    ],
-    [
-     "setAi",
-     "mb9",
-     0
-    ],
-    [
-     "setAi",
-     "mb10",
-     0
-    ],
-    [
-     "setAi",
-     "mb11",
+     "@mb",
      0
     ],
     [
@@ -1901,82 +1897,7 @@
    "do": [
     [
      "setAi",
-     "w0",
-     0
-    ],
-    [
-     "setAi",
-     "w1",
-     0
-    ],
-    [
-     "setAi",
-     "w2",
-     0
-    ],
-    [
-     "setAi",
-     "w3",
-     0
-    ],
-    [
-     "setAi",
-     "w4",
-     0
-    ],
-    [
-     "setAi",
-     "w5",
-     0
-    ],
-    [
-     "setAi",
-     "w6",
-     0
-    ],
-    [
-     "setAi",
-     "w7",
-     0
-    ],
-    [
-     "setAi",
-     "w8",
-     0
-    ],
-    [
-     "setAi",
-     "w9",
-     0
-    ],
-    [
-     "setAi",
-     "w10",
-     0
-    ],
-    [
-     "setAi",
-     "w11",
-     0
-    ],
-    [
-     "setAi",
-     "w12",
-     0
-    ],
-    [
-     "setAi",
-     "w13",
-     0
-    ],
-    [
-     "setAi",
-     "w14",
-     0
-    ],
-    [
-     "setAi",
-     "w15",
+     "@w",
      0
     ]
    ]
@@ -2020,43 +1941,7 @@
     ],
     [
      "appear",
-     "gl0"
-    ],
-    [
-     "appear",
-     "gl1"
-    ],
-    [
-     "appear",
-     "gl2"
-    ],
-    [
-     "appear",
-     "gl3"
-    ],
-    [
-     "appear",
-     "gl4"
-    ],
-    [
-     "appear",
-     "gl5"
-    ],
-    [
-     "appear",
-     "gl6"
-    ],
-    [
-     "appear",
-     "gl7"
-    ],
-    [
-     "appear",
-     "gl8"
-    ],
-    [
-     "appear",
-     "gl9"
+     "@gl"
     ],
     [
      "say",
@@ -2092,82 +1977,7 @@
     ],
     [
      "setAi",
-     "z0",
-     0
-    ],
-    [
-     "setAi",
-     "z1",
-     0
-    ],
-    [
-     "setAi",
-     "z2",
-     0
-    ],
-    [
-     "setAi",
-     "z3",
-     0
-    ],
-    [
-     "setAi",
-     "z4",
-     0
-    ],
-    [
-     "setAi",
-     "z5",
-     0
-    ],
-    [
-     "setAi",
-     "z6",
-     0
-    ],
-    [
-     "setAi",
-     "z7",
-     0
-    ],
-    [
-     "setAi",
-     "z8",
-     0
-    ],
-    [
-     "setAi",
-     "z9",
-     0
-    ],
-    [
-     "setAi",
-     "z10",
-     0
-    ],
-    [
-     "setAi",
-     "z11",
-     0
-    ],
-    [
-     "setAi",
-     "z12",
-     0
-    ],
-    [
-     "setAi",
-     "z13",
-     0
-    ],
-    [
-     "setAi",
-     "z14",
-     0
-    ],
-    [
-     "setAi",
-     "z15",
+     "@z",
      0
     ]
    ]
@@ -2184,43 +1994,7 @@
     ],
     [
      "appear",
-     "y0"
-    ],
-    [
-     "appear",
-     "y1"
-    ],
-    [
-     "appear",
-     "y2"
-    ],
-    [
-     "appear",
-     "y3"
-    ],
-    [
-     "appear",
-     "y4"
-    ],
-    [
-     "appear",
-     "y5"
-    ],
-    [
-     "appear",
-     "y6"
-    ],
-    [
-     "appear",
-     "y7"
-    ],
-    [
-     "appear",
-     "y8"
-    ],
-    [
-     "appear",
-     "y9"
+     "@y"
     ]
    ]
   },
@@ -2236,43 +2010,7 @@
     ],
     [
      "appear",
-     "x0"
-    ],
-    [
-     "appear",
-     "x1"
-    ],
-    [
-     "appear",
-     "x2"
-    ],
-    [
-     "appear",
-     "x3"
-    ],
-    [
-     "appear",
-     "x4"
-    ],
-    [
-     "appear",
-     "x5"
-    ],
-    [
-     "appear",
-     "x6"
-    ],
-    [
-     "appear",
-     "x7"
-    ],
-    [
-     "appear",
-     "x8"
-    ],
-    [
-     "appear",
-     "x9"
+     "@x"
     ]
    ]
   },

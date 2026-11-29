@@ -144,7 +144,10 @@
       "facing": 2,
       "name": "喽啰",
       "levelOffset": -3,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "ll-"
+      ]
     },
     {
       "id": "ll-2",
@@ -157,7 +160,10 @@
       "facing": 2,
       "name": "喽啰",
       "levelOffset": -3,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "ll-"
+      ]
     },
     {
       "id": "ll-3",
@@ -170,7 +176,10 @@
       "facing": 2,
       "name": "喽啰",
       "levelOffset": -3,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "ll-"
+      ]
     },
     {
       "id": "wuyong",
@@ -192,7 +201,10 @@
       "facing": 0,
       "name": "强人",
       "levelOffset": -4,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "fb-"
+      ]
     },
     {
       "id": "fb-2",
@@ -204,7 +216,10 @@
       "facing": 2,
       "name": "强人",
       "levelOffset": -4,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "fb-"
+      ]
     },
     {
       "id": "fb-3",
@@ -216,7 +231,10 @@
       "facing": 0,
       "name": "强人",
       "levelOffset": -4,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "fb-"
+      ]
     },
     {
       "id": "fb-4",
@@ -228,7 +246,10 @@
       "facing": 0,
       "name": "强人",
       "levelOffset": -4,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "fb-"
+      ]
     },
     {
       "id": "fb-5",
@@ -240,7 +261,10 @@
       "facing": 2,
       "name": "强人",
       "levelOffset": -4,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "fb-"
+      ]
     },
     {
       "id": "fb-6",
@@ -252,7 +276,10 @@
       "facing": 0,
       "name": "强人",
       "levelOffset": -4,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "fb-"
+      ]
     },
     {
       "id": "gb-1",
@@ -264,7 +291,10 @@
       "facing": 0,
       "name": "马军",
       "levelOffset": -1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gb-"
+      ]
     },
     {
       "id": "gb-2",
@@ -276,7 +306,10 @@
       "facing": 0,
       "name": "马军",
       "levelOffset": -1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gb-"
+      ]
     },
     {
       "id": "gb-3",
@@ -288,7 +321,10 @@
       "facing": 0,
       "name": "土兵",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gb-"
+      ]
     },
     {
       "id": "gb-4",
@@ -300,7 +336,10 @@
       "facing": 0,
       "name": "土兵",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gb-"
+      ]
     },
     {
       "id": "gb-5",
@@ -312,7 +351,10 @@
       "facing": 0,
       "name": "土兵",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gb-"
+      ]
     },
     {
       "id": "gb-6",
@@ -324,7 +366,10 @@
       "facing": 0,
       "name": "弓手",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gb-"
+      ]
     },
     {
       "id": "gb-7",
@@ -336,7 +381,10 @@
       "facing": 0,
       "name": "做公的",
       "levelOffset": -1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gb-"
+      ]
     },
     {
       "id": "gb-8",
@@ -348,7 +396,10 @@
       "facing": 0,
       "name": "土兵",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gb-"
+      ]
     },
     {
       "id": "gc-1",
@@ -360,7 +411,10 @@
       "facing": 0,
       "name": "马军",
       "levelOffset": -1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gc-"
+      ]
     },
     {
       "id": "gc-2",
@@ -372,7 +426,10 @@
       "facing": 0,
       "name": "土兵",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gc-"
+      ]
     },
     {
       "id": "gc-3",
@@ -383,7 +440,10 @@
       "level": 30,
       "facing": 0,
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gc-"
+      ]
     },
     {
       "id": "gc-4",
@@ -395,7 +455,10 @@
       "facing": 0,
       "name": "做公的",
       "levelOffset": -1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gc-"
+      ]
     },
     {
       "id": "gc-5",
@@ -407,7 +470,10 @@
       "facing": 0,
       "name": "马军",
       "levelOffset": -1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gc-"
+      ]
     },
     {
       "id": "gc-6",
@@ -419,7 +485,10 @@
       "facing": 0,
       "name": "土兵",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gc-"
+      ]
     },
     {
       "id": "gc-7",
@@ -431,7 +500,10 @@
       "facing": 0,
       "name": "马军",
       "levelOffset": -1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gc-"
+      ]
     },
     {
       "id": "gc-8",
@@ -443,7 +515,10 @@
       "facing": 0,
       "name": "弓手",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gc-"
+      ]
     },
     {
       "id": "ge-1",
@@ -455,7 +530,10 @@
       "facing": 0,
       "name": "土兵",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "ge-"
+      ]
     },
     {
       "id": "ge-2",
@@ -467,7 +545,10 @@
       "facing": 0,
       "name": "土兵",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "ge-"
+      ]
     },
     {
       "id": "ge-3",
@@ -479,7 +560,10 @@
       "facing": 0,
       "name": "土兵",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "ge-"
+      ]
     },
     {
       "id": "ge-4",
@@ -491,7 +575,10 @@
       "facing": 0,
       "name": "做公的",
       "levelOffset": -1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "ge-"
+      ]
     },
     {
       "id": "ge-5",
@@ -503,7 +590,10 @@
       "facing": 0,
       "name": "弓手",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "ge-"
+      ]
     },
     {
       "id": "ge-6",
@@ -515,7 +605,10 @@
       "facing": 0,
       "name": "弓手",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "ge-"
+      ]
     },
     {
       "id": "ge-7",
@@ -527,7 +620,10 @@
       "facing": 0,
       "name": "马军",
       "levelOffset": -1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "ge-"
+      ]
     },
     {
       "id": "ge-8",
@@ -538,7 +634,10 @@
       "level": 30,
       "facing": 0,
       "levelOffset": -1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "ge-"
+      ]
     },
     {
       "id": "gd-1",
@@ -550,7 +649,10 @@
       "facing": 2,
       "name": "弓手",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gd-"
+      ]
     },
     {
       "id": "gd-2",
@@ -562,7 +664,10 @@
       "facing": 2,
       "name": "土兵",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gd-"
+      ]
     },
     {
       "id": "gd-3",
@@ -574,7 +679,10 @@
       "facing": 2,
       "name": "马军",
       "levelOffset": -1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gd-"
+      ]
     },
     {
       "id": "gd-4",
@@ -586,7 +694,10 @@
       "facing": 2,
       "name": "做公的",
       "levelOffset": -1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gd-"
+      ]
     },
     {
       "id": "gd-5",
@@ -598,7 +709,10 @@
       "facing": 2,
       "name": "土兵",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gd-"
+      ]
     },
     {
       "id": "gd-6",
@@ -610,7 +724,10 @@
       "facing": 2,
       "name": "马军",
       "levelOffset": -1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gd-"
+      ]
     },
     {
       "id": "gd-7",
@@ -622,7 +739,10 @@
       "facing": 2,
       "name": "弓手",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gd-"
+      ]
     },
     {
       "id": "xunjian",
@@ -647,7 +767,10 @@
       "facing": 0,
       "name": "土兵",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gb-"
+      ]
     },
     {
       "id": "gb-10",
@@ -659,7 +782,10 @@
       "facing": 0,
       "name": "土兵",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gb-"
+      ]
     },
     {
       "id": "gb-11",
@@ -671,7 +797,10 @@
       "facing": 0,
       "name": "马军",
       "levelOffset": -1,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gb-"
+      ]
     },
     {
       "id": "gb-12",
@@ -683,7 +812,10 @@
       "facing": 0,
       "name": "弓手",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gb-"
+      ]
     },
     {
       "id": "gb-13",
@@ -695,7 +827,10 @@
       "facing": 0,
       "name": "土兵",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gb-"
+      ]
     },
     {
       "id": "gb-14",
@@ -707,7 +842,10 @@
       "facing": 0,
       "name": "土兵",
       "levelOffset": -2,
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "gb-"
+      ]
     }
   ],
   "script": [
@@ -742,27 +880,7 @@
         ],
         [
           "appear",
-          "fb-1"
-        ],
-        [
-          "appear",
-          "fb-2"
-        ],
-        [
-          "appear",
-          "fb-3"
-        ],
-        [
-          "appear",
-          "fb-4"
-        ],
-        [
-          "appear",
-          "fb-5"
-        ],
-        [
-          "appear",
-          "fb-6"
+          "@fb-"
         ],
         [
           "flag",
@@ -825,15 +943,7 @@
         ],
         [
           "appear",
-          "ll-1"
-        ],
-        [
-          "appear",
-          "ll-2"
-        ],
-        [
-          "appear",
-          "ll-3"
+          "@ll-"
         ],
         [
           "say",
@@ -861,59 +971,7 @@
         ],
         [
           "appear",
-          "gb-1"
-        ],
-        [
-          "appear",
-          "gb-2"
-        ],
-        [
-          "appear",
-          "gb-3"
-        ],
-        [
-          "appear",
-          "gb-4"
-        ],
-        [
-          "appear",
-          "gb-5"
-        ],
-        [
-          "appear",
-          "gb-6"
-        ],
-        [
-          "appear",
-          "gb-7"
-        ],
-        [
-          "appear",
-          "gb-8"
-        ],
-        [
-          "appear",
-          "gb-9"
-        ],
-        [
-          "appear",
-          "gb-10"
-        ],
-        [
-          "appear",
-          "gb-11"
-        ],
-        [
-          "appear",
-          "gb-12"
-        ],
-        [
-          "appear",
-          "gb-13"
-        ],
-        [
-          "appear",
-          "gb-14"
+          "@gb-"
         ],
         [
           "appear",
@@ -949,7 +1007,10 @@
     },
     {
       "on": {
-        "turn": 2
+        "turn": [
+          2,
+          22
+        ]
       },
       "if": "r2",
       "unless": "r3",
@@ -964,937 +1025,17 @@
         ],
         [
           "appear",
-          "gd-1"
-        ],
-        [
-          "appear",
-          "gd-2"
-        ],
-        [
-          "appear",
-          "gd-3"
-        ],
-        [
-          "appear",
-          "gd-4"
-        ],
-        [
-          "appear",
-          "gd-5"
-        ],
-        [
-          "appear",
-          "gd-6"
-        ],
-        [
-          "appear",
-          "gd-7"
+          "@gd-"
         ]
-      ]
+      ],
+      "repeat": true
     },
     {
       "on": {
-        "turn": 3
-      },
-      "if": "r2",
-      "unless": "r3",
-      "do": [
-        [
-          "flag",
-          "r3"
-        ],
-        [
-          "narrate",
-          "前面山口也有官军截住了去路，要捉那两个秀才！"
-        ],
-        [
-          "appear",
-          "gd-1"
-        ],
-        [
-          "appear",
-          "gd-2"
-        ],
-        [
-          "appear",
-          "gd-3"
-        ],
-        [
-          "appear",
-          "gd-4"
-        ],
-        [
-          "appear",
-          "gd-5"
-        ],
-        [
-          "appear",
-          "gd-6"
-        ],
-        [
-          "appear",
-          "gd-7"
+        "turn": [
+          2,
+          22
         ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 4
-      },
-      "if": "r2",
-      "unless": "r3",
-      "do": [
-        [
-          "flag",
-          "r3"
-        ],
-        [
-          "narrate",
-          "前面山口也有官军截住了去路，要捉那两个秀才！"
-        ],
-        [
-          "appear",
-          "gd-1"
-        ],
-        [
-          "appear",
-          "gd-2"
-        ],
-        [
-          "appear",
-          "gd-3"
-        ],
-        [
-          "appear",
-          "gd-4"
-        ],
-        [
-          "appear",
-          "gd-5"
-        ],
-        [
-          "appear",
-          "gd-6"
-        ],
-        [
-          "appear",
-          "gd-7"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 5
-      },
-      "if": "r2",
-      "unless": "r3",
-      "do": [
-        [
-          "flag",
-          "r3"
-        ],
-        [
-          "narrate",
-          "前面山口也有官军截住了去路，要捉那两个秀才！"
-        ],
-        [
-          "appear",
-          "gd-1"
-        ],
-        [
-          "appear",
-          "gd-2"
-        ],
-        [
-          "appear",
-          "gd-3"
-        ],
-        [
-          "appear",
-          "gd-4"
-        ],
-        [
-          "appear",
-          "gd-5"
-        ],
-        [
-          "appear",
-          "gd-6"
-        ],
-        [
-          "appear",
-          "gd-7"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 6
-      },
-      "if": "r2",
-      "unless": "r3",
-      "do": [
-        [
-          "flag",
-          "r3"
-        ],
-        [
-          "narrate",
-          "前面山口也有官军截住了去路，要捉那两个秀才！"
-        ],
-        [
-          "appear",
-          "gd-1"
-        ],
-        [
-          "appear",
-          "gd-2"
-        ],
-        [
-          "appear",
-          "gd-3"
-        ],
-        [
-          "appear",
-          "gd-4"
-        ],
-        [
-          "appear",
-          "gd-5"
-        ],
-        [
-          "appear",
-          "gd-6"
-        ],
-        [
-          "appear",
-          "gd-7"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 7
-      },
-      "if": "r2",
-      "unless": "r3",
-      "do": [
-        [
-          "flag",
-          "r3"
-        ],
-        [
-          "narrate",
-          "前面山口也有官军截住了去路，要捉那两个秀才！"
-        ],
-        [
-          "appear",
-          "gd-1"
-        ],
-        [
-          "appear",
-          "gd-2"
-        ],
-        [
-          "appear",
-          "gd-3"
-        ],
-        [
-          "appear",
-          "gd-4"
-        ],
-        [
-          "appear",
-          "gd-5"
-        ],
-        [
-          "appear",
-          "gd-6"
-        ],
-        [
-          "appear",
-          "gd-7"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 8
-      },
-      "if": "r2",
-      "unless": "r3",
-      "do": [
-        [
-          "flag",
-          "r3"
-        ],
-        [
-          "narrate",
-          "前面山口也有官军截住了去路，要捉那两个秀才！"
-        ],
-        [
-          "appear",
-          "gd-1"
-        ],
-        [
-          "appear",
-          "gd-2"
-        ],
-        [
-          "appear",
-          "gd-3"
-        ],
-        [
-          "appear",
-          "gd-4"
-        ],
-        [
-          "appear",
-          "gd-5"
-        ],
-        [
-          "appear",
-          "gd-6"
-        ],
-        [
-          "appear",
-          "gd-7"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 9
-      },
-      "if": "r2",
-      "unless": "r3",
-      "do": [
-        [
-          "flag",
-          "r3"
-        ],
-        [
-          "narrate",
-          "前面山口也有官军截住了去路，要捉那两个秀才！"
-        ],
-        [
-          "appear",
-          "gd-1"
-        ],
-        [
-          "appear",
-          "gd-2"
-        ],
-        [
-          "appear",
-          "gd-3"
-        ],
-        [
-          "appear",
-          "gd-4"
-        ],
-        [
-          "appear",
-          "gd-5"
-        ],
-        [
-          "appear",
-          "gd-6"
-        ],
-        [
-          "appear",
-          "gd-7"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 10
-      },
-      "if": "r2",
-      "unless": "r3",
-      "do": [
-        [
-          "flag",
-          "r3"
-        ],
-        [
-          "narrate",
-          "前面山口也有官军截住了去路，要捉那两个秀才！"
-        ],
-        [
-          "appear",
-          "gd-1"
-        ],
-        [
-          "appear",
-          "gd-2"
-        ],
-        [
-          "appear",
-          "gd-3"
-        ],
-        [
-          "appear",
-          "gd-4"
-        ],
-        [
-          "appear",
-          "gd-5"
-        ],
-        [
-          "appear",
-          "gd-6"
-        ],
-        [
-          "appear",
-          "gd-7"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 11
-      },
-      "if": "r2",
-      "unless": "r3",
-      "do": [
-        [
-          "flag",
-          "r3"
-        ],
-        [
-          "narrate",
-          "前面山口也有官军截住了去路，要捉那两个秀才！"
-        ],
-        [
-          "appear",
-          "gd-1"
-        ],
-        [
-          "appear",
-          "gd-2"
-        ],
-        [
-          "appear",
-          "gd-3"
-        ],
-        [
-          "appear",
-          "gd-4"
-        ],
-        [
-          "appear",
-          "gd-5"
-        ],
-        [
-          "appear",
-          "gd-6"
-        ],
-        [
-          "appear",
-          "gd-7"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 12
-      },
-      "if": "r2",
-      "unless": "r3",
-      "do": [
-        [
-          "flag",
-          "r3"
-        ],
-        [
-          "narrate",
-          "前面山口也有官军截住了去路，要捉那两个秀才！"
-        ],
-        [
-          "appear",
-          "gd-1"
-        ],
-        [
-          "appear",
-          "gd-2"
-        ],
-        [
-          "appear",
-          "gd-3"
-        ],
-        [
-          "appear",
-          "gd-4"
-        ],
-        [
-          "appear",
-          "gd-5"
-        ],
-        [
-          "appear",
-          "gd-6"
-        ],
-        [
-          "appear",
-          "gd-7"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 13
-      },
-      "if": "r2",
-      "unless": "r3",
-      "do": [
-        [
-          "flag",
-          "r3"
-        ],
-        [
-          "narrate",
-          "前面山口也有官军截住了去路，要捉那两个秀才！"
-        ],
-        [
-          "appear",
-          "gd-1"
-        ],
-        [
-          "appear",
-          "gd-2"
-        ],
-        [
-          "appear",
-          "gd-3"
-        ],
-        [
-          "appear",
-          "gd-4"
-        ],
-        [
-          "appear",
-          "gd-5"
-        ],
-        [
-          "appear",
-          "gd-6"
-        ],
-        [
-          "appear",
-          "gd-7"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 14
-      },
-      "if": "r2",
-      "unless": "r3",
-      "do": [
-        [
-          "flag",
-          "r3"
-        ],
-        [
-          "narrate",
-          "前面山口也有官军截住了去路，要捉那两个秀才！"
-        ],
-        [
-          "appear",
-          "gd-1"
-        ],
-        [
-          "appear",
-          "gd-2"
-        ],
-        [
-          "appear",
-          "gd-3"
-        ],
-        [
-          "appear",
-          "gd-4"
-        ],
-        [
-          "appear",
-          "gd-5"
-        ],
-        [
-          "appear",
-          "gd-6"
-        ],
-        [
-          "appear",
-          "gd-7"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 15
-      },
-      "if": "r2",
-      "unless": "r3",
-      "do": [
-        [
-          "flag",
-          "r3"
-        ],
-        [
-          "narrate",
-          "前面山口也有官军截住了去路，要捉那两个秀才！"
-        ],
-        [
-          "appear",
-          "gd-1"
-        ],
-        [
-          "appear",
-          "gd-2"
-        ],
-        [
-          "appear",
-          "gd-3"
-        ],
-        [
-          "appear",
-          "gd-4"
-        ],
-        [
-          "appear",
-          "gd-5"
-        ],
-        [
-          "appear",
-          "gd-6"
-        ],
-        [
-          "appear",
-          "gd-7"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 16
-      },
-      "if": "r2",
-      "unless": "r3",
-      "do": [
-        [
-          "flag",
-          "r3"
-        ],
-        [
-          "narrate",
-          "前面山口也有官军截住了去路，要捉那两个秀才！"
-        ],
-        [
-          "appear",
-          "gd-1"
-        ],
-        [
-          "appear",
-          "gd-2"
-        ],
-        [
-          "appear",
-          "gd-3"
-        ],
-        [
-          "appear",
-          "gd-4"
-        ],
-        [
-          "appear",
-          "gd-5"
-        ],
-        [
-          "appear",
-          "gd-6"
-        ],
-        [
-          "appear",
-          "gd-7"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 17
-      },
-      "if": "r2",
-      "unless": "r3",
-      "do": [
-        [
-          "flag",
-          "r3"
-        ],
-        [
-          "narrate",
-          "前面山口也有官军截住了去路，要捉那两个秀才！"
-        ],
-        [
-          "appear",
-          "gd-1"
-        ],
-        [
-          "appear",
-          "gd-2"
-        ],
-        [
-          "appear",
-          "gd-3"
-        ],
-        [
-          "appear",
-          "gd-4"
-        ],
-        [
-          "appear",
-          "gd-5"
-        ],
-        [
-          "appear",
-          "gd-6"
-        ],
-        [
-          "appear",
-          "gd-7"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 18
-      },
-      "if": "r2",
-      "unless": "r3",
-      "do": [
-        [
-          "flag",
-          "r3"
-        ],
-        [
-          "narrate",
-          "前面山口也有官军截住了去路，要捉那两个秀才！"
-        ],
-        [
-          "appear",
-          "gd-1"
-        ],
-        [
-          "appear",
-          "gd-2"
-        ],
-        [
-          "appear",
-          "gd-3"
-        ],
-        [
-          "appear",
-          "gd-4"
-        ],
-        [
-          "appear",
-          "gd-5"
-        ],
-        [
-          "appear",
-          "gd-6"
-        ],
-        [
-          "appear",
-          "gd-7"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 19
-      },
-      "if": "r2",
-      "unless": "r3",
-      "do": [
-        [
-          "flag",
-          "r3"
-        ],
-        [
-          "narrate",
-          "前面山口也有官军截住了去路，要捉那两个秀才！"
-        ],
-        [
-          "appear",
-          "gd-1"
-        ],
-        [
-          "appear",
-          "gd-2"
-        ],
-        [
-          "appear",
-          "gd-3"
-        ],
-        [
-          "appear",
-          "gd-4"
-        ],
-        [
-          "appear",
-          "gd-5"
-        ],
-        [
-          "appear",
-          "gd-6"
-        ],
-        [
-          "appear",
-          "gd-7"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 20
-      },
-      "if": "r2",
-      "unless": "r3",
-      "do": [
-        [
-          "flag",
-          "r3"
-        ],
-        [
-          "narrate",
-          "前面山口也有官军截住了去路，要捉那两个秀才！"
-        ],
-        [
-          "appear",
-          "gd-1"
-        ],
-        [
-          "appear",
-          "gd-2"
-        ],
-        [
-          "appear",
-          "gd-3"
-        ],
-        [
-          "appear",
-          "gd-4"
-        ],
-        [
-          "appear",
-          "gd-5"
-        ],
-        [
-          "appear",
-          "gd-6"
-        ],
-        [
-          "appear",
-          "gd-7"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 21
-      },
-      "if": "r2",
-      "unless": "r3",
-      "do": [
-        [
-          "flag",
-          "r3"
-        ],
-        [
-          "narrate",
-          "前面山口也有官军截住了去路，要捉那两个秀才！"
-        ],
-        [
-          "appear",
-          "gd-1"
-        ],
-        [
-          "appear",
-          "gd-2"
-        ],
-        [
-          "appear",
-          "gd-3"
-        ],
-        [
-          "appear",
-          "gd-4"
-        ],
-        [
-          "appear",
-          "gd-5"
-        ],
-        [
-          "appear",
-          "gd-6"
-        ],
-        [
-          "appear",
-          "gd-7"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 22
-      },
-      "if": "r2",
-      "unless": "r3",
-      "do": [
-        [
-          "flag",
-          "r3"
-        ],
-        [
-          "narrate",
-          "前面山口也有官军截住了去路，要捉那两个秀才！"
-        ],
-        [
-          "appear",
-          "gd-1"
-        ],
-        [
-          "appear",
-          "gd-2"
-        ],
-        [
-          "appear",
-          "gd-3"
-        ],
-        [
-          "appear",
-          "gd-4"
-        ],
-        [
-          "appear",
-          "gd-5"
-        ],
-        [
-          "appear",
-          "gd-6"
-        ],
-        [
-          "appear",
-          "gd-7"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 2
       },
       "if": "r1",
       "unless": "r2",
@@ -1909,1693 +1050,21 @@
         ],
         [
           "appear",
-          "gc-1"
+          "@gc-"
         ],
         [
           "appear",
-          "gc-2"
-        ],
-        [
-          "appear",
-          "gc-3"
-        ],
-        [
-          "appear",
-          "gc-4"
-        ],
-        [
-          "appear",
-          "gc-5"
-        ],
-        [
-          "appear",
-          "gc-6"
-        ],
-        [
-          "appear",
-          "gc-7"
-        ],
-        [
-          "appear",
-          "gc-8"
-        ],
-        [
-          "appear",
-          "ge-1"
-        ],
-        [
-          "appear",
-          "ge-2"
-        ],
-        [
-          "appear",
-          "ge-3"
-        ],
-        [
-          "appear",
-          "ge-4"
-        ],
-        [
-          "appear",
-          "ge-5"
-        ],
-        [
-          "appear",
-          "ge-6"
-        ],
-        [
-          "appear",
-          "ge-7"
-        ],
-        [
-          "appear",
-          "ge-8"
+          "@ge-"
         ]
-      ]
+      ],
+      "repeat": true
     },
     {
       "on": {
-        "turn": 3
-      },
-      "if": "r1",
-      "unless": "r2",
-      "do": [
-        [
-          "flag",
-          "r2"
-        ],
-        [
-          "narrate",
-          "官道上又有一队官军赶到！"
-        ],
-        [
-          "appear",
-          "gc-1"
-        ],
-        [
-          "appear",
-          "gc-2"
-        ],
-        [
-          "appear",
-          "gc-3"
-        ],
-        [
-          "appear",
-          "gc-4"
-        ],
-        [
-          "appear",
-          "gc-5"
-        ],
-        [
-          "appear",
-          "gc-6"
-        ],
-        [
-          "appear",
-          "gc-7"
-        ],
-        [
-          "appear",
-          "gc-8"
-        ],
-        [
-          "appear",
-          "ge-1"
-        ],
-        [
-          "appear",
-          "ge-2"
-        ],
-        [
-          "appear",
-          "ge-3"
-        ],
-        [
-          "appear",
-          "ge-4"
-        ],
-        [
-          "appear",
-          "ge-5"
-        ],
-        [
-          "appear",
-          "ge-6"
-        ],
-        [
-          "appear",
-          "ge-7"
-        ],
-        [
-          "appear",
-          "ge-8"
+        "turn": [
+          2,
+          22
         ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 4
-      },
-      "if": "r1",
-      "unless": "r2",
-      "do": [
-        [
-          "flag",
-          "r2"
-        ],
-        [
-          "narrate",
-          "官道上又有一队官军赶到！"
-        ],
-        [
-          "appear",
-          "gc-1"
-        ],
-        [
-          "appear",
-          "gc-2"
-        ],
-        [
-          "appear",
-          "gc-3"
-        ],
-        [
-          "appear",
-          "gc-4"
-        ],
-        [
-          "appear",
-          "gc-5"
-        ],
-        [
-          "appear",
-          "gc-6"
-        ],
-        [
-          "appear",
-          "gc-7"
-        ],
-        [
-          "appear",
-          "gc-8"
-        ],
-        [
-          "appear",
-          "ge-1"
-        ],
-        [
-          "appear",
-          "ge-2"
-        ],
-        [
-          "appear",
-          "ge-3"
-        ],
-        [
-          "appear",
-          "ge-4"
-        ],
-        [
-          "appear",
-          "ge-5"
-        ],
-        [
-          "appear",
-          "ge-6"
-        ],
-        [
-          "appear",
-          "ge-7"
-        ],
-        [
-          "appear",
-          "ge-8"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 5
-      },
-      "if": "r1",
-      "unless": "r2",
-      "do": [
-        [
-          "flag",
-          "r2"
-        ],
-        [
-          "narrate",
-          "官道上又有一队官军赶到！"
-        ],
-        [
-          "appear",
-          "gc-1"
-        ],
-        [
-          "appear",
-          "gc-2"
-        ],
-        [
-          "appear",
-          "gc-3"
-        ],
-        [
-          "appear",
-          "gc-4"
-        ],
-        [
-          "appear",
-          "gc-5"
-        ],
-        [
-          "appear",
-          "gc-6"
-        ],
-        [
-          "appear",
-          "gc-7"
-        ],
-        [
-          "appear",
-          "gc-8"
-        ],
-        [
-          "appear",
-          "ge-1"
-        ],
-        [
-          "appear",
-          "ge-2"
-        ],
-        [
-          "appear",
-          "ge-3"
-        ],
-        [
-          "appear",
-          "ge-4"
-        ],
-        [
-          "appear",
-          "ge-5"
-        ],
-        [
-          "appear",
-          "ge-6"
-        ],
-        [
-          "appear",
-          "ge-7"
-        ],
-        [
-          "appear",
-          "ge-8"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 6
-      },
-      "if": "r1",
-      "unless": "r2",
-      "do": [
-        [
-          "flag",
-          "r2"
-        ],
-        [
-          "narrate",
-          "官道上又有一队官军赶到！"
-        ],
-        [
-          "appear",
-          "gc-1"
-        ],
-        [
-          "appear",
-          "gc-2"
-        ],
-        [
-          "appear",
-          "gc-3"
-        ],
-        [
-          "appear",
-          "gc-4"
-        ],
-        [
-          "appear",
-          "gc-5"
-        ],
-        [
-          "appear",
-          "gc-6"
-        ],
-        [
-          "appear",
-          "gc-7"
-        ],
-        [
-          "appear",
-          "gc-8"
-        ],
-        [
-          "appear",
-          "ge-1"
-        ],
-        [
-          "appear",
-          "ge-2"
-        ],
-        [
-          "appear",
-          "ge-3"
-        ],
-        [
-          "appear",
-          "ge-4"
-        ],
-        [
-          "appear",
-          "ge-5"
-        ],
-        [
-          "appear",
-          "ge-6"
-        ],
-        [
-          "appear",
-          "ge-7"
-        ],
-        [
-          "appear",
-          "ge-8"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 7
-      },
-      "if": "r1",
-      "unless": "r2",
-      "do": [
-        [
-          "flag",
-          "r2"
-        ],
-        [
-          "narrate",
-          "官道上又有一队官军赶到！"
-        ],
-        [
-          "appear",
-          "gc-1"
-        ],
-        [
-          "appear",
-          "gc-2"
-        ],
-        [
-          "appear",
-          "gc-3"
-        ],
-        [
-          "appear",
-          "gc-4"
-        ],
-        [
-          "appear",
-          "gc-5"
-        ],
-        [
-          "appear",
-          "gc-6"
-        ],
-        [
-          "appear",
-          "gc-7"
-        ],
-        [
-          "appear",
-          "gc-8"
-        ],
-        [
-          "appear",
-          "ge-1"
-        ],
-        [
-          "appear",
-          "ge-2"
-        ],
-        [
-          "appear",
-          "ge-3"
-        ],
-        [
-          "appear",
-          "ge-4"
-        ],
-        [
-          "appear",
-          "ge-5"
-        ],
-        [
-          "appear",
-          "ge-6"
-        ],
-        [
-          "appear",
-          "ge-7"
-        ],
-        [
-          "appear",
-          "ge-8"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 8
-      },
-      "if": "r1",
-      "unless": "r2",
-      "do": [
-        [
-          "flag",
-          "r2"
-        ],
-        [
-          "narrate",
-          "官道上又有一队官军赶到！"
-        ],
-        [
-          "appear",
-          "gc-1"
-        ],
-        [
-          "appear",
-          "gc-2"
-        ],
-        [
-          "appear",
-          "gc-3"
-        ],
-        [
-          "appear",
-          "gc-4"
-        ],
-        [
-          "appear",
-          "gc-5"
-        ],
-        [
-          "appear",
-          "gc-6"
-        ],
-        [
-          "appear",
-          "gc-7"
-        ],
-        [
-          "appear",
-          "gc-8"
-        ],
-        [
-          "appear",
-          "ge-1"
-        ],
-        [
-          "appear",
-          "ge-2"
-        ],
-        [
-          "appear",
-          "ge-3"
-        ],
-        [
-          "appear",
-          "ge-4"
-        ],
-        [
-          "appear",
-          "ge-5"
-        ],
-        [
-          "appear",
-          "ge-6"
-        ],
-        [
-          "appear",
-          "ge-7"
-        ],
-        [
-          "appear",
-          "ge-8"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 9
-      },
-      "if": "r1",
-      "unless": "r2",
-      "do": [
-        [
-          "flag",
-          "r2"
-        ],
-        [
-          "narrate",
-          "官道上又有一队官军赶到！"
-        ],
-        [
-          "appear",
-          "gc-1"
-        ],
-        [
-          "appear",
-          "gc-2"
-        ],
-        [
-          "appear",
-          "gc-3"
-        ],
-        [
-          "appear",
-          "gc-4"
-        ],
-        [
-          "appear",
-          "gc-5"
-        ],
-        [
-          "appear",
-          "gc-6"
-        ],
-        [
-          "appear",
-          "gc-7"
-        ],
-        [
-          "appear",
-          "gc-8"
-        ],
-        [
-          "appear",
-          "ge-1"
-        ],
-        [
-          "appear",
-          "ge-2"
-        ],
-        [
-          "appear",
-          "ge-3"
-        ],
-        [
-          "appear",
-          "ge-4"
-        ],
-        [
-          "appear",
-          "ge-5"
-        ],
-        [
-          "appear",
-          "ge-6"
-        ],
-        [
-          "appear",
-          "ge-7"
-        ],
-        [
-          "appear",
-          "ge-8"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 10
-      },
-      "if": "r1",
-      "unless": "r2",
-      "do": [
-        [
-          "flag",
-          "r2"
-        ],
-        [
-          "narrate",
-          "官道上又有一队官军赶到！"
-        ],
-        [
-          "appear",
-          "gc-1"
-        ],
-        [
-          "appear",
-          "gc-2"
-        ],
-        [
-          "appear",
-          "gc-3"
-        ],
-        [
-          "appear",
-          "gc-4"
-        ],
-        [
-          "appear",
-          "gc-5"
-        ],
-        [
-          "appear",
-          "gc-6"
-        ],
-        [
-          "appear",
-          "gc-7"
-        ],
-        [
-          "appear",
-          "gc-8"
-        ],
-        [
-          "appear",
-          "ge-1"
-        ],
-        [
-          "appear",
-          "ge-2"
-        ],
-        [
-          "appear",
-          "ge-3"
-        ],
-        [
-          "appear",
-          "ge-4"
-        ],
-        [
-          "appear",
-          "ge-5"
-        ],
-        [
-          "appear",
-          "ge-6"
-        ],
-        [
-          "appear",
-          "ge-7"
-        ],
-        [
-          "appear",
-          "ge-8"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 11
-      },
-      "if": "r1",
-      "unless": "r2",
-      "do": [
-        [
-          "flag",
-          "r2"
-        ],
-        [
-          "narrate",
-          "官道上又有一队官军赶到！"
-        ],
-        [
-          "appear",
-          "gc-1"
-        ],
-        [
-          "appear",
-          "gc-2"
-        ],
-        [
-          "appear",
-          "gc-3"
-        ],
-        [
-          "appear",
-          "gc-4"
-        ],
-        [
-          "appear",
-          "gc-5"
-        ],
-        [
-          "appear",
-          "gc-6"
-        ],
-        [
-          "appear",
-          "gc-7"
-        ],
-        [
-          "appear",
-          "gc-8"
-        ],
-        [
-          "appear",
-          "ge-1"
-        ],
-        [
-          "appear",
-          "ge-2"
-        ],
-        [
-          "appear",
-          "ge-3"
-        ],
-        [
-          "appear",
-          "ge-4"
-        ],
-        [
-          "appear",
-          "ge-5"
-        ],
-        [
-          "appear",
-          "ge-6"
-        ],
-        [
-          "appear",
-          "ge-7"
-        ],
-        [
-          "appear",
-          "ge-8"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 12
-      },
-      "if": "r1",
-      "unless": "r2",
-      "do": [
-        [
-          "flag",
-          "r2"
-        ],
-        [
-          "narrate",
-          "官道上又有一队官军赶到！"
-        ],
-        [
-          "appear",
-          "gc-1"
-        ],
-        [
-          "appear",
-          "gc-2"
-        ],
-        [
-          "appear",
-          "gc-3"
-        ],
-        [
-          "appear",
-          "gc-4"
-        ],
-        [
-          "appear",
-          "gc-5"
-        ],
-        [
-          "appear",
-          "gc-6"
-        ],
-        [
-          "appear",
-          "gc-7"
-        ],
-        [
-          "appear",
-          "gc-8"
-        ],
-        [
-          "appear",
-          "ge-1"
-        ],
-        [
-          "appear",
-          "ge-2"
-        ],
-        [
-          "appear",
-          "ge-3"
-        ],
-        [
-          "appear",
-          "ge-4"
-        ],
-        [
-          "appear",
-          "ge-5"
-        ],
-        [
-          "appear",
-          "ge-6"
-        ],
-        [
-          "appear",
-          "ge-7"
-        ],
-        [
-          "appear",
-          "ge-8"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 13
-      },
-      "if": "r1",
-      "unless": "r2",
-      "do": [
-        [
-          "flag",
-          "r2"
-        ],
-        [
-          "narrate",
-          "官道上又有一队官军赶到！"
-        ],
-        [
-          "appear",
-          "gc-1"
-        ],
-        [
-          "appear",
-          "gc-2"
-        ],
-        [
-          "appear",
-          "gc-3"
-        ],
-        [
-          "appear",
-          "gc-4"
-        ],
-        [
-          "appear",
-          "gc-5"
-        ],
-        [
-          "appear",
-          "gc-6"
-        ],
-        [
-          "appear",
-          "gc-7"
-        ],
-        [
-          "appear",
-          "gc-8"
-        ],
-        [
-          "appear",
-          "ge-1"
-        ],
-        [
-          "appear",
-          "ge-2"
-        ],
-        [
-          "appear",
-          "ge-3"
-        ],
-        [
-          "appear",
-          "ge-4"
-        ],
-        [
-          "appear",
-          "ge-5"
-        ],
-        [
-          "appear",
-          "ge-6"
-        ],
-        [
-          "appear",
-          "ge-7"
-        ],
-        [
-          "appear",
-          "ge-8"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 14
-      },
-      "if": "r1",
-      "unless": "r2",
-      "do": [
-        [
-          "flag",
-          "r2"
-        ],
-        [
-          "narrate",
-          "官道上又有一队官军赶到！"
-        ],
-        [
-          "appear",
-          "gc-1"
-        ],
-        [
-          "appear",
-          "gc-2"
-        ],
-        [
-          "appear",
-          "gc-3"
-        ],
-        [
-          "appear",
-          "gc-4"
-        ],
-        [
-          "appear",
-          "gc-5"
-        ],
-        [
-          "appear",
-          "gc-6"
-        ],
-        [
-          "appear",
-          "gc-7"
-        ],
-        [
-          "appear",
-          "gc-8"
-        ],
-        [
-          "appear",
-          "ge-1"
-        ],
-        [
-          "appear",
-          "ge-2"
-        ],
-        [
-          "appear",
-          "ge-3"
-        ],
-        [
-          "appear",
-          "ge-4"
-        ],
-        [
-          "appear",
-          "ge-5"
-        ],
-        [
-          "appear",
-          "ge-6"
-        ],
-        [
-          "appear",
-          "ge-7"
-        ],
-        [
-          "appear",
-          "ge-8"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 15
-      },
-      "if": "r1",
-      "unless": "r2",
-      "do": [
-        [
-          "flag",
-          "r2"
-        ],
-        [
-          "narrate",
-          "官道上又有一队官军赶到！"
-        ],
-        [
-          "appear",
-          "gc-1"
-        ],
-        [
-          "appear",
-          "gc-2"
-        ],
-        [
-          "appear",
-          "gc-3"
-        ],
-        [
-          "appear",
-          "gc-4"
-        ],
-        [
-          "appear",
-          "gc-5"
-        ],
-        [
-          "appear",
-          "gc-6"
-        ],
-        [
-          "appear",
-          "gc-7"
-        ],
-        [
-          "appear",
-          "gc-8"
-        ],
-        [
-          "appear",
-          "ge-1"
-        ],
-        [
-          "appear",
-          "ge-2"
-        ],
-        [
-          "appear",
-          "ge-3"
-        ],
-        [
-          "appear",
-          "ge-4"
-        ],
-        [
-          "appear",
-          "ge-5"
-        ],
-        [
-          "appear",
-          "ge-6"
-        ],
-        [
-          "appear",
-          "ge-7"
-        ],
-        [
-          "appear",
-          "ge-8"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 16
-      },
-      "if": "r1",
-      "unless": "r2",
-      "do": [
-        [
-          "flag",
-          "r2"
-        ],
-        [
-          "narrate",
-          "官道上又有一队官军赶到！"
-        ],
-        [
-          "appear",
-          "gc-1"
-        ],
-        [
-          "appear",
-          "gc-2"
-        ],
-        [
-          "appear",
-          "gc-3"
-        ],
-        [
-          "appear",
-          "gc-4"
-        ],
-        [
-          "appear",
-          "gc-5"
-        ],
-        [
-          "appear",
-          "gc-6"
-        ],
-        [
-          "appear",
-          "gc-7"
-        ],
-        [
-          "appear",
-          "gc-8"
-        ],
-        [
-          "appear",
-          "ge-1"
-        ],
-        [
-          "appear",
-          "ge-2"
-        ],
-        [
-          "appear",
-          "ge-3"
-        ],
-        [
-          "appear",
-          "ge-4"
-        ],
-        [
-          "appear",
-          "ge-5"
-        ],
-        [
-          "appear",
-          "ge-6"
-        ],
-        [
-          "appear",
-          "ge-7"
-        ],
-        [
-          "appear",
-          "ge-8"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 17
-      },
-      "if": "r1",
-      "unless": "r2",
-      "do": [
-        [
-          "flag",
-          "r2"
-        ],
-        [
-          "narrate",
-          "官道上又有一队官军赶到！"
-        ],
-        [
-          "appear",
-          "gc-1"
-        ],
-        [
-          "appear",
-          "gc-2"
-        ],
-        [
-          "appear",
-          "gc-3"
-        ],
-        [
-          "appear",
-          "gc-4"
-        ],
-        [
-          "appear",
-          "gc-5"
-        ],
-        [
-          "appear",
-          "gc-6"
-        ],
-        [
-          "appear",
-          "gc-7"
-        ],
-        [
-          "appear",
-          "gc-8"
-        ],
-        [
-          "appear",
-          "ge-1"
-        ],
-        [
-          "appear",
-          "ge-2"
-        ],
-        [
-          "appear",
-          "ge-3"
-        ],
-        [
-          "appear",
-          "ge-4"
-        ],
-        [
-          "appear",
-          "ge-5"
-        ],
-        [
-          "appear",
-          "ge-6"
-        ],
-        [
-          "appear",
-          "ge-7"
-        ],
-        [
-          "appear",
-          "ge-8"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 18
-      },
-      "if": "r1",
-      "unless": "r2",
-      "do": [
-        [
-          "flag",
-          "r2"
-        ],
-        [
-          "narrate",
-          "官道上又有一队官军赶到！"
-        ],
-        [
-          "appear",
-          "gc-1"
-        ],
-        [
-          "appear",
-          "gc-2"
-        ],
-        [
-          "appear",
-          "gc-3"
-        ],
-        [
-          "appear",
-          "gc-4"
-        ],
-        [
-          "appear",
-          "gc-5"
-        ],
-        [
-          "appear",
-          "gc-6"
-        ],
-        [
-          "appear",
-          "gc-7"
-        ],
-        [
-          "appear",
-          "gc-8"
-        ],
-        [
-          "appear",
-          "ge-1"
-        ],
-        [
-          "appear",
-          "ge-2"
-        ],
-        [
-          "appear",
-          "ge-3"
-        ],
-        [
-          "appear",
-          "ge-4"
-        ],
-        [
-          "appear",
-          "ge-5"
-        ],
-        [
-          "appear",
-          "ge-6"
-        ],
-        [
-          "appear",
-          "ge-7"
-        ],
-        [
-          "appear",
-          "ge-8"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 19
-      },
-      "if": "r1",
-      "unless": "r2",
-      "do": [
-        [
-          "flag",
-          "r2"
-        ],
-        [
-          "narrate",
-          "官道上又有一队官军赶到！"
-        ],
-        [
-          "appear",
-          "gc-1"
-        ],
-        [
-          "appear",
-          "gc-2"
-        ],
-        [
-          "appear",
-          "gc-3"
-        ],
-        [
-          "appear",
-          "gc-4"
-        ],
-        [
-          "appear",
-          "gc-5"
-        ],
-        [
-          "appear",
-          "gc-6"
-        ],
-        [
-          "appear",
-          "gc-7"
-        ],
-        [
-          "appear",
-          "gc-8"
-        ],
-        [
-          "appear",
-          "ge-1"
-        ],
-        [
-          "appear",
-          "ge-2"
-        ],
-        [
-          "appear",
-          "ge-3"
-        ],
-        [
-          "appear",
-          "ge-4"
-        ],
-        [
-          "appear",
-          "ge-5"
-        ],
-        [
-          "appear",
-          "ge-6"
-        ],
-        [
-          "appear",
-          "ge-7"
-        ],
-        [
-          "appear",
-          "ge-8"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 20
-      },
-      "if": "r1",
-      "unless": "r2",
-      "do": [
-        [
-          "flag",
-          "r2"
-        ],
-        [
-          "narrate",
-          "官道上又有一队官军赶到！"
-        ],
-        [
-          "appear",
-          "gc-1"
-        ],
-        [
-          "appear",
-          "gc-2"
-        ],
-        [
-          "appear",
-          "gc-3"
-        ],
-        [
-          "appear",
-          "gc-4"
-        ],
-        [
-          "appear",
-          "gc-5"
-        ],
-        [
-          "appear",
-          "gc-6"
-        ],
-        [
-          "appear",
-          "gc-7"
-        ],
-        [
-          "appear",
-          "gc-8"
-        ],
-        [
-          "appear",
-          "ge-1"
-        ],
-        [
-          "appear",
-          "ge-2"
-        ],
-        [
-          "appear",
-          "ge-3"
-        ],
-        [
-          "appear",
-          "ge-4"
-        ],
-        [
-          "appear",
-          "ge-5"
-        ],
-        [
-          "appear",
-          "ge-6"
-        ],
-        [
-          "appear",
-          "ge-7"
-        ],
-        [
-          "appear",
-          "ge-8"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 21
-      },
-      "if": "r1",
-      "unless": "r2",
-      "do": [
-        [
-          "flag",
-          "r2"
-        ],
-        [
-          "narrate",
-          "官道上又有一队官军赶到！"
-        ],
-        [
-          "appear",
-          "gc-1"
-        ],
-        [
-          "appear",
-          "gc-2"
-        ],
-        [
-          "appear",
-          "gc-3"
-        ],
-        [
-          "appear",
-          "gc-4"
-        ],
-        [
-          "appear",
-          "gc-5"
-        ],
-        [
-          "appear",
-          "gc-6"
-        ],
-        [
-          "appear",
-          "gc-7"
-        ],
-        [
-          "appear",
-          "gc-8"
-        ],
-        [
-          "appear",
-          "ge-1"
-        ],
-        [
-          "appear",
-          "ge-2"
-        ],
-        [
-          "appear",
-          "ge-3"
-        ],
-        [
-          "appear",
-          "ge-4"
-        ],
-        [
-          "appear",
-          "ge-5"
-        ],
-        [
-          "appear",
-          "ge-6"
-        ],
-        [
-          "appear",
-          "ge-7"
-        ],
-        [
-          "appear",
-          "ge-8"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 22
-      },
-      "if": "r1",
-      "unless": "r2",
-      "do": [
-        [
-          "flag",
-          "r2"
-        ],
-        [
-          "narrate",
-          "官道上又有一队官军赶到！"
-        ],
-        [
-          "appear",
-          "gc-1"
-        ],
-        [
-          "appear",
-          "gc-2"
-        ],
-        [
-          "appear",
-          "gc-3"
-        ],
-        [
-          "appear",
-          "gc-4"
-        ],
-        [
-          "appear",
-          "gc-5"
-        ],
-        [
-          "appear",
-          "gc-6"
-        ],
-        [
-          "appear",
-          "gc-7"
-        ],
-        [
-          "appear",
-          "gc-8"
-        ],
-        [
-          "appear",
-          "ge-1"
-        ],
-        [
-          "appear",
-          "ge-2"
-        ],
-        [
-          "appear",
-          "ge-3"
-        ],
-        [
-          "appear",
-          "ge-4"
-        ],
-        [
-          "appear",
-          "ge-5"
-        ],
-        [
-          "appear",
-          "ge-6"
-        ],
-        [
-          "appear",
-          "ge-7"
-        ],
-        [
-          "appear",
-          "ge-8"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 2
       },
       "if": "reveal",
       "unless": "r1",
@@ -3604,267 +1073,8 @@
           "flag",
           "r1"
         ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 3
-      },
-      "if": "reveal",
-      "unless": "r1",
-      "do": [
-        [
-          "flag",
-          "r1"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 4
-      },
-      "if": "reveal",
-      "unless": "r1",
-      "do": [
-        [
-          "flag",
-          "r1"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 5
-      },
-      "if": "reveal",
-      "unless": "r1",
-      "do": [
-        [
-          "flag",
-          "r1"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 6
-      },
-      "if": "reveal",
-      "unless": "r1",
-      "do": [
-        [
-          "flag",
-          "r1"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 7
-      },
-      "if": "reveal",
-      "unless": "r1",
-      "do": [
-        [
-          "flag",
-          "r1"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 8
-      },
-      "if": "reveal",
-      "unless": "r1",
-      "do": [
-        [
-          "flag",
-          "r1"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 9
-      },
-      "if": "reveal",
-      "unless": "r1",
-      "do": [
-        [
-          "flag",
-          "r1"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 10
-      },
-      "if": "reveal",
-      "unless": "r1",
-      "do": [
-        [
-          "flag",
-          "r1"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 11
-      },
-      "if": "reveal",
-      "unless": "r1",
-      "do": [
-        [
-          "flag",
-          "r1"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 12
-      },
-      "if": "reveal",
-      "unless": "r1",
-      "do": [
-        [
-          "flag",
-          "r1"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 13
-      },
-      "if": "reveal",
-      "unless": "r1",
-      "do": [
-        [
-          "flag",
-          "r1"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 14
-      },
-      "if": "reveal",
-      "unless": "r1",
-      "do": [
-        [
-          "flag",
-          "r1"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 15
-      },
-      "if": "reveal",
-      "unless": "r1",
-      "do": [
-        [
-          "flag",
-          "r1"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 16
-      },
-      "if": "reveal",
-      "unless": "r1",
-      "do": [
-        [
-          "flag",
-          "r1"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 17
-      },
-      "if": "reveal",
-      "unless": "r1",
-      "do": [
-        [
-          "flag",
-          "r1"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 18
-      },
-      "if": "reveal",
-      "unless": "r1",
-      "do": [
-        [
-          "flag",
-          "r1"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 19
-      },
-      "if": "reveal",
-      "unless": "r1",
-      "do": [
-        [
-          "flag",
-          "r1"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 20
-      },
-      "if": "reveal",
-      "unless": "r1",
-      "do": [
-        [
-          "flag",
-          "r1"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 21
-      },
-      "if": "reveal",
-      "unless": "r1",
-      "do": [
-        [
-          "flag",
-          "r1"
-        ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 22
-      },
-      "if": "reveal",
-      "unless": "r1",
-      "do": [
-        [
-          "flag",
-          "r1"
-        ]
-      ]
+      ],
+      "repeat": true
     },
     {
       "on": "allEnemiesDefeated",

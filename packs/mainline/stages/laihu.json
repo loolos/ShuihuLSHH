@@ -94,7 +94,10 @@
    "facing": 1,
    "ai": 8,
    "name": "公人",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "gr"
+   ]
   },
   {
    "id": "gr1",
@@ -106,7 +109,10 @@
    "facing": 1,
    "ai": 8,
    "name": "公人",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "gr"
+   ]
   },
   {
    "id": "gr2",
@@ -118,7 +124,10 @@
    "facing": 1,
    "ai": 8,
    "name": "公人",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "gr"
+   ]
   },
   {
    "id": "gr3",
@@ -130,7 +139,10 @@
    "facing": 1,
    "ai": 8,
    "name": "公人",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "gr"
+   ]
   },
   {
    "id": "gr4",
@@ -142,7 +154,10 @@
    "facing": 1,
    "ai": 8,
    "name": "公人",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "gr"
+   ]
   },
   {
    "id": "gr5",
@@ -154,7 +169,10 @@
    "facing": 1,
    "ai": 8,
    "name": "公人",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "gr"
+   ]
   },
   {
    "id": "wangzheng",
@@ -266,27 +284,7 @@
     ],
     [
      "appear",
-     "gr0"
-    ],
-    [
-     "appear",
-     "gr1"
-    ],
-    [
-     "appear",
-     "gr2"
-    ],
-    [
-     "appear",
-     "gr3"
-    ],
-    [
-     "appear",
-     "gr4"
-    ],
-    [
-     "appear",
-     "gr5"
+     "@gr"
     ],
     [
      "narrate",

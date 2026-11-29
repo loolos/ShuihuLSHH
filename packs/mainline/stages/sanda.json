@@ -2269,7 +2269,8 @@
   },
   {
    "id": "ar-front4",
-   "class": "gongshou", "name": "庄丁弓手头目",
+   "class": "gongshou",
+   "name": "庄丁弓手头目",
    "side": "enemy",
    "x": 29,
    "y": 20,
@@ -2444,7 +2445,8 @@
   },
   {
    "id": "w-front21",
-   "class": "gongshou", "name": "庄丁弓手头目",
+   "class": "gongshou",
+   "name": "庄丁弓手头目",
    "side": "enemy",
    "x": 30,
    "y": 16,
@@ -2725,7 +2727,8 @@
   },
   {
    "id": "wo-front20",
-   "class": "lulin-chief", "name": "祝家庄教头",
+   "class": "lulin-chief",
+   "name": "祝家庄教头",
    "side": "enemy",
    "x": 31,
    "y": 26,
@@ -2985,7 +2988,8 @@
   },
   {
    "id": "ar-east3",
-   "class": "gongshou", "name": "庄丁弓手头目",
+   "class": "gongshou",
+   "name": "庄丁弓手头目",
    "side": "enemy",
    "x": 53,
    "y": 21,
@@ -3676,7 +3680,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄庄客"
+   "name": "祝家庄庄客",
+   "tags": [
+    "zhuhu-s"
+   ]
   },
   {
    "id": "zhuhu-s1",
@@ -3688,7 +3695,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄庄客"
+   "name": "祝家庄庄客",
+   "tags": [
+    "zhuhu-s"
+   ]
   },
   {
    "id": "zhuhu-s2",
@@ -3700,7 +3710,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄庄客"
+   "name": "祝家庄庄客",
+   "tags": [
+    "zhuhu-s"
+   ]
   },
   {
    "id": "zhuhu-s3",
@@ -3712,7 +3725,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄庄客"
+   "name": "祝家庄庄客",
+   "tags": [
+    "zhuhu-s"
+   ]
   },
   {
    "id": "zhuhu-s4",
@@ -3724,7 +3740,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄庄客"
+   "name": "祝家庄庄客",
+   "tags": [
+    "zhuhu-s"
+   ]
   },
   {
    "id": "zhuhu-s5",
@@ -3736,7 +3755,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "挠钩手"
+   "name": "挠钩手",
+   "tags": [
+    "zhuhu-s"
+   ]
   },
   {
    "id": "zhuhu-s6",
@@ -3748,7 +3770,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄庄客"
+   "name": "祝家庄庄客",
+   "tags": [
+    "zhuhu-s"
+   ]
   },
   {
    "id": "zhuhu-s7",
@@ -3760,7 +3785,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄庄客"
+   "name": "祝家庄庄客",
+   "tags": [
+    "zhuhu-s"
+   ]
   },
   {
    "id": "zhuhu-ar0",
@@ -3796,7 +3824,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄马军"
+   "name": "祝家庄马军",
+   "tags": [
+    "zhuhu-cv"
+   ]
   },
   {
    "id": "zhuhu-cv1",
@@ -3808,7 +3839,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄马军"
+   "name": "祝家庄马军",
+   "tags": [
+    "zhuhu-cv"
+   ]
   },
   {
    "id": "zhuhu-cv2",
@@ -3820,7 +3854,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄马军"
+   "name": "祝家庄马军",
+   "tags": [
+    "zhuhu-cv"
+   ]
   },
   {
    "id": "zhuhu-cv3",
@@ -3832,7 +3869,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄马军"
+   "name": "祝家庄马军",
+   "tags": [
+    "zhuhu-cv"
+   ]
   },
   {
    "id": "zhubiao",
@@ -3896,7 +3936,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄庄客"
+   "name": "祝家庄庄客",
+   "tags": [
+    "zhubiao-s"
+   ]
   },
   {
    "id": "zhubiao-s1",
@@ -3908,7 +3951,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄庄客"
+   "name": "祝家庄庄客",
+   "tags": [
+    "zhubiao-s"
+   ]
   },
   {
    "id": "zhubiao-s2",
@@ -3920,7 +3966,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄庄客"
+   "name": "祝家庄庄客",
+   "tags": [
+    "zhubiao-s"
+   ]
   },
   {
    "id": "zhubiao-s3",
@@ -3932,7 +3981,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄庄客"
+   "name": "祝家庄庄客",
+   "tags": [
+    "zhubiao-s"
+   ]
   },
   {
    "id": "zhubiao-s4",
@@ -3944,7 +3996,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄庄客"
+   "name": "祝家庄庄客",
+   "tags": [
+    "zhubiao-s"
+   ]
   },
   {
    "id": "zhubiao-s5",
@@ -3956,7 +4011,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "挠钩手"
+   "name": "挠钩手",
+   "tags": [
+    "zhubiao-s"
+   ]
   },
   {
    "id": "zhubiao-s6",
@@ -3968,7 +4026,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄庄客"
+   "name": "祝家庄庄客",
+   "tags": [
+    "zhubiao-s"
+   ]
   },
   {
    "id": "zhubiao-s7",
@@ -3980,7 +4041,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄庄客"
+   "name": "祝家庄庄客",
+   "tags": [
+    "zhubiao-s"
+   ]
   },
   {
    "id": "zhubiao-ar0",
@@ -4016,7 +4080,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄马军"
+   "name": "祝家庄马军",
+   "tags": [
+    "zhubiao-cv"
+   ]
   },
   {
    "id": "zhubiao-cv1",
@@ -4028,7 +4095,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄马军"
+   "name": "祝家庄马军",
+   "tags": [
+    "zhubiao-cv"
+   ]
   },
   {
    "id": "zhubiao-cv2",
@@ -4040,7 +4110,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄马军"
+   "name": "祝家庄马军",
+   "tags": [
+    "zhubiao-cv"
+   ]
   },
   {
    "id": "zhubiao-cv3",
@@ -4052,7 +4125,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄马军"
+   "name": "祝家庄马军",
+   "tags": [
+    "zhubiao-cv"
+   ]
   },
   {
    "id": "zhulong",
@@ -4116,7 +4192,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄庄客"
+   "name": "祝家庄庄客",
+   "tags": [
+    "zhulong-s"
+   ]
   },
   {
    "id": "zhulong-s1",
@@ -4128,7 +4207,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄庄客"
+   "name": "祝家庄庄客",
+   "tags": [
+    "zhulong-s"
+   ]
   },
   {
    "id": "zhulong-s2",
@@ -4140,7 +4222,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄庄客"
+   "name": "祝家庄庄客",
+   "tags": [
+    "zhulong-s"
+   ]
   },
   {
    "id": "zhulong-s3",
@@ -4152,7 +4237,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄庄客"
+   "name": "祝家庄庄客",
+   "tags": [
+    "zhulong-s"
+   ]
   },
   {
    "id": "zhulong-s4",
@@ -4164,7 +4252,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄庄客"
+   "name": "祝家庄庄客",
+   "tags": [
+    "zhulong-s"
+   ]
   },
   {
    "id": "zhulong-s5",
@@ -4176,7 +4267,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "挠钩手"
+   "name": "挠钩手",
+   "tags": [
+    "zhulong-s"
+   ]
   },
   {
    "id": "zhulong-s6",
@@ -4188,7 +4282,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄庄客"
+   "name": "祝家庄庄客",
+   "tags": [
+    "zhulong-s"
+   ]
   },
   {
    "id": "zhulong-s7",
@@ -4200,7 +4297,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄庄客"
+   "name": "祝家庄庄客",
+   "tags": [
+    "zhulong-s"
+   ]
   },
   {
    "id": "zhulong-ar0",
@@ -4236,7 +4336,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄马军"
+   "name": "祝家庄马军",
+   "tags": [
+    "zhulong-cv"
+   ]
   },
   {
    "id": "zhulong-cv1",
@@ -4248,7 +4351,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄马军"
+   "name": "祝家庄马军",
+   "tags": [
+    "zhulong-cv"
+   ]
   },
   {
    "id": "zhulong-cv2",
@@ -4260,7 +4366,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄马军"
+   "name": "祝家庄马军",
+   "tags": [
+    "zhulong-cv"
+   ]
   },
   {
    "id": "zhulong-cv3",
@@ -4272,7 +4381,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄马军"
+   "name": "祝家庄马军",
+   "tags": [
+    "zhulong-cv"
+   ]
   },
   {
    "id": "zcf",
@@ -4614,7 +4726,10 @@
    "ai": 0,
    "levelOffset": 0,
    "name": "祝家庄马军",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "zcf-last"
+   ]
   },
   {
    "id": "zcf-last1",
@@ -4627,7 +4742,10 @@
    "ai": 0,
    "levelOffset": 0,
    "name": "祝家庄马军",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "zcf-last"
+   ]
   },
   {
    "id": "zcf-last2",
@@ -4640,7 +4758,10 @@
    "ai": 0,
    "levelOffset": 0,
    "name": "祝家庄马军",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "zcf-last"
+   ]
   },
   {
    "id": "zcf-last3",
@@ -4653,7 +4774,10 @@
    "ai": 0,
    "levelOffset": 0,
    "name": "祝家庄马军",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "zcf-last"
+   ]
   },
   {
    "id": "zcf-last4",
@@ -4666,7 +4790,10 @@
    "ai": 0,
    "levelOffset": 0,
    "name": "祝家庄马军",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "zcf-last"
+   ]
   },
   {
    "id": "zcf-last5",
@@ -4679,7 +4806,10 @@
    "ai": 0,
    "levelOffset": 0,
    "name": "祝家庄马军",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "zcf-last"
+   ]
   },
   {
    "id": "zcf-last6",
@@ -4695,6 +4825,9 @@
    "hidden": true,
    "skills": [
     "zt-la"
+   ],
+   "tags": [
+    "zcf-last"
    ]
   },
   {
@@ -4711,6 +4844,9 @@
    "hidden": true,
    "skills": [
     "zt-la"
+   ],
+   "tags": [
+    "zcf-last"
    ]
   },
   {
@@ -4727,6 +4863,9 @@
    "hidden": true,
    "skills": [
     "zt-la"
+   ],
+   "tags": [
+    "zcf-last"
    ]
   },
   {
@@ -4743,6 +4882,9 @@
    "hidden": true,
    "skills": [
     "zt-la"
+   ],
+   "tags": [
+    "zcf-last"
    ]
   },
   {
@@ -4771,6 +4913,9 @@
    "name": "庄客头目",
    "skills": [
     "zt-la"
+   ],
+   "tags": [
+    "luan"
    ]
   },
   {
@@ -4783,7 +4928,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄庄客"
+   "name": "祝家庄庄客",
+   "tags": [
+    "luan"
+   ]
   },
   {
    "id": "luan2",
@@ -4795,7 +4943,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "祝家庄庄客"
+   "name": "祝家庄庄客",
+   "tags": [
+    "luan"
+   ]
   },
   {
    "id": "luan3",
@@ -4807,7 +4958,10 @@
    "facing": 2,
    "ai": 2,
    "levelOffset": 0,
-   "name": "挠钩手"
+   "name": "挠钩手",
+   "tags": [
+    "luan"
+   ]
   },
   {
    "id": "yard0",
@@ -5100,7 +5254,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb5w"
+   ]
   },
   {
    "id": "amb5w1",
@@ -5114,7 +5271,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb5w"
+   ]
   },
   {
    "id": "amb5w2",
@@ -5128,7 +5288,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb5w"
+   ]
   },
   {
    "id": "amb5w3",
@@ -5142,7 +5305,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb5w"
+   ]
   },
   {
    "id": "amb5w4",
@@ -5159,6 +5325,9 @@
    "hidden": true,
    "skills": [
     "zt-la"
+   ],
+   "tags": [
+    "amb5w"
    ]
   },
   {
@@ -5173,7 +5342,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb5w"
+   ]
   },
   {
    "id": "amb5w6",
@@ -5187,7 +5359,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb5w"
+   ]
   },
   {
    "id": "amb5w7",
@@ -5201,7 +5376,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb5w"
+   ]
   },
   {
    "id": "amb5w8",
@@ -5215,7 +5393,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb5w"
+   ]
   },
   {
    "id": "amb5w9",
@@ -5229,7 +5410,10 @@
    "levelOffset": 0,
    "name": "祝家庄庄客",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb5w"
+   ]
   },
   {
    "id": "amb5e0",
@@ -5243,7 +5427,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb5e"
+   ]
   },
   {
    "id": "amb5e1",
@@ -5257,7 +5444,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb5e"
+   ]
   },
   {
    "id": "amb5e2",
@@ -5271,7 +5461,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb5e"
+   ]
   },
   {
    "id": "amb5e3",
@@ -5285,7 +5478,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb5e"
+   ]
   },
   {
    "id": "amb5e4",
@@ -5302,6 +5498,9 @@
    "hidden": true,
    "skills": [
     "zt-la"
+   ],
+   "tags": [
+    "amb5e"
    ]
   },
   {
@@ -5316,7 +5515,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb5e"
+   ]
   },
   {
    "id": "amb5e6",
@@ -5330,7 +5532,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb5e"
+   ]
   },
   {
    "id": "amb5e7",
@@ -5344,7 +5549,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb5e"
+   ]
   },
   {
    "id": "amb5e8",
@@ -5358,7 +5566,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb5e"
+   ]
   },
   {
    "id": "amb5e9",
@@ -5372,7 +5583,10 @@
    "levelOffset": 0,
    "name": "祝家庄庄客",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb5e"
+   ]
   },
   {
    "id": "amb8w0",
@@ -5386,7 +5600,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb8w"
+   ]
   },
   {
    "id": "amb8w1",
@@ -5400,7 +5617,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb8w"
+   ]
   },
   {
    "id": "amb8w2",
@@ -5414,7 +5634,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb8w"
+   ]
   },
   {
    "id": "amb8w3",
@@ -5428,7 +5651,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb8w"
+   ]
   },
   {
    "id": "amb8w4",
@@ -5445,6 +5671,9 @@
    "hidden": true,
    "skills": [
     "zt-la"
+   ],
+   "tags": [
+    "amb8w"
    ]
   },
   {
@@ -5459,7 +5688,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb8w"
+   ]
   },
   {
    "id": "amb8w6",
@@ -5473,7 +5705,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb8w"
+   ]
   },
   {
    "id": "amb8w7",
@@ -5487,7 +5722,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb8w"
+   ]
   },
   {
    "id": "amb8w8",
@@ -5501,7 +5739,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb8w"
+   ]
   },
   {
    "id": "amb8w9",
@@ -5515,7 +5756,10 @@
    "levelOffset": 0,
    "name": "祝家庄庄客",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb8w"
+   ]
   },
   {
    "id": "amb8e0",
@@ -5529,7 +5773,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb8e"
+   ]
   },
   {
    "id": "amb8e1",
@@ -5543,7 +5790,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb8e"
+   ]
   },
   {
    "id": "amb8e2",
@@ -5557,7 +5807,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb8e"
+   ]
   },
   {
    "id": "amb8e3",
@@ -5571,7 +5824,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb8e"
+   ]
   },
   {
    "id": "amb8e4",
@@ -5588,6 +5844,9 @@
    "hidden": true,
    "skills": [
     "zt-la"
+   ],
+   "tags": [
+    "amb8e"
    ]
   },
   {
@@ -5602,7 +5861,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb8e"
+   ]
   },
   {
    "id": "amb8e6",
@@ -5616,7 +5878,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb8e"
+   ]
   },
   {
    "id": "amb8e7",
@@ -5630,7 +5895,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb8e"
+   ]
   },
   {
    "id": "amb8e8",
@@ -5644,11 +5912,15 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb8e"
+   ]
   },
   {
    "id": "amb8e9",
-   "class": "gongshou", "name": "庄丁弓手头目",
+   "class": "gongshou",
+   "name": "庄丁弓手头目",
    "side": "enemy",
    "x": 62,
    "y": 19,
@@ -5657,7 +5929,10 @@
    "ai": 16,
    "levelOffset": 0,
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb8e"
+   ]
   },
   {
    "id": "amb11w0",
@@ -5671,7 +5946,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb11w"
+   ]
   },
   {
    "id": "amb11w1",
@@ -5685,7 +5963,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb11w"
+   ]
   },
   {
    "id": "amb11w2",
@@ -5699,7 +5980,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb11w"
+   ]
   },
   {
    "id": "amb11w3",
@@ -5713,11 +5997,15 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb11w"
+   ]
   },
   {
    "id": "amb11w4",
-   "class": "lulin-chief", "name": "祝家庄教头",
+   "class": "lulin-chief",
+   "name": "祝家庄教头",
    "side": "enemy",
    "x": 1,
    "y": 21,
@@ -5729,6 +6017,9 @@
    "hidden": true,
    "skills": [
     "zt-la"
+   ],
+   "tags": [
+    "amb11w"
    ]
   },
   {
@@ -5743,7 +6034,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb11w"
+   ]
   },
   {
    "id": "amb11w6",
@@ -5757,7 +6051,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb11w"
+   ]
   },
   {
    "id": "amb11w7",
@@ -5771,7 +6068,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb11w"
+   ]
   },
   {
    "id": "amb11w8",
@@ -5785,7 +6085,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb11w"
+   ]
   },
   {
    "id": "amb11w9",
@@ -5799,7 +6102,10 @@
    "levelOffset": 0,
    "name": "祝家庄庄客",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb11w"
+   ]
   },
   {
    "id": "amb11e0",
@@ -5813,7 +6119,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb11e"
+   ]
   },
   {
    "id": "amb11e1",
@@ -5827,7 +6136,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb11e"
+   ]
   },
   {
    "id": "amb11e2",
@@ -5841,7 +6153,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb11e"
+   ]
   },
   {
    "id": "amb11e3",
@@ -5855,7 +6170,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb11e"
+   ]
   },
   {
    "id": "amb11e4",
@@ -5872,6 +6190,9 @@
    "hidden": true,
    "skills": [
     "zt-la"
+   ],
+   "tags": [
+    "amb11e"
    ]
   },
   {
@@ -5886,7 +6207,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb11e"
+   ]
   },
   {
    "id": "amb11e6",
@@ -5900,7 +6224,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb11e"
+   ]
   },
   {
    "id": "amb11e7",
@@ -5914,7 +6241,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb11e"
+   ]
   },
   {
    "id": "amb11e8",
@@ -5928,7 +6258,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb11e"
+   ]
   },
   {
    "id": "amb11e9",
@@ -5942,7 +6275,10 @@
    "levelOffset": 0,
    "name": "祝家庄庄客",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb11e"
+   ]
   },
   {
    "id": "amb14w0",
@@ -5956,7 +6292,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb14w"
+   ]
   },
   {
    "id": "amb14w1",
@@ -5970,7 +6309,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb14w"
+   ]
   },
   {
    "id": "amb14w2",
@@ -5984,7 +6326,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb14w"
+   ]
   },
   {
    "id": "amb14w3",
@@ -5998,7 +6343,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb14w"
+   ]
   },
   {
    "id": "amb14w4",
@@ -6015,6 +6363,9 @@
    "hidden": true,
    "skills": [
     "zt-la"
+   ],
+   "tags": [
+    "amb14w"
    ]
   },
   {
@@ -6029,7 +6380,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb14w"
+   ]
   },
   {
    "id": "amb14w6",
@@ -6043,7 +6397,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb14w"
+   ]
   },
   {
    "id": "amb14w7",
@@ -6057,7 +6414,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb14w"
+   ]
   },
   {
    "id": "amb14w8",
@@ -6071,7 +6431,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb14w"
+   ]
   },
   {
    "id": "amb14w9",
@@ -6085,7 +6448,10 @@
    "levelOffset": 0,
    "name": "祝家庄庄客",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb14w"
+   ]
   },
   {
    "id": "amb14e0",
@@ -6099,7 +6465,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb14e"
+   ]
   },
   {
    "id": "amb14e1",
@@ -6113,7 +6482,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb14e"
+   ]
   },
   {
    "id": "amb14e2",
@@ -6127,7 +6499,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb14e"
+   ]
   },
   {
    "id": "amb14e3",
@@ -6141,7 +6516,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb14e"
+   ]
   },
   {
    "id": "amb14e4",
@@ -6158,6 +6536,9 @@
    "hidden": true,
    "skills": [
     "zt-la"
+   ],
+   "tags": [
+    "amb14e"
    ]
   },
   {
@@ -6172,7 +6553,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb14e"
+   ]
   },
   {
    "id": "amb14e6",
@@ -6186,7 +6570,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb14e"
+   ]
   },
   {
    "id": "amb14e7",
@@ -6200,7 +6587,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb14e"
+   ]
   },
   {
    "id": "amb14e8",
@@ -6214,7 +6604,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb14e"
+   ]
   },
   {
    "id": "amb14e9",
@@ -6228,7 +6621,10 @@
    "levelOffset": 0,
    "name": "祝家庄庄客",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb14e"
+   ]
   },
   {
    "id": "amb17w0",
@@ -6242,7 +6638,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb17w"
+   ]
   },
   {
    "id": "amb17w1",
@@ -6256,7 +6655,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb17w"
+   ]
   },
   {
    "id": "amb17w2",
@@ -6270,7 +6672,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb17w"
+   ]
   },
   {
    "id": "amb17w3",
@@ -6284,7 +6689,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb17w"
+   ]
   },
   {
    "id": "amb17w4",
@@ -6301,6 +6709,9 @@
    "hidden": true,
    "skills": [
     "zt-la"
+   ],
+   "tags": [
+    "amb17w"
    ]
   },
   {
@@ -6315,7 +6726,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb17w"
+   ]
   },
   {
    "id": "amb17w6",
@@ -6329,7 +6743,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb17w"
+   ]
   },
   {
    "id": "amb17w7",
@@ -6343,7 +6760,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb17w"
+   ]
   },
   {
    "id": "amb17w8",
@@ -6357,11 +6777,15 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb17w"
+   ]
   },
   {
    "id": "amb17w9",
-   "class": "gongshou", "name": "庄丁弓手头目",
+   "class": "gongshou",
+   "name": "庄丁弓手头目",
    "side": "enemy",
    "x": 1,
    "y": 19,
@@ -6370,7 +6794,10 @@
    "ai": 16,
    "levelOffset": 0,
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb17w"
+   ]
   },
   {
    "id": "amb17e0",
@@ -6384,7 +6811,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb17e"
+   ]
   },
   {
    "id": "amb17e1",
@@ -6398,7 +6828,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb17e"
+   ]
   },
   {
    "id": "amb17e2",
@@ -6412,7 +6845,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb17e"
+   ]
   },
   {
    "id": "amb17e3",
@@ -6426,7 +6862,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb17e"
+   ]
   },
   {
    "id": "amb17e4",
@@ -6443,6 +6882,9 @@
    "hidden": true,
    "skills": [
     "zt-la"
+   ],
+   "tags": [
+    "amb17e"
    ]
   },
   {
@@ -6457,7 +6899,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb17e"
+   ]
   },
   {
    "id": "amb17e6",
@@ -6471,7 +6916,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb17e"
+   ]
   },
   {
    "id": "amb17e7",
@@ -6485,7 +6933,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb17e"
+   ]
   },
   {
    "id": "amb17e8",
@@ -6499,7 +6950,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb17e"
+   ]
   },
   {
    "id": "amb17e9",
@@ -6513,7 +6967,10 @@
    "levelOffset": 0,
    "name": "祝家庄庄客",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb17e"
+   ]
   },
   {
    "id": "amb20w0",
@@ -6527,7 +6984,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb20w"
+   ]
   },
   {
    "id": "amb20w1",
@@ -6541,7 +7001,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb20w"
+   ]
   },
   {
    "id": "amb20w2",
@@ -6555,7 +7018,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb20w"
+   ]
   },
   {
    "id": "amb20w3",
@@ -6569,7 +7035,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb20w"
+   ]
   },
   {
    "id": "amb20w4",
@@ -6586,6 +7055,9 @@
    "hidden": true,
    "skills": [
     "zt-la"
+   ],
+   "tags": [
+    "amb20w"
    ]
   },
   {
@@ -6600,7 +7072,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb20w"
+   ]
   },
   {
    "id": "amb20w6",
@@ -6614,7 +7089,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb20w"
+   ]
   },
   {
    "id": "amb20w7",
@@ -6628,7 +7106,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb20w"
+   ]
   },
   {
    "id": "amb20w8",
@@ -6642,7 +7123,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb20w"
+   ]
   },
   {
    "id": "amb20w9",
@@ -6656,7 +7140,10 @@
    "levelOffset": 0,
    "name": "祝家庄庄客",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb20w"
+   ]
   },
   {
    "id": "amb20e0",
@@ -6670,7 +7157,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb20e"
+   ]
   },
   {
    "id": "amb20e1",
@@ -6684,7 +7174,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb20e"
+   ]
   },
   {
    "id": "amb20e2",
@@ -6698,7 +7191,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb20e"
+   ]
   },
   {
    "id": "amb20e3",
@@ -6712,11 +7208,15 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb20e"
+   ]
   },
   {
    "id": "amb20e4",
-   "class": "lulin-chief", "name": "祝家庄教头",
+   "class": "lulin-chief",
+   "name": "祝家庄教头",
    "side": "enemy",
    "x": 62,
    "y": 21,
@@ -6728,6 +7228,9 @@
    "hidden": true,
    "skills": [
     "zt-la"
+   ],
+   "tags": [
+    "amb20e"
    ]
   },
   {
@@ -6742,7 +7245,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb20e"
+   ]
   },
   {
    "id": "amb20e6",
@@ -6756,7 +7262,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb20e"
+   ]
   },
   {
    "id": "amb20e7",
@@ -6770,7 +7279,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb20e"
+   ]
   },
   {
    "id": "amb20e8",
@@ -6784,7 +7296,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb20e"
+   ]
   },
   {
    "id": "amb20e9",
@@ -6798,7 +7313,10 @@
    "levelOffset": 0,
    "name": "祝家庄庄客",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb20e"
+   ]
   },
   {
    "id": "amb23w0",
@@ -6812,7 +7330,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb23w"
+   ]
   },
   {
    "id": "amb23w1",
@@ -6826,7 +7347,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb23w"
+   ]
   },
   {
    "id": "amb23w2",
@@ -6840,7 +7364,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb23w"
+   ]
   },
   {
    "id": "amb23w3",
@@ -6854,7 +7381,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb23w"
+   ]
   },
   {
    "id": "amb23w4",
@@ -6871,6 +7401,9 @@
    "hidden": true,
    "skills": [
     "zt-la"
+   ],
+   "tags": [
+    "amb23w"
    ]
   },
   {
@@ -6885,7 +7418,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb23w"
+   ]
   },
   {
    "id": "amb23w6",
@@ -6899,7 +7435,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb23w"
+   ]
   },
   {
    "id": "amb23w7",
@@ -6913,7 +7452,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb23w"
+   ]
   },
   {
    "id": "amb23w8",
@@ -6927,7 +7469,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb23w"
+   ]
   },
   {
    "id": "amb23w9",
@@ -6941,7 +7486,10 @@
    "levelOffset": 0,
    "name": "祝家庄庄客",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb23w"
+   ]
   },
   {
    "id": "amb23e0",
@@ -6955,7 +7503,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb23e"
+   ]
   },
   {
    "id": "amb23e1",
@@ -6969,7 +7520,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb23e"
+   ]
   },
   {
    "id": "amb23e2",
@@ -6983,7 +7537,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb23e"
+   ]
   },
   {
    "id": "amb23e3",
@@ -6997,7 +7554,10 @@
    "levelOffset": 0,
    "name": "祝家庄马军",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb23e"
+   ]
   },
   {
    "id": "amb23e4",
@@ -7014,6 +7574,9 @@
    "hidden": true,
    "skills": [
     "zt-la"
+   ],
+   "tags": [
+    "amb23e"
    ]
   },
   {
@@ -7028,7 +7591,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb23e"
+   ]
   },
   {
    "id": "amb23e6",
@@ -7042,7 +7608,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb23e"
+   ]
   },
   {
    "id": "amb23e7",
@@ -7056,7 +7625,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb23e"
+   ]
   },
   {
    "id": "amb23e8",
@@ -7070,7 +7642,10 @@
    "levelOffset": 0,
    "name": "挠钩手",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb23e"
+   ]
   },
   {
    "id": "amb23e9",
@@ -7084,7 +7659,10 @@
    "levelOffset": 0,
    "name": "祝家庄庄客",
    "target": "songjiang",
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "amb23e"
+   ]
   }
  ],
  "script": [
@@ -7529,42 +8107,7 @@
     ],
     [
      "setAi",
-     "zhuhu-s0",
-     0
-    ],
-    [
-     "setAi",
-     "zhuhu-s1",
-     0
-    ],
-    [
-     "setAi",
-     "zhuhu-s2",
-     0
-    ],
-    [
-     "setAi",
-     "zhuhu-s3",
-     0
-    ],
-    [
-     "setAi",
-     "zhuhu-s4",
-     0
-    ],
-    [
-     "setAi",
-     "zhuhu-s5",
-     0
-    ],
-    [
-     "setAi",
-     "zhuhu-s6",
-     0
-    ],
-    [
-     "setAi",
-     "zhuhu-s7",
+     "@zhuhu-s",
      0
     ],
     [
@@ -7579,62 +8122,12 @@
     ],
     [
      "setAi",
-     "zhuhu-cv0",
+     "@zhuhu-cv",
      0
     ],
     [
      "setAi",
-     "zhuhu-cv1",
-     0
-    ],
-    [
-     "setAi",
-     "zhuhu-cv2",
-     0
-    ],
-    [
-     "setAi",
-     "zhuhu-cv3",
-     0
-    ],
-    [
-     "setAi",
-     "zhubiao-s0",
-     0
-    ],
-    [
-     "setAi",
-     "zhubiao-s1",
-     0
-    ],
-    [
-     "setAi",
-     "zhubiao-s2",
-     0
-    ],
-    [
-     "setAi",
-     "zhubiao-s3",
-     0
-    ],
-    [
-     "setAi",
-     "zhubiao-s4",
-     0
-    ],
-    [
-     "setAi",
-     "zhubiao-s5",
-     0
-    ],
-    [
-     "setAi",
-     "zhubiao-s6",
-     0
-    ],
-    [
-     "setAi",
-     "zhubiao-s7",
+     "@zhubiao-s",
      0
     ],
     [
@@ -7649,62 +8142,12 @@
     ],
     [
      "setAi",
-     "zhubiao-cv0",
+     "@zhubiao-cv",
      0
     ],
     [
      "setAi",
-     "zhubiao-cv1",
-     0
-    ],
-    [
-     "setAi",
-     "zhubiao-cv2",
-     0
-    ],
-    [
-     "setAi",
-     "zhubiao-cv3",
-     0
-    ],
-    [
-     "setAi",
-     "zhulong-s0",
-     0
-    ],
-    [
-     "setAi",
-     "zhulong-s1",
-     0
-    ],
-    [
-     "setAi",
-     "zhulong-s2",
-     0
-    ],
-    [
-     "setAi",
-     "zhulong-s3",
-     0
-    ],
-    [
-     "setAi",
-     "zhulong-s4",
-     0
-    ],
-    [
-     "setAi",
-     "zhulong-s5",
-     0
-    ],
-    [
-     "setAi",
-     "zhulong-s6",
-     0
-    ],
-    [
-     "setAi",
-     "zhulong-s7",
+     "@zhulong-s",
      0
     ],
     [
@@ -7719,22 +8162,7 @@
     ],
     [
      "setAi",
-     "zhulong-cv0",
-     0
-    ],
-    [
-     "setAi",
-     "zhulong-cv1",
-     0
-    ],
-    [
-     "setAi",
-     "zhulong-cv2",
-     0
-    ],
-    [
-     "setAi",
-     "zhulong-cv3",
+     "@zhulong-cv",
      0
     ],
     [
@@ -7837,22 +8265,7 @@
     ],
     [
      "setAi",
-     "luan0",
-     0
-    ],
-    [
-     "setAi",
-     "luan1",
-     0
-    ],
-    [
-     "setAi",
-     "luan2",
-     0
-    ],
-    [
-     "setAi",
-     "luan3",
+     "@luan",
      0
     ]
    ]
@@ -8216,7 +8629,10 @@
   },
   {
    "on": {
-    "turn": 2
+    "turn": [
+     2,
+     50
+    ]
    },
    "if": "zlW",
    "unless": [
@@ -8253,65 +8669,15 @@
      "zhulong",
      "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
     ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 2
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 3
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
    ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
+   "repeat": true
   },
   {
    "on": {
-    "turn": 3
+    "turn": [
+     2,
+     50
+    ]
    },
    "if": "zlD",
    "unless": "zlW",
@@ -8320,2545 +8686,8 @@
      "flag",
      "zlW"
     ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 4
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
    ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 4
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 5
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 5
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 6
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 6
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 7
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 7
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 12
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 12
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 15
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 15
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 16
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 16
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 17
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 17
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 18
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 18
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 19
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 19
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 20
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 20
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 21
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 21
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 22
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 22
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 23
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 23
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 24
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 24
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 25
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 25
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 26
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 26
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 27
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 27
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 28
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 28
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 29
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 29
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 30
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 30
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 31
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 31
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 32
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 32
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 33
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 33
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 34
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 34
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 35
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 35
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 36
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 36
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 37
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 37
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 38
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 38
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 39
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 39
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 40
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 40
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 41
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 41
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 42
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 42
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 43
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 43
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 44
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 44
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 45
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 45
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 46
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 46
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 47
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 47
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 48
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 48
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 49
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 49
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 50
-   },
-   "if": "zlW",
-   "unless": [
-    "zlR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zlR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhulong"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhulong",
-     0
-    ],
-    [
-     "focus",
-     "zhulong"
-    ],
-    [
-     "say",
-     "zhulong",
-     "爹爹放心！孩儿裹了伤，再去杀那伙草寇！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 50
-   },
-   "if": "zlD",
-   "unless": "zlW",
-   "do": [
-    [
-     "flag",
-     "zlW"
-    ]
-   ]
+   "repeat": true
   },
   {
    "on": {
@@ -10893,7 +8722,10 @@
   },
   {
    "on": {
-    "turn": 2
+    "turn": [
+     2,
+     50
+    ]
    },
    "if": "zhW",
    "unless": [
@@ -10930,65 +8762,15 @@
      "zhuhu",
      "梁山泊的贼，这一回定不饶你！"
     ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 2
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 3
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
    ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
+   "repeat": true
   },
   {
    "on": {
-    "turn": 3
+    "turn": [
+     2,
+     50
+    ]
    },
    "if": "zhD",
    "unless": "zhW",
@@ -10997,2545 +8779,8 @@
      "flag",
      "zhW"
     ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 4
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
    ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 4
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 5
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 5
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 6
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 6
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 7
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 7
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 12
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 12
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 15
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 15
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 16
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 16
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 17
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 17
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 18
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 18
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 19
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 19
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 20
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 20
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 21
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 21
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 22
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 22
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 23
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 23
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 24
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 24
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 25
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 25
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 26
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 26
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 27
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 27
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 28
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 28
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 29
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 29
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 30
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 30
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 31
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 31
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 32
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 32
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 33
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 33
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 34
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 34
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 35
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 35
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 36
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 36
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 37
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 37
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 38
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 38
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 39
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 39
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 40
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 40
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 41
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 41
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 42
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 42
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 43
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 43
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 44
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 44
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 45
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 45
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 46
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 46
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 47
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 47
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 48
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 48
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 49
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 49
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 50
-   },
-   "if": "zhW",
-   "unless": [
-    "zhR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zhR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhuhu"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhuhu",
-     0
-    ],
-    [
-     "focus",
-     "zhuhu"
-    ],
-    [
-     "say",
-     "zhuhu",
-     "梁山泊的贼，这一回定不饶你！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 50
-   },
-   "if": "zhD",
-   "unless": "zhW",
-   "do": [
-    [
-     "flag",
-     "zhW"
-    ]
-   ]
+   "repeat": true
   },
   {
    "on": {
@@ -13570,7 +8815,10 @@
   },
   {
    "on": {
-    "turn": 2
+    "turn": [
+     2,
+     50
+    ]
    },
    "if": "zbW",
    "unless": [
@@ -13607,65 +8855,15 @@
      "zhubiao",
      "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
     ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 2
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 3
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
    ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
+   "repeat": true
   },
   {
    "on": {
-    "turn": 3
+    "turn": [
+     2,
+     50
+    ]
    },
    "if": "zbD",
    "unless": "zbW",
@@ -13674,2545 +8872,8 @@
      "flag",
      "zbW"
     ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 4
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
    ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 4
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 5
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 5
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 6
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 6
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 7
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 7
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 9
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 11
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 12
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 12
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 13
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 15
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 15
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 16
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 16
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 17
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 17
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 18
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 18
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 19
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 19
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 20
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 20
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 21
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 21
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 22
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 22
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 23
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 23
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 24
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 24
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 25
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 25
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 26
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 26
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 27
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 27
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 28
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 28
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 29
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 29
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 30
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 30
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 31
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 31
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 32
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 32
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 33
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 33
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 34
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 34
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 35
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 35
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 36
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 36
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 37
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 37
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 38
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 38
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 39
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 39
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 40
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 40
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 41
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 41
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 42
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 42
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 43
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 43
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 44
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 44
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 45
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 45
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 46
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 46
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 47
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 47
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 48
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 48
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 49
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 49
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 50
-   },
-   "if": "zbW",
-   "unless": [
-    "zbR",
-    "zcfDead"
-   ],
-   "do": [
-    [
-     "flag",
-     "zbR"
-    ],
-    [
-     "respawn",
-     [
-      [
-       "zhubiao"
-      ]
-     ],
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "setAi",
-     "zhubiao",
-     0
-    ],
-    [
-     "focus",
-     "zhubiao"
-    ],
-    [
-     "say",
-     "zhubiao",
-     "爹爹，孩儿又来了！今日不杀尽这伙贼，誓不回庄！"
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 50
-   },
-   "if": "zbD",
-   "unless": "zbW",
-   "do": [
-    [
-     "flag",
-     "zbW"
-    ]
-   ]
+   "repeat": true
   },
   {
    "on": {
@@ -16242,70 +8903,7 @@
     ],
     [
      "appear",
-     "zcf-last0",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last1",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last2",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last3",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last4",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last5",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last6",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last7",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last8",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last9",
+     "@zcf-last",
      {
       "near": "zcf"
      }
@@ -16340,70 +8938,7 @@
     ],
     [
      "appear",
-     "zcf-last0",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last1",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last2",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last3",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last4",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last5",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last6",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last7",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last8",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last9",
+     "@zcf-last",
      {
       "near": "zcf"
      }
@@ -16438,70 +8973,7 @@
     ],
     [
      "appear",
-     "zcf-last0",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last1",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last2",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last3",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last4",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last5",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last6",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last7",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last8",
-     {
-      "near": "zcf"
-     }
-    ],
-    [
-     "appear",
-     "zcf-last9",
+     "@zcf-last",
      {
       "near": "zcf"
      }
@@ -16710,54 +9182,6 @@
   },
   {
    "on": {
-    "turn": 1
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
     "turn": 2
    },
    "unless": "zcfDead",
@@ -16937,54 +9361,6 @@
        "城楼上缺了人，快补上！放箭！",
        "弓手上城楼！照着桥头射！",
        "补上箭垛！莫叫贼人摸到门下！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 2
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
       ]
      }
     ]
@@ -17178,54 +9554,6 @@
   },
   {
    "on": {
-    "turn": 3
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
     "turn": 4
    },
    "unless": "zcfDead",
@@ -17405,54 +9733,6 @@
        "城楼上缺了人，快补上！放箭！",
        "弓手上城楼！照着桥头射！",
        "补上箭垛！莫叫贼人摸到门下！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 4
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
       ]
      }
     ]
@@ -17646,54 +9926,6 @@
   },
   {
    "on": {
-    "turn": 5
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
     "turn": 6
    },
    "unless": "zcfDead",
@@ -17873,54 +10105,6 @@
        "城楼上缺了人，快补上！放箭！",
        "弓手上城楼！照着桥头射！",
        "补上箭垛！莫叫贼人摸到门下！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 6
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
       ]
      }
     ]
@@ -18114,54 +10298,6 @@
   },
   {
    "on": {
-    "turn": 7
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
     "turn": 8
    },
    "unless": "zcfDead",
@@ -18341,54 +10477,6 @@
        "城楼上缺了人，快补上！放箭！",
        "弓手上城楼！照着桥头射！",
        "补上箭垛！莫叫贼人摸到门下！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 8
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
       ]
      }
     ]
@@ -18582,54 +10670,6 @@
   },
   {
    "on": {
-    "turn": 9
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
     "turn": 10
    },
    "unless": "zcfDead",
@@ -18809,54 +10849,6 @@
        "城楼上缺了人，快补上！放箭！",
        "弓手上城楼！照着桥头射！",
        "补上箭垛！莫叫贼人摸到门下！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 10
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
       ]
      }
     ]
@@ -19050,54 +11042,6 @@
   },
   {
    "on": {
-    "turn": 11
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
     "turn": 12
    },
    "unless": "zcfDead",
@@ -19277,54 +11221,6 @@
        "城楼上缺了人，快补上！放箭！",
        "弓手上城楼！照着桥头射！",
        "补上箭垛！莫叫贼人摸到门下！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 12
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
       ]
      }
     ]
@@ -19518,54 +11414,6 @@
   },
   {
    "on": {
-    "turn": 13
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
     "turn": 14
    },
    "unless": "zcfDead",
@@ -19745,54 +11593,6 @@
        "城楼上缺了人，快补上！放箭！",
        "弓手上城楼！照着桥头射！",
        "补上箭垛！莫叫贼人摸到门下！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 14
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
       ]
      }
     ]
@@ -19986,54 +11786,6 @@
   },
   {
    "on": {
-    "turn": 15
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
     "turn": 16
    },
    "unless": "zcfDead",
@@ -20213,54 +11965,6 @@
        "城楼上缺了人，快补上！放箭！",
        "弓手上城楼！照着桥头射！",
        "补上箭垛！莫叫贼人摸到门下！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 16
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
       ]
      }
     ]
@@ -20454,54 +12158,6 @@
   },
   {
    "on": {
-    "turn": 17
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
     "turn": 18
    },
    "unless": "zcfDead",
@@ -20681,54 +12337,6 @@
        "城楼上缺了人，快补上！放箭！",
        "弓手上城楼！照着桥头射！",
        "补上箭垛！莫叫贼人摸到门下！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 18
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
       ]
      }
     ]
@@ -20922,54 +12530,6 @@
   },
   {
    "on": {
-    "turn": 19
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
     "turn": 20
    },
    "unless": "zcfDead",
@@ -21149,54 +12709,6 @@
        "城楼上缺了人，快补上！放箭！",
        "弓手上城楼！照着桥头射！",
        "补上箭垛！莫叫贼人摸到门下！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 20
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
       ]
      }
     ]
@@ -21390,54 +12902,6 @@
   },
   {
    "on": {
-    "turn": 21
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
     "turn": 22
    },
    "unless": "zcfDead",
@@ -21617,54 +13081,6 @@
        "城楼上缺了人，快补上！放箭！",
        "弓手上城楼！照着桥头射！",
        "补上箭垛！莫叫贼人摸到门下！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 22
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
       ]
      }
     ]
@@ -21858,54 +13274,6 @@
   },
   {
    "on": {
-    "turn": 23
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
     "turn": 24
    },
    "unless": "zcfDead",
@@ -22085,54 +13453,6 @@
        "城楼上缺了人，快补上！放箭！",
        "弓手上城楼！照着桥头射！",
        "补上箭垛！莫叫贼人摸到门下！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 24
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
       ]
      }
     ]
@@ -22326,54 +13646,6 @@
   },
   {
    "on": {
-    "turn": 25
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
     "turn": 26
    },
    "unless": "zcfDead",
@@ -22553,54 +13825,6 @@
        "城楼上缺了人，快补上！放箭！",
        "弓手上城楼！照着桥头射！",
        "补上箭垛！莫叫贼人摸到门下！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 26
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
       ]
      }
     ]
@@ -22794,54 +14018,6 @@
   },
   {
    "on": {
-    "turn": 27
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
     "turn": 28
    },
    "unless": "zcfDead",
@@ -23021,54 +14197,6 @@
        "城楼上缺了人，快补上！放箭！",
        "弓手上城楼！照着桥头射！",
        "补上箭垛！莫叫贼人摸到门下！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 28
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
       ]
      }
     ]
@@ -23262,54 +14390,6 @@
   },
   {
    "on": {
-    "turn": 29
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
     "turn": 30
    },
    "unless": "zcfDead",
@@ -23489,54 +14569,6 @@
        "城楼上缺了人，快补上！放箭！",
        "弓手上城楼！照着桥头射！",
        "补上箭垛！莫叫贼人摸到门下！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 30
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
       ]
      }
     ]
@@ -23730,54 +14762,6 @@
   },
   {
    "on": {
-    "turn": 31
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
     "turn": 32
    },
    "unless": "zcfDead",
@@ -23957,54 +14941,6 @@
        "城楼上缺了人，快补上！放箭！",
        "弓手上城楼！照着桥头射！",
        "补上箭垛！莫叫贼人摸到门下！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 32
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
       ]
      }
     ]
@@ -24198,54 +15134,6 @@
   },
   {
    "on": {
-    "turn": 33
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
     "turn": 34
    },
    "unless": "zcfDead",
@@ -24425,54 +15313,6 @@
        "城楼上缺了人，快补上！放箭！",
        "弓手上城楼！照着桥头射！",
        "补上箭垛！莫叫贼人摸到门下！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 34
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
       ]
      }
     ]
@@ -24666,54 +15506,6 @@
   },
   {
    "on": {
-    "turn": 35
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
     "turn": 36
    },
    "unless": "zcfDead",
@@ -24893,54 +15685,6 @@
        "城楼上缺了人，快补上！放箭！",
        "弓手上城楼！照着桥头射！",
        "补上箭垛！莫叫贼人摸到门下！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 36
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
       ]
      }
     ]
@@ -25134,54 +15878,6 @@
   },
   {
    "on": {
-    "turn": 37
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
     "turn": 38
    },
    "unless": "zcfDead",
@@ -25361,54 +16057,6 @@
        "城楼上缺了人，快补上！放箭！",
        "弓手上城楼！照着桥头射！",
        "补上箭垛！莫叫贼人摸到门下！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 38
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
       ]
      }
     ]
@@ -25602,54 +16250,6 @@
   },
   {
    "on": {
-    "turn": 39
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
     "turn": 40
    },
    "unless": "zcfDead",
@@ -25829,54 +16429,6 @@
        "城楼上缺了人，快补上！放箭！",
        "弓手上城楼！照着桥头射！",
        "补上箭垛！莫叫贼人摸到门下！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 40
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
       ]
      }
     ]
@@ -26070,54 +16622,6 @@
   },
   {
    "on": {
-    "turn": 41
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
     "turn": 42
    },
    "unless": "zcfDead",
@@ -26297,54 +16801,6 @@
        "城楼上缺了人，快补上！放箭！",
        "弓手上城楼！照着桥头射！",
        "补上箭垛！莫叫贼人摸到门下！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 42
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
       ]
      }
     ]
@@ -26538,54 +16994,6 @@
   },
   {
    "on": {
-    "turn": 43
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
     "turn": 44
    },
    "unless": "zcfDead",
@@ -26765,54 +17173,6 @@
        "城楼上缺了人，快补上！放箭！",
        "弓手上城楼！照着桥头射！",
        "补上箭垛！莫叫贼人摸到门下！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 44
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
       ]
      }
     ]
@@ -27006,54 +17366,6 @@
   },
   {
    "on": {
-    "turn": 45
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
     "turn": 46
    },
    "unless": "zcfDead",
@@ -27240,54 +17552,6 @@
   },
   {
    "on": {
-    "turn": 46
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
     "turn": 47
    },
    "unless": "zcfDead",
@@ -27467,54 +17731,6 @@
        "城楼上缺了人，快补上！放箭！",
        "弓手上城楼！照着桥头射！",
        "补上箭垛！莫叫贼人摸到门下！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 47
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
       ]
      }
     ]
@@ -27708,54 +17924,6 @@
   },
   {
    "on": {
-    "turn": 48
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
     "turn": 49
    },
    "unless": "zcfDead",
@@ -27935,54 +18103,6 @@
        "城楼上缺了人，快补上！放箭！",
        "弓手上城楼！照着桥头射！",
        "补上箭垛！莫叫贼人摸到门下！"
-      ]
-     }
-    ]
-   ]
-  },
-  {
-   "on": {
-    "turn": 49
-   },
-   "unless": "zcfDead",
-   "do": [
-    [
-     "respawn",
-     [
-      [
-       "zcf-cg00",
-       "zcf-cg01",
-       "zcf-cg02",
-       "zcf-cg03"
-      ],
-      [
-       "zcf-cg10",
-       "zcf-cg11"
-      ],
-      [
-       "zcf-cg20",
-       "zcf-cg21"
-      ],
-      [
-       "zcf-cg30",
-       "zcf-cg31",
-       "zcf-cg32",
-       "zcf-cg33"
-      ],
-      [
-       "zcf-cg40",
-       "zcf-cg41"
-      ],
-      [
-       "zcf-cg50",
-       "zcf-cg51"
-      ]
-     ],
-     {
-      "say": [
-       "太公有令：护住正厅，拿住奸细的重赏！",
-       "庄里出了内贼，都随我来！",
-       "护住太公！一个也休放进厅来！"
       ]
      }
     ]
@@ -28176,7 +18296,10 @@
   },
   {
    "on": {
-    "turn": 50
+    "turn": [
+     1,
+     50
+    ]
    },
    "unless": "zcfDead",
    "do": [
@@ -28220,7 +18343,8 @@
       ]
      }
     ]
-   ]
+   ],
+   "repeat": true
   },
   {
    "on": {
@@ -28238,83 +18362,11 @@
     ],
     [
      "appear",
-     "amb5w0"
+     "@amb5w"
     ],
     [
      "appear",
-     "amb5w1"
-    ],
-    [
-     "appear",
-     "amb5w2"
-    ],
-    [
-     "appear",
-     "amb5w3"
-    ],
-    [
-     "appear",
-     "amb5w4"
-    ],
-    [
-     "appear",
-     "amb5w5"
-    ],
-    [
-     "appear",
-     "amb5w6"
-    ],
-    [
-     "appear",
-     "amb5w7"
-    ],
-    [
-     "appear",
-     "amb5w8"
-    ],
-    [
-     "appear",
-     "amb5w9"
-    ],
-    [
-     "appear",
-     "amb5e0"
-    ],
-    [
-     "appear",
-     "amb5e1"
-    ],
-    [
-     "appear",
-     "amb5e2"
-    ],
-    [
-     "appear",
-     "amb5e3"
-    ],
-    [
-     "appear",
-     "amb5e4"
-    ],
-    [
-     "appear",
-     "amb5e5"
-    ],
-    [
-     "appear",
-     "amb5e6"
-    ],
-    [
-     "appear",
-     "amb5e7"
-    ],
-    [
-     "appear",
-     "amb5e8"
-    ],
-    [
-     "appear",
-     "amb5e9"
+     "@amb5e"
     ],
     [
      "say",
@@ -28348,83 +18400,11 @@
     ],
     [
      "appear",
-     "amb8w0"
+     "@amb8w"
     ],
     [
      "appear",
-     "amb8w1"
-    ],
-    [
-     "appear",
-     "amb8w2"
-    ],
-    [
-     "appear",
-     "amb8w3"
-    ],
-    [
-     "appear",
-     "amb8w4"
-    ],
-    [
-     "appear",
-     "amb8w5"
-    ],
-    [
-     "appear",
-     "amb8w6"
-    ],
-    [
-     "appear",
-     "amb8w7"
-    ],
-    [
-     "appear",
-     "amb8w8"
-    ],
-    [
-     "appear",
-     "amb8w9"
-    ],
-    [
-     "appear",
-     "amb8e0"
-    ],
-    [
-     "appear",
-     "amb8e1"
-    ],
-    [
-     "appear",
-     "amb8e2"
-    ],
-    [
-     "appear",
-     "amb8e3"
-    ],
-    [
-     "appear",
-     "amb8e4"
-    ],
-    [
-     "appear",
-     "amb8e5"
-    ],
-    [
-     "appear",
-     "amb8e6"
-    ],
-    [
-     "appear",
-     "amb8e7"
-    ],
-    [
-     "appear",
-     "amb8e8"
-    ],
-    [
-     "appear",
-     "amb8e9"
+     "@amb8e"
     ],
     [
      "say",
@@ -28458,83 +18438,11 @@
     ],
     [
      "appear",
-     "amb11w0"
+     "@amb11w"
     ],
     [
      "appear",
-     "amb11w1"
-    ],
-    [
-     "appear",
-     "amb11w2"
-    ],
-    [
-     "appear",
-     "amb11w3"
-    ],
-    [
-     "appear",
-     "amb11w4"
-    ],
-    [
-     "appear",
-     "amb11w5"
-    ],
-    [
-     "appear",
-     "amb11w6"
-    ],
-    [
-     "appear",
-     "amb11w7"
-    ],
-    [
-     "appear",
-     "amb11w8"
-    ],
-    [
-     "appear",
-     "amb11w9"
-    ],
-    [
-     "appear",
-     "amb11e0"
-    ],
-    [
-     "appear",
-     "amb11e1"
-    ],
-    [
-     "appear",
-     "amb11e2"
-    ],
-    [
-     "appear",
-     "amb11e3"
-    ],
-    [
-     "appear",
-     "amb11e4"
-    ],
-    [
-     "appear",
-     "amb11e5"
-    ],
-    [
-     "appear",
-     "amb11e6"
-    ],
-    [
-     "appear",
-     "amb11e7"
-    ],
-    [
-     "appear",
-     "amb11e8"
-    ],
-    [
-     "appear",
-     "amb11e9"
+     "@amb11e"
     ],
     [
      "say",
@@ -28568,83 +18476,11 @@
     ],
     [
      "appear",
-     "amb14w0"
+     "@amb14w"
     ],
     [
      "appear",
-     "amb14w1"
-    ],
-    [
-     "appear",
-     "amb14w2"
-    ],
-    [
-     "appear",
-     "amb14w3"
-    ],
-    [
-     "appear",
-     "amb14w4"
-    ],
-    [
-     "appear",
-     "amb14w5"
-    ],
-    [
-     "appear",
-     "amb14w6"
-    ],
-    [
-     "appear",
-     "amb14w7"
-    ],
-    [
-     "appear",
-     "amb14w8"
-    ],
-    [
-     "appear",
-     "amb14w9"
-    ],
-    [
-     "appear",
-     "amb14e0"
-    ],
-    [
-     "appear",
-     "amb14e1"
-    ],
-    [
-     "appear",
-     "amb14e2"
-    ],
-    [
-     "appear",
-     "amb14e3"
-    ],
-    [
-     "appear",
-     "amb14e4"
-    ],
-    [
-     "appear",
-     "amb14e5"
-    ],
-    [
-     "appear",
-     "amb14e6"
-    ],
-    [
-     "appear",
-     "amb14e7"
-    ],
-    [
-     "appear",
-     "amb14e8"
-    ],
-    [
-     "appear",
-     "amb14e9"
+     "@amb14e"
     ],
     [
      "say",
@@ -28678,83 +18514,11 @@
     ],
     [
      "appear",
-     "amb17w0"
+     "@amb17w"
     ],
     [
      "appear",
-     "amb17w1"
-    ],
-    [
-     "appear",
-     "amb17w2"
-    ],
-    [
-     "appear",
-     "amb17w3"
-    ],
-    [
-     "appear",
-     "amb17w4"
-    ],
-    [
-     "appear",
-     "amb17w5"
-    ],
-    [
-     "appear",
-     "amb17w6"
-    ],
-    [
-     "appear",
-     "amb17w7"
-    ],
-    [
-     "appear",
-     "amb17w8"
-    ],
-    [
-     "appear",
-     "amb17w9"
-    ],
-    [
-     "appear",
-     "amb17e0"
-    ],
-    [
-     "appear",
-     "amb17e1"
-    ],
-    [
-     "appear",
-     "amb17e2"
-    ],
-    [
-     "appear",
-     "amb17e3"
-    ],
-    [
-     "appear",
-     "amb17e4"
-    ],
-    [
-     "appear",
-     "amb17e5"
-    ],
-    [
-     "appear",
-     "amb17e6"
-    ],
-    [
-     "appear",
-     "amb17e7"
-    ],
-    [
-     "appear",
-     "amb17e8"
-    ],
-    [
-     "appear",
-     "amb17e9"
+     "@amb17e"
     ],
     [
      "say",
@@ -28788,83 +18552,11 @@
     ],
     [
      "appear",
-     "amb20w0"
+     "@amb20w"
     ],
     [
      "appear",
-     "amb20w1"
-    ],
-    [
-     "appear",
-     "amb20w2"
-    ],
-    [
-     "appear",
-     "amb20w3"
-    ],
-    [
-     "appear",
-     "amb20w4"
-    ],
-    [
-     "appear",
-     "amb20w5"
-    ],
-    [
-     "appear",
-     "amb20w6"
-    ],
-    [
-     "appear",
-     "amb20w7"
-    ],
-    [
-     "appear",
-     "amb20w8"
-    ],
-    [
-     "appear",
-     "amb20w9"
-    ],
-    [
-     "appear",
-     "amb20e0"
-    ],
-    [
-     "appear",
-     "amb20e1"
-    ],
-    [
-     "appear",
-     "amb20e2"
-    ],
-    [
-     "appear",
-     "amb20e3"
-    ],
-    [
-     "appear",
-     "amb20e4"
-    ],
-    [
-     "appear",
-     "amb20e5"
-    ],
-    [
-     "appear",
-     "amb20e6"
-    ],
-    [
-     "appear",
-     "amb20e7"
-    ],
-    [
-     "appear",
-     "amb20e8"
-    ],
-    [
-     "appear",
-     "amb20e9"
+     "@amb20e"
     ],
     [
      "say",
@@ -28898,83 +18590,11 @@
     ],
     [
      "appear",
-     "amb23w0"
+     "@amb23w"
     ],
     [
      "appear",
-     "amb23w1"
-    ],
-    [
-     "appear",
-     "amb23w2"
-    ],
-    [
-     "appear",
-     "amb23w3"
-    ],
-    [
-     "appear",
-     "amb23w4"
-    ],
-    [
-     "appear",
-     "amb23w5"
-    ],
-    [
-     "appear",
-     "amb23w6"
-    ],
-    [
-     "appear",
-     "amb23w7"
-    ],
-    [
-     "appear",
-     "amb23w8"
-    ],
-    [
-     "appear",
-     "amb23w9"
-    ],
-    [
-     "appear",
-     "amb23e0"
-    ],
-    [
-     "appear",
-     "amb23e1"
-    ],
-    [
-     "appear",
-     "amb23e2"
-    ],
-    [
-     "appear",
-     "amb23e3"
-    ],
-    [
-     "appear",
-     "amb23e4"
-    ],
-    [
-     "appear",
-     "amb23e5"
-    ],
-    [
-     "appear",
-     "amb23e6"
-    ],
-    [
-     "appear",
-     "amb23e7"
-    ],
-    [
-     "appear",
-     "amb23e8"
-    ],
-    [
-     "appear",
-     "amb23e9"
+     "@amb23e"
     ],
     [
      "say",

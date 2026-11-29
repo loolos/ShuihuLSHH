@@ -14,7 +14,11 @@
       15
     ]
   },
-  "bgm": ["lament", "tense", "sad"],
+  "bgm": [
+    "lament",
+    "tense",
+    "sad"
+  ],
   "units": [
     {
       "id": "songjiang",
@@ -116,7 +120,10 @@
       "facing": 3,
       "name": "土兵",
       "hidden": true,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "tubing-"
+      ]
     },
     {
       "id": "tubing-2",
@@ -129,7 +136,10 @@
       "facing": 3,
       "name": "土兵",
       "hidden": true,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "tubing-"
+      ]
     },
     {
       "id": "tubing-3",
@@ -142,7 +152,10 @@
       "facing": 1,
       "name": "土兵",
       "hidden": true,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "tubing-"
+      ]
     },
     {
       "id": "tubing-4",
@@ -155,7 +168,10 @@
       "facing": 3,
       "name": "土兵",
       "hidden": true,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "tubing-"
+      ]
     },
     {
       "id": "tubing-5",
@@ -168,7 +184,10 @@
       "facing": 1,
       "name": "土兵",
       "hidden": true,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "tubing-"
+      ]
     },
     {
       "id": "tubing-6",
@@ -181,7 +200,10 @@
       "facing": 3,
       "name": "土兵",
       "hidden": true,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "tubing-"
+      ]
     },
     {
       "id": "tubing-7",
@@ -194,7 +216,10 @@
       "facing": 0,
       "name": "土兵",
       "hidden": true,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "tubing-"
+      ]
     },
     {
       "id": "tubing-8",
@@ -207,7 +232,10 @@
       "facing": 0,
       "name": "土兵",
       "hidden": true,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "tubing-"
+      ]
     },
     {
       "id": "tubing-9",
@@ -220,7 +248,10 @@
       "facing": 0,
       "name": "土兵",
       "hidden": true,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "tubing-"
+      ]
     },
     {
       "id": "tubing-10",
@@ -233,7 +264,10 @@
       "facing": 0,
       "name": "土兵",
       "hidden": true,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "tubing-"
+      ]
     },
     {
       "id": "tubing-11",
@@ -246,7 +280,10 @@
       "facing": 0,
       "name": "土兵",
       "hidden": true,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "tubing-"
+      ]
     },
     {
       "id": "tubing-12",
@@ -259,7 +296,10 @@
       "facing": 0,
       "name": "土兵",
       "hidden": true,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "tubing-"
+      ]
     },
     {
       "id": "tubing-13",
@@ -272,7 +312,10 @@
       "facing": 1,
       "name": "土兵",
       "hidden": true,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "tubing-"
+      ]
     },
     {
       "id": "tubing-14",
@@ -285,7 +328,10 @@
       "facing": 1,
       "name": "土兵",
       "hidden": true,
-      "levelOffset": -2
+      "levelOffset": -2,
+      "tags": [
+        "tubing-"
+      ]
     }
   ],
   "script": [
@@ -365,59 +411,7 @@
         ],
         [
           "appear",
-          "tubing-1"
-        ],
-        [
-          "appear",
-          "tubing-2"
-        ],
-        [
-          "appear",
-          "tubing-3"
-        ],
-        [
-          "appear",
-          "tubing-4"
-        ],
-        [
-          "appear",
-          "tubing-5"
-        ],
-        [
-          "appear",
-          "tubing-6"
-        ],
-        [
-          "appear",
-          "tubing-7"
-        ],
-        [
-          "appear",
-          "tubing-8"
-        ],
-        [
-          "appear",
-          "tubing-9"
-        ],
-        [
-          "appear",
-          "tubing-10"
-        ],
-        [
-          "appear",
-          "tubing-11"
-        ],
-        [
-          "appear",
-          "tubing-12"
-        ],
-        [
-          "appear",
-          "tubing-13"
-        ],
-        [
-          "appear",
-          "tubing-14"
+          "@tubing-"
         ],
         [
           "focus",
@@ -513,124 +507,7 @@
         ],
         [
           "standDown",
-          "tubing-1",
-          {
-            "reward": true,
-            "leave": true,
-            "quiet": true
-          }
-        ],
-        [
-          "standDown",
-          "tubing-2",
-          {
-            "reward": true,
-            "leave": true,
-            "quiet": true
-          }
-        ],
-        [
-          "standDown",
-          "tubing-3",
-          {
-            "reward": true,
-            "leave": true,
-            "quiet": true
-          }
-        ],
-        [
-          "standDown",
-          "tubing-4",
-          {
-            "reward": true,
-            "leave": true,
-            "quiet": true
-          }
-        ],
-        [
-          "standDown",
-          "tubing-5",
-          {
-            "reward": true,
-            "leave": true,
-            "quiet": true
-          }
-        ],
-        [
-          "standDown",
-          "tubing-6",
-          {
-            "reward": true,
-            "leave": true,
-            "quiet": true
-          }
-        ],
-        [
-          "standDown",
-          "tubing-7",
-          {
-            "reward": true,
-            "leave": true,
-            "quiet": true
-          }
-        ],
-        [
-          "standDown",
-          "tubing-8",
-          {
-            "reward": true,
-            "leave": true,
-            "quiet": true
-          }
-        ],
-        [
-          "standDown",
-          "tubing-9",
-          {
-            "reward": true,
-            "leave": true,
-            "quiet": true
-          }
-        ],
-        [
-          "standDown",
-          "tubing-10",
-          {
-            "reward": true,
-            "leave": true,
-            "quiet": true
-          }
-        ],
-        [
-          "standDown",
-          "tubing-11",
-          {
-            "reward": true,
-            "leave": true,
-            "quiet": true
-          }
-        ],
-        [
-          "standDown",
-          "tubing-12",
-          {
-            "reward": true,
-            "leave": true,
-            "quiet": true
-          }
-        ],
-        [
-          "standDown",
-          "tubing-13",
-          {
-            "reward": true,
-            "leave": true,
-            "quiet": true
-          }
-        ],
-        [
-          "standDown",
-          "tubing-14",
+          "@tubing-",
           {
             "reward": true,
             "leave": true,
@@ -747,124 +624,7 @@
         ],
         [
           "standDown",
-          "tubing-1",
-          {
-            "reward": true,
-            "leave": true,
-            "quiet": true
-          }
-        ],
-        [
-          "standDown",
-          "tubing-2",
-          {
-            "reward": true,
-            "leave": true,
-            "quiet": true
-          }
-        ],
-        [
-          "standDown",
-          "tubing-3",
-          {
-            "reward": true,
-            "leave": true,
-            "quiet": true
-          }
-        ],
-        [
-          "standDown",
-          "tubing-4",
-          {
-            "reward": true,
-            "leave": true,
-            "quiet": true
-          }
-        ],
-        [
-          "standDown",
-          "tubing-5",
-          {
-            "reward": true,
-            "leave": true,
-            "quiet": true
-          }
-        ],
-        [
-          "standDown",
-          "tubing-6",
-          {
-            "reward": true,
-            "leave": true,
-            "quiet": true
-          }
-        ],
-        [
-          "standDown",
-          "tubing-7",
-          {
-            "reward": true,
-            "leave": true,
-            "quiet": true
-          }
-        ],
-        [
-          "standDown",
-          "tubing-8",
-          {
-            "reward": true,
-            "leave": true,
-            "quiet": true
-          }
-        ],
-        [
-          "standDown",
-          "tubing-9",
-          {
-            "reward": true,
-            "leave": true,
-            "quiet": true
-          }
-        ],
-        [
-          "standDown",
-          "tubing-10",
-          {
-            "reward": true,
-            "leave": true,
-            "quiet": true
-          }
-        ],
-        [
-          "standDown",
-          "tubing-11",
-          {
-            "reward": true,
-            "leave": true,
-            "quiet": true
-          }
-        ],
-        [
-          "standDown",
-          "tubing-12",
-          {
-            "reward": true,
-            "leave": true,
-            "quiet": true
-          }
-        ],
-        [
-          "standDown",
-          "tubing-13",
-          {
-            "reward": true,
-            "leave": true,
-            "quiet": true
-          }
-        ],
-        [
-          "standDown",
-          "tubing-14",
+          "@tubing-",
           {
             "reward": true,
             "leave": true,

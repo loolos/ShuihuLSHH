@@ -8,7 +8,10 @@
   "map": {
     "custom": "baihu-cundian"
   },
-  "bgm": ["comic", "battle"],
+  "bgm": [
+    "comic",
+    "battle"
+  ],
   "units": [
     {
       "id": "wusong",
@@ -76,7 +79,10 @@
       "y": 11,
       "level": 28,
       "name": "孔家庄客",
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "zhuangke-"
+      ]
     },
     {
       "id": "zhuangke-2",
@@ -86,7 +92,10 @@
       "y": 12,
       "level": 28,
       "name": "孔家庄客",
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "zhuangke-"
+      ]
     },
     {
       "id": "zhuangke-3",
@@ -96,7 +105,10 @@
       "y": 11,
       "level": 28,
       "name": "孔家庄客",
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "zhuangke-"
+      ]
     },
     {
       "id": "zhuangke-4",
@@ -106,7 +118,10 @@
       "y": 12,
       "level": 28,
       "name": "孔家庄客",
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "zhuangke-"
+      ]
     },
     {
       "id": "zhuangke-5",
@@ -116,7 +131,10 @@
       "y": 0,
       "level": 28,
       "name": "孔家庄客",
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "zhuangke-"
+      ]
     },
     {
       "id": "zhuangke-6",
@@ -126,7 +144,10 @@
       "y": 1,
       "level": 28,
       "name": "孔家庄客",
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "zhuangke-"
+      ]
     },
     {
       "id": "kongming-a",
@@ -313,27 +334,7 @@
         ],
         [
           "appear",
-          "zhuangke-1"
-        ],
-        [
-          "appear",
-          "zhuangke-2"
-        ],
-        [
-          "appear",
-          "zhuangke-3"
-        ],
-        [
-          "appear",
-          "zhuangke-4"
-        ],
-        [
-          "appear",
-          "zhuangke-5"
-        ],
-        [
-          "appear",
-          "zhuangke-6"
+          "@zhuangke-"
         ],
         [
           "flag",

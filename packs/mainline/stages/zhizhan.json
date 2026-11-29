@@ -8,7 +8,11 @@
   "map": {
     "custom": "guanfu"
   },
-  "bgm": ["intrigue", "eerie", "story"],
+  "bgm": [
+    "intrigue",
+    "eerie",
+    "story"
+  ],
   "units": [
     {
       "id": "huarong",
@@ -20,7 +24,8 @@
       "facing": 1
     },
     {
-      "id": "songjiang", "facing": 0,
+      "id": "songjiang",
+      "facing": 0,
       "class": "sj-fugitive",
       "side": "player",
       "x": 13,
@@ -62,7 +67,10 @@
       "ai": 8,
       "hidden": true,
       "name": "伏兵",
-      "levelOffset": -1
+      "levelOffset": -1,
+      "tags": [
+        "amb-"
+      ]
     },
     {
       "id": "amb-2",
@@ -74,7 +82,10 @@
       "ai": 8,
       "hidden": true,
       "name": "伏兵",
-      "levelOffset": -1
+      "levelOffset": -1,
+      "tags": [
+        "amb-"
+      ]
     },
     {
       "id": "amb-3",
@@ -86,7 +97,10 @@
       "ai": 8,
       "hidden": true,
       "name": "伏兵",
-      "levelOffset": -1
+      "levelOffset": -1,
+      "tags": [
+        "amb-"
+      ]
     },
     {
       "id": "amb-4",
@@ -98,7 +112,10 @@
       "ai": 8,
       "hidden": true,
       "name": "伏兵",
-      "levelOffset": -1
+      "levelOffset": -1,
+      "tags": [
+        "amb-"
+      ]
     }
   ],
   "script": [
@@ -191,19 +208,7 @@
         ],
         [
           "appear",
-          "amb-1"
-        ],
-        [
-          "appear",
-          "amb-2"
-        ],
-        [
-          "appear",
-          "amb-3"
-        ],
-        [
-          "appear",
-          "amb-4"
+          "@amb-"
         ],
         [
           "move",

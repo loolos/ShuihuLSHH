@@ -8,7 +8,10 @@
  "map": {
   "custom": "zishijie"
  },
- "bgm": ["battle", "rock"],
+ "bgm": [
+  "battle",
+  "rock"
+ ],
  "units": [
   {
    "id": "shixiu",
@@ -74,7 +77,10 @@
    "facing": 3,
    "ai": 2,
    "name": "军汉",
-   "levelOffset": -2
+   "levelOffset": -2,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "a2",
@@ -86,7 +92,10 @@
    "facing": 2,
    "ai": 2,
    "name": "军汉",
-   "levelOffset": -2
+   "levelOffset": -2,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "a3",
@@ -98,7 +107,10 @@
    "facing": 1,
    "ai": 2,
    "name": "军汉",
-   "levelOffset": -2
+   "levelOffset": -2,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "a4",
@@ -110,7 +122,10 @@
    "facing": 3,
    "ai": 2,
    "name": "军汉",
-   "levelOffset": -2
+   "levelOffset": -2,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "a5",
@@ -122,7 +137,10 @@
    "facing": 0,
    "ai": 2,
    "name": "军汉",
-   "levelOffset": -2
+   "levelOffset": -2,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "a6",
@@ -134,7 +152,10 @@
    "facing": 1,
    "ai": 2,
    "name": "军汉",
-   "levelOffset": -2
+   "levelOffset": -2,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "b1",
@@ -146,7 +167,10 @@
    "facing": 3,
    "ai": 2,
    "name": "泼皮",
-   "levelOffset": -3
+   "levelOffset": -3,
+   "tags": [
+    "b"
+   ]
   },
   {
    "id": "b2",
@@ -158,7 +182,10 @@
    "facing": 3,
    "ai": 2,
    "name": "泼皮",
-   "levelOffset": -3
+   "levelOffset": -3,
+   "tags": [
+    "b"
+   ]
   },
   {
    "id": "b3",
@@ -170,7 +197,10 @@
    "facing": 3,
    "ai": 2,
    "name": "泼皮",
-   "levelOffset": -3
+   "levelOffset": -3,
+   "tags": [
+    "b"
+   ]
   },
   {
    "id": "b4",
@@ -182,7 +212,10 @@
    "facing": 3,
    "ai": 2,
    "name": "泼皮",
-   "levelOffset": -3
+   "levelOffset": -3,
+   "tags": [
+    "b"
+   ]
   },
   {
    "id": "c1",
@@ -195,7 +228,10 @@
    "ai": 0,
    "name": "军汉",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "c2",
@@ -208,7 +244,10 @@
    "ai": 0,
    "name": "军汉",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "c3",
@@ -221,7 +260,10 @@
    "ai": 0,
    "name": "军汉",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "c4",
@@ -234,7 +276,10 @@
    "ai": 0,
    "name": "军汉",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "c5",
@@ -247,7 +292,10 @@
    "ai": 0,
    "name": "军汉",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "c6",
@@ -260,7 +308,10 @@
    "ai": 0,
    "name": "军汉",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   }
  ],
  "script": [
@@ -373,32 +424,7 @@
     ],
     [
      "setAi",
-     "a1",
-     0
-    ],
-    [
-     "setAi",
-     "a2",
-     0
-    ],
-    [
-     "setAi",
-     "a3",
-     0
-    ],
-    [
-     "setAi",
-     "a4",
-     0
-    ],
-    [
-     "setAi",
-     "a5",
-     0
-    ],
-    [
-     "setAi",
-     "a6",
+     "@a",
      0
     ],
     [
@@ -453,27 +479,7 @@
     ],
     [
      "appear",
-     "c1"
-    ],
-    [
-     "appear",
-     "c2"
-    ],
-    [
-     "appear",
-     "c3"
-    ],
-    [
-     "appear",
-     "c4"
-    ],
-    [
-     "appear",
-     "c5"
-    ],
-    [
-     "appear",
-     "c6"
+     "@c"
     ],
     [
      "say",
@@ -529,7 +535,7 @@
    "do": [
     [
      "standDown",
-     "a1",
+     "@a",
      {
       "reward": true,
       "leave": true,
@@ -538,7 +544,7 @@
     ],
     [
      "standDown",
-     "a2",
+     "@b",
      {
       "reward": true,
       "leave": true,
@@ -547,124 +553,7 @@
     ],
     [
      "standDown",
-     "a3",
-     {
-      "reward": true,
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "a4",
-     {
-      "reward": true,
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "a5",
-     {
-      "reward": true,
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "a6",
-     {
-      "reward": true,
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "b1",
-     {
-      "reward": true,
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "b2",
-     {
-      "reward": true,
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "b3",
-     {
-      "reward": true,
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "b4",
-     {
-      "reward": true,
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "c1",
-     {
-      "reward": true,
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "c2",
-     {
-      "reward": true,
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "c3",
-     {
-      "reward": true,
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "c4",
-     {
-      "reward": true,
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "c5",
-     {
-      "reward": true,
-      "leave": true,
-      "quiet": true
-     }
-    ],
-    [
-     "standDown",
-     "c6",
+     "@c",
      {
       "reward": true,
       "leave": true,

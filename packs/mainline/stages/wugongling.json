@@ -8,10 +8,15 @@
   "map": {
     "custom": "wugongling"
   },
-  "bgm": ["night", "eerie", "nightduel"],
+  "bgm": [
+    "night",
+    "eerie",
+    "nightduel"
+  ],
   "units": [
     {
-      "id": "wusong", "facing": 0,
+      "id": "wusong",
+      "facing": 0,
       "class": "wusong",
       "side": "player",
       "x": 12,
@@ -19,7 +24,8 @@
       "level": 29
     },
     {
-      "id": "hero", "facing": 0,
+      "id": "hero",
+      "facing": 0,
       "class": 0,
       "side": "player",
       "x": 11,
@@ -27,7 +33,8 @@
       "level": 29
     },
     {
-      "id": "likui", "facing": 0,
+      "id": "likui",
+      "facing": 0,
       "class": "likui",
       "side": "player",
       "x": 13,
@@ -35,7 +42,8 @@
       "level": 29
     },
     {
-      "id": "huarong", "facing": 0,
+      "id": "huarong",
+      "facing": 0,
       "class": "huarong",
       "side": "player",
       "x": 10,
@@ -187,7 +195,10 @@
       "y": 1,
       "level": 28,
       "name": "岭后强人",
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave-"
+      ]
     },
     {
       "id": "wave-2",
@@ -197,7 +208,10 @@
       "y": 0,
       "level": 28,
       "name": "岭后强人",
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave-"
+      ]
     },
     {
       "id": "wave-3",
@@ -207,7 +221,10 @@
       "y": 1,
       "level": 28,
       "name": "岭后强人",
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave-"
+      ]
     },
     {
       "id": "wave-4",
@@ -217,7 +234,10 @@
       "y": 3,
       "level": 28,
       "name": "岭后强人",
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave-"
+      ]
     },
     {
       "id": "wave-5",
@@ -227,7 +247,10 @@
       "y": 13,
       "level": 28,
       "name": "岭后强人",
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave-"
+      ]
     },
     {
       "id": "wave-6",
@@ -237,7 +260,10 @@
       "y": 15,
       "level": 28,
       "name": "岭后强人",
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave-"
+      ]
     },
     {
       "id": "wave5-1",
@@ -247,7 +273,10 @@
       "y": 22,
       "level": 28,
       "name": "岭后强人",
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave5-"
+      ]
     },
     {
       "id": "wave5-2",
@@ -257,7 +286,10 @@
       "y": 24,
       "level": 28,
       "name": "岭后强人",
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave5-"
+      ]
     },
     {
       "id": "wave5-3",
@@ -267,7 +299,10 @@
       "y": 25,
       "level": 28,
       "name": "岭后强人",
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave5-"
+      ]
     },
     {
       "id": "wave5-4",
@@ -277,7 +312,10 @@
       "y": 21,
       "level": 28,
       "name": "岭后强人",
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave5-"
+      ]
     },
     {
       "id": "wave5-5",
@@ -287,7 +325,10 @@
       "y": 24,
       "level": 28,
       "name": "岭后强人",
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave5-"
+      ]
     },
     {
       "id": "wave5-6",
@@ -297,7 +338,10 @@
       "y": 23,
       "level": 28,
       "name": "岭后强人",
-      "hidden": true
+      "hidden": true,
+      "tags": [
+        "wave5-"
+      ]
     }
   ],
   "script": [
@@ -405,51 +449,11 @@
         ],
         [
           "appear",
-          "wave-1"
+          "@wave-"
         ],
         [
           "appear",
-          "wave-2"
-        ],
-        [
-          "appear",
-          "wave-3"
-        ],
-        [
-          "appear",
-          "wave-4"
-        ],
-        [
-          "appear",
-          "wave-5"
-        ],
-        [
-          "appear",
-          "wave-6"
-        ],
-        [
-          "appear",
-          "wave5-1"
-        ],
-        [
-          "appear",
-          "wave5-2"
-        ],
-        [
-          "appear",
-          "wave5-3"
-        ],
-        [
-          "appear",
-          "wave5-4"
-        ],
-        [
-          "appear",
-          "wave5-5"
-        ],
-        [
-          "appear",
-          "wave5-6"
+          "@wave5-"
         ],
         [
           "flag",

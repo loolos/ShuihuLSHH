@@ -4,7 +4,11 @@
   "map": {
     "base": "N05"
   },
-  "bgm": ["rescue", "boss", "tense"],
+  "bgm": [
+    "rescue",
+    "boss",
+    "tense"
+  ],
   "units": [
     {
       "id": "likui",
@@ -707,7 +711,8 @@
     },
     {
       "id": "qb1",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 28,
       "y": 11,
@@ -717,7 +722,8 @@
     },
     {
       "id": "qb2",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 28,
       "y": 12,
@@ -727,7 +733,8 @@
     },
     {
       "id": "qb3",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 28,
       "y": 13,
@@ -737,7 +744,8 @@
     },
     {
       "id": "qb4",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 27,
       "y": 11,
@@ -747,7 +755,8 @@
     },
     {
       "id": "qb5",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 27,
       "y": 12,
@@ -757,7 +766,8 @@
     },
     {
       "id": "qb6",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 27,
       "y": 13,
@@ -767,14 +777,18 @@
     },
     {
       "id": "qf1",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 39,
       "y": 23,
       "facing": 0,
       "level": 24,
       "hidden": true,
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "qf"
+      ]
     },
     {
       "id": "qf2",
@@ -785,55 +799,75 @@
       "facing": 0,
       "level": 26,
       "hidden": true,
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "qf"
+      ]
     },
     {
       "id": "qf3",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 43,
       "y": 23,
       "facing": 0,
       "level": 24,
       "hidden": true,
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "qf"
+      ]
     },
     {
       "id": "qf4",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 39,
       "y": 25,
       "facing": 0,
       "level": 24,
       "hidden": true,
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "qf"
+      ]
     },
     {
       "id": "qf5",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 41,
       "y": 25,
       "facing": 0,
       "level": 24,
       "hidden": true,
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "qf"
+      ]
     },
     {
       "id": "qf6",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 43,
       "y": 25,
       "facing": 0,
       "level": 24,
       "hidden": true,
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "qf"
+      ]
     },
     {
       "id": "qg1",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 40,
       "y": 30,
@@ -855,7 +889,8 @@
     },
     {
       "id": "qg3",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 42,
       "y": 30,
@@ -866,7 +901,8 @@
     },
     {
       "id": "qg4",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 40,
       "y": 31,
@@ -877,7 +913,8 @@
     },
     {
       "id": "qg5",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 41,
       "y": 31,
@@ -888,7 +925,8 @@
     },
     {
       "id": "qg6",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 42,
       "y": 31,
@@ -1019,7 +1057,8 @@
     },
     {
       "id": "w3_1",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 49,
       "y": 21,
@@ -1027,11 +1066,15 @@
       "level": 24,
       "hidden": true,
       "name": "骑兵",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "w3_"
+      ]
     },
     {
       "id": "w3_2",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 47,
       "y": 23,
@@ -1039,7 +1082,10 @@
       "level": 24,
       "hidden": true,
       "name": "骑兵",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "w3_"
+      ]
     },
     {
       "id": "w3_3",
@@ -1051,7 +1097,10 @@
       "level": 22,
       "hidden": true,
       "name": "土兵",
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "w3_"
+      ]
     },
     {
       "id": "w3_4",
@@ -1063,11 +1112,15 @@
       "level": 22,
       "hidden": true,
       "name": "土兵",
-      "levelOffset": 1
+      "levelOffset": 1,
+      "tags": [
+        "w3_"
+      ]
     },
     {
       "id": "w6_1",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 39,
       "y": 43,
@@ -1079,7 +1132,8 @@
     },
     {
       "id": "w6_1b",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 39,
       "y": 42,
@@ -1161,7 +1215,8 @@
     },
     {
       "id": "w9_1",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 36,
       "y": 48,
@@ -1173,7 +1228,8 @@
     },
     {
       "id": "w9_1b",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 36,
       "y": 47,
@@ -1263,7 +1319,10 @@
       "level": 23,
       "hidden": true,
       "name": "官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "x2_"
+      ]
     },
     {
       "id": "x2_2",
@@ -1275,7 +1334,10 @@
       "level": 23,
       "hidden": true,
       "name": "官吏",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "x2_"
+      ]
     },
     {
       "id": "x2_3",
@@ -1287,7 +1349,10 @@
       "level": 23,
       "hidden": true,
       "name": "土兵",
-      "levelOffset": 2
+      "levelOffset": 2,
+      "tags": [
+        "x2_"
+      ]
     },
     {
       "id": "x3_1",
@@ -1314,7 +1379,8 @@
     },
     {
       "id": "x5_1",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 43,
       "y": 36,
@@ -1326,7 +1392,8 @@
     },
     {
       "id": "x5_1b",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 43,
       "y": 35,
@@ -1338,7 +1405,8 @@
     },
     {
       "id": "x5_2",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 44,
       "y": 36,
@@ -1350,7 +1418,8 @@
     },
     {
       "id": "x5_2b",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 44,
       "y": 35,
@@ -1444,7 +1513,8 @@
     },
     {
       "id": "x8_2",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 45,
       "y": 40,
@@ -1456,7 +1526,8 @@
     },
     {
       "id": "x8_2b",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 45,
       "y": 39,
@@ -1468,7 +1539,8 @@
     },
     {
       "id": "x8_3",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 46,
       "y": 40,
@@ -1480,7 +1552,8 @@
     },
     {
       "id": "x8_3b",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 46,
       "y": 39,
@@ -1514,7 +1587,8 @@
     },
     {
       "id": "x9_1",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 37,
       "y": 49,
@@ -1526,7 +1600,8 @@
     },
     {
       "id": "x9_1b",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 37,
       "y": 48,
@@ -1643,7 +1718,8 @@
     },
     {
       "id": "s7_1",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 40,
       "y": 40,
@@ -1655,7 +1731,8 @@
     },
     {
       "id": "s7_1b",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 40,
       "y": 39,
@@ -1667,7 +1744,8 @@
     },
     {
       "id": "s7_2",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 42,
       "y": 40,
@@ -1679,7 +1757,8 @@
     },
     {
       "id": "s7_2b",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 42,
       "y": 39,
@@ -1774,7 +1853,8 @@
     },
     {
       "id": "rn0_3",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 46,
       "y": 4,
@@ -1821,7 +1901,8 @@
     },
     {
       "id": "rn1_3",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 46,
       "y": 4,
@@ -1868,7 +1949,8 @@
     },
     {
       "id": "rn2_3",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 46,
       "y": 4,
@@ -1915,7 +1997,8 @@
     },
     {
       "id": "re0_3",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 53,
       "y": 13,
@@ -1962,7 +2045,8 @@
     },
     {
       "id": "re1_3",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 53,
       "y": 13,
@@ -2009,7 +2093,8 @@
     },
     {
       "id": "re2_3",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 53,
       "y": 13,
@@ -2056,7 +2141,8 @@
     },
     {
       "id": "rw0_3",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 22,
       "y": 10,
@@ -2103,7 +2189,8 @@
     },
     {
       "id": "rw1_3",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 22,
       "y": 10,
@@ -2150,7 +2237,8 @@
     },
     {
       "id": "rw2_3",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 22,
       "y": 10,
@@ -2197,7 +2285,8 @@
     },
     {
       "id": "rm0_3",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 23,
       "y": 23,
@@ -2244,7 +2333,8 @@
     },
     {
       "id": "rm1_3",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 23,
       "y": 23,
@@ -2291,7 +2381,8 @@
     },
     {
       "id": "rm2_3",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 23,
       "y": 23,
@@ -2338,7 +2429,8 @@
     },
     {
       "id": "rl0_3",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 22,
       "y": 43,
@@ -2385,7 +2477,8 @@
     },
     {
       "id": "rl1_3",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 22,
       "y": 43,
@@ -2432,7 +2525,8 @@
     },
     {
       "id": "rl2_3",
-      "class": 43, "enemyRank": "troop",
+      "class": 43,
+      "enemyRank": "troop",
       "side": "enemy",
       "x": 22,
       "y": 43,
@@ -2889,15 +2983,7 @@
         ],
         [
           "appear",
-          "x2_1"
-        ],
-        [
-          "appear",
-          "x2_2"
-        ],
-        [
-          "appear",
-          "x2_3"
+          "@x2_"
         ],
         [
           "respawn",
@@ -2924,7 +3010,11 @@
             ]
           ],
           {
-            "cartAhead": [-5, 0, 0],
+            "cartAhead": [
+              -5,
+              0,
+              0
+            ],
             "say": [
               "囚车往哪里去！",
               "后面的跟上，拖住那辆车！",
@@ -2981,19 +3071,7 @@
         ],
         [
           "appear",
-          "w3_1"
-        ],
-        [
-          "appear",
-          "w3_2"
-        ],
-        [
-          "appear",
-          "w3_3"
-        ],
-        [
-          "appear",
-          "w3_4"
+          "@w3_"
         ],
         [
           "appear",
@@ -3009,27 +3087,7 @@
         ],
         [
           "appear",
-          "qf1"
-        ],
-        [
-          "appear",
-          "qf2"
-        ],
-        [
-          "appear",
-          "qf3"
-        ],
-        [
-          "appear",
-          "qf4"
-        ],
-        [
-          "appear",
-          "qf5"
-        ],
-        [
-          "appear",
-          "qf6"
+          "@qf"
         ],
         [
           "respawn",
@@ -3149,7 +3207,11 @@
             ]
           ],
           {
-            "cartAhead": [-5, 0, 0],
+            "cartAhead": [
+              -5,
+              0,
+              0
+            ],
             "say": [
               "囚车往哪里去！",
               "后面的跟上，拖住那辆车！",
@@ -3346,7 +3408,11 @@
             ]
           ],
           {
-            "cartAhead": [-5, 0, 0],
+            "cartAhead": [
+              -5,
+              0,
+              0
+            ],
             "say": [
               "囚车往哪里去！",
               "后面的跟上，拖住那辆车！",
@@ -3528,7 +3594,11 @@
             ]
           ],
           {
-            "cartAhead": [-5, 0, 0],
+            "cartAhead": [
+              -5,
+              0,
+              0
+            ],
             "say": [
               "囚车往哪里去！",
               "后面的跟上，拖住那辆车！",
@@ -3587,42 +3657,66 @@
           "appear",
           "qg1",
           {
-            "cartAhead": [5, -2, 0]
+            "cartAhead": [
+              5,
+              -2,
+              0
+            ]
           }
         ],
         [
           "appear",
           "qg2",
           {
-            "cartAhead": [5, 0, 0]
+            "cartAhead": [
+              5,
+              0,
+              0
+            ]
           }
         ],
         [
           "appear",
           "qg3",
           {
-            "cartAhead": [5, 2, 0]
+            "cartAhead": [
+              5,
+              2,
+              0
+            ]
           }
         ],
         [
           "appear",
           "qg4",
           {
-            "cartAhead": [7, -2, 0]
+            "cartAhead": [
+              7,
+              -2,
+              0
+            ]
           }
         ],
         [
           "appear",
           "qg5",
           {
-            "cartAhead": [7, 0, 0]
+            "cartAhead": [
+              7,
+              0,
+              0
+            ]
           }
         ],
         [
           "appear",
           "qg6",
           {
-            "cartAhead": [7, 2, 0]
+            "cartAhead": [
+              7,
+              2,
+              0
+            ]
           }
         ],
         [
@@ -3743,7 +3837,11 @@
             ]
           ],
           {
-            "cartAhead": [-5, 0, 0],
+            "cartAhead": [
+              -5,
+              0,
+              0
+            ],
             "say": [
               "囚车往哪里去！",
               "后面的跟上，拖住那辆车！",
@@ -3881,7 +3979,11 @@
             ]
           ],
           {
-            "cartAhead": [-5, 0, 0],
+            "cartAhead": [
+              -5,
+              0,
+              0
+            ],
             "say": [
               "囚车往哪里去！",
               "后面的跟上，拖住那辆车！",
@@ -4019,7 +4121,11 @@
             ]
           ],
           {
-            "cartAhead": [-5, 0, 0],
+            "cartAhead": [
+              -5,
+              0,
+              0
+            ],
             "say": [
               "囚车往哪里去！",
               "后面的跟上，拖住那辆车！",
@@ -4177,7 +4283,11 @@
             ]
           ],
           {
-            "cartAhead": [-5, 0, 0],
+            "cartAhead": [
+              -5,
+              0,
+              0
+            ],
             "say": [
               "囚车往哪里去！",
               "后面的跟上，拖住那辆车！",
@@ -4283,7 +4393,11 @@
             ]
           ],
           {
-            "cartAhead": [-5, 0, 0],
+            "cartAhead": [
+              -5,
+              0,
+              0
+            ],
             "say": [
               "囚车往哪里去！",
               "后面的跟上，拖住那辆车！",
@@ -4295,7 +4409,10 @@
     },
     {
       "on": {
-        "turn": 11
+        "turn": [
+          11,
+          12
+        ]
       },
       "do": [
         [
@@ -4385,7 +4502,11 @@
             ]
           ],
           {
-            "cartAhead": [-5, 0, 0],
+            "cartAhead": [
+              -5,
+              0,
+              0
+            ],
             "say": [
               "囚车往哪里去！",
               "后面的跟上，拖住那辆车！",
@@ -4393,109 +4514,8 @@
             ]
           }
         ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 12
-      },
-      "do": [
-        [
-          "respawn",
-          [
-            [
-              "rm0_0",
-              "rm0_1",
-              "rm0_2",
-              "rm0_3"
-            ],
-            [
-              "rm1_0",
-              "rm1_1",
-              "rm1_2",
-              "rm1_3"
-            ],
-            [
-              "rm2_0",
-              "rm2_1",
-              "rm2_2",
-              "rm2_3"
-            ]
-          ],
-          {
-            "say": [
-              "休叫劫囚车的走了！",
-              "拿住梁山泊的贼，知府相公重重有赏！",
-              "把囚车拖回法场去！",
-              "围住那辆车子！"
-            ]
-          }
-        ],
-        [
-          "respawn",
-          [
-            [
-              "rl0_0",
-              "rl0_1",
-              "rl0_2",
-              "rl0_3"
-            ],
-            [
-              "rl1_0",
-              "rl1_1",
-              "rl1_2",
-              "rl1_3"
-            ],
-            [
-              "rl2_0",
-              "rl2_1",
-              "rl2_2",
-              "rl2_3"
-            ]
-          ],
-          {
-            "say": [
-              "休叫劫囚车的走了！",
-              "拿住梁山泊的贼，知府相公重重有赏！",
-              "把囚车拖回法场去！",
-              "围住那辆车子！"
-            ]
-          }
-        ],
-        [
-          "respawn",
-          [
-            [
-              "rb0_0",
-              "rb0_1"
-            ],
-            [
-              "rb1_0",
-              "rb1_1"
-            ],
-            [
-              "rb2_0",
-              "rb2_1"
-            ],
-            [
-              "rb3_0",
-              "rb3_1"
-            ],
-            [
-              "rb4_0",
-              "rb4_1"
-            ]
-          ],
-          {
-            "cartAhead": [-5, 0, 0],
-            "say": [
-              "囚车往哪里去！",
-              "后面的跟上，拖住那辆车！",
-              "休叫反贼走了！"
-            ]
-          }
-        ]
-      ]
+      ],
+      "repeat": true
     },
     {
       "on": {
@@ -4589,7 +4609,11 @@
             ]
           ],
           {
-            "cartAhead": [-5, 0, 0],
+            "cartAhead": [
+              -5,
+              0,
+              0
+            ],
             "say": [
               "囚车往哪里去！",
               "后面的跟上，拖住那辆车！",
@@ -4601,7 +4625,10 @@
     },
     {
       "on": {
-        "turn": 14
+        "turn": [
+          14,
+          15
+        ]
       },
       "do": [
         [
@@ -4691,7 +4718,11 @@
             ]
           ],
           {
-            "cartAhead": [-5, 0, 0],
+            "cartAhead": [
+              -5,
+              0,
+              0
+            ],
             "say": [
               "囚车往哪里去！",
               "后面的跟上，拖住那辆车！",
@@ -4699,109 +4730,8 @@
             ]
           }
         ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 15
-      },
-      "do": [
-        [
-          "respawn",
-          [
-            [
-              "rm0_0",
-              "rm0_1",
-              "rm0_2",
-              "rm0_3"
-            ],
-            [
-              "rm1_0",
-              "rm1_1",
-              "rm1_2",
-              "rm1_3"
-            ],
-            [
-              "rm2_0",
-              "rm2_1",
-              "rm2_2",
-              "rm2_3"
-            ]
-          ],
-          {
-            "say": [
-              "休叫劫囚车的走了！",
-              "拿住梁山泊的贼，知府相公重重有赏！",
-              "把囚车拖回法场去！",
-              "围住那辆车子！"
-            ]
-          }
-        ],
-        [
-          "respawn",
-          [
-            [
-              "rl0_0",
-              "rl0_1",
-              "rl0_2",
-              "rl0_3"
-            ],
-            [
-              "rl1_0",
-              "rl1_1",
-              "rl1_2",
-              "rl1_3"
-            ],
-            [
-              "rl2_0",
-              "rl2_1",
-              "rl2_2",
-              "rl2_3"
-            ]
-          ],
-          {
-            "say": [
-              "休叫劫囚车的走了！",
-              "拿住梁山泊的贼，知府相公重重有赏！",
-              "把囚车拖回法场去！",
-              "围住那辆车子！"
-            ]
-          }
-        ],
-        [
-          "respawn",
-          [
-            [
-              "rb0_0",
-              "rb0_1"
-            ],
-            [
-              "rb1_0",
-              "rb1_1"
-            ],
-            [
-              "rb2_0",
-              "rb2_1"
-            ],
-            [
-              "rb3_0",
-              "rb3_1"
-            ],
-            [
-              "rb4_0",
-              "rb4_1"
-            ]
-          ],
-          {
-            "cartAhead": [-5, 0, 0],
-            "say": [
-              "囚车往哪里去！",
-              "后面的跟上，拖住那辆车！",
-              "休叫反贼走了！"
-            ]
-          }
-        ]
-      ]
+      ],
+      "repeat": true
     },
     {
       "on": {
@@ -4895,7 +4825,11 @@
             ]
           ],
           {
-            "cartAhead": [-5, 0, 0],
+            "cartAhead": [
+              -5,
+              0,
+              0
+            ],
             "say": [
               "囚车往哪里去！",
               "后面的跟上，拖住那辆车！",
@@ -4907,7 +4841,10 @@
     },
     {
       "on": {
-        "turn": 17
+        "turn": [
+          17,
+          18
+        ]
       },
       "do": [
         [
@@ -4997,7 +4934,11 @@
             ]
           ],
           {
-            "cartAhead": [-5, 0, 0],
+            "cartAhead": [
+              -5,
+              0,
+              0
+            ],
             "say": [
               "囚车往哪里去！",
               "后面的跟上，拖住那辆车！",
@@ -5005,109 +4946,8 @@
             ]
           }
         ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 18
-      },
-      "do": [
-        [
-          "respawn",
-          [
-            [
-              "rm0_0",
-              "rm0_1",
-              "rm0_2",
-              "rm0_3"
-            ],
-            [
-              "rm1_0",
-              "rm1_1",
-              "rm1_2",
-              "rm1_3"
-            ],
-            [
-              "rm2_0",
-              "rm2_1",
-              "rm2_2",
-              "rm2_3"
-            ]
-          ],
-          {
-            "say": [
-              "休叫劫囚车的走了！",
-              "拿住梁山泊的贼，知府相公重重有赏！",
-              "把囚车拖回法场去！",
-              "围住那辆车子！"
-            ]
-          }
-        ],
-        [
-          "respawn",
-          [
-            [
-              "rl0_0",
-              "rl0_1",
-              "rl0_2",
-              "rl0_3"
-            ],
-            [
-              "rl1_0",
-              "rl1_1",
-              "rl1_2",
-              "rl1_3"
-            ],
-            [
-              "rl2_0",
-              "rl2_1",
-              "rl2_2",
-              "rl2_3"
-            ]
-          ],
-          {
-            "say": [
-              "休叫劫囚车的走了！",
-              "拿住梁山泊的贼，知府相公重重有赏！",
-              "把囚车拖回法场去！",
-              "围住那辆车子！"
-            ]
-          }
-        ],
-        [
-          "respawn",
-          [
-            [
-              "rb0_0",
-              "rb0_1"
-            ],
-            [
-              "rb1_0",
-              "rb1_1"
-            ],
-            [
-              "rb2_0",
-              "rb2_1"
-            ],
-            [
-              "rb3_0",
-              "rb3_1"
-            ],
-            [
-              "rb4_0",
-              "rb4_1"
-            ]
-          ],
-          {
-            "cartAhead": [-5, 0, 0],
-            "say": [
-              "囚车往哪里去！",
-              "后面的跟上，拖住那辆车！",
-              "休叫反贼走了！"
-            ]
-          }
-        ]
-      ]
+      ],
+      "repeat": true
     },
     {
       "on": {
@@ -5201,7 +5041,11 @@
             ]
           ],
           {
-            "cartAhead": [-5, 0, 0],
+            "cartAhead": [
+              -5,
+              0,
+              0
+            ],
             "say": [
               "囚车往哪里去！",
               "后面的跟上，拖住那辆车！",
@@ -5213,7 +5057,10 @@
     },
     {
       "on": {
-        "turn": 20
+        "turn": [
+          20,
+          21
+        ]
       },
       "do": [
         [
@@ -5303,7 +5150,11 @@
             ]
           ],
           {
-            "cartAhead": [-5, 0, 0],
+            "cartAhead": [
+              -5,
+              0,
+              0
+            ],
             "say": [
               "囚车往哪里去！",
               "后面的跟上，拖住那辆车！",
@@ -5311,109 +5162,8 @@
             ]
           }
         ]
-      ]
-    },
-    {
-      "on": {
-        "turn": 21
-      },
-      "do": [
-        [
-          "respawn",
-          [
-            [
-              "rm0_0",
-              "rm0_1",
-              "rm0_2",
-              "rm0_3"
-            ],
-            [
-              "rm1_0",
-              "rm1_1",
-              "rm1_2",
-              "rm1_3"
-            ],
-            [
-              "rm2_0",
-              "rm2_1",
-              "rm2_2",
-              "rm2_3"
-            ]
-          ],
-          {
-            "say": [
-              "休叫劫囚车的走了！",
-              "拿住梁山泊的贼，知府相公重重有赏！",
-              "把囚车拖回法场去！",
-              "围住那辆车子！"
-            ]
-          }
-        ],
-        [
-          "respawn",
-          [
-            [
-              "rl0_0",
-              "rl0_1",
-              "rl0_2",
-              "rl0_3"
-            ],
-            [
-              "rl1_0",
-              "rl1_1",
-              "rl1_2",
-              "rl1_3"
-            ],
-            [
-              "rl2_0",
-              "rl2_1",
-              "rl2_2",
-              "rl2_3"
-            ]
-          ],
-          {
-            "say": [
-              "休叫劫囚车的走了！",
-              "拿住梁山泊的贼，知府相公重重有赏！",
-              "把囚车拖回法场去！",
-              "围住那辆车子！"
-            ]
-          }
-        ],
-        [
-          "respawn",
-          [
-            [
-              "rb0_0",
-              "rb0_1"
-            ],
-            [
-              "rb1_0",
-              "rb1_1"
-            ],
-            [
-              "rb2_0",
-              "rb2_1"
-            ],
-            [
-              "rb3_0",
-              "rb3_1"
-            ],
-            [
-              "rb4_0",
-              "rb4_1"
-            ]
-          ],
-          {
-            "cartAhead": [-5, 0, 0],
-            "say": [
-              "囚车往哪里去！",
-              "后面的跟上，拖住那辆车！",
-              "休叫反贼走了！"
-            ]
-          }
-        ]
-      ]
+      ],
+      "repeat": true
     },
     {
       "on": {
@@ -5507,7 +5257,11 @@
             ]
           ],
           {
-            "cartAhead": [-5, 0, 0],
+            "cartAhead": [
+              -5,
+              0,
+              0
+            ],
             "say": [
               "囚车往哪里去！",
               "后面的跟上，拖住那辆车！",
@@ -5609,7 +5363,11 @@
             ]
           ],
           {
-            "cartAhead": [-5, 0, 0],
+            "cartAhead": [
+              -5,
+              0,
+              0
+            ],
             "say": [
               "囚车往哪里去！",
               "后面的跟上，拖住那辆车！",
@@ -5641,7 +5399,16 @@
   },
   "cart": {
     "unit": "songjiang",
-    "route": [[41, 13], [41, 52]],
+    "route": [
+      [
+        41,
+        13
+      ],
+      [
+        41,
+        52
+      ]
+    ],
     "forward": 4,
     "back": 4,
     "flag": "escaped",

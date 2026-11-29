@@ -969,7 +969,8 @@
   },
   {
    "id": "g12",
-   "class": "lulin-chief", "name": "祝家庄教头",
+   "class": "lulin-chief",
+   "name": "祝家庄教头",
    "side": "enemy",
    "x": 0,
    "y": 0,
@@ -1007,7 +1008,8 @@
   },
   {
    "id": "g15",
-   "class": "gongshou", "name": "庄丁弓手头目",
+   "class": "gongshou",
+   "name": "庄丁弓手头目",
    "side": "enemy",
    "x": 0,
    "y": 0,
@@ -1977,7 +1979,10 @@
    "ai": 0,
    "hidden": true,
    "name": "守灯教头",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "gd"
+   ]
   },
   {
    "id": "gd2",
@@ -1990,7 +1995,10 @@
    "ai": 0,
    "hidden": true,
    "name": "守灯教头",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "gd"
+   ]
   },
   {
    "id": "gd3",
@@ -2003,7 +2011,10 @@
    "ai": 0,
    "hidden": true,
    "name": "守灯庄客",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "gd"
+   ]
   },
   {
    "id": "gd4",
@@ -2016,7 +2027,10 @@
    "ai": 0,
    "hidden": true,
    "name": "守灯庄客",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "gd"
+   ]
   },
   {
    "id": "gd5",
@@ -2029,7 +2043,10 @@
    "ai": 0,
    "hidden": true,
    "name": "守灯庄客",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "gd"
+   ]
   },
   {
    "id": "gd6",
@@ -2042,7 +2059,10 @@
    "ai": 0,
    "hidden": true,
    "name": "守灯庄客",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "gd"
+   ]
   },
   {
    "id": "gd7",
@@ -2055,7 +2075,10 @@
    "ai": 0,
    "hidden": true,
    "name": "守灯弓手",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "gd"
+   ]
   },
   {
    "id": "gd8",
@@ -2068,7 +2091,10 @@
    "ai": 0,
    "hidden": true,
    "name": "守灯弓手",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "gd"
+   ]
   },
   {
    "id": "lw1",
@@ -2081,7 +2107,10 @@
    "ai": 0,
    "hidden": true,
    "name": "祝家庄庄客",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "lw"
+   ]
   },
   {
    "id": "lw2",
@@ -2094,7 +2123,10 @@
    "ai": 0,
    "hidden": true,
    "name": "庄客头目",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "lw"
+   ]
   },
   {
    "id": "lw3",
@@ -2107,7 +2139,10 @@
    "ai": 0,
    "hidden": true,
    "name": "祝家庄庄客",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "lw"
+   ]
   },
   {
    "id": "lw4",
@@ -2120,7 +2155,10 @@
    "ai": 0,
    "hidden": true,
    "name": "庄客弓手",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "lw"
+   ]
   },
   {
    "id": "lw5",
@@ -2133,7 +2171,10 @@
    "ai": 0,
    "hidden": true,
    "name": "庄客弓手",
-   "levelOffset": 1
+   "levelOffset": 1,
+   "tags": [
+    "lw"
+   ]
   },
   {
    "id": "lw6",
@@ -2146,7 +2187,10 @@
    "ai": 0,
    "hidden": true,
    "name": "祝家庄马军",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "lw"
+   ]
   },
   {
    "id": "lw7",
@@ -2159,7 +2203,10 @@
    "ai": 0,
    "hidden": true,
    "name": "祝家庄马军",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "lw"
+   ]
   },
   {
    "id": "lw8",
@@ -2172,7 +2219,10 @@
    "ai": 0,
    "hidden": true,
    "name": "祝家庄马军",
-   "levelOffset": 2
+   "levelOffset": 2,
+   "tags": [
+    "lw"
+   ]
   }
  ],
  "script": [
@@ -2802,35 +2852,7 @@
     ],
     [
      "appear",
-     "gd1"
-    ],
-    [
-     "appear",
-     "gd2"
-    ],
-    [
-     "appear",
-     "gd3"
-    ],
-    [
-     "appear",
-     "gd4"
-    ],
-    [
-     "appear",
-     "gd5"
-    ],
-    [
-     "appear",
-     "gd6"
-    ],
-    [
-     "appear",
-     "gd7"
-    ],
-    [
-     "appear",
-     "gd8"
+     "@gd"
     ],
     [
      "say",
@@ -2881,35 +2903,7 @@
     ],
     [
      "appear",
-     "lw1"
-    ],
-    [
-     "appear",
-     "lw2"
-    ],
-    [
-     "appear",
-     "lw3"
-    ],
-    [
-     "appear",
-     "lw4"
-    ],
-    [
-     "appear",
-     "lw5"
-    ],
-    [
-     "appear",
-     "lw6"
-    ],
-    [
-     "appear",
-     "lw7"
-    ],
-    [
-     "appear",
-     "lw8"
+     "@lw"
     ],
     [
      "focus",

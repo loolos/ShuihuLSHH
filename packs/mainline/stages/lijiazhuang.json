@@ -155,7 +155,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "a2",
@@ -168,7 +171,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "a3",
@@ -181,7 +187,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "a4",
@@ -194,7 +203,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "a5",
@@ -207,7 +219,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "a6",
@@ -220,7 +235,10 @@
    "ai": 0,
    "name": "庄客弓手",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "a7",
@@ -233,7 +251,10 @@
    "ai": 0,
    "name": "庄客弓手",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "a8",
@@ -246,7 +267,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "a"
+   ]
   },
   {
    "id": "b1",
@@ -259,7 +283,10 @@
    "ai": 0,
    "name": "祝家庄马军",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "b"
+   ]
   },
   {
    "id": "b2",
@@ -272,7 +299,10 @@
    "ai": 0,
    "name": "祝家庄马军",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "b"
+   ]
   },
   {
    "id": "b3",
@@ -285,7 +315,10 @@
    "ai": 0,
    "name": "祝家庄马军",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "b"
+   ]
   },
   {
    "id": "b4",
@@ -298,7 +331,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "b"
+   ]
   },
   {
    "id": "b5",
@@ -311,7 +347,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "b"
+   ]
   },
   {
    "id": "b6",
@@ -324,7 +363,10 @@
    "ai": 0,
    "name": "庄客弓手",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "b"
+   ]
   },
   {
    "id": "jiaotou",
@@ -352,7 +394,10 @@
    "ai": 0,
    "name": "挠钩手",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "c2",
@@ -365,7 +410,10 @@
    "ai": 0,
    "name": "挠钩手",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "c3",
@@ -378,7 +426,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "c4",
@@ -391,7 +442,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "c5",
@@ -404,7 +458,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "c6",
@@ -417,7 +474,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "c7",
@@ -430,7 +490,10 @@
    "ai": 0,
    "name": "庄客弓手",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "d1",
@@ -444,7 +507,10 @@
    "name": "祝家庄马军",
    "levelOffset": 1,
    "hidden": true,
-   "target": "liying"
+   "target": "liying",
+   "tags": [
+    "d"
+   ]
   },
   {
    "id": "d2",
@@ -458,7 +524,10 @@
    "name": "祝家庄马军",
    "levelOffset": 1,
    "hidden": true,
-   "target": "liying"
+   "target": "liying",
+   "tags": [
+    "d"
+   ]
   },
   {
    "id": "d3",
@@ -472,7 +541,10 @@
    "name": "祝家庄马军",
    "levelOffset": 1,
    "hidden": true,
-   "target": "liying"
+   "target": "liying",
+   "tags": [
+    "d"
+   ]
   },
   {
    "id": "d4",
@@ -485,7 +557,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "d"
+   ]
   },
   {
    "id": "d5",
@@ -498,7 +573,10 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "d"
+   ]
   },
   {
    "id": "d6",
@@ -511,11 +589,15 @@
    "ai": 0,
    "name": "祝家庄庄客",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "d"
+   ]
   },
   {
    "id": "d7",
-   "class": "gongshou", "name": "庄丁弓手头目",
+   "class": "gongshou",
+   "name": "庄丁弓手头目",
    "side": "enemy",
    "x": 47,
    "y": 35,
@@ -523,7 +605,10 @@
    "facing": 1,
    "ai": 0,
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "d"
+   ]
   },
   {
    "id": "d8",
@@ -536,7 +621,10 @@
    "ai": 0,
    "name": "庄客弓手",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "d"
+   ]
   },
   {
    "id": "f1",
@@ -550,7 +638,10 @@
    "name": "祝家庄马军",
    "levelOffset": 1,
    "hidden": true,
-   "target": "liying"
+   "target": "liying",
+   "tags": [
+    "f"
+   ]
   },
   {
    "id": "f2",
@@ -564,7 +655,10 @@
    "name": "祝家庄马军",
    "levelOffset": 1,
    "hidden": true,
-   "target": "liying"
+   "target": "liying",
+   "tags": [
+    "f"
+   ]
   },
   {
    "id": "f3",
@@ -578,7 +672,10 @@
    "name": "祝家庄马军",
    "levelOffset": 1,
    "hidden": true,
-   "target": "liying"
+   "target": "liying",
+   "tags": [
+    "f"
+   ]
   },
   {
    "id": "f4",
@@ -592,7 +689,10 @@
    "name": "祝家庄庄客",
    "levelOffset": 1,
    "hidden": true,
-   "target": "liying"
+   "target": "liying",
+   "tags": [
+    "f"
+   ]
   },
   {
    "id": "f5",
@@ -606,7 +706,10 @@
    "name": "祝家庄庄客",
    "levelOffset": 1,
    "hidden": true,
-   "target": "liying"
+   "target": "liying",
+   "tags": [
+    "f"
+   ]
   },
   {
    "id": "f6",
@@ -620,7 +723,10 @@
    "name": "祝家庄庄客",
    "levelOffset": 1,
    "hidden": true,
-   "target": "liying"
+   "target": "liying",
+   "tags": [
+    "f"
+   ]
   },
   {
    "id": "f7",
@@ -633,7 +739,10 @@
    "ai": 0,
    "name": "庄客弓手",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "f"
+   ]
   },
   {
    "id": "f8",
@@ -646,7 +755,10 @@
    "ai": 0,
    "name": "庄客弓手",
    "levelOffset": 1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "f"
+   ]
   },
   {
    "id": "e1",
@@ -660,7 +772,10 @@
    "name": "祝家庄庄客",
    "levelOffset": 1,
    "hidden": true,
-   "target": "liying"
+   "target": "liying",
+   "tags": [
+    "e"
+   ]
   },
   {
    "id": "e2",
@@ -674,7 +789,10 @@
    "name": "祝家庄庄客",
    "levelOffset": 1,
    "hidden": true,
-   "target": "liying"
+   "target": "liying",
+   "tags": [
+    "e"
+   ]
   },
   {
    "id": "e3",
@@ -688,7 +806,10 @@
    "name": "祝家庄庄客",
    "levelOffset": 1,
    "hidden": true,
-   "target": "liying"
+   "target": "liying",
+   "tags": [
+    "e"
+   ]
   },
   {
    "id": "e4",
@@ -702,7 +823,10 @@
    "name": "祝家庄庄客",
    "levelOffset": 1,
    "hidden": true,
-   "target": "liying"
+   "target": "liying",
+   "tags": [
+    "e"
+   ]
   },
   {
    "id": "e5",
@@ -716,7 +840,10 @@
    "name": "祝家庄庄客",
    "levelOffset": 1,
    "hidden": true,
-   "target": "liying"
+   "target": "liying",
+   "tags": [
+    "e"
+   ]
   },
   {
    "id": "e6",
@@ -730,7 +857,10 @@
    "name": "庄客弓手",
    "levelOffset": 1,
    "hidden": true,
-   "target": "liying"
+   "target": "liying",
+   "tags": [
+    "e"
+   ]
   }
  ],
  "script": [
@@ -887,59 +1017,11 @@
     ],
     [
      "appear",
-     "a1"
+     "@a"
     ],
     [
      "appear",
-     "a2"
-    ],
-    [
-     "appear",
-     "a3"
-    ],
-    [
-     "appear",
-     "a4"
-    ],
-    [
-     "appear",
-     "a5"
-    ],
-    [
-     "appear",
-     "a6"
-    ],
-    [
-     "appear",
-     "a7"
-    ],
-    [
-     "appear",
-     "a8"
-    ],
-    [
-     "appear",
-     "b1"
-    ],
-    [
-     "appear",
-     "b2"
-    ],
-    [
-     "appear",
-     "b3"
-    ],
-    [
-     "appear",
-     "b4"
-    ],
-    [
-     "appear",
-     "b5"
-    ],
-    [
-     "appear",
-     "b6"
+     "@b"
     ],
     [
      "face",
@@ -1057,31 +1139,7 @@
     ],
     [
      "appear",
-     "c1"
-    ],
-    [
-     "appear",
-     "c2"
-    ],
-    [
-     "appear",
-     "c3"
-    ],
-    [
-     "appear",
-     "c4"
-    ],
-    [
-     "appear",
-     "c5"
-    ],
-    [
-     "appear",
-     "c6"
-    ],
-    [
-     "appear",
-     "c7"
+     "@c"
     ],
     [
      "say",
@@ -1181,31 +1239,7 @@
     ],
     [
      "appear",
-     "c1"
-    ],
-    [
-     "appear",
-     "c2"
-    ],
-    [
-     "appear",
-     "c3"
-    ],
-    [
-     "appear",
-     "c4"
-    ],
-    [
-     "appear",
-     "c5"
-    ],
-    [
-     "appear",
-     "c6"
-    ],
-    [
-     "appear",
-     "c7"
+     "@c"
     ],
     [
      "say",
@@ -1306,31 +1340,7 @@
     ],
     [
      "appear",
-     "c1"
-    ],
-    [
-     "appear",
-     "c2"
-    ],
-    [
-     "appear",
-     "c3"
-    ],
-    [
-     "appear",
-     "c4"
-    ],
-    [
-     "appear",
-     "c5"
-    ],
-    [
-     "appear",
-     "c6"
-    ],
-    [
-     "appear",
-     "c7"
+     "@c"
     ],
     [
      "say",
@@ -1431,31 +1441,7 @@
     ],
     [
      "appear",
-     "c1"
-    ],
-    [
-     "appear",
-     "c2"
-    ],
-    [
-     "appear",
-     "c3"
-    ],
-    [
-     "appear",
-     "c4"
-    ],
-    [
-     "appear",
-     "c5"
-    ],
-    [
-     "appear",
-     "c6"
-    ],
-    [
-     "appear",
-     "c7"
+     "@c"
     ],
     [
      "say",
@@ -1479,35 +1465,7 @@
     ],
     [
      "appear",
-     "d1"
-    ],
-    [
-     "appear",
-     "d2"
-    ],
-    [
-     "appear",
-     "d3"
-    ],
-    [
-     "appear",
-     "d4"
-    ],
-    [
-     "appear",
-     "d5"
-    ],
-    [
-     "appear",
-     "d6"
-    ],
-    [
-     "appear",
-     "d7"
-    ],
-    [
-     "appear",
-     "d8"
+     "@d"
     ],
     [
      "say",
@@ -1532,59 +1490,11 @@
     ],
     [
      "appear",
-     "f1"
+     "@f"
     ],
     [
      "appear",
-     "f2"
-    ],
-    [
-     "appear",
-     "f3"
-    ],
-    [
-     "appear",
-     "f4"
-    ],
-    [
-     "appear",
-     "f5"
-    ],
-    [
-     "appear",
-     "f6"
-    ],
-    [
-     "appear",
-     "f7"
-    ],
-    [
-     "appear",
-     "f8"
-    ],
-    [
-     "appear",
-     "e1"
-    ],
-    [
-     "appear",
-     "e2"
-    ],
-    [
-     "appear",
-     "e3"
-    ],
-    [
-     "appear",
-     "e4"
-    ],
-    [
-     "appear",
-     "e5"
-    ],
-    [
-     "appear",
-     "e6"
+     "@e"
     ],
     [
      "say",

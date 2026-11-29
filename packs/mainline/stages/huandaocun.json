@@ -8,7 +8,11 @@
  "map": {
   "custom": "xuannvmiao"
  },
- "bgm": ["sorcery", "eerie", "battle"],
+ "bgm": [
+  "sorcery",
+  "eerie",
+  "battle"
+ ],
  "units": [
   {
    "id": "songjiang",
@@ -512,7 +516,10 @@
    "ai": 0,
    "name": "土兵",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "e"
+   ]
   },
   {
    "id": "e2",
@@ -525,7 +532,10 @@
    "ai": 0,
    "name": "土兵",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "e"
+   ]
   },
   {
    "id": "e3",
@@ -538,7 +548,10 @@
    "ai": 0,
    "name": "土兵",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "e"
+   ]
   },
   {
    "id": "e4",
@@ -551,7 +564,10 @@
    "ai": 0,
    "name": "土兵",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "e"
+   ]
   },
   {
    "id": "e5",
@@ -564,7 +580,10 @@
    "ai": 0,
    "name": "土兵弓手",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "e"
+   ]
   },
   {
    "id": "e6",
@@ -577,7 +596,10 @@
    "ai": 0,
    "name": "土兵弓手",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "e"
+   ]
   },
   {
    "id": "e7",
@@ -590,7 +612,10 @@
    "ai": 0,
    "name": "马军",
    "levelOffset": -1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "e"
+   ]
   },
   {
    "id": "f1",
@@ -603,7 +628,10 @@
    "name": "土兵",
    "levelOffset": -2,
    "hidden": true,
-   "facing": 0
+   "facing": 0,
+   "tags": [
+    "f"
+   ]
   },
   {
    "id": "f2",
@@ -616,7 +644,10 @@
    "name": "土兵",
    "levelOffset": -2,
    "hidden": true,
-   "facing": 0
+   "facing": 0,
+   "tags": [
+    "f"
+   ]
   },
   {
    "id": "f3",
@@ -629,7 +660,10 @@
    "name": "土兵",
    "levelOffset": -2,
    "hidden": true,
-   "facing": 0
+   "facing": 0,
+   "tags": [
+    "f"
+   ]
   },
   {
    "id": "f4",
@@ -642,7 +676,10 @@
    "name": "土兵",
    "levelOffset": -2,
    "hidden": true,
-   "facing": 0
+   "facing": 0,
+   "tags": [
+    "f"
+   ]
   },
   {
    "id": "f5",
@@ -655,7 +692,10 @@
    "name": "土兵弓手",
    "levelOffset": -2,
    "hidden": true,
-   "facing": 0
+   "facing": 0,
+   "tags": [
+    "f"
+   ]
   },
   {
    "id": "f6",
@@ -668,7 +708,10 @@
    "name": "土兵弓手",
    "levelOffset": -2,
    "hidden": true,
-   "facing": 0
+   "facing": 0,
+   "tags": [
+    "f"
+   ]
   },
   {
    "id": "f7",
@@ -681,7 +724,10 @@
    "name": "马军",
    "levelOffset": -1,
    "hidden": true,
-   "facing": 0
+   "facing": 0,
+   "tags": [
+    "f"
+   ]
   },
   {
    "id": "f8",
@@ -694,7 +740,10 @@
    "name": "马军",
    "levelOffset": -1,
    "hidden": true,
-   "facing": 0
+   "facing": 0,
+   "tags": [
+    "f"
+   ]
   },
   {
    "id": "g1",
@@ -707,7 +756,10 @@
    "ai": 0,
    "name": "土兵",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "g"
+   ]
   },
   {
    "id": "g2",
@@ -720,7 +772,10 @@
    "ai": 0,
    "name": "土兵",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "g"
+   ]
   },
   {
    "id": "g3",
@@ -733,7 +788,10 @@
    "ai": 0,
    "name": "土兵",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "g"
+   ]
   },
   {
    "id": "g4",
@@ -746,7 +804,10 @@
    "ai": 0,
    "name": "土兵",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "g"
+   ]
   },
   {
    "id": "g5",
@@ -759,7 +820,10 @@
    "ai": 0,
    "name": "土兵弓手",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "g"
+   ]
   },
   {
    "id": "g6",
@@ -772,7 +836,10 @@
    "ai": 0,
    "name": "土兵弓手",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "g"
+   ]
   },
   {
    "id": "g7",
@@ -785,7 +852,10 @@
    "ai": 0,
    "name": "马军",
    "levelOffset": -1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "g"
+   ]
   }
  ],
  "script": [
@@ -1110,31 +1180,7 @@
     ],
     [
      "appear",
-     "g1"
-    ],
-    [
-     "appear",
-     "g2"
-    ],
-    [
-     "appear",
-     "g3"
-    ],
-    [
-     "appear",
-     "g4"
-    ],
-    [
-     "appear",
-     "g5"
-    ],
-    [
-     "appear",
-     "g6"
-    ],
-    [
-     "appear",
-     "g7"
+     "@g"
     ],
     [
      "say",
@@ -1220,31 +1266,7 @@
     ],
     [
      "appear",
-     "g1"
-    ],
-    [
-     "appear",
-     "g2"
-    ],
-    [
-     "appear",
-     "g3"
-    ],
-    [
-     "appear",
-     "g4"
-    ],
-    [
-     "appear",
-     "g5"
-    ],
-    [
-     "appear",
-     "g6"
-    ],
-    [
-     "appear",
-     "g7"
+     "@g"
     ],
     [
      "say",
@@ -1269,63 +1291,11 @@
     ],
     [
      "appear",
-     "e1"
+     "@e"
     ],
     [
      "appear",
-     "e2"
-    ],
-    [
-     "appear",
-     "e3"
-    ],
-    [
-     "appear",
-     "e4"
-    ],
-    [
-     "appear",
-     "e5"
-    ],
-    [
-     "appear",
-     "e6"
-    ],
-    [
-     "appear",
-     "e7"
-    ],
-    [
-     "appear",
-     "f1"
-    ],
-    [
-     "appear",
-     "f2"
-    ],
-    [
-     "appear",
-     "f3"
-    ],
-    [
-     "appear",
-     "f4"
-    ],
-    [
-     "appear",
-     "f5"
-    ],
-    [
-     "appear",
-     "f6"
-    ],
-    [
-     "appear",
-     "f7"
-    ],
-    [
-     "appear",
-     "f8"
+     "@f"
     ],
     [
      "flag",

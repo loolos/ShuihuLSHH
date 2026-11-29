@@ -59,7 +59,11 @@
   ]
  },
  "tint": "night",
- "bgm": ["maze", "night", "fire"],
+ "bgm": [
+  "maze",
+  "night",
+  "fire"
+ ],
  "stealth": {
   "lose": "巡夜军士敲起锣来，满城都惊动了，众人只得退出城去……",
   "flag": "spotted"
@@ -136,7 +140,10 @@
    "watch": 3,
    "facing": 3,
    "name": "巡夜军士",
-   "levelOffset": -1
+   "levelOffset": -1,
+   "tags": [
+    "xun"
+   ]
   },
   {
    "id": "xun2",
@@ -159,7 +166,10 @@
    "watch": 3,
    "facing": 3,
    "name": "巡夜军士",
-   "levelOffset": -1
+   "levelOffset": -1,
+   "tags": [
+    "xun"
+   ]
   },
   {
    "id": "xun3",
@@ -182,7 +192,10 @@
    "watch": 3,
    "facing": 2,
    "name": "巡夜军士",
-   "levelOffset": -1
+   "levelOffset": -1,
+   "tags": [
+    "xun"
+   ]
   },
   {
    "id": "xun4",
@@ -205,7 +218,10 @@
    "watch": 3,
    "facing": 3,
    "name": "巡夜军士",
-   "levelOffset": -1
+   "levelOffset": -1,
+   "tags": [
+    "xun"
+   ]
   },
   {
    "id": "xun5",
@@ -228,7 +244,10 @@
    "watch": 3,
    "facing": 2,
    "name": "巡夜军士",
-   "levelOffset": -1
+   "levelOffset": -1,
+   "tags": [
+    "xun"
+   ]
   },
   {
    "id": "xun6",
@@ -251,7 +270,10 @@
    "watch": 3,
    "facing": 2,
    "name": "巡夜军士",
-   "levelOffset": -1
+   "levelOffset": -1,
+   "tags": [
+    "xun"
+   ]
   },
   {
    "id": "xun7",
@@ -274,7 +296,10 @@
    "watch": 3,
    "facing": 1,
    "name": "巡夜军士",
-   "levelOffset": -1
+   "levelOffset": -1,
+   "tags": [
+    "xun"
+   ]
   },
   {
    "id": "xun8",
@@ -297,7 +322,10 @@
    "watch": 3,
    "facing": 0,
    "name": "巡夜军士",
-   "levelOffset": -1
+   "levelOffset": -1,
+   "tags": [
+    "xun"
+   ]
   },
   {
    "id": "shou1",
@@ -310,7 +338,10 @@
    "watch": 3,
    "facing": 2,
    "name": "守夜军士",
-   "levelOffset": -1
+   "levelOffset": -1,
+   "tags": [
+    "shou"
+   ]
   },
   {
    "id": "shou2",
@@ -323,7 +354,10 @@
    "watch": 3,
    "facing": 0,
    "name": "守夜军士",
-   "levelOffset": -1
+   "levelOffset": -1,
+   "tags": [
+    "shou"
+   ]
   },
   {
    "id": "shou3",
@@ -336,7 +370,10 @@
    "watch": 3,
    "facing": 3,
    "name": "守夜军士",
-   "levelOffset": -1
+   "levelOffset": -1,
+   "tags": [
+    "shou"
+   ]
   },
   {
    "id": "shou4",
@@ -349,7 +386,10 @@
    "watch": 3,
    "facing": 1,
    "name": "守夜军士",
-   "levelOffset": -1
+   "levelOffset": -1,
+   "tags": [
+    "shou"
+   ]
   },
   {
    "id": "shou5",
@@ -362,7 +402,10 @@
    "watch": 3,
    "facing": 1,
    "name": "守夜军士",
-   "levelOffset": -1
+   "levelOffset": -1,
+   "tags": [
+    "shou"
+   ]
   },
   {
    "id": "ye-front",
@@ -459,7 +502,10 @@
    "hidden": true,
    "name": "黄家家丁",
    "levelOffset": -2,
-   "facing": 2
+   "facing": 2,
+   "tags": [
+    "qy"
+   ]
   },
   {
    "id": "qy2",
@@ -472,7 +518,10 @@
    "hidden": true,
    "name": "黄家家丁",
    "levelOffset": -2,
-   "facing": 2
+   "facing": 2,
+   "tags": [
+    "qy"
+   ]
   },
   {
    "id": "qy3",
@@ -485,7 +534,10 @@
    "hidden": true,
    "name": "黄家家丁",
    "levelOffset": -2,
-   "facing": 2
+   "facing": 2,
+   "tags": [
+    "qy"
+   ]
   },
   {
    "id": "qy4",
@@ -498,7 +550,10 @@
    "hidden": true,
    "name": "黄家家丁",
    "levelOffset": -2,
-   "facing": 2
+   "facing": 2,
+   "tags": [
+    "qy"
+   ]
   },
   {
    "id": "qy5",
@@ -512,7 +567,10 @@
    "name": "黄家保镖",
    "levelOffset": 1,
    "facing": 2,
-   "hpMultiplier": 1.3
+   "hpMultiplier": 1.3,
+   "tags": [
+    "qy"
+   ]
   },
   {
    "id": "qy6",
@@ -525,7 +583,10 @@
    "hidden": true,
    "name": "黄家弓手",
    "levelOffset": -2,
-   "facing": 2
+   "facing": 2,
+   "tags": [
+    "qy"
+   ]
   },
   {
    "id": "qy7",
@@ -538,7 +599,10 @@
    "hidden": true,
    "name": "黄家弓手",
    "levelOffset": -2,
-   "facing": 2
+   "facing": 2,
+   "tags": [
+    "qy"
+   ]
   },
   {
    "id": "dt1",
@@ -551,7 +615,10 @@
    "hidden": true,
    "name": "黄家家丁",
    "levelOffset": -2,
-   "facing": 2
+   "facing": 2,
+   "tags": [
+    "dt"
+   ]
   },
   {
    "id": "dt2",
@@ -564,7 +631,10 @@
    "hidden": true,
    "name": "黄家家丁",
    "levelOffset": -2,
-   "facing": 2
+   "facing": 2,
+   "tags": [
+    "dt"
+   ]
   },
   {
    "id": "dt3",
@@ -577,7 +647,10 @@
    "hidden": true,
    "name": "黄家家丁",
    "levelOffset": -2,
-   "facing": 2
+   "facing": 2,
+   "tags": [
+    "dt"
+   ]
   },
   {
    "id": "dt4",
@@ -590,7 +663,10 @@
    "hidden": true,
    "name": "黄家家丁",
    "levelOffset": -2,
-   "facing": 2
+   "facing": 2,
+   "tags": [
+    "dt"
+   ]
   },
   {
    "id": "dt5",
@@ -604,7 +680,10 @@
    "name": "保镖教师",
    "levelOffset": 2,
    "facing": 2,
-   "hpMultiplier": 1.5
+   "hpMultiplier": 1.5,
+   "tags": [
+    "dt"
+   ]
   },
   {
    "id": "dt6",
@@ -617,7 +696,10 @@
    "hidden": true,
    "name": "黄家弓手",
    "levelOffset": -2,
-   "facing": 2
+   "facing": 2,
+   "tags": [
+    "dt"
+   ]
   },
   {
    "id": "dt7",
@@ -630,7 +712,10 @@
    "hidden": true,
    "name": "黄家弓手",
    "levelOffset": -2,
-   "facing": 2
+   "facing": 2,
+   "tags": [
+    "dt"
+   ]
   },
   {
    "id": "ht1",
@@ -643,7 +728,10 @@
    "hidden": true,
    "name": "黄家家丁",
    "levelOffset": -2,
-   "facing": 2
+   "facing": 2,
+   "tags": [
+    "ht"
+   ]
   },
   {
    "id": "ht2",
@@ -656,7 +744,10 @@
    "hidden": true,
    "name": "黄家家丁",
    "levelOffset": -2,
-   "facing": 2
+   "facing": 2,
+   "tags": [
+    "ht"
+   ]
   },
   {
    "id": "ht3",
@@ -669,7 +760,10 @@
    "hidden": true,
    "name": "黄家家丁",
    "levelOffset": -2,
-   "facing": 2
+   "facing": 2,
+   "tags": [
+    "ht"
+   ]
   },
   {
    "id": "ht4",
@@ -682,7 +776,10 @@
    "hidden": true,
    "name": "黄家家丁",
    "levelOffset": -2,
-   "facing": 2
+   "facing": 2,
+   "tags": [
+    "ht"
+   ]
   },
   {
    "id": "ht5",
@@ -696,7 +793,10 @@
    "name": "黄家保镖",
    "levelOffset": 1,
    "facing": 2,
-   "hpMultiplier": 1.3
+   "hpMultiplier": 1.3,
+   "tags": [
+    "ht"
+   ]
   },
   {
    "id": "ht6",
@@ -709,7 +809,10 @@
    "hidden": true,
    "name": "黄家弓手",
    "levelOffset": -2,
-   "facing": 2
+   "facing": 2,
+   "tags": [
+    "ht"
+   ]
   }
  ],
  "script": [
@@ -1025,83 +1128,15 @@
     ],
     [
      "appear",
-     "qy1"
+     "@qy"
     ],
     [
      "appear",
-     "qy2"
+     "@dt"
     ],
     [
      "appear",
-     "qy3"
-    ],
-    [
-     "appear",
-     "qy4"
-    ],
-    [
-     "appear",
-     "qy5"
-    ],
-    [
-     "appear",
-     "qy6"
-    ],
-    [
-     "appear",
-     "qy7"
-    ],
-    [
-     "appear",
-     "dt1"
-    ],
-    [
-     "appear",
-     "dt2"
-    ],
-    [
-     "appear",
-     "dt3"
-    ],
-    [
-     "appear",
-     "dt4"
-    ],
-    [
-     "appear",
-     "dt5"
-    ],
-    [
-     "appear",
-     "dt6"
-    ],
-    [
-     "appear",
-     "dt7"
-    ],
-    [
-     "appear",
-     "ht1"
-    ],
-    [
-     "appear",
-     "ht2"
-    ],
-    [
-     "appear",
-     "ht3"
-    ],
-    [
-     "appear",
-     "ht4"
-    ],
-    [
-     "appear",
-     "ht5"
-    ],
-    [
-     "appear",
-     "ht6"
+     "@ht"
     ],
     [
      "setAi",
@@ -1115,167 +1150,27 @@
     ],
     [
      "setAi",
-     "qy1",
+     "@qy",
      0
     ],
     [
      "setAi",
-     "qy2",
+     "@xun",
      0
     ],
     [
      "setAi",
-     "qy3",
+     "@shou",
      0
     ],
     [
      "setAi",
-     "qy4",
-     0
-    ],
-    [
-     "setAi",
-     "qy5",
-     0
-    ],
-    [
-     "setAi",
-     "qy6",
-     0
-    ],
-    [
-     "setAi",
-     "qy7",
-     0
-    ],
-    [
-     "setAi",
-     "xun1",
-     0
-    ],
-    [
-     "setAi",
-     "xun2",
-     0
-    ],
-    [
-     "setAi",
-     "xun3",
-     0
-    ],
-    [
-     "setAi",
-     "xun4",
-     0
-    ],
-    [
-     "setAi",
-     "xun5",
-     0
-    ],
-    [
-     "setAi",
-     "xun6",
-     0
-    ],
-    [
-     "setAi",
-     "xun7",
-     0
-    ],
-    [
-     "setAi",
-     "xun8",
-     0
-    ],
-    [
-     "setAi",
-     "shou1",
-     0
-    ],
-    [
-     "setAi",
-     "shou2",
-     0
-    ],
-    [
-     "setAi",
-     "shou3",
-     0
-    ],
-    [
-     "setAi",
-     "shou4",
-     0
-    ],
-    [
-     "setAi",
-     "shou5",
-     0
-    ],
-    [
-     "setAi",
-     "dt1",
+     "@dt",
      2
     ],
     [
      "setAi",
-     "dt2",
-     2
-    ],
-    [
-     "setAi",
-     "dt3",
-     2
-    ],
-    [
-     "setAi",
-     "dt4",
-     2
-    ],
-    [
-     "setAi",
-     "dt5",
-     2
-    ],
-    [
-     "setAi",
-     "dt6",
-     2
-    ],
-    [
-     "setAi",
-     "dt7",
-     2
-    ],
-    [
-     "setAi",
-     "ht1",
-     2
-    ],
-    [
-     "setAi",
-     "ht2",
-     2
-    ],
-    [
-     "setAi",
-     "ht3",
-     2
-    ],
-    [
-     "setAi",
-     "ht4",
-     2
-    ],
-    [
-     "setAi",
-     "ht5",
-     2
-    ],
-    [
-     "setAi",
-     "ht6",
+     "@ht",
      2
     ],
     [

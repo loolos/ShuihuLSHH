@@ -14,7 +14,10 @@
    15
   ]
  },
- "bgm": ["battle", "escape"],
+ "bgm": [
+  "battle",
+  "escape"
+ ],
  "units": [
   {
    "id": "daizong",
@@ -282,7 +285,10 @@
    "ai": 0,
    "name": "土兵",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "c2",
@@ -295,7 +301,10 @@
    "ai": 0,
    "name": "土兵",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "c3",
@@ -308,7 +317,10 @@
    "ai": 0,
    "name": "土兵",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "c4",
@@ -321,7 +333,10 @@
    "ai": 0,
    "name": "土兵弓手",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "c5",
@@ -334,7 +349,10 @@
    "ai": 0,
    "name": "土兵弓手",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "c6",
@@ -347,7 +365,10 @@
    "ai": 0,
    "name": "马军",
    "levelOffset": -1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "c"
+   ]
   },
   {
    "id": "d1",
@@ -360,7 +381,10 @@
    "ai": 0,
    "name": "土兵",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "d"
+   ]
   },
   {
    "id": "d2",
@@ -373,7 +397,10 @@
    "ai": 0,
    "name": "土兵",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "d"
+   ]
   },
   {
    "id": "d3",
@@ -386,7 +413,10 @@
    "ai": 0,
    "name": "土兵",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "d"
+   ]
   },
   {
    "id": "d4",
@@ -399,7 +429,10 @@
    "ai": 0,
    "name": "土兵",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "d"
+   ]
   },
   {
    "id": "d5",
@@ -412,7 +445,10 @@
    "ai": 0,
    "name": "土兵弓手",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "d"
+   ]
   },
   {
    "id": "d6",
@@ -425,7 +461,10 @@
    "ai": 0,
    "name": "土兵弓手",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "d"
+   ]
   },
   {
    "id": "e1",
@@ -438,7 +477,10 @@
    "ai": 0,
    "name": "土兵",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "e"
+   ]
   },
   {
    "id": "e2",
@@ -451,7 +493,10 @@
    "ai": 0,
    "name": "土兵",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "e"
+   ]
   },
   {
    "id": "e3",
@@ -464,7 +509,10 @@
    "ai": 0,
    "name": "土兵",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "e"
+   ]
   },
   {
    "id": "e4",
@@ -477,7 +525,10 @@
    "ai": 0,
    "name": "土兵弓手",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "e"
+   ]
   },
   {
    "id": "e5",
@@ -490,7 +541,10 @@
    "ai": 0,
    "name": "土兵弓手",
    "levelOffset": -2,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "e"
+   ]
   },
   {
    "id": "e6",
@@ -503,7 +557,10 @@
    "ai": 0,
    "name": "马军",
    "levelOffset": -1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "e"
+   ]
   },
   {
    "id": "e7",
@@ -516,7 +573,10 @@
    "ai": 0,
    "name": "马军",
    "levelOffset": -1,
-   "hidden": true
+   "hidden": true,
+   "tags": [
+    "e"
+   ]
   }
  ],
  "script": [
@@ -581,27 +641,7 @@
     ],
     [
      "appear",
-     "c1"
-    ],
-    [
-     "appear",
-     "c2"
-    ],
-    [
-     "appear",
-     "c3"
-    ],
-    [
-     "appear",
-     "c4"
-    ],
-    [
-     "appear",
-     "c5"
-    ],
-    [
-     "appear",
-     "c6"
+     "@c"
     ],
     [
      "say",
@@ -630,27 +670,7 @@
     ],
     [
      "appear",
-     "d1"
-    ],
-    [
-     "appear",
-     "d2"
-    ],
-    [
-     "appear",
-     "d3"
-    ],
-    [
-     "appear",
-     "d4"
-    ],
-    [
-     "appear",
-     "d5"
-    ],
-    [
-     "appear",
-     "d6"
+     "@d"
     ],
     [
      "say",
@@ -674,31 +694,7 @@
     ],
     [
      "appear",
-     "e1"
-    ],
-    [
-     "appear",
-     "e2"
-    ],
-    [
-     "appear",
-     "e3"
-    ],
-    [
-     "appear",
-     "e4"
-    ],
-    [
-     "appear",
-     "e5"
-    ],
-    [
-     "appear",
-     "e6"
-    ],
-    [
-     "appear",
-     "e7"
+     "@e"
     ],
     [
      "say",
