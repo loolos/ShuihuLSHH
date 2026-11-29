@@ -161,5 +161,7 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第三十六
     }
     expect(text(open('zhuigan').ev)).toContain('白粉圈');
     expect(text(open('zhuigan').ev)).toContain('铁叫子乐和');
+    // 武龙吐槽又使断人退路的手段（负责人 2026-11-28）
+    expect(text(open('zhuanxuning').ev)).toContain('怎么又是这一手');
   });
 });
