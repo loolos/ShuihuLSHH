@@ -916,6 +916,201 @@
    "hidden": true
   },
   {
+   "id": "rG0",
+   "class": 43,
+   "side": "enemy",
+   "x": 24,
+   "y": 8,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rG1",
+   "class": 33,
+   "side": "enemy",
+   "x": 25,
+   "y": 8,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rG2",
+   "class": 33,
+   "side": "enemy",
+   "x": 26,
+   "y": 8,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rG3",
+   "class": 33,
+   "side": "enemy",
+   "x": 27,
+   "y": 8,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rG4",
+   "class": 34,
+   "side": "enemy",
+   "x": 26,
+   "y": 7,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "官军弓手",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rH0",
+   "class": 43,
+   "side": "enemy",
+   "x": 28,
+   "y": 8,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rH1",
+   "class": 33,
+   "side": "enemy",
+   "x": 27,
+   "y": 7,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rH2",
+   "class": 33,
+   "side": "enemy",
+   "x": 28,
+   "y": 7,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rH3",
+   "class": 33,
+   "side": "enemy",
+   "x": 29,
+   "y": 7,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rH4",
+   "class": 34,
+   "side": "enemy",
+   "x": 28,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "官军弓手",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rI0",
+   "class": 43,
+   "side": "enemy",
+   "x": 22,
+   "y": 7,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rI1",
+   "class": 33,
+   "side": "enemy",
+   "x": 24,
+   "y": 7,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rI2",
+   "class": 38,
+   "side": "enemy",
+   "x": 25,
+   "y": 7,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rI3",
+   "class": 33,
+   "side": "enemy",
+   "x": 26,
+   "y": 7,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "呼延灼马步军",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
+   "id": "rI4",
+   "class": 34,
+   "side": "enemy",
+   "x": 25,
+   "y": 6,
+   "level": 30,
+   "facing": 2,
+   "ai": 0,
+   "name": "官军弓手",
+   "levelOffset": 0,
+   "hidden": true
+  },
+  {
    "id": "gF0",
    "class": 43,
    "side": "enemy",
@@ -1394,6 +1589,78 @@
    "name": "梁山喽啰",
    "levelOffset": -6,
    "hidden": true
+  },
+  {
+   "id": "lh-yanshun",
+   "class": "yanshun",
+   "side": "ally",
+   "x": 26,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "levelOffset": -3,
+   "hidden": true
+  },
+  {
+   "id": "lh-wangying",
+   "class": "wangying",
+   "side": "ally",
+   "x": 26,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "levelOffset": -3,
+   "hidden": true
+  },
+  {
+   "id": "lh-lvfang",
+   "class": "lvfang",
+   "side": "ally",
+   "x": 26,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "levelOffset": -3,
+   "hidden": true
+  },
+  {
+   "id": "lh-guosheng",
+   "class": "guosheng",
+   "side": "ally",
+   "x": 26,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "levelOffset": -3,
+   "hidden": true
+  },
+  {
+   "id": "lh-malin",
+   "class": "malin",
+   "side": "ally",
+   "x": 26,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "levelOffset": -3,
+   "hidden": true
+  },
+  {
+   "id": "lh-shiyong",
+   "class": "shiyong",
+   "side": "ally",
+   "x": 26,
+   "y": 26,
+   "level": 30,
+   "facing": 0,
+   "ai": 0,
+   "levelOffset": -3,
+   "hidden": true
   }
  ],
  "script": [
@@ -1640,6 +1907,102 @@
     [
      "appear",
      "w9_2"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 2
+   },
+   "do": [
+    [
+     "appear",
+     "lh-yanshun"
+    ],
+    [
+     "say",
+     "lh-yanshun",
+     "锦毛虎燕顺来也！朱仝哥哥，我替你压住左边！"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 3
+   },
+   "do": [
+    [
+     "appear",
+     "lh-wangying"
+    ],
+    [
+     "say",
+     "lh-wangying",
+     "矮脚虎王英在此！官军休走！"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 4
+   },
+   "do": [
+    [
+     "appear",
+     "lh-lvfang"
+    ],
+    [
+     "say",
+     "lh-lvfang",
+     "小温侯吕方来助阵！"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 5
+   },
+   "do": [
+    [
+     "appear",
+     "lh-guosheng"
+    ],
+    [
+     "say",
+     "lh-guosheng",
+     "赛仁贵郭盛也到了，吕方兄弟，咱们并肩杀上去！"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 6
+   },
+   "do": [
+    [
+     "appear",
+     "lh-malin"
+    ],
+    [
+     "say",
+     "lh-malin",
+     "铁笛仙马麟来也！"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 7
+   },
+   "do": [
+    [
+     "appear",
+     "lh-shiyong"
+    ],
+    [
+     "say",
+     "lh-shiyong",
+     "石将军石勇在此，雷横哥哥，我来了！"
     ]
    ]
   },
@@ -2040,6 +2403,102 @@
     [
      "appear",
      "rF4"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 5,
+    "enemyPhase": true
+   },
+   "do": [
+    [
+     "narrate",
+     "沙堤北头尘土大起，呼延灼又差一队马步军来挡沙堤上的好汉。"
+    ],
+    [
+     "appear",
+     "rG0"
+    ],
+    [
+     "appear",
+     "rG1"
+    ],
+    [
+     "appear",
+     "rG2"
+    ],
+    [
+     "appear",
+     "rG3"
+    ],
+    [
+     "appear",
+     "rG4"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 7,
+    "enemyPhase": true
+   },
+   "do": [
+    [
+     "narrate",
+     "沙堤北头又抢上来一队马步军。"
+    ],
+    [
+     "appear",
+     "rH0"
+    ],
+    [
+     "appear",
+     "rH1"
+    ],
+    [
+     "appear",
+     "rH2"
+    ],
+    [
+     "appear",
+     "rH3"
+    ],
+    [
+     "appear",
+     "rH4"
+    ]
+   ]
+  },
+  {
+   "on": {
+    "turn": 3,
+    "enemyPhase": true
+   },
+   "do": [
+    [
+     "narrate",
+     "沙堤北头又是一队马步军抢上来。"
+    ],
+    [
+     "appear",
+     "rI0"
+    ],
+    [
+     "appear",
+     "rI1"
+    ],
+    [
+     "appear",
+     "rI2"
+    ],
+    [
+     "appear",
+     "rI3"
+    ],
+    [
+     "appear",
+     "rI4"
     ]
    ]
   },

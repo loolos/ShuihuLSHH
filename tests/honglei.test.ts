@@ -42,6 +42,15 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第三十五
     expect(b.objectiveZones().filter((z) => z.label === '炮位').length).toBe(3);
   });
 
+  it('陆路友军好汉每回合从沙堤南头来一个（第 2 回合燕顺，第 3 回合王英）', () => {
+    const { b, get } = open('honglei');
+    expect(get('lh-yanshun').present).toBe(false);
+    b.endPlayerPhase();
+    expect(get('lh-yanshun').present).toBe(true);
+    expect(get('lh-yanshun').side).toBe('ally');
+    expect(get('lh-wangying').present).toBe(false);
+  });
+
   it('会水的人能下深水，别人不能；人在水里打不着、也不能出手', () => {
     const { b, get } = open('honglei');
     const lj = get('lijun'), zt = get('zhutong');
