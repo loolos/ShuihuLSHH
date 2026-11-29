@@ -31,6 +31,8 @@ export interface TitleOptions {
   onBack?: () => void;
 }
 
+import { loadLevelShift, saveLevelShift, shiftLabel, LEVEL_SHIFT_MAX, type LevelShift } from './level-shift.ts';
+
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -130,7 +132,9 @@ export class TitleScreen {
     const jump = this.button('选　　关', () => this.stages(), '直接进入任意一关（按那一关的难度配等级和装备）');
     const clear = this.button('清空存档', () => this.confirmClear(), save ? '删掉主线存档和外传进度，之后选关按新存档配装' : '还没有存档');
     clear.disabled = !save;
-    nav.append(start, load, jump, clear);
+    const ls = loadLevelShift();
+    const levels = this.button('等级调整', () => this.levels(), `己方 ${shiftLabel(ls.player)} · 敌方 ${shiftLabel(ls.enemy)}（进关时加在默认等级上）`);
+    nav.append(start, load, jump, levels, clear);
     this.frame('menu', nav);
     (save ? load : start).focus();
   }
@@ -145,6 +149,39 @@ export class TitleScreen {
     box.append(nav);
     this.frame('confirm', box);
     ok.focus();
+  }
+
+  /** 等级调整：己方（含友军）、敌方（含援军）各加减几级，进关时加在默认等级上，最低 1 级；装备药品照旧 */
+  private levels() {
+    const box = el('div', 'title-confirm title-levels');
+    box.append(el('p', undefined, '进关时在默认等级上加减，每个人最低 1 级；装备、药品照旧。'));
+    const cur = loadLevelShift();
+    const row = (label: string, key: keyof LevelShift) => {
+      const r = el('div', 'title-level-row');
+      const v = el('span', 'title-level-value', shiftLabel(cur[key]));
+      const step = (d: number) => {
+        cur[key] = Math.max(-LEVEL_SHIFT_MAX, Math.min(LEVEL_SHIFT_MAX, cur[key] + d));
+        v.textContent = shiftLabel(cur[key]);
+        saveLevelShift(cur);
+      };
+      const minus = this.button('−', () => step(-1));
+      const plus = this.button('+', () => step(1));
+      minus.setAttribute('aria-label', `${label}减一级`);
+      plus.setAttribute('aria-label', `${label}加一级`);
+      r.append(el('span', 'title-level-label', label), minus, v, plus);
+      return r;
+    };
+    box.append(row('己方（含友军）', 'player'), row('敌方（含援军）', 'enemy'));
+    const nav = el('nav', 'title-nav');
+    const back = this.button('返回', () => this.menu(), undefined, true);
+    const reset = this.button('恢复默认', () => {
+      saveLevelShift({ player: 0, enemy: 0 });
+      this.levels();
+    });
+    nav.append(back, reset);
+    box.append(nav);
+    this.frame('levels', box);
+    back.focus();
   }
 
   /** 清空存档前先确认 */

@@ -1230,6 +1230,17 @@ describe('关卡串联', () => {
     expect(two.unit(1)!.level).toBe(6);
   });
 
+  it('主菜单等级调整：我方友军、敌方（含援军）各加减，最低 1 级；结算存档时减回去（负责人 2026-11-29）', () => {
+    const units = [{ ...act(0, 0, 'player', 0, 0), level: 10 }, { ...act(1, 1, 'ally', 1, 0), level: 8 }, { ...act(2, 2, 'enemy', 4, 4), level: 12 }, { ...act(3, 2, 'enemy', 5, 5), level: 3, flags: 1 }];
+    const b = new Battle({ name: 't', board: new Board(6, 6), units, blocks: [], data, seed: 1, levelShift: { player: 3, enemy: -5 } });
+    expect(b.units.map((u) => u.level)).toEqual([13, 11, 7, 1]);
+    expect(b.unit(0)!.stats.attack).toBe(computeStats(data.classes[0], 13, b.unit(0)!.slots, data).attack);
+    b.unit(0)!.level = 14; // 本关升了一级
+    expect(recordResult(newCampaign(), b).members.find((m) => m.classId === 0)!.level).toBe(11);
+    const plain = new Battle({ name: 't', board: new Board(6, 6), units, blocks: [], data, seed: 1 });
+    expect(plain.units.map((u) => u.level)).toEqual([10, 8, 12, 5]); // 3 级的援军按敌人保底抬到 5，再 −5 截到 1
+  });
+
   it('新入伙的人按当前队伍平均等级入队，不低于剧本等级；等级不封顶', () => {
     const c = { ...newCampaign(), members: [{ classId: 0, level: 20, exp: 0, slots: [] }, { classId: 2, level: 25, exp: 0, slots: [] }, { classId: 3, level: 6, exp: 0, slots: [] }], active: [0, 2] };
     expect(joinLevel(c)).toBe(23); // 只算上一关出场的人

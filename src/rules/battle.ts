@@ -238,6 +238,11 @@ function flagLeaves(c: PasCond): number[] {
 export interface StageInput {
   /** 酒店请客【新】（src/rules/feast.ts）：开场时在场的我方全员加这些增益 */
   feast?: Buff[];
+  /**
+   * 等级调整【新】（负责人 2026-11-29，主菜单「等级调整」）：开场在按规则定好的等级上，我方好汉和友军、敌方（含援军）各加减几级，最低 1 级；
+   * 装备、药品不变。加上的级数记在 Unit.levelShift，结算存档时减回去（campaign.ts recordResult），免得一关关累加
+   */
+  levelShift?: { player: number; enemy: number };
   /** 仅战斗敌人：最终等级按实际参战好汉均级限制到兵种区间。 */
   enemyRanks?: Record<number, EnemyRank>;
   /** 本关单位体力倍率：ACT索引→倍率。 */
@@ -631,10 +636,13 @@ export class Battle {
       // 正式战斗用兵/将相对区间；无角色策略的旧自定义输入仍保留原有等级保底。
       const rank = input.enemyRanks?.[a.index];
       if (rank) this.ranks.set(a.index, rank);
-      const level = a.side === 'enemy' && rank && heroAverage > 0 && ENEMY_LEVEL.floor
+      const baseLevel = a.side === 'enemy' && rank && heroAverage > 0 && ENEMY_LEVEL.floor
         ? relativeEnemyLevel(a.level, heroAverage, rank)
         : (kept ? keptLevel(kept) : undefined) ?? (a.side === 'enemy' && a.level > 1 ? Math.max(a.level, floor) : Math.max(1,a.level,join));
       const exp = kept && keptLevel(kept) > kept.level ? 0 : kept?.exp ?? 0;
+      // 我方和友军按「己方」调，敌方按「敌方」调；援军、埋伏一开始就建好了，一样算进去
+      const shift = input.cuju || input.royale ? 0 : a.side === 'enemy' ? input.levelShift?.enemy ?? 0 : input.levelShift?.player ?? 0;
+      const level = Math.max(1, baseLevel + shift);
       // ACT 读入（EXE 0x4032cc 起）：flags 低字节非 0 → 隐藏（0x20000）；模式 7 → 隐藏并改为 0；模式 6/9 → 埋伏（0x40000）
       let mode = a.flags >> 8;
       let hidden = (a.flags & 0xff) !== 0;
@@ -663,6 +671,7 @@ export class Battle {
         uid: a.index, classId: a.type, name: input.names?.[a.index] ?? this.charName(a.type), side: a.side, x: a.x, y: a.y, facing: a.facing & 3,
         level, exp, hp: stats.maxHp, mp: stats.maxMp, stats, slots, forge, gold: 0,
         ...(hpMultiplier !== 1 ? { hpMultiplier } : {}),
+        ...(level !== baseLevel ? { levelShift: level - baseLevel } : {}), // 中途转到我方的人结算时也减回去
         ...(cls.tier ? { officer: true } : {}),
         ...(input.extraSkills?.[a.index]?.length ? { extraSkills: [...input.extraSkills[a.index]] } : {}),
         ...(statSide !== a.side ? { statSide } : {}),
