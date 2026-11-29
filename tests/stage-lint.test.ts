@@ -113,6 +113,6 @@ describe.skipIf(!has)('每关体检：开打', () => {
           while (b.pendingChoice) b.answer(0);
         }
         expect(bad, '走不到我方的敌人').toEqual([]);
-      });
+      }, 30_000); // 三打祝家庄这样的大关在 CI 上推 12 回合要五六秒
   }
 });
