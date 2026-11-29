@@ -5,8 +5,9 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { Battle } from '../src/rules/battle.ts';
 import { compileStage } from '../src/packs/build.ts';
-import { planAi } from '../src/rules/ai.ts';
+import { planAi, takeFerry } from '../src/rules/ai.ts';
 import { inZone } from '../src/rules/ferry.ts';
+import { attackRange } from '../src/rules/unit.ts';
 import { loadPackFromDisk } from '../tools/sim-pack.ts';
 import { DATA, NodeFiles } from '../tools/sim-lib.ts';
 import { useDiskCustomMaps } from '../src/packs/custom-maps-node.ts';
@@ -44,6 +45,19 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('白龙庙夺
     // 开场守渡口的官军有任务字样
     const g = b.active().find((u) => u.side === 'enemy' && u.ai.mode === 17)!;
     expect(b.ferryTaskLabel(g)?.short).toBe('守');
+  });
+
+  it('夺渡的兵离渡口还远时，顺路打得到人就顺道打，要往回走才打得到的不打', () => {
+    const b = make();
+    const z = b.ferries!.zones[0];
+    const u = b.active().find((x) => x.side === 'enemy' && x.ai.mode === 17 && attackRange(x, b.data)[1] === 1)!;
+    const h = heroes(b)[0];
+    for (const x of b.active()) if (x !== u && x !== h) x.present = false;
+    u.x = 24; u.y = 51;
+    h.x = 19; h.y = 51; // 在去渡口的路上
+    expect(takeFerry(b, u, z).target).toBe(h);
+    h.x = 31; h.y = 51; // 在背后，要往回走才打得到（原地掷枪也够不着）
+    expect(takeFerry(b, u, z).target).toBeUndefined();
   });
 
   it('我方回合一结束就判归属：占下的渡口敌方回合开始不刷官兵', () => {
