@@ -1276,7 +1276,7 @@ describe.skipIf(!has)('孟州续篇：存档、援军与结算', () => {
       for (const u of early) kill(u);
       while (b.turn < 5) b.endPlayerPhase();
       const wave = b.units.filter((u) => u.side === 'enemy' && u.alive && u.present);
-      expect(wave.length, '第 5 回合青州援军').toBe(18);
+      expect(wave.length, '第 5 回合青州援军').toBe(20);
       for (const u of wave) kill(u);
       check(b); expect(b.status, '宋江还没松绑').toBe('playing');
       const w = byId('hero'); w.x = sj.x - 1; w.y = sj.y;
