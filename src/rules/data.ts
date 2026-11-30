@@ -73,6 +73,9 @@ export interface SkillDef extends ClassSkill {
   /** 可给队友的集气技把气、体力、增益都给所选的人（自己或相邻一格的队友）【新】（负责人 2026-11-28：扈三娘 红颜回春）：
    * 回最大气力 1/power、最大体力 1/restoreHp，再加 selfBuffs；不填就是普通 buffAlly 集气技（气回给施放者、增益给所选的人） */
   restoreHp?: number;
+  /** 架势技顺带给所选的人（自己或相邻一格的队友）回最大气力的 1/restoreMp【新】（负责人 2026-11-30：朱武 神机助气 回 1/3）；
+   * 仍算架势技（power 0），回合终了的自动回气和 AI 回气不选它 */
+  restoreMp?: number;
   /** 回复技附加持续回体【新】（负责人 2026-11-26：吴用 如鱼得水）：每个受回复的人之后 turns 回合每回合回最大体力的 1/divisor */
   healRegen?: { divisor: number; turns: number };
   /** 回复技顺带解掉受回复者的中毒和昏迷【新】（负责人 2026-11-26：如魚得水、回復計） */
@@ -350,9 +353,10 @@ export const CLASS_EXTRA_SKILLS: Record<number, SkillDef[]> = {
     hits: [], raw: '',
   },
   // 神机助气【新】（负责人 2026-11-26）：架势技，自己或相邻一格的队友之后 5 回合每回合回气 20；group 0 同气定神闲
+  // 负责人 2026-11-30：所选的人当场再回最大气力的 1/3（restoreMp）
   extraSkill({
     name: '神机助气', skillId: 1014, type: 8, group: 0, learnLevel: 16, mpCost: 40, power: 0, rangeMin: 0, rangeMax: 1, area: 0, hits: [],
-    buffAlly: true, selfBuffs: [{ stat: 'regenMp', value: 20, turns: 5 }],
+    buffAlly: true, restoreMp: 3, selfBuffs: [{ stat: 'regenMp', value: 20, turns: 5 }],
   })],
   11: [
     extraSkill({ name: '懷璧其罪LV2', skillId: 1001, type: 6, group: 1, learnLevel: 18, mpCost: 40, power: 40, rangeMax: 2, hitMod: 5, critMod: 20, soundId: 96, hits: split([11, 11]) }),

@@ -112,6 +112,26 @@ describe('技能自身增益', () => {
     expect(me.stats.defense).toBe(mine);
   });
 
+  it('神机助气：所选的队友当场回 1/3 最大气力并加每回合回气；仍是架势技，不当回气技用', () => {
+    const aid: SkillDef = { ...charge, skillId: 1014, name: '神机助气', learnLevel: 1, mpCost: 40, power: 0, rangeMin: 0, rangeMax: 1, buffAlly: true, restoreMp: 3, selfBuffs: [{ stat: 'regenMp', value: 20, turns: 5 }] };
+    expect(isStanceSkill(aid)).toBe(true);
+    expect(isRechargeSkill(aid)).toBe(false);
+    expect(skillBonusText(aid)).toBe('自身/友方回气1/3 回气+20·5回合');
+    expect(skillTags(aid)).toEqual(['回气', '增益', '友方']);
+    const classes = [cls(0, [basic, aid]), cls(1)];
+    const data: GameData = { classes, items: [], charNames: ['甲', '乙'], heroName: '甲' };
+    const b = new Battle({ name: 'test-aid', board: new Board(10, 10), data, units: [act(0, 0, 'player', 5, 5), act(1, 0, 'player', 5, 6), act(2, 1, 'enemy', 0, 0)], blocks: [], seed: 3 });
+    b.begin();
+    const me = b.unit(0)!, ally = b.unit(1)!;
+    me.mp = 100; ally.mp = 0;
+    const events = b.useSkill(me, aid, { x: 5, y: 6 });
+    expect(me.mp).toBe(60);
+    expect(ally.mp).toBe(Math.floor(ally.stats.maxMp / 3));
+    expect(events.some((e) => e.type === 'hp' && e.uid === ally.uid && e.mpDelta === ally.mp)).toBe(true);
+    expect(ally.buffs.some((x) => x.stat === 'regenMp')).toBe(true);
+    expect(b.mpSkill(me)).toBeUndefined();
+  });
+
   it('回复技持续回体：每个受回复的人之后 3 回合每回合回 1/10 最大体力', () => {
     const heal: SkillDef = { ...basic, skillId: 301, name: '如魚得水LV1', type: 11, power: 3, mpCost: 10, rangeMin: 0, rangeMax: 0, area: 2, hits: [], healRegen: { divisor: 10, turns: 3 } };
     const classes = [cls(0, [basic, heal]), cls(1)];
