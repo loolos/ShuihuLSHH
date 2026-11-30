@@ -347,6 +347,11 @@ export function planAi(b: Battle, u: Unit): AiPlan {
   // 【新】起了疑的哨兵（时迁盗甲）：走过去查看看见动静的那一格（守着不动的也起身去看），不攻击
   const spot = (u.ai.mode === 8 || u.ai.mode === 13) && b.alertOf(u);
   if (spot) return approach(b, u, [spot], 0);
+  // 拦截追兵的试打我方：守住指定的格子【新】
+  if (u.side === 'player' && b.escape?.hold) {
+    const h = holdLinePlan(b, u);
+    if (h) return h;
+  }
   const [, hi] = b.onTower(u, attackRange(u, b.data));
   // 模式 5 跟随的 w8 = 0 是主角（角色 0）：N12 晁蓋就是这样跟着主角走的【推测：EXE 0x40c360 按角色号查找，0 也是合法角色号】。
   // 其它模式的 0 仍当"没指定"。
@@ -458,6 +463,9 @@ export function planAi(b: Battle, u: Unit): AiPlan {
       if (b.onCannon(u)) return bestAttack(b, u, undefined, 0) ?? {};
       return defaultPlan(b, u);
     }
+    case 20:
+      // 【新】赶路（只身断追兵，负责人 2026-11-30）：见 dashPlan
+      return dashPlan(b, u) ?? defaultPlan(b, u);
     case 8: // 原地不动
       return {};
     default: // 0、7（被事件放出后）、9：原版的默认行为
@@ -525,6 +533,55 @@ export function inGuardRoom(u: Unit, c: Cell): boolean {
 }
 
 export const cellKey = (c: Cell) => key(c.x, c.y);
+
+/**
+ * AI 20 赶路【新】（只身断追兵，负责人 2026-11-30，§15.41）：目标是敌逃区（Battle.escape）。按顺序挑第一条做得到的：
+ * 1. 这回合走得进敌逃区就进去；
+ * 2. 顺路打得到人就打（出手的格子离敌逃区不比这回合能走到的最近处远 2 格以上，被堵住时就打堵路的人）；
+ * 3. 往敌逃区赶路（不强行军）。
+ */
+export function dashPlan(b: Battle, u: Unit): AiPlan | null {
+  const goals = b.escapeCells();
+  if (!goals.length) return null;
+  const field = b.fieldFor(u, goals);
+  const w = b.board.width;
+  const reach = b.reachOf(u, u.stats.move);
+  let best: { x: number; y: number; cost: number } | null = null, bd = field[u.y * w + u.x];
+  for (const n of reach.values()) {
+    if (b.unitAt(n.x, n.y) && (n.x !== u.x || n.y !== u.y)) continue;
+    const d = field[n.y * w + n.x];
+    if (d < bd || (d === bd && best && n.cost < best.cost)) { bd = d; best = n; }
+  }
+  if (b.inEscapeZone(best ?? u)) return best && (best.x !== u.x || best.y !== u.y) ? { path: b.pathOf(reach, best) } : {};
+  const onWay = bestAttack(b, u, undefined, u.stats.move, (c) => field[c.y * w + c.x] <= bd + 2);
+  if (onWay) return onWay;
+  return best && (best.x !== u.x || best.y !== u.y) ? { path: b.pathOf(reach, best) } : {};
+}
+
+/**
+ * 拦截追兵的试打我方【新】：每人分一格 escape.hold（按序号依次分到离自己最近的空格），走过去站住，站上了就只原地出手；
+ * 没有 hold 或格子都分完了照默认打法。真人玩家不受影响。
+ */
+export function holdLinePlan(b: Battle, u: Unit): AiPlan | null {
+  const hold = b.escape?.hold;
+  if (!hold?.length) return null;
+  const mates = b.active().filter((t) => t.side === 'player' && !b.spectators.has(t.uid)).sort((p, q) => p.uid - q.uid);
+  const taken = new Set<string>();
+  let mine: Cell | undefined;
+  for (const t of mates) {
+    const free = hold.filter((c) => !taken.has(cellKey(c)));
+    if (!free.length) break;
+    const c = free.reduce((p, q) => (dist(t, q) < dist(t, p) ? q : p));
+    taken.add(cellKey(c));
+    if (t === u) mine = c;
+  }
+  if (!mine) return null;
+  const heal = healIfLow(b, u) ?? healPlan(b, u, 0);
+  if (heal) return heal;
+  if (u.x === mine.x && u.y === mine.y) return bestAttack(b, u, undefined, 0) ?? withCharge(b, u, {});
+  const there = mine;
+  return bestAttack(b, u, undefined, u.stats.move, (c) => c.x === there.x && c.y === there.y) ?? withCharge(b, u, approach(b, u, [there], 0));
+}
 
 /**
  * AI 17 守渡 / 夺渡【新】（白龙庙，负责人 2026-11-28，§15.23.1）。任务由 Battle.ferryTask 给：

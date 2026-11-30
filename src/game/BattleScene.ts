@@ -375,6 +375,9 @@ export class BattleScene extends Phaser.Scene {
     // 夺渡口【新】：援军点数和下一拨
     const fi = this.battle.ferryInfo();
     if (fi) return this.ui.setTurn(turn, limit, `${phase}　渡口 ${fi.held}/${this.battle.ferries!.zones.length}　援军 ${fi.points}${fi.next ? `/${fi.next.at}（${fi.next.name.startsWith('复活') ? '' : '下一拨：'}${fi.next.name}）` : '（已到齐）'}`);
+    // 拦截追兵【新】：放走扣了几点
+    const ez = this.battle.escape;
+    if (ez) return this.ui.setTurn(turn, limit, `${phase}　放走 ${this.battle.escaped}/${ez.limit} 点`);
     const c = this.battle.cuju;
     if (!c) return this.ui.setTurn(turn, limit, phase);
     const extra = turn > c.rules.turns ? '（加时）' : '';

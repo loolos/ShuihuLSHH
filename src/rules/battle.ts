@@ -27,6 +27,7 @@ import {
 import { siegeMethods } from './battle-siege.ts';
 import { cartMethods } from './battle-cart.ts';
 import { ferryMethods } from './battle-ferry.ts';
+import { escapeMethods, type EscapeInput } from './battle-escape.ts';
 import { duelMethods } from './battle-duel.ts';
 import { stealthMethods } from './battle-stealth.ts';
 import { chainMethods } from './battle-chain.ts';
@@ -292,6 +293,8 @@ export interface StageInput {
   siege?: SiegeInput;
   /** 夺渡口【新】（白龙庙，src/rules/ferry.ts） */
   ferries?: FerryInput;
+  /** 拦截追兵【新】（只身断追兵，src/rules/battle-escape.ts）：敌逃区、放走扣点 */
+  escape?: EscapeInput;
   /** 火势蔓延【新】（rules.fire 换成格子号，见 src/rules/fire.ts） */
   fire?: FireInput;
   name: string;
@@ -501,6 +504,10 @@ export class Battle {
   readonly siege?: SiegeInput;
   /** 夺渡口【新】 */
   readonly ferries?: FerryInput;
+  /** 拦截追兵【新】 */
+  readonly escape?: EscapeInput;
+  /** 已放走的敌人扣了几点【新】 */
+  escaped = 0;
   ferry?: FerryState;
   /** 门：单位 → 第几座门 */
   readonly doors = new Map<number, number>();
@@ -602,6 +609,7 @@ export class Battle {
     this.cart = input.cart?.route.length ? input.cart : undefined;
     this.siege = input.siege;
     this.ferries = input.ferries;
+    this.escape = input.escape;
     input.siege?.gates.forEach((g, i) => {
       this.doors.set(g.door, i);
       for (const id of g.guards) this.gateGuards.add(id);
@@ -818,6 +826,7 @@ export class Battle {
         ? t.side === u.side
         : (u.side !== 'enemy' && t.side !== 'enemy') ||
           (u.side === 'enemy' && t.side === 'enemy' && this.isStandby(t)) ||
+          (!!this.escape && u.side === 'enemy' && t.side === 'enemy') ||
           (!!this.ferry && u.side === 'enemy' && t.side === 'enemy' && this.ferryTask(t)?.kind === 'hold' && !!this.ferryTask(u) && this.ferryTask(u)!.kind !== 'hold');
       (through ? pass : blocked).add(key(t.x, t.y));
     }
@@ -1068,6 +1077,9 @@ export class Battle {
     // 夺渡口【新】：渡口按归属上色，旁边写渡口名
     for (const c of this.liveCannons()) out.push({ kind: 'danger', x1: c.x, y1: c.y, x2: c.x, y2: c.y, chars: [], label: '炮位' });
     this.ferries?.zones.forEach((z, i) => out.push({ kind: this.ferry!.owner[i] === 'ours' ? 'ferryOurs' : 'ferryFoe', x1: z.x1, y1: z.y1, x2: z.x2, y2: z.y2, chars: [], label: z.name }));
+    // 拦截追兵的敌逃区【新】
+    const ez = this.escape;
+    if (ez) out.push({ kind: 'danger', x1: ez.x1, y1: ez.y1, x2: ez.x2, y2: ez.y2, chars: [], label: ez.label ?? '敌逃' });
     // 抢囚车的终点【新】
     const cv = this.cartView();
     if (cv) {
@@ -1161,6 +1173,11 @@ export class Battle {
         this.runAi(u);
       }
       if (this.status !== 'playing') return this.flush();
+      // 拦截追兵【新】：敌方回合结束，站在敌逃区里的敌人跑掉、扣点
+      if (this.escape && side === 'enemy') {
+        this.escapeTick();
+        if (this.status !== 'playing') return this.flush();
+      }
       // 抢囚车【新】：我方（含友军）回合结束推车，敌方回合结束拉车
       if (this.cart) {
         this.cartTick(side === 'ally' ? 'ours' : 'enemy');
@@ -1956,6 +1973,6 @@ function wallHit(skill: SkillDef): HitResult {
 }
 
 // 按玩法拆出去的方法（src/rules/battle-*.ts）装回 Battle 上
-type Mixins = typeof siegeMethods & typeof cartMethods & typeof ferryMethods & typeof duelMethods & typeof stealthMethods & typeof chainMethods & typeof scriptMethods & typeof trapsMethods & typeof royaleMethods & typeof cujuMethods & typeof itemsMethods & typeof expMethods & typeof rewindMethods;
+type Mixins = typeof siegeMethods & typeof cartMethods & typeof ferryMethods & typeof escapeMethods & typeof duelMethods & typeof stealthMethods & typeof chainMethods & typeof scriptMethods & typeof trapsMethods & typeof royaleMethods & typeof cujuMethods & typeof itemsMethods & typeof expMethods & typeof rewindMethods;
 export interface Battle extends Mixins {}
-Object.assign(Battle.prototype, siegeMethods, cartMethods, ferryMethods, duelMethods, stealthMethods, chainMethods, scriptMethods, trapsMethods, royaleMethods, cujuMethods, itemsMethods, expMethods, rewindMethods);
+Object.assign(Battle.prototype, siegeMethods, cartMethods, ferryMethods, escapeMethods, duelMethods, stealthMethods, chainMethods, scriptMethods, trapsMethods, royaleMethods, cujuMethods, itemsMethods, expMethods, rewindMethods);

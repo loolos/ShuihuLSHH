@@ -11,7 +11,7 @@ import type { StageInput } from '../rules/battle.ts';
  * 扩展包关卡才有的战斗设置【新】（2026-11-30，雪夜出沧州）：大改的原版关卡用 tools/stages 的脚本按扩展包写法生成，
  * 编译出来的这些字段原样存在关卡 JSON 的 extra 里，载入时直接放进 StageInput（单位按 units 的序号）
  */
-export type StageExtra = Partial<Pick<StageInput, 'watchers' | 'watchTrust' | 'watchQuestion' | 'patrols' | 'stealth' | 'suspects' | 'sealed' | 'disguise' | 'goals' | 'aiPrefer' | 'extraSkills'>>;
+export type StageExtra = Partial<Pick<StageInput, 'watchers' | 'watchTrust' | 'watchQuestion' | 'patrols' | 'stealth' | 'suspects' | 'sealed' | 'disguise' | 'goals' | 'aiPrefer' | 'extraSkills' | 'escape'>>;
 
 /** 关卡单位：ACT 的一条记录（index = 在 units 里的位置，剧本按 group 点名） */
 export type StageUnit = Omit<ActUnit, 'raw'>;

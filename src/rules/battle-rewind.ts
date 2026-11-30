@@ -16,6 +16,7 @@ export const rewindMethods = {
       ...(this.siege ? { carts: [...this.prisonCarts], homes: [...this.homes] } : {}),
       ...(this.ferry ? { ferry: this.ferry } : {}),
       ...(this.cart ? { cartAt: this.cartAt } : {}),
+      ...(this.escape ? { escaped: this.escaped } : {}),
     });
   },
 
@@ -97,6 +98,7 @@ export const rewindMethods = {
     if (s.carts) { const pc = this.prisonCarts as Set<number>; pc.clear(); for (const id of s.carts) pc.add(id); }
     if (s.homes) for (const [id, h] of s.homes) this.homes.set(id, h);
     if (s.cartAt !== undefined) this.cartAt = s.cartAt;
+    if (s.escaped !== undefined) this.escaped = s.escaped;
     this.rng.reseed(seed);
     this.emit({ type: 'phase', side: 'player', turn: this.turn });
     const prompt = this.data.prompts?.[0];

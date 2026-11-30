@@ -41,6 +41,8 @@ export const AI_MODES = {
   ferryRaider: 18,
   /** 19 炮手：守在炮位上放炮 */
   gunner: 19,
+  /** 20 赶路（拦截追兵）：一心往敌逃区跑，顺路打得到人才打 */
+  dash: 20,
 } as const;
 
 export type AiName = keyof typeof AI_MODES;

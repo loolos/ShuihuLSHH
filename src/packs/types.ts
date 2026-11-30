@@ -286,6 +286,13 @@ export interface PackStageJson {
    */
   cart?: { unit: string; route: [number, number][]; forward?: number; back?: number; flag: string; label?: string };
   /**
+   * 拦截追兵【新】（只身断追兵，负责人 2026-11-30，§15.41）：area = 敌逃区 [x1, y1, x2, y2]，label 是区域旁写的字。
+   * 敌方回合结束时站在区里的敌人离开地图，按 points（职业 → 点数，没写的扣 base 点，默认 1）扣点；单位字段 escapePoints 优先。
+   * 扣到 limit 点判负，lose 是判负的话。这一关敌人能从别的敌人身上穿过（不能停）；AI 模式 dash（20）的敌人一心往敌逃区跑。
+   * hold：试打的我方 AI 每人守一格（真人玩家不受影响）。
+   */
+  escape?: { area: [number, number, number, number]; label?: string; points?: Record<string, number>; base?: number; limit: number; lose: string; hold?: [number, number][] };
+  /**
    * 攻庄【新】（三打祝家庄，§15.34）：gates = 庄门（door 是站在门板格上、AI 8 的敌人，体力固定 hp；cells 是整扇门的格子，要写进 map.seal；
    * guards 是门卫，不受墙外 y > wallY 的人伤害，都不在场了、回合结束时我方有人站在 inner 格上就从里面开门；开门设上 flag）；
    * carts = 囚车格，snare.skills 打中体力 pct% 以下的我方好汉（spare 职业除外）拖进空囚车，囚车旁刷出 cartGuards 里还没在场的一组；
@@ -426,6 +433,8 @@ export interface PackUnitJson {
   toasts?: string[];
   /** 本关临时会的技能【新】（技能 id），只在这一关有，如朱贵扮酒保会劝酒 */
   skills?: (string | number)[];
+  /** 拦截追兵：这个人放走了扣几点（覆盖 escape.points）【新】 */
+  escapePoints?: number;
   /** 显示的名字，不填用职业名 */
   name?: string;
   /** 各自为战的阵营号【新】（好汉聚义）：设了的人只和同号的人一伙、不看 side；参赛好汉各自一号，小头目共用 -1 */
@@ -436,6 +445,8 @@ export interface PackUnitJson {
 
 export type PackTrigger =
   | 'start'
+  /** 选人（["pick", …]）选完以后【新】（只身断追兵）：原版条件 3、参数 0 */
+  | 'picked'
   /** 在场的敌人全部倒下（还没登场的隐藏单位不算，要等他们登场后也倒下） */
   | 'enemiesDefeated'
   /** 本关全部敌人战败，包含尚未登场的隐藏增援。 */
