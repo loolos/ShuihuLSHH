@@ -1,0 +1,72 @@
+{
+  "id": "qishe",
+  "name": "骑射兵",
+  "tier": "officer",
+  "tweak": {
+    "pct": {
+      "hit": 10,
+      "attack": 0,
+      "defense": -10,
+      "agility": 10
+    }
+  },
+  "move": 7,
+  "weaponType": 11,
+  "items": [
+    0,
+    0,
+    0
+  ],
+  "skills": [
+    {
+      "id": "qs-she",
+      "name": "骑弓",
+      "from": 222,
+      "anim": "shoot",
+      "hitAt": [
+        0.75
+      ],
+      "type": 10,
+      "rangeMin": 1,
+      "rangeMax": 6,
+      "area": 1,
+      "power": 0,
+      "mpCost": 0,
+      "critMod": 0,
+      "effect": 53
+    },
+    {
+      "id": "qs-chishe",
+      "name": "驰射",
+      "from": 222,
+      "anim": "shoot",
+      "hitAt": [
+        0.75
+      ],
+      "type": 14,
+      "area": 8,
+      "rangeMin": 1,
+      "rangeMax": 7,
+      "learnLevel": 13,
+      "power": 30,
+      "mpCost": 110,
+      "critMod": 0,
+      "effect": 53,
+      "rangedDamage": [
+        0.5,
+        0.1
+      ],
+      "volley": true
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/qishe",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit",
+    "defend": "defend"
+  },
+  "face": {
+    "file": "faces/gongshou.png"
+  }
+}
