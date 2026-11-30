@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-《水浒传之梁山好汉》（1999）网页重制。技术栈：Phaser 4 + TypeScript + Vite。唯一的设计文档是 `docs/game-design.md`。
+《水浒传之梁山好汉》（1999）网页重制。技术栈：Phaser 4 + TypeScript + Vite。设计文档是 `docs/game-design.md`（§15 各关、各段剧情的设计拆在 `docs/design/15.NN.md`）。
 
 ## 硬性规则
 
@@ -16,7 +16,7 @@
 
 ## 文档约定
 
-- 设计改动只写进 `docs/game-design.md`，不要新开设计文档。先读文首导航与当前状态；修改所属主题的当前规范，并同步状态，不在文末追加重复规则。
+- 设计改动只写进 `docs/game-design.md`，不要新开设计文档。唯一的例外是 §15 里每一关、每段剧情的设计：各在 `docs/design/15.NN.md` 一个文件（负责人 2026-11-29），game-design.md 对应标题下只留链接；新的一段剧情加下一个节号、开一个新文件，通用规则（新字段、新指令、新 AI 模式等）仍写进 game-design.md 所属主题。先读文首导航与当前状态；修改所属主题的当前规范，并同步状态，不在文末追加重复规则。
 - 保留现有章节编号与引用。候选、历史方案和已实现记录须明确区分；方案落地后回填实际差异，避免标题“未实现”而正文已完成。
 - 文件格式和字段写进 `docs/binary-formats.md`。
 - `docs/reference/` 由 `npm run gen:docs` 生成，不要手改。
