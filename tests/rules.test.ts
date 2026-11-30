@@ -480,11 +480,13 @@ describe('命中与伤害', () => {
     expect(restExp(31, 33, new Rng(1))).toBeGreaterThanOrEqual(3);
     expect(restExp(31, 33, new Rng(1))).toBeLessThanOrEqual(4);
   });
-  it('升级所需经验 90 + 10 × 等级', () => {
-    expect([1, 10, 20, 30].map(expToNext)).toEqual([100, 190, 290, 390]);
+  it('升级所需经验 90 + 10 × 等级 + 2 × (等级 − 28)²', () => {
+    expect([1, 10, 20, 30].map(expToNext)).toEqual([100, 190, 290, 398]);
     expect(expAtLevel(1)).toBe(0);
     expect(expAtLevel(2)).toBe(100);
-    for (let l = 1; l < 40; l++) expect(expAtLevel(l + 1) - expAtLevel(l)).toBe(expToNext(l));
+    for (let l = 1; l < 80; l++) expect(expAtLevel(l + 1) - expAtLevel(l)).toBe(expToNext(l));
+    expect(expToNext(28)).toBe(370);
+    expect(expToNext(40)).toBe(778);
   });
   it('全队经验先补给最落后的人', () => {
     const m = [{ level: 10, exp: 0 }, { level: 8, exp: 50 }, { level: 5, exp: 0 }, { level: 30, exp: 0 }];

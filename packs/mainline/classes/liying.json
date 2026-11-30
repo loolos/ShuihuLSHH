@@ -57,7 +57,7 @@
       "name": "扑天雕LV2",
       "from": 158,
       "anim": 2,
-      "learnLevel": 40,
+      "learnLevel": 37,
       "power": 50,
       "mpCost": 60
     },
@@ -109,7 +109,7 @@
       "name": "飞刀LV4",
       "from": 157,
       "anim": 1,
-      "learnLevel": 44,
+      "learnLevel": 39,
       "type": 10,
       "area": 4,
       "rangeMin": 1,

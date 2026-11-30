@@ -8,15 +8,25 @@
 import type { Rng } from './rng.ts';
 import type { Unit } from './unit.ts';
 
+/** 后期放慢从这一级开始（负责人 2026-11-30） */
+export const LATE_LEVEL = 28;
+/** 后期放慢的平方项系数（负责人 2026-11-30 选 k = 2） */
+export const LATE_EXP_K = 2;
+
 /**
- * 升级所需经验【新】（负责人 2026-11-13）：从 L 级升到 L + 1 级要 90 + 10 × L（1 级 100、10 级 190、20 级 290）。
+ * 升级所需经验【新】：从 L 级升到 L + 1 级要 90 + 10 × L + 2 × max(0, L − 28)²
+ * （1 级 100、10 级 190、20 级 290、30 级 398、40 级 778、45 级 1118）。
  * 原版每级固定 100（EXE 0x404812）；新规则下每个敌人给的经验随等级上涨，固定 100 会让后期等级远超各章敌人。
- * 用 tools/est-exp.ts 估算：各关我方平均等级比设计等级（原版节奏）高约 1 级，终章持平。
+ * 线性部分（负责人 2026-11-13）让前期节奏贴近原版：火并王伦全队约 28.7 级；
+ * 平方项（负责人 2026-11-30）只在 28 级以后起作用，让后期越来越慢：估算三打祝家庄约 43 级、韩滔归降约 45 级（原来 52 / 56）。
  */
-export const expToNext = (level: number) => 90 + 10 * level;
+export const expToNext = (level: number) => 90 + 10 * level + LATE_EXP_K * Math.max(0, level - LATE_LEVEL) ** 2;
 
 /** 从 1 级到 level 级累计需要的经验 */
-export const expAtLevel = (level: number) => 90 * (level - 1) + 5 * level * (level - 1);
+export function expAtLevel(level: number): number {
+  const n = Math.max(0, level - 1 - LATE_LEVEL); // 带平方项的级数：L = 29 … level − 1，即 j = 1 … n
+  return 90 * (level - 1) + 5 * level * (level - 1) + LATE_EXP_K * n * (n + 1) * (2 * n + 1) / 6;
+}
 
 export const EXP_RULES = {
   /** 'original' 只给 tools/sim-exp.ts 做对比 */

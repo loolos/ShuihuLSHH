@@ -132,7 +132,7 @@
       "mpCost": 60,
       "hitMod": 10,
       "critMod": 5,
-      "learnLevel": 40,
+      "learnLevel": 37,
       "hits": [
         {
           "frame": 10,
@@ -159,7 +159,7 @@
       "hitMod": 30,
       "critMod": 40,
       "stun": 20,
-      "learnLevel": 44
+      "learnLevel": 39
     }
   ],
   "sprite": {

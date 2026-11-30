@@ -31,7 +31,7 @@ describe.skipIf(!available)('武松、李逵技能重做', () => {
   it('两人按1/4/8/12/16/20/24/28学习，最高一级替换旧级，低等级不提前拥有集气',()=> {
     for(const who of ['wusong','likui']) {
       const sk=skills(who).filter(s=>!isStanceSkill(s));expect(sk.map(s=>s.name)).toEqual(names[who]);
-      expect(sk.map(s=>s.learnLevel)).toEqual(who==='wusong'?[1,4,8,18,28,36,12,16,20,32,24,28,40]:[1,4,8,32,12,16,20,36,24,28,40]);
+      expect(sk.map(s=>s.learnLevel)).toEqual(who==='wusong'?[1,4,8,18,28,35,12,16,20,32,24,28,37]:[1,4,8,32,12,16,20,35,24,28,37]);
       for(let lv=1;lv<=30;lv++) {
         const u={classId:main.classIds.get(who)!,level:lv} as Unit;
         const learned=learnedSkills(u,main.data).filter(s=>!isStanceSkill(s));

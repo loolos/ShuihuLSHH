@@ -12,7 +12,7 @@ export const HERO_AOE_COSTS: Readonly<Record<number, Readonly<Record<number, num
     11: 115, // 萬夫莫敵LV2
     12: 170, // 萬夫莫敵LV3
     1309: 210, // 萬夫莫敵LV4
-    1314: 250, // 萬夫莫敵LV5
+    1314: 245, // 萬夫莫敵LV5（37 级学会时气上限 248，负责人 2026-11-30 学会等级 40 → 37）
   },
   2: {
     21: 75, // 天雷滅敵正法

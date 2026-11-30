@@ -88,7 +88,7 @@
       "power": 70,
       "mpCost": 110,
       "hitMod": 10,
-      "learnLevel": 44,
+      "learnLevel": 39,
       "selfBuffs": [
         {
           "stat": "defense",
@@ -192,7 +192,7 @@
           "dir": 0
         }
       ],
-      "learnLevel": 38
+      "learnLevel": 36
     },
     {
       "id": "zt-qianli",
@@ -215,7 +215,7 @@
       "power": 60,
       "mpCost": 80,
       "hitMod": 10,
-      "learnLevel": 40
+      "learnLevel": 37
     },
     {
       "id": "zt-haoran",

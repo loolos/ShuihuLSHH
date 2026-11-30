@@ -124,7 +124,7 @@
       "stun": 25,
       "effect": 44,
       "castCycles": 2,
-      "learnLevel": 40,
+      "learnLevel": 37,
       "hits": [
         {
           "frame": 5,
@@ -163,7 +163,7 @@
           "percent": 60
         }
       ],
-      "learnLevel": 44,
+      "learnLevel": 39,
       "hitFx": "shock"
     }
   ],
