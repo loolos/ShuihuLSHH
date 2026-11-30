@@ -1,5 +1,5 @@
 {
-  "edited": 1,
+  "edited": 2,
   "map": "N-add16",
   "header": {"blockCount":4,"town":11,"next":72,"act":0},
   "units": [
@@ -102,7 +102,12 @@
         {"op":35,"flag":null,"value":50},
         {"op":31,"flag":null,"id":7,"text":"限制回合数 --- 50"},
         {"op":32,"flag":null,"id":8,"text":"胜利条件   --- %N到达撤退区域"},
-        {"op":33,"flag":null,"id":9,"text":"失败条件   --- %N死亡"}
+        {"op":33,"flag":null,"id":9,"text":"失败条件   --- %N死亡"},
+        {"op":12,"flag":1,"value":0},
+        {"op":13,"flag":0,"id":14,"text":"山路狭窄，人多了反倒施展不开。我带四位兄弟在前头杀开一条血路，其余的人在后面拖住官军，随后再到梁山泊会合！"},
+        {"op":12,"flag":1,"value":4294967295},
+        {"op":13,"flag":0,"id":15,"text":"请选择随%N突围的四人"},
+        {"op":27,"flag":null,"value":1,"args":{"count":4}}
       ]
     },
     {

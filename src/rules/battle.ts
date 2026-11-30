@@ -376,7 +376,7 @@ export interface PickRequest {
   prompt: string;
   /** 可以选的人（在场、活着的我方人物） */
   candidates: number[];
-  /** 不用选也一定出战的人（N-add15 的主角），只用来显示 */
+  /** 不用选也一定出战的人（N-add15 的主角；梁山泊前夺路在场的主角，不退场） */
   required: number[];
   /** 要选几个人（原版点一个人就定了，所以是 1） */
   count: number;
@@ -1106,7 +1106,7 @@ export class Battle {
     if (picked.length !== Math.min(p.count, p.candidates.length)) throw new Error(`要选 ${p.count} 人`);
     if (this.pickTo) return this.chooseDuelist(picked);
     for (const u of this.units) {
-      if (u.side === 'enemy' || !u.alive || !u.present || picked.includes(u.uid)) continue;
+      if (u.side === 'enemy' || !u.alive || !u.present || picked.includes(u.uid) || p.required.includes(u.uid)) continue;
       this.hide(u, false);
       if (u.side === 'player') this.benched.add(u.uid);
     }
