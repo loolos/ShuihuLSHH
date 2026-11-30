@@ -57,6 +57,7 @@ def parse_args():
     p.add_argument('--mount-length', type=float, default=2.3, help='坐骑身长（米）')
     p.add_argument('--mount-colors', default='', help='坐骑换色 JSON：{材质名: [r, g, b]}（0–255，sRGB），如把棕马压成黑马')
     p.add_argument('--mount-spread', type=float, default=30, help='骑姿两腿往外分开的角度（度）；马加壮后腿会埋进马身，要分得更开')
+    p.add_argument('--mount-lock-pelvis', action='store_true', help='骑马时连骨盆、根骨的转动也去掉：弓箭这类侧身站的动作会把骨盆转 90°，腿跟着转进马身')
     p.add_argument('--mount-bulk', type=float, default=0.0, help='坐骑网格沿法线鼓起多少米（腿、身子一起变粗，看着更壮）')
     p.add_argument('--mount-seat', default='Torso2', help='人物跟着坐骑哪根骨骼动（鞍座）')
     p.add_argument('--mount-seat-y', type=float, default=0.0, help='鞍座前后微调（米，−Y 往马头方向）')
@@ -698,7 +699,7 @@ def channelbag(action):
     return anim_utils.action_get_channelbag_for_slot(action, slot) if slot else None
 
 
-def seated_action(src, name):
+def seated_action(src, name, lock_pelvis=False):
     """复制人物动作、去掉腿和骨盆、根骨位移的关键帧（腿由 seat_legs 摆成骑姿、不随动作动；骨盆不再上下走动；根骨位移会让人滑到马头上）"""
     act = src.copy()
     act.name = name
@@ -707,7 +708,7 @@ def seated_action(src, name):
     if cb:
         for fc in list(cb.fcurves):
             dp = fc.data_path
-            if any(f'"{b}"' in dp for b in LEG_BONES) or (('"pelvis"' in dp or '"root"' in dp) and dp.endswith('location')):
+            if any(f'"{b}"' in dp for b in LEG_BONES) or (('"pelvis"' in dp or '"root"' in dp) and (lock_pelvis or dp.endswith('location'))):
                 cb.fcurves.remove(fc)
     return act
 
@@ -866,7 +867,7 @@ def main():
         actions = []
         for w in (args.actions.split(',') if args.actions else []):
             src, _, h = w.partition('@')
-            act = seated_action(bpy.data.actions[src], w)
+            act = seated_action(bpy.data.actions[src], w, args.mount_lock_pelvis)
             act['mount'] = h or args.mount_default
             actions.append(act)
     elif args.actions:
