@@ -1431,7 +1431,7 @@
       "x": 32,
       "y": 19,
       "level": 29,
-      "name": "江州马军",
+      "name": "江州骑射兵",
       "ai": "intercept",
       "facing": 2,
       "levelOffset": 1
@@ -5410,7 +5410,7 @@
     },
     {
       "id": "ferry-北塘渡-7",
-      "name": "江州马军",
+      "name": "江州骑射兵",
       "class": "qishe",
       "side": "enemy",
       "x": 5,
@@ -5506,7 +5506,7 @@
     },
     {
       "id": "ferry-东湾渡-7",
-      "name": "江州马军",
+      "name": "江州骑射兵",
       "class": "qishe",
       "side": "enemy",
       "x": 41,
@@ -5518,7 +5518,7 @@
     },
     {
       "id": "ferry-东湾渡-8",
-      "name": "江州马军",
+      "name": "江州骑射兵",
       "class": "qishe",
       "side": "enemy",
       "x": 45,

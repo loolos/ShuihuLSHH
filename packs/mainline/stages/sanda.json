@@ -3824,7 +3824,7 @@
    "facing": 2,
    "ai": "intercept",
    "levelOffset": 0,
-   "name": "祝家庄马军",
+   "name": "祝家庄骑射兵",
    "tags": [
     "zhuhu-cv"
    ]
@@ -4080,7 +4080,7 @@
    "facing": 2,
    "ai": "intercept",
    "levelOffset": 0,
-   "name": "祝家庄马军",
+   "name": "祝家庄骑射兵",
    "tags": [
     "zhubiao-cv"
    ]
@@ -4366,7 +4366,7 @@
    "facing": 2,
    "ai": "intercept",
    "levelOffset": 0,
-   "name": "祝家庄马军",
+   "name": "祝家庄骑射兵",
    "tags": [
     "zhulong-cv"
    ]
@@ -4725,7 +4725,7 @@
    "facing": 2,
    "ai": "default",
    "levelOffset": 0,
-   "name": "祝家庄马军",
+   "name": "祝家庄骑射兵",
    "hidden": true,
    "tags": [
     "zcf-last"
@@ -4741,7 +4741,7 @@
    "facing": 2,
    "ai": "default",
    "levelOffset": 0,
-   "name": "祝家庄马军",
+   "name": "祝家庄骑射兵",
    "hidden": true,
    "tags": [
     "zcf-last"
@@ -5303,7 +5303,7 @@
    "facing": 3,
    "ai": "rush",
    "levelOffset": 0,
-   "name": "祝家庄马军",
+   "name": "祝家庄骑射兵",
    "target": "songjiang",
    "hidden": true,
    "tags": [
@@ -5459,7 +5459,7 @@
    "facing": 1,
    "ai": "rush",
    "levelOffset": 0,
-   "name": "祝家庄马军",
+   "name": "祝家庄骑射兵",
    "target": "songjiang",
    "hidden": true,
    "tags": [
@@ -5649,7 +5649,7 @@
    "facing": 3,
    "ai": "rush",
    "levelOffset": 0,
-   "name": "祝家庄马军",
+   "name": "祝家庄骑射兵",
    "target": "songjiang",
    "hidden": true,
    "tags": [
@@ -5805,7 +5805,7 @@
    "facing": 1,
    "ai": "rush",
    "levelOffset": 0,
-   "name": "祝家庄马军",
+   "name": "祝家庄骑射兵",
    "target": "songjiang",
    "hidden": true,
    "tags": [
@@ -5995,7 +5995,7 @@
    "facing": 3,
    "ai": "rush",
    "levelOffset": 0,
-   "name": "祝家庄马军",
+   "name": "祝家庄骑射兵",
    "target": "songjiang",
    "hidden": true,
    "tags": [
@@ -6151,7 +6151,7 @@
    "facing": 1,
    "ai": "rush",
    "levelOffset": 0,
-   "name": "祝家庄马军",
+   "name": "祝家庄骑射兵",
    "target": "songjiang",
    "hidden": true,
    "tags": [
@@ -6341,7 +6341,7 @@
    "facing": 3,
    "ai": "rush",
    "levelOffset": 0,
-   "name": "祝家庄马军",
+   "name": "祝家庄骑射兵",
    "target": "songjiang",
    "hidden": true,
    "tags": [
@@ -6497,7 +6497,7 @@
    "facing": 1,
    "ai": "rush",
    "levelOffset": 0,
-   "name": "祝家庄马军",
+   "name": "祝家庄骑射兵",
    "target": "songjiang",
    "hidden": true,
    "tags": [
@@ -6687,7 +6687,7 @@
    "facing": 3,
    "ai": "rush",
    "levelOffset": 0,
-   "name": "祝家庄马军",
+   "name": "祝家庄骑射兵",
    "target": "songjiang",
    "hidden": true,
    "tags": [
@@ -6843,7 +6843,7 @@
    "facing": 1,
    "ai": "rush",
    "levelOffset": 0,
-   "name": "祝家庄马军",
+   "name": "祝家庄骑射兵",
    "target": "songjiang",
    "hidden": true,
    "tags": [
@@ -7033,7 +7033,7 @@
    "facing": 3,
    "ai": "rush",
    "levelOffset": 0,
-   "name": "祝家庄马军",
+   "name": "祝家庄骑射兵",
    "target": "songjiang",
    "hidden": true,
    "tags": [
@@ -7189,7 +7189,7 @@
    "facing": 1,
    "ai": "rush",
    "levelOffset": 0,
-   "name": "祝家庄马军",
+   "name": "祝家庄骑射兵",
    "target": "songjiang",
    "hidden": true,
    "tags": [
@@ -7379,7 +7379,7 @@
    "facing": 3,
    "ai": "rush",
    "levelOffset": 0,
-   "name": "祝家庄马军",
+   "name": "祝家庄骑射兵",
    "target": "songjiang",
    "hidden": true,
    "tags": [
@@ -7535,7 +7535,7 @@
    "facing": 1,
    "ai": "rush",
    "levelOffset": 0,
-   "name": "祝家庄马军",
+   "name": "祝家庄骑射兵",
    "target": "songjiang",
    "hidden": true,
    "tags": [

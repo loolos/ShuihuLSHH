@@ -334,7 +334,7 @@
       "y": 29,
       "level": 29,
       "levelOffset": 2,
-      "name": "青州马军"
+      "name": "青州骑射兵"
     },
     {
       "id": "cav-2",
@@ -350,13 +350,13 @@
     {
       "id": "cav-3",
       "facing": 0,
-      "class": 43,
+      "class": "qishe",
       "side": "enemy",
       "x": 18,
       "y": 29,
       "level": 29,
       "levelOffset": 2,
-      "name": "青州马军"
+      "name": "青州骑射兵"
     },
     {
       "id": "soldier-11",
@@ -451,13 +451,13 @@
     {
       "id": "soldier-20",
       "facing": 0,
-      "class": 43,
+      "class": "qishe",
       "side": "enemy",
       "x": 18,
       "y": 28,
       "level": 29,
       "levelOffset": 2,
-      "name": "青州马军"
+      "name": "青州骑射兵"
     },
     {
       "id": "early-1",
@@ -705,7 +705,7 @@
       "y": 32,
       "level": 29,
       "hidden": true,
-      "name": "青州马军",
+      "name": "青州骑射兵",
       "levelOffset": 0,
       "tags": [
         "wave-"
