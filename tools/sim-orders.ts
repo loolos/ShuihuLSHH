@@ -37,6 +37,8 @@ const SANDA = { sunli: 158, sunxin: 159, lehe: 157, gudasao: 134, jiezhen: 153, 
 export const STAGE_ORDERS: Record<string, SimOrder[]> = {
   // 双夺宝珠寺：七个喽啰头目一开场就专追杨志，他别冲在前面
   N10: [{ char: 14, turns: [1, 3], act: 'back' }],
+  // 怒破何观察：十几个官兵开场专追杨志（失败条件），前几回合和体力不到六成时往后退
+  'N-ADD14': [{ char: 14, turns: [1, 3], act: 'back', hpBelow: 0.6 }],
   // 长街遇石秀：只有石秀能替杨雄挣脱，先让他直奔杨雄（133 = 主线包职业 shixiu，包里职业只往后加，编号不变）
   'mainline/changjie': [{ char: 133, turns: [1, 8], act: { to: [13, 9] } }],
   // 一丈青：扈三娘专找宋江（72 = 主线包职业 sj-fugitive），宋江别冲到前面
