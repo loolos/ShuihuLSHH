@@ -20,26 +20,28 @@ const STAGE = path.join(ROOT, 'gamedata/stages/N-add15.json');
 
 /** 敌兵职业（原版）：32 士兵（追击）、33 刀兵（进攻）、34 弓手（进攻）、38 都头（进攻）、43 马军（追击） */
 const BING = 32, DAO = 33, GONG = 34, DUTOU = 38, MA = 43;
-const LV = 26, LV_LEAD = 27;
+/** 平常的队伍 / 大队（加强的回合）的等级；都头再高 2 级 */
+const LV = 25, LV_HEAVY = 27;
 /** 放走扣几点 */
 export const POINTS: Record<number, number> = { [BING]: 1, [DAO]: 1, [GONG]: 1, [MA]: 2, [DUTOU]: 3 };
 export const LIMIT = 10;
 export const TURNS = 12;
 const WEST = 1 as Facing, EAST = 3 as Facing;
 
-/** 每回合刷的兵：[职业, 人数]（追击型 / 进攻型由职业定） */
-export const WAVES: [number, number][][] = [
-  /* 1 */ [[BING, 4], [MA, 2], [DAO, 2]],
-  /* 2 */ [[DAO, 4], [GONG, 3]],
-  /* 3 */ [[BING, 4], [MA, 2], [GONG, 2]],
-  /* 4 */ [[DUTOU, 1], [DAO, 4], [GONG, 2]],
-  /* 5 */ [[BING, 4], [MA, 3], [DAO, 1], [GONG, 2]],
-  /* 6 */ [[DUTOU, 1], [DAO, 4], [GONG, 2], [MA, 1]],
-  /* 7 */ [[BING, 4], [MA, 2], [GONG, 2]],
-  /* 8 */ [[DUTOU, 1], [DAO, 4], [GONG, 2]],
-  /* 9 */ [[DUTOU, 1], [BING, 3], [MA, 4], [GONG, 2]],
-  /* 10 */ [[DUTOU, 1], [BING, 3], [GONG, 3]],
-  /* 11 */ [[DUTOU, 1], [DAO, 4], [GONG, 3]],
+/**
+ * 第几回合刷的兵：[职业, 人数]（追击型 / 进攻型由职业定）。撑过 12 回合就赢，后面刷的兵走不到头（负责人 2026-11-30），
+ * 所以只刷前 7 回合：士兵（移动 4）走完全程约 9 回合，只在前 3 回合刷；马军（移动 7）约 5 回合，刷到第 7 回合；
+ * 刀兵、弓手、都头要走到当中的路口厮杀（约 4–5 回合）。
+ * 每回合人数不一样，第 3、6 回合是何涛的大队（负责人 2026-11-30：个别重要的回合刷得多、敌人也强）：人多、等级高 2 级、都头带队。
+ */
+export const WAVES: { units: [number, number][]; heavy?: boolean; say?: string }[] = [
+  /* 1 */ { units: [[BING, 3], [MA, 2]] },
+  /* 2 */ { units: [[BING, 2], [DAO, 3], [GONG, 2]] },
+  /* 3 */ { units: [[DUTOU, 1], [BING, 4], [MA, 3], [DAO, 3], [GONG, 3]], heavy: true, say: '何观察有令：拿住晁盖的，重重有赏！休放走了一个！' },
+  /* 4 */ { units: [[MA, 2], [GONG, 2]] },
+  /* 5 */ { units: [[DAO, 3], [GONG, 2], [MA, 2]] },
+  /* 6 */ { units: [[DUTOU, 2], [MA, 5], [DAO, 3], [GONG, 3]], heavy: true, say: '前头几个鸟人挡路，砍翻了他们，追上去！' },
+  /* 7 */ { units: [[MA, 3]] },
 ];
 const DASH = new Set([BING, MA]);
 const NAME: Record<number, string> = { [BING]: '官兵', [DAO]: '官兵', [GONG]: '弓手', [DUTOU]: '都头', [MA]: '马军' };
@@ -69,7 +71,7 @@ export function buildZhuibing(): StageKit {
 
   // ── 追兵：每回合敌军回合开始时从济州那头登场（隐藏的人可以叠在同几格上，登场时挪到最近的空格）
   const [ex1, ey1, , ey2] = ENTRY;
-  WAVES.forEach((wave, w) => {
+  WAVES.forEach(({ units: wave, heavy, say: line }, w) => {
     const turn = w + 1;
     const ids: string[] = [];
     // 前排（x = ex1）步兵，后排（ex1 + 1）弓手，两头（ey1、ey2）马军
@@ -83,15 +85,15 @@ export function buildZhuibing(): StageKit {
         const id = `w${turn}_${ids.length + 1}`;
         k.stage.units.push({
           id, class: cls, side: 'enemy', x, y: Math.min(ey2, Math.max(ey1, y)), facing: WEST, hidden: true,
-          level: cls === DUTOU ? LV_LEAD : LV, ai: DASH.has(cls) ? 'dash' : 'default', name: NAME[cls], tags: [`w${turn}`],
+          level: (heavy ? LV_HEAVY : LV) + (cls === DUTOU ? 2 : 0), ai: DASH.has(cls) ? 'dash' : 'default', name: NAME[cls], tags: [`w${turn}`],
         } as PackUnitJson);
         ids.push(id);
       }
     const ops: PackOpJson[] = [];
     if (turn === 1) ops.push(['focus', ids[0]], narrate('林子那头喊声大起，济州的官兵追上来了！'));
-    if (wave.some(([c]) => c === DUTOU)) ops.push(['focus', ids[0]]);
+    if (heavy) ops.push(['focus', ids[0]], narrate(turn === 3 ? '尘头大起，何观察的大队人马赶到了！' : '又一大队官兵杀到，都头亲自压阵！'));
     ops.push(['appear', `@w${turn}`]);
-    if (wave.some(([c]) => c === DUTOU)) ops.push(say(ids[0], turn === 4 ? '何观察有令：拿住晁盖的，重重有赏！休放走了一个！' : turn === 8 ? '前头几个鸟人挡路，砍翻了他们，追上去！' : '捉拿晁盖要紧，都随我来！'));
+    if (line) ops.push(say(ids[0], line));
     k.block({ turn, enemyPhase: true }, ops);
   });
 
