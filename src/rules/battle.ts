@@ -88,11 +88,12 @@ export type BattleEvent =
   /** 选人（剧本指令 27，见 PickRequest）：选好后调用 choose() */
   | { type: 'pick'; pick: PickRequest }
   /** script：剧本让人走位（指令 17 / 116），连着几个一起走【新】 */
-  | { type: 'move'; uid: number; path: Cell[]; facing: number; script?: boolean }
+  /** atStep：和前面那批剧本走位一起播，在走到第几格时发生（集体冲锋撞到人的那一下，指令 135）【新】 */
+  | { type: 'move'; uid: number; path: Cell[]; facing: number; script?: boolean; atStep?: number }
   | { type: 'face'; uid: number; facing: number }
   /** 普通攻击与技能：cell 为施放点，area 为作用范围，hits 为每个受到攻击的单位的结算（回复/集气技为空） */
   | { type: 'attack'; uid: number; skill: SkillDef; cell: Cell; area: Cell[]; facing: number; hits: { uid: number; result: HitResult }[]; counter: boolean }
-  | { type: 'hp'; uid: number; hp: number; mp: number; delta: number; /** 气的变化（回复时弹黄字） */ mpDelta?: number; text?: string }
+  | { type: 'hp'; uid: number; hp: number; mp: number; delta: number; /** 气的变化（回复时弹黄字） */ mpDelta?: number; text?: string; /** 同 move 的 atStep */ atStep?: number }
   | { type: 'status'; uid: number; text: string }
   /** 换了职业（扩展包指令 102）：重画人物、状态条 */
   | { type: 'look'; uid: number; classId: number }

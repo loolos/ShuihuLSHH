@@ -3,6 +3,7 @@ import type { BattleEvent } from '../rules/battle.ts';
 
 /** 可以和别人同时播放的事件属于哪一类（同一批只放同一类）；null = 不能一起放 */
 export function batchFamily(e: BattleEvent): 'state' | 'move' | `act-${string}` | null {
+  if (atStepOf(e) !== undefined) return null; // 跟着前面那批走位按格数播（见 atStepRun）
   switch (e.type) {
     case 'status':
     case 'look':
@@ -20,6 +21,24 @@ export function batchFamily(e: BattleEvent): 'state' | 'move' | `act-${string}` 
     default:
       return null;
   }
+}
+
+function atStepOf(e: BattleEvent): number | undefined {
+  return (e.type === 'move' || e.type === 'hp') ? e.atStep : undefined;
+}
+
+/**
+ * 集体冲锋（指令 135）【新】：从 events[i] 起的剧本走位（一个或一批），后面紧跟着带 atStep 的事件（撞到人被挤开、掉血），
+ * 这些事件要和走位一起播，在走到第 atStep 格时放（负责人 2026-11-30：撞上那一刹那掉血）。
+ * 返回走位有几个（moves）、带 atStep 的有几个（hits）；不是这种情形返回 null。
+ */
+export function atStepRun(events: BattleEvent[], i: number): { moves: number; hits: number } | null {
+  const e = events[i];
+  if (e.type !== 'move' || !e.script || e.path.length < 2 || e.atStep !== undefined) return null;
+  const moves = Math.max(1, batchLength(events, i));
+  let j = i + moves;
+  while (j < events.length && atStepOf(events[j]) !== undefined) j++;
+  return j > i + moves ? { moves, hits: j - i - moves } : null;
 }
 
 /** 夹在一批中间也不打断它的瞬时事件（文字、音效、转身、只改状态条） */

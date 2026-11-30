@@ -87,17 +87,17 @@ export const chainMethods = {
 
   /**
    * 集体冲锋【新】（呼延灼挂帅，负责人 2026-11-28）：units 这几个人一齐朝 dir 方向笔直冲 dist 格（离前头近的先冲）。撞到我方 / 友军：
-   * 按冲锋的人普通攻击必中结算伤害（hurt 倍，撞不死人，至少留 1 点体力），把人挤到冲锋方向的左右空格（挤不开就停在他跟前）；自己人挡路就从身边穿过去（停在最后一个空格），走不通就停。
+   * 按冲锋的人普通攻击必中结算伤害（hurt 倍；写了 damage 就固定扣这么多点，负责人 2026-11-30 大破连环马 30 点；撞不死人，至少留 1 点体力），把人挤到冲锋方向的左右空格（挤不开就停在他跟前）；自己人挡路就从身边穿过去（停在最后一个空格），走不通就停。
    * 我方回合以外冲锋，冲过的人本回合不再行动。panic = 冲锋时在场的友军小兵（ally 里 classes 这几种职业）逃窜几回合
    */
-  charge(this: Battle, a: { units?: number[]; dir?: number; dist?: number; hurt?: number; panic?: number; classes?: number[] }) {
+  charge(this: Battle, a: { units?: number[]; dir?: number; dist?: number; hurt?: number; damage?: number; panic?: number; classes?: number[] }) {
     const d = DIRS[a.dir ?? 2]; // 朝向：0 = −y、1 = −x、2 = +y、3 = +x
     const who = (a.units ?? []).map((i) => this.units[i]).filter((u) => u?.alive && u.present);
     who.sort((p, q) => (q.x - p.x) * d.x + (q.y - p.y) * d.y);
     const hurt = a.hurt ?? 1;
     const moves: { u: Unit; path: Cell[] }[] = [];
-    const hits: { u: Unit; t: Unit; damage: number }[] = [];
-    const pushes: { t: Unit; path: Cell[] }[] = [];
+    const hits: { u: Unit; t: Unit; damage: number; step: number }[] = [];
+    const pushes: { t: Unit; path: Cell[]; step: number }[] = [];
     for (const u of who) {
       const path: Cell[] = [{ x: u.x, y: u.y }];
       // 自己人挡在前面就从他身边穿过去（只是不能停在他那一格），最后停在走过的最后一个空格
@@ -113,13 +113,13 @@ export const chainMethods = {
         }
         if (t) {
           // 撞上了：先算伤害，再往两边挤（左右随机先后）
-          const r = rollAttack(u, t, attackSkill(u, this.data), this.rng, true);
-          hits.push({ u, t, damage: Math.max(1, Math.round(r.damage * hurt)) });
+          const damage = a.damage ?? Math.max(1, Math.round(rollAttack(u, t, attackSkill(u, this.data), this.rng, true).damage * hurt));
+          hits.push({ u, t, damage, step: path.length });
           const sides = [{ x: d.y, y: -d.x }, { x: -d.y, y: d.x }];
           if (this.rng.chance(50)) sides.reverse();
           const to = sides.map((o) => ({ x: t.x + o.x, y: t.y + o.y })).find((c) => this.board.inBounds(c.x, c.y) && this.board.passable(c.x, c.y) && !this.unitAt(c.x, c.y));
           if (!to) break;
-          pushes.push({ t, path: [{ x: t.x, y: t.y }, to] });
+          pushes.push({ t, path: [{ x: t.x, y: t.y }, to], step: path.length });
           t.x = to.x;
           t.y = to.y;
         }
@@ -135,13 +135,14 @@ export const chainMethods = {
     }
     if (who[0]) this.emit({ type: 'focus', x: who[0].x, y: who[0].y });
     for (const m of moves) this.emit({ type: 'move', uid: m.u.uid, path: m.path, facing: m.u.facing, script: true });
-    for (const p of pushes) this.emit({ type: 'move', uid: p.t.uid, path: p.path, facing: p.t.facing, script: true });
+        // 挤开、掉血都在马撞上的那一刹那播（atStep = 马走到第几格；负责人 2026-11-30）
+    for (const p of pushes) this.emit({ type: 'move', uid: p.t.uid, path: p.path, facing: p.t.facing, script: true, atStep: p.step });
     for (const h of hits) {
       if (!h.t.alive) continue;
       const hp0 = h.t.hp;
       // 冲锋撞不死人（至少留 1 点体力），撞倒了交给之后的厮杀
       h.t.hp = Math.max(1, h.t.hp - h.damage);
-      this.emit({ type: 'hp', uid: h.t.uid, hp: h.t.hp, mp: h.t.mp, delta: h.t.hp - hp0, text: '被撞' });
+      this.emit({ type: 'hp', uid: h.t.uid, hp: h.t.hp, mp: h.t.mp, delta: h.t.hp - hp0, text: '被撞', atStep: h.step });
       if (h.t.side === 'player') this.gainExp(h.t, takenExp(h.damage, false, this.rng), 'taken');
     }
     if (hits.length) this.emit({ type: 'message', text: `連環馬衝撞了 ${new Set(hits.map((h) => h.t.uid)).size} 人！` });
