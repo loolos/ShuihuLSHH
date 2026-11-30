@@ -470,16 +470,16 @@ describe.skipIf(!has)('N01', () => {
     expect(lines).toEqual(['好！', '好！', '这招使得不错！', '再来再来！', '漂亮！']);
   });
 
-  it('只身断追兵 N-add15：从全队任选 3 人（武龙也可以不留），3 人全倒才判负；时光倒流回不到选人之前', () => {
+  it('只身断追兵 N-add15：从全队任选 4 人（武龙也可以不留），4 人全倒才判负；时光倒流回不到选人之前', () => {
     const b = new Battle(loadStage(files, data, 'N-add15', { seed: 1, text: tr }));
     b.begin();
     const p = b.pendingPick!;
     expect(p.prompt).toBe('请选择留下的人');
-    expect(p.count).toBe(3);
+    expect(p.count).toBe(4);
     const hero = b.units.find((u) => u.classId === 0 && u.side === 'player')!;
     expect(p.required).toEqual([]);
     expect(p.candidates).toContain(hero.uid);
-    const picks = p.candidates.filter((id) => id !== hero.uid).slice(2, 5);
+    const picks = p.candidates.filter((id) => id !== hero.uid).slice(2, 6);
     b.choose(picks);
     const onMap = b.units.filter((u) => u.side === 'player' && u.present).map((u) => u.uid).sort();
     expect(onMap).toEqual([...picks].sort());
@@ -494,14 +494,15 @@ describe.skipIf(!has)('N01', () => {
     b.rewind(2);
     expect(b.units.filter((u) => u.side === 'player' && u.present).map((u) => u.uid).sort()).toEqual(onMap);
     expect(b.pendingPick).toBeNull();
-    expect(b.benchedUids.length).toBe(p.candidates.length - 3);
+    expect(b.benchedUids.length).toBe(p.candidates.length - 4);
     b.endPlayerPhase();
     const foe = b.units.find((u) => u.side === 'enemy' && u.present)!;
-    const [x, y, z] = picks.map((id) => b.unit(id)!);
+    const [x, y, z, w] = picks.map((id) => b.unit(id)!);
     knockOut(b, foe, x);
     knockOut(b, foe, y);
-    expect(b.status).toBe('playing');
     knockOut(b, foe, z);
+    expect(b.status).toBe('playing');
+    knockOut(b, foe, w);
     expect(b.status).toBe('lost');
   });
 
@@ -535,7 +536,7 @@ describe.skipIf(!has)('N01', () => {
     b.choose(b.pendingPick!.recommended);
     const mine = b.units.filter((u) => u.side === 'player' && u.present);
     // 第二处树丛当中剩 y 5–7 三格
-    mine.forEach((u, i) => { u.x = 20; u.y = 5 + i; });
+    mine.forEach((u, i) => { u.x = i < 3 ? 20 : 19; u.y = i < 3 ? 5 + i : 6; });
     for (let i = 0; i < 3; i++) {
       for (const u of mine) { u.hp = u.stats.maxHp; u.mp = 0; }
       b.endPlayerPhase();
