@@ -88,7 +88,7 @@
       "name": "双鞭齐下LV2",
       "from": 224,
       "anim": 0,
-      "learnLevel": 43,
+      "learnLevel": 39,
       "power": 45,
       "mpCost": 45,
       "areaPattern": [
@@ -147,7 +147,7 @@
       "name": "小尉迟锁喉鞭LV2",
       "from": 221,
       "anim": 0,
-      "learnLevel": 46,
+      "learnLevel": 40,
       "power": 60,
       "mpCost": 65,
       "stun": 20,

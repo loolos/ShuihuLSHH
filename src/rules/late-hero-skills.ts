@@ -77,21 +77,21 @@ const hitList = (frames: number[], weights: number[]): Hit[] => frames.map((fram
 const NEXT_TIERS: { cls: number; from: number; id: number; level: number; set: Partial<SkillDef> }[] = [
  { cls: 16, from: 142, id: 1316, level: 34, set: { power: 85, area: 9, hitMod: 40, mpCost: 200 } }, // 萬佛朝宗LV4
  { cls: 3, from: 39, id: 1317, level: 32, set: { power: 50, area: 6, hitMod: 5, mpCost: 115 } }, // 天龍出雲LV4
- { cls: 3, from: 44, id: 1318, level: 36, set: { power: 85, area: 5, rangeMax: 6, hitMod: 5, mpCost: 165 } }, // 狂龍出海LV4
+ { cls: 3, from: 44, id: 1318, level: 35, set: { power: 85, area: 5, rangeMax: 6, hitMod: 5, mpCost: 165 } }, // 狂龍出海LV4
  { cls: 14, from: 122, id: 1319, level: 32, set: { power: 60, hitMod: 35, mpCost: 55, hits: hitList([6, 10, 13, 16], [25, 25, 25, 25]) } }, // 快刀斬亂麻LV2
- { cls: 14, from: 127, id: 1320, level: 36, set: { power: 70, area: 6, hitMod: 5, mpCost: 165 } }, // 一刀兩斷LV4
+ { cls: 14, from: 127, id: 1320, level: 35, set: { power: 70, area: 6, hitMod: 5, mpCost: 165 } }, // 一刀兩斷LV4
  { cls: 2, from: 30, id: 1321, level: 32, set: { power: 85, area: 5, rangeMax: 8, hitMod: 25, mpCost: 220 } }, // 五雷咒LV4
- { cls: 2, from: 20, id: 1322, level: 36, set: { power: 45, hitMod: 15, mpCost: 55, hits: hitList([11, 14, 17, 21], [25, 25, 25, 25]) } }, // 神妙御劍心法LV2
+ { cls: 2, from: 20, id: 1322, level: 35, set: { power: 45, hitMod: 15, mpCost: 55, hits: hitList([11, 14, 17, 21], [25, 25, 25, 25]) } }, // 神妙御劍心法LV2
  { cls: 4, from: 47, id: 1323, level: 34, set: { power: 45, hitMod: 25, mpCost: 25, hits: hitList([4, 15, 22, 29], [20, 20, 20, 40]) } }, // 窮鼠噬貓LV2
- { cls: 5, from: 56, id: 1324, level: 36, set: { power: 75, hitMod: 35, mpCost: 55 } }, // 詭計多端LV2
+ { cls: 5, from: 56, id: 1324, level: 35, set: { power: 75, hitMod: 35, mpCost: 55 } }, // 詭計多端LV2
  { cls: 7, from: 67, id: 1325, level: 34, set: { power: 60, hitMod: 15, mpCost: 50, hits: hitList([6, 10, 14, 18, 23], [20, 20, 20, 20, 20]) } }, // 沖太歲LV4
  { cls: 8, from: 74, id: 1326, level: 32, set: { power: 55, hitMod: 15, mpCost: 50 } }, // 絕地逢生LV2
- { cls: 8, from: 78, id: 1327, level: 36, set: { power: 75, area: 7, hitMod: 5, mpCost: 130 } }, // 翻江倒海LV4
- { cls: 9, from: 85, id: 1328, level: 36, set: { power: 80, area: 9, hitMod: 5, mpCost: 135 } }, // 怒海狂濤LV4
- { cls: 10, from: 93, id: 1329, level: 36, set: { power: 75, area: 4, rangeMax: 7, hitMod: 5, critMod: 20, mpCost: 100 } }, // 星羅棋布LV4
- { cls: 15, from: 132, id: 1331, level: 36, set: { power: 90, area: 9, hitMod: 5, mpCost: 100 } }, // 靈蛇出洞LV4
+ { cls: 8, from: 78, id: 1327, level: 35, set: { power: 75, area: 7, hitMod: 5, mpCost: 130 } }, // 翻江倒海LV4
+ { cls: 9, from: 85, id: 1328, level: 35, set: { power: 80, area: 9, hitMod: 5, mpCost: 135 } }, // 怒海狂濤LV4
+ { cls: 10, from: 93, id: 1329, level: 35, set: { power: 75, area: 4, rangeMax: 7, hitMod: 5, critMod: 20, mpCost: 100 } }, // 星羅棋布LV4
+ { cls: 15, from: 132, id: 1331, level: 35, set: { power: 90, area: 9, hitMod: 5, mpCost: 100 } }, // 靈蛇出洞LV4
  { cls: 17, from: 146, id: 1332, level: 34, set: { power: 70, hitMod: 35, mpCost: 50, hits: hitList([9, 14, 18], [30, 30, 40]) } }, // 百鬼夜行LV2
- { cls: 17, from: 150, id: 1333, level: 36, set: { power: 70, area: 7, hitMod: 15, critMod: 25, mpCost: 130 } }, // 鬼哭神號LV4
+ { cls: 17, from: 150, id: 1333, level: 35, set: { power: 70, area: 7, hitMod: 15, critMod: 25, mpCost: 130 } }, // 鬼哭神號LV4
 ];
 
 /** 好汉技能分阶；按职业与原技能号限定，NPC保留自己的原技能。 */
@@ -117,7 +117,7 @@ function heroSkillTiersBase(cls: number, own: SkillDef[]): SkillDef[] {
    // 负责人 2026-11-26：清兵太猛，必杀各级都固定 +20，威力 LV3 起都是 55
    const lv4={...updated,skillId:1309,soundId:s.soundId??s.skillId,name:s.name.replace(/LV3$/,'LV4'),
     learnLevel:28,mpCost:210,power:55,area:8,hitMod:20,critMod:20};
-   return [updated,lv4,{...lv4,skillId:1314,name:s.name.replace(/LV3$/,'LV5'),learnLevel:40,mpCost:250,power:55,area:9,hitMod:25,critMod:20,
+   return [updated,lv4,{...lv4,skillId:1314,name:s.name.replace(/LV3$/,'LV5'),learnLevel:37,mpCost:245,power:55,area:9,hitMod:25,critMod:20,
     hits:[{frame:6,percent:33,dir:0},{frame:9,percent:33,dir:0},{frame:12,percent:34,dir:0}]}]; // LV5 三段（负责人 2026-11-26）
   }
   // 千軍萬馬（武龍，类型 0 落点往前一线）：负责人 2026-11-22 加 LV4，命中 +5/+10/+15/+20，
@@ -156,7 +156,7 @@ function heroSkillTiersBase(cls: number, own: SkillDef[]): SkillDef[] {
   }
   // 一夫當關（武龍）LV2（负责人 2026-11-25，40 级后也留一招）：44 级，4 段，威力 120，命中 +35
   if(cls===0&&s.skillId===7)
-   return [s,{...s,skillId:1315,soundId:s.soundId??s.skillId,name:`${s.name}LV2`,learnLevel:44,mpCost:100,power:120,hitMod:s.hitMod+5,
+   return [s,{...s,skillId:1315,soundId:s.soundId??s.skillId,name:`${s.name}LV2`,learnLevel:39,mpCost:100,power:120,hitMod:s.hitMod+5,
     hits:[6,11,16,19].map(frame=>({frame,percent:25,dir:0}))}];
   if(cls===0&&s.skillId===3){
    const tiers=[
@@ -164,7 +164,7 @@ function heroSkillTiersBase(cls: number, own: SkillDef[]): SkillDef[] {
     {id:1304,level:20,power:60,mp:40,hit:30,stun:20,frames:[5,10,15,20],weights:[25,25,25,25]},
     {id:1305,level:28,power:80,mp:50,hit:40,stun:25,frames:[4,8,12,16,20],weights:[20,20,20,20,20]},
     // LV4（负责人 2026-11-25，30–40 级补技能）：36 级，6 段
-    {id:1313,level:36,power:100,mp:60,hit:50,stun:30,frames:[3,6,9,12,15,20],weights:[16,16,17,17,17,17]},
+    {id:1313,level:35,power:100,mp:60,hit:50,stun:30,frames:[3,6,9,12,15,20],weights:[16,16,17,17,17,17]},
    ];
    return tiers.map((t,i)=>({...s,skillId:t.id,soundId:s.soundId??s.skillId,name:`${s.name}LV${i+1}`,learnLevel:t.level,
     power:t.power,mpCost:t.mp,hitMod:t.hit,stun:t.stun,
@@ -178,7 +178,7 @@ function heroSkillTiersBase(cls: number, own: SkillDef[]): SkillDef[] {
       {id:1300,level:20,power:55,mp:30,frames:[12,18,23],weights:[30,30,40]},
       {id:1301,level:28,power:75,mp:40,frames:[8,12,18,23],weights:[25,25,25,25]},
       // LV4（负责人 2026-11-25，30–40 级补技能）
-      {id:1330,level:36,power:90,mp:50,frames:[8,12,15,18,23],weights:[20,20,20,20,20]}]
+      {id:1330,level:35,power:90,mp:50,frames:[8,12,15,18,23],weights:[20,20,20,20,20]}]
    : [{id:81,level:s.learnLevel,power:s.power,mp:s.mpCost,frames:[18,25,28],weights:[30,30,40]},
       {id:1302,level:27,power:60,mp:30,frames:[18,22,25,28],weights:[25,25,25,25]},
       {id:1303,level:30,power:80,mp:40,frames:[15,18,22,25,28],weights:[20,20,20,20,20]}];

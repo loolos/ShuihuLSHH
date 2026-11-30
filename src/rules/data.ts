@@ -381,7 +381,7 @@ export const CLASS_EXTRA_SKILLS: Record<number, SkillDef[]> = {
     extraSkill({ name: '家破人亡LV2', skillId: 1015, type: 2, group: 2, learnLevel: 32, mpCost: 80, power: 40, rangeMin: 0, rangeMax: 0, area: 2,
       areaPattern: [[1, 0], [2, 0], [-1, 0], [-2, 0], [0, 1], [0, 2], [0, -1], [0, -2]], hitMod: 20, critMod: 10, soundId: 97,
       hits: [{ frame: 9, percent: 100, dir: 3 }, { frame: 11, percent: 30, dir: 0 }, { frame: 12, percent: 100, dir: 1 }, { frame: 13, percent: 100, dir: 2 }] }),
-    extraSkill({ name: '風雪交加LV2', skillId: 1010, type: 12, group: 2, learnLevel: 36, mpCost: 85, power: 45, rangeMin: 0, rangeMax: 0, area: 2, hitMod: 15, critMod: 10, stun: 30, effect: 32, soundId: 97, hits: split([9, 11, 12, 13]) }),
+    extraSkill({ name: '風雪交加LV2', skillId: 1010, type: 12, group: 2, learnLevel: 35, mpCost: 85, power: 45, rangeMin: 0, rangeMax: 0, area: 2, hitMod: 15, critMod: 10, stun: 30, effect: 32, soundId: 97, hits: split([9, 11, 12, 13]) }),
   ],
   // 吳用（24 级入队）：回气借本人那组一帧的姿势（第 1 组，其它好汉的集气技也是一帧）；单体昏迷借普攻动作（第 0 组），第 28 组蓝色光环特效（原版没有技能用）
   10: [
@@ -393,7 +393,7 @@ export const CLASS_EXTRA_SKILLS: Record<number, SkillDef[]> = {
   // 第 43 组白色打击火花（小、9 帧；负责人 2026-11-15 嫌第 34 组旋风太复杂）；数值按林沖 風雪交加（13 级：威力 30 / 气 50，约攻击 26%、气条 28%）折算到 24 级
   12: [
     extraSkill({ name: '天王八荒式', skillId: 1008, type: 12, group: 1, learnLevel: 22, mpCost: 70, power: 40, rangeMin: 0, rangeMax: 0, area: 2, hitMod: 10, critMod: 10, effect: 44, soundId: 106, hits: hitsAt([8, 12, 18], [30, 30, 40]) }),
-    extraSkill({ name: '天王八荒式LV2', skillId: 1011, type: 12, group: 1, learnLevel: 36, mpCost: 85, power: 55, rangeMin: 0, rangeMax: 0, area: 2, hitMod: 15, critMod: 10, effect: 44, soundId: 106, hits: hitsAt([8, 12, 15, 18], [25, 25, 25, 25]) }),
+    extraSkill({ name: '天王八荒式LV2', skillId: 1011, type: 12, group: 1, learnLevel: 35, mpCost: 85, power: 55, rangeMin: 0, rangeMax: 0, area: 2, hitMod: 15, critMod: 10, effect: 44, soundId: 106, hits: hitsAt([8, 12, 15, 18], [25, 25, 25, 25]) }),
   ],
   // 陳達：借黑虎偷心的动作（第 1 组）、第 19 组弧形扫击特效（原版没有技能用）
   13: [

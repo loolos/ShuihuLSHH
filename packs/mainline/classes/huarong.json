@@ -159,7 +159,7 @@
       "name": "连珠飞星LV2",
       "from": 222,
       "anim": 0,
-      "learnLevel": 36,
+      "learnLevel": 35,
       "mpCost": 75,
       "power": 45,
       "type": 14,
@@ -280,7 +280,7 @@
       "name": "穿云贯日LV4",
       "from": 222,
       "anim": 0,
-      "learnLevel": 40,
+      "learnLevel": 37,
       "mpCost": 80,
       "area": 8,
       "pierce": true,
@@ -366,7 +366,7 @@
       "anim": 0,
       "power": 0,
       "mpCost": 65,
-      "learnLevel": 38,
+      "learnLevel": 36,
       "selfBuffs": [
         {
           "stat": "agility",

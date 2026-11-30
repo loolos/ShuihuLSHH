@@ -170,7 +170,7 @@
       ],
       "power": 45,
       "mpCost": 55,
-      "learnLevel": 36,
+      "learnLevel": 35,
       "type": 12,
       "rangeMin": 0,
       "rangeMax": 0,
@@ -248,7 +248,7 @@
       ],
       "power": 80,
       "mpCost": 140,
-      "learnLevel": 40,
+      "learnLevel": 37,
       "type": 3,
       "rangeMin": 1,
       "rangeMax": 7,
@@ -286,7 +286,7 @@
       "anim": "block",
       "power": 0,
       "mpCost": 70,
-      "learnLevel": 40,
+      "learnLevel": 37,
       "selfBuffs": [
         {
           "stat": "defense",

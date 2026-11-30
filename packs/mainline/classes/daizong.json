@@ -81,7 +81,7 @@
       "name": "神行渡气LV2",
       "from": 227,
       "anim": "crouch-idle",
-      "learnLevel": 40,
+      "learnLevel": 37,
       "mpCost": 0,
       "power": 2,
       "rangeMin": 0,
@@ -165,7 +165,7 @@
       "name": "疾风踏阵LV4",
       "from": 225,
       "anim": "fly-kick2",
-      "learnLevel": 36,
+      "learnLevel": 35,
       "type": 15,
       "rangeMin": 1,
       "rangeMax": 1,
@@ -216,7 +216,7 @@
       "rangeMin": 0,
       "rangeMax": 1,
       "mpCost": 60,
-      "learnLevel": 40,
+      "learnLevel": 37,
       "selfBuffs": [
         {
           "stat": "move",

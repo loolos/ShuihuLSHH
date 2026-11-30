@@ -17,7 +17,7 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('登州诸人
 
   it('病尉迟枪四级：落点范围 5 / 9 / 13 / 21 格，射程 2 / 2 / 3 / 3，高级替换低级', () => {
     const t = tiers('病尉迟枪');
-    expect(t.map((s) => s.learnLevel)).toEqual([8, 18, 28, 36]);
+    expect(t.map((s) => s.learnLevel)).toEqual([8, 18, 28, 35]);
     t.forEach((s, i) => {
       expect(s.rangeMax).toBe([2, 2, 3, 3][i]);
       const cells = areaCells(board, me, s, { x: 20, y: 18 });
@@ -28,7 +28,7 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('登州诸人
     for (const level of [8, 20, 30, 40]) {
       const got = learnedSkills({ classId: cls('病尉迟枪'), level } as Unit, d).filter((s) => s.name.startsWith('病尉迟枪'));
       expect(got).toHaveLength(1);
-      expect(got[0].learnLevel).toBe([8, 18, 28, 36].filter((n) => n <= level).pop());
+      expect(got[0].learnLevel).toBe([8, 18, 28, 35].filter((n) => n <= level).pop());
     }
   });
 

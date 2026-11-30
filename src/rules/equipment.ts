@@ -1,7 +1,11 @@
 // 己方默认配装表。原版依据：Goods.dab +0/+6；Human.hum 默认装备，见 docs/reference/data-tables.md。
 // 每一列对应 LEVEL_BANDS。只在生成默认状态时使用，不在升级时覆盖玩家装备。
 import { itemOf, SLOT_COUNT, type ClassDef, type GameData } from './data.ts';
-export const LEVEL_BANDS = [1, 5, 10, 15, 20, 25, 30, 35, 40, 45] as const;
+/**
+ * 配装等级分档。30 级以后升级放慢（exp.ts 平方项，负责人 2026-11-30），后三档从 35 / 40 / 45 挪到 35 / 37 / 40，
+ * 让同一段剧情拿到的档次和以前差不多（以前 40、45 级的关，现在全队约 37、40 级）。
+ */
+export const LEVEL_BANDS = [1, 5, 10, 15, 20, 25, 30, 35, 37, 40] as const;
 /**
  * 衣帽类别。负责人 2026-11-26：梅花榆葉甲、雁翎圈金甲（加体气、命中敏捷、移动）改归战袍；夜行衣单列；
  * 轻甲不扣敏捷、战盔扣得少（data.ts ITEM_OVERRIDES）。新货：鎖子甲 / 柳葉軟甲 / 爛銀盔（原版空道具位），

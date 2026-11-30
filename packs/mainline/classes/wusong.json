@@ -143,7 +143,7 @@
       ],
       "power": 80,
       "mpCost": 70,
-      "learnLevel": 36,
+      "learnLevel": 35,
       "area": 1,
       "effect": 0,
       "hitMod": 40,
@@ -290,7 +290,7 @@
       ],
       "power": 20,
       "mpCost": 110,
-      "learnLevel": 40,
+      "learnLevel": 37,
       "type": 1,
       "rangeMin": 1,
       "rangeMax": 1,
@@ -328,7 +328,7 @@
       "anim": "crouch-idle",
       "power": 0,
       "mpCost": 70,
-      "learnLevel": 38,
+      "learnLevel": 36,
       "selfBuffs": [
         {
           "stat": "agility",

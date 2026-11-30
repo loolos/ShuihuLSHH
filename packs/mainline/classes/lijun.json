@@ -181,7 +181,7 @@
       "name": "混江龙卷LV2",
       "from": 181,
       "anim": 1,
-      "learnLevel": 42,
+      "learnLevel": 38,
       "power": 70,
       "mpCost": 100,
       "hits": [
@@ -222,7 +222,7 @@
       "name": "天罗地网LV4",
       "from": 71,
       "anim": 0,
-      "learnLevel": 46,
+      "learnLevel": 40,
       "mpCost": 110,
       "hits": [
         {

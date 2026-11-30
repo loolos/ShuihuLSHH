@@ -134,7 +134,7 @@
           "dir": 0
         }
       ],
-      "learnLevel": 40,
+      "learnLevel": 37,
       "selfBuffs": [
         {
           "stat": "agility",
@@ -196,7 +196,7 @@
           "dir": 0
         }
       ],
-      "learnLevel": 44
+      "learnLevel": 39
     },
     {
       "id": "lh-feijian",
@@ -321,7 +321,7 @@
           "dir": 0
         }
       ],
-      "learnLevel": 36
+      "learnLevel": 35
     },
     {
       "id": "lh-feijian-3",
@@ -408,7 +408,7 @@
           "dir": 0
         }
       ],
-      "learnLevel": 48
+      "learnLevel": 41
     },
     {
       "id": "lh-jia",

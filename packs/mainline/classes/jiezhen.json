@@ -238,7 +238,7 @@
       "rangeMin": 1,
       "rangeMax": 2,
       "targetShape": "diamond",
-      "learnLevel": 46,
+      "learnLevel": 40,
       "power": 70,
       "mpCost": 85,
       "hitMod": 15,
