@@ -11,7 +11,7 @@ export const rewindMethods = {
       objectives: this.objectives, fired: [...this.fired], scriptFlag: this.scriptFlag, turnParam: this.turnParam, flags: [...this.flags],
       pendingDeaths: this.pendingDeaths, teamExp: this.teamExp, clearGold: this.clearGold, ambushers: [...this.ambushers],
       expBySource: this.expBySource, benched: [...this.benched], used: this.used, turnAt: this.turnAt, spectators: [...this.spectators],
-      spotters: this.spotters, alerts: this.alerts, calmed: this.calmed, cuju: this.cuju, royale: this.royale, credited: [...this.credited], lastHitBy: this.lastHitBy, fire: this.fire?.save(), blaze: this.blaze, stealthOver: this.stealthOver, bgm: this.bgm, unsealed: [...this.unsealed], trapSeals: this.trapSeals.map((c) => ({ ...c })),
+      spotters: this.spotters, alerts: this.alerts, calmed: this.calmed, cuju: this.cuju, royale: this.royale, credited: [...this.credited], lastHitBy: this.lastHitBy, fire: this.fire?.save(), blaze: this.blaze, stealthOver: this.stealthOver, coverFrom: this.coverFrom, bgm: this.bgm, unsealed: [...this.unsealed], trapSeals: this.trapSeals.map((c) => ({ ...c })),
       fought: [...this.fought], duelist: this.duelist, refused: this.refused, drugged: [...this.drugged],
       ...(this.siege ? { carts: [...this.prisonCarts], homes: [...this.homes] } : {}),
       ...(this.ferry ? { ferry: this.ferry } : {}),
@@ -81,6 +81,7 @@ export const rewindMethods = {
     if (this.fire && s.fire) this.fire.load(s.fire);
     this.blaze = s.blaze ?? [];
     this.stealthOver = s.stealthOver ?? false;
+    this.coverFrom = s.coverFrom;
     this.alerts = s.alerts ?? {};
     this.calmed = s.calmed ?? {};
     this.bgm = s.bgm ?? null;

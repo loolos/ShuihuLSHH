@@ -325,10 +325,10 @@ export interface PackStageJson {
    * 只要目标身边 sight 格（默认 2）内有醒着的敌人（目标自己醒着也算），就设上 flag（惊动了押解的人）；打已经麻翻、身边没人醒着的不惊动
    */
   banquet?: { flag: string; sight?: number };
-  /** 伪装【新】：有人被识破时设上这个剧本标志 */
-  disguise?: { flag?: string };
-  /** 天色滤镜（§15.15）：夜、雪、黄昏；只改画面，不改规则 */
-  tint?: 'night' | 'snow' | 'dusk';
+  /** 伪装【新】：有人被识破时设上这个剧本标志；cover = 掩护【新】（雪夜出沧州）：离这个人（单位 id）range 步以内的伪装的人，看得穿伪装的人也不盘查 */
+  disguise?: { flag?: string; cover?: { unit: string; range: number } };
+  /** 天色滤镜（§15.15）：夜、雪、黄昏、雪夜（带飘雪）；只改画面，不改规则 */
+  tint?: 'night' | 'snow' | 'dusk' | 'snownight';
   /**
    * 视野迷雾【新】（lolo 2026-11-28，探穴救柴进）：开场整张地图黑着，我方人物周围 radius 格（切比雪夫距离，默认 2 = 5×5）探开，
    * 探开过的格子一直亮着；没探开的格子上的人、宝箱不画，小地图同样。只改画面，不改规则（敌人照常行动）

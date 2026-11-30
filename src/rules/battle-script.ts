@@ -559,7 +559,7 @@ export const scriptMethods = {
           this.emit({ type: 'shot', uid: sel.uid, x, y, facing: sel.facing, target: t?.uid, text: op.text ?? '', ...(op.args?.cannon ? { cannon: true } : {}) });
           break;
         }
-        // 110 换天色（text = night / dusk / snow，空 = 恢复白天）
+        // 110 换天色（text = night / dusk / snow / snownight，空 = 恢复白天）
         case 110:
           this.emit({ type: 'tint', tint: op.text ?? '' });
           break;
