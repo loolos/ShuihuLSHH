@@ -31,9 +31,21 @@ export const stealthMethods = {
       for (const [uid, r] of this.seers) {
         const w = this.unit(uid);
         if (!w || !w.alive || !w.present || w.side !== 'enemy' || w.stunTurns > 0 || this.watchTrust.get(uid)?.includes(u.classId)) continue;
-        if (this.sees(w, path[i], r)) return i;
+        if (this.sees(w, path[i], r) && !this.coveredAt(path[i])) return i;
       }
     return 0;
+  },
+
+  /**
+   * 这一格在掩护范围里【新】（StageInput.disguise.cover，雪夜出沧州：混在柴进的猎队里）：离他 range 步以内；
+   * 他这回合走过一段（剧本按回合往前挪），这回合开始时那一格周围也算，免得人跟不上他就被识破
+   */
+  coveredAt(this: Battle, c: { x: number; y: number }): boolean {
+    const cv = this.disguiseCover;
+    const e = cv && this.unit(cv.uid);
+    if (!cv || !e || !e.alive || !e.present) return false;
+    const near = (p: { x: number; y: number }) => Math.abs(p.x - c.x) + Math.abs(p.y - c.y) <= cv.range;
+    return near(e) || (!!this.coverFrom && near(this.coverFrom));
   },
 
   mayQuestion(this: Battle, watcher: number, who: number) {
@@ -113,7 +125,7 @@ export const stealthMethods = {
       const w = this.unit(uid);
       if (!w || !w.alive || !w.present || w.side !== 'enemy' || w.stunTurns > 0) continue;
       for (const t of this.active()) {
-        if (!t.disguised || this.watchTrust.get(uid)?.includes(t.classId) || !this.sees(w, t, r)) continue;
+        if (!t.disguised || this.watchTrust.get(uid)?.includes(t.classId) || !this.sees(w, t, r) || this.coveredAt(t)) continue;
         this.emit({ type: 'say', uid, speaker: w.name, text: '且慢！你是什么人？' });
         this.unmask(t, '识破');
         if (this.status !== 'playing') return;

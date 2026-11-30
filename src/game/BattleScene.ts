@@ -20,7 +20,7 @@ import { coarseMask, OccluderIndex, type CoarseMask } from './occlusion.ts';
 import { dirIndex, FIXED_FX, FX_BLAZE, FX_COUNTER, FX_DEFEND, HIT_FX, type HitFxPreset, fxChain, fxGroups, fxSpots, skillFx } from './effects.ts';
 import { MISS_FLOAT, damageFloat, recoveryFloats } from './float-text.ts';
 import { batchFamily, batchLength, walkBatch } from './event-batch.ts';
-import { applyTint, isStageTint, type StageTint } from './tint.ts';
+import { applyTint, isStageTint, snowfall, snowing, type StageTint } from './tint.ts';
 import { actionMs, castPlayMs, castPlaybackRate, castSegmentMs } from './cast-timing.ts';
 import { ACTION, HEAD_STD, ACTION_FRAME_MS, animFor, EFFECT_FRAME_MS, effectAnim, blazeAnim, classHead, idleAction, PACK_IDLE, textureFor } from './sprites.ts';
 import type { BattleUI, Command } from './ui.ts';
@@ -122,6 +122,8 @@ export class BattleScene extends Phaser.Scene {
   private fogHidden = new Set<number>();
   /** 当前的天色滤镜（剧情里可以换，扩展包指令 tint） */
   private tintFilter?: Phaser.Filters.Controller;
+  /** 雪夜的飘雪（tint.ts snowfall）【新】 */
+  private snow?: Phaser.GameObjects.Particles.ParticleEmitter;
   private makeInput?: () => StageInput;
   private seed?: number;
   private party?: Map<number, Member>;
@@ -304,6 +306,7 @@ export class BattleScene extends Phaser.Scene {
     cam.centerOn(f.x, f.y);
     cam.roundPixels = true;
     this.tintFilter = applyTint(cam, this.tint);
+    this.setSnow(snowing(this.tint));
 
     // 左上角的小地图（原版微缩地图只画地表，见 minimap.ts）
     const board = this.battle.board;
@@ -327,6 +330,7 @@ export class BattleScene extends Phaser.Scene {
       this.scale.off('resize', onResize);
       this.minimap?.destroy();
       this.minimap = null;
+      this.snow = undefined; // 场景重开时粒子已随场景销毁
     });
 
     this.setupInput();
@@ -1705,6 +1709,12 @@ export class BattleScene extends Phaser.Scene {
   }
 
   /** 黑尘迷眼 / 怪风（剧本指令 126，还道村玄女庙）【新】：dust = 一团黑尘从中心翻涌散开；wind = 一圈旋风卷着尘土横扫 radius 格，镜头轻晃 */
+  /** 开 / 关飘雪【新】 */
+  private setSnow(on: boolean) {
+    if (on && !this.snow) this.snow = snowfall(this);
+    else if (!on && this.snow) (this.snow.destroy(), (this.snow = undefined));
+  }
+
   private async gust(x: number, y: number, radius: number, style: 'dust' | 'wind') {
     const c = cellToWorld(x, y);
     const top = 100000;
@@ -2373,6 +2383,7 @@ export class BattleScene extends Phaser.Scene {
         break;
       case 'tint':
         this.tintFilter = applyTint(this.cameras.main, isStageTint(e.tint) ? e.tint : undefined, this.tintFilter);
+        this.setSnow(isStageTint(e.tint) && snowing(e.tint));
         await wait(this, 200);
         break;
       case 'focus':

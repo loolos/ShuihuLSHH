@@ -150,5 +150,6 @@ export function loadStage(files: FileSource, data: GameData, stage: string, opts
     text: opts.text,
     party: opts.party,
     joinLevel: opts.joinLevel,
+    ...j.extra,
   };
 }

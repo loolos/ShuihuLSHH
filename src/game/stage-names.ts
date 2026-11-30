@@ -53,7 +53,7 @@ export const STAGE_NAMES: Record<string, string> = {
   n08: '洪教头寻仇',
   'act9-1': '沧州设毒计',
   n09: '火烧草料场',
-  'n-add11': '雪夜脱重围',
+  'n-add11': '雪夜出沧州',
   'act10-1': '智取生辰纲',
   'act10-2': '冈上遇杨志',
   'n-add12': '智赚二龙山',

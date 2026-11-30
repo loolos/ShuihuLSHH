@@ -124,7 +124,7 @@ describe.skipIf(!fs.existsSync(EXE))('章节表与原版', () => {
     }
   });
   it('原版关卡的分章和 EXE 标题里的"第N章"一致，负责人调整过的除外（再调整时把它加进 moved）', () => {
-    // 负责人调整过的：#234 两关归第七章；沧州设毒计（原第八章）、雪夜脱重围（原第十章）归第九章
+    // 负责人调整过的：#234 两关归第七章；沧州设毒计（原第八章）、雪夜出沧州（原第十章）归第九章
     const moved: Record<string, number> = { 'act7-1a': 7, 'n-add09a': 7, 'act9-1': 9, 'n-add11': 9 };
     for (const s of stages) expect(chapterOf(s.mapName), s.mapName).toBe(moved[s.mapName.toLowerCase()] ?? Number(/第\s*(\d+)\s*章/.exec(s.title)?.[1]));
   });

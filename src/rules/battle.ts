@@ -322,7 +322,7 @@ export interface StageInput {
   /** 蹴鞠外传【新】：有这一项就是蹴鞠关（攻击只能踢球，见 cuju.ts） */
   cuju?: CujuRules;
   /** 伪装【新】：开场伪装的人（ACT 索引）；被识破时设上 flag；seers = 看得穿伪装的人（ACT 索引 → 警戒半径，只看正前方，他认得的人 watchTrust 不算） */
-  disguise?: { units: number[]; flag?: number; seers?: Record<number, number>; moves?: Record<number, number> };
+  disguise?: { units: number[]; flag?: number; seers?: Record<number, number>; moves?: Record<number, number>; /** 掩护【新】（雪夜出沧州：混在柴进的猎队里）：离 uid 这个人 range 步以内（曼哈顿距离）的伪装的人，看得穿伪装的人也不盘查 */ cover?: { uid: number; range: number } };
   /** 酒席【新】（杯酒救铁牛）：flag 没设上之前，我方出手时目标身边 sight 格内有醒着的敌人就设上 flag */
   banquet?: { flag: number; sight: number };
   /** 劝酒【新】：ACT 索引 → 推辞几次、麻翻几回合、只喝谁劝的（职业号） */
@@ -418,6 +418,8 @@ export class Battle {
   /** 看得穿伪装的人：uid → 警戒半径【新】 */
   readonly seers: ReadonlyMap<number, number>;
   readonly disguiseFlag?: number;
+  /** 伪装的掩护（StageInput.disguise.cover）【新】 */
+  readonly disguiseCover?: { uid: number; range: number };
   /** 这一关有伪装（单位伪装或看得穿的人）【新】 */
   private readonly hasDisguise: boolean;
   /** 「哨兵:被盘问的人」→ 盘问的回合；盘问过以后两回合内放行 */
@@ -481,6 +483,8 @@ export class Battle {
   blaze: Cell[] = [];
   /** 潜行结束【新】（智取无为军：骗开大门以后，指令 125）：哨兵不再警戒、发现也不再判负 */
   stealthOver = false;
+  /** 掩护的人（disguise.cover）这回合开始时站的格子【新】：他这回合挪过窝，原来那一格周围的人也还算混在队里 */
+  coverFrom?: { x: number; y: number };
   /** 剧本换过的背景曲歌单（指令 134）；null = 用关卡本来的 */
   bgm: string[] | null = null;
   sealed: { x: number; y: number; tile?: number }[] = [];
@@ -577,6 +581,7 @@ export class Battle {
     this.watchQuestion = new Set(input.watchQuestion ?? []);
     this.seers = new Map(Object.entries(input.disguise?.seers ?? {}).map(([k, v]) => [Number(k), v]));
     this.disguiseFlag = input.disguise?.flag;
+    this.disguiseCover = input.disguise?.cover;
     this.hasDisguise = !!input.disguise;
     this.patrols = new Map(Object.entries(input.patrols ?? {}).map(([k, v]) => [Number(k), v]));
     this.stealth = input.stealth;
@@ -1183,6 +1188,10 @@ export class Battle {
 
   startTurn(t: number) {
     this.turn = t;
+    if (this.disguiseCover) {
+      const c = this.unit(this.disguiseCover.uid);
+      this.coverFrom = c ? { x: c.x, y: c.y } : undefined;
+    }
     if (t > 1) this.insiderGates();
     if (t > 1 && this.ferry) this.ferryTick();
     if (t > 1) this.runTurnTriggers(t - 1);
