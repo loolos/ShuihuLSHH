@@ -166,6 +166,39 @@ describe('技能自身增益', () => {
     expect(ally.ended).toBe(false);
   });
 
+  it('回心咒 / 回復計 / 及时雨：每级当场回 1/3，高级每回合回得更多（负责人 2026-11-30）', () => {
+    const main = loadPackFromDisk('mainline');
+    const want: [number, string, number, boolean][] = [
+      [2, '回心咒LV1', 10, false], [2, '回心咒LV2', 6, true],
+      [5, '回復計LV1', 10, true], [5, '回復計LV2', 8, true], [5, '回復計LV3', 6, true],
+    ];
+    for (const [c, name, div, cure] of want) {
+      const s = main.data.classes[c].skills.find((x) => x.name === name)!;
+      expect(s.power, name).toBe(3);
+      expect(s.healRegen, name).toEqual({ divisor: div, turns: 3 });
+      expect(!!s.cure, name).toBe(cure);
+    }
+    expect(main.data.classes[2].skills.find((x) => x.name === '回心咒LV2')!.mpCost).toBe(150);
+    const all = main.data.classes.flatMap((c) => c.skills);
+    const jsy2 = all.find((x) => x.name === '及时雨LV2')!;
+    expect(jsy2.power).toBe(3);
+    expect(jsy2.healRegen).toEqual({ divisor: 6, turns: 3 });
+    expect(jsy2.healBuffs).toEqual([{ stat: 'defense', value: 20, turns: 3 }]);
+    expect(skillBonusText(jsy2)).toContain('受回复者防御+20·3回合');
+  });
+
+  it('healBuffs：每个受回复的人都加增益', () => {
+    const heal: SkillDef = { ...basic, skillId: 301, name: '及时雨LV2', type: 11, power: 3, mpCost: 10, rangeMin: 0, rangeMax: 0, area: 2, hits: [], healBuffs: [{ stat: 'defense', value: 20, turns: 3 }] };
+    const classes = [cls(0, [basic, heal]), cls(1)];
+    const data: GameData = { classes, items: [], charNames: ['甲', '乙'], heroName: '甲' };
+    const b = new Battle({ name: 'test-healbuff', board: new Board(10, 10), data, units: [act(0, 0, 'player', 5, 5), act(1, 0, 'player', 5, 6), act(2, 1, 'enemy', 0, 0)], blocks: [], seed: 3 });
+    b.begin();
+    const me = b.unit(0)!, ally = b.unit(1)!;
+    ally.hp = 1;
+    b.useSkill(me, heal, { x: 5, y: 5 });
+    for (const u of [me, ally]) expect(u.buffs.some((x) => x.stat === 'defense' && x.value === 20)).toBe(true);
+  });
+
   it('原版吳用 如魚得水、朱武 回復計带解毒解昏迷', () => {
     const main = loadPackFromDisk('mainline');
     for (const [cls, name] of [[10, '如魚得水LV1'], [10, '如魚得水LV3'], [5, '回復計LV2']] as const) {

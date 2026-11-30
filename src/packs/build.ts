@@ -323,6 +323,7 @@ function packSkill(s: PackSkillJson, skillId: number, group: number | null, temp
     restoreHp: s.restoreHp || undefined,
     restoreMp: s.restoreMp || undefined,
     healRegen: s.healRegen ? { ...s.healRegen } : undefined,
+    healBuffs: s.healBuffs?.length ? s.healBuffs.map((b) => ({ ...b })) : undefined,
     cure: s.cure || undefined,
     poison: s.poison ?? t.poison,
     hitMod: s.hitMod ?? t.hitMod,

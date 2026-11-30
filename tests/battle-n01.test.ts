@@ -118,7 +118,7 @@ describe.skipIf(!has)('N01', () => {
     expect(by(9, 81).hits.map((h) => [h.frame, h.percent])).toEqual([[18, 30], [25, 30], [28, 40]]); // 生不如死 三段
     expect([by(9, 81).power, by(9, 81).mpCost]).toEqual([40, 20]);
     expect(by(52, 81).hits.length).toBe(1); // 敌方阮小七 生不如死 照原版一段
-    expect([by(2, 26).area, by(2, 26).power, by(2, 27).area, by(2, 27).power]).toEqual([3, 2, 4, 1]); // 回心咒范围回复
+    expect([by(2, 26).area, by(2, 26).power, by(2, 27).area, by(2, 27).power, by(2, 27).mpCost]).toEqual([3, 3, 4, 3, 150]); // 回心咒范围回复，每级回 1/3（负责人 2026-11-30）
     expect(by(10, 91).stun).toBe(40); // 星羅棋布LV1
     expect([by(47, 50).power, by(47, 50).hitMod]).toEqual([15, -15]); // 敌方白勝 監守自盜LV3 不变
     expect(by(46, 26).area).toBe(0); // 敌方公孫勝 回心咒LV1 不变

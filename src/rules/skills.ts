@@ -252,6 +252,7 @@ export function skillBonusText(s: SkillDef): string {
   if (s.stun) parts.push(`昏${s.stun}%`);
   for (const b of s.selfBuffs ?? []) parts.push(`${buffName(b.stat).replace('每回合', '')}+${b.value}·${b.turns}回合`);
   if (s.healRegen) parts.push(`持续回体1/${s.healRegen.divisor}·${s.healRegen.turns}回合`);
+  for (const b of s.healBuffs ?? []) parts.push(`受回复者${buffName(b.stat).replace('每回合', '')}+${b.value}·${b.turns}回合`);
   if (s.cure) parts.push('解毒·解昏迷');
   return parts.join(' ');
 }
@@ -276,7 +277,7 @@ export function skillTags(s: SkillDef): SkillTag[] {
   const at = self ? from : { x: 0, y: -Math.max(1, s.rangeMin) };
   const cells = areaCells(openBoard, from, s, at).length;
   // 增益：带限时增益（含持续回体）；友方：能对相邻队友用（给队友加增益 / 援气）【新】（负责人 2026-11-26）
-  const buffTag: SkillTag[] = [...(s.selfBuffs?.length || s.healRegen ? ['增益' as const] : []), ...(s.buffAlly || isAllyChargeSkill(s) ? ['友方' as const] : [])];
+  const buffTag: SkillTag[] = [...(s.selfBuffs?.length || s.healRegen || s.healBuffs?.length ? ['增益' as const] : []), ...(s.buffAlly || isAllyChargeSkill(s) ? ['友方' as const] : [])];
   if (isStanceSkill(s)) return s.restoreMp ? ['回气', ...buffTag] : buffTag;
   if (isChargeSkill(s)) return ['回气', ...buffTag];
   if (isHealSkill(s)) tags.push('回复');
