@@ -19,7 +19,7 @@ import { multiTouch, releaseStalePointers } from './touch.ts';
 import { coarseMask, OccluderIndex, type CoarseMask } from './occlusion.ts';
 import { dirIndex, FIXED_FX, FX_BLAZE, FX_COUNTER, FX_DEFEND, HIT_FX, type HitFxPreset, fxChain, fxGroups, fxSpots, skillFx } from './effects.ts';
 import { MISS_FLOAT, damageFloat, recoveryFloats } from './float-text.ts';
-import { batchFamily, batchLength, walkBatch } from './event-batch.ts';
+import { atStepRun, batchFamily, batchLength, walkBatch } from './event-batch.ts';
 import { applyTint, isStageTint, snowfall, snowing, type StageTint } from './tint.ts';
 import { actionMs, castPlayMs, castPlaybackRate, castSegmentMs } from './cast-timing.ts';
 import { ACTION, HEAD_STD, ACTION_FRAME_MS, animFor, EFFECT_FRAME_MS, effectAnim, blazeAnim, classHead, idleAction, PACK_IDLE, textureFor } from './sprites.ts';
@@ -28,6 +28,9 @@ import { prisonCartCanvas } from './prison-cart.ts';
 import { packFaceUrl } from './packs.ts';
 import { CujuView } from './cuju-view.ts';
 import { inZone, NPC_TEAM, type Zone } from '../rules/royale.ts';
+
+/** 非我方的人走一格的时间（ms） */
+const WALK_STEP_FAST = 110;
 import type { KickPreview } from '../rules/battle.ts';
 
 export interface BattleSceneData {
@@ -1543,6 +1546,14 @@ export class BattleScene extends Phaser.Scene {
           }
         }
         if (!this.fast && !this.ui.skipping) {
+          const r = atStepRun(events, i);
+          if (r) {
+            await this.playCharge(events.slice(i, i + r.moves), events.slice(i + r.moves, i + r.moves + r.hits));
+            i += r.moves + r.hits - 1;
+            continue;
+          }
+        }
+        if (!this.fast && !this.ui.skipping) {
           const n = batchLength(events, i);
           if (n > 1) {
             await this.playBatch(events.slice(i, i + n));
@@ -1622,6 +1633,26 @@ export class BattleScene extends Phaser.Scene {
     this.batching = true;
     try {
       await Promise.all(group.map((e) => this.play(e)));
+    } finally {
+      this.batching = false;
+    }
+  }
+
+  /**
+   * 集体冲锋（见 atStepRun）：冲锋的人一起走，撞到人被挤开、掉血在走到第 atStep 格（撞上那一刹那）时放【新】（负责人 2026-11-30）
+   */
+  private async playCharge(moves: BattleEvent[], hits: BattleEvent[]) {
+    const cells = moves.flatMap((e) => (e.type === 'move' ? [e.path[0], e.path[e.path.length - 1]] : []));
+    const xs = cells.map((c) => c.x), ys = cells.map((c) => c.y);
+    await this.focus(Math.round((Math.min(...xs) + Math.max(...xs)) / 2), Math.round((Math.min(...ys) + Math.max(...ys)) / 2));
+    this.batching = true;
+    try {
+      // 冲锋的人每格 110ms（walkPath 里非我方的速度）；在走进被撞的人那一格的半路放
+      const at = (e: BattleEvent) => ((e.type === 'move' || e.type === 'hp') && e.atStep ? Math.max(0, (e.atStep - 1) * WALK_STEP_FAST + WALK_STEP_FAST / 2) : 0);
+      await Promise.all([
+        ...moves.map((e) => this.play(e)),
+        ...hits.map((e) => new Promise<void>((r) => this.time.delayedCall(at(e), () => void this.play(e).then(r, r)))),
+      ]);
     } finally {
       this.batching = false;
     }
@@ -1847,9 +1878,9 @@ export class BattleScene extends Phaser.Scene {
       s.bar.clear();
       if (s.cart) {
         s.cart.setDepth(depthOf(Math.max(a.x, c.x), Math.max(a.y, c.y), 8) - 0.1);
-        this.tweens.add({ targets: s.cart, x: p.x, y: p.y, duration: fast ? 110 : 150 });
+        this.tweens.add({ targets: s.cart, x: p.x, y: p.y, duration: fast ? WALK_STEP_FAST : 150 });
       }
-      await new Promise<void>((r) => this.tweens.add({ targets: s.spr, x: p.x, y: p.y, duration: fast ? 110 : 150, onComplete: () => r() }));
+      await new Promise<void>((r) => this.tweens.add({ targets: s.spr, x: p.x, y: p.y, duration: fast ? WALK_STEP_FAST : 150, onComplete: () => r() }));
     }
   }
 

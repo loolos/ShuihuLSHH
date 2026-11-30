@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { BattleEvent } from '../src/rules/battle.ts';
-import { batchLength, walkBatch } from '../src/game/event-batch.ts';
+import { atStepRun, batchLength, walkBatch } from '../src/game/event-batch.ts';
 
 const status = (uid: number, text = '收手'): BattleEvent => ({ type: 'status', uid, text });
 const look = (uid: number): BattleEvent => ({ type: 'look', uid, classId: 1 });
@@ -69,5 +69,20 @@ describe('AI 回合里连着走路的人一起走', () => {
     expect(walkBatch([walk(1), attack], 0)).toBeNull();
     const fits = (cells: { x: number }[]) => Math.max(...cells.map((c) => c.x)) < 10;
     expect(walkBatch([walk(1), walk(2, 3), walk(3, 20), walk(4)], 0, fits)!.n).toBe(2);
+  });
+});
+
+describe('集体冲锋：撞上那一刹那掉血（atStep）', () => {
+  const run = (uid: number): BattleEvent => ({ type: 'move', uid, path: [{ x: uid, y: 0 }, { x: uid, y: 1 }, { x: uid, y: 2 }], facing: 2, script: true });
+  const push: BattleEvent = { type: 'move', uid: 9, path: [{ x: 1, y: 2 }, { x: 0, y: 2 }], facing: 0, script: true, atStep: 2 };
+  const hit: BattleEvent = { type: 'hp', uid: 9, hp: 10, mp: 0, delta: -30, text: '被撞', atStep: 2 };
+  it('挤开和掉血不并进走位那一批，跟着走位按格数播', () => {
+    const ev = [run(1), run(2), push, hit, msg];
+    expect(batchLength(ev, 0)).toBe(2);
+    expect(atStepRun(ev, 0)).toEqual({ moves: 2, hits: 2 });
+    expect(atStepRun([run(1), hit], 0)).toEqual({ moves: 1, hits: 1 });
+  });
+  it('没撞到人就照常', () => {
+    expect(atStepRun([run(1), run(2), msg], 0)).toBeNull();
   });
 });

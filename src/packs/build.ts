@@ -853,11 +853,11 @@ function compileBlock(b: PackBlockJson, index: number, r: Refs): PasBlock {
         break;
       }
       case 'charge': {
-        // ['charge', [单位…], {dir, dist, hurt, panic, of}] 集体冲锋（指令 135）【新】（呼延灼挂帅的连环马）：这几个人朝 dir（朝向号）笔直冲 dist 格，
-        // 撞到的我方 / 友军挨一下必中的普通攻击（×hurt）并被挤到两边；panic = 友军里 of 这几种职业的人逃窜几回合
+        // ['charge', [单位…], {dir, dist, hurt, damage, panic, of}] 集体冲锋（指令 135）【新】（呼延灼挂帅的连环马）：这几个人朝 dir（朝向号）笔直冲 dist 格，
+        // 撞到的我方 / 友军挨一下必中的普通攻击（×hurt；写 damage 就固定扣这么多点）并被挤到两边；panic = 友军里 of 这几种职业的人逃窜几回合
         const ids = Array.isArray(a[0]) ? (a[0] as unknown[]) : fail(`第 ${index} 个区块：charge 要写单位列表`);
-        const o = (a[1] ?? {}) as { dir?: number; dist?: number; hurt?: number; panic?: number; of?: unknown[] };
-        const args = Object.fromEntries(Object.entries({ units: ids.map((id) => r.unitRef(id).act.index), dir: o.dir, dist: o.dist, hurt: o.hurt, panic: o.panic, classes: o.of?.map(r.classRef) }).filter(([, v]) => v !== undefined));
+        const o = (a[1] ?? {}) as { dir?: number; dist?: number; hurt?: number; damage?: number; panic?: number; of?: unknown[] };
+        const args = Object.fromEntries(Object.entries({ units: ids.map((id) => r.unitRef(id).act.index), dir: o.dir, dist: o.dist, hurt: o.hurt, damage: o.damage, panic: o.panic, classes: o.of?.map(r.classRef) }).filter(([, v]) => v !== undefined));
         ops.push({ op: 135, flag: null, value: 0, args });
         break;
       }
