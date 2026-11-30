@@ -178,7 +178,7 @@ describe('属性', () => {
   });
   it('装备加成按道具编号（从 1 开始）计算', () => {
     expect(computeStats(data.classes[0], 0, [1], data).attack).toBe(67);
-    expect(computeStats(data.classes[0], 0, [1], data, true).attack).toBe(33); // 中毒减半
+    expect(computeStats(data.classes[0], 0, [1], data, true).attack).toBe(46); // 中毒降 3 成：floor(67 × 0.7)
   });
 });
 

@@ -171,9 +171,10 @@ export function computeStats(cls: ClassDef, level: number, slots: number[], data
   // 不同增益相加（负责人 2026-11-26）；同一增益不会挂两份（applyBuffs 只刷新回合）
   for (const b of buffs) if (b.stat in st) st[b.stat as keyof Stats] += b.value;
   for (const k of ['attack', 'defense', 'hit', 'agility', 'crit'] as const) st[k] = Math.max(0, st[k]);
+  // 中毒攻防降 3 成（负责人 2026-11-30；原版 EXE 0x408540 是减半，嫌太多）
   if (poisoned) {
-    st.attack = Math.floor(st.attack / 2);
-    st.defense = Math.floor(st.defense / 2);
+    st.attack = Math.floor((st.attack * 7) / 10);
+    st.defense = Math.floor((st.defense * 7) / 10);
   }
   return st;
 }
