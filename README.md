@@ -57,7 +57,7 @@
 
 ## 扩展内容
 
-除了原版的 63 个关卡，主线又加了 **100 段新内容（59 场战斗、43 段剧情过场，有的关卡兼有两者）**，分章由 [`src/rules/chapters.ts`](src/rules/chapters.ts) 这张章节表统一管理；关卡本身是 [`packs/mainline/stages/`](packs/mainline/stages/) 下的 JSON。每段剧情的设计、试打胜率和实现记录在 [docs/design/](docs/design/)（文件名 `15.NN.md` 对应设计文档 §15.NN）。
+除了原版的 63 个关卡，主线又加了 **102 段新内容（含序章；59 场战斗、43 段剧情过场）**，分章由 [`src/rules/chapters.ts`](src/rules/chapters.ts) 这张章节表统一管理；关卡本身是 [`packs/mainline/stages/`](packs/mainline/stages/) 下的 JSON。每段剧情的设计、试打胜率和实现记录在 [docs/design/](docs/design/)（文件名 `15.NN.md` 对应设计文档 §15.NN）。
 
 下面「剧」= 剧情过场，「视」= 视角关（切到还没入伙的人物来打）。
 
