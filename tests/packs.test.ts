@@ -993,10 +993,10 @@ describe.skipIf(!has)('孟州续篇：存档、援军与结算', () => {
     expect(after.companions!['mainline/sj-fugitive']).toMatchObject(c.companions!['mainline/sj-fugitive']);
     expect(after.gold).toBe(4321);
   });
-  it('鸳鸯楼全体六名好汉使用真实普攻时均显示招式名，包括扩展职业', () => {
+  it('鸳鸯楼全体八名好汉使用真实普攻时均显示招式名，包括扩展职业与杜迁宋万', () => {
     const b = start('yuanyanglou');
     const heroes = b.units.filter(u => u.side === 'player');
-    expect(heroes).toHaveLength(6);
+    expect(heroes).toHaveLength(8);
     for (const u of heroes) {
       const basic = attackSkill(u, rt.data);
       expect(basic.name, u.name).toBeTruthy();
@@ -1614,7 +1614,7 @@ describe.skipIf(!has)('孟州续篇：存档、援军与结算', () => {
     expect(reopened.gold).toBe(c.gold-rt.data.items[medicine-1].buyPrice);expect(reopened.active).toEqual(view.active);expect(saved.insertTown).toEqual(c.insertTown);
     for(const member of result.c.members)expect(reopened.members.find(m=>m.classId===member.classId)).toMatchObject(member);
   });
-  it('飞云浦后接孟州整备再进鸳鸯楼，全部六名好汉可购物且读档不重置资产', () => {
+  it('飞云浦后接孟州整备再进鸳鸯楼，全部八名好汉可购物且读档不重置资产', () => {
     const sequence = insertPlaces().map(p => p.ref);
     const index = sequence.indexOf('mainline/feiyunpu');
     expect(sequence[index + 1]).toBe('mainline/yuanyanglou');
@@ -1630,7 +1630,7 @@ describe.skipIf(!has)('孟州续篇：存档、援军与结算', () => {
     const prepared = prepareInsertTown(c, rt, next);
     const expected = stage('yuanyanglou').units.filter(u => u.side === 'player').map(u => typeof u.class === 'number' ? u.class : cid(u.class));
     expect(prepared.active).toEqual(expected);
-    expect(prepared.active).toHaveLength(6);
+    expect(prepared.active).toHaveLength(8);
     expect(prepared.members.find(m => m.classId === 0)).toMatchObject(c.members[0]);
     expect(prepared.members.filter(m => expected.includes(m.classId)).every(m => m.level === 18)).toBe(true);
     const medicine = stock(rt.data, 3, 11)[0];
@@ -1672,11 +1672,11 @@ describe.skipIf(!has)('孟州续篇：存档、援军与结算', () => {
     expect(packParty(saved,shifted).get(id+20)!.slots[0]).toBe(item+9);
     expect(packParty(saved,shifted).get(0)!.slots[0]).toBe(item+9);
   });
-  it('飞云浦先揭穿公人灭口，再让五名同伴现身；第二批援军不提前出现', () => {
+  it('飞云浦先揭穿公人灭口，再让四名同伴现身；武龙去叫救兵，和第二批援军一起第 3 回合才到', () => {
     const s = stage('feiyunpu');
     const b = new Battle(compileStage(rt, s, files));
-    const first = ['hero', 'songjiang', 'daizong', 'huarong', 'likui'];
-    const later = ['shijin', 'linchong'];
+    const first = ['songjiang', 'daizong', 'huarong', 'likui'];
+    const later = ['hero', 'shijin', 'linchong'];
     const uid = (id: string) => s.units.findIndex(u => u.id === id);
     for (const id of [...first, ...later]) expect(b.unit(uid(id))!.present, id).toBe(false);
     expect(b.units.filter(u => u.side === 'player' && u.present).map(u => u.uid)).toEqual([uid('wusong')]);
@@ -1693,22 +1693,22 @@ describe.skipIf(!has)('孟州续篇：存档、援军与结算', () => {
       expect(b.unit(uid(id))!.present).toBe(true);
     }
     for (const id of later) expect(b.unit(uid(id))!.present).toBe(false);
-    expect(b.units.filter(u => u.side === 'player' && u.present)).toHaveLength(6);
+    expect(b.units.filter(u => u.side === 'player' && u.present)).toHaveLength(5);
     expect(b.status).toBe('playing');
   });
-  it('飞云浦先断枷，第 3 回合再到史进、林冲，鸳鸯楼六人实际在场，只有末段结束续篇',()=> {
-    const b=start('feiyunpu');expect(b.units.filter(u=>u.side==='player'&&u.present)).toHaveLength(6);
+  it('飞云浦先断枷，第 3 回合再到武龙、史进、林冲；鸳鸯楼开场四人、第 5 回合武龙叫来宋江等三人，只有末段结束续篇',()=> {
+    const b=start('feiyunpu');expect(b.units.filter(u=>u.side==='player'&&u.present)).toHaveLength(5);
     expect(b.units.find(u=>u.classId===3)!.present).toBe(false);
     for(const u of b.units)if(u.side==='player')u.hp=99999;
     const ev=b.endPlayerPhase();
-    expect(b.turn).toBe(2);expect(b.units.filter(u=>u.side==='player'&&u.present)).toHaveLength(6);
+    expect(b.turn).toBe(2);expect(b.units.filter(u=>u.side==='player'&&u.present)).toHaveLength(5);
     expect(b.units.find(u=>u.classId===cid('wusong'))!.buffs.some(x=>x.value<0)).toBe(false);
-    // 史进、林冲第 3 回合坐船赶到（负责人 2026-11-30：杜迁、宋万不再参战，太容易）
+    // 武龙引史进、林冲第 3 回合坐船赶到（负责人 2026-11-30：杜迁、宋万不再参战；武龙去叫救兵）
     for(const u of b.units)if(u.side==='player')u.hp=99999;
     const ev3=b.endPlayerPhase();
     expect(b.turn).toBe(3);expect(b.units.filter(u=>u.side==='player'&&u.present)).toHaveLength(8);
     expect(ev3.some(e=>e.type==='say'&&e.text.includes('林教头'))).toBe(true);
-    const y=start('yuanyanglou');expect(y.units.filter(u=>u.side==='player'&&u.present)).toHaveLength(6);
+    const y=start('yuanyanglou');expect(y.units.filter(u=>u.side==='player'&&u.present)).toHaveLength(4);
     const list=insertPlaces().filter(p=>p.after==='N14');
     for(const id of ['shizilou','shizipo','anpingzhai','kuaihuolin','zhangfu','feiyunpu'])expect(pendingInsert({version:1,stage:1,gold:0,members:[]},list,'N14','after',`mainline/${id}`)).toBeTruthy();
     expect(pendingInsert({version:1,stage:1,gold:0,members:[]},list,'N14','after','mainline/yuanyanglou')).toBe('mainline/xingzhe');
@@ -1751,8 +1751,10 @@ describe.skipIf(!has)('孟州续篇：存档、援军与结算', () => {
     const kill=(u:Unit)=>{u.hp=0;u.alive=false;u.present=false;};
     for(const u of bosses.slice(0,2))kill(u);
     bosses[2].hp=99999;y.endPlayerPhase();expect(y.status).toBe('playing');
+    for(const u of y.units)if(u.side==='player')u.hp=99999;
     kill(bosses[2]);y.endPlayerPhase();expect(y.status).toBe('playing');
-    while(y.turn<6){for(const u of foes)if(u.present)kill(u);y.endPlayerPhase();expect(y.status).toBe('playing');}
+    // 每回合重新撑满我方体力（回合开始体力会压回上限；开场只有四人，援兵现身那回合会挨打）
+    while(y.turn<6){for(const u of y.units)if(u.side==='player')u.hp=99999;for(const u of foes)if(u.present)kill(u);y.endPlayerPhase();expect(y.status).toBe('playing');}
     for(const u of foes)if(u.present)kill(u);y.endPlayerPhase();expect(y.status).toBe('won');
   });
   it('飞云浦使用默认模板，第2回合东桥头6人加另外四处各3人，之后每回合8人、第6回合两队16人，最后一波全灭才获胜', () => {

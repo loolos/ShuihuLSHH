@@ -12,9 +12,9 @@ describe.skipIf(!has)('鸳鸯楼府院围攻',()=>{
  beforeAll(()=>{files=new NodeFiles(DATA);rt=loadPackFromDisk('mainline');});
  const stage=()=>rt.stages.find(s=>s.id==='yuanyanglou')!;
  const start=()=>{const b=new Battle(compileStage(rt,stage(),files,{seed:1}));b.begin();return b;};
- it('六名好汉、三名守屋首领及各路守卫均可从前院到达，首领没有额外攻防增益',()=>{
+ it('开场四名好汉（另四人第 5 回合到）、三名守屋首领及各路守卫均可从前院到达，首领没有额外攻防增益',()=>{
   const b=start(),s=stage(),reach=b.board.reach({x:11,y:15},1000,new Set());
-  expect([b.board.width,b.board.height]).toEqual([24,24]);expect(b.units.filter(u=>u.side==='player'&&u.present)).toHaveLength(6);
+  expect([b.board.width,b.board.height]).toEqual([24,24]);expect(b.units.filter(u=>u.side==='player'&&u.present)).toHaveLength(4);
   const cells=new Set<string>();for(const u of s.units){const k=`${u.x},${u.y}`;expect(cells.has(k),u.id).toBe(false);cells.add(k);expect(reach.has(k),u.id).toBe(true);}
   const bosses=b.units.filter(u=>u.ai.mode===12);expect(bosses).toHaveLength(3);for(const u of bosses){expect(u.buffs.filter(v=>v.stat==='attack'||v.stat==='defense')).toEqual([]);const p=planAi(b,u);expect(p.path?.length??0).toBeLessThanOrEqual(1);}
   const guards=b.units.filter(u=>u.side==='enemy'&&u.present&&u.ai.mode===0);expect(guards).toHaveLength(21);expect(guards.some(u=>(planAi(b,u).path?.length??0)>1)).toBe(true);
