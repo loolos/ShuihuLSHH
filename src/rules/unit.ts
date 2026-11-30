@@ -53,6 +53,8 @@ export interface Unit {
   disguiseMove?: number;
   /** 扩展包里套小头目模板的职业（ClassDef.tier）：不算敌方名将（必杀不打折） */
   officer?: boolean;
+  /** 本关套大头目模板（关卡 chiefs）【新】：重算属性时也按大头目算 */
+  chief?: boolean;
   mp: number;
   /** 本关临时会的技能号【新】（朱贵扮酒保会劝酒）：不随结算带出本关 */
   extraSkills?: number[];
@@ -177,12 +179,16 @@ export function computeStats(cls: ClassDef, level: number, slots: number[], data
 }
 
 export function refreshStats(u: Unit, data: GameData) {
-  u.stats = computeStats(data.classes[u.classId], u.level, u.slots, data, u.poisonTurns > 0, u.forge, u.buffs, u.statSide ?? u.side);
+  const cls = data.classes[u.classId];
+  u.stats = computeStats(u.chief ? chiefClass(cls) : cls, u.level, u.slots, data, u.poisonTurns > 0, u.forge, u.buffs, u.statSide ?? u.side);
   u.stats.maxHp = Math.max(1, Math.round(u.stats.maxHp * (u.hpMultiplier ?? 1)));
   if (u.disguised && u.disguiseMove) u.stats.move = Math.max(1, u.stats.move + u.disguiseMove);
   u.hp = Math.min(u.hp, u.stats.maxHp);
   u.mp = Math.min(u.mp, u.stats.maxMp);
 }
+
+/** 原版职业套大头目模板（关卡 chiefs）：只换 tier，职业号、技能不变 */
+export const chiefClass = (cls: ClassDef): ClassDef => ({ ...cls, tier: 'chief' });
 
 /** 没有技能的职业（如宋江）用这个兜底的普通攻击 */
 const FALLBACK_ATTACK: SkillDef = {

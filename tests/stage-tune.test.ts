@@ -16,7 +16,7 @@ describe.skipIf(!has)('后期关卡加敌人 / 提前增援', () => {
   const load = (s: string) => loadStage(files, data, s, { seed: 1, text: tr });
   const enemies = (s: string) => load(s).units.filter((u) => u.side === 'enemy').length;
   // 原版 ACT 敌人数 → 加完以后（N12 夜走东溪村 2026-11-21 只留后门：原版后门 7 人 + 开场露面的雷横、何涛 → 加两波增援 19 人）
-  const COUNTS: Record<string, [number, number]> = { 'N-add14': [52, 72], N12: [9, 19], N13: [49, 59], 'N-add16': [46, 56], N14: [87, 87] };
+  const COUNTS: Record<string, [number, number]> = { 'N-add14': [52, 72], N12: [9, 19], N13: [49, 59], 'N-add16': [46, 56], N14: [87, 135] };
   /** 追加的回合增援：关卡 → [登场回合, 人数] */
   const WAVES: Record<string, [number, number][]> = { 'N-add14': [[2, 12], [5, 8], [7, 11]], N12: [[6, 6], [11, 4]], N13: [[11, 10]], 'N-add16': [[5, 6]] };
 
@@ -59,8 +59,8 @@ describe.skipIf(!has)('后期关卡加敌人 / 提前增援', () => {
     }
   });
 
-  it('N14 两波增援提前到第 4、8 回合', () => {
+  it('N14 增援在第 4、6、8、10 回合（原版两波提前到第 4、8 回合，2026-11-30 加两波）', () => {
     const turns = load('N14').blocks.filter((b) => b.trigger.kind === 'turn').map((b) => (b.trigger as { turn: number }).turn + 1);
-    expect(turns).toEqual([1, 4, 8, 51]);
+    expect(turns).toEqual([1, 4, 6, 8, 10, 51]);
   });
 });
