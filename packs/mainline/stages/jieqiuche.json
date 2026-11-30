@@ -328,7 +328,7 @@
     {
       "id": "cav-1",
       "facing": 0,
-      "class": 43,
+      "class": "qishe",
       "side": "enemy",
       "x": 16,
       "y": 29,
@@ -699,7 +699,7 @@
     },
     {
       "id": "wave-14",
-      "class": 43,
+      "class": "qishe",
       "side": "enemy",
       "x": 19,
       "y": 32,

@@ -377,13 +377,13 @@
     },
     {
       "id": "n5",
-      "class": 43,
+      "class": "qishe",
       "side": "enemy",
       "x": 26,
       "y": 2,
       "level": 30,
       "facing": 2,
-      "name": "马军",
+      "name": "骑射兵",
       "levelOffset": -1,
       "hidden": true,
       "tags": [

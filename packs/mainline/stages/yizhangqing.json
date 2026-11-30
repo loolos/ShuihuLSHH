@@ -814,7 +814,7 @@
   },
   {
    "id": "b1",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 14,
    "y": 27,
@@ -992,7 +992,7 @@
   },
   {
    "id": "h3",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 14,
    "y": 44,
