@@ -123,7 +123,7 @@
    "y": 3,
    "level": 30,
    "facing": 3,
-   "ai": 8,
+   "ai": "still",
    "watch": 2,
    "suspect": 4,
    "wake": "徐宁一骨碌爬将起来，绰起金枪喝道：「甚么人！」时迁见势不好，只得飞也似走了……这副甲是盗不成了。",
@@ -152,7 +152,7 @@
    "y": 2,
    "level": 30,
    "facing": 3,
-   "ai": 8,
+   "ai": "still",
    "watch": 1,
    "suspect": 4,
    "wake": "娘子点起灯来一照，见梁上皮匣子不见了，大叫有贼。满班的人都起来了……时迁盗甲不成。",
@@ -173,7 +173,7 @@
    "y": 8,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "watch": 2,
    "suspect": 5,
    "suspectSay": [
@@ -211,7 +211,7 @@
    "y": 4,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "watch": 2,
    "suspect": 5,
    "suspectSay": [
@@ -249,7 +249,7 @@
    "y": 5,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "watch": 1,
    "suspect": 4,
    "patrol": [
@@ -269,7 +269,7 @@
    "y": 8,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "watch": 1,
    "suspect": 4,
    "patrol": [
@@ -289,7 +289,7 @@
    "y": 13,
    "level": 30,
    "facing": 3,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      1,
@@ -322,7 +322,7 @@
    "y": 21,
    "level": 30,
    "facing": 1,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      22,
@@ -355,7 +355,7 @@
    "y": 25,
    "level": 30,
    "facing": 1,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      2,
@@ -390,7 +390,7 @@
    "y": 25,
    "level": 30,
    "facing": 1,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      2,
@@ -425,7 +425,7 @@
    "y": 26,
    "level": 30,
    "facing": 3,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      20,
@@ -460,7 +460,7 @@
    "y": 26,
    "level": 30,
    "facing": 3,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      20,
@@ -495,7 +495,7 @@
    "y": 24,
    "level": 30,
    "facing": 1,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      3,
@@ -525,7 +525,7 @@
    "y": 25,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "watch": 3,
    "suspect": 6,
    "suspectSay": [
@@ -550,7 +550,7 @@
    "y": 26,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "watch": 3,
    "suspect": 6,
    "suspectSay": [
@@ -756,12 +756,12 @@
     [
      "setAi",
      "yahuan1",
-     13
+     "patrol"
     ],
     [
      "setAi",
      "yahuan2",
-     13
+     "patrol"
     ],
     [
      "say",
@@ -771,17 +771,17 @@
     [
      "setAi",
      "xuning",
-     13
+     "patrol"
     ],
     [
      "setAi",
      "dangzhi1",
-     13
+     "patrol"
     ],
     [
      "setAi",
      "dangzhi2",
-     13
+     "patrol"
     ],
     [
      "buff",
@@ -883,12 +883,12 @@
     [
      "setAi",
      "yahuan1",
-     8
+     "still"
     ],
     [
      "setAi",
      "yahuan2",
-     8
+     "still"
     ],
     [
      "say",

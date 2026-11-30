@@ -32,7 +32,7 @@
    "y": 8,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "name": "徐宁娘子"
   },
   {
@@ -43,7 +43,7 @@
    "y": 10,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "name": "丫鬟"
   },
   {

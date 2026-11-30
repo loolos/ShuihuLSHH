@@ -59,7 +59,7 @@
       "facing": 2,
       "level": 20,
       "name": "宋太公",
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "zhang",

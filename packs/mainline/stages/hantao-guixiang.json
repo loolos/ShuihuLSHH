@@ -21,7 +21,7 @@
    "y": 8,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "name": "晁盖"
   },
   {
@@ -32,7 +32,7 @@
    "y": 8,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "name": "吴用"
   },
   {
@@ -43,7 +43,7 @@
    "y": 8,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "name": "宋江"
   },
   {
@@ -54,7 +54,7 @@
    "y": 10,
    "level": 30,
    "facing": 2,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "linchong",
@@ -64,7 +64,7 @@
    "y": 9,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "name": "林冲"
   },
   {
@@ -75,7 +75,7 @@
    "y": 10,
    "level": 30,
    "facing": 1,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "huarong",
@@ -85,7 +85,7 @@
    "y": 11,
    "level": 30,
    "facing": 1,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "huangxin",
@@ -95,7 +95,7 @@
    "y": 10,
    "level": 30,
    "facing": 3,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "sunli",
@@ -105,7 +105,7 @@
    "y": 11,
    "level": 30,
    "facing": 3,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "xuning",
@@ -115,7 +115,7 @@
    "y": 11,
    "level": 30,
    "facing": 3,
-   "ai": 8,
+   "ai": "still",
    "name": "金枪手徐宁"
   },
   {
@@ -126,7 +126,7 @@
    "y": 11,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "name": "天目将彭玘"
   },
   {
@@ -137,7 +137,7 @@
    "y": 12,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "name": "轰天雷凌振"
   },
   {
@@ -148,7 +148,7 @@
    "y": 14,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "name": "刘唐",
    "hidden": true
   },
@@ -160,7 +160,7 @@
    "y": 14,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "name": "杜迁",
    "hidden": true
   },
@@ -172,7 +172,7 @@
    "y": 14,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "name": "百胜将韩滔",
    "hidden": true
   }

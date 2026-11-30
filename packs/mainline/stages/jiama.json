@@ -52,7 +52,7 @@
    "y": 11,
    "level": 30,
    "facing": 3,
-   "ai": 8,
+   "ai": "still",
    "spectator": true,
    "name": "店小二"
   },
@@ -271,7 +271,7 @@
     [
      "setAi",
      "likui",
-     8
+     "still"
     ],
     [
      "move",
@@ -385,7 +385,7 @@
     [
      "setAi",
      "likui",
-     0
+     "default"
     ],
     [
      "say",
@@ -606,7 +606,7 @@
     [
      "setAi",
      "likui",
-     0
+     "default"
     ],
     [
      "flag",

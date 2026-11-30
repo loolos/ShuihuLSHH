@@ -8,21 +8,21 @@
  "bgm": ["march", "rock"],
  "units": [
   { "id": "wangjin", "class": 1, "side": "player", "x": 9, "y": 13, "facing": 0, "level": 4, "items": [14, 84, 113, 156, 156, 0, 0] },
-  { "id": "zhangpai", "class": 32, "side": "ally", "x": 8, "y": 14, "facing": 0, "level": 4, "name": "张牌", "ai": 8, "hpMultiplier": 2 },
-  { "id": "lipai", "class": 33, "side": "ally", "x": 10, "y": 14, "facing": 0, "level": 4, "name": "李牌", "ai": 8 },
-  { "id": "p2", "class": 33, "side": "enemy", "x": 9, "y": 8, "facing": 2, "level": 2, "name": "陪练军士", "ai": 8, "hidden": true, "hpMultiplier": 4 },
-  { "id": "p3a", "class": 33, "side": "enemy", "x": 7, "y": 8, "facing": 0, "level": 2, "name": "陪练军士", "ai": 8, "hidden": true, "hpMultiplier": 4 },
-  { "id": "p3b", "class": 33, "side": "enemy", "x": 11, "y": 8, "facing": 0, "level": 2, "name": "陪练军士", "ai": 8, "hidden": true, "hpMultiplier": 4 },
-  { "id": "p4a", "class": 33, "side": "enemy", "x": 7, "y": 7, "facing": 2, "level": 2, "name": "陪练军士", "ai": 8, "target": "wangjin", "hidden": true, "hpMultiplier": 4 },
-  { "id": "p4b", "class": 33, "side": "enemy", "x": 11, "y": 7, "facing": 2, "level": 2, "name": "陪练军士", "ai": 8, "target": "wangjin", "hidden": true, "hpMultiplier": 4 },
-  { "id": "p5a", "class": 33, "side": "enemy", "x": 8, "y": 7, "facing": 2, "level": 2, "name": "陪练军士", "ai": 8, "hidden": true, "hpMultiplier": 4 },
-  { "id": "p5b", "class": 33, "side": "enemy", "x": 9, "y": 7, "facing": 2, "level": 2, "name": "陪练军士", "ai": 8, "hidden": true, "hpMultiplier": 4 },
-  { "id": "p5c", "class": 33, "side": "enemy", "x": 10, "y": 7, "facing": 2, "level": 2, "name": "陪练军士", "ai": 8, "hidden": true, "hpMultiplier": 4 },
-  { "id": "p8a", "class": 33, "side": "enemy", "x": 8, "y": 6, "facing": 2, "level": 2, "name": "守台军士", "ai": 0, "hidden": true, "hpMultiplier": 2 },
-  { "id": "p8b", "class": 33, "side": "enemy", "x": 10, "y": 6, "facing": 2, "level": 2, "name": "守台军士", "ai": 0, "hidden": true, "hpMultiplier": 2 },
-  { "id": "junzheng", "class": 36, "side": "ally", "x": 11, "y": 15, "facing": 0, "level": 3, "name": "军正司", "ai": 8, "hidden": true },
-  { "id": "gaoqiu", "class": 56, "side": "ally", "x": 10, "y": 15, "facing": 0, "level": 20, "ai": 8, "hidden": true },
-  { "id": "yajiang", "class": 38, "side": "ally", "x": 12, "y": 15, "facing": 0, "level": 10, "name": "牙将", "ai": 8, "hidden": true }
+  { "id": "zhangpai", "class": 32, "side": "ally", "x": 8, "y": 14, "facing": 0, "level": 4, "name": "张牌", "ai": "still", "hpMultiplier": 2 },
+  { "id": "lipai", "class": 33, "side": "ally", "x": 10, "y": 14, "facing": 0, "level": 4, "name": "李牌", "ai": "still" },
+  { "id": "p2", "class": 33, "side": "enemy", "x": 9, "y": 8, "facing": 2, "level": 2, "name": "陪练军士", "ai": "still", "hidden": true, "hpMultiplier": 4 },
+  { "id": "p3a", "class": 33, "side": "enemy", "x": 7, "y": 8, "facing": 0, "level": 2, "name": "陪练军士", "ai": "still", "hidden": true, "hpMultiplier": 4 },
+  { "id": "p3b", "class": 33, "side": "enemy", "x": 11, "y": 8, "facing": 0, "level": 2, "name": "陪练军士", "ai": "still", "hidden": true, "hpMultiplier": 4 },
+  { "id": "p4a", "class": 33, "side": "enemy", "x": 7, "y": 7, "facing": 2, "level": 2, "name": "陪练军士", "ai": "still", "target": "wangjin", "hidden": true, "hpMultiplier": 4 },
+  { "id": "p4b", "class": 33, "side": "enemy", "x": 11, "y": 7, "facing": 2, "level": 2, "name": "陪练军士", "ai": "still", "target": "wangjin", "hidden": true, "hpMultiplier": 4 },
+  { "id": "p5a", "class": 33, "side": "enemy", "x": 8, "y": 7, "facing": 2, "level": 2, "name": "陪练军士", "ai": "still", "hidden": true, "hpMultiplier": 4 },
+  { "id": "p5b", "class": 33, "side": "enemy", "x": 9, "y": 7, "facing": 2, "level": 2, "name": "陪练军士", "ai": "still", "hidden": true, "hpMultiplier": 4 },
+  { "id": "p5c", "class": 33, "side": "enemy", "x": 10, "y": 7, "facing": 2, "level": 2, "name": "陪练军士", "ai": "still", "hidden": true, "hpMultiplier": 4 },
+  { "id": "p8a", "class": 33, "side": "enemy", "x": 8, "y": 6, "facing": 2, "level": 2, "name": "守台军士", "ai": "default", "hidden": true, "hpMultiplier": 2 },
+  { "id": "p8b", "class": 33, "side": "enemy", "x": 10, "y": 6, "facing": 2, "level": 2, "name": "守台军士", "ai": "default", "hidden": true, "hpMultiplier": 2 },
+  { "id": "junzheng", "class": 36, "side": "ally", "x": 11, "y": 15, "facing": 0, "level": 3, "name": "军正司", "ai": "still", "hidden": true },
+  { "id": "gaoqiu", "class": 56, "side": "ally", "x": 10, "y": 15, "facing": 0, "level": 20, "ai": "still", "hidden": true },
+  { "id": "yajiang", "class": 38, "side": "ally", "x": 12, "y": 15, "facing": 0, "level": 10, "name": "牙将", "ai": "still", "hidden": true }
  ],
  "script": [
   { "on": "start", "do": [
@@ -92,8 +92,8 @@
   ]},
   { "on": { "did": "wangjin", "action": "defend" }, "if": "step4", "unless": "step5", "do": [
    ["say", "p4b", "教头架势摆好了，上！", "#37"],
-   ["setAi", "p4a", 1],
-   ["setAi", "p4b", 1]
+   ["setAi", "p4a", "chase"],
+   ["setAi", "p4b", "chase"]
   ]},
   { "on": { "did": "wangjin", "action": "attack" }, "if": "step4", "unless": "step5", "do": [
    ["say", "lipai", "教头先别还手，这一节是练守的，选「防御」。", "#38"]

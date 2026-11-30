@@ -70,7 +70,7 @@
    "y": 28,
    "level": 30,
    "facing": 3,
-   "ai": 8,
+   "ai": "still",
    "name": "钟离老人"
   },
   {
@@ -81,7 +81,7 @@
    "y": 12,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "hidden": true,
    "spectator": true,
    "name": "锦豹子杨林"
@@ -94,7 +94,7 @@
    "y": 12,
    "level": 30,
    "facing": 3,
-   "ai": 8,
+   "ai": "still",
    "hidden": true,
    "name": "挠钩手",
    "levelOffset": -1
@@ -107,7 +107,7 @@
    "y": 12,
    "level": 30,
    "facing": 3,
-   "ai": 8,
+   "ai": "still",
    "hidden": true,
    "name": "挠钩手",
    "levelOffset": -1
@@ -120,7 +120,7 @@
    "y": 32,
    "level": 30,
    "facing": 3,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      8,
@@ -147,7 +147,7 @@
    "y": 22,
    "level": 30,
    "facing": 3,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      8,
@@ -174,7 +174,7 @@
    "y": 22,
    "level": 30,
    "facing": 3,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      3,
@@ -201,7 +201,7 @@
    "y": 17,
    "level": 30,
    "facing": 3,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      18,
@@ -228,7 +228,7 @@
    "y": 12,
    "level": 30,
    "facing": 3,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      13,
@@ -255,7 +255,7 @@
    "y": 22,
    "level": 30,
    "facing": 3,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      28,
@@ -282,7 +282,7 @@
    "y": 27,
    "level": 30,
    "facing": 3,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      8,
@@ -309,7 +309,7 @@
    "y": 12,
    "level": 30,
    "facing": 3,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      33,
@@ -336,7 +336,7 @@
    "y": 22,
    "level": 30,
    "facing": 3,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      8,
@@ -358,7 +358,7 @@
    "y": 27,
    "level": 30,
    "facing": 1,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      23,
@@ -380,7 +380,7 @@
    "y": 17,
    "level": 30,
    "facing": 3,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      18,
@@ -402,7 +402,7 @@
    "y": 9,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "watch": 2,
    "trusts": [
     "shixiu-chai"
@@ -419,7 +419,7 @@
    "y": 9,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "watch": 2,
    "trusts": [
     "shixiu-chai"
@@ -436,7 +436,7 @@
    "y": 7,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "watch": 2,
    "trusts": [
     "shixiu-chai"
@@ -453,7 +453,7 @@
    "y": 7,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "watch": 2,
    "trusts": [
     "shixiu-chai"

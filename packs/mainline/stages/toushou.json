@@ -26,7 +26,7 @@
       "x": 17,
       "y": 3,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 2,
       "name": "知县时文彬"
     },
@@ -37,7 +37,7 @@
       "x": 16,
       "y": 12,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 0,
       "name": "都头赵能"
     },
@@ -48,7 +48,7 @@
       "x": 18,
       "y": 12,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 0,
       "name": "都头赵得"
     },
@@ -59,7 +59,7 @@
       "x": 14,
       "y": 5,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 1,
       "name": "衙役"
     },
@@ -70,7 +70,7 @@
       "x": 20,
       "y": 5,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 3,
       "name": "衙役"
     },
@@ -81,7 +81,7 @@
       "x": 14,
       "y": 7,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 1,
       "name": "衙役"
     },
@@ -92,7 +92,7 @@
       "x": 20,
       "y": 7,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 3,
       "name": "衙役"
     },
@@ -103,7 +103,7 @@
       "x": 18,
       "y": 3,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 2,
       "name": "济州府尹",
       "hidden": true
@@ -115,7 +115,7 @@
       "x": 11,
       "y": 21,
       "level": 20,
-      "ai": 8,
+      "ai": "still",
       "facing": 0,
       "name": "宋太公",
       "hidden": true
@@ -127,7 +127,7 @@
       "x": 13,
       "y": 21,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 0,
       "hidden": true
     },
@@ -138,7 +138,7 @@
       "x": 11,
       "y": 15,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 0,
       "name": "张千",
       "hidden": true
@@ -150,7 +150,7 @@
       "x": 13,
       "y": 15,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 0,
       "name": "李万",
       "hidden": true

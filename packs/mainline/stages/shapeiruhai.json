@@ -52,7 +52,7 @@
    "y": 8,
    "level": 30,
    "facing": 3,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      2,
@@ -75,7 +75,7 @@
    "y": 6,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "watch": 2,
    "trusts": [
     "shixiu-tuo"
@@ -92,7 +92,7 @@
    "y": 11,
    "level": 30,
    "facing": 3,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      4,
@@ -118,7 +118,7 @@
    "y": 6,
    "level": 30,
    "facing": 2,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      17,
@@ -144,7 +144,7 @@
    "y": 7,
    "level": 30,
    "facing": 1,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      20,
@@ -170,7 +170,7 @@
    "y": 12,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "watch": 2,
    "trusts": [
     "shixiu-tuo"
@@ -272,7 +272,7 @@
     [
      "setAi",
      "peiruhai",
-     13
+     "patrol"
     ],
     [
      "flag",

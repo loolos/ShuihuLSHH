@@ -42,7 +42,7 @@
       "x": 16,
       "y": 12,
       "level": 30,
-      "ai": 5,
+      "ai": "follow",
       "hpMultiplier": 1.5,
       "target": "songjiang",
       "facing": 1,
@@ -55,7 +55,7 @@
       "x": 16,
       "y": 13,
       "level": 30,
-      "ai": 5,
+      "ai": "follow",
       "hpMultiplier": 1.5,
       "target": "songjiang",
       "facing": 1,
@@ -68,7 +68,7 @@
       "x": 10,
       "y": 4,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "target": "zhangqian",
       "facing": 3,
       "name": "刘唐",
@@ -81,7 +81,7 @@
       "x": 0,
       "y": 0,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "name": "吴用",
       "offstage": true
     },
@@ -92,7 +92,7 @@
       "x": 0,
       "y": 0,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "offstage": true
     },
     {
@@ -102,7 +102,7 @@
       "x": 8,
       "y": 3,
       "level": 30,
-      "ai": 10,
+      "ai": "chase",
       "target": "zhangqian",
       "facing": 3,
       "name": "喽啰"
@@ -114,7 +114,7 @@
       "x": 11,
       "y": 3,
       "level": 30,
-      "ai": 10,
+      "ai": "chase",
       "target": "liwan",
       "facing": 3,
       "name": "喽啰"
@@ -126,7 +126,7 @@
       "x": 9,
       "y": 2,
       "level": 30,
-      "ai": 10,
+      "ai": "chase",
       "target": "zhangqian",
       "facing": 3,
       "name": "喽啰"
@@ -138,7 +138,7 @@
       "x": 12,
       "y": 2,
       "level": 30,
-      "ai": 10,
+      "ai": "chase",
       "target": "liwan",
       "facing": 3,
       "name": "喽啰"
@@ -150,7 +150,7 @@
       "x": 20,
       "y": 3,
       "level": 30,
-      "ai": 10,
+      "ai": "chase",
       "target": "zhangqian",
       "facing": 3,
       "name": "喽啰"
@@ -162,7 +162,7 @@
       "x": 21,
       "y": 5,
       "level": 30,
-      "ai": 10,
+      "ai": "chase",
       "target": "liwan",
       "facing": 3,
       "name": "喽啰"
@@ -174,7 +174,7 @@
       "x": 2,
       "y": 17,
       "level": 30,
-      "ai": 10,
+      "ai": "chase",
       "target": "zhangqian",
       "facing": 3,
       "name": "喽啰"
@@ -186,7 +186,7 @@
       "x": 3,
       "y": 18,
       "level": 30,
-      "ai": 10,
+      "ai": "chase",
       "target": "liwan",
       "facing": 3,
       "name": "喽啰"
@@ -198,7 +198,7 @@
       "x": 0,
       "y": 7,
       "level": 30,
-      "ai": 10,
+      "ai": "chase",
       "target": "zhangqian",
       "facing": 3,
       "name": "喽啰",
@@ -211,7 +211,7 @@
       "x": 1,
       "y": 8,
       "level": 30,
-      "ai": 10,
+      "ai": "chase",
       "target": "liwan",
       "facing": 3,
       "name": "喽啰",
@@ -224,7 +224,7 @@
       "x": 20,
       "y": 0,
       "level": 30,
-      "ai": 10,
+      "ai": "chase",
       "target": "zhangqian",
       "facing": 3,
       "name": "喽啰",
@@ -237,7 +237,7 @@
       "x": 21,
       "y": 1,
       "level": 30,
-      "ai": 10,
+      "ai": "chase",
       "target": "liwan",
       "facing": 3,
       "name": "喽啰",
@@ -250,7 +250,7 @@
       "x": 21,
       "y": 0,
       "level": 30,
-      "ai": 10,
+      "ai": "chase",
       "target": "zhangqian",
       "facing": 3,
       "name": "喽啰",
@@ -263,7 +263,7 @@
       "x": 1,
       "y": 16,
       "level": 30,
-      "ai": 10,
+      "ai": "chase",
       "target": "liwan",
       "facing": 3,
       "name": "喽啰",
@@ -716,7 +716,7 @@
         [
           "setAi",
           "liutang",
-          10
+          "chase"
         ]
       ]
     },

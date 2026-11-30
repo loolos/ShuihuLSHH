@@ -21,7 +21,7 @@
    "y": 12,
    "level": 30,
    "facing": 3,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "sunxin",
@@ -31,7 +31,7 @@
    "y": 13,
    "level": 30,
    "facing": 3,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "lehe",
@@ -41,7 +41,7 @@
    "y": 11,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "hidden": true
   },
   {
@@ -52,7 +52,7 @@
    "y": 12,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "hidden": true
   },
   {
@@ -63,7 +63,7 @@
    "y": 12,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "hidden": true
   },
   {
@@ -74,7 +74,7 @@
    "y": 10,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "hidden": true
   },
   {
@@ -85,7 +85,7 @@
    "y": 10,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "name": "乐大娘子",
    "hidden": true
   }

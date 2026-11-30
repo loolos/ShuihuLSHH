@@ -135,7 +135,7 @@
       "y": 10,
       "level": 30,
       "facing": 1,
-      "ai": 8,
+      "ai": "still",
       "levelOffset": 2,
       "hpMultiplier": 1.5,
       "name": "青眼虎李云",
@@ -157,7 +157,7 @@
       "level": 30,
       "facing": 2,
       "name": "土兵",
-      "ai": 8,
+      "ai": "still",
       "levelOffset": -2,
       "tags": [
         "a"
@@ -172,7 +172,7 @@
       "level": 30,
       "facing": 2,
       "name": "土兵",
-      "ai": 8,
+      "ai": "still",
       "levelOffset": -2,
       "tags": [
         "a"
@@ -187,7 +187,7 @@
       "level": 30,
       "facing": 0,
       "name": "土兵",
-      "ai": 8,
+      "ai": "still",
       "levelOffset": -2,
       "tags": [
         "a"
@@ -202,7 +202,7 @@
       "level": 30,
       "facing": 0,
       "name": "土兵",
-      "ai": 8,
+      "ai": "still",
       "levelOffset": -2,
       "tags": [
         "a"
@@ -217,7 +217,7 @@
       "level": 30,
       "facing": 1,
       "name": "土兵",
-      "ai": 8,
+      "ai": "still",
       "levelOffset": -2,
       "tags": [
         "a"
@@ -232,7 +232,7 @@
       "level": 30,
       "facing": 1,
       "name": "土兵弓手",
-      "ai": 8,
+      "ai": "still",
       "levelOffset": -2,
       "tags": [
         "a"
@@ -247,7 +247,7 @@
       "level": 30,
       "facing": 0,
       "name": "土兵",
-      "ai": 8,
+      "ai": "still",
       "levelOffset": -2,
       "tags": [
         "b"
@@ -262,7 +262,7 @@
       "level": 30,
       "facing": 0,
       "name": "土兵",
-      "ai": 8,
+      "ai": "still",
       "levelOffset": -2,
       "tags": [
         "b"
@@ -277,7 +277,7 @@
       "level": 30,
       "facing": 0,
       "name": "土兵",
-      "ai": 8,
+      "ai": "still",
       "levelOffset": -2,
       "tags": [
         "b"
@@ -292,7 +292,7 @@
       "level": 30,
       "facing": 0,
       "name": "土兵弓手",
-      "ai": 8,
+      "ai": "still",
       "levelOffset": -2,
       "tags": [
         "b"
@@ -307,7 +307,7 @@
       "level": 30,
       "facing": 0,
       "name": "土兵",
-      "ai": 8,
+      "ai": "still",
       "levelOffset": -2,
       "tags": [
         "b"
@@ -322,7 +322,7 @@
       "level": 30,
       "facing": 0,
       "name": "土兵弓手",
-      "ai": 8,
+      "ai": "still",
       "levelOffset": -2,
       "tags": [
         "b"
@@ -337,7 +337,7 @@
       "level": 30,
       "facing": 3,
       "name": "猎户",
-      "ai": 8,
+      "ai": "still",
       "levelOffset": -2,
       "tags": [
         "c"
@@ -352,7 +352,7 @@
       "level": 30,
       "facing": 3,
       "name": "猎户",
-      "ai": 8,
+      "ai": "still",
       "levelOffset": -2,
       "tags": [
         "c"
@@ -367,7 +367,7 @@
       "level": 30,
       "facing": 3,
       "name": "猎户",
-      "ai": 8,
+      "ai": "still",
       "levelOffset": -2,
       "tags": [
         "c"
@@ -382,7 +382,7 @@
       "level": 30,
       "facing": 3,
       "name": "猎户",
-      "ai": 8,
+      "ai": "still",
       "levelOffset": -2,
       "tags": [
         "c"
@@ -397,7 +397,7 @@
       "level": 30,
       "facing": 3,
       "name": "猎户",
-      "ai": 8,
+      "ai": "still",
       "levelOffset": -2,
       "tags": [
         "c"
@@ -412,7 +412,7 @@
       "level": 30,
       "facing": 3,
       "name": "猎户",
-      "ai": 8,
+      "ai": "still",
       "levelOffset": -2,
       "tags": [
         "c"
@@ -426,7 +426,7 @@
       "y": 12,
       "level": 30,
       "facing": 3,
-      "ai": 8,
+      "ai": "still",
       "levelOffset": -4,
       "name": "曹太公",
       "point": [
@@ -557,7 +557,7 @@
         [
           "setAi",
           "liyun",
-          0
+          "default"
         ],
         [
           "flag",
@@ -591,27 +591,27 @@
         [
           "setAi",
           "liyun",
-          0
+          "default"
         ],
         [
           "setAi",
           "@a",
-          0
+          "default"
         ],
         [
           "setAi",
           "@b",
-          0
+          "default"
         ],
         [
           "setAi",
           "@c",
-          0
+          "default"
         ],
         [
           "setAi",
           "caotaigong",
-          4
+          "goto"
         ]
       ]
     },
@@ -633,27 +633,27 @@
         [
           "setAi",
           "liyun",
-          0
+          "default"
         ],
         [
           "setAi",
           "@a",
-          0
+          "default"
         ],
         [
           "setAi",
           "@b",
-          0
+          "default"
         ],
         [
           "setAi",
           "@c",
-          0
+          "default"
         ],
         [
           "setAi",
           "caotaigong",
-          4
+          "goto"
         ]
       ]
     },
@@ -882,7 +882,7 @@
         [
           "setAi",
           "liyun",
-          8
+          "still"
         ],
         [
           "say",
@@ -938,7 +938,7 @@
         [
           "setAi",
           "liyun",
-          0
+          "default"
         ],
         [
           "narrate",
@@ -966,12 +966,12 @@
         [
           "setAi",
           "@c",
-          0
+          "default"
         ],
         [
           "setAi",
           "caotaigong",
-          4
+          "goto"
         ]
       ]
     },

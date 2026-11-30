@@ -82,7 +82,7 @@
       "x": 14,
       "y": 23,
       "level": 27,
-      "ai": 0
+      "ai": "default"
     },
     {
       "id": "wine-1",
@@ -91,7 +91,7 @@
       "x": 7,
       "y": 23,
       "level": 1,
-      "ai": 8,
+      "ai": "still",
       "facing": 2,
       "tags": [
         "wine-"
@@ -104,7 +104,7 @@
       "x": 8,
       "y": 18,
       "level": 1,
-      "ai": 8,
+      "ai": "still",
       "facing": 2,
       "tags": [
         "wine-"
@@ -117,7 +117,7 @@
       "x": 7,
       "y": 14,
       "level": 1,
-      "ai": 8,
+      "ai": "still",
       "facing": 2,
       "tags": [
         "wine-"
@@ -140,7 +140,7 @@
       "x": 8,
       "y": 4,
       "level": 1,
-      "ai": 8,
+      "ai": "still",
       "hidden": true
     },
     {

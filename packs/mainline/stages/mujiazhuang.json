@@ -40,7 +40,7 @@
       "x": 16,
       "y": 6,
       "level": 30,
-      "ai": 5,
+      "ai": "follow",
       "hpMultiplier": 1.5,
       "target": "songjiang",
       "facing": 2,
@@ -53,7 +53,7 @@
       "x": 17,
       "y": 6,
       "level": 30,
-      "ai": 5,
+      "ai": "follow",
       "hpMultiplier": 1.5,
       "target": "songjiang",
       "facing": 2,
@@ -66,7 +66,7 @@
       "x": 0,
       "y": 0,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "offstage": true
     },
     {
@@ -76,7 +76,7 @@
       "x": 0,
       "y": 0,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "offstage": true
     },
     {
@@ -86,7 +86,7 @@
       "x": 12,
       "y": 10,
       "level": 30,
-      "ai": 13,
+      "ai": "patrol",
       "patrol": [
         [
           12,
@@ -109,7 +109,7 @@
       "x": 6,
       "y": 14,
       "level": 30,
-      "ai": 13,
+      "ai": "patrol",
       "patrol": [
         [
           6,
@@ -132,7 +132,7 @@
       "x": 14,
       "y": 14,
       "level": 30,
-      "ai": 13,
+      "ai": "patrol",
       "patrol": [
         [
           14,
@@ -155,7 +155,7 @@
       "x": 12,
       "y": 18,
       "level": 30,
-      "ai": 13,
+      "ai": "patrol",
       "patrol": [
         [
           12,
@@ -178,7 +178,7 @@
       "x": 2,
       "y": 20,
       "level": 30,
-      "ai": 13,
+      "ai": "patrol",
       "patrol": [
         [
           2,
@@ -201,7 +201,7 @@
       "x": 16,
       "y": 24,
       "level": 30,
-      "ai": 13,
+      "ai": "patrol",
       "patrol": [
         [
           16,
@@ -224,7 +224,7 @@
       "x": 6,
       "y": 25,
       "level": 30,
-      "ai": 13,
+      "ai": "patrol",
       "patrol": [
         [
           6,
@@ -247,7 +247,7 @@
       "x": 26,
       "y": 18,
       "level": 30,
-      "ai": 13,
+      "ai": "patrol",
       "patrol": [
         [
           26,
@@ -270,7 +270,7 @@
       "x": 5,
       "y": 28,
       "level": 30,
-      "ai": 13,
+      "ai": "patrol",
       "patrol": [
         [
           5,
@@ -293,7 +293,7 @@
       "x": 9,
       "y": 21,
       "level": 30,
-      "ai": 13,
+      "ai": "patrol",
       "patrol": [
         [
           9,
@@ -316,7 +316,7 @@
       "x": 22,
       "y": 12,
       "level": 30,
-      "ai": 13,
+      "ai": "patrol",
       "patrol": [
         [
           22,
@@ -339,7 +339,7 @@
       "x": 12,
       "y": 8,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "watch": 2,
       "facing": 0,
       "name": "打盹的庄客",
@@ -353,7 +353,7 @@
       "x": 22,
       "y": 8,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "watch": 2,
       "facing": 1,
       "name": "打盹的庄客",
@@ -367,7 +367,7 @@
       "x": 8,
       "y": 16,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "watch": 2,
       "facing": 2,
       "name": "打盹的庄客",
@@ -381,7 +381,7 @@
       "x": 18,
       "y": 22,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "watch": 2,
       "facing": 3,
       "name": "打盹的庄客",

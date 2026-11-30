@@ -29,7 +29,7 @@
       "y": 5,
       "level": 28,
       "levelOffset": 0,
-      "ai": 12,
+      "ai": "guardRoom",
       "facing": 2,
       "guardArea": [
         13,
@@ -46,7 +46,7 @@
       "y": 5,
       "level": 28,
       "levelOffset": 0,
-      "ai": 12,
+      "ai": "guardRoom",
       "facing": 2,
       "guardArea": [
         13,
@@ -63,7 +63,7 @@
       "y": 7,
       "level": 28,
       "levelOffset": 0,
-      "ai": 12,
+      "ai": "guardRoom",
       "facing": 2,
       "guardArea": [
         13,
@@ -79,7 +79,7 @@
       "x": 14,
       "y": 12,
       "level": 1,
-      "ai": 8,
+      "ai": "still",
       "hidden": true,
       "name": "后槽"
     },

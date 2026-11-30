@@ -80,7 +80,7 @@
    "hidden": true,
    "side": "ally",
    "level": 30,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "gong2",
@@ -92,7 +92,7 @@
    "hidden": true,
    "side": "ally",
    "level": 30,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "pangong",
@@ -104,7 +104,7 @@
    "hidden": true,
    "side": "ally",
    "level": 30,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "qiaoyun",
@@ -116,7 +116,7 @@
    "hidden": true,
    "side": "ally",
    "level": 30,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "yinger",
@@ -128,7 +128,7 @@
    "hidden": true,
    "side": "ally",
    "level": 30,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "peiruhai",
@@ -140,7 +140,7 @@
    "hidden": true,
    "side": "ally",
    "level": 30,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "toutuo",
@@ -152,7 +152,7 @@
    "hidden": true,
    "side": "ally",
    "level": 30,
-   "ai": 8
+   "ai": "still"
   }
  ],
  "script": [

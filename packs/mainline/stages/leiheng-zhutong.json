@@ -30,7 +30,7 @@
    "y": 16,
    "level": 30,
    "facing": 1,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "zhugui",
@@ -40,7 +40,7 @@
    "y": 18,
    "level": 30,
    "facing": 1,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "wuyong",
@@ -50,7 +50,7 @@
    "y": 10,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "name": "吴用",
    "hidden": true
   },
@@ -62,7 +62,7 @@
    "y": 11,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "hidden": true
   }
  ],

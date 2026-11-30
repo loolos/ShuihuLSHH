@@ -55,7 +55,7 @@
       "y": 13,
       "level": 29,
       "facing": 1,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "hero",
@@ -65,7 +65,7 @@
       "y": 14,
       "level": 29,
       "facing": 1,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "w1-1",

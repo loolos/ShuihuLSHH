@@ -333,7 +333,7 @@
       "facing": 2,
       "level": 29,
       "name": "江州都头",
-      "ai": 2,
+      "ai": "intercept",
       "levelOffset": 1
     },
     {
@@ -345,7 +345,7 @@
       "facing": 2,
       "level": 29,
       "name": "江州官吏",
-      "ai": 2,
+      "ai": "intercept",
       "levelOffset": 1
     },
     {
@@ -356,7 +356,7 @@
       "y": 20,
       "facing": 2,
       "level": 29,
-      "ai": 2,
+      "ai": "intercept",
       "levelOffset": 1
     },
     {
@@ -368,7 +368,7 @@
       "facing": 2,
       "level": 29,
       "name": "江州都头",
-      "ai": 2,
+      "ai": "intercept",
       "levelOffset": 1
     },
     {
@@ -380,7 +380,7 @@
       "facing": 2,
       "level": 29,
       "name": "江州官吏",
-      "ai": 2,
+      "ai": "intercept",
       "levelOffset": 1
     },
     {
@@ -391,7 +391,7 @@
       "y": 20,
       "facing": 2,
       "level": 29,
-      "ai": 2,
+      "ai": "intercept",
       "levelOffset": 1
     },
     {
@@ -403,7 +403,7 @@
       "facing": 2,
       "level": 29,
       "name": "官兵",
-      "ai": 2,
+      "ai": "intercept",
       "levelOffset": 1
     },
     {
@@ -415,7 +415,7 @@
       "facing": 2,
       "level": 29,
       "name": "官兵",
-      "ai": 2,
+      "ai": "intercept",
       "levelOffset": 1
     },
     {
@@ -427,7 +427,7 @@
       "facing": 2,
       "level": 30,
       "name": "骑兵",
-      "ai": 2,
+      "ai": "intercept",
       "levelOffset": 2
     },
     {
@@ -439,7 +439,7 @@
       "facing": 2,
       "level": 30,
       "name": "骑兵",
-      "ai": 2,
+      "ai": "intercept",
       "levelOffset": 2
     },
     {
@@ -451,7 +451,7 @@
       "facing": 2,
       "level": 29,
       "name": "官兵",
-      "ai": 2,
+      "ai": "intercept",
       "levelOffset": 1
     },
     {
@@ -463,7 +463,7 @@
       "facing": 2,
       "level": 29,
       "name": "官兵",
-      "ai": 2,
+      "ai": "intercept",
       "levelOffset": 1
     },
     {
@@ -475,7 +475,7 @@
       "facing": 2,
       "level": 30,
       "name": "骑兵",
-      "ai": 2,
+      "ai": "intercept",
       "levelOffset": 2
     },
     {
@@ -487,7 +487,7 @@
       "facing": 2,
       "level": 29,
       "name": "官兵",
-      "ai": 2,
+      "ai": "intercept",
       "levelOffset": 1
     },
     {
@@ -498,7 +498,7 @@
       "y": 20,
       "facing": 2,
       "level": 29,
-      "ai": 2,
+      "ai": "intercept",
       "levelOffset": 1
     },
     {
@@ -510,7 +510,7 @@
       "facing": 2,
       "level": 29,
       "name": "官兵",
-      "ai": 2,
+      "ai": "intercept",
       "levelOffset": 1
     },
     {
@@ -522,7 +522,7 @@
       "facing": 2,
       "level": 29,
       "name": "官兵",
-      "ai": 2,
+      "ai": "intercept",
       "levelOffset": 1
     },
     {
@@ -533,7 +533,7 @@
       "y": 20,
       "facing": 2,
       "level": 29,
-      "ai": 2,
+      "ai": "intercept",
       "levelOffset": 1
     },
     {
@@ -544,7 +544,7 @@
       "y": 17,
       "facing": 2,
       "level": 34,
-      "ai": 8,
+      "ai": "still",
       "name": "江州兵马都监",
       "hpMultiplier": 4,
       "levelOffset": 2
@@ -558,7 +558,7 @@
       "facing": 2,
       "level": 29,
       "name": "官兵",
-      "ai": 2,
+      "ai": "intercept",
       "levelOffset": 1
     },
     {
@@ -570,7 +570,7 @@
       "facing": 2,
       "level": 29,
       "name": "都监近卫都头",
-      "ai": 2,
+      "ai": "intercept",
       "levelOffset": 1
     },
     {
@@ -581,7 +581,7 @@
       "y": 18,
       "facing": 2,
       "level": 29,
-      "ai": 2,
+      "ai": "intercept",
       "name": "都监随军官吏",
       "levelOffset": 1
     },
@@ -593,7 +593,7 @@
       "y": 19,
       "facing": 2,
       "level": 29,
-      "ai": 2,
+      "ai": "intercept",
       "levelOffset": 1
     },
     {
@@ -605,7 +605,7 @@
       "facing": 2,
       "level": 29,
       "name": "官兵",
-      "ai": 2,
+      "ai": "intercept",
       "levelOffset": 1
     },
     {
@@ -618,7 +618,7 @@
       "level": 29,
       "hidden": true,
       "name": "骑兵",
-      "ai": 0,
+      "ai": "default",
       "levelOffset": 1,
       "tags": [
         "r2_"
@@ -633,7 +633,7 @@
       "facing": 1,
       "level": 27,
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "levelOffset": -1,
       "tags": [
         "r2_"
@@ -649,7 +649,7 @@
       "level": 28,
       "hidden": true,
       "name": "官兵",
-      "ai": 0,
+      "ai": "default",
       "levelOffset": 0,
       "tags": [
         "r2_"
@@ -665,7 +665,7 @@
       "level": 29,
       "hidden": true,
       "name": "骑兵",
-      "ai": 0,
+      "ai": "default",
       "levelOffset": 1,
       "tags": [
         "r3_"
@@ -681,7 +681,7 @@
       "level": 28,
       "hidden": true,
       "name": "官兵",
-      "ai": 0,
+      "ai": "default",
       "levelOffset": 0,
       "tags": [
         "r3_"
@@ -696,7 +696,7 @@
       "facing": 2,
       "level": 27,
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "levelOffset": -1,
       "tags": [
         "r3_"
@@ -712,7 +712,7 @@
       "level": 28,
       "hidden": true,
       "name": "官兵",
-      "ai": 0,
+      "ai": "default",
       "levelOffset": 0,
       "tags": [
         "r4_"
@@ -728,7 +728,7 @@
       "level": 29,
       "hidden": true,
       "name": "骑兵",
-      "ai": 0,
+      "ai": "default",
       "levelOffset": 1,
       "tags": [
         "r4_"
@@ -744,7 +744,7 @@
       "level": 28,
       "hidden": true,
       "name": "官兵",
-      "ai": 0,
+      "ai": "default",
       "levelOffset": 0,
       "tags": [
         "r4_"
@@ -759,7 +759,7 @@
       "facing": 2,
       "level": 27,
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "levelOffset": -1,
       "tags": [
         "r5_"
@@ -775,7 +775,7 @@
       "level": 29,
       "hidden": true,
       "name": "骑兵",
-      "ai": 0,
+      "ai": "default",
       "levelOffset": 1,
       "tags": [
         "r5_"
@@ -791,7 +791,7 @@
       "level": 28,
       "hidden": true,
       "name": "官兵",
-      "ai": 0,
+      "ai": "default",
       "levelOffset": 0,
       "tags": [
         "r5_"
@@ -807,7 +807,7 @@
       "level": 29,
       "hidden": true,
       "name": "骑兵",
-      "ai": 0,
+      "ai": "default",
       "levelOffset": 1,
       "tags": [
         "r6_"
@@ -822,7 +822,7 @@
       "facing": 1,
       "level": 27,
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "levelOffset": -1,
       "tags": [
         "r6_"
@@ -838,7 +838,7 @@
       "level": 28,
       "hidden": true,
       "name": "官兵",
-      "ai": 0,
+      "ai": "default",
       "levelOffset": 0,
       "tags": [
         "r6_"
@@ -854,7 +854,7 @@
       "level": 29,
       "hidden": true,
       "name": "骑兵",
-      "ai": 0,
+      "ai": "default",
       "levelOffset": 1,
       "tags": [
         "r7_"
@@ -870,7 +870,7 @@
       "level": 28,
       "hidden": true,
       "name": "官兵",
-      "ai": 0,
+      "ai": "default",
       "levelOffset": 0,
       "tags": [
         "r7_"
@@ -885,7 +885,7 @@
       "facing": 2,
       "level": 27,
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "levelOffset": -1,
       "tags": [
         "r7_"
@@ -901,7 +901,7 @@
       "level": 28,
       "hidden": true,
       "name": "官兵",
-      "ai": 0,
+      "ai": "default",
       "levelOffset": 0,
       "tags": [
         "r8_"
@@ -917,7 +917,7 @@
       "level": 29,
       "hidden": true,
       "name": "骑兵",
-      "ai": 0,
+      "ai": "default",
       "levelOffset": 1,
       "tags": [
         "r8_"
@@ -933,7 +933,7 @@
       "level": 28,
       "hidden": true,
       "name": "官兵",
-      "ai": 0,
+      "ai": "default",
       "levelOffset": 0,
       "tags": [
         "r8_"
@@ -948,7 +948,7 @@
       "facing": 2,
       "level": 27,
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "levelOffset": -1,
       "tags": [
         "r9_"
@@ -964,7 +964,7 @@
       "level": 29,
       "hidden": true,
       "name": "骑兵",
-      "ai": 0,
+      "ai": "default",
       "levelOffset": 1,
       "tags": [
         "r9_"
@@ -980,7 +980,7 @@
       "level": 28,
       "hidden": true,
       "name": "官兵",
-      "ai": 0,
+      "ai": "default",
       "levelOffset": 0,
       "tags": [
         "r9_"
@@ -996,7 +996,7 @@
       "level": 29,
       "hidden": true,
       "name": "骑兵",
-      "ai": 0,
+      "ai": "default",
       "levelOffset": 1,
       "tags": [
         "r10_"
@@ -1011,7 +1011,7 @@
       "facing": 1,
       "level": 27,
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "levelOffset": -1,
       "tags": [
         "r10_"
@@ -1027,7 +1027,7 @@
       "level": 28,
       "hidden": true,
       "name": "官兵",
-      "ai": 0,
+      "ai": "default",
       "levelOffset": 0,
       "tags": [
         "r10_"
@@ -1043,7 +1043,7 @@
       "level": 29,
       "hidden": true,
       "name": "骑兵",
-      "ai": 0,
+      "ai": "default",
       "levelOffset": 1,
       "tags": [
         "r11_"
@@ -1059,7 +1059,7 @@
       "level": 28,
       "hidden": true,
       "name": "官兵",
-      "ai": 0,
+      "ai": "default",
       "levelOffset": 0,
       "tags": [
         "r11_"
@@ -1074,7 +1074,7 @@
       "facing": 2,
       "level": 27,
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "levelOffset": -1,
       "tags": [
         "r11_"
@@ -1090,7 +1090,7 @@
       "level": 28,
       "hidden": true,
       "name": "官兵",
-      "ai": 0,
+      "ai": "default",
       "levelOffset": 0,
       "tags": [
         "r12_"
@@ -1106,7 +1106,7 @@
       "level": 29,
       "hidden": true,
       "name": "骑兵",
-      "ai": 0,
+      "ai": "default",
       "levelOffset": 1,
       "tags": [
         "r12_"
@@ -1122,7 +1122,7 @@
       "level": 28,
       "hidden": true,
       "name": "官兵",
-      "ai": 0,
+      "ai": "default",
       "levelOffset": 0,
       "tags": [
         "r12_"
@@ -1136,7 +1136,7 @@
       "y": 21,
       "facing": 2,
       "level": 30,
-      "ai": 2,
+      "ai": "intercept",
       "name": "骑兵",
       "levelOffset": 2
     },
@@ -1148,7 +1148,7 @@
       "y": 22,
       "facing": 2,
       "level": 30,
-      "ai": 2,
+      "ai": "intercept",
       "name": "骑兵",
       "levelOffset": 2
     },
@@ -1160,7 +1160,7 @@
       "y": 22,
       "facing": 2,
       "level": 30,
-      "ai": 2,
+      "ai": "intercept",
       "name": "骑兵",
       "levelOffset": 2
     },
@@ -1172,7 +1172,7 @@
       "y": 23,
       "facing": 2,
       "level": 30,
-      "ai": 2,
+      "ai": "intercept",
       "name": "骑兵",
       "levelOffset": 2
     },
@@ -1184,7 +1184,7 @@
       "y": 20,
       "facing": 2,
       "level": 29,
-      "ai": 2,
+      "ai": "intercept",
       "levelOffset": 1
     },
     {
@@ -1195,7 +1195,7 @@
       "y": 20,
       "facing": 2,
       "level": 29,
-      "ai": 2,
+      "ai": "intercept",
       "levelOffset": 1
     },
     {
@@ -1206,7 +1206,7 @@
       "y": 21,
       "facing": 2,
       "level": 29,
-      "ai": 2,
+      "ai": "intercept",
       "levelOffset": 1
     },
     {
@@ -1217,7 +1217,7 @@
       "y": 21,
       "facing": 2,
       "level": 29,
-      "ai": 2,
+      "ai": "intercept",
       "levelOffset": 1
     },
     {
@@ -1228,7 +1228,7 @@
       "y": 24,
       "level": 28,
       "name": "江州官兵",
-      "ai": 2,
+      "ai": "intercept",
       "facing": 2,
       "levelOffset": 0
     },
@@ -1240,7 +1240,7 @@
       "y": 24,
       "level": 28,
       "name": "江州官兵",
-      "ai": 2,
+      "ai": "intercept",
       "facing": 2,
       "levelOffset": 0
     },
@@ -1252,7 +1252,7 @@
       "y": 23,
       "level": 28,
       "name": "江州马军",
-      "ai": 2,
+      "ai": "intercept",
       "facing": 2,
       "levelOffset": 0
     },
@@ -1264,7 +1264,7 @@
       "y": 21,
       "level": 28,
       "name": "江州弓手",
-      "ai": 2,
+      "ai": "intercept",
       "facing": 2,
       "levelOffset": 0
     },
@@ -1276,7 +1276,7 @@
       "y": 24,
       "level": 28,
       "name": "江州官兵",
-      "ai": 2,
+      "ai": "intercept",
       "facing": 2,
       "levelOffset": 0
     },
@@ -1288,7 +1288,7 @@
       "y": 24,
       "level": 28,
       "name": "江州马军",
-      "ai": 2,
+      "ai": "intercept",
       "facing": 2,
       "levelOffset": 0
     },
@@ -1300,7 +1300,7 @@
       "y": 24,
       "level": 28,
       "name": "江州官兵",
-      "ai": 2,
+      "ai": "intercept",
       "facing": 2,
       "levelOffset": 0
     },
@@ -1312,7 +1312,7 @@
       "y": 24,
       "level": 28,
       "name": "江州官兵",
-      "ai": 2,
+      "ai": "intercept",
       "facing": 2,
       "levelOffset": 0
     },
@@ -1324,7 +1324,7 @@
       "y": 24,
       "level": 28,
       "name": "江州马军",
-      "ai": 2,
+      "ai": "intercept",
       "facing": 2,
       "levelOffset": 0
     },
@@ -1336,7 +1336,7 @@
       "y": 21,
       "level": 28,
       "name": "江州弓手",
-      "ai": 2,
+      "ai": "intercept",
       "facing": 2,
       "levelOffset": 0
     },
@@ -1348,7 +1348,7 @@
       "y": 24,
       "level": 28,
       "name": "江州官兵",
-      "ai": 2,
+      "ai": "intercept",
       "facing": 2,
       "levelOffset": 0
     },
@@ -1360,7 +1360,7 @@
       "y": 25,
       "level": 28,
       "name": "江州马军",
-      "ai": 2,
+      "ai": "intercept",
       "facing": 2,
       "levelOffset": 0
     },
@@ -1372,7 +1372,7 @@
       "y": 25,
       "level": 29,
       "name": "江州官兵",
-      "ai": 2,
+      "ai": "intercept",
       "facing": 2,
       "levelOffset": 1
     },
@@ -1384,7 +1384,7 @@
       "y": 25,
       "level": 29,
       "name": "江州官兵",
-      "ai": 2,
+      "ai": "intercept",
       "facing": 2,
       "levelOffset": 1
     },
@@ -1396,7 +1396,7 @@
       "y": 25,
       "level": 29,
       "name": "江州马军",
-      "ai": 2,
+      "ai": "intercept",
       "facing": 2,
       "levelOffset": 1
     },
@@ -1408,7 +1408,7 @@
       "y": 21,
       "level": 29,
       "name": "江州弓手",
-      "ai": 2,
+      "ai": "intercept",
       "facing": 2,
       "levelOffset": 1
     },
@@ -1420,7 +1420,7 @@
       "y": 25,
       "level": 29,
       "name": "江州官兵",
-      "ai": 2,
+      "ai": "intercept",
       "facing": 2,
       "levelOffset": 1
     },
@@ -1432,7 +1432,7 @@
       "y": 19,
       "level": 29,
       "name": "江州马军",
-      "ai": 2,
+      "ai": "intercept",
       "facing": 2,
       "levelOffset": 1
     },
@@ -1445,7 +1445,7 @@
       "level": 28,
       "name": "江州都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -1461,7 +1461,7 @@
       "level": 28,
       "name": "江州弓手",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -1477,7 +1477,7 @@
       "level": 28,
       "name": "江州都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -1493,7 +1493,7 @@
       "level": 28,
       "name": "江州弓手",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -1509,7 +1509,7 @@
       "level": 28,
       "name": "江州都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -1525,7 +1525,7 @@
       "level": 28,
       "name": "江州弓弩都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -1541,7 +1541,7 @@
       "level": 28,
       "name": "江州都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -1557,7 +1557,7 @@
       "level": 28,
       "name": "江州弓手",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -1573,7 +1573,7 @@
       "level": 28,
       "name": "江州都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -1589,7 +1589,7 @@
       "level": 28,
       "name": "江州弓手",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -1605,7 +1605,7 @@
       "level": 28,
       "name": "江州都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -1621,7 +1621,7 @@
       "level": 28,
       "name": "江州弓手",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -1637,7 +1637,7 @@
       "level": 28,
       "name": "江州都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -1653,7 +1653,7 @@
       "level": 28,
       "name": "江州弓弩都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -1669,7 +1669,7 @@
       "level": 28,
       "name": "江州都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -1685,7 +1685,7 @@
       "level": 28,
       "name": "江州弓手",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -1701,7 +1701,7 @@
       "level": 28,
       "name": "江州都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -1717,7 +1717,7 @@
       "level": 28,
       "name": "江州弓手",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -1733,7 +1733,7 @@
       "level": 28,
       "name": "江州都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -1749,7 +1749,7 @@
       "level": 28,
       "name": "江州弓手",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -1765,7 +1765,7 @@
       "level": 28,
       "name": "江州都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -1781,7 +1781,7 @@
       "level": 28,
       "name": "江州弓弩都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -1797,7 +1797,7 @@
       "level": 28,
       "name": "江州马军",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -1813,7 +1813,7 @@
       "level": 29,
       "name": "江州弓手",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 1,
       "tags": [
@@ -1829,7 +1829,7 @@
       "level": 28,
       "name": "江州官兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -1845,7 +1845,7 @@
       "level": 28,
       "name": "江州都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -1861,7 +1861,7 @@
       "level": 28,
       "name": "江州官兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -1877,7 +1877,7 @@
       "level": 28,
       "name": "江州马军",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -1893,7 +1893,7 @@
       "level": 29,
       "name": "江州弓手",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 1,
       "tags": [
@@ -1909,7 +1909,7 @@
       "level": 28,
       "name": "江州官兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -1925,7 +1925,7 @@
       "level": 28,
       "name": "江州都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -1941,7 +1941,7 @@
       "level": 28,
       "name": "江州官兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -1957,7 +1957,7 @@
       "level": 28,
       "name": "江州马军",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -1973,7 +1973,7 @@
       "level": 29,
       "name": "江州弓手",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 1,
       "tags": [
@@ -1989,7 +1989,7 @@
       "level": 28,
       "name": "江州官兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -2005,7 +2005,7 @@
       "level": 28,
       "name": "江州都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -2021,7 +2021,7 @@
       "level": 28,
       "name": "江州官兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -2037,7 +2037,7 @@
       "level": 28,
       "name": "江州马军",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -2053,7 +2053,7 @@
       "level": 29,
       "name": "江州弓弩都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 1,
       "tags": [
@@ -2069,7 +2069,7 @@
       "level": 28,
       "name": "江州官兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -2085,7 +2085,7 @@
       "level": 28,
       "name": "江州都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -2101,7 +2101,7 @@
       "level": 28,
       "name": "江州官兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -2117,7 +2117,7 @@
       "level": 28,
       "name": "江州马军",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -2133,7 +2133,7 @@
       "level": 29,
       "name": "江州弓手",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 1,
       "tags": [
@@ -2149,7 +2149,7 @@
       "level": 28,
       "name": "江州官兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -2165,7 +2165,7 @@
       "level": 28,
       "name": "江州都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -2181,7 +2181,7 @@
       "level": 28,
       "name": "江州官兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -2197,7 +2197,7 @@
       "level": 28,
       "name": "江州马军",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -2213,7 +2213,7 @@
       "level": 29,
       "name": "江州弓手",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 1,
       "tags": [
@@ -2229,7 +2229,7 @@
       "level": 28,
       "name": "江州官兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -2245,7 +2245,7 @@
       "level": 28,
       "name": "江州都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -2261,7 +2261,7 @@
       "level": 28,
       "name": "江州官兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -2277,7 +2277,7 @@
       "level": 28,
       "name": "江州马军",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -2293,7 +2293,7 @@
       "level": 29,
       "name": "江州弓手",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 1,
       "tags": [
@@ -2309,7 +2309,7 @@
       "level": 28,
       "name": "江州官兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -2325,7 +2325,7 @@
       "level": 28,
       "name": "江州都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -2341,7 +2341,7 @@
       "level": 28,
       "name": "江州官兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -2357,7 +2357,7 @@
       "level": 28,
       "name": "江州马军",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -2373,7 +2373,7 @@
       "level": 29,
       "name": "江州弓弩都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 1,
       "tags": [
@@ -2389,7 +2389,7 @@
       "level": 28,
       "name": "江州官兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -2405,7 +2405,7 @@
       "level": 28,
       "name": "江州都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -2421,7 +2421,7 @@
       "level": 28,
       "name": "江州官兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -2437,7 +2437,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2450,7 +2450,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2463,7 +2463,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2476,7 +2476,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2489,7 +2489,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2502,7 +2502,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2515,7 +2515,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2528,7 +2528,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2541,7 +2541,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2554,7 +2554,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2567,7 +2567,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2580,7 +2580,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2593,7 +2593,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2606,7 +2606,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2619,7 +2619,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2632,7 +2632,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2645,7 +2645,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2658,7 +2658,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2671,7 +2671,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2684,7 +2684,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2697,7 +2697,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2710,7 +2710,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2723,7 +2723,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2736,7 +2736,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2749,7 +2749,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2762,7 +2762,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2775,7 +2775,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2788,7 +2788,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2801,7 +2801,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2814,7 +2814,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2827,7 +2827,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2840,7 +2840,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2853,7 +2853,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2866,7 +2866,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2879,7 +2879,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2892,7 +2892,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2905,7 +2905,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2918,7 +2918,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2931,7 +2931,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2944,7 +2944,7 @@
       "level": 30,
       "name": "都监亲随马军",
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "facing": 2,
       "levelOffset": 2
     },
@@ -2957,7 +2957,7 @@
       "level": 28,
       "name": "江州官吏",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -2973,7 +2973,7 @@
       "level": 28,
       "name": "江州官吏",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -2989,7 +2989,7 @@
       "level": 28,
       "name": "江州官吏",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -3005,7 +3005,7 @@
       "level": 28,
       "name": "江州官吏",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -3021,7 +3021,7 @@
       "level": 28,
       "name": "江州官吏",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -3037,7 +3037,7 @@
       "level": 28,
       "name": "江州官吏",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -3053,7 +3053,7 @@
       "level": 28,
       "name": "江州官吏",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -3069,7 +3069,7 @@
       "level": 28,
       "name": "江州官吏",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -3085,7 +3085,7 @@
       "level": 28,
       "name": "江州官吏",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -3101,7 +3101,7 @@
       "level": 28,
       "name": "江州官吏",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -3117,7 +3117,7 @@
       "level": 28,
       "name": "江州官吏",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -3133,7 +3133,7 @@
       "level": 28,
       "name": "江州官吏",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -3149,7 +3149,7 @@
       "level": 28,
       "name": "江州官吏",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -3165,7 +3165,7 @@
       "level": 28,
       "name": "江州官吏",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -3181,7 +3181,7 @@
       "level": 28,
       "name": "江州官吏",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -3197,7 +3197,7 @@
       "level": 28,
       "name": "江州官吏",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -3213,7 +3213,7 @@
       "level": 28,
       "name": "江州官吏",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -3229,7 +3229,7 @@
       "level": 28,
       "name": "江州官吏",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -3245,7 +3245,7 @@
       "level": 28,
       "name": "江州官吏",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -3261,7 +3261,7 @@
       "level": 28,
       "name": "增援马军",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -3277,7 +3277,7 @@
       "level": 28,
       "name": "增援马军",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -3293,7 +3293,7 @@
       "level": 28,
       "name": "增援都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -3309,7 +3309,7 @@
       "level": 28,
       "name": "增援官吏",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -3325,7 +3325,7 @@
       "level": 29,
       "name": "江州增援兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 1,
       "tags": [
@@ -3341,7 +3341,7 @@
       "level": 28,
       "name": "江州增援兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -3357,7 +3357,7 @@
       "level": 28,
       "name": "增援马军",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -3373,7 +3373,7 @@
       "level": 28,
       "name": "增援马军",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -3389,7 +3389,7 @@
       "level": 28,
       "name": "增援都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -3405,7 +3405,7 @@
       "level": 28,
       "name": "增援官吏",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -3421,7 +3421,7 @@
       "level": 29,
       "name": "江州弓弩都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 1,
       "tags": [
@@ -3437,7 +3437,7 @@
       "level": 28,
       "name": "江州增援兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 1,
       "levelOffset": 0,
       "tags": [
@@ -3453,7 +3453,7 @@
       "level": 28,
       "name": "增援马军",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -3469,7 +3469,7 @@
       "level": 28,
       "name": "增援马军",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -3485,7 +3485,7 @@
       "level": 28,
       "name": "增援都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -3501,7 +3501,7 @@
       "level": 28,
       "name": "增援官吏",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -3517,7 +3517,7 @@
       "level": 29,
       "name": "江州增援兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 1,
       "tags": [
@@ -3533,7 +3533,7 @@
       "level": 28,
       "name": "江州增援兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 2,
       "levelOffset": 0,
       "tags": [
@@ -3549,7 +3549,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -3565,7 +3565,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -3581,7 +3581,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随马军统制",
       "levelOffset": 2,
       "tags": [
@@ -3597,7 +3597,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -3613,7 +3613,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -3629,7 +3629,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随步军统领",
       "levelOffset": 2,
       "tags": [
@@ -3645,7 +3645,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -3661,7 +3661,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -3677,7 +3677,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随马军统制",
       "levelOffset": 2,
       "tags": [
@@ -3693,7 +3693,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -3709,7 +3709,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -3725,7 +3725,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随步军统领",
       "levelOffset": 2,
       "tags": [
@@ -3741,7 +3741,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -3757,7 +3757,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -3773,7 +3773,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随马军统制",
       "levelOffset": 2,
       "tags": [
@@ -3789,7 +3789,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -3805,7 +3805,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -3821,7 +3821,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随步军统领",
       "levelOffset": 2,
       "tags": [
@@ -3837,7 +3837,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -3853,7 +3853,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -3869,7 +3869,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随马军统制",
       "levelOffset": 2,
       "tags": [
@@ -3885,7 +3885,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -3901,7 +3901,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -3917,7 +3917,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随步军统领",
       "levelOffset": 2,
       "tags": [
@@ -3933,7 +3933,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -3949,7 +3949,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -3965,7 +3965,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随马军统制",
       "levelOffset": 2,
       "tags": [
@@ -3981,7 +3981,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -3997,7 +3997,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -4013,7 +4013,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随步军统领",
       "levelOffset": 2,
       "tags": [
@@ -4029,7 +4029,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -4045,7 +4045,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -4061,7 +4061,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随马军统制",
       "levelOffset": 2,
       "tags": [
@@ -4077,7 +4077,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -4093,7 +4093,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -4109,7 +4109,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随步军统领",
       "levelOffset": 2,
       "tags": [
@@ -4125,7 +4125,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -4141,7 +4141,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -4157,7 +4157,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随马军统制",
       "levelOffset": 2,
       "tags": [
@@ -4173,7 +4173,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -4189,7 +4189,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -4205,7 +4205,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随步军统领",
       "levelOffset": 2,
       "tags": [
@@ -4221,7 +4221,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -4237,7 +4237,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -4253,7 +4253,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随马军统制",
       "levelOffset": 2,
       "tags": [
@@ -4269,7 +4269,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -4285,7 +4285,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -4301,7 +4301,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随步军统领",
       "levelOffset": 2,
       "tags": [
@@ -4317,7 +4317,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -4333,7 +4333,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -4349,7 +4349,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随马军统制",
       "levelOffset": 2,
       "tags": [
@@ -4365,7 +4365,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -4381,7 +4381,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -4397,7 +4397,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随步军统领",
       "levelOffset": 2,
       "tags": [
@@ -4413,7 +4413,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -4429,7 +4429,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -4445,7 +4445,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随马军统制",
       "levelOffset": 2,
       "tags": [
@@ -4461,7 +4461,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -4477,7 +4477,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随官吏",
       "levelOffset": 2,
       "tags": [
@@ -4493,7 +4493,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随步军统领",
       "levelOffset": 2,
       "tags": [
@@ -4629,7 +4629,7 @@
       "level": 28,
       "name": "增援马军",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 0,
       "levelOffset": 0,
       "tags": [
@@ -4645,7 +4645,7 @@
       "level": 28,
       "name": "增援马军",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 0,
       "levelOffset": 0,
       "tags": [
@@ -4661,7 +4661,7 @@
       "level": 28,
       "name": "增援都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 0,
       "levelOffset": 0,
       "tags": [
@@ -4677,7 +4677,7 @@
       "level": 28,
       "name": "增援官吏",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 0,
       "levelOffset": 0,
       "tags": [
@@ -4693,7 +4693,7 @@
       "level": 29,
       "name": "江州增援兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 0,
       "levelOffset": 1,
       "tags": [
@@ -4709,7 +4709,7 @@
       "level": 28,
       "name": "江州增援兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 0,
       "levelOffset": 0,
       "tags": [
@@ -4725,7 +4725,7 @@
       "level": 28,
       "name": "增援马军",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 0,
       "levelOffset": 0,
       "tags": [
@@ -4741,7 +4741,7 @@
       "level": 28,
       "name": "增援马军",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 0,
       "levelOffset": 0,
       "tags": [
@@ -4757,7 +4757,7 @@
       "level": 28,
       "name": "增援都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 0,
       "levelOffset": 0,
       "tags": [
@@ -4773,7 +4773,7 @@
       "level": 28,
       "name": "增援官吏",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 0,
       "levelOffset": 0,
       "tags": [
@@ -4789,7 +4789,7 @@
       "level": 29,
       "name": "江州增援兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 0,
       "levelOffset": 1,
       "tags": [
@@ -4805,7 +4805,7 @@
       "level": 28,
       "name": "江州增援兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 0,
       "levelOffset": 0,
       "tags": [
@@ -4821,7 +4821,7 @@
       "level": 28,
       "name": "增援马军",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 0,
       "levelOffset": 0,
       "tags": [
@@ -4837,7 +4837,7 @@
       "level": 28,
       "name": "增援马军",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 0,
       "levelOffset": 0,
       "tags": [
@@ -4853,7 +4853,7 @@
       "level": 28,
       "name": "增援都头",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 0,
       "levelOffset": 0,
       "tags": [
@@ -4869,7 +4869,7 @@
       "level": 28,
       "name": "增援官吏",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 0,
       "levelOffset": 0,
       "tags": [
@@ -4885,7 +4885,7 @@
       "level": 29,
       "name": "江州增援兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 0,
       "levelOffset": 1,
       "tags": [
@@ -4901,7 +4901,7 @@
       "level": 28,
       "name": "江州增援兵",
       "hidden": true,
-      "ai": 0,
+      "ai": "default",
       "facing": 0,
       "levelOffset": 0,
       "tags": [
@@ -4917,7 +4917,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随士兵",
       "levelOffset": 2,
       "tags": [
@@ -4933,7 +4933,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随士兵",
       "levelOffset": 2,
       "tags": [
@@ -4949,7 +4949,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随士兵",
       "levelOffset": 2,
       "tags": [
@@ -4965,7 +4965,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随士兵",
       "levelOffset": 2,
       "tags": [
@@ -4981,7 +4981,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随士兵",
       "levelOffset": 2,
       "tags": [
@@ -4997,7 +4997,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随士兵",
       "levelOffset": 2,
       "tags": [
@@ -5013,7 +5013,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随士兵",
       "levelOffset": 2,
       "tags": [
@@ -5029,7 +5029,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随士兵",
       "levelOffset": 2,
       "tags": [
@@ -5045,7 +5045,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随士兵",
       "levelOffset": 2,
       "tags": [
@@ -5061,7 +5061,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随士兵",
       "levelOffset": 2,
       "tags": [
@@ -5077,7 +5077,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随士兵",
       "levelOffset": 2,
       "tags": [
@@ -5093,7 +5093,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随士兵",
       "levelOffset": 2,
       "tags": [
@@ -5109,7 +5109,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随士兵",
       "levelOffset": 2,
       "tags": [
@@ -5125,7 +5125,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随士兵",
       "levelOffset": 2,
       "tags": [
@@ -5141,7 +5141,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随士兵",
       "levelOffset": 2,
       "tags": [
@@ -5157,7 +5157,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随士兵",
       "levelOffset": 2,
       "tags": [
@@ -5173,7 +5173,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随士兵",
       "levelOffset": 2,
       "tags": [
@@ -5189,7 +5189,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随士兵",
       "levelOffset": 2,
       "tags": [
@@ -5205,7 +5205,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随士兵",
       "levelOffset": 2,
       "tags": [
@@ -5221,7 +5221,7 @@
       "facing": 2,
       "level": 30,
       "hidden": true,
-      "ai": 18,
+      "ai": "ferryRaider",
       "name": "都监亲随士兵",
       "levelOffset": 2,
       "tags": [
@@ -5237,7 +5237,7 @@
       "y": 49,
       "facing": 3,
       "level": 28,
-      "ai": 17,
+      "ai": "ferry",
       "ferry": "庙前渡"
     },
     {
@@ -5249,7 +5249,7 @@
       "y": 50,
       "facing": 3,
       "level": 28,
-      "ai": 17,
+      "ai": "ferry",
       "ferry": "庙前渡"
     },
     {
@@ -5261,7 +5261,7 @@
       "y": 51,
       "facing": 3,
       "level": 28,
-      "ai": 17,
+      "ai": "ferry",
       "ferry": "庙前渡"
     },
     {
@@ -5273,7 +5273,7 @@
       "y": 48,
       "facing": 3,
       "level": 28,
-      "ai": 17,
+      "ai": "ferry",
       "ferry": "庙前渡"
     },
     {
@@ -5285,7 +5285,7 @@
       "y": 50,
       "facing": 3,
       "level": 28,
-      "ai": 17,
+      "ai": "ferry",
       "ferry": "庙前渡"
     },
     {
@@ -5297,7 +5297,7 @@
       "y": 49,
       "facing": 3,
       "level": 28,
-      "ai": 17,
+      "ai": "ferry",
       "ferry": "庙前渡"
     },
     {
@@ -5309,7 +5309,7 @@
       "y": 48,
       "facing": 3,
       "level": 28,
-      "ai": 17,
+      "ai": "ferry",
       "ferry": "庙前渡"
     },
     {
@@ -5321,7 +5321,7 @@
       "y": 52,
       "facing": 3,
       "level": 28,
-      "ai": 17,
+      "ai": "ferry",
       "ferry": "庙前渡"
     },
     {
@@ -5333,7 +5333,7 @@
       "y": 50,
       "facing": 3,
       "level": 28,
-      "ai": 17,
+      "ai": "ferry",
       "ferry": "庙前渡"
     },
     {
@@ -5345,7 +5345,7 @@
       "y": 24,
       "facing": 3,
       "level": 28,
-      "ai": 17,
+      "ai": "ferry",
       "ferry": "北塘渡"
     },
     {
@@ -5357,7 +5357,7 @@
       "y": 25,
       "facing": 3,
       "level": 28,
-      "ai": 17,
+      "ai": "ferry",
       "ferry": "北塘渡"
     },
     {
@@ -5369,7 +5369,7 @@
       "y": 26,
       "facing": 3,
       "level": 28,
-      "ai": 17,
+      "ai": "ferry",
       "ferry": "北塘渡"
     },
     {
@@ -5381,7 +5381,7 @@
       "y": 27,
       "facing": 3,
       "level": 28,
-      "ai": 17,
+      "ai": "ferry",
       "ferry": "北塘渡"
     },
     {
@@ -5393,7 +5393,7 @@
       "y": 25,
       "facing": 3,
       "level": 28,
-      "ai": 17,
+      "ai": "ferry",
       "ferry": "北塘渡"
     },
     {
@@ -5405,7 +5405,7 @@
       "y": 27,
       "facing": 3,
       "level": 28,
-      "ai": 17,
+      "ai": "ferry",
       "ferry": "北塘渡"
     },
     {
@@ -5417,7 +5417,7 @@
       "y": 24,
       "facing": 3,
       "level": 28,
-      "ai": 17,
+      "ai": "ferry",
       "ferry": "北塘渡"
     },
     {
@@ -5429,7 +5429,7 @@
       "y": 27,
       "facing": 3,
       "level": 28,
-      "ai": 17,
+      "ai": "ferry",
       "ferry": "北塘渡"
     },
     {
@@ -5441,7 +5441,7 @@
       "y": 25,
       "facing": 1,
       "level": 28,
-      "ai": 17,
+      "ai": "ferry",
       "ferry": "东湾渡"
     },
     {
@@ -5453,7 +5453,7 @@
       "y": 25,
       "facing": 1,
       "level": 28,
-      "ai": 17,
+      "ai": "ferry",
       "ferry": "东湾渡"
     },
     {
@@ -5465,7 +5465,7 @@
       "y": 25,
       "facing": 1,
       "level": 28,
-      "ai": 17,
+      "ai": "ferry",
       "ferry": "东湾渡"
     },
     {
@@ -5477,7 +5477,7 @@
       "y": 22,
       "facing": 1,
       "level": 28,
-      "ai": 17,
+      "ai": "ferry",
       "ferry": "东湾渡"
     },
     {
@@ -5489,7 +5489,7 @@
       "y": 23,
       "facing": 1,
       "level": 28,
-      "ai": 17,
+      "ai": "ferry",
       "ferry": "东湾渡"
     },
     {
@@ -5501,7 +5501,7 @@
       "y": 23,
       "facing": 1,
       "level": 28,
-      "ai": 17,
+      "ai": "ferry",
       "ferry": "东湾渡"
     },
     {
@@ -5513,7 +5513,7 @@
       "y": 24,
       "facing": 1,
       "level": 28,
-      "ai": 17,
+      "ai": "ferry",
       "ferry": "东湾渡"
     },
     {
@@ -5525,7 +5525,7 @@
       "y": 25,
       "facing": 1,
       "level": 28,
-      "ai": 17,
+      "ai": "ferry",
       "ferry": "东湾渡"
     },
     {
@@ -5537,7 +5537,7 @@
       "y": 24,
       "facing": 1,
       "level": 28,
-      "ai": 17,
+      "ai": "ferry",
       "ferry": "东湾渡"
     },
     {
@@ -5549,7 +5549,7 @@
       "y": 50,
       "facing": 2,
       "level": 26,
-      "ai": 17,
+      "ai": "ferry",
       "hidden": true,
       "levelOffset": -3
     },
@@ -5562,7 +5562,7 @@
       "y": 50,
       "facing": 2,
       "level": 26,
-      "ai": 17,
+      "ai": "ferry",
       "hidden": true,
       "levelOffset": -3
     },
@@ -5575,7 +5575,7 @@
       "y": 50,
       "facing": 2,
       "level": 26,
-      "ai": 17,
+      "ai": "ferry",
       "hidden": true,
       "levelOffset": -3
     },
@@ -5588,7 +5588,7 @@
       "y": 50,
       "facing": 2,
       "level": 26,
-      "ai": 17,
+      "ai": "ferry",
       "hidden": true,
       "levelOffset": -3
     },
@@ -5601,7 +5601,7 @@
       "y": 50,
       "facing": 2,
       "level": 26,
-      "ai": 17,
+      "ai": "ferry",
       "hidden": true,
       "levelOffset": -1
     },
@@ -5614,7 +5614,7 @@
       "y": 50,
       "facing": 2,
       "level": 26,
-      "ai": 17,
+      "ai": "ferry",
       "hidden": true,
       "levelOffset": -1
     },
@@ -5627,7 +5627,7 @@
       "y": 50,
       "facing": 2,
       "level": 26,
-      "ai": 17,
+      "ai": "ferry",
       "hidden": true,
       "levelOffset": -1
     },
@@ -5640,7 +5640,7 @@
       "y": 50,
       "facing": 2,
       "level": 26,
-      "ai": 17,
+      "ai": "ferry",
       "hidden": true,
       "levelOffset": -1
     },
@@ -5653,7 +5653,7 @@
       "y": 26,
       "facing": 2,
       "level": 26,
-      "ai": 17,
+      "ai": "ferry",
       "hidden": true,
       "levelOffset": -3
     },
@@ -5666,7 +5666,7 @@
       "y": 26,
       "facing": 2,
       "level": 26,
-      "ai": 17,
+      "ai": "ferry",
       "hidden": true,
       "levelOffset": -3
     },
@@ -5679,7 +5679,7 @@
       "y": 26,
       "facing": 2,
       "level": 26,
-      "ai": 17,
+      "ai": "ferry",
       "hidden": true,
       "levelOffset": -3
     },
@@ -5692,7 +5692,7 @@
       "y": 26,
       "facing": 2,
       "level": 26,
-      "ai": 17,
+      "ai": "ferry",
       "hidden": true,
       "levelOffset": -3
     },
@@ -5705,7 +5705,7 @@
       "y": 26,
       "facing": 2,
       "level": 26,
-      "ai": 17,
+      "ai": "ferry",
       "hidden": true,
       "levelOffset": -1
     },
@@ -5718,7 +5718,7 @@
       "y": 26,
       "facing": 2,
       "level": 26,
-      "ai": 17,
+      "ai": "ferry",
       "hidden": true,
       "levelOffset": -1
     },
@@ -5731,7 +5731,7 @@
       "y": 26,
       "facing": 2,
       "level": 26,
-      "ai": 17,
+      "ai": "ferry",
       "hidden": true,
       "levelOffset": -1
     },
@@ -5744,7 +5744,7 @@
       "y": 26,
       "facing": 2,
       "level": 26,
-      "ai": 17,
+      "ai": "ferry",
       "hidden": true,
       "levelOffset": -1
     },
@@ -5757,7 +5757,7 @@
       "y": 23,
       "facing": 2,
       "level": 26,
-      "ai": 17,
+      "ai": "ferry",
       "hidden": true,
       "levelOffset": -3
     },
@@ -5770,7 +5770,7 @@
       "y": 23,
       "facing": 2,
       "level": 26,
-      "ai": 17,
+      "ai": "ferry",
       "hidden": true,
       "levelOffset": -3
     },
@@ -5783,7 +5783,7 @@
       "y": 23,
       "facing": 2,
       "level": 26,
-      "ai": 17,
+      "ai": "ferry",
       "hidden": true,
       "levelOffset": -3
     },
@@ -5796,7 +5796,7 @@
       "y": 23,
       "facing": 2,
       "level": 26,
-      "ai": 17,
+      "ai": "ferry",
       "hidden": true,
       "levelOffset": -3
     },
@@ -5809,7 +5809,7 @@
       "y": 23,
       "facing": 2,
       "level": 26,
-      "ai": 17,
+      "ai": "ferry",
       "hidden": true,
       "levelOffset": -1
     },
@@ -5822,7 +5822,7 @@
       "y": 23,
       "facing": 2,
       "level": 26,
-      "ai": 17,
+      "ai": "ferry",
       "hidden": true,
       "levelOffset": -1
     },
@@ -5835,7 +5835,7 @@
       "y": 23,
       "facing": 2,
       "level": 26,
-      "ai": 17,
+      "ai": "ferry",
       "hidden": true,
       "levelOffset": -1
     },
@@ -5848,7 +5848,7 @@
       "y": 23,
       "facing": 2,
       "level": 26,
-      "ai": 17,
+      "ai": "ferry",
       "hidden": true,
       "levelOffset": -1
     },
@@ -5861,7 +5861,7 @@
       "y": 18,
       "facing": 2,
       "level": 30,
-      "ai": 0,
+      "ai": "default",
       "hidden": true
     },
     {
@@ -5873,7 +5873,7 @@
       "y": 19,
       "facing": 2,
       "level": 30,
-      "ai": 0,
+      "ai": "default",
       "hidden": true
     },
     {
@@ -5885,7 +5885,7 @@
       "y": 20,
       "facing": 2,
       "level": 30,
-      "ai": 0,
+      "ai": "default",
       "hidden": true
     },
     {
@@ -5897,7 +5897,7 @@
       "y": 20,
       "facing": 2,
       "level": 30,
-      "ai": 0,
+      "ai": "default",
       "hidden": true
     },
     {
@@ -5909,7 +5909,7 @@
       "y": 19,
       "facing": 2,
       "level": 30,
-      "ai": 0,
+      "ai": "default",
       "hidden": true
     },
     {
@@ -5921,7 +5921,7 @@
       "y": 18,
       "facing": 2,
       "level": 30,
-      "ai": 0,
+      "ai": "default",
       "hidden": true
     },
     {
@@ -5934,7 +5934,7 @@
       "facing": 2,
       "level": 32,
       "levelOffset": 2,
-      "ai": 3
+      "ai": "hold"
     },
     {
       "id": "bodyguard-1",
@@ -5946,7 +5946,7 @@
       "facing": 2,
       "level": 32,
       "levelOffset": 2,
-      "ai": 3
+      "ai": "hold"
     }
   ],
   "script": [
@@ -6099,27 +6099,27 @@
         [
           "setAi",
           "dense-guard-1",
-          0
+          "default"
         ],
         [
           "setAi",
           "dense-guard-2",
-          0
+          "default"
         ],
         [
           "setAi",
           "dense-guard-3",
-          0
+          "default"
         ],
         [
           "setAi",
           "dense-guard-5",
-          0
+          "default"
         ],
         [
           "setAi",
           "dense-south-6",
-          0
+          "default"
         ],
         [
           "narrate",
@@ -6161,42 +6161,42 @@
         [
           "setAi",
           "dense-south-1",
-          0
+          "default"
         ],
         [
           "setAi",
           "dense-south-2",
-          0
+          "default"
         ],
         [
           "setAi",
           "dense-south-3",
-          0
+          "default"
         ],
         [
           "setAi",
           "dense-south-5",
-          0
+          "default"
         ],
         [
           "setAi",
           "dense-west-1",
-          0
+          "default"
         ],
         [
           "setAi",
           "dense-west-2",
-          0
+          "default"
         ],
         [
           "setAi",
           "dense-west-5",
-          0
+          "default"
         ],
         [
           "setAi",
           "dense-west-6",
-          0
+          "default"
         ],
         [
           "narrate",
@@ -6254,42 +6254,42 @@
         [
           "setAi",
           "d1",
-          0
+          "default"
         ],
         [
           "setAi",
           "d5",
-          0
+          "default"
         ],
         [
           "setAi",
           "dense-west-3",
-          0
+          "default"
         ],
         [
           "setAi",
           "e12",
-          0
+          "default"
         ],
         [
           "setAi",
           "e14",
-          0
+          "default"
         ],
         [
           "setAi",
           "e16",
-          0
+          "default"
         ],
         [
           "setAi",
           "e17",
-          0
+          "default"
         ],
         [
           "setAi",
           "g4",
-          0
+          "default"
         ],
         [
           "narrate",
@@ -6331,42 +6331,42 @@
         [
           "setAi",
           "e11",
-          0
+          "default"
         ],
         [
           "setAi",
           "e2",
-          0
+          "default"
         ],
         [
           "setAi",
           "e4",
-          0
+          "default"
         ],
         [
           "setAi",
           "e5",
-          0
+          "default"
         ],
         [
           "setAi",
           "e7",
-          0
+          "default"
         ],
         [
           "setAi",
           "e8",
-          0
+          "default"
         ],
         [
           "setAi",
           "g2",
-          0
+          "default"
         ],
         [
           "setAi",
           "g3",
-          0
+          "default"
         ],
         [
           "narrate",
@@ -6408,42 +6408,42 @@
         [
           "setAi",
           "dense-guard-4",
-          0
+          "default"
         ],
         [
           "setAi",
           "dense-south-4",
-          0
+          "default"
         ],
         [
           "setAi",
           "dense-west-4",
-          0
+          "default"
         ],
         [
           "setAi",
           "e1",
-          0
+          "default"
         ],
         [
           "setAi",
           "e13",
-          0
+          "default"
         ],
         [
           "setAi",
           "g1",
-          0
+          "default"
         ],
         [
           "setAi",
           "g7",
-          0
+          "default"
         ],
         [
           "setAi",
           "g8",
-          0
+          "default"
         ],
         [
           "narrate",
@@ -6485,42 +6485,42 @@
         [
           "setAi",
           "e10",
-          0
+          "default"
         ],
         [
           "setAi",
           "e15",
-          0
+          "default"
         ],
         [
           "setAi",
           "e18",
-          0
+          "default"
         ],
         [
           "setAi",
           "e3",
-          0
+          "default"
         ],
         [
           "setAi",
           "e6",
-          0
+          "default"
         ],
         [
           "setAi",
           "e9",
-          0
+          "default"
         ],
         [
           "setAi",
           "g5",
-          0
+          "default"
         ],
         [
           "setAi",
           "g6",
-          0
+          "default"
         ],
         [
           "narrate",

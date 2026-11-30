@@ -62,7 +62,7 @@
    "y": 9,
    "level": 30,
    "facing": 3,
-   "ai": 2,
+   "ai": "intercept",
    "name": "踢杀羊张保",
    "levelOffset": 2,
    "hpMultiplier": 2.5
@@ -75,7 +75,7 @@
    "y": 8,
    "level": 30,
    "facing": 3,
-   "ai": 2,
+   "ai": "intercept",
    "name": "军汉",
    "levelOffset": -2,
    "tags": [
@@ -90,7 +90,7 @@
    "y": 8,
    "level": 30,
    "facing": 2,
-   "ai": 2,
+   "ai": "intercept",
    "name": "军汉",
    "levelOffset": -2,
    "tags": [
@@ -105,7 +105,7 @@
    "y": 8,
    "level": 30,
    "facing": 1,
-   "ai": 2,
+   "ai": "intercept",
    "name": "军汉",
    "levelOffset": -2,
    "tags": [
@@ -120,7 +120,7 @@
    "y": 10,
    "level": 30,
    "facing": 3,
-   "ai": 2,
+   "ai": "intercept",
    "name": "军汉",
    "levelOffset": -2,
    "tags": [
@@ -135,7 +135,7 @@
    "y": 10,
    "level": 30,
    "facing": 0,
-   "ai": 2,
+   "ai": "intercept",
    "name": "军汉",
    "levelOffset": -2,
    "tags": [
@@ -150,7 +150,7 @@
    "y": 10,
    "level": 30,
    "facing": 1,
-   "ai": 2,
+   "ai": "intercept",
    "name": "军汉",
    "levelOffset": -2,
    "tags": [
@@ -165,7 +165,7 @@
    "y": 8,
    "level": 30,
    "facing": 3,
-   "ai": 2,
+   "ai": "intercept",
    "name": "泼皮",
    "levelOffset": -3,
    "tags": [
@@ -180,7 +180,7 @@
    "y": 10,
    "level": 30,
    "facing": 3,
-   "ai": 2,
+   "ai": "intercept",
    "name": "泼皮",
    "levelOffset": -3,
    "tags": [
@@ -195,7 +195,7 @@
    "y": 8,
    "level": 30,
    "facing": 3,
-   "ai": 2,
+   "ai": "intercept",
    "name": "泼皮",
    "levelOffset": -3,
    "tags": [
@@ -210,7 +210,7 @@
    "y": 10,
    "level": 30,
    "facing": 3,
-   "ai": 2,
+   "ai": "intercept",
    "name": "泼皮",
    "levelOffset": -3,
    "tags": [
@@ -225,7 +225,7 @@
    "y": 8,
    "level": 30,
    "facing": 3,
-   "ai": 0,
+   "ai": "default",
    "name": "军汉",
    "levelOffset": -2,
    "hidden": true,
@@ -241,7 +241,7 @@
    "y": 9,
    "level": 30,
    "facing": 3,
-   "ai": 0,
+   "ai": "default",
    "name": "军汉",
    "levelOffset": -2,
    "hidden": true,
@@ -257,7 +257,7 @@
    "y": 10,
    "level": 30,
    "facing": 3,
-   "ai": 0,
+   "ai": "default",
    "name": "军汉",
    "levelOffset": -2,
    "hidden": true,
@@ -273,7 +273,7 @@
    "y": 8,
    "level": 30,
    "facing": 3,
-   "ai": 0,
+   "ai": "default",
    "name": "军汉",
    "levelOffset": -2,
    "hidden": true,
@@ -289,7 +289,7 @@
    "y": 9,
    "level": 30,
    "facing": 3,
-   "ai": 0,
+   "ai": "default",
    "name": "军汉",
    "levelOffset": -2,
    "hidden": true,
@@ -305,7 +305,7 @@
    "y": 10,
    "level": 30,
    "facing": 3,
-   "ai": 0,
+   "ai": "default",
    "name": "军汉",
    "levelOffset": -2,
    "hidden": true,
@@ -425,12 +425,12 @@
     [
      "setAi",
      "@a",
-     0
+     "default"
     ],
     [
      "setAi",
      "zhangbao",
-     0
+     "default"
     ],
     [
      "flag",

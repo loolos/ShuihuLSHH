@@ -33,7 +33,7 @@
       "y": 27,
       "level": 30,
       "facing": 0,
-      "ai": 8,
+      "ai": "still",
       "spectator": true,
       "hidden": true,
       "name": "李逵娘"
@@ -46,7 +46,7 @@
       "y": 24,
       "level": 30,
       "facing": 2,
-      "ai": 8,
+      "ai": "still",
       "spectator": true,
       "hidden": true
     },

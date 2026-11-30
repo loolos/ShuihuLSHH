@@ -44,7 +44,7 @@
       "x": 23,
       "y": 8,
       "level": 30,
-      "ai": 0,
+      "ai": "default",
       "facing": 3,
       "levelOffset": 2
     },
@@ -55,7 +55,7 @@
       "x": 24,
       "y": 9,
       "level": 30,
-      "ai": 14,
+      "ai": "flee",
       "facing": 1,
       "name": "小张乙",
       "hpMultiplier": 3,
@@ -68,7 +68,7 @@
       "x": 21,
       "y": 7,
       "level": 30,
-      "ai": 14,
+      "ai": "flee",
       "facing": 3,
       "name": "赌徒",
       "levelOffset": -3
@@ -80,7 +80,7 @@
       "x": 22,
       "y": 10,
       "level": 30,
-      "ai": 14,
+      "ai": "flee",
       "facing": 1,
       "name": "赌徒",
       "levelOffset": -3
@@ -92,7 +92,7 @@
       "x": 25,
       "y": 7,
       "level": 30,
-      "ai": 14,
+      "ai": "flee",
       "facing": 1,
       "name": "赌徒",
       "levelOffset": -3
@@ -104,7 +104,7 @@
       "x": 26,
       "y": 10,
       "level": 30,
-      "ai": 14,
+      "ai": "flee",
       "facing": 1,
       "name": "赌徒",
       "levelOffset": -3
@@ -116,7 +116,7 @@
       "x": 20,
       "y": 9,
       "level": 30,
-      "ai": 14,
+      "ai": "flee",
       "facing": 3,
       "name": "赌徒",
       "levelOffset": -3
@@ -128,7 +128,7 @@
       "x": 27,
       "y": 8,
       "level": 30,
-      "ai": 14,
+      "ai": "flee",
       "facing": 1,
       "name": "赌徒",
       "levelOffset": -3
@@ -140,7 +140,7 @@
       "x": 24,
       "y": 11,
       "level": 30,
-      "ai": 14,
+      "ai": "flee",
       "facing": 1,
       "name": "赌徒",
       "levelOffset": -3
@@ -152,7 +152,7 @@
       "x": 19,
       "y": 8,
       "level": 30,
-      "ai": 14,
+      "ai": "flee",
       "facing": 3,
       "name": "赌徒",
       "levelOffset": -3

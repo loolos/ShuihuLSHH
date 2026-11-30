@@ -95,7 +95,7 @@
    "facing": 2,
    "level": 15,
    "name": "财主",
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "jiubao",
@@ -106,7 +106,7 @@
    "facing": 2,
    "level": 10,
    "name": "酒保",
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "bandang1",

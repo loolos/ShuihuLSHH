@@ -1,4 +1,5 @@
 import entryLevels from '../data/entry-levels.json' with { type: 'json' };
+import { aiMode } from '../rules/ai-modes.ts';
 import { enemyRank } from '../rules/enemy-level.ts';
 // 扩展包载入（docs/game-design.md §15.2）：把包的职业、技能、道具接到原版数据后面，把关卡 JSON 编译成 StageInput。
 // 纯 TypeScript，浏览器与 Node（测试）共用；读 JSON 和图片由调用方负责（浏览器见 src/game/packs.ts）。
@@ -339,7 +340,7 @@ export const packStageName = (pack: string, stage: string) => `pack:${pack}/${st
 /** 关卡里会出现的全部职业（开场的单位，加上剧本 transform 换成的职业），预载动画用 */
 /** 选关里标「战役」还是「剧情」：有主动出手的敌人，或者要打倒敌人才过关（杯酒救铁牛开场敌人都坐着吃酒）就是战役 */
 export function stageKind(stage: PackStageJson): '战役' | '剧情' {
-  return stage.units.some((u) => u.side === 'enemy' && u.ai !== 8) || stage.script.some((b) => b.on === 'enemiesDefeated' || b.on === 'allEnemiesDefeated' || b.on === 'awakeEnemiesDefeated') ? '战役' : '剧情';
+  return stage.units.some((u) => u.side === 'enemy' && aiMode(u.ai) !== 8) || stage.script.some((b) => b.on === 'enemiesDefeated' || b.on === 'allEnemiesDefeated' || b.on === 'awakeEnemiesDefeated') ? '战役' : '剧情';
 }
 
 export function stageClasses(rt: PackRuntime, stage: PackStageJson): number[] {
@@ -472,7 +473,7 @@ export function compileStage(rt: PackRuntime, stage: PackStageJson, files: FileS
   const names: Record<number, string> = {};
   stage.units.forEach((u, i) => u.name && (names[i] = u.name));
   const clearGold = stage.pov ? 0 : stage.rewards?.gold;
-  return { name: packStageName(rt.id, stage.id), board, units, blocks, data: rt.data, seed: opts.seed, text: opts.text, aiPrefer, names, hpMultipliers: Object.fromEntries(stage.units.flatMap((u, i) => u.hpMultiplier === undefined ? [] : [[i, u.hpMultiplier]])), spectators: stage.units.flatMap((u, i) => u.spectator ? [i] : []), prisonCarts: stage.units.flatMap((u, i) => u.prisonCart ? [i] : []), clearGold, watchers: Object.fromEntries(stage.units.flatMap((u, i) => u.watch === undefined ? [] : [[i, u.watch]])), watchTrust: Object.fromEntries(stage.units.flatMap((u, i) => u.trusts?.length ? [[i, u.trusts.map(classRef)]] : [])), watchQuestion: stage.units.flatMap((u, i) => u.question ? [i] : []), patrols: Object.fromEntries(stage.units.flatMap((u, i) => u.patrol?.length ? [[i, u.patrol.map(([x, y]) => ({ x, y }))]] : [])), ...(stage.stealth ? { stealth: { lose: stage.stealth.lose, ...(stage.stealth.flag ? { flag: flagRef(stage.stealth.flag) } : {}), ...(stage.stealth.walls ? { walls: true } : {}), ...(stage.stealth.hide?.length ? { hide: stage.stealth.hide } : {}) } } : {}), suspects: Object.fromEntries(stage.units.flatMap((u, i) => u.suspect || u.wake ? [[i, { r: u.suspect ?? 0, ...(u.suspectSay?.length ? { say: u.suspectSay } : {}), ...(u.calmSay?.length ? { calm: u.calmSay } : {}), ...(u.wake ? { wake: u.wake } : {}) }]] : [])), enemyRanks: stage.cuju || stage.royale ? {} : Object.fromEntries(units.filter(u=>u.side==='enemy' && stage.units[u.index].ai!==8 && !stage.units[u.index].spectator).map(u=>[u.index,stage.units[u.index].enemyRank ?? enemyRank(u.type)])), party: opts.party, ...(stage.map.seal?.length ? { sealed: stage.map.seal.map(([x, y, tile]) => ({ x, y, ...(tile !== undefined ? { tile } : {}) })) } : {}), ...(stage.cuju ? { cuju: stage.cuju } : {}), ...(stage.royale ? { royale: royaleInput(rt, stage) } : {}), ...(stage.units.some((u) => u.disguise || u.seer) ? { disguise: { units: stage.units.flatMap((u, i) => u.disguise ? [i] : []), seers: Object.fromEntries(stage.units.flatMap((u, i) => u.seer ? [[i, u.seer]] : [])), moves: Object.fromEntries(stage.units.flatMap((u, i) => u.disguiseMove ? [[i, u.disguiseMove]] : [])), ...(stage.disguise?.flag ? { flag: flagRef(stage.disguise.flag) } : {}) } } : {}), ...(stage.banquet ? { banquet: { flag: flagRef(stage.banquet.flag), sight: stage.banquet.sight ?? 2 } } : {}), toasts: Object.fromEntries(stage.units.flatMap((u, i) => u.toasts?.length ? [[i, u.toasts]] : [])), extraSkills: Object.fromEntries(stage.units.flatMap((u, i) => u.skills?.length ? [[i, u.skills.map(skillRef)]] : [])), drinks: Object.fromEntries(stage.units.flatMap((u, i) => u.drink ? [[i, { refuse: u.drink.refuse ?? 0, turns: u.drink.turns, by: u.drink.by?.map(classRef), ...(u.drink.light ? { light: true } : {}) }]] : [])), ...(goals ? { goals } : {}), ...(siege ? { siege } : {}), ...(stage.towers ? { towers: { cells: stage.towers.cells.map(cell), bonus: stage.towers.bonus } } : {}), ...(cart ? { cart } : {}), ...(ferries ? { ferries } : {}), ...(stage.units.some((u) => u.wade) ? { waders: stage.units.flatMap((u, i) => u.wade ? [i] : []) } : {}), ...(stage.cannons?.length ? { cannons: stage.cannons.map((c) => ({ ...cell(c.at), ...(c.gunner !== undefined ? { gunner: idx(c.gunner) } : {}) })) } : {}) };
+  return { name: packStageName(rt.id, stage.id), board, units, blocks, data: rt.data, seed: opts.seed, text: opts.text, aiPrefer, names, hpMultipliers: Object.fromEntries(stage.units.flatMap((u, i) => u.hpMultiplier === undefined ? [] : [[i, u.hpMultiplier]])), spectators: stage.units.flatMap((u, i) => u.spectator ? [i] : []), prisonCarts: stage.units.flatMap((u, i) => u.prisonCart ? [i] : []), clearGold, watchers: Object.fromEntries(stage.units.flatMap((u, i) => u.watch === undefined ? [] : [[i, u.watch]])), watchTrust: Object.fromEntries(stage.units.flatMap((u, i) => u.trusts?.length ? [[i, u.trusts.map(classRef)]] : [])), watchQuestion: stage.units.flatMap((u, i) => u.question ? [i] : []), patrols: Object.fromEntries(stage.units.flatMap((u, i) => u.patrol?.length ? [[i, u.patrol.map(([x, y]) => ({ x, y }))]] : [])), ...(stage.stealth ? { stealth: { lose: stage.stealth.lose, ...(stage.stealth.flag ? { flag: flagRef(stage.stealth.flag) } : {}), ...(stage.stealth.walls ? { walls: true } : {}), ...(stage.stealth.hide?.length ? { hide: stage.stealth.hide } : {}) } } : {}), suspects: Object.fromEntries(stage.units.flatMap((u, i) => u.suspect || u.wake ? [[i, { r: u.suspect ?? 0, ...(u.suspectSay?.length ? { say: u.suspectSay } : {}), ...(u.calmSay?.length ? { calm: u.calmSay } : {}), ...(u.wake ? { wake: u.wake } : {}) }]] : [])), enemyRanks: stage.cuju || stage.royale ? {} : Object.fromEntries(units.filter(u=>u.side==='enemy' && aiMode(stage.units[u.index].ai)!==8 && !stage.units[u.index].spectator).map(u=>[u.index,stage.units[u.index].enemyRank ?? enemyRank(u.type)])), party: opts.party, ...(stage.map.seal?.length ? { sealed: stage.map.seal.map(([x, y, tile]) => ({ x, y, ...(tile !== undefined ? { tile } : {}) })) } : {}), ...(stage.cuju ? { cuju: stage.cuju } : {}), ...(stage.royale ? { royale: royaleInput(rt, stage) } : {}), ...(stage.units.some((u) => u.disguise || u.seer) ? { disguise: { units: stage.units.flatMap((u, i) => u.disguise ? [i] : []), seers: Object.fromEntries(stage.units.flatMap((u, i) => u.seer ? [[i, u.seer]] : [])), moves: Object.fromEntries(stage.units.flatMap((u, i) => u.disguiseMove ? [[i, u.disguiseMove]] : [])), ...(stage.disguise?.flag ? { flag: flagRef(stage.disguise.flag) } : {}) } } : {}), ...(stage.banquet ? { banquet: { flag: flagRef(stage.banquet.flag), sight: stage.banquet.sight ?? 2 } } : {}), toasts: Object.fromEntries(stage.units.flatMap((u, i) => u.toasts?.length ? [[i, u.toasts]] : [])), extraSkills: Object.fromEntries(stage.units.flatMap((u, i) => u.skills?.length ? [[i, u.skills.map(skillRef)]] : [])), drinks: Object.fromEntries(stage.units.flatMap((u, i) => u.drink ? [[i, { refuse: u.drink.refuse ?? 0, turns: u.drink.turns, by: u.drink.by?.map(classRef), ...(u.drink.light ? { light: true } : {}) }]] : [])), ...(goals ? { goals } : {}), ...(siege ? { siege } : {}), ...(stage.towers ? { towers: { cells: stage.towers.cells.map(cell), bonus: stage.towers.bonus } } : {}), ...(cart ? { cart } : {}), ...(ferries ? { ferries } : {}), ...(stage.units.some((u) => u.wade) ? { waders: stage.units.flatMap((u, i) => u.wade ? [i] : []) } : {}), ...(stage.cannons?.length ? { cannons: stage.cannons.map((c) => ({ ...cell(c.at), ...(c.gunner !== undefined ? { gunner: idx(c.gunner) } : {}) })) } : {}) };
 }
 
 /** 外传默认配装按每个人自己的等级；包自带装备和 gearAt:none 剧情例外保留。 */
@@ -497,7 +498,7 @@ function actUnit(rt: PackRuntime, u: PackUnitJson, index: number): ActUnit {
   const type = typeof u.class === 'number' ? u.class : (rt.classIds.get(u.class) ?? fail(`没有职业 ${u.class}`));
   const items = (u.items ?? []).map((v) => (typeof v === 'number' ? v : (rt.itemIds.get(v) ?? fail(`没有道具 ${v}`))));
   while (items.length < 7) items.push(0);
-  const ai = u.ai ?? 0;
+  const ai = aiMode(u.ai);
   return {
     index,
     type,
@@ -962,9 +963,9 @@ function compileBlock(b: PackBlockJson, index: number, r: Refs): PasBlock {
         break;
       }
       case 'setAi':
-        // ['setAi', 谁, 模式] 改 AI 模式（揭阳岭放哨的火家看见人才跑回店里）【新】
+        // ['setAi', 谁, 模式] 改 AI 模式（揭阳岭放哨的火家看见人才跑回店里）【新】；模式写名字或数字（ai-modes.ts）
         select(a[0]);
-        op(122, Number(a[1]));
+        op(122, aiMode(a[1]));
         break;
       default:
         fail(`第 ${index} 个区块：不认识的指令 ${name}`);

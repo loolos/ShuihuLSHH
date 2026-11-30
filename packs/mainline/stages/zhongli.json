@@ -22,7 +22,7 @@
    "y": 8,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "name": "宋江"
   },
   {
@@ -33,7 +33,7 @@
    "y": 8,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "name": "吴用"
   },
   {
@@ -44,7 +44,7 @@
    "y": 9,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "name": "林冲"
   },
   {
@@ -55,7 +55,7 @@
    "y": 10,
    "level": 30,
    "facing": 3,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "shixiu",
@@ -65,7 +65,7 @@
    "y": 11,
    "level": 30,
    "facing": 1,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "sunli",
@@ -75,7 +75,7 @@
    "y": 11,
    "level": 30,
    "facing": 3,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "likui",
@@ -85,7 +85,7 @@
    "y": 17,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "hidden": true
   },
   {
@@ -96,7 +96,7 @@
    "y": 17,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "name": "钟离老人",
    "hidden": true
   }

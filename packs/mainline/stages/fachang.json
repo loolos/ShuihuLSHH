@@ -51,7 +51,7 @@
       "level": 30,
       "hidden": true,
       "name": "推车客商",
-      "ai": 8,
+      "ai": "still",
       "spectator": true
     },
     {
@@ -75,7 +75,7 @@
       "level": 27,
       "hidden": true,
       "name": "推车客商",
-      "ai": 8,
+      "ai": "still",
       "spectator": true
     },
     {
@@ -99,7 +99,7 @@
       "level": 27,
       "hidden": true,
       "name": "推车客商",
-      "ai": 8,
+      "ai": "still",
       "spectator": true
     },
     {
@@ -123,7 +123,7 @@
       "level": 26,
       "hidden": true,
       "name": "推车客商",
-      "ai": 8,
+      "ai": "still",
       "spectator": true
     },
     {
@@ -147,7 +147,7 @@
       "level": 26,
       "hidden": true,
       "name": "推车客商",
-      "ai": 8,
+      "ai": "still",
       "spectator": true
     },
     {
@@ -171,7 +171,7 @@
       "facing": 2,
       "hidden": true,
       "name": "推车客商",
-      "ai": 8,
+      "ai": "still",
       "spectator": true
     },
     {
@@ -195,7 +195,7 @@
       "level": 27,
       "hidden": true,
       "name": "弄蛇丐者",
-      "ai": 8,
+      "ai": "still",
       "spectator": true
     },
     {
@@ -224,7 +224,7 @@
       "level": 27,
       "hidden": true,
       "name": "弄蛇丐者",
-      "ai": 8,
+      "ai": "still",
       "spectator": true
     },
     {
@@ -253,7 +253,7 @@
       "level": 27,
       "hidden": true,
       "name": "弄蛇丐者",
-      "ai": 8,
+      "ai": "still",
       "spectator": true
     },
     {
@@ -282,7 +282,7 @@
       "level": 26,
       "hidden": true,
       "name": "弄蛇丐者",
-      "ai": 8,
+      "ai": "still",
       "spectator": true
     },
     {
@@ -311,7 +311,7 @@
       "level": 28,
       "hidden": true,
       "name": "使枪棒卖药的",
-      "ai": 8,
+      "ai": "still",
       "spectator": true
     },
     {
@@ -340,7 +340,7 @@
       "level": 26,
       "hidden": true,
       "name": "使枪棒卖药的",
-      "ai": 8,
+      "ai": "still",
       "spectator": true
     },
     {
@@ -364,7 +364,7 @@
       "level": 26,
       "hidden": true,
       "name": "使枪棒卖药的",
-      "ai": 8,
+      "ai": "still",
       "spectator": true
     },
     {
@@ -388,7 +388,7 @@
       "level": 27,
       "hidden": true,
       "name": "使枪棒卖药的",
-      "ai": 8,
+      "ai": "still",
       "spectator": true
     },
     {
@@ -412,7 +412,7 @@
       "level": 26,
       "hidden": true,
       "name": "挑担脚夫",
-      "ai": 8,
+      "ai": "still",
       "spectator": true
     },
     {
@@ -436,7 +436,7 @@
       "level": 26,
       "hidden": true,
       "name": "挑担脚夫",
-      "ai": 8,
+      "ai": "still",
       "spectator": true
     },
     {
@@ -460,7 +460,7 @@
       "level": 26,
       "hidden": true,
       "name": "挑担脚夫",
-      "ai": 8,
+      "ai": "still",
       "spectator": true
     },
     {
@@ -487,7 +487,7 @@
       "level": 26,
       "hidden": true,
       "name": "挑担脚夫",
-      "ai": 8,
+      "ai": "still",
       "spectator": true
     },
     {
@@ -509,7 +509,7 @@
       "y": 9,
       "facing": 2,
       "level": 28,
-      "ai": 8,
+      "ai": "still",
       "levelOffset": 2
     },
     {
@@ -520,7 +520,7 @@
       "y": 14,
       "facing": 1,
       "level": 26,
-      "ai": 8,
+      "ai": "still",
       "name": "刽子手",
       "levelOffset": 2
     },
@@ -532,7 +532,7 @@
       "y": 14,
       "facing": 1,
       "level": 26,
-      "ai": 8,
+      "ai": "still",
       "name": "刽子手",
       "levelOffset": 2
     },

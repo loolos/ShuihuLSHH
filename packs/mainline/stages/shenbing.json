@@ -106,7 +106,7 @@
    "y": 27,
    "level": 30,
    "facing": 0,
-   "ai": 11,
+   "ai": "guard",
    "levelOffset": -3
   },
   {
@@ -144,7 +144,7 @@
    "y": 26,
    "level": 30,
    "facing": 0,
-   "ai": 11,
+   "ai": "guard",
    "levelOffset": -3
   },
   {
@@ -156,7 +156,7 @@
    "level": 30,
    "facing": 0,
    "name": "邓飞",
-   "ai": 11,
+   "ai": "guard",
    "levelOffset": -3
   },
   {
@@ -168,7 +168,7 @@
    "level": 30,
    "facing": 0,
    "name": "杨林",
-   "ai": 11,
+   "ai": "guard",
    "levelOffset": -3
   },
   {
@@ -180,7 +180,7 @@
    "level": 30,
    "facing": 0,
    "name": "欧鹏",
-   "ai": 11,
+   "ai": "guard",
    "levelOffset": -3
   },
   {
@@ -191,7 +191,7 @@
    "y": 27,
    "level": 30,
    "facing": 0,
-   "ai": 11,
+   "ai": "guard",
    "levelOffset": -3
   },
   {
@@ -202,7 +202,7 @@
    "y": 27,
    "level": 30,
    "facing": 0,
-   "ai": 11,
+   "ai": "guard",
    "levelOffset": -3
   },
   {
@@ -213,7 +213,7 @@
    "y": 26,
    "level": 30,
    "facing": 0,
-   "ai": 11,
+   "ai": "guard",
    "levelOffset": -3
   },
   {
@@ -224,7 +224,7 @@
    "y": 26,
    "level": 30,
    "facing": 0,
-   "ai": 11,
+   "ai": "guard",
    "levelOffset": -3
   },
   {
@@ -235,7 +235,7 @@
    "y": 26,
    "level": 30,
    "facing": 0,
-   "ai": 11,
+   "ai": "guard",
    "levelOffset": -3
   },
   {
@@ -246,7 +246,7 @@
    "y": 26,
    "level": 30,
    "facing": 0,
-   "ai": 11,
+   "ai": "guard",
    "levelOffset": -3
   },
   {
@@ -258,7 +258,7 @@
    "level": 30,
    "facing": 0,
    "name": "白胜",
-   "ai": 11,
+   "ai": "guard",
    "levelOffset": -3
   },
   {
@@ -269,7 +269,7 @@
    "y": 27,
    "level": 30,
    "facing": 0,
-   "ai": 11,
+   "ai": "guard",
    "levelOffset": -3
   },
   {
@@ -280,7 +280,7 @@
    "y": 27,
    "level": 30,
    "facing": 0,
-   "ai": 11,
+   "ai": "guard",
    "levelOffset": -3
   },
   {
@@ -291,7 +291,7 @@
    "y": 5,
    "level": 30,
    "facing": 2,
-   "ai": 11,
+   "ai": "guard",
    "enemyRank": "leader",
    "levelOffset": 2,
    "hpMultiplier": 6,
@@ -305,7 +305,7 @@
    "y": 6,
    "level": 30,
    "facing": 2,
-   "ai": 2,
+   "ai": "intercept",
    "name": "弓手",
    "levelOffset": 2,
    "tags": [
@@ -320,7 +320,7 @@
    "y": 7,
    "level": 30,
    "facing": 2,
-   "ai": 2,
+   "ai": "intercept",
    "name": "官吏",
    "levelOffset": 2,
    "tags": [
@@ -335,7 +335,7 @@
    "y": 7,
    "level": 30,
    "facing": 2,
-   "ai": 2,
+   "ai": "intercept",
    "name": "弓手",
    "levelOffset": 2,
    "tags": [
@@ -350,7 +350,7 @@
    "y": 6,
    "level": 30,
    "facing": 2,
-   "ai": 2,
+   "ai": "intercept",
    "name": "弓手",
    "levelOffset": 2,
    "tags": [
@@ -365,7 +365,7 @@
    "y": 9,
    "level": 30,
    "facing": 2,
-   "ai": 1,
+   "ai": "chase",
    "enemyRank": "leader",
    "levelOffset": 1,
    "name": "统制于直",
@@ -379,7 +379,7 @@
    "y": 11,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "官兵",
    "levelOffset": 2,
    "tags": [
@@ -394,7 +394,7 @@
    "y": 11,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "官兵",
    "levelOffset": 2,
    "tags": [
@@ -409,7 +409,7 @@
    "y": 11,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "都头",
    "levelOffset": 2,
    "tags": [
@@ -424,7 +424,7 @@
    "y": 11,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "官兵",
    "levelOffset": 2,
    "tags": [
@@ -439,7 +439,7 @@
    "y": 11,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "官兵",
    "levelOffset": 2,
    "tags": [
@@ -454,7 +454,7 @@
    "y": 9,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "弓手",
    "levelOffset": 2
   },
@@ -466,7 +466,7 @@
    "y": 9,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "弓手",
    "levelOffset": 2
   },
@@ -478,7 +478,7 @@
    "y": 9,
    "level": 30,
    "facing": 2,
-   "ai": 1,
+   "ai": "chase",
    "enemyRank": "leader",
    "levelOffset": 1,
    "name": "统制温文宝",
@@ -492,7 +492,7 @@
    "y": 11,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "官兵",
    "levelOffset": 2,
    "tags": [
@@ -507,7 +507,7 @@
    "y": 11,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "都头",
    "levelOffset": 2,
    "tags": [
@@ -522,7 +522,7 @@
    "y": 11,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "官兵",
    "levelOffset": 2,
    "tags": [
@@ -537,7 +537,7 @@
    "y": 10,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "马军",
    "levelOffset": 2,
    "tags": [
@@ -552,7 +552,7 @@
    "y": 11,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "马军",
    "levelOffset": 2,
    "tags": [
@@ -567,7 +567,7 @@
    "y": 10,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "马军",
    "levelOffset": 2,
    "tags": [
@@ -582,7 +582,7 @@
    "y": 12,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "官兵",
    "levelOffset": 2,
    "tags": [
@@ -597,7 +597,7 @@
    "y": 12,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "都头",
    "levelOffset": 2,
    "tags": [
@@ -612,7 +612,7 @@
    "y": 12,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "官兵",
    "levelOffset": 2,
    "tags": [
@@ -627,7 +627,7 @@
    "y": 12,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "马军",
    "levelOffset": 2,
    "tags": [
@@ -642,7 +642,7 @@
    "y": 12,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "马军",
    "levelOffset": 2,
    "tags": [
@@ -657,7 +657,7 @@
    "y": 11,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "官吏",
    "levelOffset": 2,
    "tags": [
@@ -672,7 +672,7 @@
    "y": 10,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "弓手",
    "levelOffset": 2,
    "tags": [
@@ -687,7 +687,7 @@
    "y": 10,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "弓手",
    "levelOffset": 2,
    "tags": [
@@ -702,7 +702,7 @@
    "y": 12,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "马军",
    "levelOffset": 2,
    "tags": [
@@ -717,7 +717,7 @@
    "y": 12,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "官兵",
    "levelOffset": 2,
    "tags": [
@@ -732,7 +732,7 @@
    "y": 12,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "都头",
    "levelOffset": 2,
    "tags": [
@@ -747,7 +747,7 @@
    "y": 12,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "官兵",
    "levelOffset": 2,
    "tags": [
@@ -762,7 +762,7 @@
    "y": 12,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "马军",
    "levelOffset": 2,
    "tags": [
@@ -777,7 +777,7 @@
    "y": 11,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "官吏",
    "levelOffset": 2,
    "tags": [
@@ -792,7 +792,7 @@
    "y": 10,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "弓手",
    "levelOffset": 2,
    "tags": [
@@ -807,7 +807,7 @@
    "y": 10,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "name": "弓手",
    "levelOffset": 2,
    "tags": [
@@ -822,7 +822,7 @@
    "y": 12,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2
   },
@@ -834,7 +834,7 @@
    "y": 12,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2
   },
@@ -846,7 +846,7 @@
    "y": 12,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2
   },
@@ -858,7 +858,7 @@
    "y": 12,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2
   },
@@ -870,7 +870,7 @@
    "y": 12,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2
   },
@@ -882,7 +882,7 @@
    "y": 12,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2
   },
@@ -894,7 +894,7 @@
    "y": 13,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2
   },
@@ -906,7 +906,7 @@
    "y": 13,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2
   },
@@ -918,7 +918,7 @@
    "y": 13,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2
   },
@@ -930,7 +930,7 @@
    "y": 13,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2
   },
@@ -942,7 +942,7 @@
    "y": 13,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2
   },
@@ -954,7 +954,7 @@
    "y": 13,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2
   },
@@ -966,7 +966,7 @@
    "y": 14,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2
   },
@@ -978,7 +978,7 @@
    "y": 14,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2
   },
@@ -990,7 +990,7 @@
    "y": 14,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2
   },
@@ -1002,7 +1002,7 @@
    "y": 14,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2
   },
@@ -1014,7 +1014,7 @@
    "y": 14,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2
   },
@@ -1026,7 +1026,7 @@
    "y": 14,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2
   },
@@ -1038,7 +1038,7 @@
    "y": 0,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2
   },
@@ -1050,7 +1050,7 @@
    "y": 0,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2
   },
@@ -1062,7 +1062,7 @@
    "y": 10,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2
   },
@@ -1074,7 +1074,7 @@
    "y": 0,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2
   },
@@ -1086,7 +1086,7 @@
    "y": 11,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2
   },
@@ -1098,7 +1098,7 @@
    "y": 11,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2
   },
@@ -1110,7 +1110,7 @@
    "y": 9,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2,
    "tags": [
@@ -1125,7 +1125,7 @@
    "y": 9,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2,
    "tags": [
@@ -1140,7 +1140,7 @@
    "y": 9,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2,
    "tags": [
@@ -1155,7 +1155,7 @@
    "y": 9,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2,
    "tags": [
@@ -1170,7 +1170,7 @@
    "y": 9,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2,
    "tags": [
@@ -1185,7 +1185,7 @@
    "y": 9,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2,
    "tags": [
@@ -1200,7 +1200,7 @@
    "y": 9,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2,
    "tags": [
@@ -1215,7 +1215,7 @@
    "y": 9,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2,
    "tags": [
@@ -1230,7 +1230,7 @@
    "y": 31,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2,
    "tags": [
@@ -1245,7 +1245,7 @@
    "y": 31,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2,
    "tags": [
@@ -1260,7 +1260,7 @@
    "y": 31,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2,
    "tags": [
@@ -1275,7 +1275,7 @@
    "y": 31,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2,
    "tags": [
@@ -1290,7 +1290,7 @@
    "y": 31,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2,
    "tags": [
@@ -1305,7 +1305,7 @@
    "y": 30,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2,
    "tags": [
@@ -1320,7 +1320,7 @@
    "y": 30,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2,
    "tags": [
@@ -1335,7 +1335,7 @@
    "y": 30,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2,
    "tags": [
@@ -1350,7 +1350,7 @@
    "y": 25,
    "level": 30,
    "facing": 3,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2,
    "tags": [
@@ -1365,7 +1365,7 @@
    "y": 26,
    "level": 30,
    "facing": 3,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2,
    "tags": [
@@ -1380,7 +1380,7 @@
    "y": 25,
    "level": 30,
    "facing": 1,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2,
    "tags": [
@@ -1395,7 +1395,7 @@
    "y": 26,
    "level": 30,
    "facing": 1,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2,
    "tags": [
@@ -1410,7 +1410,7 @@
    "y": 15,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": -1
   },
@@ -1422,7 +1422,7 @@
    "y": 15,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": -1,
    "name": "猛虎"
@@ -1435,7 +1435,7 @@
    "y": 15,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": -1
   },
@@ -1447,7 +1447,7 @@
    "y": 15,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": -1
   },
@@ -1459,7 +1459,7 @@
    "y": 15,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": -1
   },
@@ -1471,7 +1471,7 @@
    "y": 15,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": -1
   },
@@ -1483,7 +1483,7 @@
    "y": 15,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": -1,
    "name": "猛虎"
@@ -1496,7 +1496,7 @@
    "y": 15,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": -1
   },
@@ -1508,7 +1508,7 @@
    "y": 15,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": -1
   },
@@ -1520,7 +1520,7 @@
    "y": 15,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": -1
   },
@@ -1532,7 +1532,7 @@
    "y": 15,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": -1
   },
@@ -1544,7 +1544,7 @@
    "y": 15,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": -1,
    "name": "猛虎"
@@ -1557,7 +1557,7 @@
    "y": 15,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": -1
   },
@@ -1569,7 +1569,7 @@
    "y": 15,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": -1
   },
@@ -1581,7 +1581,7 @@
    "y": 15,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": -1
   }
@@ -2041,72 +2041,72 @@
     [
      "setAi",
      "huarong",
-     0
+     "default"
     ],
     [
      "setAi",
      "malin",
-     0
+     "default"
     ],
     [
      "setAi",
      "dengfei",
-     0
+     "default"
     ],
     [
      "setAi",
      "yanglin",
-     0
+     "default"
     ],
     [
      "setAi",
      "oupeng",
-     0
+     "default"
     ],
     [
      "setAi",
      "guosheng",
-     0
+     "default"
     ],
     [
      "setAi",
      "lvfang",
-     0
+     "default"
     ],
     [
      "setAi",
      "sunli",
-     0
+     "default"
     ],
     [
      "setAi",
      "daizong",
-     0
+     "default"
     ],
     [
      "setAi",
      "zhangheng",
-     0
+     "default"
     ],
     [
      "setAi",
      "yangxiong",
-     0
+     "default"
     ],
     [
      "setAi",
      "shixiu",
-     0
+     "default"
     ],
     [
      "setAi",
      "zhangshun",
-     0
+     "default"
     ],
     [
      "setAi",
      "baisheng",
-     0
+     "default"
     ],
     [
      "say",
@@ -2403,72 +2403,72 @@
     [
      "setAi",
      "huarong",
-     0
+     "default"
     ],
     [
      "setAi",
      "malin",
-     0
+     "default"
     ],
     [
      "setAi",
      "dengfei",
-     0
+     "default"
     ],
     [
      "setAi",
      "yanglin",
-     0
+     "default"
     ],
     [
      "setAi",
      "oupeng",
-     0
+     "default"
     ],
     [
      "setAi",
      "guosheng",
-     0
+     "default"
     ],
     [
      "setAi",
      "lvfang",
-     0
+     "default"
     ],
     [
      "setAi",
      "sunli",
-     0
+     "default"
     ],
     [
      "setAi",
      "daizong",
-     0
+     "default"
     ],
     [
      "setAi",
      "zhangheng",
-     0
+     "default"
     ],
     [
      "setAi",
      "yangxiong",
-     0
+     "default"
     ],
     [
      "setAi",
      "shixiu",
-     0
+     "default"
     ],
     [
      "setAi",
      "zhangshun",
-     0
+     "default"
     ],
     [
      "setAi",
      "baisheng",
-     0
+     "default"
     ],
     [
      "say",
@@ -3546,12 +3546,12 @@
     [
      "setAi",
      "yuzhi",
-     0
+     "default"
     ],
     [
      "setAi",
      "wenwenbao",
-     0
+     "default"
     ],
     [
      "bgm",
@@ -3703,72 +3703,72 @@
     [
      "setAi",
      "huarong",
-     0
+     "default"
     ],
     [
      "setAi",
      "malin",
-     0
+     "default"
     ],
     [
      "setAi",
      "dengfei",
-     0
+     "default"
     ],
     [
      "setAi",
      "yanglin",
-     0
+     "default"
     ],
     [
      "setAi",
      "oupeng",
-     0
+     "default"
     ],
     [
      "setAi",
      "guosheng",
-     0
+     "default"
     ],
     [
      "setAi",
      "lvfang",
-     0
+     "default"
     ],
     [
      "setAi",
      "sunli",
-     0
+     "default"
     ],
     [
      "setAi",
      "daizong",
-     0
+     "default"
     ],
     [
      "setAi",
      "zhangheng",
-     0
+     "default"
     ],
     [
      "setAi",
      "yangxiong",
-     0
+     "default"
     ],
     [
      "setAi",
      "shixiu",
-     0
+     "default"
     ],
     [
      "setAi",
      "zhangshun",
-     0
+     "default"
     ],
     [
      "setAi",
      "baisheng",
-     0
+     "default"
     ],
     [
      "say",

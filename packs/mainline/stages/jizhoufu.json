@@ -38,7 +38,7 @@
    "y": 5,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "spectator": true,
    "enemyRank": "leader",
    "name": "蓟州知府马士弘"
@@ -223,7 +223,7 @@
    "y": 18,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "hidden": true,
    "spectator": true,
    "name": "牢里节级"
@@ -236,7 +236,7 @@
    "y": 18,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "hidden": true,
    "spectator": true,
    "name": "黄巾力士"
