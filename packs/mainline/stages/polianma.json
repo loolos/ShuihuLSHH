@@ -1904,8 +1904,12 @@
   },
   {
    "on": {
-    "turn": 4
+    "turn": [
+     2,
+     4
+    ]
    },
+   "if": "mbdone",
    "do": [
     [
      "narrate",
