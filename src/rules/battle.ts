@@ -22,7 +22,7 @@ import { planRoyale, royaleBoostSlot, royaleHealSlot } from './royale-ai.ts';
 import { relativeEnemyLevel, type EnemyRank, enemyFloor, ENEMY_LEVEL } from './enemy-level.ts';
 import type { StageRules } from '../formats/stage-json.ts';
 import {
-  attackRange, attackSkill, computeStats, DIRS, dist, facingTowards, hostile, inAttackRange, refreshStats, resists, type Side, type Unit,
+  attackRange, attackSkill, chiefClass, computeStats, DIRS, dist, facingTowards, hostile, inAttackRange, refreshStats, resists, type Side, type Unit,
 } from './unit.ts';
 import { siegeMethods } from './battle-siege.ts';
 import { cartMethods } from './battle-cart.ts';
@@ -261,6 +261,8 @@ export interface StageInput {
   enemyRanks?: Record<number, EnemyRank>;
   /** 本关单位体力倍率：ACT索引→倍率。 */
   hpMultipliers?: Record<number, number>;
+  /** 本关套大头目模板的敌人（ACT 索引）【新】：属性按 ClassDef.tier 'chief' 算，职业、技能、形象不变 */
+  chiefs?: number[];
   /** 观战演员的ACT索引，不参与战斗。 */
   spectators?: number[];
   /** 潜行关【新】：哨兵的 ACT 索引 → 警戒半径（格子步数，不看墙）。我方有人进了半径就被发现，见 Battle.checkSpotted */
@@ -657,8 +659,10 @@ export class Battle {
         continue;
       }
       if (a.side === 'unknown') continue;
-      const cls = this.data.classes[a.type];
-      if (!cls) continue;
+      const cls0 = this.data.classes[a.type];
+      if (!cls0) continue;
+      const chief = !!input.chiefs?.includes(a.index);
+      const cls = chief ? chiefClass(cls0) : cls0;
       const slots = cls.defaultItems.slice(0, 7);
       while (slots.length < SLOT_COUNT) slots.push(0);
       a.items.forEach((id, k) => id && (slots[k] = id));
@@ -709,6 +713,7 @@ export class Battle {
         ...(hpMultiplier !== 1 ? { hpMultiplier } : {}),
         ...(level !== baseLevel ? { levelShift: level - baseLevel } : {}), // 中途转到我方的人结算时也减回去
         ...(cls.tier ? { officer: true } : {}),
+        ...(chief ? { chief: true } : {}),
         ...(input.extraSkills?.[a.index]?.length ? { extraSkills: [...input.extraSkills[a.index]] } : {}),
         ...(statSide !== a.side ? { statSide } : {}),
         ...(team !== undefined ? { team } : {}),

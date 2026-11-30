@@ -11,5 +11,7 @@
   "N-add16#10": {"zh":"限制回合数已到，未完成任务，游戏失败！","t":"Turn limit reached. Mission failed!"},
   "N-add16#11": {"zh":"众人且战且走，眼见同伴一一死亡，人心涣散，梁山泊前平添好汉荒冢，无人过问........","t":"They fought as they went, watching their companions die one by one until their spirit broke. A few more heroes' graves lay before Liangshan Marsh, untended........"},
   "N-add16#12": {"zh":"游戏过关！","t":"Stage cleared!"},
-  "N-add16#13": {"zh":"敌军增援了！","t":"Enemy reinforcements!"}
+  "N-add16#13": {"zh":"敌军增援了！","t":"Enemy reinforcements!"},
+  "N-add16#14": {"zh":"山路狭窄，人多了反倒施展不开。我带四位兄弟在前头杀开一条血路，其余的人在后面拖住官军，随后再到梁山泊会合！","t":"The mountain path is narrow; too many of us will only get in each other's way. I'll take four brothers and cut a way through up front, while the rest hold off the soldiers behind us. We'll regroup at Liangshan Marsh!"},
+  "N-add16#15": {"zh":"请选择随%N突围的四人","t":"Choose four to break out with %N"}
 }
