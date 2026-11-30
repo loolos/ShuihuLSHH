@@ -483,8 +483,8 @@ export class Battle {
   blaze: Cell[] = [];
   /** 潜行结束【新】（智取无为军：骗开大门以后，指令 125）：哨兵不再警戒、发现也不再判负 */
   stealthOver = false;
-  /** 掩护的人（disguise.cover）这回合开始时站的格子【新】：他这回合挪过窝，原来那一格周围的人也还算混在队里 */
-  coverFrom?: { x: number; y: number };
+  /** 掩护的人（disguise.cover）这回合开始时站的格子和这回合走过的每一格【新】：他这回合挪过窝，走过的路周围的人也还算混在队里 */
+  coverTrail: { x: number; y: number }[] = [];
   /** 剧本换过的背景曲歌单（指令 134）；null = 用关卡本来的 */
   bgm: string[] | null = null;
   sealed: { x: number; y: number; tile?: number }[] = [];
@@ -1190,7 +1190,7 @@ export class Battle {
     this.turn = t;
     if (this.disguiseCover) {
       const c = this.unit(this.disguiseCover.uid);
-      this.coverFrom = c ? { x: c.x, y: c.y } : undefined;
+      this.coverTrail = c ? [{ x: c.x, y: c.y }] : [];
     }
     if (t > 1) this.insiderGates();
     if (t > 1 && this.ferry) this.ferryTick();
@@ -1286,6 +1286,7 @@ export class Battle {
   emit(e: BattleEvent) {
     if (this.scriptDepth > 0) Object.defineProperty(e, 'script', { value: true, enumerable: false });
     if (this.teaching && SOFT_EVENTS.has(e.type)) this.soft.add(e);
+    if (e.type === 'move' && this.disguiseCover && e.uid === this.disguiseCover.uid) this.coverTrail.push(...e.path.map((p) => ({ x: p.x, y: p.y })));
     this.out.push(e);
   }
 
