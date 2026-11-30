@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { Board } from '../src/rules/board.ts';
 import { Battle } from '../src/rules/battle.ts';
 import { alertRadius, planAi } from '../src/rules/ai.ts';
-import { baseDamage, rangedFactor } from '../src/rules/combat.ts';
+import { baseDamage, critChance, rangedFactor } from '../src/rules/combat.ts';
 import { buildClasses, TROOP_REACH_CLASSES, TROOP_SKILLS, type GameData } from '../src/rules/data.ts';
 import { GRUNT_CLASSES, OFFICER_CLASSES } from '../src/rules/growth.ts';
 import { castRange, learnedSkills } from '../src/rules/skills.ts';
@@ -45,6 +45,21 @@ describe('敌兵远射技', () => {
     const v = classes[34].skills.find((s) => s.volley)!;
     const att = { x: 0, y: 0, stats: { rangeBonus: 0 } } as never;
     for (const x of [3, 5, 7]) expect(rangedFactor(att, { x, y: 0 } as never, v)).toBe(0.35);
+  });
+
+  it('借远射技的好汉站在我方、友方时不削弱，当敌人时照旧（负责人 2026-11-30，穆弘 震地拳风）', () => {
+    const v = classes[38].skills.find((s) => s.volley)!;
+    const hero = (side: Unit['side'], classId = 60) => ({ classId, side, x: 0, y: 0, facing: 0, stats: { attack: 100, crit: 30, rangeBonus: 0 } }) as Unit;
+    const at = { x: 3, y: 0 } as never;
+    for (const side of ['player', 'ally'] as const) {
+      expect(rangedFactor(hero(side), at, v)).toBe(1);
+      expect(critChance(hero(side), v)).toBe(critChance(hero(side), { ...v, critMod: 0 }));
+      // 模板兵、扩展包模板职业在我方也照旧
+      expect(rangedFactor(hero(side, 38), at, v)).toBe(0.4);
+      expect(rangedFactor({ ...hero(side), officer: true }, at, v)).toBe(0.4);
+    }
+    expect(rangedFactor(hero('enemy'), at, v)).toBe(0.4);
+    expect(critChance(hero('enemy'), v)).toBeLessThan(critChance(hero('enemy'), { ...v, critMod: 0 }));
   });
 
   it('「遠程攻擊」15 级起射程 +1', () => {

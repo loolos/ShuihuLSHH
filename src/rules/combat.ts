@@ -62,8 +62,17 @@ export const ENEMY_HERO_CRIT = 0.8;
 
 export const isEnemyHero = (u: Unit): boolean => u.side === 'enemy' && u.team === undefined && !u.officer && !GRUNT_CLASSES.has(u.classId) && !OFFICER_CLASSES.has(u.classId);
 
+/**
+ * 我方、友方的好汉（不是杂兵、小头目模板的人物）【新】（负责人 2026-11-30）：借敌兵模板的远程技（远射技 volley、
+ * 不写 rangedDamage 的类型 10 远程）站在我方、友方时不再按敌兵削弱：远射技不乘 damageScale、负必杀修正归 0，
+ * 类型 10 按好汉的 100%→60% 距离衰减。同一个人当敌人时照旧削弱。标了 hero 的扩展包职业载入时已经去掉（heroPackSkill），这里管其余的人（穆弘）。
+ */
+export const isFriendlyHero = (u: Unit): boolean => (u.side === 'player' || u.side === 'ally') && u.team === undefined && !u.officer && !GRUNT_CLASSES.has(u.classId) && !OFFICER_CLASSES.has(u.classId);
+export const HERO_RANGED: [number, number] = [1, 0.6];
+
 export function critChance(att: Unit, skill: SkillDef): number {
-  const x = Math.max(0, att.stats.crit + skill.critMod) * (isEnemyHero(att) ? ENEMY_HERO_CRIT : 1);
+  const mod = skill.volley && skill.critMod < 0 && isFriendlyHero(att) ? 0 : skill.critMod;
+  const x = Math.max(0, att.stats.crit + mod) * (isEnemyHero(att) ? ENEMY_HERO_CRIT : 1);
   return Math.floor((100 * x * x) / (x * x + CRIT_HALF * CRIT_HALF));
 }
 
@@ -89,10 +98,11 @@ export const RANGED_MIN = 0.1;
 
 export function rangedFactor(att: Unit, def: { x: number; y: number }, skill: SkillDef): number {
   // 敌兵远射技：固定系数，不再按距离打折（§6.6）
-  if (skill.damageScale !== undefined) return skill.damageScale;
+  const friendly = isFriendlyHero(att);
+  if (skill.damageScale !== undefined && !(skill.volley && friendly)) return skill.damageScale;
   if (skill.type !== 10 && !skill.rangedDamage) return 1;
   const hi = Math.max(1, skill.rangeMax + att.stats.rangeBonus);
-  const [near, far] = skill.rangedDamage ?? [RANGED_MAX, RANGED_MIN];
+  const [near, far] = skill.rangedDamage ?? (friendly ? HERO_RANGED : [RANGED_MAX, RANGED_MIN]);
   if (hi <= 1) return near;
   const d = Math.min(hi, Math.max(1, dist(att, def)));
   return near - ((near - far) * (d - 1)) / (hi - 1);

@@ -413,7 +413,9 @@ describe('命中与伤害', () => {
       const crit = rng.chance(critChance(att, bow));
       const variation = 0.9 + rng.next() * 0.2;
       expect(rollAttack(att, target, bow, new Rng(7), true).damage).toBe(Math.floor((crit ? c : n) * factor * variation));
-      expect(rangedFactor(att, target, { ...bow, rangedDamage: undefined })).toBeCloseTo(factor - 0.5);
+      // 不写 rangedDamage：敌方按 50%→10%，我方好汉按 100%→60%（负责人 2026-11-30）
+      expect(rangedFactor({ ...att, side: 'enemy' }, target, { ...bow, rangedDamage: undefined })).toBeCloseTo(factor - 0.5);
+      expect(rangedFactor(att, target, { ...bow, rangedDamage: undefined })).toBeCloseTo(factor);
     }
     const att = unit({ x: 0, y: 10, stats: { ...a.stats, rangeBonus: 2 } });
     expect(rangedFactor(att, target, bow)).toBeCloseTo(0.6);
@@ -422,7 +424,7 @@ describe('命中与伤害', () => {
   it('远程攻击按距离打折：距离 1 为 50%，最远射程为 10%', () => {
     const bow = { ...punch, type: 10, rangeMin: 1, rangeMax: 8 };
     const d = unit({ side: 'enemy', x: 0, y: 0 });
-    const at = (y: number) => unit({ side: 'player', x: 0, y });
+    const at = (y: number) => unit({ side: 'enemy', x: 0, y });
     expect(rangedFactor(at(1), d, bow)).toBeCloseTo(0.5);
     expect(rangedFactor(at(8), d, bow)).toBeCloseTo(0.1);
     expect(rangedFactor(at(4), d, bow)).toBeCloseTo(0.5 - (0.4 * 3) / 7);
