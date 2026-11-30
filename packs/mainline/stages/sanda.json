@@ -4416,7 +4416,8 @@
   },
   {
    "id": "hall1",
-   "class": 19,
+   "class": "lulin-chief",
+   "name": "祝家庄教头",
    "side": "enemy",
    "x": 30,
    "y": 10,
@@ -4424,11 +4425,14 @@
    "facing": 2,
    "ai": "intercept",
    "levelOffset": 0,
-   "name": "祝家庄庄客"
+   "skills": [
+    "zt-la"
+   ]
   },
   {
    "id": "hall2",
-   "class": 40,
+   "class": "lulin-chief",
+   "name": "祝家庄教头",
    "side": "enemy",
    "x": 32,
    "y": 10,
@@ -4436,7 +4440,9 @@
    "facing": 2,
    "ai": "intercept",
    "levelOffset": 0,
-   "name": "祝家庄庄客"
+   "skills": [
+    "zt-la"
+   ]
   },
   {
    "id": "hall3",
