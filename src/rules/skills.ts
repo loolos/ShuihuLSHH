@@ -244,6 +244,7 @@ export function skillBonusText(s: SkillDef): string {
   if (isSupportSkill(s)) {
     if (s.power > 0) parts.push(`${isAllyChargeSkill(s) ? '自身/友方回气' : isChargeSkill(s) ? '回气' : '回体'}1/${s.power}`);
     if (s.restoreHp) parts.push(`回体1/${s.restoreHp}`);
+    if (s.restoreMp) parts.push(`自身/友方回气1/${s.restoreMp}`);
   } else if (s.power) parts.push(`威${sign(s.power)}`);
   if (s.hitMod) parts.push(`命${sign(s.hitMod)}`);
   if (s.critMod) parts.push(`必${sign(s.critMod)}`);
@@ -276,7 +277,7 @@ export function skillTags(s: SkillDef): SkillTag[] {
   const cells = areaCells(openBoard, from, s, at).length;
   // 增益：带限时增益（含持续回体）；友方：能对相邻队友用（给队友加增益 / 援气）【新】（负责人 2026-11-26）
   const buffTag: SkillTag[] = [...(s.selfBuffs?.length || s.healRegen ? ['增益' as const] : []), ...(s.buffAlly || isAllyChargeSkill(s) ? ['友方' as const] : [])];
-  if (isStanceSkill(s)) return buffTag;
+  if (isStanceSkill(s)) return s.restoreMp ? ['回气', ...buffTag] : buffTag;
   if (isChargeSkill(s)) return ['回气', ...buffTag];
   if (isHealSkill(s)) tags.push('回复');
   else if (self) tags.push('回旋');

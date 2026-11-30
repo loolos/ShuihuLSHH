@@ -1549,6 +1549,12 @@ export class Battle {
         this.emit({ type: 'message', text: `${u.name}使出${name}！` });
         const t = targets[0] ?? u; // buffAlly：自己或相邻队友
         if (t !== u) t.turnStart = null;
+        if (skill.restoreMp) {
+          // 神机助气（负责人 2026-11-30）：所选的人当场回最大气力 1/restoreMp
+          const mp0 = t.mp;
+          t.mp = Math.min(t.stats.maxMp, t.mp + Math.floor(t.stats.maxMp / skill.restoreMp));
+          this.emit({ type: 'hp', uid: t.uid, hp: t.hp, mp: t.mp, delta: 0, mpDelta: t.mp - mp0, text: name });
+        }
         return this.addBuffs(t, skill.selfBuffs, name);
       }
       if (skill.buffAlly && isChargeSkill(skill) && skill.restoreHp) {
