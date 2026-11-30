@@ -923,7 +923,7 @@
    "y": 22,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "hidden": true,
    "name": "举灯庄客",
    "levelOffset": -1
@@ -936,7 +936,7 @@
    "y": 11,
    "level": 30,
    "facing": 3,
-   "ai": 8,
+   "ai": "still",
    "hidden": true,
    "name": "挠钩手",
    "levelOffset": -1
@@ -949,7 +949,7 @@
    "y": 11,
    "level": 30,
    "facing": 3,
-   "ai": 8,
+   "ai": "still",
    "hidden": true,
    "name": "挠钩手",
    "levelOffset": -1
@@ -962,7 +962,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -976,7 +976,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 2
   },
@@ -988,7 +988,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1001,7 +1001,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1015,7 +1015,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "levelOffset": 1
   },
@@ -1027,7 +1027,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "挠钩手",
    "levelOffset": 1
@@ -1040,7 +1040,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1053,7 +1053,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客头目",
    "levelOffset": 2
@@ -1066,7 +1066,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1079,7 +1079,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1092,7 +1092,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客弓手",
    "levelOffset": 1
@@ -1105,7 +1105,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "挠钩手",
    "levelOffset": 1
@@ -1118,7 +1118,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄教头",
    "levelOffset": 2
@@ -1131,7 +1131,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客头目",
    "levelOffset": 2
@@ -1144,7 +1144,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1157,7 +1157,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1170,7 +1170,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客弓手",
    "levelOffset": 1
@@ -1183,7 +1183,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "挠钩手",
    "levelOffset": 1
@@ -1196,7 +1196,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1209,7 +1209,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客头目",
    "levelOffset": 2
@@ -1222,7 +1222,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1235,7 +1235,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1248,7 +1248,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客弓手",
    "levelOffset": 1
@@ -1261,7 +1261,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "挠钩手",
    "levelOffset": 1
@@ -1274,7 +1274,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1287,7 +1287,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客头目",
    "levelOffset": 2
@@ -1300,7 +1300,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1313,7 +1313,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1326,7 +1326,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客弓手",
    "levelOffset": 1
@@ -1339,7 +1339,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "挠钩手",
    "levelOffset": 1
@@ -1352,7 +1352,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄教头",
    "levelOffset": 2
@@ -1365,7 +1365,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客头目",
    "levelOffset": 2
@@ -1378,7 +1378,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1391,7 +1391,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1404,7 +1404,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客弓手",
    "levelOffset": 1
@@ -1417,7 +1417,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "挠钩手",
    "levelOffset": 1
@@ -1430,7 +1430,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1443,7 +1443,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客头目",
    "levelOffset": 2
@@ -1456,7 +1456,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1469,7 +1469,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1482,7 +1482,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客弓手",
    "levelOffset": 1
@@ -1495,7 +1495,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "挠钩手",
    "levelOffset": 1
@@ -1508,7 +1508,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1521,7 +1521,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客头目",
    "levelOffset": 2
@@ -1534,7 +1534,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1547,7 +1547,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1560,7 +1560,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客弓手",
    "levelOffset": 1
@@ -1573,7 +1573,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "挠钩手",
    "levelOffset": 1
@@ -1586,7 +1586,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1599,7 +1599,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客头目",
    "levelOffset": 2
@@ -1612,7 +1612,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1625,7 +1625,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1638,7 +1638,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客弓手",
    "levelOffset": 1
@@ -1651,7 +1651,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "挠钩手",
    "levelOffset": 1
@@ -1664,7 +1664,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1677,7 +1677,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客头目",
    "levelOffset": 2
@@ -1690,7 +1690,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1703,7 +1703,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1716,7 +1716,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客弓手",
    "levelOffset": 1
@@ -1729,7 +1729,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "挠钩手",
    "levelOffset": 1
@@ -1742,7 +1742,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1755,7 +1755,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客头目",
    "levelOffset": 2
@@ -1768,7 +1768,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1781,7 +1781,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1794,7 +1794,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客弓手",
    "levelOffset": 1
@@ -1807,7 +1807,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "挠钩手",
    "levelOffset": 1
@@ -1820,7 +1820,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1833,7 +1833,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客头目",
    "levelOffset": 2
@@ -1846,7 +1846,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1859,7 +1859,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1872,7 +1872,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客弓手",
    "levelOffset": 1
@@ -1885,7 +1885,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "挠钩手",
    "levelOffset": 1
@@ -1898,7 +1898,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1911,7 +1911,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客头目",
    "levelOffset": 2
@@ -1924,7 +1924,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1937,7 +1937,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1
@@ -1950,7 +1950,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客弓手",
    "levelOffset": 1
@@ -1963,7 +1963,7 @@
    "y": 0,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "挠钩手",
    "levelOffset": 1
@@ -1976,7 +1976,7 @@
    "y": 21,
    "level": 30,
    "facing": 1,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "守灯教头",
    "levelOffset": 2,
@@ -1992,7 +1992,7 @@
    "y": 23,
    "level": 30,
    "facing": 3,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "守灯教头",
    "levelOffset": 2,
@@ -2008,7 +2008,7 @@
    "y": 19,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "守灯庄客",
    "levelOffset": 1,
@@ -2024,7 +2024,7 @@
    "y": 19,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "守灯庄客",
    "levelOffset": 1,
@@ -2040,7 +2040,7 @@
    "y": 25,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "守灯庄客",
    "levelOffset": 1,
@@ -2056,7 +2056,7 @@
    "y": 25,
    "level": 30,
    "facing": 2,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "守灯庄客",
    "levelOffset": 1,
@@ -2072,7 +2072,7 @@
    "y": 23,
    "level": 30,
    "facing": 1,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "守灯弓手",
    "levelOffset": 1,
@@ -2088,7 +2088,7 @@
    "y": 21,
    "level": 30,
    "facing": 3,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "守灯弓手",
    "levelOffset": 1,
@@ -2104,7 +2104,7 @@
    "y": 37,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1,
@@ -2120,7 +2120,7 @@
    "y": 37,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客头目",
    "levelOffset": 2,
@@ -2136,7 +2136,7 @@
    "y": 37,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄庄客",
    "levelOffset": 1,
@@ -2152,7 +2152,7 @@
    "y": 39,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客弓手",
    "levelOffset": 1,
@@ -2168,7 +2168,7 @@
    "y": 39,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "庄客弓手",
    "levelOffset": 1,
@@ -2184,7 +2184,7 @@
    "y": 38,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄马军",
    "levelOffset": 2,
@@ -2200,7 +2200,7 @@
    "y": 38,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄马军",
    "levelOffset": 2,
@@ -2216,7 +2216,7 @@
    "y": 37,
    "level": 30,
    "facing": 0,
-   "ai": 0,
+   "ai": "default",
    "hidden": true,
    "name": "祝家庄马军",
    "levelOffset": 2,

@@ -23,7 +23,7 @@
       "y": 11,
       "facing": 0,
       "level": 10,
-      "ai": 8,
+      "ai": "still",
       "name": "酒保"
     },
     {
@@ -35,7 +35,7 @@
       "facing": 0,
       "level": 20,
       "hidden": true,
-      "ai": 8,
+      "ai": "still",
       "name": "黄文炳"
     },
     {

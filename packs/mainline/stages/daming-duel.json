@@ -60,7 +60,7 @@
       "level": 21,
       "name": "梁中书",
       "spectator": true,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "wenda",
@@ -71,7 +71,7 @@
       "level": 21,
       "name": "闻达",
       "spectator": true,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "watch-1",
@@ -82,7 +82,7 @@
       "level": 21,
       "name": "观战军士",
       "spectator": true,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "watch-2",
@@ -93,7 +93,7 @@
       "level": 21,
       "name": "观战军士",
       "spectator": true,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "watch-3",
@@ -104,7 +104,7 @@
       "level": 21,
       "name": "观战军士",
       "spectator": true,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "watch-4",
@@ -115,7 +115,7 @@
       "level": 21,
       "name": "观战军士",
       "spectator": true,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "watch-5",
@@ -126,7 +126,7 @@
       "level": 21,
       "name": "观战军士",
       "spectator": true,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "watch-6",
@@ -137,7 +137,7 @@
       "level": 21,
       "name": "观战军士",
       "spectator": true,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "watch-7",
@@ -148,7 +148,7 @@
       "level": 21,
       "name": "观战军士",
       "spectator": true,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "watch-8",
@@ -159,7 +159,7 @@
       "level": 21,
       "name": "观战军士",
       "spectator": true,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "watch-9",
@@ -170,7 +170,7 @@
       "level": 21,
       "name": "观战军士",
       "spectator": true,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "watch-10",
@@ -181,7 +181,7 @@
       "level": 21,
       "name": "观战军士",
       "spectator": true,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "watch-11",
@@ -192,7 +192,7 @@
       "level": 21,
       "name": "观战军士",
       "spectator": true,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "watch-12",
@@ -203,7 +203,7 @@
       "level": 21,
       "name": "观战军士",
       "spectator": true,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "watch-13",
@@ -214,7 +214,7 @@
       "level": 21,
       "name": "观战军士",
       "spectator": true,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "watch-14",
@@ -225,7 +225,7 @@
       "level": 21,
       "name": "观战军士",
       "spectator": true,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "watch-15",
@@ -236,7 +236,7 @@
       "level": 21,
       "name": "观战军士",
       "spectator": true,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "watch-16",
@@ -247,7 +247,7 @@
       "level": 21,
       "name": "观战军士",
       "spectator": true,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "watch-17",
@@ -258,7 +258,7 @@
       "level": 21,
       "name": "观战军士",
       "spectator": true,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "watch-18",
@@ -269,7 +269,7 @@
       "level": 21,
       "name": "观战军士",
       "spectator": true,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "watch-19",
@@ -280,7 +280,7 @@
       "level": 21,
       "name": "观战军士",
       "spectator": true,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "watch-20",
@@ -291,7 +291,7 @@
       "level": 21,
       "name": "观战军士",
       "spectator": true,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "watch-21",
@@ -302,7 +302,7 @@
       "level": 21,
       "name": "观战军士",
       "spectator": true,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "watch-22",
@@ -313,7 +313,7 @@
       "level": 21,
       "name": "观战军士",
       "spectator": true,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "watch-23",
@@ -324,7 +324,7 @@
       "level": 21,
       "name": "观战军士",
       "spectator": true,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "watch-24",
@@ -335,7 +335,7 @@
       "level": 21,
       "name": "观战军士",
       "spectator": true,
-      "ai": 8
+      "ai": "still"
     }
   ],
   "script": [

@@ -82,7 +82,7 @@
    "facing": 2,
    "level": 20,
    "hidden": true,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "chaogai",
@@ -93,7 +93,7 @@
    "facing": 2,
    "level": 22,
    "hidden": true,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "zhuangke1",
@@ -104,7 +104,7 @@
    "facing": 2,
    "level": 15,
    "hidden": true,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "zhuangke2",
@@ -115,7 +115,7 @@
    "facing": 2,
    "level": 15,
    "hidden": true,
-   "ai": 8
+   "ai": "still"
   }
  ],
  "script": [

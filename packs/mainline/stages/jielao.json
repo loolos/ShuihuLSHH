@@ -206,7 +206,7 @@
    "level": 30,
    "facing": 2,
    "name": "包节级",
-   "ai": 13,
+   "ai": "patrol",
    "seer": 3,
    "trusts": [
     "lehe"
@@ -264,7 +264,7 @@
    "y": 10,
    "level": 30,
    "facing": 3,
-   "ai": 13,
+   "ai": "patrol",
    "seer": 2,
    "trusts": [
     "lehe"
@@ -290,7 +290,7 @@
    "y": 3,
    "level": 30,
    "facing": 3,
-   "ai": 8,
+   "ai": "still",
    "seer": 3,
    "trusts": [
     "lehe"
@@ -306,7 +306,7 @@
    "y": 14,
    "level": 30,
    "facing": 3,
-   "ai": 8,
+   "ai": "still",
    "seer": 2,
    "trusts": [
     "lehe"
@@ -322,7 +322,7 @@
    "y": 6,
    "level": 30,
    "facing": 2,
-   "ai": 13,
+   "ai": "patrol",
    "seer": 2,
    "trusts": [
     "lehe"
@@ -348,7 +348,7 @@
    "y": 2,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "name": "狱卒",
    "levelOffset": 0,
    "tags": [
@@ -363,7 +363,7 @@
    "y": 3,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "name": "狱卒",
    "levelOffset": 0,
    "tags": [
@@ -378,7 +378,7 @@
    "y": 4,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "name": "狱卒",
    "levelOffset": 0,
    "tags": [
@@ -393,7 +393,7 @@
    "y": 2,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "name": "狱卒",
    "levelOffset": 0,
    "tags": [
@@ -408,7 +408,7 @@
    "y": 3,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "name": "狱卒",
    "levelOffset": 0,
    "tags": [
@@ -423,7 +423,7 @@
    "y": 4,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "name": "狱卒",
    "levelOffset": 0,
    "tags": [
@@ -438,7 +438,7 @@
    "y": 17,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "name": "狱卒",
    "levelOffset": 0,
    "tags": [
@@ -453,7 +453,7 @@
    "y": 17,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "name": "狱卒",
    "levelOffset": 0,
    "tags": [
@@ -468,7 +468,7 @@
    "y": 17,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "name": "狱卒",
    "levelOffset": 0,
    "tags": [
@@ -483,7 +483,7 @@
    "y": 17,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "name": "狱卒",
    "levelOffset": 0,
    "tags": [
@@ -498,7 +498,7 @@
    "y": 16,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "name": "弓手",
    "levelOffset": 0,
    "tags": [
@@ -513,7 +513,7 @@
    "y": 16,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "name": "弓手",
    "levelOffset": 0,
    "tags": [
@@ -1176,37 +1176,37 @@
     [
      "setAi",
      "baoji",
-     0
+     "default"
     ],
     [
      "setAi",
      "@ya",
-     0
+     "default"
     ],
     [
      "setAi",
      "@yb",
-     0
+     "default"
     ],
     [
      "setAi",
      "xl0",
-     0
+     "default"
     ],
     [
      "setAi",
      "xl1",
-     0
+     "default"
     ],
     [
      "setAi",
      "xl2",
-     0
+     "default"
     ],
     [
      "setAi",
      "xl3",
-     0
+     "default"
     ]
    ]
   },

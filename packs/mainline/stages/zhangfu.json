@@ -35,7 +35,7 @@
       "x": 4,
       "y": 8,
       "level": 1,
-      "ai": 8,
+      "ai": "still",
       "hidden": true
     },
     {
@@ -45,7 +45,7 @@
       "x": 3,
       "y": 9,
       "level": 1,
-      "ai": 8,
+      "ai": "still",
       "name": "玉兰",
       "hidden": true
     },
@@ -56,7 +56,7 @@
       "x": 7,
       "y": 9,
       "level": 1,
-      "ai": 8,
+      "ai": "still",
       "name": "张府亲随",
       "hidden": true
     },
@@ -67,7 +67,7 @@
       "x": 17,
       "y": 11,
       "level": 1,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "guard-a",
@@ -76,7 +76,7 @@
       "x": 3,
       "y": 5,
       "level": 1,
-      "ai": 8,
+      "ai": "still",
       "name": "张府军汉",
       "hidden": true
     },
@@ -87,7 +87,7 @@
       "x": 6,
       "y": 4,
       "level": 1,
-      "ai": 8,
+      "ai": "still",
       "name": "张府军汉",
       "hidden": true
     },
@@ -98,7 +98,7 @@
       "x": 10,
       "y": 9,
       "level": 1,
-      "ai": 8,
+      "ai": "still",
       "name": "防送公人",
       "hidden": true
     },
@@ -109,7 +109,7 @@
       "x": 10,
       "y": 11,
       "level": 1,
-      "ai": 8,
+      "ai": "still",
       "name": "防送公人",
       "hidden": true
     },
@@ -120,7 +120,7 @@
       "x": 16,
       "y": 12,
       "level": 1,
-      "ai": 8,
+      "ai": "still",
       "hidden": true
     }
   ],

@@ -31,7 +31,7 @@
    "facing": 1,
    "level": 20,
    "name": "宋清",
-   "ai": 8,
+   "ai": "still",
    "hidden": true
   },
   {
@@ -43,7 +43,7 @@
    "facing": 3,
    "level": 30,
    "name": "柴进",
-   "ai": 8,
+   "ai": "still",
    "hidden": true
   },
   {
@@ -55,7 +55,7 @@
    "facing": 3,
    "level": 10,
    "name": "庄客",
-   "ai": 8,
+   "ai": "still",
    "hidden": true
   },
   {
@@ -67,7 +67,7 @@
    "facing": 1,
    "level": 27,
    "name": "武松",
-   "ai": 8,
+   "ai": "still",
    "hidden": true
   }
  ],

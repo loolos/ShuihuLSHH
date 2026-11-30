@@ -9,33 +9,11 @@ import { expandScript, stageBoard } from '../../src/packs/build.ts';
 import { useDiskCustomMaps } from '../../src/packs/custom-maps-node.ts';
 import type { PackBlockJson, PackOpJson, PackStageJson, PackTrigger, PackUnitJson } from '../../src/packs/types.ts';
 import type { FileSource } from '../../src/rules/load.ts';
+import { AI_MODES, type AiName, type AiRef } from '../../src/rules/ai-modes.ts';
 import { DATA, NodeFiles } from '../sim-lib.ts';
 
-/** AI 模式的名字（src/rules/ai.ts 的 planAi；关卡 JSON 里仍写数字） */
-export const AI = {
-  /** 原版默认：找最近的打 */
-  default: 0,
-  /** 追击 target，只认目标 */
-  chase: 1,
-  /** 迎击：警戒半径内有敌人才出动 */
-  intercept: 2,
-  /** 固守：只打「移动 + 射程」内的，打不到不动 */
-  hold: 3,
-  /** 跟随 target，不打人 */
-  follow: 5,
-  /** 原地不动（剧情演员） */
-  still: 8,
-  /** 驻守：只从原位打射程内的 */
-  guard: 11,
-  /** 巡逻（潜行关，配 patrol） */
-  patrol: 13,
-  /** 逃跑 */
-  flee: 14,
-  /** 保镖：跟着 target，target 身边有敌人就出手 */
-  bodyguard: 15,
-  /** 直扑 target，顺路就打 */
-  rush: 16,
-} as const;
+/** AI 模式的名字（src/rules/ai-modes.ts）：AI.rush === 'rush'，生成的 JSON 里直接写名字。也可以直接写字符串 'rush'。 */
+export const AI = Object.fromEntries(Object.keys(AI_MODES).map((k) => [k, k])) as { readonly [K in AiName]: K };
 
 /** 朝向：0 = −y，1 = −x，2 = +y，3 = +x（屏幕上 −x 在左上、−y 在右上） */
 export type Facing = 0 | 1 | 2 | 3;
@@ -253,7 +231,7 @@ export class StageKit {
   }
 
   /** 亲兵：在 leader 身边围一圈，AI 保镖（跟着他，他身边有敌人就出手） */
-  bodyguard(leader: string, t: Troop & { prefix: string; side?: PackUnitJson['side']; ai?: number }): string[] {
+  bodyguard(leader: string, t: Troop & { prefix: string; side?: PackUnitJson['side']; ai?: AiRef }): string[] {
     const { prefix, side, ai = AI.bodyguard, ...troop } = t;
     const l = this.stage.units.find((u) => u.id === leader);
     if (!l) throw new Error(`${this.stage.id}: 没有单位 ${leader}`);

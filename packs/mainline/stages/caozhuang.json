@@ -28,7 +28,7 @@
       "name": "曹太公",
       "side": "ally",
       "level": 30,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "h1",
@@ -39,7 +39,7 @@
       "name": "猎户",
       "side": "ally",
       "level": 30,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "h2",
@@ -50,7 +50,7 @@
       "name": "猎户",
       "side": "ally",
       "level": 30,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "h3",
@@ -61,7 +61,7 @@
       "name": "猎户",
       "side": "ally",
       "level": 30,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "liguiqi",
@@ -73,7 +73,7 @@
       "hidden": true,
       "side": "ally",
       "level": 30,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "liyun",
@@ -85,7 +85,7 @@
       "hidden": true,
       "side": "ally",
       "level": 30,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "s1",
@@ -97,7 +97,7 @@
       "hidden": true,
       "side": "ally",
       "level": 30,
-      "ai": 8
+      "ai": "still"
     },
     {
       "id": "s2",
@@ -109,7 +109,7 @@
       "hidden": true,
       "side": "ally",
       "level": 30,
-      "ai": 8
+      "ai": "still"
     }
   ],
   "script": [

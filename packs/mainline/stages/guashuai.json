@@ -78,7 +78,7 @@
    "y": 6,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "spectator": true
   },
   {
@@ -89,7 +89,7 @@
    "y": 6,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "spectator": true,
    "name": "吴用"
   },
@@ -312,7 +312,7 @@
    "facing": 0,
    "levelOffset": 2,
    "name": "官兵",
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "g01",
@@ -324,7 +324,7 @@
    "facing": 0,
    "levelOffset": 2,
    "name": "都头",
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "g02",
@@ -336,7 +336,7 @@
    "facing": 0,
    "levelOffset": 2,
    "name": "弓手",
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "g03",
@@ -348,7 +348,7 @@
    "facing": 0,
    "levelOffset": 2,
    "name": "弓手",
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "g10",
@@ -360,7 +360,7 @@
    "facing": 0,
    "levelOffset": 2,
    "name": "官兵",
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "g11",
@@ -372,7 +372,7 @@
    "facing": 0,
    "levelOffset": 2,
    "name": "都头",
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "g12",
@@ -384,7 +384,7 @@
    "facing": 0,
    "levelOffset": 2,
    "name": "弓手",
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "g13",
@@ -396,7 +396,7 @@
    "facing": 0,
    "levelOffset": 2,
    "name": "弓手",
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "g20",
@@ -408,7 +408,7 @@
    "facing": 0,
    "levelOffset": 2,
    "name": "官兵",
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "g21",
@@ -420,7 +420,7 @@
    "facing": 0,
    "levelOffset": 2,
    "name": "都头",
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "g22",
@@ -432,7 +432,7 @@
    "facing": 0,
    "levelOffset": 2,
    "name": "弓手",
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "g23",
@@ -444,7 +444,7 @@
    "facing": 0,
    "levelOffset": 2,
    "name": "弓手",
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "ma0",
@@ -454,7 +454,7 @@
    "y": 28,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "enemyRank": "troop",
    "levelOffset": 2,
    "name": "连环马",
@@ -470,7 +470,7 @@
    "y": 27,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "enemyRank": "troop",
    "levelOffset": 2,
    "name": "连环马",
@@ -486,7 +486,7 @@
    "y": 28,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "enemyRank": "troop",
    "levelOffset": 2,
    "name": "连环马",
@@ -502,7 +502,7 @@
    "y": 27,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "enemyRank": "troop",
    "levelOffset": 2,
    "name": "连环马",
@@ -518,7 +518,7 @@
    "y": 28,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "enemyRank": "troop",
    "levelOffset": 2,
    "name": "连环马",
@@ -534,7 +534,7 @@
    "y": 27,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "enemyRank": "troop",
    "levelOffset": 2,
    "name": "连环马",
@@ -550,7 +550,7 @@
    "y": 28,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "enemyRank": "troop",
    "levelOffset": 2,
    "name": "连环马",
@@ -566,7 +566,7 @@
    "y": 27,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "enemyRank": "troop",
    "levelOffset": 2,
    "name": "连环马",
@@ -582,7 +582,7 @@
    "y": 28,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "enemyRank": "troop",
    "levelOffset": 2,
    "name": "连环马",
@@ -598,7 +598,7 @@
    "y": 27,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "enemyRank": "troop",
    "levelOffset": 2,
    "name": "连环马",
@@ -614,7 +614,7 @@
    "y": 31,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "enemyRank": "troop",
    "levelOffset": 2,
    "name": "连环马",
@@ -630,7 +630,7 @@
    "y": 30,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "enemyRank": "troop",
    "levelOffset": 2,
    "name": "连环马",
@@ -646,7 +646,7 @@
    "y": 31,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "enemyRank": "troop",
    "levelOffset": 2,
    "name": "连环马",
@@ -662,7 +662,7 @@
    "y": 30,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "enemyRank": "troop",
    "levelOffset": 2,
    "name": "连环马",
@@ -678,7 +678,7 @@
    "y": 31,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "enemyRank": "troop",
    "levelOffset": 2,
    "name": "连环马",
@@ -694,7 +694,7 @@
    "y": 30,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "enemyRank": "troop",
    "levelOffset": 2,
    "name": "连环马",
@@ -710,7 +710,7 @@
    "y": 31,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "enemyRank": "troop",
    "levelOffset": 2,
    "name": "连环马",
@@ -726,7 +726,7 @@
    "y": 30,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "enemyRank": "troop",
    "levelOffset": 2,
    "name": "连环马",
@@ -742,7 +742,7 @@
    "y": 31,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "enemyRank": "troop",
    "levelOffset": 2,
    "name": "连环马",
@@ -758,7 +758,7 @@
    "y": 30,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "enemyRank": "troop",
    "levelOffset": 2,
    "name": "连环马",
@@ -2276,7 +2276,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -2409,7 +2409,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -2542,7 +2542,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -2675,7 +2675,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -2808,7 +2808,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -2941,7 +2941,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -3074,7 +3074,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -3207,7 +3207,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -3340,7 +3340,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -3473,7 +3473,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -3606,7 +3606,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -3739,7 +3739,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -3872,7 +3872,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -4005,7 +4005,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -4138,7 +4138,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -4271,7 +4271,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -4404,7 +4404,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -4537,7 +4537,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -4670,7 +4670,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -4803,7 +4803,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -4936,7 +4936,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -5069,7 +5069,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -5202,7 +5202,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -5335,7 +5335,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -5468,7 +5468,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -5601,7 +5601,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -5734,7 +5734,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -5867,7 +5867,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -6000,7 +6000,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -6133,7 +6133,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -6266,7 +6266,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -6399,7 +6399,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -6532,7 +6532,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -6665,7 +6665,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -6798,7 +6798,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -6931,7 +6931,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -7064,7 +7064,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -7197,7 +7197,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -7330,7 +7330,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -7463,7 +7463,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -7596,7 +7596,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -7729,7 +7729,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -7862,7 +7862,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -7995,7 +7995,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -8128,7 +8128,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -8261,7 +8261,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -8394,7 +8394,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -8527,7 +8527,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -8660,7 +8660,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -8793,7 +8793,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -8926,7 +8926,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -9059,7 +9059,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -9192,7 +9192,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -9325,7 +9325,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -9458,7 +9458,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -9591,7 +9591,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -9724,7 +9724,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -9857,7 +9857,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -9990,7 +9990,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -10123,7 +10123,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ],
     [
      "flag",
@@ -10718,7 +10718,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -10757,7 +10757,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -10796,7 +10796,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -10835,7 +10835,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -10874,7 +10874,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -10913,7 +10913,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -10952,7 +10952,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -10991,7 +10991,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -11030,7 +11030,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -11069,7 +11069,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -11108,7 +11108,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -11147,7 +11147,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -11186,7 +11186,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -11225,7 +11225,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -11264,7 +11264,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -11303,7 +11303,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -11342,7 +11342,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -11381,7 +11381,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -11420,7 +11420,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -11459,7 +11459,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -11498,7 +11498,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -11537,7 +11537,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -11576,7 +11576,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -11615,7 +11615,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -11654,7 +11654,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -11693,7 +11693,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -11732,7 +11732,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -11771,7 +11771,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -11810,7 +11810,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -11849,7 +11849,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -11888,7 +11888,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -11927,7 +11927,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -11966,7 +11966,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -12005,7 +12005,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -12044,7 +12044,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -12083,7 +12083,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -12122,7 +12122,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -12161,7 +12161,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -12200,7 +12200,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -12239,7 +12239,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -12278,7 +12278,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -12317,7 +12317,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -12356,7 +12356,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -12395,7 +12395,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -12434,7 +12434,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -12473,7 +12473,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -12512,7 +12512,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -12551,7 +12551,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -12590,7 +12590,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -12629,7 +12629,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -12668,7 +12668,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -12707,7 +12707,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -12746,7 +12746,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -12785,7 +12785,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -12824,7 +12824,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -12863,7 +12863,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -12902,7 +12902,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -12941,7 +12941,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -12980,7 +12980,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -13019,7 +13019,7 @@
     [
      "setAi",
      "@ma",
-     0
+     "default"
     ]
    ]
   },
@@ -13066,7 +13066,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -13117,7 +13117,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -13168,7 +13168,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -13219,7 +13219,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -13270,7 +13270,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -13321,7 +13321,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -13372,7 +13372,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -13423,7 +13423,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -13474,7 +13474,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -13525,7 +13525,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -13576,7 +13576,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -13627,7 +13627,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -13678,7 +13678,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -13729,7 +13729,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -13780,7 +13780,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -13831,7 +13831,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -13882,7 +13882,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -13933,7 +13933,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -13984,7 +13984,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -14035,7 +14035,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -14086,7 +14086,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -14137,7 +14137,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -14188,7 +14188,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -14239,7 +14239,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -14290,7 +14290,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -14341,7 +14341,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -14392,7 +14392,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -14443,7 +14443,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -14494,7 +14494,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -14545,7 +14545,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -14596,7 +14596,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -14647,7 +14647,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -14698,7 +14698,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -14749,7 +14749,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -14800,7 +14800,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -14851,7 +14851,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -14902,7 +14902,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -14953,7 +14953,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -15004,7 +15004,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -15055,7 +15055,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -15106,7 +15106,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -15157,7 +15157,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -15208,7 +15208,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -15259,7 +15259,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -15310,7 +15310,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -15361,7 +15361,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -15412,7 +15412,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -15463,7 +15463,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -15514,7 +15514,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -15565,7 +15565,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -15616,7 +15616,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -15667,7 +15667,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -15718,7 +15718,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -15769,7 +15769,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -15820,7 +15820,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -15871,7 +15871,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -15922,7 +15922,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -15973,7 +15973,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -16024,7 +16024,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",
@@ -16075,7 +16075,7 @@
     [
      "setAi",
      "@mb",
-     0
+     "default"
     ],
     [
      "flag",

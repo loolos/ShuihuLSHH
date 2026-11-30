@@ -2,6 +2,7 @@
 // 载入时（src/packs/build.ts）接到原版编号后面。原版素材一律按编号引用，不复制。
 
 import type { RecolorGroup } from './recolor.ts';
+import type { AiRef } from '../rules/ai-modes.ts';
 import type { BuffStat, HitFx } from '../rules/data.ts';
 
 export type StatBlock = { hp: number; mp: number; attack: number; defense: number; hit: number; agility: number; crit: number };
@@ -388,8 +389,8 @@ export interface PackUnitJson {
   spectator?: boolean;
   /** 只在对话里出声、不上地图：开局隐藏，say 点名时也不登场（例如景阳冈的酒家） */
   offstage?: boolean;
-  /** AI 模式（§8），默认 0 */
-  ai?: number;
+  /** AI 模式（§8），名字（src/rules/ai-modes.ts，如 "intercept"）或数字，默认 default（0） */
+  ai?: AiRef;
   /** AI 12（守屋）的屋子范围 [x1, y1, x2, y2]（含边界）：有敌人进来之前原地驻守，进来后转为模式 0 出战 */
   guardArea?: [number, number, number, number];
   /** AI 模式 1/5/10 的目标人物（单位 id；按职业找人，所以目标的职业要唯一） */

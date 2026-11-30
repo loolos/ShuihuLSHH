@@ -39,7 +39,7 @@
    "y": 34,
    "level": 30,
    "facing": 0,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "shixiu",
@@ -49,7 +49,7 @@
    "y": 33,
    "level": 30,
    "facing": 0,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "sunxin",
@@ -59,7 +59,7 @@
    "y": 35,
    "level": 30,
    "facing": 0,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "gudasao",
@@ -69,7 +69,7 @@
    "y": 35,
    "level": 30,
    "facing": 0,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "lehe",
@@ -79,7 +79,7 @@
    "y": 35,
    "level": 30,
    "facing": 0,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "jiezhen",
@@ -89,7 +89,7 @@
    "y": 36,
    "level": 30,
    "facing": 0,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "jiebao",
@@ -99,7 +99,7 @@
    "y": 36,
    "level": 30,
    "facing": 0,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "zouyuan",
@@ -109,7 +109,7 @@
    "y": 37,
    "level": 30,
    "facing": 0,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "zourun",
@@ -119,7 +119,7 @@
    "y": 37,
    "level": 30,
    "facing": 0,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "luan",
@@ -129,7 +129,7 @@
    "y": 19,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "name": "铁棒栾廷玉"
   },
   {
@@ -140,7 +140,7 @@
    "y": 15,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "name": "祝朝奉"
   },
   {
@@ -151,7 +151,7 @@
    "y": 16,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "name": "祝龙"
   },
   {
@@ -162,7 +162,7 @@
    "y": 15,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "name": "祝虎"
   },
   {
@@ -173,7 +173,7 @@
    "y": 16,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "name": "祝彪"
   },
   {
@@ -184,7 +184,7 @@
    "y": 21,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "name": "祝家庄庄客",
    "tags": [
     "zk"
@@ -198,7 +198,7 @@
    "y": 21,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "name": "祝家庄庄客",
    "tags": [
     "zk"
@@ -212,7 +212,7 @@
    "y": 19,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "name": "祝家庄庄客",
    "tags": [
     "zk"
@@ -226,7 +226,7 @@
    "y": 19,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "name": "祝家庄庄客",
    "tags": [
     "zk"

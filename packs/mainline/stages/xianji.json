@@ -21,7 +21,7 @@
    "y": 8,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "name": "晁盖"
   },
   {
@@ -32,7 +32,7 @@
    "y": 8,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "name": "吴用"
   },
   {
@@ -79,7 +79,7 @@
    "y": 10,
    "level": 30,
    "facing": 3,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "lehe",
@@ -89,7 +89,7 @@
    "y": 11,
    "level": 30,
    "facing": 3,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "yanglin",
@@ -99,7 +99,7 @@
    "y": 11,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "name": "锦豹子杨林"
   },
   {
@@ -110,7 +110,7 @@
    "y": 10,
    "level": 30,
    "facing": 1,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "pengqi",

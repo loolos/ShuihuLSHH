@@ -48,7 +48,7 @@
    "hidden": true,
    "side": "ally",
    "level": 30,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "yinger",
@@ -60,7 +60,7 @@
    "hidden": true,
    "side": "ally",
    "level": 30,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "shiqian",

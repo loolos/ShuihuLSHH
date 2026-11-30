@@ -39,7 +39,7 @@
       "x": 4,
       "y": 16,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 2,
       "name": "张千"
     },
@@ -50,7 +50,7 @@
       "x": 3,
       "y": 16,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 2,
       "name": "李万"
     },
@@ -61,7 +61,7 @@
       "x": 3,
       "y": 21,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 0
     },
     {
@@ -71,7 +71,7 @@
       "x": 3,
       "y": 5,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 2,
       "hidden": true
     },
@@ -82,7 +82,7 @@
       "x": 3,
       "y": 2,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 2,
       "hidden": true
     },
@@ -93,7 +93,7 @@
       "x": 13,
       "y": 10,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 2,
       "hidden": true
     },
@@ -104,7 +104,7 @@
       "x": 13,
       "y": 11,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 2,
       "hidden": true
     },
@@ -115,7 +115,7 @@
       "x": 14,
       "y": 11,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 2,
       "hidden": true
     },
@@ -126,7 +126,7 @@
       "x": 14,
       "y": 10,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 2,
       "name": "庄客",
       "hidden": true,
@@ -141,7 +141,7 @@
       "x": 15,
       "y": 11,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 2,
       "name": "庄客",
       "hidden": true,
@@ -156,7 +156,7 @@
       "x": 15,
       "y": 10,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 2,
       "name": "庄客",
       "hidden": true,

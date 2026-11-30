@@ -58,7 +58,7 @@
       "y": 5,
       "level": 28,
       "levelOffset": 0,
-      "ai": 12,
+      "ai": "guardRoom",
       "facing": 2,
       "guardArea": [
         15,
@@ -183,7 +183,7 @@
       "x": 21,
       "y": 6,
       "level": 1,
-      "ai": 8,
+      "ai": "still",
       "hidden": true,
       "name": "张太公女儿"
     },

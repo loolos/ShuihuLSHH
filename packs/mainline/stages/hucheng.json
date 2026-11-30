@@ -29,7 +29,7 @@
    "y": 9,
    "level": 30,
    "facing": 3,
-   "ai": 8,
+   "ai": "still",
    "name": "宋江"
   },
   {
@@ -40,7 +40,7 @@
    "y": 8,
    "level": 30,
    "facing": 3,
-   "ai": 8,
+   "ai": "still",
    "name": "吴用"
   },
   {
@@ -51,7 +51,7 @@
    "y": 10,
    "level": 30,
    "facing": 3,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "linchong",
@@ -61,7 +61,7 @@
    "y": 10,
    "level": 30,
    "facing": 3,
-   "ai": 8,
+   "ai": "still",
    "name": "林冲"
   },
   {
@@ -72,7 +72,7 @@
    "y": 8,
    "level": 30,
    "facing": 3,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "shixiu",
@@ -82,7 +82,7 @@
    "y": 11,
    "level": 30,
    "facing": 3,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "yangxiong",
@@ -92,7 +92,7 @@
    "y": 10,
    "level": 30,
    "facing": 3,
-   "ai": 8
+   "ai": "still"
   },
   {
    "id": "lvfang",
@@ -102,7 +102,7 @@
    "y": 8,
    "level": 30,
    "facing": 3,
-   "ai": 8,
+   "ai": "still",
    "name": "吕方",
    "hidden": true
   },
@@ -114,7 +114,7 @@
    "y": 9,
    "level": 30,
    "facing": 3,
-   "ai": 8,
+   "ai": "still",
    "name": "郭盛",
    "hidden": true
   },
@@ -126,7 +126,7 @@
    "y": 10,
    "level": 30,
    "facing": 3,
-   "ai": 8,
+   "ai": "still",
    "name": "阮小二",
    "hidden": true
   },
@@ -138,7 +138,7 @@
    "y": 11,
    "level": 30,
    "facing": 3,
-   "ai": 8,
+   "ai": "still",
    "name": "阮小五",
    "hidden": true
   },
@@ -150,7 +150,7 @@
    "y": 11,
    "level": 30,
    "facing": 3,
-   "ai": 8,
+   "ai": "still",
    "name": "阮小七",
    "hidden": true
   },
@@ -162,7 +162,7 @@
    "y": 9,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "name": "飞天虎扈成",
    "hidden": true
   }

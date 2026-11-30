@@ -40,7 +40,7 @@
    "facing": 1,
    "level": 10,
    "name": "武大郎",
-   "ai": 8,
+   "ai": "still",
    "hidden": true
   },
   {
@@ -51,7 +51,7 @@
    "y": 5,
    "facing": 2,
    "level": 10,
-   "ai": 8,
+   "ai": "still",
    "hidden": true
   },
   {
@@ -62,7 +62,7 @@
    "y": 7,
    "facing": 1,
    "level": 30,
-   "ai": 8,
+   "ai": "still",
    "hidden": true
   },
   {
@@ -74,7 +74,7 @@
    "facing": 2,
    "level": 20,
    "name": "王婆",
-   "ai": 8,
+   "ai": "still",
    "hidden": true
   },
   {
@@ -86,7 +86,7 @@
    "facing": 0,
    "level": 8,
    "name": "郓哥",
-   "ai": 8,
+   "ai": "still",
    "hidden": true
   },
   {
@@ -98,7 +98,7 @@
    "facing": 3,
    "level": 20,
    "name": "何九叔",
-   "ai": 8,
+   "ai": "still",
    "hidden": true
   }
  ],

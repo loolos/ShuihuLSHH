@@ -9,9 +9,9 @@
  "bgm": ["sad", "story"],
  "units": [
   { "id": "wangjin", "class": 1, "side": "player", "x": 0, "y": 8, "facing": 3, "level": 4, "hidden": true },
-  { "id": "wangmu", "class": 18, "side": "ally", "x": 10, "y": 5, "facing": 2, "level": 1, "name": "王母", "ai": 8, "hidden": true },
-  { "id": "zhangpai", "class": 32, "side": "ally", "x": 27, "y": 8, "facing": 1, "level": 4, "name": "张牌", "ai": 8, "hidden": true },
-  { "id": "lipai", "class": 33, "side": "ally", "x": 27, "y": 9, "facing": 1, "level": 4, "name": "李牌", "ai": 8, "hidden": true }
+  { "id": "wangmu", "class": 18, "side": "ally", "x": 10, "y": 5, "facing": 2, "level": 1, "name": "王母", "ai": "still", "hidden": true },
+  { "id": "zhangpai", "class": 32, "side": "ally", "x": 27, "y": 8, "facing": 1, "level": 4, "name": "张牌", "ai": "still", "hidden": true },
+  { "id": "lipai", "class": 33, "side": "ally", "x": 27, "y": 9, "facing": 1, "level": 4, "name": "李牌", "ai": "still", "hidden": true }
  ],
  "script": [
   { "on": "start", "do": [

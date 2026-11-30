@@ -21,7 +21,7 @@
    "y": 4,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "hidden": true,
    "name": "天子"
   },
@@ -33,7 +33,7 @@
    "y": 7,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "hidden": true,
    "name": "殿帅府太尉高俅"
   },
@@ -45,7 +45,7 @@
    "y": 6,
    "level": 30,
    "facing": 3,
-   "ai": 8,
+   "ai": "still",
    "hidden": true,
    "name": "文官",
    "tags": [
@@ -60,7 +60,7 @@
    "y": 8,
    "level": 30,
    "facing": 3,
-   "ai": 8,
+   "ai": "still",
    "hidden": true,
    "name": "文官",
    "tags": [
@@ -75,7 +75,7 @@
    "y": 6,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "hidden": true,
    "name": "武官",
    "tags": [
@@ -90,7 +90,7 @@
    "y": 8,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "hidden": true,
    "name": "武官",
    "tags": [
@@ -105,7 +105,7 @@
    "y": 12,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "hidden": true,
    "name": "双鞭呼延灼"
   },
@@ -117,7 +117,7 @@
    "y": 13,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "hidden": true,
    "name": "百胜将韩滔"
   },
@@ -129,7 +129,7 @@
    "y": 13,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "hidden": true,
    "name": "天目将彭玘"
   }

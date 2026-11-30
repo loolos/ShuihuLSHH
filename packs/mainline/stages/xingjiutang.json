@@ -44,7 +44,7 @@
       "x": 7,
       "y": 10,
       "level": 5,
-      "ai": 8,
+      "ai": "still",
       "name": "小喽啰"
     },
     {
@@ -54,7 +54,7 @@
       "x": 13,
       "y": 10,
       "level": 5,
-      "ai": 8,
+      "ai": "still",
       "name": "小喽啰"
     },
     {
@@ -64,7 +64,7 @@
       "x": 10,
       "y": 16,
       "level": 5,
-      "ai": 8,
+      "ai": "still",
       "hidden": true,
       "name": "燕顺"
     },
@@ -75,7 +75,7 @@
       "x": 11,
       "y": 16,
       "level": 5,
-      "ai": 8,
+      "ai": "still",
       "hidden": true,
       "name": "王英"
     },
@@ -86,7 +86,7 @@
       "x": 9,
       "y": 16,
       "level": 5,
-      "ai": 8,
+      "ai": "still",
       "hidden": true,
       "name": "郑天寿"
     },
@@ -97,7 +97,7 @@
       "x": 10,
       "y": 17,
       "level": 5,
-      "ai": 8,
+      "ai": "still",
       "hidden": true,
       "name": "刘高妻"
     }

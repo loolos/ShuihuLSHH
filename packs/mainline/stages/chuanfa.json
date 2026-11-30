@@ -22,7 +22,7 @@
    "y": 3,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "name": "罗真人"
   },
   {
@@ -42,7 +42,7 @@
    "y": 6,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "name": "公孙胜"
   },
   {
@@ -53,7 +53,7 @@
    "y": 4,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "name": "青衣童子"
   },
   {
@@ -64,7 +64,7 @@
    "y": 4,
    "level": 30,
    "facing": 3,
-   "ai": 8,
+   "ai": "still",
    "hidden": true,
    "name": "黄巾力士"
   },

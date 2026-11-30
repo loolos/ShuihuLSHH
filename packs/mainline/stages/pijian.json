@@ -36,7 +36,7 @@
    "y": 3,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "spectator": true,
    "name": "罗真人"
   },
@@ -48,7 +48,7 @@
    "y": 6,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "spectator": true,
    "name": "公孙胜"
   },
@@ -60,7 +60,7 @@
    "y": 7,
    "level": 30,
    "facing": 0,
-   "ai": 8,
+   "ai": "still",
    "spectator": true
   },
   {
@@ -80,7 +80,7 @@
    "y": 4,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "spectator": true,
    "hidden": true,
    "name": "青衣童子"
@@ -93,7 +93,7 @@
    "y": 11,
    "level": 30,
    "facing": 1,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      7,
@@ -116,7 +116,7 @@
    "y": 14,
    "level": 30,
    "facing": 1,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      13,
@@ -139,7 +139,7 @@
    "y": 12,
    "level": 30,
    "facing": 1,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      2,
@@ -162,7 +162,7 @@
    "y": 5,
    "level": 30,
    "facing": 1,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      18,
@@ -185,7 +185,7 @@
    "y": 8,
    "level": 30,
    "facing": 1,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      9,
@@ -208,7 +208,7 @@
    "y": 18,
    "level": 30,
    "facing": 1,
-   "ai": 8,
+   "ai": "still",
    "watch": 3,
    "levelOffset": -8,
    "name": "道童"
@@ -221,7 +221,7 @@
    "y": 8,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "watch": 2,
    "levelOffset": -8,
    "name": "道童"
@@ -234,7 +234,7 @@
    "y": 8,
    "level": 30,
    "facing": 2,
-   "ai": 8,
+   "ai": "still",
    "watch": 2,
    "levelOffset": -8,
    "name": "道童"
@@ -247,7 +247,7 @@
    "y": 4,
    "level": 30,
    "facing": 3,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      7,
@@ -270,7 +270,7 @@
    "y": 6,
    "level": 30,
    "facing": 1,
-   "ai": 13,
+   "ai": "patrol",
    "patrol": [
     [
      13,

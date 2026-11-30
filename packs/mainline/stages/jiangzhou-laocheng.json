@@ -35,7 +35,7 @@
       "x": 10,
       "y": 22,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 0,
       "name": "张千"
     },
@@ -46,7 +46,7 @@
       "x": 12,
       "y": 22,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 0,
       "name": "李万"
     },
@@ -57,7 +57,7 @@
       "x": 12,
       "y": 11,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 2,
       "name": "管营"
     },
@@ -68,7 +68,7 @@
       "x": 11,
       "y": 14,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 2,
       "name": "差拨"
     },
@@ -79,7 +79,7 @@
       "x": 20,
       "y": 7,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 2,
       "hidden": true
     },
@@ -90,7 +90,7 @@
       "x": 20,
       "y": 8,
       "level": 30,
-      "ai": 8,
+      "ai": "still",
       "facing": 2,
       "hidden": true
     }

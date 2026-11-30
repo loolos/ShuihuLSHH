@@ -30,12 +30,12 @@ k.save();                                                               // 先 c
 | `unit(id, 职业, 阵营, x, y, opts)`，`player` / `ally` / `enemy` | 加一个人；`exact: true` 一定站这一格；`face` 写朝向数字、格子或单位 id；其余字段照抄进 JSON |
 | `formation({ prefix, side, at, face, front, back, rear, flanks, spacing, … })` | 摆阵：前排以 `at` 为中心横着排开，后排在身后，第三排再往后，骑兵在前排两头外侧往前探一格；同组朝向一致，人人带标签 `prefix`（剧本写 `"@prefix"` 点整组） |
 | `wave({ turn, …阵型参数, narrate, focus, then, if, unless })` | 增援：照阵型摆好（隐藏），到回合整组登场（`["appear", "@prefix"]`）；`turn` 可写 `[从, 到]` 配 `if` 等条件 |
-| `bodyguard(头领, { prefix, cls, n })` | 亲兵围在头领身边，AI 保镖（15），目标 = 头领 |
+| `bodyguard(头领, { prefix, cls, n })` | 亲兵围在头领身边，AI 保镖（`bodyguard`），目标 = 头领 |
 | `block(on, ops, { if, unless, repeat })` | 加剧本区块（写法同关卡 JSON，§15.2「剧本简写」也能用） |
 | `staging([[谁, x, y, 朝向]...])` | 过场站位：每人走到一格（被占就走到最近的空格），都走完再转向 |
 | `check(unreachableOk)` | 站位能走、不重叠、id 不重复、剧本能展开；每个敌人（含隐藏增援，按它自己的格子）走得到开场的我方或友军 |
 | `save({ pack, dir, unreachableOk, force })` | 检查后写出 |
-| `AI` | AI 模式的名字（`AI.rush` = 16 直扑目标……），JSON 里仍是数字 |
+| `AI` | AI 模式的名字（`AI.rush` = `'rush'` 直扑目标……，全部见 `src/rules/ai-modes.ts`），JSON 里直接写名字 |
 | `say` / `narrate` / `flag` / `setAi` / `focus` / `victory` / `defeat` | 剧本指令的小帮手 |
 
 写出来的 JSON 照样受 `tests/stage-lint.test.ts` 检查；剧本里逐回合抄的区块可以再跑 `tools/compact-script.ts --write` 压缩。
