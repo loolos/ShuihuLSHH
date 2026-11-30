@@ -802,8 +802,55 @@
         ],
         [
           "say",
+          "caijiu",
+          "都头何在？与我把阶下这伙贼人一个个拿住，解来发落！"
+        ],
+        [
+          "say",
           "dutou",
           "把住前后门！前门有兵马堵着，后门也叫人守了！"
+        ],
+        [
+          "say",
+          "caijiu",
+          "通判，且随我到后堂吃茶，等他们拿了人来回话。"
+        ],
+        [
+          "say",
+          "huangwenbing",
+          "全仗相公虎威，这伙贼人插翅也难飞了。"
+        ],
+        [
+          "move",
+          "caijiu",
+          17,
+          2,
+          {
+            "through": true,
+            "nearest": true
+          }
+        ],
+        [
+          "move",
+          "huangwenbing",
+          16,
+          2,
+          {
+            "through": true,
+            "nearest": true
+          }
+        ],
+        [
+          "narrate",
+          "蔡九知府和黄文炳退入后堂去了，只留下都头和一众公人捉拿好汉。"
+        ],
+        [
+          "leave",
+          "caijiu"
+        ],
+        [
+          "leave",
+          "huangwenbing"
         ],
         [
           "appear",

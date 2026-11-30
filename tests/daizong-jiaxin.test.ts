@@ -150,7 +150,8 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第二十三
     expect(s.title).toBe('伪书事泄');
     expect(s.townAfter).toBe(11);
     expect(s.units.filter((u) => u.side === 'player').map((u) => u.id).sort()).toEqual(['daizong', 'hero', 'lijun', 'wangying', 'yanshun', 'zhugui']);
-    for (const id of ['huangwenbing', 'caijiu']) expect(get(id).side, id).toBe('enemy');
+    // 负责人 2026-11-30：蔡九、黄文炳下令拿人后退入后堂，不留在场上待命
+    for (const id of ['huangwenbing', 'caijiu']) { expect(get(id).side, id).toBe('enemy'); expect(get(id).present, id).toBe(false); }
     expect(get('daizong').present).toBe(false);
     expect(get('g1').present).toBe(true);
     expect(b.status).toBe('playing');
