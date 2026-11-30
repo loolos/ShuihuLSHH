@@ -798,6 +798,10 @@ def add_mount(args, scene, rider_root, rider):
             for n in (mat.node_tree.nodes if mat and mat.node_tree else []):
                 if n.type == 'BSDF_PRINCIPLED':
                     n.inputs['Base Color'].default_value = (*[lin(c) for c in rgb], 1.0)
+                    # 暗色马身上高光（白色反射）占比大，量化后发灰；换色的材质一律去掉高光
+                    for k, v in (('Roughness', 1.0), ('Specular IOR Level', 0.0), ('Specular', 0.0)):
+                        if k in n.inputs:
+                            n.inputs[k].default_value = v
     if args.mount_bulk:
         # 沿法线鼓起（Displace 不接贴图 = 整体外扩），细腿、细脖子相对加粗最多
         for o in new:
