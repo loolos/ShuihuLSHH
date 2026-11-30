@@ -1285,7 +1285,7 @@ describe.skipIf(!has)('孟州续篇：存档、援军与结算', () => {
       expect(out.some((e) => (e.type === 'say' || e.type === 'narrate') && e.text.includes('斩了'))).toBe(true);
     }
   });
-  it('解甲留锋串接在射戟与家书之间，三将断后、1/3/5回合分波且全敌败退才胜', () => {
+  it('解甲留锋串接在射戟与家书之间，三将断后、1/2/4回合分波且全敌败退才胜（负责人 2026-11-30 提前）', () => {
     const s=stage('liufeng'),b=new Battle(compileStage(rt,s,files,{seed:1}));
     expect(s.map).toEqual({base:'N03',crop:[10,14,16,20]});
     const defenders=s.units.filter(u=>['huarong','huangxin','qinming'].includes(u.id));
@@ -1321,13 +1321,13 @@ describe.skipIf(!has)('孟州续篇：存档、援军与结算', () => {
     const trigger=(turn:number)=>{b.turn=turn;(b as unknown as {runTurnTriggers:(n:number)=>void}).runTurnTriggers(turn-1);};
     const enemies=()=>b.active().filter(u=>u.side==='enemy');
     expect(enemies()).toHaveLength(6);enemies().forEach(kill);check();expect(b.status).toBe('playing');
-    trigger(2);expect(enemies()).toHaveLength(0);trigger(3);expect(enemies()).toHaveLength(8);
-    enemies().forEach(kill);check();expect(b.status).toBe('playing');trigger(4);expect(enemies()).toHaveLength(0);
-    trigger(5);expect(enemies()).toHaveLength(14);trigger(6);trigger(7);enemies().forEach(kill);check();expect(b.status).toBe('won');
+    trigger(2);expect(enemies()).toHaveLength(8);trigger(3);expect(enemies()).toHaveLength(8);
+    enemies().forEach(kill);check();expect(b.status).toBe('playing');trigger(3);expect(enemies()).toHaveLength(0);
+    trigger(4);expect(enemies()).toHaveLength(14);trigger(5);trigger(6);trigger(7);enemies().forEach(kill);check();expect(b.status).toBe('won');
     const text=s.script.flatMap(x=>x.do).filter(op=>op[0]==='say').map(op=>String(op[2])).join('');
     for(const phrase of ['高俅','城下之盟','压寨夫人','强抢民女','杀人放火','刘知寨'])expect(text).toContain(phrase);
     expect(text).not.toContain('【改写】');
-    expect(s.script.filter(x=>typeof x.on==='object'&&'turn'in x.on).map(x=>(x.on as {turn:number}).turn)).toEqual([2,3,4,5,6,7]);
+    expect(s.script.filter(x=>typeof x.on==='object'&&'turn'in x.on).map(x=>(x.on as {turn:number}).turn)).toEqual([2,2,4,4,6,7]);
     const list=insertPlaces(),c:CampaignState={version:1,stage:1,gold:0,members:[]};
     expect(pendingInsert(c,list,'N14','after','mainline/duiyingshan')).toBe('mainline/liufeng');
     expect(pendingInsert(c,list,'N14','after','mainline/liufeng')).toBe('mainline/shiyong');

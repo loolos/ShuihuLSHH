@@ -362,9 +362,24 @@ describe.skipIf(!has)('N01', () => {
     expect(c.members.find((m) => m.classId === 0)!.level).toBeGreaterThan(5);
   });
 
-  it('选人关：原版只有 Train1、Train2、N-add15 用指令 27，都选 1 人；重制版叫阵晁家庄每阵选一人单挑', () => {
+  it('选人关：原版只有 Train1、Train2、N-add15 用指令 27，都选 1 人；重制版叫阵晁家庄每阵选一人单挑，梁山泊前夺路选随主角突围的四人', () => {
     const uses = files.list('Map', '.pab').filter((f) => loadStage(files, data, path.basename(f, '.pab')).blocks.some((b) => b.ops.some((o) => o.op === 27)));
-    expect(uses.map((f) => path.basename(f, '.pab')).sort()).toEqual(['n-add13', 'n-add15', 'train1', 'train2']);
+    expect(uses.map((f) => path.basename(f, '.pab')).sort()).toEqual(['n-add13', 'n-add15', 'n-add16', 'train1', 'train2']);
+  });
+
+  it('梁山泊前夺路：开场主角一定上、另选四人随他突围，其余人退场（负责人 2026-11-30）', () => {
+    const b = new Battle(loadStage(files, data, 'N-add16', { seed: 1, text: tr }));
+    b.begin();
+    const p = b.pendingPick!;
+    expect(p.count).toBe(4);
+    const hero = b.units.find((u) => u.side === 'player' && u.classId === 0)!;
+    expect(p.required).toEqual([hero.uid]);
+    expect(p.candidates).not.toContain(hero.uid);
+    expect(p.recommended).toHaveLength(4);
+    expect(() => b.choose(p.recommended.slice(0, 3))).toThrow();
+    b.choose(p.recommended);
+    expect(b.turn).toBe(1);
+    expect(b.units.filter((u) => u.side === 'player' && u.present).map((u) => u.uid).sort()).toEqual([hero.uid, ...p.recommended].sort());
   });
 
   it('Train1：选 1 人与王進过招，其余人退场，选完才进第 1 回合；只有出场的人分全队经验', () => {

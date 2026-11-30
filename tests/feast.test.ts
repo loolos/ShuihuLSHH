@@ -68,8 +68,10 @@ describe.skipIf(!has)('请客：开场增益', () => {
     const plain = new Battle(loadStage(files, data, 'N-add16', { seed: 1, text: tr }));
     b.begin();
     plain.begin();
+    // 梁山泊前夺路开场先选随主角突围的四人（负责人 2026-11-30）
+    for (const x of [b, plain]) if (x.pendingPick) x.choose(x.pendingPick.recommended);
     const heroes = b.units.filter((u) => u.side === 'player' && u.present);
-    expect(heroes.length).toBeGreaterThan(10);
+    expect(heroes).toHaveLength(5);
     for (const u of heroes) {
       expect(u.buffs.find((x) => x.stat === 'defense')).toMatchObject({ value: 35, turns: FEAST_TURNS });
       const p = plain.units.find((x) => x.uid === u.uid)!;

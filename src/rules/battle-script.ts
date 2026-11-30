@@ -1077,13 +1077,17 @@ export const scriptMethods = {
       if (must.length && must.length >= (args.left ?? Infinity)) candidates = must;
       this.pickTo = { x: args.x ?? 0, y: args.y ?? 0 };
     }
-    const best = candidates.reduce<Unit | undefined>((a, u) => (!a || u.level > a.level ? u : a), undefined);
+    // 选几个人【新】（梁山泊前夺路：主角一定上，另选 count 人）：在场的主角不用选、不退场
+    const count = args?.count ?? 1;
+    const leader = args?.count && !args.keep ? mine.filter((u) => u.present && u.classId === 0) : [];
+    if (leader.length) candidates = candidates.filter((u) => !leader.includes(u));
+    const best = [...candidates].sort((a, c) => c.level - a.level || a.uid - c.uid).slice(0, count);
     this.pendingPick = {
       prompt: prompt || (/^train/i.test(this.name) ? '請選擇與王進過招的人' : '請選擇出戰的人'),
       candidates: candidates.map((u) => u.uid),
-      required: args?.keep ? [] : mine.filter((u) => !u.present && u.classId === 0).map((u) => u.uid),
-      count: 1,
-      recommended: best ? [best.uid] : [],
+      required: args?.keep ? [] : [...mine.filter((u) => !u.present && u.classId === 0), ...leader].map((u) => u.uid),
+      count,
+      recommended: best.map((u) => u.uid),
       ...(args?.keep ? { watch: true } : {}),
     };
     this.emit({ type: 'pick', pick: this.pendingPick });

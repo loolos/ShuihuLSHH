@@ -169,6 +169,8 @@ if (isMain && !parallel) {
     };
     const ev = [...b.begin()];
     while (b.pendingChoice) ev.push(...b.answer(0));
+    // 选人（只身断追兵、梁山泊前夺路、叫阵晁家庄）：选默认推荐的人（等级最高的）
+    while (b.pendingPick) ev.push(...b.choose(b.pendingPick.recommended));
     let guard = 0;
     while (b.status === 'playing' && guard++ < 60) {
       // 没有直接过关的区域时，用画面上标出的目标区域（区域只设标志、另有区块再过关，如旱地忽律放号箭）
@@ -385,6 +387,7 @@ if (isMain && !parallel) {
       if (process.env.TRACE_POS) console.log(`  回合 ${b.turn}:`, b.units.filter((u) => u.side === 'player' && u.present).map((u) => `${u.name}(${u.x},${u.y})`).join(' '), '发现', JSON.stringify(b.spotters));
       if (process.env.TRACE_TURN) { const n = (side: string) => b.active().filter((u) => u.side === side && !b.spectators.has(u.uid)).length; console.log(`  回合 ${b.turn}: 我方 ${n('player')} 友军 ${n('ally')} 敌 ${n('enemy')}`); }
       if (b.status === 'playing') ev.push(...b.endPlayerPhase());
+      while (b.pendingPick) ev.push(...b.choose(b.pendingPick.recommended));
     }
     // TRACE_MSG=正则：打印匹配的战报（三打祝家庄看开门、救人、拖人）
     if (process.env.TRACE_MSG) { const re = new RegExp(process.env.TRACE_MSG); let t = 0; for (const e of ev) { if (e.type === 'phase') t = e.turn; if ((e.type === 'message' || e.type === 'narrate') && re.test(e.text)) console.log('  ', t, e.text); } }
