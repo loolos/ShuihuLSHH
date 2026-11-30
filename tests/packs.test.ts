@@ -1251,7 +1251,7 @@ describe.skipIf(!has)('孟州续篇：存档、援军与结算', () => {
       const sj = b.unit(s.units.findIndex((u) => u.id === 'songjiang'))!;
       expect(sj.present).toBe(true);
     }
-    // 劫囚车：开场花荣、宋江绑在押送队里，敌人 AI 跳过被绑的人；第 2 回合花荣挣脱（不加防御），第 3 回合二龙山三人与 4 个官军，第 5 回合青州援军；
+    // 劫囚车：开场花荣、宋江绑在押送队里，敌人 AI 跳过被绑的人；第 2 回合花荣挣脱（不加防御），第 3 回合二龙山三人与 6 个官军（含兵马都监、马军统制），第 5 回合青州援军；
     // 打光官军后还得有人走到宋江身边打开囚车才过关
     {
       const s = stage('jieqiuche'), b = start('jieqiuche'), kill = killer(b, s, 'hero');
@@ -1272,7 +1272,7 @@ describe.skipIf(!has)('孟州续篇：存档、援军与结算', () => {
       while (b.turn < 3) b.endPlayerPhase();
       expect(here()).toEqual(expect.arrayContaining([cid('wusong'), 16, 14]));
       const early = b.units.filter((u) => u.side === 'enemy' && u.alive && u.present);
-      expect(early.length, '第 3 回合少量官军').toBe(4);
+      expect(early.length, '第 3 回合少量官军').toBe(6);
       for (const u of early) kill(u);
       while (b.turn < 5) b.endPlayerPhase();
       const wave = b.units.filter((u) => u.side === 'enemy' && u.alive && u.present);

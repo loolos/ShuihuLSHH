@@ -536,6 +536,32 @@
       ]
     },
     {
+      "side": "enemy",
+      "level": 29,
+      "levelOffset": 0,
+      "hidden": true,
+      "tags": [
+        "early-"
+      ],
+      "id": "early-5",
+      "class": "guanbing-chief",
+      "x": 14,
+      "y": 9
+    },
+    {
+      "side": "enemy",
+      "level": 29,
+      "levelOffset": 0,
+      "hidden": true,
+      "tags": [
+        "early-"
+      ],
+      "id": "early-6",
+      "class": "qibing-chief",
+      "x": 11,
+      "y": 9
+    },
+    {
       "id": "wave-1",
       "class": 32,
       "side": "enemy",
