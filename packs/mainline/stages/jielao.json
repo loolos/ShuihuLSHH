@@ -612,14 +612,14 @@
   },
   {
    "id": "zb6",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 21,
    "y": 12,
    "level": 30,
    "facing": 1,
    "hidden": true,
-   "name": "州兵骑兵",
+   "name": "州兵骑射兵",
    "levelOffset": 1,
    "tags": [
     "zb"
@@ -709,7 +709,7 @@
    "level": 30,
    "facing": 1,
    "hidden": true,
-   "name": "州兵骑兵",
+   "name": "州兵骑射兵",
    "levelOffset": 1,
    "tags": [
     "zw"
@@ -822,14 +822,14 @@
   },
   {
    "id": "zx6",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 4,
    "y": 16,
    "level": 30,
    "facing": 3,
    "hidden": true,
-   "name": "州兵骑兵",
+   "name": "州兵骑射兵",
    "levelOffset": 1,
    "tags": [
     "zx"

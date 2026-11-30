@@ -405,7 +405,7 @@ describe.skipIf(!has)('主线插关：火烧瓦罐寺、说三阮撞筹（§15.8
     // 射掉举灯庄客以后，村口出现最后一波埋伏：8 人，3 个马军，都在村口、走得到好汉（负责人 2026-11-23）
     const lw = b.units.filter((u) => u.side === 'enemy' && u.alive && !u.present && u.x >= 11 && u.y >= 36);
     expect(lw.length).toBe(8);
-    expect(lw.filter((u) => u.name === '祝家庄马军').length).toBe(3);
+    expect(lw.filter((u) => u.name === '祝家庄马军' || u.name === '祝家庄骑射兵').length).toBe(3);
     judeng.hp = 0; judeng.alive = false; judeng.present = false;
     (b as unknown as { pendingDeaths: number[] }).pendingDeaths.push(judeng.classId);
     advance(b, 11);

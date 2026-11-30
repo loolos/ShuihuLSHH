@@ -140,7 +140,7 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第三十三
     priv(b).kill(lin, get('door-east'));
     b.endPlayerPhase();
     expect(last.every((u) => u.present && u.alive)).toBe(true);
-    expect(last.filter((u) => u.name === '祝家庄马军').length).toBe(6);
+    expect(last.filter((u) => u.name === '祝家庄马军' || u.name === '祝家庄骑射兵').length).toBe(6);
     // 刷出后当回合就往前赶，满血的强行军多走「移动力 ÷ 2」格
     for (const u of last) expect(Math.abs(u.x - zcf.x) + Math.abs(u.y - zcf.y)).toBeLessThanOrEqual(8 + Math.ceil(u.stats.move / 2));
   });
