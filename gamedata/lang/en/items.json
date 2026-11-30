@@ -396,5 +396,14 @@
  "{n}回合每回合回体+{n}": "{n} turns: +{n} HP per turn",
  "{n}回合每回合回气+{n}": "{n} turns: +{n} Qi per turn",
  "{n}回合每回合回体+{n}、回气+{n}": "{n} turns: +{n} HP, +{n} Qi per turn",
- "自己和相邻同伴都": "You and adjacent allies:"
+ "自己和相邻同伴都": "You and adjacent allies:",
+ "天书": "Heavenly Book",
+ "{n}回合攻防命敏+{n}": "{n} turns: ATK/DEF/HIT/AGI +{n}",
+ "体气全满，解除异常": "HP and Qi full, cures ailments",
+ "回体{n}、气{n}，之后{n}回合每回合体{n}、气{n}": "HP +{n}, Qi +{n}; then for {n} turns, each turn: HP {n}, Qi {n}",
+ "自己与相邻同伴各回体{n}": "Self and adjacent allies: HP +{n} each",
+ "自己与相邻同伴各回体{n}、气{n}，之后{n}回合每回合体{n}、气{n}": "Self and adjacent allies: HP +{n}, Qi +{n} each; then for {n} turns, each turn: HP {n}, Qi {n}",
+ "自己和相邻同伴{s}": "Self and adjacent allies: {s}",
+ "九天玄女所授天书。宋江念动回风返火之法：场上一半神兵猛兽立刻吹散，高廉下一次作法被吹回去。只能用一次。": "The Heavenly Book granted by the Mystic Woman of the Ninth Heaven. Song Jiang chants the wind-return, fire-reversal spell: half the spirit soldiers and beasts on the field are blown away at once, and Gao Lian's next spell is blown back on him. One use only.",
+ "宋江借给公孙胜的天书。公孙胜照书念动五雷天心正法：身边大片地方的神兵猛兽体力降到一成，高廉下一次作法反被破去，他阵中两成人马逃窜。本关共用三次。": "The Heavenly Book Song Jiang lent to Gongsun Sheng. Reading from it, Gongsun Sheng chants the Five Thunders Heart of Heaven: spirit soldiers and beasts across a wide area around him drop to one tenth of their HP, Gao Lian's next spell is broken, and two tenths of his troops flee. Three uses this stage."
 }
