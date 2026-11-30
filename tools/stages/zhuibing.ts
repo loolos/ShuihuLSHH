@@ -52,16 +52,16 @@ export function buildZhuibing(): StageKit {
     id: 'N-add15',
     title: '只身断追兵',
     map: { base: 'N-add15' },
-    escape: { area: EXIT, label: '石碣村小路', points: Object.fromEntries(Object.entries(POINTS)), limit: LIMIT, lose: '追兵冲过了林间小路，赶上了晁盖一行……断后失败。', hold: [[20, 5], [20, 6], [20, 7]] },
+    escape: { area: EXIT, label: '石碣村小路', points: Object.fromEntries(Object.entries(POINTS)), limit: LIMIT, lose: '追兵冲过了林间小路，赶上了晁盖一行……断后失败。', hold: [[20, 5], [20, 6], [20, 7], [19, 6]] },
     goals: [
-      { win: `守住林间小路，撑过 ${TURNS} 回合（晁盖他们就走远了）`, lose: `放走的追兵扣满 ${LIMIT} 点；留下的 3 人全部倒下` },
+      { win: `守住林间小路，撑过 ${TURNS} 回合（晁盖他们就走远了）`, lose: `放走的追兵扣满 ${LIMIT} 点；留下的 4 人全部倒下` },
       { hint: `追兵每回合从济州那头（地图右下）杀来，要从「石碣村小路」跑过去：士兵、弓手、刀兵扣 1 点，马军扣 2 点，都头扣 3 点。士兵、马军只顾赶路，顺路才打人；刀兵、弓手、都头会找好汉厮杀。路上三处树丛把路收窄，好汉站成一排就能用身子把路堵住。` },
     ],
     units: [],
     script: [],
   } as never);
 
-  // ── 我方：全队在小路当中（选完 3 人，没选上的先走；武龙也可以不留）
+  // ── 我方：全队在小路当中（选完 4 人，没选上的先走；武龙也可以不留）
   const party: [string, number, number, number][] = [
     ['hero', 0, 16, 5],
     ['p2', 2, 15, 4], ['p3', 3, 15, 6], ['p4', 4, 15, 7], ['p5', 5, 14, 4], ['p7', 7, 14, 5], ['p8', 8, 14, 6], ['p9', 9, 14, 7],
@@ -112,9 +112,9 @@ export function buildZhuibing(): StageKit {
     ['focus', 'kai_dt'],
     say('kai_dt', '不要跑！统统给我站住！'),
     ['focus', 'hero'],
-    say('hero', '可恶！真是穷追不舍……我看这样吧，留下三个人阻挡追兵，其余的人护着晁天王先走……'),
+    say('hero', '可恶！真是穷追不舍……我看这样吧，留下四个人阻挡追兵，其余的人护着晁天王先走……'),
     narrate('请选择留下的人'),
-    ['pick', { count: 3, any: true }],
+    ['pick', { count: 4, any: true }],
   ]);
   k.block('picked' as never, [
     narrate('众人约定三个时辰后在石碣村前面碰头，护着晁盖和老小先走了。小路只有这么宽，两边是密林，官兵要追过去，非得从这里过不可。'),
@@ -125,7 +125,7 @@ export function buildZhuibing(): StageKit {
     narrate('断后的好汉估摸晁天王一行已经走远，也抽身望石碣村去了。'),
     ['victory', '经过一场恶战，终于逃脱了官兵的追捕。'],
   ]);
-  // 留下的 3 人全部倒下：通用的全军覆没判负（选人关没选上的人不算）
+  // 留下的 4 人全部倒下：通用的全军覆没判负（选人关没选上的人不算）
   return k;
 }
 
