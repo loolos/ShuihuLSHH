@@ -54,6 +54,8 @@ export interface StageJson {
   spectators?: number[];
   /** 单位体力倍率（单位号 → 倍率）【新】：叫阵晁家庄单挑的教头 */
   hpMultipliers?: Record<number, number>;
+  /** 本关升成大头目模板的敌人（单位号）【新】：原版关卡用不了扩展包的大头目职业，就让原版职业（如頭領）套大头目属性（N14 前方两个大头领） */
+  chiefs?: number[];
   /** 过关奖励银子，不写按原版 */
   clearGold?: number;
   rules?: StageRules;
@@ -112,6 +114,7 @@ export function formatStageJson(j: StageJson & { units: (StageUnit & { raw?: unk
       ['enemyRanks', j.enemyRanks],
       ['spectators', j.spectators],
       ['hpMultipliers', j.hpMultipliers],
+      ['chiefs', j.chiefs],
       ['clearGold', j.clearGold],
       ['extra', j.extra],
       ['rules', j.rules && Object.fromEntries(Object.entries(j.rules).filter(([, v]) => v !== undefined))],

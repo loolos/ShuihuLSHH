@@ -514,6 +514,7 @@ AI 模式（EXE 0x407930 的跳转表；行为命名为中）：
 | `blocks[]` | `.pab` 区块 | `{trigger, cond, head, ops}`，区块号 = 在数组里的位置；`trigger`/`cond`/`head` 同 §8 的解析结果 |
 | `blocks[].ops[]` | 指令 | `{op, flag, value}`；文字指令（13、20、21、29–33）写 `{op, flag, text}`，`text` 是 `.pas` 的简体文字，不写 `value`。重制版加的字段：`quiet`（只点名不登场）、`actor`（已倒下的人临时出来演戏）、`id`（要翻译的文字的固定编号，写在 `text` 前面；译文按「关卡名#id」查，见 game-design §10.3） |
 | `names` / `enemyRanks` / `spectators` / `hpMultipliers` / `clearGold` | 重制版 | 单位显示名、敌人等级档、观战演员、体力倍率、过关银子（键都是单位号） |
+| `chiefs` | 重制版 | 套大头目模板的敌人（单位号列表）：职业、技能不变，属性按大头目算（game-design §9.3 N14） |
 | `edited` | 重制版 | 改过这一关多少：1 = 改过，2 = 大改；选关页关名前标 ★ / ★★（game-design §1.3「改动标记」） |
 | `rules` | 重制版 | `{rushOnDeath, clearAllWaves, rushText, poolLeftoverExp, fire, feint}`，见 game-design §9.3（feint 见 §9.2.1 N12） |
 | `extra` | 重制版 | 扩展包关卡才有的战斗设置，原样并进载入后的关卡（`StageExtra`）：`watchers`、`watchTrust`、`watchQuestion`、`patrols`、`stealth`、`suspects`、`sealed`、`disguise`、`goals`、`aiPrefer`、`extraSkills`，写法同扩展包编译后的结果。用扩展包格式写原版关卡、编译后写回时用（雪夜出沧州 `tools/stages/xueye.ts`，game-design §15.40） |
