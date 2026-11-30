@@ -530,6 +530,30 @@ describe.skipIf(!has)('N01', () => {
     expect(ev.some((e) => e.type === 'end' && /赶上了晁盖/.test(e.text))).toBe(true);
   });
 
+  it('只身断追兵 N-add15：最后一波追兵登场后有对白；之后场上追兵全打倒就当场过关，不必等到第 12 回合', () => {
+    const b = new Battle(loadStage(files, data, 'N-add15', { seed: 1, text: tr }));
+    b.begin();
+    b.choose(b.pendingPick!.recommended);
+    const me = b.units.find((u) => u.side === 'player' && u.present)!;
+    const clear = () => {
+      for (const foe of b.units.filter((u) => u.side === 'enemy' && u.present && u.alive)) knockOut(b, me, foe);
+    };
+    let ev: BattleEvent[] = [];
+    for (let turn = 1; turn <= 6; turn++) {
+      clear();
+      expect(b.status).toBe('playing'); // 后面还有追兵没来
+      for (const u of b.units.filter((x) => x.side === 'player')) u.hp = u.stats.maxHp;
+      ev = b.endPlayerPhase();
+    }
+    for (const u of b.units.filter((x) => x.side === 'player')) u.hp = u.stats.maxHp;
+    ev = b.endPlayerPhase(); // 第 7 回合敌军回合：最后一波
+    expect(ev.some((e) => /最后一拨追兵/.test((e as { text?: string }).text ?? ''))).toBe(true);
+    expect(b.status).toBe('playing');
+    expect(b.units.some((u) => u.side === 'enemy' && u.alive && !u.present)).toBe(false);
+    clear();
+    expect(b.status).toBe('won');
+  });
+
   it('只身断追兵 N-add15：好汉堵住路口，追兵过不去；敌人能从别的敌人身上穿过', () => {
     const b = new Battle(loadStage(files, data, 'N-add15', { seed: 1, text: tr }));
     b.begin();

@@ -54,7 +54,7 @@ export function buildZhuibing(): StageKit {
     map: { base: 'N-add15' },
     escape: { area: EXIT, label: '石碣村小路', points: Object.fromEntries(Object.entries(POINTS)), limit: LIMIT, lose: '追兵冲过了林间小路，赶上了晁盖一行……断后失败。', hold: [[20, 5], [20, 6], [20, 7], [19, 6]] },
     goals: [
-      { win: `守住林间小路，撑过 ${TURNS} 回合（晁盖他们就走远了）`, lose: `放走的追兵扣满 ${LIMIT} 点；留下的 4 人全部倒下` },
+      { win: `守住林间小路，撑过 ${TURNS} 回合（晁盖他们就走远了）；或者把追兵（包括后面赶来的）全部打倒`, lose: `放走的追兵扣满 ${LIMIT} 点；留下的 4 人全部倒下` },
       { hint: `追兵每回合从济州那头（地图右下）杀来，要从「石碣村小路」跑过去：士兵、弓手、刀兵扣 1 点，马军扣 2 点，都头扣 3 点。士兵、马军只顾赶路，顺路才打人；刀兵、弓手、都头会找好汉厮杀。路上三处树丛把路收窄，好汉站成一排就能用身子把路堵住。` },
     ],
     units: [],
@@ -100,6 +100,12 @@ export function buildZhuibing(): StageKit {
     if (heavy) ops.push(['focus', ids[0]], narrate(turn === 3 ? '尘头大起，何观察的大队人马赶到了！' : '又一大队官兵杀到，都头亲自压阵！'));
     ops.push(['appear', `@w${turn}`]);
     if (line) ops.push(say(ids[0], line));
+    // 最后一波登场后（负责人 2026-11-30）：交代追兵到齐了，打退场上的就能脱身
+    if (turn === WAVES.length) ops.push(
+      say(ids[0], '何观察的人马都在这里了！冲过去，别让晁盖跑了！'),
+      narrate('后面再没有尘头了，这是最后一拨追兵。把场上的官兵都打退，就能脱身。'),
+      ['flag', 'allIn'],
+    );
     k.block({ turn, enemyPhase: true }, ops);
   });
 
@@ -125,6 +131,12 @@ export function buildZhuibing(): StageKit {
     narrate('断后的好汉估摸晁天王一行已经走远，也抽身望石碣村去了。'),
     ['victory', '经过一场恶战，终于逃脱了官兵的追捕。'],
   ]);
+  // 追兵全部登场后，场上的敌人都打倒（放走的已经不在场）就当场过关，不必等到第 13 回合（负责人 2026-11-30）
+  k.block('enemiesDefeated', [
+    narrate('追来的官兵死的死、逃的逃，林间小路上再没有一个追兵。'),
+    narrate('断后的好汉不敢久留，抽身望石碣村去了。'),
+    ['victory', '杀退了全部追兵，终于逃脱了官兵的追捕。'],
+  ], { if: 'allIn' });
   // 留下的 4 人全部倒下：通用的全军覆没判负（选人关没选上的人不算）
   return k;
 }
