@@ -1587,6 +1587,7 @@ export class Battle {
         this.emit({ type: 'hp', uid: t.uid, hp: t.hp, mp: t.mp, delta: t.hp - hp0, mpDelta: t.mp - mp0, text: name });
         const r = skill.healRegen;
         if (r) this.addBuffs(t, [{ stat: 'regenHp', value: Math.max(1, Math.floor(t.stats.maxHp / r.divisor)), turns: r.turns }], name);
+        if (skill.healBuffs?.length) this.addBuffs(t, skill.healBuffs, name);
         if (skill.cure && (t.poisonTurns > 0 || t.stunTurns > 0)) {
           t.poisonTurns = 0;
           if (t.stunTurns > 0) {

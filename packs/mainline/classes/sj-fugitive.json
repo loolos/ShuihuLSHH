@@ -141,14 +141,21 @@
     {
       "id": "escape-sj-jishiyu-2",
       "healRegen": {
-        "divisor": 10,
+        "divisor": 6,
         "turns": 3
       },
+      "healBuffs": [
+        {
+          "stat": "defense",
+          "value": 20,
+          "turns": 3
+        }
+      ],
       "name": "及时雨LV2",
       "from": 200,
       "anim": 4,
       "area": 4,
-      "power": 2,
+      "power": 3,
       "mpCost": 60,
       "learnLevel": 36
     },

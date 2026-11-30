@@ -78,8 +78,10 @@ export interface SkillDef extends ClassSkill {
   restoreMp?: number;
   /** 回复技附加持续回体【新】（负责人 2026-11-26：吴用 如鱼得水）：每个受回复的人之后 turns 回合每回合回最大体力的 1/divisor */
   healRegen?: { divisor: number; turns: number };
-  /** 回复技顺带解掉受回复者的中毒和昏迷【新】（负责人 2026-11-26：如魚得水、回復計） */
+  /** 回复技顺带解掉受回复者的中毒和昏迷【新】（负责人 2026-11-26：如魚得水、回復計；2026-11-30 加回心咒LV2） */
   cure?: boolean;
+  /** 回复技给每个受回复的人加的限时增益【新】（负责人 2026-11-30：及时雨LV2 防御 +20·3 回合） */
+  healBuffs?: Buff[];
 }
 
 export interface ClassDef {
@@ -198,9 +200,14 @@ export const HERO_SKILL_OVERRIDES: Record<number, SkillOverride> = {
   33: { hitMod: 10 },
   65: { hits: hitsAt([12, 23], [40, 60]) }, // 冲太岁LV1，两段
   86: { critMod: 10 }, // 吳用普攻「暗度陳倉」必杀修正 +20 → +10；敌方版吴用保留原值。
-  // 公孫勝 回心咒：原版只回自己 1/3 体力（100 / 200 气）→ 以自己为中心的范围回复，耗气不变
-  26: { area: 3, power: 2 }, // LV1：菱形半径 2（13 格），回 1/2
-  27: { area: 4, power: 1 }, // LV2：菱形半径 3（25 格），回满
+  // 公孫勝 回心咒：原版只回自己 1/3 体力（100 / 200 气）→ 以自己为中心的范围回复。
+  // 负责人 2026-11-30：回复技每级当场都只回 1/3，高级靠范围和持续回体拉开（HERO_HEAL_REGEN）；LV2 不再回满，耗气 200 → 150
+  26: { area: 3, power: 3 }, // LV1：菱形半径 2（13 格），回 1/3
+  27: { area: 4, power: 3, mpCost: 150 }, // LV2：菱形半径 3（25 格），回 1/3
+  // 朱武 回復計LV1–3：原版回 1/4 → 1/3（负责人 2026-11-30），范围、耗气不变
+  57: { power: 3 },
+  58: { power: 3 },
+  59: { power: 3 },
   // 白勝 監守自盜LV1–3：仅此三阶沿用花荣100%→60%的距离缩放；耗气统一30，命中+10/+20/+30，1/2/3段，原威力不变。
   48: { mpCost: 30, power: 40, hitMod: 10, rangedDamage: [1, 0.6], hits: hitsAt([20], [100]) },
   49: { mpCost: 30, power: 50, hitMod: 20, rangedDamage: [1, 0.6], hits: hitsAt([12, 20], [40, 60]) },
@@ -274,10 +281,14 @@ export const HERO_SELF_BUFFS: Record<number, Record<string, Buff[]>> = {
   16: { 我佛慈悲: [buff('regenHp', 15, 5)], 佛法無邊: [buff('defense', 30, 3)] }, // 魯智深
 };
 
-/** 原版好汉回复技附加的持续回体（职业号 → 技能名）【新】（负责人 2026-11-26） */
-export const HERO_HEAL_REGEN: Record<number, Record<string, { divisor: number; turns: number }>> = {
-  5: { 回復計LV1: { divisor: 10, turns: 3 }, 回復計LV2: { divisor: 10, turns: 3 }, 回復計LV3: { divisor: 10, turns: 3 } }, // 朱武
-  10: { 如魚得水LV1: { divisor: 10, turns: 3 }, 如魚得水LV2: { divisor: 10, turns: 3 }, 如魚得水LV3: { divisor: 10, turns: 3 } }, // 吳用
+/**
+ * 原版好汉回复技附加的持续回体（职业号 → 技能名）【新】（负责人 2026-11-26）；cure = 顺带解毒解昏迷。
+ * 负责人 2026-11-30：回心咒、回復計当场都回 1/3，高一级每回合回得更多（1/10 → 1/8 → 1/6）。
+ */
+export const HERO_HEAL_REGEN: Record<number, Record<string, { divisor: number; turns: number; cure?: boolean }>> = {
+  2: { 回心咒LV1: { divisor: 10, turns: 3 }, 回心咒LV2: { divisor: 6, turns: 3, cure: true } }, // 公孫勝
+  5: { 回復計LV1: { divisor: 10, turns: 3, cure: true }, 回復計LV2: { divisor: 8, turns: 3, cure: true }, 回復計LV3: { divisor: 6, turns: 3, cure: true } }, // 朱武
+  10: { 如魚得水LV1: { divisor: 10, turns: 3, cure: true }, 如魚得水LV2: { divisor: 10, turns: 3, cure: true }, 如魚得水LV3: { divisor: 10, turns: 3, cure: true } }, // 吳用
 };
 /** 可以给相邻一格队友用的集气技（气仍回给自己，增益给所选的人）【新】（负责人 2026-11-26） */
 export const HERO_BUFF_ALLY: Record<number, string[]> = {
@@ -289,8 +300,8 @@ function withHeroSelfBuffs(cls: number, s: SkillDef): SkillDef {
   const b = HERO_SELF_BUFFS[cls]?.[s.name];
   const r = HERO_HEAL_REGEN[cls]?.[s.name];
   const ally = HERO_BUFF_ALLY[cls]?.includes(s.name);
-  // 如魚得水、回復計：持续回体 + 解毒解昏迷（负责人 2026-11-26）
-  return { ...s, ...(b ? { selfBuffs: b.map((x) => ({ ...x })) } : {}), ...(r ? { healRegen: { ...r }, cure: true } : {}), ...(ally ? { buffAlly: true, rangeMin: 0, rangeMax: 1 } : {}) };
+  // 如魚得水、回復計、回心咒LV2：持续回体 + 解毒解昏迷（负责人 2026-11-26 / 2026-11-30）
+  return { ...s, ...(b ? { selfBuffs: b.map((x) => ({ ...x })) } : {}), ...(r ? { healRegen: { divisor: r.divisor, turns: r.turns }, ...(r.cure ? { cure: true } : {}) } : {}), ...(ally ? { buffAlly: true, rangeMin: 0, rangeMax: 1 } : {}) };
 }
 /** 原版职业表里后来当我方好汉用的敌方职业：杜遷 69、宋萬 70（负责人 2026-11-28：命中也不扣） */
 export const EXTRA_HERO_CLASSES: ReadonlySet<number> = new Set([69, 70]);

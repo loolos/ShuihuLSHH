@@ -142,6 +142,8 @@ export interface PackSkillJson {
   /** 架势技顺带给所选的人回最大气力 1/restoreMp【新】（朱武 神机助气） */
   restoreMp?: number;
   /** 回复技附加持续回体：之后 turns 回合每回合回最大体力的 1/divisor【新】 */
+  /** 回复技给每个受回复的人加的限时增益（负责人 2026-11-30：及时雨LV2） */
+  healBuffs?: { stat: BuffStat; value: number; turns: number }[];
   healRegen?: { divisor: number; turns: number };
   /** 回复技顺带解毒、解昏迷 */
   cure?: boolean;

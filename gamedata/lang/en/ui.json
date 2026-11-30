@@ -763,6 +763,7 @@
  "{s}+{n}·{n}回合": "{s} +{n}·{n} turns",
  "持续回体1/{n}·{n}回合": "Regen HP 1/{n}·{n} turns",
  "解毒·解昏迷": "Cure poison·stun",
+ "受回复者{s}": "Healed {s}",
  "自身/友方回气1/{n}": "Self/ally Qi +1/{n}",
  "每回合回体": "HP regen",
  "每回合回气": "Qi regen",
