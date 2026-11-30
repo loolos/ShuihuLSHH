@@ -352,6 +352,272 @@
       "tags": [
         "zhang-rescue-"
       ]
+    },
+    {
+      "id": "zhang-rescue-7",
+      "class": "guanbing-chief",
+      "side": "enemy",
+      "x": 24,
+      "y": 1,
+      "level": 28,
+      "hidden": true,
+      "name": "张团练帐前提辖",
+      "tags": [
+        "zhang-rescue-"
+      ],
+      "facing": 2
+    },
+    {
+      "id": "zhang-wave2-1",
+      "class": 32,
+      "side": "enemy",
+      "x": 16,
+      "y": 2,
+      "level": 28,
+      "hidden": true,
+      "name": "张团练军汉",
+      "tags": [
+        "zhang-wave2-"
+      ],
+      "facing": 2
+    },
+    {
+      "id": "zhang-wave2-2",
+      "class": 33,
+      "side": "enemy",
+      "x": 17,
+      "y": 2,
+      "level": 28,
+      "hidden": true,
+      "name": "张团练军汉",
+      "tags": [
+        "zhang-wave2-"
+      ],
+      "facing": 2
+    },
+    {
+      "id": "zhang-wave2-3",
+      "class": 32,
+      "side": "enemy",
+      "x": 18,
+      "y": 2,
+      "level": 28,
+      "hidden": true,
+      "name": "张团练军汉",
+      "tags": [
+        "zhang-wave2-"
+      ],
+      "facing": 2
+    },
+    {
+      "id": "zhang-wave2-4",
+      "class": 33,
+      "side": "enemy",
+      "x": 19,
+      "y": 2,
+      "level": 28,
+      "hidden": true,
+      "name": "张团练军汉",
+      "tags": [
+        "zhang-wave2-"
+      ],
+      "facing": 2
+    },
+    {
+      "id": "zhang-wave2-5",
+      "class": 38,
+      "side": "enemy",
+      "x": 16,
+      "y": 1,
+      "level": 28,
+      "hidden": true,
+      "name": "张团练头目",
+      "tags": [
+        "zhang-wave2-"
+      ],
+      "facing": 2
+    },
+    {
+      "id": "zhang-wave2-6",
+      "class": "guanbing-chief",
+      "side": "enemy",
+      "x": 17,
+      "y": 1,
+      "level": 28,
+      "hidden": true,
+      "name": "孟州兵马提辖",
+      "tags": [
+        "zhang-wave2-"
+      ],
+      "facing": 2
+    },
+    {
+      "id": "zhang-wave2-7",
+      "class": 65,
+      "side": "enemy",
+      "x": 18,
+      "y": 1,
+      "level": 28,
+      "hidden": true,
+      "name": "张团练头目",
+      "tags": [
+        "zhang-wave2-"
+      ],
+      "facing": 2
+    },
+    {
+      "id": "zhang-wave2-8",
+      "class": 34,
+      "side": "enemy",
+      "x": 17,
+      "y": 0,
+      "level": 28,
+      "hidden": true,
+      "name": "张团练弓手",
+      "tags": [
+        "zhang-wave2-"
+      ],
+      "facing": 2
+    },
+    {
+      "id": "zhang-wave2-9",
+      "class": 34,
+      "side": "enemy",
+      "x": 18,
+      "y": 0,
+      "level": 28,
+      "hidden": true,
+      "name": "张团练弓手",
+      "tags": [
+        "zhang-wave2-"
+      ],
+      "facing": 2
+    },
+    {
+      "id": "zhang-wave3-1",
+      "class": 32,
+      "side": "enemy",
+      "x": 16,
+      "y": 23,
+      "level": 28,
+      "facing": 0,
+      "hidden": true,
+      "name": "孟州营兵",
+      "tags": [
+        "zhang-wave3-"
+      ]
+    },
+    {
+      "id": "zhang-wave3-2",
+      "class": 33,
+      "side": "enemy",
+      "x": 17,
+      "y": 23,
+      "level": 28,
+      "facing": 0,
+      "hidden": true,
+      "name": "孟州营兵",
+      "tags": [
+        "zhang-wave3-"
+      ]
+    },
+    {
+      "id": "zhang-wave3-3",
+      "class": 32,
+      "side": "enemy",
+      "x": 18,
+      "y": 23,
+      "level": 28,
+      "facing": 0,
+      "hidden": true,
+      "name": "孟州营兵",
+      "tags": [
+        "zhang-wave3-"
+      ]
+    },
+    {
+      "id": "zhang-wave3-4",
+      "class": 33,
+      "side": "enemy",
+      "x": 19,
+      "y": 23,
+      "level": 28,
+      "facing": 0,
+      "hidden": true,
+      "name": "孟州营兵",
+      "tags": [
+        "zhang-wave3-"
+      ]
+    },
+    {
+      "id": "zhang-wave3-5",
+      "class": 38,
+      "side": "enemy",
+      "x": 16,
+      "y": 24,
+      "level": 28,
+      "facing": 0,
+      "hidden": true,
+      "name": "孟州营头目",
+      "tags": [
+        "zhang-wave3-"
+      ]
+    },
+    {
+      "id": "zhang-wave3-6",
+      "class": "guanbing-chief",
+      "side": "enemy",
+      "x": 17,
+      "y": 24,
+      "level": 28,
+      "facing": 0,
+      "hidden": true,
+      "name": "孟州营都头",
+      "tags": [
+        "zhang-wave3-"
+      ]
+    },
+    {
+      "id": "zhang-wave3-7",
+      "class": 65,
+      "side": "enemy",
+      "x": 18,
+      "y": 24,
+      "level": 28,
+      "facing": 0,
+      "hidden": true,
+      "name": "孟州营头目",
+      "tags": [
+        "zhang-wave3-"
+      ]
+    },
+    {
+      "id": "zhang-wave3-8",
+      "class": 34,
+      "side": "enemy",
+      "x": 17,
+      "y": 25,
+      "level": 28,
+      "facing": 0,
+      "hidden": true,
+      "name": "孟州营弓手",
+      "tags": [
+        "zhang-wave3-"
+      ]
+    },
+    {
+      "id": "zhang-wave3-9",
+      "class": 34,
+      "side": "enemy",
+      "x": 18,
+      "y": 25,
+      "level": 28,
+      "facing": 0,
+      "hidden": true,
+      "name": "孟州营弓手",
+      "tags": [
+        "zhang-wave3-"
+      ]
     }
   ],
   "script": [
@@ -412,7 +678,7 @@
         ],
         [
           "objective",
-          "武松可逐家喝酒助兴；击败所有敌人（包括第4回合张团练带来的增援）。武松或施恩倒下、超过20回合失败。",
+          "武松可逐家喝酒助兴；击败所有敌人（包括第4、5、6回合张团练调来的增援）。武松或施恩倒下、超过20回合失败。",
           "#9"
         ],
         [
@@ -680,6 +946,38 @@
           "narrate",
           "宋江招呼三人相助，嘱咐不可伤了店家客人。",
           "#31"
+        ]
+      ]
+    },
+    {
+      "on": {
+        "turn": 5
+      },
+      "do": [
+        [
+          "narrate",
+          "东门方向又有一队孟州营兵听了张团练的号令，从来路上抄到众人背后！",
+          "#46"
+        ],
+        [
+          "appear",
+          "@zhang-wave3-"
+        ]
+      ]
+    },
+    {
+      "on": {
+        "turn": 6
+      },
+      "do": [
+        [
+          "narrate",
+          "张团练见势不好，又差人飞报营中，一个兵马提辖领着一队军汉、弓手从北边街口杀到！",
+          "#47"
+        ],
+        [
+          "appear",
+          "@zhang-wave2-"
         ]
       ]
     },
