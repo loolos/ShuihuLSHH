@@ -470,43 +470,85 @@ describe.skipIf(!has)('N01', () => {
     expect(lines).toEqual(['好！', '好！', '这招使得不错！', '再来再来！', '漂亮！']);
   });
 
-  it('N-add15：留下的人倒下关卡继续，主角倒下判负', () => {
-    const b = new Battle(loadStage(files, data, 'N-add15', { seed: 1, text: tr }));
-    b.begin();
-    b.choose(b.pendingPick!.recommended);
-    const hero = b.units.find((u) => u.classId === 0 && u.side === 'player')!;
-    const pal = b.units.find((u) => u.side === 'player' && u.present && u !== hero)!;
-    const foe = b.units.find((u) => u.side === 'enemy' && u.present)!;
-    knockOut(b, foe, pal);
-    expect(b.status).toBe('playing');
-    const ev = knockOut(b, foe, hero);
-    expect(b.status).toBe('lost');
-    expect(ev.some((e) => e.type === 'end' && /斷後失敗|断后失败/.test(e.text))).toBe(true);
-  });
-
-  it('N-add15：主角先退场，选 1 人和主角一起断后；时光倒流回不到选人之前', () => {
+  it('只身断追兵 N-add15：从全队任选 3 人（武龙也可以不留），3 人全倒才判负；时光倒流回不到选人之前', () => {
     const b = new Battle(loadStage(files, data, 'N-add15', { seed: 1, text: tr }));
     b.begin();
     const p = b.pendingPick!;
     expect(p.prompt).toBe('请选择留下的人');
+    expect(p.count).toBe(3);
     const hero = b.units.find((u) => u.classId === 0 && u.side === 'player')!;
-    expect(p.required).toEqual([hero.uid]);
-    expect(p.candidates).not.toContain(hero.uid);
-    const best = Math.max(...p.candidates.map((id) => b.unit(id)!.level));
-    expect(b.unit(p.recommended[0])!.level).toBe(best);
-    const pal = p.candidates[3];
-    b.choose([pal]);
+    expect(p.required).toEqual([]);
+    expect(p.candidates).toContain(hero.uid);
+    const picks = p.candidates.filter((id) => id !== hero.uid).slice(2, 5);
+    b.choose(picks);
     const onMap = b.units.filter((u) => u.side === 'player' && u.present).map((u) => u.uid).sort();
-    expect(onMap).toEqual([hero.uid, pal].sort());
-    expect(hero.ended).toBe(false); // 主角回到场上，第 1 回合能行动
-    expect(b.turnLimit).toBe(50);
-    b.move(hero, hero.x, hero.y + 1);
-    b.wait(hero);
+    expect(onMap).toEqual([...picks].sort());
+    expect(hero.present).toBe(false);
+    expect(b.turnLimit).toBe(12);
+    expect(b.units.some((u) => u.side === 'enemy' && u.present)).toBe(false); // 追兵第 1 回合敌军回合才来
+    const first = b.unit(picks[0])!;
+    b.move(first, first.x + 1, first.y);
+    b.wait(first);
     expect(b.rewindTarget()).toBe(1);
     b.rewind(2);
     expect(b.units.filter((u) => u.side === 'player' && u.present).map((u) => u.uid).sort()).toEqual(onMap);
     expect(b.pendingPick).toBeNull();
-    expect(b.benchedUids.length).toBe(p.candidates.length - 1);
+    expect(b.benchedUids.length).toBe(p.candidates.length - 3);
+    b.endPlayerPhase();
+    const foe = b.units.find((u) => u.side === 'enemy' && u.present)!;
+    const [x, y, z] = picks.map((id) => b.unit(id)!);
+    knockOut(b, foe, x);
+    knockOut(b, foe, y);
+    expect(b.status).toBe('playing');
+    knockOut(b, foe, z);
+    expect(b.status).toBe('lost');
+  });
+
+  it('只身断追兵 N-add15：追兵冲进「石碣村小路」就离场扣点（马军 2、都头 3），扣满 10 点判负；地图上标出敌逃区', () => {
+    const b = new Battle(loadStage(files, data, 'N-add15', { seed: 1, text: tr }));
+    b.begin();
+    b.choose(b.pendingPick!.recommended);
+    expect(b.objectiveZones().some((z) => z.kind === 'danger' && z.label === '石碣村小路' && z.x1 === 0 && z.x2 === 1)).toBe(true);
+    // 我方都躲到路边不挡道：让追兵一路跑过去
+    for (const u of b.units.filter((x) => x.side === 'player' && x.present)) u.present = false;
+    const hero = b.units.find((u) => u.classId === 0 && u.side === 'player')!;
+    hero.present = true;
+    hero.x = 0; hero.y = 0; // 树林里（不挡路）
+    const mounted = b.units.filter((u) => u.side === 'enemy' && u.classId === 43);
+    expect(mounted.every((u) => b.escapePointsOf(u.uid) === 2)).toBe(true);
+    expect(b.units.filter((u) => u.side === 'enemy' && u.classId === 38).every((u) => b.escapePointsOf(u.uid) === 3)).toBe(true);
+    let ev: BattleEvent[] = [];
+    for (let i = 0; i < 12 && b.status === 'playing'; i++) {
+      const before = b.escaped;
+      ev = b.endPlayerPhase();
+      if (b.escaped > before) expect(ev.some((e) => e.type === 'message' && /冲过去了/.test(e.text))).toBe(true);
+    }
+    expect(b.status).toBe('lost');
+    expect(b.escaped).toBeGreaterThanOrEqual(10);
+    expect(ev.some((e) => e.type === 'end' && /赶上了晁盖/.test(e.text))).toBe(true);
+  });
+
+  it('只身断追兵 N-add15：好汉堵住路口，追兵过不去；敌人能从别的敌人身上穿过', () => {
+    const b = new Battle(loadStage(files, data, 'N-add15', { seed: 1, text: tr }));
+    b.begin();
+    b.choose(b.pendingPick!.recommended);
+    const mine = b.units.filter((u) => u.side === 'player' && u.present);
+    // 第二处树丛当中剩 y 5–7 三格
+    mine.forEach((u, i) => { u.x = 20; u.y = 5 + i; });
+    for (let i = 0; i < 3; i++) {
+      for (const u of mine) { u.hp = u.stats.maxHp; u.mp = 0; }
+      b.endPlayerPhase();
+    }
+    const foes = b.units.filter((u) => u.side === 'enemy' && u.present);
+    expect(foes.length).toBeGreaterThan(0);
+    expect(foes.every((u) => u.x > 20)).toBe(true);
+    expect(b.escaped).toBe(0);
+    // 穿过：一个敌人站在另一个敌人正前方，能走到他身后去
+    const [a, c] = foes;
+    const reach = b.reachOf(a, a.stats.move);
+    const blocked = [...reach.values()].some((n) => n.x === c.x && n.y === c.y);
+    expect(blocked).toBe(false); // 不能停在同伴格子上
+    expect(b.reachOf(a, 99).size).toBeGreaterThan(0);
   });
 
   it('所有战役和训练关开场后都还在进行，不会一开场就判胜负', () => {

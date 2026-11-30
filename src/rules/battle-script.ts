@@ -1077,15 +1077,16 @@ export const scriptMethods = {
       if (must.length && must.length >= (args.left ?? Infinity)) candidates = must;
       this.pickTo = { x: args.x ?? 0, y: args.y ?? 0 };
     }
-    // 选几个人【新】（梁山泊前夺路：主角一定上，另选 count 人）：在场的主角不用选、不退场
+    // 选几个人【新】（梁山泊前夺路：主角一定上，另选 count 人）：在场的主角不用选、不退场；
+    // any【新】（只身断追兵，负责人 2026-11-30）：主角也在名单里，和别人一样可选可不选
     const count = args?.count ?? 1;
-    const leader = args?.count && !args.keep ? mine.filter((u) => u.present && u.classId === 0) : [];
+    const leader = args?.count && !args.keep && !args.any ? mine.filter((u) => u.present && u.classId === 0) : [];
     if (leader.length) candidates = candidates.filter((u) => !leader.includes(u));
     const best = [...candidates].sort((a, c) => c.level - a.level || a.uid - c.uid).slice(0, count);
     this.pendingPick = {
       prompt: prompt || (/^train/i.test(this.name) ? '請選擇與王進過招的人' : '請選擇出戰的人'),
       candidates: candidates.map((u) => u.uid),
-      required: args?.keep ? [] : [...mine.filter((u) => !u.present && u.classId === 0), ...leader].map((u) => u.uid),
+      required: args?.keep || args?.any ? [] : [...mine.filter((u) => !u.present && u.classId === 0), ...leader].map((u) => u.uid),
       count,
       recommended: best.map((u) => u.uid),
       ...(args?.keep ? { watch: true } : {}),

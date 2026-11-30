@@ -325,7 +325,7 @@ AI 模式（EXE 0x407930 的跳转表；行为命名为中）：
 | 18 | 记下一个数值，供 19 使用（0x411706）；与登场无关 | 高 |
 | 19 | 换背景音乐：曲号经 0x447cb3 的字节表映射后交给 0x448768 的播放器；18 的值一并传入（推测为是否循环） | 高 |
 | 20 / 21 | 播放音效，如 "m08"（0x411748 → 0x423870 拼 `sound\名字.wav`） | 中 |
-| 27 | 值为 1 时打开选人：0x411d38 置 0x447d90 的标志 0x10 与 0x100（条件 3 读 0x100，0x4112bc）。玩家在地图上点一个在场的我方人物（单位虚函数 0x405d10：0x4083a0 要求未隐藏、未退场；0x410b80 给它置 +4 位 8），随即清掉 0x10、0x100 并调用 0x40de90：所有 +0x14 = 0x3c（人物）、+0x3b ≠ 2（非敌方）、+4 位 8 未置的单位退场（0x408480）。所以只选 1 人。之后条件为「类型 3 参数 0」的区块执行。只出现在 Train1、Train2、N-add15 的开场区块末尾。重制版关卡 JSON 可加 `args`（`keep` / `fresh` / `must` / `left` / `x` / `y`，叫阵晁家庄单挑；`count`，梁山泊前夺路选四人，见 game-design §9.2.1） | 中 |
+| 27 | 值为 1 时打开选人：0x411d38 置 0x447d90 的标志 0x10 与 0x100（条件 3 读 0x100，0x4112bc）。玩家在地图上点一个在场的我方人物（单位虚函数 0x405d10：0x4083a0 要求未隐藏、未退场；0x410b80 给它置 +4 位 8），随即清掉 0x10、0x100 并调用 0x40de90：所有 +0x14 = 0x3c（人物）、+0x3b ≠ 2（非敌方）、+4 位 8 未置的单位退场（0x408480）。所以只选 1 人。之后条件为「类型 3 参数 0」的区块执行。只出现在 Train1、Train2、N-add15 的开场区块末尾。重制版关卡 JSON 可加 `args`（`keep` / `fresh` / `must` / `left` / `x` / `y`，叫阵晁家庄单挑；`count`，梁山泊前夺路选四人、只身断追兵选两人，见 game-design §9.2.1、§15.41；扩展包写 `["pick", { count }]`） | 中 |
 | 28 | 区块到此结束（0x411cf9） | 高 |
 | 29 / 30 | 过关旁白（所有胜利区块都以它结束，Act 剧情关的开场区块也是）/ 失败结局文字 | 高 |
 | 31 / 32 / 33 | 回合限制 / 胜利条件 / 失败条件文字 | 高 |
@@ -516,7 +516,7 @@ AI 模式（EXE 0x407930 的跳转表；行为命名为中）：
 | `names` / `enemyRanks` / `spectators` / `hpMultipliers` / `clearGold` | 重制版 | 单位显示名、敌人等级档、观战演员、体力倍率、过关银子（键都是单位号） |
 | `edited` | 重制版 | 改过这一关多少：1 = 改过，2 = 大改；选关页关名前标 ★ / ★★（game-design §1.3「改动标记」） |
 | `rules` | 重制版 | `{rushOnDeath, clearAllWaves, rushText, poolLeftoverExp, fire, feint}`，见 game-design §9.3（feint 见 §9.2.1 N12） |
-| `extra` | 重制版 | 扩展包关卡才有的战斗设置，原样并进载入后的关卡（`StageExtra`）：`watchers`、`watchTrust`、`watchQuestion`、`patrols`、`stealth`、`suspects`、`sealed`、`disguise`、`goals`、`aiPrefer`、`extraSkills`，写法同扩展包编译后的结果。用扩展包格式写原版关卡、编译后写回时用（雪夜出沧州 `tools/stages/xueye.ts`，game-design §15.40） |
+| `extra` | 重制版 | 扩展包关卡才有的战斗设置，原样并进载入后的关卡（`StageExtra`）：`watchers`、`watchTrust`、`watchQuestion`、`patrols`、`stealth`、`suspects`、`sealed`、`disguise`、`goals`、`aiPrefer`、`extraSkills`、`escape`（拦截追兵，game-design §15.2），写法同扩展包编译后的结果。用扩展包格式写原版关卡、编译后写回时用（雪夜出沧州 `tools/stages/xueye.ts`，game-design §15.40；只身断追兵 `tools/stages/zhuibing.ts`，§15.41） |
 
 **地图 `maps/<地图>.json`**：`{width, height, cells}`，`cells[y*width+x]` 是数字（只有地表）或数组 `[地表, 地上物, 高度, 地上物, 高度, …]`，和自拼地图同一种格式（§5 的 `{tile, flags}` 链，地表层的 flags 在 63 张图里都是 0）。
 

@@ -368,7 +368,7 @@ if (isMain && !parallel) {
         }
         const mpSlot = mpItemSlot(b, u);
         if (mpSlot >= 0 && b.usableSlots(u).includes(mpSlot)) ev.push(...b.useItem(u, mpSlot, u));
-        if (!b.foesOf(u).length) {
+        if (!b.foesOf(u).length && !b.escape?.hold) {
           // 还没遇到敌人：往冈上（地图上方）走
           const c = b.moveRange(u).green.reduce((a, x) => (x.x + x.y < a.x + a.y ? x : a), { x: u.x, y: u.y });
           ev.push(...b.move(u, c.x, c.y));

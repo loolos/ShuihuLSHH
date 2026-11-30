@@ -467,13 +467,26 @@ export function compileStage(rt: PackRuntime, stage: PackStageJson, files: FileS
   };
   if (cart && (units[cart.uid].x !== cart.route[0].x || units[cart.uid].y !== cart.route[0].y)) fail(`${stage.id}: 囚车 ${stage.cart!.unit} 不在路线起点`);
   if (cart) for (const c of cart.route) if (!board.passable(c.x, c.y)) fail(`${stage.id}: 囚车路线 (${c.x},${c.y}) 走不通`);
+  const ez = stage.escape;
+  const escape: StageInput['escape'] = ez && {
+    x1: Math.min(ez.area[0], ez.area[2]), y1: Math.min(ez.area[1], ez.area[3]), x2: Math.max(ez.area[0], ez.area[2]), y2: Math.max(ez.area[1], ez.area[3]),
+    ...(ez.label ? { label: ez.label } : {}),
+    points: Object.fromEntries(stage.units.flatMap((u, i) => {
+      if (u.side !== 'enemy') return [];
+      if (u.escapePoints !== undefined) return [[i, u.escapePoints]];
+      const hit = Object.entries(ez.points ?? {}).find(([k]) => classRef(/^\d+$/.test(k) ? Number(k) : k) === units[i].type);
+      return hit ? [[i, hit[1]]] : [];
+    })),
+    base: ez.base ?? 1, limit: ez.limit, lose: ez.lose,
+    ...(ez.hold?.length ? { hold: ez.hold.map(cell) } : {}),
+  };
   const goals = compileGoals(stage, flagIds, flagRef);
   const aiPrefer: Record<number, number[]> = {};
   for (const [uid, list] of Object.entries(stage.aiPrefer ?? {})) aiPrefer[charOf(uid)] = list.map(skillRef);
   const names: Record<number, string> = {};
   stage.units.forEach((u, i) => u.name && (names[i] = u.name));
   const clearGold = stage.pov ? 0 : stage.rewards?.gold;
-  return { name: packStageName(rt.id, stage.id), board, units, blocks, data: rt.data, seed: opts.seed, text: opts.text, aiPrefer, names, hpMultipliers: Object.fromEntries(stage.units.flatMap((u, i) => u.hpMultiplier === undefined ? [] : [[i, u.hpMultiplier]])), spectators: stage.units.flatMap((u, i) => u.spectator ? [i] : []), prisonCarts: stage.units.flatMap((u, i) => u.prisonCart ? [i] : []), clearGold, watchers: Object.fromEntries(stage.units.flatMap((u, i) => u.watch === undefined ? [] : [[i, u.watch]])), watchTrust: Object.fromEntries(stage.units.flatMap((u, i) => u.trusts?.length ? [[i, u.trusts.map(classRef)]] : [])), watchQuestion: stage.units.flatMap((u, i) => u.question ? [i] : []), patrols: Object.fromEntries(stage.units.flatMap((u, i) => u.patrol?.length ? [[i, u.patrol.map(([x, y]) => ({ x, y }))]] : [])), ...(stage.stealth ? { stealth: { lose: stage.stealth.lose, ...(stage.stealth.flag ? { flag: flagRef(stage.stealth.flag) } : {}), ...(stage.stealth.walls ? { walls: true } : {}), ...(stage.stealth.hide?.length ? { hide: stage.stealth.hide } : {}) } } : {}), suspects: Object.fromEntries(stage.units.flatMap((u, i) => u.suspect || u.wake ? [[i, { r: u.suspect ?? 0, ...(u.suspectSay?.length ? { say: u.suspectSay } : {}), ...(u.calmSay?.length ? { calm: u.calmSay } : {}), ...(u.wake ? { wake: u.wake } : {}) }]] : [])), enemyRanks: stage.cuju || stage.royale ? {} : Object.fromEntries(units.filter(u=>u.side==='enemy' && aiMode(stage.units[u.index].ai)!==8 && !stage.units[u.index].spectator).map(u=>[u.index,stage.units[u.index].enemyRank ?? enemyRank(u.type)])), party: opts.party, ...(stage.map.seal?.length ? { sealed: stage.map.seal.map(([x, y, tile]) => ({ x, y, ...(tile !== undefined ? { tile } : {}) })) } : {}), ...(stage.cuju ? { cuju: stage.cuju } : {}), ...(stage.royale ? { royale: royaleInput(rt, stage) } : {}), ...(stage.units.some((u) => u.disguise || u.seer) ? { disguise: { units: stage.units.flatMap((u, i) => u.disguise ? [i] : []), seers: Object.fromEntries(stage.units.flatMap((u, i) => u.seer ? [[i, u.seer]] : [])), moves: Object.fromEntries(stage.units.flatMap((u, i) => u.disguiseMove ? [[i, u.disguiseMove]] : [])), ...(stage.disguise?.flag ? { flag: flagRef(stage.disguise.flag) } : {}), ...(stage.disguise?.cover ? { cover: { uid: idx(stage.disguise.cover.unit), range: stage.disguise.cover.range } } : {}) } } : {}), ...(stage.banquet ? { banquet: { flag: flagRef(stage.banquet.flag), sight: stage.banquet.sight ?? 2 } } : {}), toasts: Object.fromEntries(stage.units.flatMap((u, i) => u.toasts?.length ? [[i, u.toasts]] : [])), extraSkills: Object.fromEntries(stage.units.flatMap((u, i) => u.skills?.length ? [[i, u.skills.map(skillRef)]] : [])), drinks: Object.fromEntries(stage.units.flatMap((u, i) => u.drink ? [[i, { refuse: u.drink.refuse ?? 0, turns: u.drink.turns, by: u.drink.by?.map(classRef), ...(u.drink.light ? { light: true } : {}) }]] : [])), ...(goals ? { goals } : {}), ...(siege ? { siege } : {}), ...(stage.towers ? { towers: { cells: stage.towers.cells.map(cell), bonus: stage.towers.bonus } } : {}), ...(cart ? { cart } : {}), ...(ferries ? { ferries } : {}), ...(stage.units.some((u) => u.wade) ? { waders: stage.units.flatMap((u, i) => u.wade ? [i] : []) } : {}), ...(stage.cannons?.length ? { cannons: stage.cannons.map((c) => ({ ...cell(c.at), ...(c.gunner !== undefined ? { gunner: idx(c.gunner) } : {}) })) } : {}) };
+  return { name: packStageName(rt.id, stage.id), board, units, blocks, data: rt.data, seed: opts.seed, text: opts.text, aiPrefer, names, hpMultipliers: Object.fromEntries(stage.units.flatMap((u, i) => u.hpMultiplier === undefined ? [] : [[i, u.hpMultiplier]])), spectators: stage.units.flatMap((u, i) => u.spectator ? [i] : []), prisonCarts: stage.units.flatMap((u, i) => u.prisonCart ? [i] : []), clearGold, watchers: Object.fromEntries(stage.units.flatMap((u, i) => u.watch === undefined ? [] : [[i, u.watch]])), watchTrust: Object.fromEntries(stage.units.flatMap((u, i) => u.trusts?.length ? [[i, u.trusts.map(classRef)]] : [])), watchQuestion: stage.units.flatMap((u, i) => u.question ? [i] : []), patrols: Object.fromEntries(stage.units.flatMap((u, i) => u.patrol?.length ? [[i, u.patrol.map(([x, y]) => ({ x, y }))]] : [])), ...(stage.stealth ? { stealth: { lose: stage.stealth.lose, ...(stage.stealth.flag ? { flag: flagRef(stage.stealth.flag) } : {}), ...(stage.stealth.walls ? { walls: true } : {}), ...(stage.stealth.hide?.length ? { hide: stage.stealth.hide } : {}) } } : {}), suspects: Object.fromEntries(stage.units.flatMap((u, i) => u.suspect || u.wake ? [[i, { r: u.suspect ?? 0, ...(u.suspectSay?.length ? { say: u.suspectSay } : {}), ...(u.calmSay?.length ? { calm: u.calmSay } : {}), ...(u.wake ? { wake: u.wake } : {}) }]] : [])), enemyRanks: stage.cuju || stage.royale ? {} : Object.fromEntries(units.filter(u=>u.side==='enemy' && aiMode(stage.units[u.index].ai)!==8 && !stage.units[u.index].spectator).map(u=>[u.index,stage.units[u.index].enemyRank ?? enemyRank(u.type)])), party: opts.party, ...(stage.map.seal?.length ? { sealed: stage.map.seal.map(([x, y, tile]) => ({ x, y, ...(tile !== undefined ? { tile } : {}) })) } : {}), ...(stage.cuju ? { cuju: stage.cuju } : {}), ...(stage.royale ? { royale: royaleInput(rt, stage) } : {}), ...(stage.units.some((u) => u.disguise || u.seer) ? { disguise: { units: stage.units.flatMap((u, i) => u.disguise ? [i] : []), seers: Object.fromEntries(stage.units.flatMap((u, i) => u.seer ? [[i, u.seer]] : [])), moves: Object.fromEntries(stage.units.flatMap((u, i) => u.disguiseMove ? [[i, u.disguiseMove]] : [])), ...(stage.disguise?.flag ? { flag: flagRef(stage.disguise.flag) } : {}), ...(stage.disguise?.cover ? { cover: { uid: idx(stage.disguise.cover.unit), range: stage.disguise.cover.range } } : {}) } } : {}), ...(stage.banquet ? { banquet: { flag: flagRef(stage.banquet.flag), sight: stage.banquet.sight ?? 2 } } : {}), toasts: Object.fromEntries(stage.units.flatMap((u, i) => u.toasts?.length ? [[i, u.toasts]] : [])), extraSkills: Object.fromEntries(stage.units.flatMap((u, i) => u.skills?.length ? [[i, u.skills.map(skillRef)]] : [])), drinks: Object.fromEntries(stage.units.flatMap((u, i) => u.drink ? [[i, { refuse: u.drink.refuse ?? 0, turns: u.drink.turns, by: u.drink.by?.map(classRef), ...(u.drink.light ? { light: true } : {}) }]] : [])), ...(goals ? { goals } : {}), ...(siege ? { siege } : {}), ...(stage.towers ? { towers: { cells: stage.towers.cells.map(cell), bonus: stage.towers.bonus } } : {}), ...(cart ? { cart } : {}), ...(ferries ? { ferries } : {}), ...(escape ? { escape } : {}), ...(stage.units.some((u) => u.wade) ? { waders: stage.units.flatMap((u, i) => u.wade ? [i] : []) } : {}), ...(stage.cannons?.length ? { cannons: stage.cannons.map((c) => ({ ...cell(c.at), ...(c.gunner !== undefined ? { gunner: idx(c.gunner) } : {}) })) } : {}) };
 }
 
 /** 外传默认配装按每个人自己的等级；包自带装备和 gearAt:none 剧情例外保留。 */
@@ -592,6 +605,7 @@ function compileBlock(b: PackBlockJson, index: number, r: Refs): PasBlock {
   let trigger: PasTrigger;
   let cond: PasBlock['cond'] = { type: 0, arg: 0 };
   if (on === 'start') trigger = { kind: 'turn', turn: 0 };
+  else if (on === 'picked') trigger = { kind: 'cond' }, cond = { type: 3, arg: 0 };
   else if (on === 'enemiesDefeated' || on === 'allEnemiesDefeated' || on === 'awakeEnemiesDefeated') {
     trigger = { kind: 'cond' };
     cond = on === 'allEnemiesDefeated' ? { type: 102, arg: 0 } : { type: 1, arg: on === 'awakeEnemiesDefeated' ? 0xfe : 0xff }; // 102 含隐藏增援；原版 1/0xFF 只数在场敌人
@@ -706,6 +720,12 @@ function compileBlock(b: PackBlockJson, index: number, r: Refs): PasBlock {
       case 'turnLimit':
         op(35, Number(a[0]));
         break;
+      // 选人【新】（只身断追兵）：["pick", { count, any }]；在场的主角一定留下、另选 count 人（any：主角也可选可不选，一共 count 人）；提示语是前一句旁白
+      case 'pick': {
+        const o = (a[0] ?? {}) as { count?: number; any?: boolean };
+        op(27, 1, o.count ? { args: { count: o.count, ...(o.any ? { any: true } : {}) } } : {});
+        break;
+      }
       case 'victory':
         op(29, 0, { text: String(a[0] ?? '') });
         break;
