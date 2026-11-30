@@ -485,7 +485,8 @@ describe.skipIf(!has)('N01', () => {
     expect(onMap).toEqual([...picks].sort());
     expect(hero.present).toBe(false);
     expect(b.turnLimit).toBe(12);
-    expect(b.units.some((u) => u.side === 'enemy' && u.present)).toBe(false); // 追兵第 1 回合敌军回合才来
+    // 开场就有一队兵丁和一个都头追到（负责人 2026-11-30）
+    expect(b.units.filter((u) => u.side === 'enemy' && u.present).map((u) => u.classId).sort()).toEqual([32, 32, 32, 33, 33, 38]);
     const first = b.unit(picks[0])!;
     b.move(first, first.x + 1, first.y);
     b.wait(first);

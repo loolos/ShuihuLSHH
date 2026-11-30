@@ -35,7 +35,7 @@ const WEST = 1 as Facing, EAST = 3 as Facing;
  * 每回合人数不一样，第 3、6 回合是何涛的大队（负责人 2026-11-30：个别重要的回合刷得多、敌人也强）：人多、等级高 2 级、都头带队。
  */
 export const WAVES: { units: [number, number][]; heavy?: boolean; say?: string }[] = [
-  /* 1 */ { units: [[BING, 3], [MA, 2]] },
+  /* 1 */ { units: [[MA, 2]] },
   /* 2 */ { units: [[BING, 2], [DAO, 3], [GONG, 2]] },
   /* 3 */ { units: [[DUTOU, 1], [BING, 4], [MA, 3], [DAO, 3], [GONG, 3]], heavy: true, say: '何观察有令：拿住晁盖的，重重有赏！休放走了一个！' },
   /* 4 */ { units: [[MA, 2], [GONG, 2]] },
@@ -69,6 +69,13 @@ export function buildZhuibing(): StageKit {
   ];
   for (const [id, cls, x, y] of party) k.player(id, cls, x, y, { exact: true, face: EAST, level: 1 });
 
+  // ── 开场就追到的一队（负责人 2026-11-30：一上来就要有几个兵丁和一个都头）：在济州那头，前排士兵、刀兵，都头压后
+  const OPEN: [string, number, number, number][] = [
+    ['kai_dt', DUTOU, 34, 5], ['kai_1', BING, 32, 4], ['kai_2', BING, 32, 5], ['kai_3', BING, 32, 6], ['kai_4', DAO, 33, 4], ['kai_5', DAO, 33, 7],
+  ];
+  for (const [id, cls, x, y] of OPEN)
+    k.enemy(id, cls, x, y, { exact: true, face: WEST, level: LV + (cls === DUTOU ? 2 : 0), ai: DASH.has(cls) ? 'dash' : 'default', name: id === 'kai_dt' ? '追捕都头' : NAME[cls] });
+
   // ── 追兵：每回合敌军回合开始时从济州那头登场（隐藏的人可以叠在同几格上，登场时挪到最近的空格）
   const [ex1, ey1, , ey2] = ENTRY;
   WAVES.forEach(({ units: wave, heavy, say: line }, w) => {
@@ -90,7 +97,6 @@ export function buildZhuibing(): StageKit {
         ids.push(id);
       }
     const ops: PackOpJson[] = [];
-    if (turn === 1) ops.push(['focus', ids[0]], narrate('林子那头喊声大起，济州的官兵追上来了！'));
     if (heavy) ops.push(['focus', ids[0]], narrate(turn === 3 ? '尘头大起，何观察的大队人马赶到了！' : '又一大队官兵杀到，都头亲自压阵！'));
     ops.push(['appear', `@w${turn}`]);
     if (line) ops.push(say(ids[0], line));
@@ -102,7 +108,10 @@ export function buildZhuibing(): StageKit {
     ['title', '石碣村外 · 林间小路'],
     narrate('却说众好汉护着晁盖，放火烧了庄院，杀出东溪村，取路投石碣村阮家三兄弟去。何观察带着济州的官兵，一路紧追不舍。'),
     narrate('一行人带着老小、挑着担子，走不快。行到一条林间小路，路窄林密，后面的喊声越来越近。'),
-    narrate('林子外有人大叫：「不要跑！统统给我站住！」'),
+    narrate('林子那头喊声大起，济州的官兵追上来了！'),
+    ['focus', 'kai_dt'],
+    say('kai_dt', '不要跑！统统给我站住！'),
+    ['focus', 'hero'],
     say('hero', '可恶！真是穷追不舍……我看这样吧，留下三个人阻挡追兵，其余的人护着晁天王先走……'),
     narrate('请选择留下的人'),
     ['pick', { count: 3, any: true }],
