@@ -1,8 +1,12 @@
 // 扩展包关卡试打：我方也交给 AI，跑若干种子，打印胜率、回合数、关键剧情有没有触发。
-// 用法：node --experimental-transform-types tools/sim-pack.ts [包名] [关卡] [种子数]
+// 用法：node --experimental-transform-types tools/sim-pack.ts [包名] [关卡] [种子数] [-j 进程数]
+//      关卡写 --all：试打包里每一关要打的（剧情过场不算），每关只打印一行胜率（-v 也打印每局）。
+//      种子分给几个进程同时跑（默认 = CPU 核数，-j 1 不分），打印的内容和顺序与一个进程跑完全一样（SIM_CHILD 由父进程设置）。
 //      包名写 original 时试打原版关卡（关卡写地图名，如 N10），我方按选关跳关的等级和装备。
 // 我方开局站得太靠前的人先后撤（tools/sim-orders.ts；SIM_AUTO_BACK=0 关掉，TRACE_ORDERS=1 打印）。
+import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { Battle, type BattleEvent } from '../src/rules/battle.ts';
 import type { Unit } from '../src/rules/unit.ts';
@@ -15,7 +19,7 @@ import { jumpTo } from '../src/rules/preset.ts';
 import { joinLevel, newCampaign, partyOf } from '../src/rules/campaign.ts';
 import type { StageInput } from '../src/rules/battle.ts';
 import { useDiskCustomMaps } from '../src/packs/custom-maps-node.ts';
-import { buildPack, compileStage, type SpriteSheetJson } from '../src/packs/build.ts';
+import { buildPack, compileStage, stageKind, type SpriteSheetJson } from '../src/packs/build.ts';
 import { itemOf } from '../src/rules/data.ts';
 import { DATA, NodeFiles } from './sim-lib.ts';
 import { readPackDir } from '../src/packs/source-node.ts';
@@ -43,8 +47,80 @@ function walkTo(b: Battle, u: Battle['units'][number], x: number, y: number, ev:
   if (b.canAct(u)) ev.push(...b.defend(u));
 }
 
-if (import.meta.main ?? process.argv[1]?.endsWith('sim-pack.ts')) {
-  const [id = 'mainline', stageId = 'jingyanggang', n = '20'] = process.argv.slice(2);
+const isMain = import.meta.main ?? process.argv[1]?.endsWith('sim-pack.ts');
+/** 命令行：去掉 -j / --jobs / -v 之后的位置参数（被测试 import 时不解析） */
+const cli = !isMain ? { rest: [] as string[], jobs: 1, verbose: false } : (() => {
+  const rest: string[] = [];
+  let jobs = os.availableParallelism?.() ?? os.cpus().length;
+  let verbose = false;
+  const argv = process.argv.slice(2);
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '-j' || a === '--jobs') jobs = Number(argv[++i]);
+    else if (a.startsWith('--jobs=')) jobs = Number(a.slice(7));
+    else if (/^-j\d+$/.test(a)) jobs = Number(a.slice(2));
+    else if (a === '-v') verbose = true;
+    else rest.push(a);
+  }
+  if (!(jobs >= 1)) throw new Error('-j 要写正整数');
+  return { rest, jobs: Math.floor(jobs), verbose };
+})();
+const parallel = isMain && !process.env.SIM_CHILD && (cli.jobs > 1 || cli.rest[1] === '--all');
+if (parallel) void runParallel();
+
+/** 跑一个子进程（同一个脚本、SIM_CHILD=1），返回它的输出 */
+function child(args: string[], seed0: number): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const p = spawn(process.execPath, [...process.execArgv, process.argv[1], ...args], {
+      env: { ...process.env, SIM_CHILD: '1', SEED0: String(seed0), NODE_NO_WARNINGS: '1' },
+      stdio: ['ignore', 'pipe', 'inherit'],
+    });
+    let out = '';
+    p.stdout.setEncoding('utf8').on('data', (d: string) => (out += d));
+    p.on('error', reject);
+    p.on('close', (code) => (code === 0 ? resolve(out) : reject(new Error(`子进程 ${args.join(' ')} 退出码 ${code}`))));
+  });
+}
+
+/**
+ * 并行试打：把（关卡 × 一段种子）分给 jobs 个子进程，按原来的顺序拼回输出。
+ * 每个子进程就是一次普通的串行试打（种子从 SEED0 + 1 起），所以结果和 -j 1 一样。
+ */
+async function runParallel() {
+  const [id = 'mainline', stageId = 'jingyanggang', nArg = '20'] = cli.rest;
+  const n = Number(nArg);
+  const seed0 = Number(process.env.SEED0 ?? 0);
+  const all = stageId === '--all';
+  if (all && id === 'original') throw new Error('--all 只支持扩展包');
+  const stages = all ? readPackDir(id).stages.filter((s) => stageKind(s) === '战役').map((s) => s.id) : [stageId];
+  // 每段至少 3 局（子进程要先读一遍游戏数据，切太碎不划算）；--all 时一关一段就够分了
+  const per = all ? n : Math.max(3, Math.ceil(n / cli.jobs));
+  const tasks = stages.flatMap((st) => Array.from({ length: Math.ceil(n / per) }, (_, k) => ({ st, from: k * per, len: Math.min(per, n - k * per) })));
+  const outs: string[] = new Array(tasks.length);
+  let next = 0;
+  const worker = async () => {
+    for (let i = next++; i < tasks.length; i = next++) outs[i] = await child([id, tasks[i].st, String(tasks[i].len)], seed0 + tasks[i].from);
+  };
+  const t0 = Date.now();
+  await Promise.all(Array.from({ length: Math.min(cli.jobs, tasks.length) }, worker));
+  for (const st of stages) {
+    let wins = 0;
+    for (let i = 0; i < tasks.length; i++) {
+      if (tasks[i].st !== st) continue;
+      const lines = outs[i].split('\n').filter((l) => l !== '');
+      const last = lines.at(-1) ?? '';
+      const m = /^胜 (\d+)\/\d+$/.exec(last);
+      if (!m) throw new Error(`${st}：子进程输出没有胜率行\n${outs[i]}`);
+      wins += Number(m[1]);
+      if (!all || cli.verbose) for (const l of lines.slice(0, -1)) console.log(all ? `  ${l}` : l);
+    }
+    console.log(all ? `${st}  胜 ${wins}/${n}` : `胜 ${wins}/${n}`);
+  }
+  if (all) console.log(`${stages.length} 关，${((Date.now() - t0) / 1000).toFixed(0)} 秒（${cli.jobs} 个进程）`);
+}
+
+if (isMain && !parallel) {
+  const [id = 'mainline', stageId = 'jingyanggang', n = '20'] = cli.rest;
   const files = new NodeFiles(DATA);
   const tr = buildT2S(files);
   const data = loadGameData(files, tr);
