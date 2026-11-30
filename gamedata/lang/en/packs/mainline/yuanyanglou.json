@@ -1,6 +1,6 @@
 {
   "mainline/yuanyanglou#1": {"zh":"当夜 · 张都监府后院","t":"That night · The Rear Courtyard of Inspector Zhang's Residence"},
-  "mainline/yuanyanglou#2": {"zh":"且说众好汉随武松折回孟州。史进、戴宗在城外看住船只、打探风声；宋江、林冲、花荣在前院分守门路，武龙在两处之间往来传信；李逵、杜迁、宋万随武松趁夜潜入张都监府后园，约定听号相应。武松先揪住马院里的后槽问话。","t":"The heroes followed Wu Song back to Mengzhou. Shi Jin and Dai Zong stayed outside the city to watch the boat and listen for news; Song Jiang, Lin Chong and Hua Rong guarded the ways through the front courtyard, with Wu Long running messages between them; Li Kui, Du Qian and Song Wan slipped with Wu Song into the back garden of Inspector Zhang's residence under cover of night and agreed to answer a signal. Wu Song first grabbed the stableman in the horse yard and questioned him."},
+  "mainline/yuanyanglou#2": {"zh":"且说众好汉随武松折回孟州。宋江、李逵同史进、戴宗在城外看住船只、打探风声，宋江拨杜迁、宋万随武松趁夜潜入张都监府后园；林冲、花荣在前院分守门路，武龙两头传信，约定听号相应。武松先揪住马院里的后槽问话。","t":"The heroes followed Wu Song back to Mengzhou. Song Jiang and Li Kui stayed outside the city with Shi Jin and Dai Zong to watch the boat and listen for news, and Song Jiang sent Du Qian and Song Wan with Wu Song into the back garden of Inspector Zhang's residence under cover of night; Lin Chong and Hua Rong guarded the ways through the front courtyard, with Wu Long running messages between them, all agreeing to answer a signal. Wu Song first grabbed the stableman in the horse yard and questioned him."},
   "mainline/yuanyanglou#3": {"zh":"好汉饶命！张都监和张团练、蒋门神，他三个一日都在鸳鸯楼上吃酒，这早晚还未散哩。","t":"Spare me, hero! Inspector Zhang, Commander Zhang and Jiang the Door God have been drinking up in the Mandarin Duck Tower all day, and they still haven't broken up."},
   "mainline/yuanyanglou#4": {"zh":"武松问明了路，把后槽捆了丢在马院里，独自掩到楼梯边听着。","t":"Having learned the way, Wu Song tied up the stableman, left him in the horse yard, and crept alone to the foot of the stairs to listen."},
   "mainline/yuanyanglou#5": {"zh":"亏了相公与小人报了冤仇。再当重重地答报恩相。","t":"Thanks to Your Excellency, my grievance is avenged. I'll repay you handsomely, my lord."},
@@ -8,7 +8,6 @@
   "mainline/yuanyanglou#7": {"zh":"这一夜四个对付他一个，有甚么不了！再有几个性命也没了。","t":"Four against one tonight; what can't they finish! Even if he had a few more lives, they'd be gone."},
   "mainline/yuanyanglou#8": {"zh":"小人也分付徒弟来，只教就那里下手，结果了快来回报。","t":"I told my disciples too: strike right there, finish him and hurry back to report."},
   "mainline/yuanyanglou#9": {"zh":"武松听了，心头那把无明业火高三千丈，冲破了青天。他悄悄退回院中，招呼众人。","t":"Hearing this, the fire of rage in Wu Song's heart blazed three thousand fathoms high and burst through the blue sky. He quietly slipped back to the courtyard and signalled the others."},
-  "mainline/yuanyanglou#10": {"zh":"好个官府，竟与恶霸串通谋害人命！","t":"Some officials, conspiring with a bully to take a man's life!"},
   "mainline/yuanyanglou#11": {"zh":"当年高太尉害我，也是这般勾当。今日正好替二郎出这口气！","t":"When Marshal Gao framed me, it was the same kind of thing. Tonight is the night to settle this for Second Brother!"},
   "mainline/yuanyanglou#12": {"zh":"张都监！飞云浦四个，已等不得你们的回报了！打虎武松在此！","t":"Inspector Zhang! Don't wait for the report from those four at Flying Cloud Ford! Wu Song the tiger-killer is here!"},
   "mainline/yuanyanglou#13": {"zh":"有贼！来人！前院、两厢、后门一齐围住！我等守在楼上，休教他们近身！","t":"Thieves! Men! Surround the front courtyard, both wings and the back gate! We'll hold the tower; don't let them get near!"},
@@ -32,5 +31,5 @@
   "mainline/yuanyanglou#31": {"zh":"北廊又有护院赶来，南面府门也闯进一队巡夜官差，前后堵截众人！","t":"More guards came from the north gallery, and a squad of night patrol officers burst in through the south gate, blocking the heroes front and back!"},
   "mainline/yuanyanglou#32": {"zh":"府外最后一批巡夜军汉闻声入院，各处伏守的徒弟也一齐杀出！","t":"The last of the night patrol outside heard the noise and came into the courtyard, and the disciples lying in wait everywhere charged out together!"},
   "mainline/yuanyanglou#33": {"zh":"各路援兵已尽数赶到。击败三凶和剩余守卫，便可杀出张府！","t":"All reinforcements have arrived. Defeat the three villains and the remaining guards to fight your way out of the Zhang residence!"},
-  "mainline/yuanyanglou#34": {"zh":"武龙听得后院杀声大起，飞奔前院叫齐把守门路的宋江、林冲、花荣，一同杀进后院接应！","t":"Hearing the uproar in the back courtyard, Wu Long dashes to the front, rallies Song Jiang, Lin Chong and Hua Rong from their posts, and they storm into the back courtyard together!"}
+  "mainline/yuanyanglou#34": {"zh":"武龙听得后院杀声大起，飞奔前院叫上把守门路的林冲、花荣，一同杀进后院接应！","t":"Hearing the uproar in the back courtyard, Wu Long dashes to the front, calls Lin Chong and Hua Rong from their posts, and they storm into the back courtyard together!"}
 }
