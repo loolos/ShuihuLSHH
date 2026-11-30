@@ -115,10 +115,9 @@ export function buildXueye(): StageKit {
   // 已经被识破：马军照样第 7 回合赶到，直接杀过来
   k.block({ turn: 8 }, [focus('qi2'), ['appear', '@qi'], ['setAi', '@qi', 0], narrate(tr('背后马蹄声响，沧州的马军也追到了！')), ['flag', 'riders']], { if: 'revealed' });
 
-  // 柴进骑着马顺着大路往关口走：每回合开始挪一段（被识破后就不走了）
-  const road: [number, number][] = [[15, 8], [15, 11], [16, 14], [16, 17], [16, 20]];
-  road.forEach(([x, y], i) => k.block({ turn: i + 2 }, [['move', 'chaijin', x, y, { nearest: true }], ['face', 'chaijin', SOUTH]], { unless: 'revealed' }));
-  k.block({ turn: [road.length + 2, 30] }, [['move', 'chaijin', 16, WALL_Y - 4, { nearest: true }], ['face', 'chaijin', SOUTH]], { unless: ['revealed', 'pass'], repeat: true });
+  // 柴进骑着马顺着大路往关口走：从第 2 回合起每回合开始走 7 步（负责人 2026-11-30：移动力 7，一上来走快点），
+  // 走到关前那一格停下等搭话（被识破后就不走了）
+  k.block({ turn: [2, 30] }, [['move', 'chaijin', 16, WALL_Y - 4, { nearest: true, steps: 7 }], ['face', 'chaijin', SOUTH]], { unless: ['revealed', 'pass'], repeat: true });
   // 放行以后穿过关口往关外走，一回合一段（区块倒着写：同一回合只走一段）
   const past: [number, number][] = [[16, WALL_Y - 1], [16, WALL_Y + 2], [16, WALL_Y + 6]];
   for (let i = past.length - 1; i >= 0; i--)

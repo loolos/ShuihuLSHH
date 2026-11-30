@@ -1,4 +1,4 @@
-// 试走雪夜出沧州的「混出关」路线（不打人）：武龙每回合往关外走两三步，柴进跟着武龙，其余好汉围在武龙身边两步以内。
+// 试走雪夜出沧州的「混出关」路线（不打人）：柴进每回合沿大路走 7 步，好汉每回合挑离柴进（或他本回合起点）两步以内、离关外最近的格子。
 // 用来确认不被识破也能过关（AI 试打 tools/sim-pack.ts 只会开打）。运行：node --experimental-transform-types tools/stages/xueye-quiet.ts [种子数]
 import { Battle } from '../../src/rules/battle.ts';
 import { buildT2S, exeTables, loadGameData, loadStage } from '../../src/rules/load.ts';
@@ -33,7 +33,8 @@ for (let seed = 1; seed <= n; seed++) {
       let pick: { x: number; y: number } | undefined, pd = Infinity;
       for (const p of [...r.values(), { x: u.x, y: u.y }]) {
         if (b.unitAt(p.x, p.y) && !(p.x === u.x && p.y === u.y)) continue;
-        const d = chai ? dist(p, chai) : 0;
+        // 掩护：离柴进两步以内，或离他本回合开始时站的地方两步以内和他这回合走过的路两步以内（Battle.coverTrail）
+        const d = chai ? Math.min(dist(p, chai), ...b.coverTrail.map((q) => dist(p, q))) : 0;
         const score = (d <= 2 ? 0 : 1000 + d * 10) + fd(p) * 2 + (chai && p.x === chai.x && p.y > chai.y && p.y - chai.y <= 3 ? 50 : 0);
         if (score < pd) (pd = score), (pick = p);
       }

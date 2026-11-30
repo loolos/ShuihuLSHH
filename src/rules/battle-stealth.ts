@@ -38,14 +38,14 @@ export const stealthMethods = {
 
   /**
    * 这一格在掩护范围里【新】（StageInput.disguise.cover，雪夜出沧州：混在柴进的猎队里）：离他 range 步以内；
-   * 他这回合走过一段（剧本按回合往前挪），这回合开始时那一格周围也算，免得人跟不上他就被识破
+   * 他这回合走过一段（剧本按回合往前挪），这回合开始时那一格和一路走过的格子周围也算，免得人跟不上他就被识破
    */
   coveredAt(this: Battle, c: { x: number; y: number }): boolean {
     const cv = this.disguiseCover;
     const e = cv && this.unit(cv.uid);
     if (!cv || !e || !e.alive || !e.present) return false;
     const near = (p: { x: number; y: number }) => Math.abs(p.x - c.x) + Math.abs(p.y - c.y) <= cv.range;
-    return near(e) || (!!this.coverFrom && near(this.coverFrom));
+    return near(e) || this.coverTrail.some(near);
   },
 
   mayQuestion(this: Battle, watcher: number, who: number) {
