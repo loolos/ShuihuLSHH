@@ -3816,7 +3816,7 @@
   },
   {
    "id": "zhuhu-cv0",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 11,
    "y": 26,
@@ -4072,7 +4072,7 @@
   },
   {
    "id": "zhubiao-cv0",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 52,
    "y": 26,
@@ -4358,7 +4358,7 @@
   },
   {
    "id": "zhulong-cv2",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 36,
    "y": 26,
@@ -4717,7 +4717,7 @@
   },
   {
    "id": "zcf-last0",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 29,
    "y": 9,
@@ -4733,7 +4733,7 @@
   },
   {
    "id": "zcf-last1",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 33,
    "y": 9,
@@ -5295,7 +5295,7 @@
   },
   {
    "id": "amb5w3",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 0,
    "y": 44,
@@ -5451,7 +5451,7 @@
   },
   {
    "id": "amb5e2",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 63,
    "y": 44,
@@ -5641,7 +5641,7 @@
   },
   {
    "id": "amb8w3",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 0,
    "y": 44,
@@ -5797,7 +5797,7 @@
   },
   {
    "id": "amb8e2",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 63,
    "y": 44,
@@ -5987,7 +5987,7 @@
   },
   {
    "id": "amb11w3",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 0,
    "y": 44,
@@ -6143,7 +6143,7 @@
   },
   {
    "id": "amb11e2",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 63,
    "y": 44,
@@ -6333,7 +6333,7 @@
   },
   {
    "id": "amb14w3",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 0,
    "y": 44,
@@ -6489,7 +6489,7 @@
   },
   {
    "id": "amb14e2",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 63,
    "y": 44,
@@ -6679,7 +6679,7 @@
   },
   {
    "id": "amb17w3",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 0,
    "y": 44,
@@ -6835,7 +6835,7 @@
   },
   {
    "id": "amb17e2",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 63,
    "y": 44,
@@ -7025,7 +7025,7 @@
   },
   {
    "id": "amb20w3",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 0,
    "y": 44,
@@ -7181,7 +7181,7 @@
   },
   {
    "id": "amb20e2",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 63,
    "y": 44,
@@ -7371,7 +7371,7 @@
   },
   {
    "id": "amb23w3",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 0,
    "y": 44,
@@ -7527,7 +7527,7 @@
   },
   {
    "id": "amb23e2",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 63,
    "y": 44,

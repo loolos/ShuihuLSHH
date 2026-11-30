@@ -264,14 +264,14 @@
   },
   {
    "id": "b7",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 21,
    "y": 14,
    "level": 30,
    "facing": 1,
    "ai": "intercept",
-   "name": "马军",
+   "name": "骑射兵",
    "levelOffset": -1
   },
   {

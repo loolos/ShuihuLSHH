@@ -531,14 +531,14 @@
   },
   {
    "id": "wb0",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 25,
    "y": 10,
    "level": 30,
    "facing": 2,
    "ai": "default",
-   "name": "马军",
+   "name": "骑射兵",
    "levelOffset": 2,
    "tags": [
     "wb"

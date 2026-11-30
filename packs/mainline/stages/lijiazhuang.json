@@ -306,7 +306,7 @@
   },
   {
    "id": "b3",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 41,
    "y": 19,
@@ -531,7 +531,7 @@
   },
   {
    "id": "d3",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 46,
    "y": 34,
@@ -662,7 +662,7 @@
   },
   {
    "id": "f3",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 46,
    "y": 42,

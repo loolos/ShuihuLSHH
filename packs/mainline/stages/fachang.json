@@ -744,7 +744,7 @@
     },
     {
       "id": "qb4",
-      "class": 43,
+      "class": "qishe",
       "enemyRank": "troop",
       "side": "enemy",
       "x": 27,
@@ -755,7 +755,7 @@
     },
     {
       "id": "qb5",
-      "class": 43,
+      "class": "qishe",
       "enemyRank": "troop",
       "side": "enemy",
       "x": 27,
@@ -821,7 +821,7 @@
     },
     {
       "id": "qf4",
-      "class": 43,
+      "class": "qishe",
       "enemyRank": "troop",
       "side": "enemy",
       "x": 39,

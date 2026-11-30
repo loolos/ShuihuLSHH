@@ -602,7 +602,7 @@
   },
   {
    "id": "w6",
-   "class": 43,
+   "class": "qishe",
    "side": "enemy",
    "x": 4,
    "y": 5,
@@ -610,7 +610,7 @@
    "facing": 2,
    "ai": "still",
    "levelOffset": 1,
-   "name": "马军",
+   "name": "骑射兵",
    "tags": [
     "w"
    ]

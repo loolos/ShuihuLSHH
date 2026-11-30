@@ -283,13 +283,13 @@
     },
     {
       "id": "gb-1",
-      "class": 43,
+      "class": "qishe",
       "side": "enemy",
       "x": 0,
       "y": 18,
       "level": 30,
       "facing": 0,
-      "name": "马军",
+      "name": "骑射兵",
       "levelOffset": -1,
       "hidden": true,
       "tags": [
@@ -462,13 +462,13 @@
     },
     {
       "id": "gc-5",
-      "class": 43,
+      "class": "qishe",
       "side": "enemy",
       "x": 31,
       "y": 19,
       "level": 30,
       "facing": 0,
-      "name": "马军",
+      "name": "骑射兵",
       "levelOffset": -1,
       "hidden": true,
       "tags": [
