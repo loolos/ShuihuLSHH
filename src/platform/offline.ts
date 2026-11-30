@@ -7,6 +7,8 @@ import { idbDelete } from './idb.ts';
 
 const DATA = 'offline-data';
 const META_KEY = 'shuihu.offline';
+/** 玩家下完过整个离线包：'1'；删掉离线包时清掉。有它时新版本发布后自动在后台补齐 */
+const FULL_KEY = 'shuihu.offline.full';
 
 interface Entry {
   /** 网址：assets/ 开头的相对本页面，其余是仓库 raw 网址 */
@@ -186,8 +188,36 @@ export async function downloadOffline(progress: DownloadProgress, signal: AbortS
   return failed;
 }
 
+function setFull(on: boolean) {
+  try {
+    if (on) localStorage.setItem(FULL_KEY, '1');
+    else localStorage.removeItem(FULL_KEY);
+  } catch {
+    /* 存不下就算了：只是不自动补 */
+  }
+}
+export const markOfflineComplete = () => setFull(true);
+
+/**
+ * 要不要在后台自动补齐：玩家下完过整个离线包、现在缺文件（新版本改过的）、联网、没开省流量。
+ * 这个功能以前下完的（没有标记）：已有一半以上就当作下完过。
+ */
+export function wantsOfflineTopUp(s: OfflineStatus): boolean {
+  if (!s.supported || !s.total || s.have >= s.total || !navigator.onLine) return false;
+  if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return false;
+  let full = false;
+  try {
+    full = localStorage.getItem(FULL_KEY) === '1';
+  } catch {
+    /* 读不到当作没有 */
+  }
+  if (!full && s.have * 2 >= s.total) setFull((full = true));
+  return full;
+}
+
 /** 删掉离线包（页面本身的缓存留着，体积很小） */
 export async function deleteOffline(): Promise<void> {
+  setFull(false);
   saveMeta({});
   await caches.delete(DATA);
 }

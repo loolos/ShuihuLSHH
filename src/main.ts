@@ -3,7 +3,7 @@ import Phaser from 'phaser';
 import { GameFiles, REPO_GAMEDATA, pruneOldCache, webLoader, type Progress } from './platform/gamefiles.ts';
 import { GAMEDATA_JSON } from './platform/gamedata-json.ts';
 import { idbClear } from './platform/idb.ts';
-import { deleteOffline, downloadOffline, initOffline, mb, offlineStatus } from './platform/offline.ts';
+import { deleteOffline, downloadOffline, initOffline, markOfflineComplete, mb, offlineStatus, wantsOfflineTopUp } from './platform/offline.ts';
 import { BUILD, applyUpdate, checkForUpdate, versionLabel } from './platform/update.ts';
 import { frameToCanvas, loadAssets, preloadStage, releaseStageImages, startupImages, type Assets } from './game/assets.ts';
 import { releaseSprites, spriteBytes } from './game/sprites.ts';
@@ -890,7 +890,7 @@ function setupOfflineButton() {
     btn.hidden = !s.supported;
     btn.textContent = s.total && s.have === s.total ? '离线包✓' : s.have || s.stale ? '离线包…' : '离线包';
   };
-  void offlineInit.then(label);
+  void offlineInit.then(label).then(() => autoTopUp(btn, label));
   btn.onclick = async () => {
     if (offlineAbort) {
       return toast(btn.dataset.progress ?? '正在下载离线包…', [
@@ -924,17 +924,30 @@ function setupOfflineButton() {
   };
 }
 
-async function startOfflineDownload(btn: HTMLButtonElement, label: () => Promise<void>) {
+/**
+ * 下完过离线包的玩家：新版本发布后联网打开，在后台自动补下改过的文件（负责人 2026-11-30）。
+ * 等 15 秒再开始，先让本关素材下载；不弹提示条，按钮上显示百分比，补完按钮变回「离线包✓」（失败的下次打开再补）。
+ */
+function autoTopUp(btn: HTMLButtonElement, label: () => Promise<void>) {
+  setTimeout(async () => {
+    if (offlineAbort) return;
+    const s = await offlineStatus();
+    if (wantsOfflineTopUp(s)) void startOfflineDownload(btn, label, true);
+  }, 15_000);
+}
+
+async function startOfflineDownload(btn: HTMLButtonElement, label: () => Promise<void>, quiet = false) {
   const ctl = (offlineAbort = new AbortController());
   const show = (text: string) => {
     btn.dataset.progress = text;
     // 提示条开着时跟着刷新进度
     if (!$('toast').hidden && $('toast-text').textContent?.startsWith('正在下载')) $('toast-text').textContent = text;
   };
-  toast('正在下载离线包…', [
-    { label: '暂停下载', primary: true, run: () => ctl.abort() },
-    { label: '后台继续', run: hideToast },
-  ]);
+  if (!quiet)
+    toast('正在下载离线包…', [
+      { label: '暂停下载', primary: true, run: () => ctl.abort() },
+      { label: '后台继续', run: hideToast },
+    ]);
   try {
     const failed = await downloadOffline((done, total, bytes, totalBytes) => {
       const pct = totalBytes ? Math.floor((bytes / totalBytes) * 100) : 100;
@@ -942,12 +955,15 @@ async function startOfflineDownload(btn: HTMLButtonElement, label: () => Promise
       show(`正在下载离线包 ${done} / ${total}（${mb(bytes)} / ${mb(totalBytes)}）`);
     }, ctl.signal);
     offlineAbort = null;
-    if (ctl.signal.aborted) toast('已暂停。已下载的部分保留，再按「离线包」接着下。');
+    if (!ctl.signal.aborted && !failed) markOfflineComplete();
+    if (quiet) {
+      /* 后台自动补齐：不打扰 */
+    } else if (ctl.signal.aborted) toast('已暂停。已下载的部分保留，再按「离线包」接着下。');
     else if (failed) toast(`有 ${failed} 个文件没下载成功，再按「离线包」重试。`);
     else toast(navigator.serviceWorker.controller ? '离线包下载完成，断网也能打开本页游玩。' : '离线包下载完成。刷新一次页面后，断网也能打开本页游玩。');
   } catch (e) {
     offlineAbort = null;
-    toast(`下载离线包失败：${e instanceof Error ? e.message : e}`);
+    if (!quiet) toast(`下载离线包失败：${e instanceof Error ? e.message : e}`);
   }
   delete btn.dataset.progress;
   await label();
