@@ -286,6 +286,16 @@
       "levelOffset": 0
     },
     {
+      "id": "chief-1",
+      "class": "guanbing-chief",
+      "side": "enemy",
+      "x": 19,
+      "y": 23,
+      "level": 29,
+      "levelOffset": 0,
+      "facing": 0
+    },
+    {
       "id": "archer-1",
       "class": 34,
       "side": "enemy",
@@ -357,6 +367,16 @@
       "level": 29,
       "levelOffset": 2,
       "name": "青州骑射兵"
+    },
+    {
+      "id": "chief-2",
+      "class": "qibing-chief",
+      "side": "enemy",
+      "x": 19,
+      "y": 29,
+      "level": 29,
+      "levelOffset": 0,
+      "facing": 0
     },
     {
       "id": "soldier-11",
@@ -763,6 +783,34 @@
       "hidden": true,
       "name": "青州军",
       "levelOffset": 0,
+      "tags": [
+        "wave-"
+      ]
+    },
+    {
+      "id": "wave-19",
+      "class": "guanbing-chief",
+      "side": "enemy",
+      "x": 15,
+      "y": 31,
+      "level": 29,
+      "hidden": true,
+      "levelOffset": 0,
+      "facing": 0,
+      "tags": [
+        "wave-"
+      ]
+    },
+    {
+      "id": "wave-20",
+      "class": "qibing-chief",
+      "side": "enemy",
+      "x": 20,
+      "y": 33,
+      "level": 29,
+      "hidden": true,
+      "levelOffset": 0,
+      "facing": 0,
       "tags": [
         "wave-"
       ]
