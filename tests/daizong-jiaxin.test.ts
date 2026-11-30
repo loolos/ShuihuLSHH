@@ -145,11 +145,11 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('第二十三
     expect(b.status).toBe('won');
   });
 
-  it('伪书事泄（原名假信露馅，负责人 2026-11-20 改）：戴宗开场就被擒绑走；武龙带李俊、吕方、郭盛、朱贵、王英、燕顺从北面后门杀出去才过关（地图用大闹太尉府）；之后进梁山泊整备', () => {
+  it('伪书事泄（原名假信露馅，负责人 2026-11-20 改）：戴宗开场就被擒绑走；武龙带李俊、朱贵、王英、燕顺从北面后门杀出去（负责人 2026-11-30 去掉吕方、郭盛）才过关（地图用大闹太尉府）；之后进梁山泊整备', () => {
     const { b, get, s } = open('jiaxin');
     expect(s.title).toBe('伪书事泄');
     expect(s.townAfter).toBe(11);
-    expect(s.units.filter((u) => u.side === 'player').map((u) => u.id).sort()).toEqual(['daizong', 'guosheng', 'hero', 'lijun', 'lvfang', 'wangying', 'yanshun', 'zhugui']);
+    expect(s.units.filter((u) => u.side === 'player').map((u) => u.id).sort()).toEqual(['daizong', 'hero', 'lijun', 'wangying', 'yanshun', 'zhugui']);
     for (const id of ['huangwenbing', 'caijiu']) expect(get(id).side, id).toBe('enemy');
     expect(get('daizong').present).toBe(false);
     expect(get('g1').present).toBe(true);

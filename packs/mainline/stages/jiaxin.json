@@ -43,24 +43,6 @@
       "facing": 1
     },
     {
-      "id": "lvfang",
-      "class": "lvfang",
-      "side": "player",
-      "x": 17,
-      "y": 18,
-      "level": 30,
-      "facing": 1
-    },
-    {
-      "id": "guosheng",
-      "class": "guosheng",
-      "side": "player",
-      "x": 18,
-      "y": 18,
-      "level": 30,
-      "facing": 1
-    },
-    {
       "id": "zhugui",
       "class": "zhugui",
       "side": "player",

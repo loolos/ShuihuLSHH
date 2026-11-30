@@ -378,7 +378,7 @@
     },
     {
       "id": "w2-8",
-      "class": 32,
+      "class": "guanbing-chief",
       "side": "enemy",
       "x": 8,
       "y": 2,
@@ -386,7 +386,7 @@
       "levelOffset": -3,
       "facing": 2,
       "hidden": true,
-      "name": "青州追兵",
+      "name": "青州统制",
       "tags": [
         "w2-"
       ]
@@ -414,6 +414,18 @@
       "facing": 2,
       "hidden": true,
       "name": "青州马军"
+    },
+    {
+      "id": "w3-15",
+      "class": "qibing-chief",
+      "name": "青州马军统制",
+      "side": "enemy",
+      "x": 13,
+      "y": 0,
+      "level": 29,
+      "levelOffset": -1,
+      "hidden": true,
+      "facing": 2
     }
   ],
   "script": [
@@ -666,6 +678,10 @@
           "say",
           "qinming",
           "只因手里有刀枪，便把旁人任意摆布。我如今却是尝够了！"
+        ],
+        [
+          "appear",
+          "w3-15"
         ]
       ]
     },

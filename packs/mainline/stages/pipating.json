@@ -158,21 +158,6 @@
       ]
     },
     {
-      "id": "yuren-6",
-      "class": 21,
-      "side": "enemy",
-      "x": 14,
-      "y": 7,
-      "level": 30,
-      "ai": "default",
-      "facing": 3,
-      "name": "渔人",
-      "levelOffset": 0,
-      "tags": [
-        "yuren-"
-      ]
-    },
-    {
       "id": "lan-1",
       "class": 21,
       "side": "enemy",
