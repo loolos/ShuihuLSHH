@@ -8,7 +8,8 @@ import { setCustomMapLoader } from '../rules/load.ts';
 import type { MapJson } from '../formats/map.ts';
 
 const JSONS = import.meta.glob('/packs/**/*.json', { eager: true, import: 'default' }) as Record<string, unknown>;
-const PNGS = import.meta.glob('/packs/**/*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+// src/ 是头像等的原图（每张几 MB，游戏不用），不打包，也就不进离线包
+const PNGS = import.meta.glob(['/packs/**/*.png', '!/packs/**/src/**'], { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 
 // 自拼地图（§15.15）：packs/maps/<名字>.json，随代码打包
 setCustomMapLoader((name) => JSONS[`/packs/maps/${name}.json`] as MapJson | undefined);

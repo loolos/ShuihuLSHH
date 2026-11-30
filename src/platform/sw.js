@@ -1,5 +1,5 @@
 // 服务工作线程：让网页版断网也能打开（docs/game-design.md §12.3）。vite.config.ts 构建时填入版本号和 shell 清单，输出为 dist/sw.js。
-// - 安装时缓存页面、脚本、样式（shell-<版本>），换版后旧的只留最近两版（给还开着的旧页面用）。
+// - 安装时缓存页面、脚本、样式（shell-<版本>；带哈希的 assets/ 旧版缓存里有就直接拷，不重下），换版后旧的只留最近两版（给还开着的旧页面用）。
 // - 页面（导航）和 offline.json 等同源小文件：先走网络（4 秒没回应就用缓存），断网时用缓存。
 // - 带哈希的 assets/：先查缓存。
 // - 仓库 gamedata/ 的图像、音效、配乐：离线包（OFFLINE_DATA，由页面上的「离线包」按钮下载）里有就用，没有走网络。
@@ -14,7 +14,18 @@ self.addEventListener('install', (e) => {
   e.waitUntil(
     caches
       .open(SHELL_CACHE)
-      .then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' }))))
+      .then((c) =>
+        Promise.all(
+          SHELL.map(async (u) => {
+            // 带哈希的 assets/ 文件名不变内容就不变：旧版缓存里有就直接拷过来，换版时只下载真改过的脚本
+            if (u.startsWith('assets/')) {
+              const hit = await caches.match(new URL(u, self.registration.scope).href);
+              if (hit) return c.put(u, hit);
+            }
+            return c.add(new Request(u, { cache: 'reload' }));
+          }),
+        ),
+      )
       .then(() => self.skipWaiting()),
   );
 });
