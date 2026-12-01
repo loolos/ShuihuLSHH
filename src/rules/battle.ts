@@ -800,9 +800,30 @@ export class Battle {
   isBound(u: Unit) {
     return u.stunTurns >= BOUND_TURNS - 1000; // 每回合照常减 1，留足余量
   }
-  /** AI 眼里的敌人：去掉被绑住的 */
+  /**
+   * 单挑（AI 模式 21）的对手【新】（负责人 2026-12-01）：写了 target 就是 target（在场才算）；
+   * 没写（0）就看对面：能打的（没观战的）只剩一个人就是他，否则没有对手（这一下按默认行动）。
+   */
+  duelFoe(d: Unit): Unit | undefined {
+    if (d.ai.mode !== 21) return undefined;
+    if (d.ai.target) return this.unitByChar(d.ai.target);
+    const foes = this.foesOf(d);
+    return foes.length === 1 ? foes[0] : undefined;
+  }
+  /** 正在单挑的人 → 和他单挑的人（一个人可以被几个人同时找上） */
+  duelPairs(): Map<Unit, Set<Unit>> {
+    const m = new Map<Unit, Set<Unit>>();
+    const add = (a: Unit, b: Unit) => (m.get(a) ?? m.set(a, new Set()).get(a)!).add(b);
+    for (const d of this.active()) {
+      const f = this.duelFoe(d);
+      if (f && f !== d) { add(d, f); add(f, d); }
+    }
+    return m;
+  }
+  /** AI 眼里的敌人：去掉被绑住的，和正在跟别人单挑的（不插手别人的单挑） */
   aiFoesOf(u: Unit) {
-    return this.foesOf(u).filter((t) => !this.isBound(t));
+    const duels = this.duelPairs();
+    return this.foesOf(u).filter((t) => !this.isBound(t) && (duels.get(t)?.has(u) ?? true));
   }
   /** 剧情临时出镜（show）的人占的格子：只是画面，不算在场，但几个人别叫到同一格 */
   shown = new Map<number, Cell>();

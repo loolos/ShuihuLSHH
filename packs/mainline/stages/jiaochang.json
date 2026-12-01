@@ -92,8 +92,8 @@
   ]},
   { "on": { "did": "wangjin", "action": "defend" }, "if": "step4", "unless": "step5", "do": [
    ["say", "p4b", "教头架势摆好了，上！", "#37"],
-   ["setAi", "p4a", "chase"],
-   ["setAi", "p4b", "chase"]
+   ["setAi", "p4a", "duel"],
+   ["setAi", "p4b", "duel"]
   ]},
   { "on": { "did": "wangjin", "action": "attack" }, "if": "step4", "unless": "step5", "do": [
    ["say", "lipai", "教头先别还手，这一节是练守的，选「防御」。", "#38"]

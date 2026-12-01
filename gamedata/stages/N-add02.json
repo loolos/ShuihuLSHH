@@ -1,9 +1,10 @@
 {
+  "edited": 1,
   "map": "N-add02",
   "header": {"blockCount":4,"town":0,"next":4,"act":1},
   "units": [
     {"index":0,"type":0,"group":0,"side":"player","facing":2,"x":7,"y":2,"level":1,"flags":0,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
-    {"index":1,"type":3,"group":0,"side":"enemy","facing":0,"x":7,"y":9,"level":2,"flags":0,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
+    {"index":1,"type":3,"group":0,"side":"enemy","facing":0,"x":7,"y":9,"level":2,"flags":5376,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
     {"index":2,"type":1,"group":0,"side":"player","facing":2,"x":7,"y":1,"level":1,"flags":0,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
     {"index":3,"type":18,"group":0,"side":"ally","facing":2,"x":6,"y":1,"level":1,"flags":0,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]}
   ],
