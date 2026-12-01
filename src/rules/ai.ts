@@ -110,9 +110,9 @@ export function bestAttack(b: Battle, u: Unit, only?: Unit, budget = u.stats.mov
  * 和 bestAttack 只看自己招式威力不同，这里看对方：命中率（对方敏捷）、防御、防御姿态、朝向（背后 / 侧面）、必杀、分段、衰减，
  * 预期伤害 = 命中率 × （普通伤害 × (1 − 必杀率) + 必杀伤害 × 必杀率）。招式顺带打到的旁人不算分，但不碰被绑的人和别人的单挑。
  */
-export function duelAttack(b: Battle, u: Unit, foe: Unit): AiPlan | null {
+export function duelAttack(b: Battle, u: Unit, foe: Unit, pick?: (s: SkillDef) => boolean): AiPlan | null {
   const reach = b.reachOf(u, u.stats.move);
-  const skills = [attackSkill(u, b.data), ...learnedSkills(u, b.data).filter((s) => !isSupportSkill(s) && !s.drug && !s.calm && s.mpCost <= u.mp)];
+  const skills = [attackSkill(u, b.data), ...learnedSkills(u, b.data).filter((s) => !isSupportSkill(s) && !s.drug && !s.calm && s.mpCost <= u.mp)].filter((s) => !pick || pick(s));
   const occ = b.occupancy(u);
   const duels = b.duelPairs();
   b.refreshChains();
@@ -475,6 +475,18 @@ export function planAi(b: Battle, u: Unit): AiPlan {
         return defaultPlan(b, u);
       }
       return duelAttack(b, u, foe) ?? marchPlan(b, u, [foe]) ?? approach(b, u, [foe]);
+    }
+    case 22: {
+      // 【新】连招（景阳冈老虎，负责人 2026-12-01）：对手同单挑（duelFoe）。原著第 23 回「那大虫拿人，只是一扑、一掀、一剪」：
+      // 关卡 aiPrefer 按顺序列的招式，还没出完就只考虑下一招（打得到就用它，挑对对手预期伤害最大的落点 / 施放点）；
+      // 下一招这回合打不到（够不着、气不够）就用不属于连招的招式（扑咬等）或赶路，不跳着出后面的招。出完照单挑打
+      const foe = b.duelFoe(u);
+      if (!foe) return defaultPlan(b, u);
+      const next = b.nextCombo(u);
+      if (next === undefined) return duelAttack(b, u, foe) ?? marchPlan(b, u, [foe]) ?? approach(b, u, [foe]);
+      return duelAttack(b, u, foe, (s) => s.skillId === next)
+        ?? duelAttack(b, u, foe, (s) => !b.comboSkill(u, s.skillId))
+        ?? approach(b, u, [foe]);
     }
     case 17:
     case 18:

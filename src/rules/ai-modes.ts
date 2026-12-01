@@ -45,6 +45,8 @@ export const AI_MODES = {
   dash: 20,
   /** 21 单挑：只打 target，招式不波及旁人；别的 AI 不插手这一对；target 不在了改默认 */
   duel: 21,
+  /** 22 连招（景阳冈老虎）：按单挑找对手，按关卡 aiPrefer 的顺序一招一招出（一扑 → 一掀 → 一剪），出完照单挑打 */
+  combo: 22,
 } as const;
 
 export type AiName = keyof typeof AI_MODES;

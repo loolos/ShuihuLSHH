@@ -240,13 +240,20 @@ describe.skipIf(!has)('主线续篇：景阳冈（武松打虎，原外传）', 
     expect(ev.some((e) => e.type === 'end' && e.result === 'lost' && /武松力尽/.test(e.text))).toBe(true);
   });
 
-  it('AI 会轮着用老虎的三招', () => {
+  it('老虎连招 AI：按一扑、一掀、一剪的顺序出招，出完才自由挑招', () => {
     const { b, ws, tiger } = start();
     besides(ws, tiger);
-    const [, pu] = b.data.classes[tiger.classId].skills;
-    expect(b.prefers(tiger, pu)).toBe(true);
-    strike(b, tiger, pu, ws);
-    expect(b.prefers(tiger, pu)).toBe(false);
+    tiger.mp = tiger.stats.maxMp;
+    expect(tiger.ai.mode).toBe(22);
+    const [, pu, xian, jian] = b.data.classes[tiger.classId].skills;
+    for (const want of [pu, xian, jian]) {
+      expect(b.nextCombo(tiger)).toBe(want.skillId);
+      const plan = planAi(b, tiger);
+      expect(plan.skill?.skillId).toBe(want.skillId);
+      strike(b, tiger, want, ws);
+      ws.hp = ws.stats.maxHp;
+    }
+    expect(b.nextCombo(tiger)).toBeUndefined();
   });
 });
 
