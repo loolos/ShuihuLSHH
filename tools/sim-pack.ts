@@ -167,6 +167,28 @@ if (isMain && !parallel) {
       for (const n of reach.values()) if (field[n.y * b.board.width + n.x] < field[best.y * b.board.width + best.x] && !b.unitAt(n.x, n.y)) best = n;
       return best.x === u.x && best.y === u.y ? {} : { path: b.pathOf(reach, best) };
     };
+    /** 照 AI 的打算走一步、出手；什么都做不了就防御 */
+    const runPlan = (u: Battle['units'][number], plan: ReturnType<typeof planAi>) => {
+      const last = plan.path?.at(-1);
+      if (last && plan.path!.length > 1) ev.push(...b.move(u, last.x, last.y));
+      if (plan.skill && plan.cell && plan.skill !== attackSkill(u, b.data)) ev.push(...b.useSkill(u, plan.skill, plan.cell));
+      else if (plan.target && b.attackTargets(u).includes(plan.target)) ev.push(...b.attack(u, plan.target));
+      else if (plan.rest && b.canAct(u)) ev.push(...b.rest(u));
+      if (b.canAct(u)) ev.push(...b.defend(u));
+    };
+    /** 场上没有别的自己人（我方、友军）能替他清路 */
+    const alone = (u: Battle['units'][number]) => !b.active().some((x) => x !== u && (x.side === 'player' || x.side === 'ally') && !b.spectators.has(x.uid));
+    /** 剧本里「他死了就设标志 / 过关」、又不判负的敌人（失陷高唐州的殷天锡）：还在场上就是首要目标 */
+    const killBlocks = input.blocks.filter((x) => x.trigger.kind === 'death' && x.ops.some((o) => o.op === 29 || o.op === 103) && !x.ops.some((o) => o.op === 30));
+    const killTarget = () => {
+      for (const k of killBlocks) {
+        if (b.hasFired(k.index) || k.trigger.kind !== 'death') continue;
+        const t = k.trigger;
+        const who = b.active().find((x) => x.side === 'enemy' && x.classId === t.char && !b.spectators.has(x.uid));
+        if (who) return who;
+      }
+      return undefined;
+    };
     const ev = [...b.begin()];
     while (b.pendingChoice) ev.push(...b.answer(0));
     // 选人（只身断追兵、梁山泊前夺路、叫阵晁家庄）：选默认推荐的人（等级最高的）
@@ -311,7 +333,8 @@ if (isMain && !parallel) {
           // 这回合走得进区域就直接进去（还道村宋江钻神帐）【新】
           const inReach = b.moveRange(u).green.find((c) => inGoal(c) && !b.active().some((o) => o !== u && o.x === c.x && o.y === c.y));
           if (inReach && !inGoal(u)) { ev.push(...b.move(u, inReach.x, inReach.y)); if (b.canAct(u)) ev.push(...b.defend(u)); }
-          else if (b.foesOf(u).some((f) => dist(f, u) <= 5)) ev.push(...b.defend(u));
+          // 只剩自己一个（失陷高唐州李逵从后门逃）：没人替他清路，等也没用，就一直往区域赶，落脚处够得着人才顺手打（负责人 2026-12-01：像夺渡口那样赶路）
+          else if (b.foesOf(u).some((f) => dist(f, u) <= 5) && !alone(u)) ev.push(...b.defend(u));
           else if (inGoal(u)) ev.push(...b.defend(u));
           else {
             // 像真人一样绕开敌人：这回合走得到的格子里，离区域近、又不贴着敌人（4 格内）的优先【新】
@@ -333,6 +356,7 @@ if (isMain && !parallel) {
             const score = (c: { x: number; y: number }) => (safeField[c.y * W + c.x] !== Infinity ? safeField[c.y * W + c.x] : 1000 + field[c.y * W + c.x]);
             const c = b.moveRange(u).green.filter((g) => !b.active().some((o) => o !== u && o.x === g.x && o.y === g.y)).reduce((a, g) => (score(g) < score(a) ? g : a), { x: u.x, y: u.y });
             if (c.x !== u.x || c.y !== u.y) ev.push(...b.move(u, c.x, c.y));
+            if (alone(u) && b.canAct(u)) runPlan(u, bestAttack(b, u, undefined, 0) ?? {});
             if (b.canAct(u)) ev.push(...b.defend(u));
           }
           continue;
@@ -374,6 +398,13 @@ if (isMain && !parallel) {
           ev.push(...b.move(u, c.x, c.y));
           if (b.canAct(u)) ev.push(...b.wait(u));
           continue;
+        }
+        // 打倒某个敌人就过关或进下一段（失陷高唐州的殷天锡）：这回合打得到他就先打他（负责人 2026-12-01：核心打他）。
+        // 打不到的照常打；试过打不到也往他那边赶，冲散了阵形，活捉跳涧虎、盘陀路等关胜率掉一半，所以不赶
+        const key = killTarget();
+        if (key) {
+          const hit = bestAttack(b, u, key);
+          if (hit) { runPlan(u, hit); continue; }
         }
         // 夺渡口（白龙庙）：宋江和身边一人照常打；每个我方渡口留离它最近的两人守；其余的人去夺离自己最近、不在我方手里的渡口
         const plan = (b.ferry && ferryOrders.get(u.uid)?.(u)) || planAi(b, u);
