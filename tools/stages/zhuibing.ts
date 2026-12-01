@@ -34,16 +34,22 @@ const WEST = 1 as Facing, EAST = 3 as Facing;
  * 刀兵、弓手、都头要走到当中的路口厮杀（约 4–5 回合）。
  * 每回合人数不一样，第 3、6 回合是何涛的大队（负责人 2026-11-30：个别重要的回合刷得多、敌人也强）：人多、等级高 2 级、都头带队。
  */
-export const WAVES: { units: [number, number][]; heavy?: boolean; say?: string }[] = [
+export const WAVES: { units: [number, number][]; heavy?: boolean; chief?: number; say?: string }[] = [
   /* 1 */ { units: [[MA, 2]] },
   /* 2 */ { units: [[BING, 2], [DAO, 3], [GONG, 2]] },
-  /* 3 */ { units: [[DUTOU, 1], [BING, 4], [MA, 3], [DAO, 3], [GONG, 3]], heavy: true, say: '何观察有令：拿住晁盖的，重重有赏！休放走了一个！' },
+  /* 3 */ { units: [[DUTOU, 1], [BING, 4], [MA, 3], [DAO, 3], [GONG, 3]], heavy: true, chief: 1, say: '何观察有令：拿住晁盖的，重重有赏！休放走了一个！' },
   /* 4 */ { units: [[MA, 2], [GONG, 2]] },
   /* 5 */ { units: [[DAO, 3], [GONG, 2], [MA, 2]] },
-  /* 6 */ { units: [[DUTOU, 2], [MA, 5], [DAO, 3], [GONG, 3]], heavy: true, say: '前头几个鸟人挡路，砍翻了他们，追上去！' },
+  /* 6 */ { units: [[DUTOU, 2], [MA, 5], [DAO, 3], [GONG, 3]], heavy: true, chief: 1, say: '前头几个鸟人挡路，砍翻了他们，追上去！' },
   /* 7 */ { units: [[MA, 3]] },
 ];
 const DASH = new Set([BING, MA]);
+/**
+ * 大队里另加的大头目（负责人 2026-12-01：试打太容易，在最强的两波里各加 1 个）：都头的职业和形象，套大头目模板（关卡 chiefs），
+ * 放走扣都头的 3 点。这关本来就可以偏容易，好让玩家试不同的好汉组合，所以只加这两个。
+ */
+const CHIEF_NAME = '缉捕使臣';
+const chiefIds: string[] = [];
 const NAME: Record<number, string> = { [BING]: '官兵', [DAO]: '官兵', [GONG]: '弓手', [DUTOU]: '都头', [MA]: '马军' };
 
 export function buildZhuibing(): StageKit {
@@ -84,7 +90,8 @@ export function buildZhuibing(): StageKit {
     // 前排（x = ex1）步兵，后排（ex1 + 1）弓手，两头（ey1、ey2）马军
     const slots = { front: [5, 6, 4, 7, 3, 8], back: [5, 6, 4, 7], flank: [3, 8, 4, 7] };
     const used = { front: 0, back: 0, flank: 0 };
-    for (const [cls, n] of wave)
+    const list: [number, number, boolean?][] = [...(heavy && WAVES[w].chief ? [[DUTOU, WAVES[w].chief!, true] as [number, number, boolean]] : []), ...wave];
+    for (const [cls, n, chief] of list)
       for (let i = 0; i < n; i++) {
         const row = cls === GONG ? 'back' : cls === MA ? 'flank' : 'front';
         const y = slots[row][used[row]++ % slots[row].length];
@@ -92,9 +99,10 @@ export function buildZhuibing(): StageKit {
         const id = `w${turn}_${ids.length + 1}`;
         k.stage.units.push({
           id, class: cls, side: 'enemy', x, y: Math.min(ey2, Math.max(ey1, y)), facing: WEST, hidden: true,
-          level: (heavy ? LV_HEAVY : LV) + (cls === DUTOU ? 2 : 0), ai: DASH.has(cls) ? 'dash' : 'default', name: NAME[cls], tags: [`w${turn}`],
+          level: (heavy ? LV_HEAVY : LV) + (cls === DUTOU ? 2 : 0), ai: DASH.has(cls) ? 'dash' : 'default', name: chief ? CHIEF_NAME : NAME[cls], tags: [`w${turn}`],
         } as PackUnitJson);
         ids.push(id);
+        if (chief) chiefIds.push(id);
       }
     const ops: PackOpJson[] = [];
     if (heavy) ops.push(['focus', ids[0]], narrate(turn === 3 ? '尘头大起，何观察的大队人马赶到了！' : '又一大队官兵杀到，都头亲自压阵！'));
@@ -172,6 +180,7 @@ export function compileZhuibing(k: StageKit): StageJson {
     units,
     blocks,
     names: input.names,
+    chiefs: chiefIds.map((id) => k.stage.units.findIndex((u) => u.id === id)),
     rules: { poolLeftoverExp: true },
     extra: { goals: input.goals, escape: input.escape },
   };
