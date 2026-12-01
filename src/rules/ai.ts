@@ -1,9 +1,9 @@
 // 敌方与友军 AI。按原版 EXE 0x407930 的模式分派（docs/game-design.md §8）。
 import { key, type Cell } from './board.ts';
-import { critChance, rangedFactor } from './combat.ts';
+import { critChance, previewAttack, rangedFactor } from './combat.ts';
 import { isHealing, itemOf, type SkillDef } from './data.ts';
 import { forcedExtra, type Battle } from './battle.ts';
-import { castRange, isAllyChargeSkill, isRechargeSkill, isHealSkill, isStanceSkill, isSupportSkill, learnedSkills } from './skills.ts';
+import { castRange, falloffSkill, isAllyChargeSkill, isRechargeSkill, isHealSkill, isStanceSkill, isSupportSkill, learnedSkills } from './skills.ts';
 import { attackRange, attackSkill, dist, hostile, type Unit } from './unit.ts';
 import { inZone, zoneCells, zoneDist, type FerryZone } from './ferry.ts';
 
@@ -65,6 +65,7 @@ export function bestAttack(b: Battle, u: Unit, only?: Unit, budget = u.stats.mov
   const values = new Map(skills.map((s) => [s, moveValue(u, s)]));
   const foes = b.aiFoesOf(u);
   const occ = b.occupancy(u);
+  const duels = b.duelPairs();
   const loneVolley: Choice = { best: null, ties: 0 };
   const bestArea: Choice = { best: null, ties: 0 };
   const singles = new Map<number, Choice>();
@@ -80,7 +81,7 @@ export function bestAttack(b: Battle, u: Unit, only?: Unit, budget = u.stats.mov
         if (skill.volley && !foes.some((t) => dist(t, cell) <= Math.max(1, skill.area) + 1)) continue;
         const hit = b.affected(u, skill, cell, at, occ);
         // 绑住的人一律不碰：落点会波及被绑的人就不选【新】
-        if (!hit.length || (only && !hit.includes(only)) || hit.some((t) => b.isBound(t))) continue;
+        if (!hit.length || (only && !hit.includes(only)) || hit.some((t) => b.isBound(t) || !(duels.get(t)?.has(u) ?? true))) continue;
         // 门卫不受墙外的人伤害【新】（三打祝家庄）：墙外打不着的门卫不算人数
         const count = hit.filter((t) => !b.walled(t, at)).length;
         if (!count) continue;
@@ -102,6 +103,37 @@ export function bestAttack(b: Battle, u: Unit, only?: Unit, budget = u.stats.mov
   const area = bestArea.best;
   const best = area && (!single || area.total >= single.total) ? area : single ?? loneVolley.best;
   return best ? { path: b.pathOf(reach, best.at), target: best.target, skill: best.skill, cell: best.cell } : null;
+}
+
+/**
+ * 单挑出手【新】（负责人 2026-12-01）：只考虑对手一个人，在所有落点、攻击技、施放点里挑对他预期伤害最大的。
+ * 和 bestAttack 只看自己招式威力不同，这里看对方：命中率（对方敏捷）、防御、防御姿态、朝向（背后 / 侧面）、必杀、分段、衰减，
+ * 预期伤害 = 命中率 × （普通伤害 × (1 − 必杀率) + 必杀伤害 × 必杀率）。招式顺带打到的旁人不算分，但不碰被绑的人和别人的单挑。
+ */
+export function duelAttack(b: Battle, u: Unit, foe: Unit): AiPlan | null {
+  const reach = b.reachOf(u, u.stats.move);
+  const skills = [attackSkill(u, b.data), ...learnedSkills(u, b.data).filter((s) => !isSupportSkill(s) && !s.drug && !s.calm && s.mpCost <= u.mp)];
+  const occ = b.occupancy(u);
+  const duels = b.duelPairs();
+  b.refreshChains();
+  let best: { at: Cell; skill: SkillDef; cell: Cell; value: number } | null = null;
+  let ties = 0;
+  for (const n of reach.values()) {
+    const at = { x: n.x, y: n.y };
+    if (b.walled(foe, at)) continue;
+    const self = { ...u, x: n.x, y: n.y };
+    for (const skill of skills)
+      for (const cell of b.skillCells(u, skill, at)) {
+        const hit = b.affected(u, skill, cell, at, occ);
+        if (!hit.includes(foe) || hit.some((t) => b.isBound(t) || !(duels.get(t)?.has(u) ?? true))) continue;
+        const p = previewAttack(self, foe, falloffSkill(skill, self, cell, foe));
+        const c = p.crit / 100;
+        const value = (p.hit / 100) * (p.damage * (1 - c) + p.critDamage * c);
+        if (!best || value > best.value) { best = { at, skill, cell, value }; ties = 1; }
+        else if (value === best.value && b.rng.int(++ties) === 0) best = { at, skill, cell, value };
+      }
+  }
+  return best ? { path: b.pathOf(reach, best.at), target: foe, skill: best.skill, cell: best.cell } : null;
 }
 
 /** 朝目标移动：在移动范围内取离目标地形距离最近的格子（stopAt：到这个距离就停，如跟随时停在相邻格） */
@@ -433,6 +465,16 @@ export function planAi(b: Battle, u: Unit): AiPlan {
       // 打不到目标时，移动范围里打得到谁就打谁；都打不到才往目标那边走（模式 10 只认目标，路上的人不理）
       if (!target) return defaultPlan(b, u);
       return bestAttack(b, u, target) ?? bestAttack(b, u) ?? marchPlan(b, u, [target]) ?? approach(b, u, [target]);
+    }
+    case 21: {
+      // 【新】单挑（负责人 2026-12-01）：只认对手（duelFoe），打得到就用对他预期伤害最大的一招（duelAttack），打不到就往他那边走；
+      // 别的 AI 不打这一对（aiFoesOf）。写了 target 的，target 倒下或退场就改默认，加入战团
+      const foe = b.duelFoe(u);
+      if (!foe) {
+        if (u.ai.target) u.ai.mode = 0; // 写了对手的：对手倒下 / 退场了就一直按默认
+        return defaultPlan(b, u);
+      }
+      return duelAttack(b, u, foe) ?? marchPlan(b, u, [foe]) ?? approach(b, u, [foe]);
     }
     case 17:
     case 18:

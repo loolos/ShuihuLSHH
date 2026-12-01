@@ -43,6 +43,8 @@ export const AI_MODES = {
   gunner: 19,
   /** 20 赶路（拦截追兵）：一心往敌逃区跑，顺路打得到人才打 */
   dash: 20,
+  /** 21 单挑：只打 target，招式不波及旁人；别的 AI 不插手这一对；target 不在了改默认 */
+  duel: 21,
 } as const;
 
 export type AiName = keyof typeof AI_MODES;

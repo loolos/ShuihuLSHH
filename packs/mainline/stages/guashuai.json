@@ -265,6 +265,7 @@
   },
   {
    "id": "huyanzhuo",
+   "ai": "duel",
    "class": "huyanzhuo",
    "side": "enemy",
    "x": 18,
@@ -278,6 +279,7 @@
   },
   {
    "id": "hantao",
+   "ai": "duel",
    "class": "hantao",
    "side": "enemy",
    "x": 12,
@@ -291,6 +293,7 @@
   },
   {
    "id": "pengqi",
+   "ai": "duel",
    "class": "pengqi",
    "side": "enemy",
    "x": 24,

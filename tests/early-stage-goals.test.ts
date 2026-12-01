@@ -333,7 +333,7 @@ describe.skipIf(!has)('前十五章换花样的关', () => {
     expect(b.status).toBe('playing');
     // 下一回合开始，第二阵两个教头上场，再选人；史进不能再选
     b.endPlayerPhase();
-    expect(bout2.every((u) => u.ai.mode === 0 && u.y === 33)).toBe(true);
+    expect(bout2.every((u) => u.ai.mode === 21 && u.y === 33)).toBe(true);
     expect(t3.ai.mode).toBe(8);
     const p2 = b.pendingPick!;
     expect(p2.candidates).not.toContain(shi.uid);
@@ -354,7 +354,7 @@ describe.skipIf(!has)('前十五章换花样的关', () => {
     expect(bout2[1].present).toBe(false);
     b.endPlayerPhase();
     // 第三阵：三个教头；杨志还没出战，只能选他
-    expect(bout3.map((u) => [u.ai.mode, u.x, u.y])).toEqual([[0, 24, 33], [0, 26, 33], [0, 28, 33]]);
+    expect(bout3.map((u) => [u.ai.mode, u.x, u.y])).toEqual([[21, 24, 33], [21, 26, 33], [21, 28, 33]]);
     expect(b.pendingPick!.candidates).toEqual([yz.uid]);
     b.choose([yz.uid]);
     for (const t of bout3) t.hp = Math.floor(t.stats.maxHp * 0.2);

@@ -3,7 +3,7 @@
   "map": "N-add10",
   "header": {"blockCount":4,"town":0,"next":45,"act":0},
   "units": [
-    {"index":0,"type":71,"group":1,"side":"enemy","facing":2,"x":4,"y":6,"level":16,"flags":256,"extra":[11,0,0],"items":[0,0,0,0,0,0,0]},
+    {"index":0,"type":71,"group":1,"side":"enemy","facing":2,"x":4,"y":6,"level":16,"flags":5376,"extra":[11,0,0],"items":[0,0,0,0,0,0,0]},
     {"index":1,"type":11,"group":2,"side":"player","facing":0,"x":4,"y":12,"level":1,"flags":0,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
     {"index":2,"type":0,"group":3,"side":"ally","facing":0,"x":3,"y":14,"level":1,"flags":2048,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
     {"index":3,"type":3,"group":4,"side":"ally","facing":0,"x":5,"y":14,"level":1,"flags":2048,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
@@ -73,7 +73,7 @@
     {"index":67,"type":40,"group":68,"side":"ally","facing":1,"x":9,"y":11,"level":18,"flags":2048,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
     {"index":68,"type":40,"group":69,"side":"ally","facing":1,"x":9,"y":12,"level":18,"flags":2048,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
     {"index":69,"type":40,"group":70,"side":"ally","facing":1,"x":9,"y":13,"level":18,"flags":2048,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
-    {"index":70,"type":71,"group":1,"side":"enemy","facing":2,"x":4,"y":6,"level":16,"flags":1,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
+    {"index":70,"type":71,"group":1,"side":"enemy","facing":2,"x":4,"y":6,"level":16,"flags":5377,"extra":[11,0,0],"items":[0,0,0,0,0,0,0]},
     {"index":71,"type":26,"group":9,"side":"enemy","facing":0,"x":4,"y":14,"level":1,"flags":2049,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]}
   ],
   "blocks": [

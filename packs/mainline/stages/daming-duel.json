@@ -19,6 +19,8 @@
     },
     {
       "id": "licheng",
+      "ai": "duel",
+      "target": "yangzhi",
       "class": "xianwei-chief",
       "side": "enemy",
       "x": 10,
@@ -30,6 +32,8 @@
     },
     {
       "id": "zhoujin",
+      "ai": "duel",
+      "target": "yangzhi",
       "enemyRank": "leader",
       "class": 43,
       "side": "enemy",
@@ -42,6 +46,8 @@
     },
     {
       "id": "suochao",
+      "ai": "duel",
+      "target": "yangzhi",
       "class": 71,
       "side": "enemy",
       "x": 10,
