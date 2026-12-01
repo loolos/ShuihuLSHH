@@ -79,7 +79,9 @@ export const ferryMethods = {
     if (!st) return null;
     const w = this.ferries!.waves[st.wave];
     const nr = w ? null : this.nextRevive();
-    const next = w ? { at: w.at, name: w.name } : nr !== null ? { at: nr, name: '复活一位倒下的好汉' } : undefined;
+    // 我方好汉都活着时复活的是两位友军好汉（负责人 2026-12-01）
+    const allAlive = !this.units.some((u) => u.side === 'player' && !u.alive);
+    const next = w ? { at: w.at, name: w.name } : nr !== null ? { at: nr, name: allAlive ? '复活两位倒下的友军好汉' : '复活一位倒下的好汉' } : undefined;
     return { points: st.points, held: st.owner.filter((o) => o === 'ours').length, ...(next ? { next } : {}) };
   },
 
@@ -131,17 +133,20 @@ export const ferryMethods = {
       if (!z) { this.emit({ type: 'message', text: `${f.waves[st.wave].name}已到江邊，渡口卻都在官軍手裡，只得等奪下渡口再上岸。` }); break; }
       this.landWave(f.waves[st.wave++], z);
     }
-    // 援军到齐后攒够点数复活一位倒下的好汉（一次一个）
+    // 援军到齐后攒够点数复活一位倒下的好汉（一次一个）；我方好汉都活着时改成复活两位倒下的友军好汉（负责人 2026-12-01）
     const nr = this.nextRevive();
     if (nr !== null && st.points >= nr) {
       // 开场就在庙旁的好汉回庙旁；后来的援军好汉随机回一处我方渡口，我方一处渡口都没有时援军好汉先不复活
       const fromWave = (u: Unit) => f.waves.some((w) => w.units.includes(u.uid));
       const anyOurs = st.owner.includes('ours');
-      const fallen = this.units.filter((u) => u.side === 'player' && !u.alive && this.homes.has(u.uid) && (anyOurs || !fromWave(u))).sort((a, b) => b.level - a.level)[0];
-      if (fallen) {
+      const pool = new Set(f.pools.ours.flat());
+      const fallenOf = (side: Unit['side']) => this.units.filter((u) => u.side === side && !u.alive && !pool.has(u.uid) && this.homes.has(u.uid) && (anyOurs || !fromWave(u))).sort((a, b) => b.level - a.level);
+      const players = fallenOf('player');
+      const picked = players.length ? players.slice(0, 1) : this.units.some((u) => u.side === 'player' && !u.alive) ? [] : fallenOf('ally').slice(0, 2);
+      if (picked.length) st.revived = (st.revived ?? 0) + 1;
+      for (const fallen of picked) {
         const z = fromWave(fallen) ? this.ourFerryZone() : null;
         this.respawn(fallen, undefined, z ? zoneCenter(z) : undefined);
-        st.revived = (st.revived ?? 0) + 1;
         this.emit({ type: 'message', text: `援軍點數到了 ${nr}：${fallen.name}重整旗鼓，回到${z ? z.name : '廟旁'}再戰！` });
         this.emit({ type: 'hp', uid: fallen.uid, hp: fallen.hp, mp: fallen.mp, delta: 0 });
       }

@@ -153,7 +153,7 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('白龙庙夺
     expect(b.ferryTask(boss)).toEqual({ kind: 'take', zone: 0 });
   });
 
-  it('占齐三处：都监身边加刷马军；援军到齐后攒点复活倒下的好汉；撑满 20 回合要有两处渡口', () => {
+  it('占齐三处：都监身边加刷马军；援军到齐后攒点复活倒下的好汉；撑满 40 回合要有两处渡口', () => {
     const b = make();
     const hs = heroes(b);
     seize(b, 0, hs.slice(0, 3));
@@ -170,13 +170,37 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('白龙庙夺
     const dead = byId(b, 'liutang');
     for (let k = 0; k < 7; k++) tick();
     expect(b.ferry!.points).toBe(24);
-    expect(b.ferryInfo()!.next).toEqual({ at: 22, name: '复活一位倒下的好汉' });
+    expect(b.ferryInfo()!.next).toEqual({ at: 22, name: '复活两位倒下的友军好汉' });
     dead.alive = false;
     dead.present = false;
+    expect(b.ferryInfo()!.next).toEqual({ at: 22, name: '复活一位倒下的好汉' });
     tick();
     expect(dead.alive).toBe(true);
     expect(dead.hp).toBe(dead.stats.maxHp);
     expect(b.ferryInfo()!.next!.at).toBe(24);
+  });
+
+  it('援军到齐后我方好汉都活着时，攒够点数复活两位倒下的友军好汉（等级高的先，负责人 2026-12-01）', () => {
+    const b = make();
+    const hs = heroes(b);
+    seize(b, 0, hs.slice(0, 3));
+    seize(b, 1, hs.slice(3, 5));
+    seize(b, 2, hs.slice(5, 7));
+    const tick = tickOf(b);
+    for (let k = 0; k < 8; k++) tick();
+    expect(b.ferry!.points).toBe(24);
+    expect(b.units.filter((u) => u.side === 'player' && !u.alive)).toHaveLength(0);
+    const lin = byId(b, 'linchong'), lu = byId(b, 'luzhishen'), zhu = byId(b, 'zhugui');
+    expect(lin.side).toBe('ally');
+    for (const u of [lin, lu, zhu]) { u.alive = false; u.present = false; }
+    const lo = Math.min(lin.level, lu.level, zhu.level);
+    const revived0 = b.ferry!.revived ?? 0;
+    tick();
+    expect(b.ferry!.revived).toBe(revived0 + 1);
+    const back = [lin, lu, zhu].filter((u) => u.alive);
+    expect(back).toHaveLength(2);
+    // 剩下没救回的是等级最低的那个（同级时随排序）
+    expect([lin, lu, zhu].find((u) => !u.alive)!.level).toBe(lo);
   });
   it('守渡的官兵让去夺渡 / 出击的自己人穿过，不会把他们堵死在渡口里（负责人 2026-11-29）', () => {
     const b = make();
