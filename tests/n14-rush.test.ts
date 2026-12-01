@@ -41,7 +41,7 @@ describe.skipIf(!has)('N14 火并王倫：增援与胜利条件', () => {
   it('前方两个大头领套大头目模板、开场就主动进攻，两侧各埋伏三个刺客', () => {
     const b = start();
     const chiefs = b.units.filter((u) => u.chief);
-    expect(chiefs.length).toBe(7);
+    expect(chiefs.length).toBe(11);
     const front = chiefs.filter((u) => u.present);
     expect(front.map((u) => u.name)).toEqual(['大头领', '大头领']);
     expect(front.every((u) => u.ai.mode === 0 && u.classId === 65)).toBe(true);

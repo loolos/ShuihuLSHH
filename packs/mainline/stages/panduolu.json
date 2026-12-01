@@ -1345,6 +1345,32 @@
    "levelOffset": 1
   },
   {
+   "id": "g57",
+   "class": "lulin-chief",
+   "side": "enemy",
+   "x": 0,
+   "y": 0,
+   "level": 30,
+   "facing": 0,
+   "ai": "default",
+   "hidden": true,
+   "name": "祝家庄教头",
+   "levelOffset": 1
+  },
+  {
+   "id": "g58",
+   "class": "lulin-chief",
+   "side": "enemy",
+   "x": 0,
+   "y": 0,
+   "level": 30,
+   "facing": 0,
+   "ai": "default",
+   "hidden": true,
+   "name": "祝家庄教头",
+   "levelOffset": 1
+  },
+  {
    "id": "g61",
    "class": 39,
    "side": "enemy",
@@ -1654,6 +1680,19 @@
    "ai": "default",
    "hidden": true,
    "name": "挠钩手",
+   "levelOffset": 1
+  },
+  {
+   "id": "g97",
+   "class": "lulin-chief",
+   "side": "enemy",
+   "x": 0,
+   "y": 0,
+   "level": 30,
+   "facing": 0,
+   "ai": "default",
+   "hidden": true,
+   "name": "祝家庄教头",
    "levelOffset": 1
   },
   {
@@ -2739,7 +2778,9 @@
       "g63",
       "g64",
       "g65",
-      "g66"
+      "g66",
+      "g57",
+      "g58"
      ],
      {
       "count": 2,
@@ -2817,7 +2858,8 @@
       "g103",
       "g104",
       "g105",
-      "g106"
+      "g106",
+      "g97"
      ],
      {
       "count": 2,

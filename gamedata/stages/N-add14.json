@@ -327,5 +327,6 @@
       ]
     }
   ],
+  "chiefs": [68,80,86],
   "rules": {"poolLeftoverExp":true}
 }

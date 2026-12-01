@@ -1,4 +1,5 @@
 {
+  "edited": 2,
   "map": "N-add04a",
   "header": {"blockCount":4,"town":0,"next":16,"act":0},
   "units": [
@@ -44,7 +45,9 @@
     {"index":39,"type":32,"group":26,"side":"enemy","facing":2,"x":19,"y":9,"level":4,"flags":512,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
     {"index":40,"type":135,"group":0,"side":"object","facing":0,"x":25,"y":17,"level":0,"flags":1,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
     {"index":41,"type":172,"group":0,"side":"object","facing":0,"x":28,"y":22,"level":0,"flags":0,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
-    {"index":42,"type":189,"group":0,"side":"object","facing":0,"x":23,"y":2,"level":0,"flags":0,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]}
+    {"index":42,"type":189,"group":0,"side":"object","facing":0,"x":23,"y":2,"level":0,"flags":0,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
+    {"index":43,"type":38,"group":27,"side":"enemy","facing":1,"x":24,"y":19,"level":4,"flags":1536,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]},
+    {"index":44,"type":38,"group":28,"side":"enemy","facing":3,"x":8,"y":21,"level":4,"flags":1536,"extra":[0,0,0],"items":[0,0,0,0,0,0,0]}
   ],
   "blocks": [
     {
@@ -90,5 +93,6 @@
         {"op":29,"flag":null,"id":9,"text":"果然好身手，一会儿就把官兵们打跑了！"}
       ]
     }
-  ]
+  ],
+  "chiefs": [43,44]
 }

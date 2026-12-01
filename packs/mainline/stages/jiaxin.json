@@ -388,6 +388,21 @@
       ]
     },
     {
+      "id": "n7",
+      "class": "guanbing-chief",
+      "side": "enemy",
+      "x": 26,
+      "y": 3,
+      "level": 30,
+      "levelOffset": -1,
+      "hidden": true,
+      "name": "牢城管营",
+      "facing": 2,
+      "tags": [
+        "n"
+      ]
+    },
+    {
       "id": "g1",
       "class": 32,
       "side": "enemy",
@@ -642,6 +657,21 @@
       ]
     },
     {
+      "id": "m8",
+      "class": "qibing-chief",
+      "side": "enemy",
+      "x": 15,
+      "y": 35,
+      "level": 30,
+      "levelOffset": -1,
+      "hidden": true,
+      "name": "江州团练",
+      "facing": 1,
+      "tags": [
+        "m"
+      ]
+    },
+    {
       "id": "k1",
       "class": 43,
       "side": "enemy",
@@ -727,6 +757,21 @@
       "name": "公人",
       "levelOffset": -2,
       "hidden": true,
+      "tags": [
+        "k"
+      ]
+    },
+    {
+      "id": "k7",
+      "class": "guanbing-chief",
+      "side": "enemy",
+      "x": 16,
+      "y": 28,
+      "level": 30,
+      "levelOffset": -1,
+      "hidden": true,
+      "name": "府衙都监",
+      "facing": 1,
       "tags": [
         "k"
       ]

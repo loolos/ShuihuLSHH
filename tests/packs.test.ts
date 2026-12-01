@@ -1383,7 +1383,7 @@ describe.skipIf(!has)('孟州续篇：存档、援军与结算', () => {
     (b as unknown as { runTurnTriggers: (n: number) => void }).runTurnTriggers(2);
     expect(b.units.filter(u => u.side === 'enemy' && u.present)).toHaveLength(12);
     (b as unknown as { runTurnTriggers: (n: number) => void }).runTurnTriggers(3);
-    expect(b.units.filter(u => u.side === 'enemy' && u.present)).toHaveLength(24);
+    expect(b.units.filter(u => u.side === 'enemy' && u.present)).toHaveLength(26); // 12 + 第 4 回合 12 人和两个大头目（负责人 2026-12-01）
     expect(s.units.filter(u => u.id.startsWith('wave-')).every(u => u.y >= 30)).toBe(true);
     const tints = s.script.flatMap(blk => blk.do.filter(op => op[0] === 'tint').map(op => op[1]));
     expect(tints.every(tint => tint === 'night')).toBe(true);
@@ -1413,10 +1413,10 @@ describe.skipIf(!has)('孟州续篇：存档、援军与结算', () => {
     expect(out.some(e => e.type === 'status' && e.uid === qm.uid && e.text === '歸順')).toBe(false);
     for (const u of b.units.filter(u => u.side === 'enemy' && u.present)) kill(u);
     check();
-    expect(b.status).toBe('playing'); // 第4回合的12名援兵仍隐藏，不能漏算。
+    expect(b.status).toBe('playing'); // 第4回合的14名援兵仍隐藏，不能漏算。
     (b as unknown as { runTurnTriggers: (n: number) => void }).runTurnTriggers(3);
     const wave = b.units.filter(u => u.side === 'enemy' && u.present && u.alive);
-    expect(wave).toHaveLength(12);
+    expect(wave).toHaveLength(14);
     for (const u of wave.slice(0, -1)) kill(u);
     check(); expect(b.status).toBe('playing');
     kill(wave.at(-1)!); check(); expect(b.status).toBe('won');
@@ -1426,7 +1426,7 @@ describe.skipIf(!has)('孟州续篇：存档、援军与结算', () => {
   it('夜困霹雳的友军不会随第4回合敌援提前出现', () => {
     const s = stage('yekun'), b = start('yekun');
     (b as unknown as { runTurnTriggers: (n: number) => void }).runTurnTriggers(3);
-    expect(b.units.filter(u => u.side === 'enemy' && u.present)).toHaveLength(24);
+    expect(b.units.filter(u => u.side === 'enemy' && u.present)).toHaveLength(26);
     expect(s.units.filter(u => u.side === 'ally').every(u => !b.unit(s.units.indexOf(u))!.present)).toBe(true);
     expect(b.status).toBe('playing');
   });
@@ -1765,19 +1765,19 @@ describe.skipIf(!has)('孟州续篇：存档、援军与结算', () => {
     while(y.turn<6){for(const u of y.units)if(u.side==='player')u.hp=99999;for(const u of foes)if(u.present)kill(u);y.endPlayerPhase();expect(y.status).toBe('playing');}
     for(const u of foes)if(u.present)kill(u);y.endPlayerPhase();expect(y.status).toBe('won');
   });
-  it('飞云浦使用默认模板，第2回合东桥头6人加另外四处各3人，之后每回合8人、第6回合两队16人，最后一波全灭才获胜', () => {
+  it('飞云浦使用默认模板，第2回合东桥头6人加另外四处各3人，之后每回合8人（第4–6回合每波多一名大头目）、第6回合两队17人，最后一波全灭才获胜', () => {
     const b = start('feiyunpu');
     const foes = b.units.filter(u => u.side === 'enemy');
     expect(stage('feiyunpu').map).toEqual({ custom: 'dukou' });
     expect([b.board.width, b.board.height]).toEqual([30, 24]);
     const bridgeReach = b.board.reach({ x: 21, y: 10 }, 1000, new Set());
     for (const u of b.units) expect([...bridgeReach.values()].some(c => c.x === u.x && c.y === u.y), `桥面可达 ${u.name}`).toBe(true);
-    expect(foes).toHaveLength(64);
-    // 最后一波的都头换成兵马都监（负责人 2026-11-29）
-    expect(new Set(foes.map(u => u.classId))).toEqual(new Set([32, 34, 36, 67, 65, 38, cid('guanbing-chief')]));
+    expect(foes).toHaveLength(67);
+    // 最后一波的都头换成兵马都监（负责人 2026-11-29）；第 4–6 回合三队各加一个大头目（负责人 2026-12-01）
+    expect(new Set(foes.map(u => u.classId))).toEqual(new Set([32, 34, 36, 67, 65, 38, cid('guanbing-chief'), cid('lulin-chief')]));
     // 默认 28 级模板（头目生命随等级有倍率，§3），移除原先 566 血的自定义精英职业。
     for (const u of foes) {
-      expect(u.stats.maxHp).toBeLessThan(u.classId === cid('guanbing-chief') ? 450 : 330);
+      expect(u.stats.maxHp).toBeLessThan(u.classId === cid('guanbing-chief') || u.classId === cid('lulin-chief') ? 500 : 330);
       expect(u.stats.attack).toBeLessThan(200);
     }
     for (const u of b.units) if (u.side === 'player') u.hp = 99999;
@@ -1788,7 +1788,7 @@ describe.skipIf(!has)('孟州续篇：存档、援军与结算', () => {
       b.endPlayerPhase();
       expect(b.status, `第${turn}回合前不能提前通关`).toBe('playing');
       expect(b.turn).toBe(turn);
-      expect(foes.filter(u => u.present)).toHaveLength(turn === 2 ? 18 : turn === 6 ? 16 : 8);
+      expect(foes.filter(u => u.present)).toHaveLength(turn === 2 ? 18 : turn === 3 ? 8 : turn === 6 ? 17 : 9); // 第4–6回合各加一名大头目（负责人 2026-12-01）
     }
     // 最后一批还活着一个时也不胜利。
     const survivor = foes.find(u => u.present)!;
