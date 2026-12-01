@@ -12,9 +12,10 @@
 | `LICENSE-Quaternius.txt` | 授权：CC0 1.0（公有领域），不用署名 |
 | `outfits/male-base.json` | 男性服装底版（头巾、白中衣、交领短褂、腰带、宽裤、裹腿、发髻） |
 | `outfits/female-base.json` | 女性服装底版（短袄、围裙、长裙、发髻、金钗、头花、镯子） |
-| `outfits/weapon-*.json` | 兵器：`weapon-knives` 双短刀，`weapon-podao` 朴刀 |
+| `outfits/weapon-*.json` | 兵器：`weapon-knives` 双短刀，`weapon-podao` 朴刀，`weapon-axe` 寨主大斧（兵器骨骼版，拄斧待机用） |
 | `outfits/weapon-spear\|staff\|dadao\|bow.json` | 双手兵器（长枪、齐眉棍、长柄大刀、弓）：写在服装的 `weapon` 里，渲染时会在骨架上加兵器骨骼（见下） |
 | `poses/weapons.json` | 自拼的兵器动作：`Spear_` / `Staff_` / `Blade_` 加 `Idle`、`Thrust`（突刺）、`Sweep`（横扫）、`Smash`（下劈），`Bow_Shoot`（拉弓放箭） |
+| `poses/boss-idle.json` | 头目威武待机（直立、叉腰）：`Blade_Boss_Shoulder` 扛刀（兵马都监）、`Axe_Boss_Plant` 拄斧（寨主，配 `outfits/weapon-axe.json`） |
 | `characters/<id>.json` | 人物配方 |
 | `animals/{Wolf,Fox,Stag,Donkey,Cow,Bull}.glb` | Quaternius「Ultimate Animated Animals」（CC0）：狼、狐、鹿、驴、牛、公牛。每只 12–13 个动作：`Idle`、`Walk`、`Gallop`、`Gallop_Jump`、`Idle_HitReact1/2`、`Death`、`Eating`；狼狐有 `Attack`（扑咬），蹄类有 `Attack_Headbutt`（顶）、`Attack_Kick`（后踢）。原包是带内嵌数据的 .gltf，转成 .glb 入库。渲染成 `packs/mainline/sprites/<狼…>`，命令见那里的 README |
 | `animals/Horse.glb`、`Horse_White.glb` | Quaternius「Ultimate Animated Animals」（CC0）：棕马、白马，动作同上（`Idle`、`Walk`、`Gallop`、`Idle_HitReact1/2`…）。负责人 2026-11-29 上传，给骑马的人物当坐骑（见「骑马」） |

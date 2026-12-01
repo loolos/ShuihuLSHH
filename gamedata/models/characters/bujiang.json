@@ -12,7 +12,10 @@
   "发髻",
   "中衣"
  ],
- "poses": "poses/weapons.json",
+ "poses": [
+  "poses/weapons.json",
+  "poses/boss-idle.json"
+ ],
  "colors": {
   "skin": [
    196,
@@ -298,7 +301,7 @@
  "out": "packs/mainline/sprites/bujiang",
  "frames": 8,
  "actions": {
-  "idle": "GS_great_sword_idle",
+  "idle": {"from": "Blade_Boss_Shoulder", "ms": 250},
   "walk": "Walk_Loop",
   "hit": {
    "from": "GS_great_sword_impact",
