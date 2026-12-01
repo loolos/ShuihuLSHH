@@ -581,6 +581,20 @@
       ]
     },
     {
+      "id": "wave4-9",
+      "class": "lulin-chief",
+      "side": "enemy",
+      "x": 15,
+      "y": 2,
+      "level": 28,
+      "levelOffset": 1,
+      "hidden": true,
+      "name": "蒋门神大徒弟",
+      "tags": [
+        "wave4-"
+      ]
+    },
+    {
       "id": "wave5-1",
       "class": 67,
       "side": "enemy",
@@ -685,6 +699,20 @@
       ]
     },
     {
+      "id": "wave5-9",
+      "class": "guanbing-chief",
+      "side": "enemy",
+      "x": 16,
+      "y": 23,
+      "level": 28,
+      "levelOffset": 1,
+      "hidden": true,
+      "name": "张团练亲随教头",
+      "tags": [
+        "wave5-"
+      ]
+    },
+    {
       "id": "wave6-1",
       "class": 67,
       "side": "enemy",
@@ -784,6 +812,20 @@
       "level": 28,
       "levelOffset": 1,
       "hidden": true,
+      "tags": [
+        "wave6-"
+      ]
+    },
+    {
+      "id": "wave6-9",
+      "class": "guanbing-chief",
+      "side": "enemy",
+      "x": 28,
+      "y": 1,
+      "level": 28,
+      "levelOffset": 1,
+      "hidden": true,
+      "name": "张团练亲随教头",
       "tags": [
         "wave6-"
       ]
@@ -1235,8 +1277,9 @@
         [
           "say",
           "hero",
-          "二哥！我见那两个提朴刀的鬼鬼祟祟，便抢先去浦口寻船上的兄弟来救，幸好赶上了！"
-        , "#40"],
+          "二哥！我见那两个提朴刀的鬼鬼祟祟，便抢先去浦口寻船上的兄弟来救，幸好赶上了！",
+          "#40"
+        ],
         [
           "say",
           "shijin",

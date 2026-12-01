@@ -438,6 +438,34 @@
       "tags": [
         "wave-"
       ]
+    },
+    {
+      "id": "wave-13",
+      "class": "guanbing-chief",
+      "side": "enemy",
+      "x": 17,
+      "y": 35,
+      "level": 29,
+      "levelOffset": 0,
+      "hidden": true,
+      "name": "青州军指挥使",
+      "tags": [
+        "wave-"
+      ]
+    },
+    {
+      "id": "wave-14",
+      "class": "qibing-chief",
+      "side": "enemy",
+      "x": 19,
+      "y": 32,
+      "level": 29,
+      "levelOffset": 0,
+      "hidden": true,
+      "name": "青州马军指挥使",
+      "tags": [
+        "wave-"
+      ]
     }
   ],
   "script": [
