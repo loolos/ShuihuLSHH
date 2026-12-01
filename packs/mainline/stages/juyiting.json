@@ -1,0 +1,746 @@
+{
+ "id": "juyiting",
+ "title": "宋公明上梁山",
+ "dynamicLevels": true,
+ "rewards": {
+  "gold": 0
+ },
+ "map": {
+  "base": "Act14-2"
+ },
+ "bgm": [
+  "liangshan",
+  "brothers",
+  "songjiang"
+ ],
+ "units": [
+  {
+   "id": "chaogai",
+   "class": 12,
+   "side": "ally",
+   "x": 9,
+   "y": 7,
+   "level": 30,
+   "ai": "still",
+   "facing": 2,
+   "name": "晁盖"
+  },
+  {
+   "id": "songjiang",
+   "class": "sj-fugitive",
+   "side": "player",
+   "x": 9,
+   "y": 8,
+   "level": 30,
+   "facing": 0
+  },
+  {
+   "id": "wuyong",
+   "class": 10,
+   "side": "ally",
+   "x": 9,
+   "y": 9,
+   "level": 30,
+   "ai": "still",
+   "facing": 0,
+   "name": "吴用"
+  },
+  {
+   "id": "gongsunsheng",
+   "class": 2,
+   "side": "ally",
+   "x": 9,
+   "y": 10,
+   "level": 30,
+   "ai": "still",
+   "facing": 0,
+   "name": "公孙胜"
+  },
+  {
+   "id": "linchong",
+   "class": 11,
+   "side": "ally",
+   "x": 8,
+   "y": 7,
+   "level": 30,
+   "ai": "still",
+   "facing": 0,
+   "name": "林冲"
+  },
+  {
+   "id": "liutang",
+   "class": 17,
+   "side": "ally",
+   "x": 8,
+   "y": 8,
+   "level": 30,
+   "ai": "still",
+   "facing": 0,
+   "name": "刘唐"
+  },
+  {
+   "id": "hero",
+   "class": 0,
+   "side": "player",
+   "x": 8,
+   "y": 9,
+   "level": 30,
+   "facing": 0,
+   "name": "武龙"
+  },
+  {
+   "id": "ruanxiaoer",
+   "class": 7,
+   "side": "ally",
+   "x": 8,
+   "y": 10,
+   "level": 30,
+   "ai": "still",
+   "facing": 0,
+   "name": "阮小二"
+  },
+  {
+   "id": "ruanxiaowu",
+   "class": 8,
+   "side": "ally",
+   "x": 8,
+   "y": 11,
+   "level": 30,
+   "ai": "still",
+   "facing": 0,
+   "name": "阮小五"
+  },
+  {
+   "id": "ruanxiaoqi",
+   "class": 9,
+   "side": "ally",
+   "x": 8,
+   "y": 12,
+   "level": 30,
+   "ai": "still",
+   "facing": 0,
+   "name": "阮小七"
+  },
+  {
+   "id": "duqian",
+   "class": 69,
+   "side": "ally",
+   "x": 8,
+   "y": 13,
+   "level": 30,
+   "ai": "still",
+   "facing": 0,
+   "name": "杜迁"
+  },
+  {
+   "id": "songwan",
+   "class": 70,
+   "side": "ally",
+   "x": 8,
+   "y": 14,
+   "level": 30,
+   "ai": "still",
+   "facing": 0,
+   "name": "宋万"
+  },
+  {
+   "id": "huarong",
+   "class": "huarong",
+   "side": "ally",
+   "x": 10,
+   "y": 7,
+   "level": 30,
+   "ai": "still",
+   "facing": 0
+  },
+  {
+   "id": "qinming",
+   "class": "qinming",
+   "side": "ally",
+   "x": 10,
+   "y": 8,
+   "level": 30,
+   "ai": "still",
+   "facing": 0
+  },
+  {
+   "id": "huangxin",
+   "class": "huangxin",
+   "side": "ally",
+   "x": 10,
+   "y": 9,
+   "level": 30,
+   "ai": "still",
+   "facing": 0
+  },
+  {
+   "id": "daizong",
+   "class": "daizong",
+   "side": "ally",
+   "x": 10,
+   "y": 10,
+   "level": 30,
+   "ai": "still",
+   "facing": 0
+  },
+  {
+   "id": "likui",
+   "class": "likui",
+   "side": "player",
+   "x": 10,
+   "y": 11,
+   "level": 30,
+   "facing": 0
+  },
+  {
+   "id": "lijun",
+   "class": "lijun",
+   "side": "ally",
+   "x": 10,
+   "y": 12,
+   "level": 30,
+   "ai": "still",
+   "facing": 0
+  },
+  {
+   "id": "muhong",
+   "class": "muhong",
+   "side": "ally",
+   "x": 10,
+   "y": 13,
+   "level": 30,
+   "ai": "still",
+   "facing": 0
+  },
+  {
+   "id": "zhangheng",
+   "class": "zhangheng",
+   "side": "ally",
+   "x": 10,
+   "y": 14,
+   "level": 30,
+   "ai": "still",
+   "facing": 0
+  },
+  {
+   "id": "zhangshun",
+   "class": "zhangshun",
+   "side": "ally",
+   "x": 10,
+   "y": 15,
+   "level": 30,
+   "ai": "still",
+   "facing": 0
+  },
+  {
+   "id": "yanshun",
+   "class": "yanshun",
+   "side": "ally",
+   "x": 10,
+   "y": 16,
+   "level": 30,
+   "ai": "still",
+   "facing": 0
+  },
+  {
+   "id": "lvfang",
+   "class": "lvfang",
+   "side": "ally",
+   "x": 10,
+   "y": 17,
+   "level": 30,
+   "ai": "still",
+   "facing": 0
+  }
+ ],
+ "script": [
+  {
+   "on": "start",
+   "do": [
+    [
+     "title",
+     "梁山泊 · 聚义厅"
+    ],
+    [
+     "narrate",
+     "白龙庙前来接应的二龙山、少华山众好汉，在穆太公庄上吃了几日酒，各自辞别回本山去了。宋江、晁盖引着众头领，分作五起，望梁山泊进发。"
+    ],
+    [
+     "narrate",
+     "一路无话，早到朱贵酒店里。朱贵放了号箭，对港早有船来接。众好汉过了金沙滩，上到大寨，都到聚义厅上。"
+    ],
+    [
+     "narrate",
+     "晁盖叫焚起一炉好香，便请宋江为山寨之主，坐第一把交椅。"
+    ],
+    [
+     "say",
+     "chaogai",
+     "贤弟，这一把交椅，今日该你来坐。"
+    ],
+    [
+     "say",
+     "songjiang",
+     "哥哥差矣！感蒙众位不避刀斧，救拔宋江性命。哥哥原是山寨之主，如何却让不才？若要坚执如此相让，宋江情愿就死。"
+    ],
+    [
+     "say",
+     "chaogai",
+     "贤弟如何这般说？当初若不是贤弟担那血海般干系，救得我等七人性命上山，如何有今日之众？你正是山寨之恩主。你不坐，谁坐？"
+    ],
+    [
+     "say",
+     "songjiang",
+     "仁兄，论年齿，兄长也大十岁。宋江若坐了，岂不自羞？"
+    ],
+    [
+     "narrate",
+     "宋江再三推让，扶晁盖坐了第一位，宋江坐了第二位，吴学究坐了第三位，公孙胜坐了第四位。"
+    ],
+    [
+     "move",
+     "chaogai",
+     9,
+     6,
+     {
+      "through": true
+     }
+    ],
+    [
+     "face",
+     "chaogai",
+     2
+    ],
+    [
+     "move",
+     "songjiang",
+     10,
+     6,
+     {
+      "through": true
+     }
+    ],
+    [
+     "face",
+     "songjiang",
+     2
+    ],
+    [
+     "move",
+     "wuyong",
+     8,
+     6,
+     {
+      "through": true
+     }
+    ],
+    [
+     "face",
+     "wuyong",
+     2
+    ],
+    [
+     "move",
+     "gongsunsheng",
+     11,
+     6,
+     {
+      "through": true
+     }
+    ],
+    [
+     "face",
+     "gongsunsheng",
+     2
+    ],
+    [
+     "say",
+     "songjiang",
+     "休分功劳高下：梁山泊一行旧头领，去左边主位上坐；新到头领，去右边客位上坐。待日后出力多寡，那时另行定夺。"
+    ],
+    [
+     "narrate",
+     "众人齐道：「哥哥言之极当。」"
+    ],
+    [
+     "move",
+     "linchong",
+     7,
+     7,
+     {
+      "through": true
+     }
+    ],
+    [
+     "move",
+     "liutang",
+     7,
+     8,
+     {
+      "through": true
+     }
+    ],
+    [
+     "move",
+     "hero",
+     7,
+     9,
+     {
+      "through": true
+     }
+    ],
+    [
+     "move",
+     "ruanxiaoer",
+     7,
+     10,
+     {
+      "through": true
+     }
+    ],
+    [
+     "move",
+     "ruanxiaowu",
+     7,
+     11,
+     {
+      "through": true
+     }
+    ],
+    [
+     "move",
+     "ruanxiaoqi",
+     7,
+     12,
+     {
+      "through": true
+     }
+    ],
+    [
+     "move",
+     "duqian",
+     7,
+     13,
+     {
+      "through": true
+     }
+    ],
+    [
+     "move",
+     "songwan",
+     7,
+     14,
+     {
+      "through": true
+     }
+    ],
+    [
+     "move",
+     "huarong",
+     11,
+     7,
+     {
+      "through": true
+     }
+    ],
+    [
+     "move",
+     "qinming",
+     11,
+     8,
+     {
+      "through": true
+     }
+    ],
+    [
+     "move",
+     "huangxin",
+     11,
+     9,
+     {
+      "through": true
+     }
+    ],
+    [
+     "move",
+     "daizong",
+     11,
+     10,
+     {
+      "through": true
+     }
+    ],
+    [
+     "move",
+     "likui",
+     11,
+     11,
+     {
+      "through": true
+     }
+    ],
+    [
+     "move",
+     "lijun",
+     11,
+     12,
+     {
+      "through": true
+     }
+    ],
+    [
+     "move",
+     "muhong",
+     11,
+     13,
+     {
+      "through": true
+     }
+    ],
+    [
+     "move",
+     "zhangheng",
+     11,
+     14,
+     {
+      "through": true
+     }
+    ],
+    [
+     "move",
+     "zhangshun",
+     11,
+     15,
+     {
+      "through": true
+     }
+    ],
+    [
+     "move",
+     "yanshun",
+     11,
+     16,
+     {
+      "through": true
+     }
+    ],
+    [
+     "move",
+     "lvfang",
+     11,
+     17,
+     {
+      "through": true
+     }
+    ],
+    [
+     "face",
+     "linchong",
+     3
+    ],
+    [
+     "face",
+     "liutang",
+     3
+    ],
+    [
+     "face",
+     "hero",
+     3
+    ],
+    [
+     "face",
+     "ruanxiaoer",
+     3
+    ],
+    [
+     "face",
+     "ruanxiaowu",
+     3
+    ],
+    [
+     "face",
+     "ruanxiaoqi",
+     3
+    ],
+    [
+     "face",
+     "duqian",
+     3
+    ],
+    [
+     "face",
+     "songwan",
+     3
+    ],
+    [
+     "face",
+     "huarong",
+     1
+    ],
+    [
+     "face",
+     "qinming",
+     1
+    ],
+    [
+     "face",
+     "huangxin",
+     1
+    ],
+    [
+     "face",
+     "daizong",
+     1
+    ],
+    [
+     "face",
+     "likui",
+     1
+    ],
+    [
+     "face",
+     "lijun",
+     1
+    ],
+    [
+     "face",
+     "muhong",
+     1
+    ],
+    [
+     "face",
+     "zhangheng",
+     1
+    ],
+    [
+     "face",
+     "zhangshun",
+     1
+    ],
+    [
+     "face",
+     "yanshun",
+     1
+    ],
+    [
+     "face",
+     "lvfang",
+     1
+    ],
+    [
+     "narrate",
+     "左边一带：林冲、刘唐、武龙、阮小二、阮小五、阮小七、杜迁、宋万、朱贵、白胜。"
+    ],
+    [
+     "narrate",
+     "右边一带：论年甲次序，花荣、秦明、黄信、戴宗、李逵、李俊、穆弘、张横、张顺、燕顺、吕方、郭盛、萧让、王英、薛永、金大坚、穆春、李立、童威、童猛、石勇、侯健、郑天寿。"
+    ],
+    [
+     "narrate",
+     "一齐坐下。大吹大擂，杀牛宰马，庆贺筵席。"
+    ],
+    [
+     "say",
+     "songjiang",
+     "小可在江州，只因黄文炳那厮，事又不干他己，却在知府面前解说京师童谣：「耗国因家木，刀兵点水工；纵横三十六，播乱在山东。」"
+    ],
+    [
+     "say",
+     "songjiang",
+     "他道：耗散国家钱粮的人，家头着个木字，明是个「宋」字；兴起刀兵之人，水边着个工字，明是个「江」字。这个正应宋江身上，以此拿了小可。若非众好汉救了，焉得到此！"
+    ],
+    [
+     "face",
+     "likui",
+     "songjiang"
+    ],
+    [
+     "say",
+     "likui",
+     "好！哥哥正应着天上的言语！放着我们有许多军马，便造反怕怎地！"
+    ],
+    [
+     "say",
+     "likui",
+     "晁盖哥哥便做了大宋皇帝，宋江哥哥便做了小宋皇帝，吴先生做个丞相，公孙道士便做个国师，我们都做将军，杀去东京，夺了鸟位，在那里快活，却不好？不强似这个鸟水泊里！"
+    ],
+    [
+     "face",
+     "daizong",
+     "likui"
+    ],
+    [
+     "say",
+     "daizong",
+     "铁牛，你这厮胡说！你今日既到这里，不可使你那在江州性儿，须要听两位头领哥哥的言语号令。再如此多言插口，先割了你这颗头来为令！"
+    ],
+    [
+     "say",
+     "likui",
+     "啊也！若割了我这颗头，几时再长的一个出来？我只吃酒便了。"
+    ],
+    [
+     "narrate",
+     "众好汉都笑。"
+    ],
+    [
+     "face",
+     "daizong",
+     1
+    ],
+    [
+     "face",
+     "likui",
+     1
+    ],
+    [
+     "tint",
+     "dusk"
+    ],
+    [
+     "narrate",
+     "众头领饮酒中间，宋江忽然起身，对众人说道——"
+    ],
+    [
+     "say",
+     "songjiang",
+     "宋江今日虽然逃得性命，只有老父在家。江州申奏京师，必然行移济州，着落郓城县追捉家属，比捕正犯，恐老父存亡不保。"
+    ],
+    [
+     "say",
+     "songjiang",
+     "宋江想要回家搬取老父上山，以绝挂念，不知众弟兄还肯容否？"
+    ],
+    [
+     "say",
+     "chaogai",
+     "贤弟，这件是人伦中大事。不若再停两日，点起山寨人马，一径去取了来。"
+    ],
+    [
+     "say",
+     "songjiang",
+     "再停几日不妨，只恐江州行移文书到济州，此事只宜早，不宜迟。也不要多人去，只宋江潜地自去，和兄弟宋清搬取老父连夜上山来，那时乡中神不知，鬼不觉。"
+    ],
+    [
+     "say",
+     "chaogai",
+     "贤弟路中倘有疏失，无人可救。"
+    ],
+    [
+     "say",
+     "songjiang",
+     "若为父亲，死而无怨。"
+    ],
+    [
+     "narrate",
+     "当日苦留不住。宋江坚执要行，便取个毡笠戴了，提条短棒，腰带利刃，便下山去。众头领送过金沙滩自回。"
+    ],
+    [
+     "victory",
+     ""
+    ]
+   ]
+  }
+ ]
+}

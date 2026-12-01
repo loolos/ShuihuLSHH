@@ -153,7 +153,7 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('白龙庙夺
     expect(b.ferryTask(boss)).toEqual({ kind: 'take', zone: 0 });
   });
 
-  it('占齐三处：都监身边加刷马军；援军到齐后攒点复活倒下的好汉；撑满 20 回合要有两处渡口', () => {
+  it('占齐三处：都监身边加刷马军；援军到齐后攒点复活倒下的好汉；撑满 40 回合要有两处渡口', () => {
     const b = make();
     const hs = heroes(b);
     seize(b, 0, hs.slice(0, 3));
