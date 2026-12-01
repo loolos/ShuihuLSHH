@@ -1,9 +1,9 @@
 // 敌方与友军 AI。按原版 EXE 0x407930 的模式分派（docs/game-design.md §8）。
 import { key, type Cell } from './board.ts';
-import { previewAttack } from './combat.ts';
+import { critChance, rangedFactor } from './combat.ts';
 import { isHealing, itemOf, type SkillDef } from './data.ts';
 import { forcedExtra, type Battle } from './battle.ts';
-import { castRange, falloffSkill, isAllyChargeSkill, isRechargeSkill, isHealSkill, isStanceSkill, isSupportSkill, learnedSkills } from './skills.ts';
+import { castRange, isAllyChargeSkill, isRechargeSkill, isHealSkill, isStanceSkill, isSupportSkill, learnedSkills } from './skills.ts';
 import { attackRange, attackSkill, dist, hostile, type Unit } from './unit.ts';
 import { inZone, zoneCells, zoneDist, type FerryZone } from './ferry.ts';
 
@@ -24,14 +24,11 @@ interface Option {
   skill: SkillDef;
   at: Cell;
   target: Unit;
+  /** 打得到的人数 */
   count: number;
-  pref: boolean;
-  kills: number;
-  expected: number;
+  /** 总预期伤害 = 人数 × 这招的预期伤害 */
+  total: number;
 }
-
-/** 每次攻击决策抽一次策略；概率不按候选站位或技能重复抽。 */
-export const LEGACY_ATTACK_PERCENT = 30;
 
 /** 打不到人时仍按脚本模式追击单位表中的首个敌对单位。 */
 export function primaryFoe(b: Battle, u: Unit): Unit | undefined {
@@ -48,32 +45,35 @@ function consider(b: Battle, choice: Choice, option: Option, compare: (a: Option
 }
 
 /**
- * 扫描所有合法移动落点、已学会且气力足够的攻击技和施放点。
- * 30%：预计击倒人数 → 期望伤害 → 目标体力低 → 初始距离近。
- * 70%：范围攻击覆盖人数 → 期望总伤害，同分随机；仅单体可用时先等概率抽目标，再选高伤招式。
- * 治疗、跟随、警戒及脚本指定目标等约束仍由外层模式控制。standOk：只考虑这些出手位置。
+ * 一招的预期伤害【新】（负责人 2026-12-01）：只看出手的人自己——A = 攻击 + 威力，乘远程/远射系数（按最近距离）和必杀（必杀率 × 再加一份），
+ * 不看对方的防御、敏捷、体力和朝向。
+ */
+export function moveValue(u: Unit, skill: SkillDef): number {
+  const a = u.stats.attack + skill.power;
+  return a > 0 ? a * rangedFactor(u, u, skill) * (1 + critChance(u, skill) / 100) : 0;
+}
+
+/**
+ * 选招【新】（负责人 2026-12-01，§8）：扫描所有合法移动落点、已学会且气力足够的攻击技（含普攻）和施放点。
+ * 范围：打中人数最多的方案（再比总预期伤害 = 人数 × 这招的预期伤害）；单体：随机挑一个打得到的人，用对他预期伤害最高的招。
+ * 两者比总预期伤害，多的胜（相同取范围）。治疗、跟随、警戒及脚本指定目标等约束仍由外层模式控制。standOk：只考虑这些出手位置。
  */
 export function bestAttack(b: Battle, u: Unit, only?: Unit, budget = u.stats.move, standOk?: (c: Cell) => boolean): AiPlan | null {
-  const legacy = b.rng.chance(LEGACY_ATTACK_PERCENT);
   const reach = b.reachOf(u, budget);
   const basic = attackSkill(u, b.data);
   const skills = [basic, ...learnedSkills(u, b.data).filter(s => !isSupportSkill(s) && !s.drug && !s.calm && s.mpCost <= u.mp)];
+  const values = new Map(skills.map((s) => [s, moveValue(u, s)]));
   const foes = b.aiFoesOf(u);
   const occ = b.occupancy(u);
   const loneVolley: Choice = { best: null, ties: 0 };
-  let bestLegacy: Option | null = null;
   const bestArea: Choice = { best: null, ties: 0 };
   const singles = new Map<number, Choice>();
-  let hasArea = false;
-  const byDamage = (a: Option, c: Option) => a.expected - c.expected;
-  const byArea = (a: Option, c: Option) => a.count - c.count || byDamage(a, c);
-  const byLegacy = (a: Option, c: Option) => a.kills - c.kills || byDamage(a, c)
-    || c.target.hp - a.target.hp || dist(u, c.target) - dist(u, a.target) || Number(a.pref) - Number(c.pref);
+  const byTotal = (a: Option, c: Option) => a.total - c.total;
+  const byCount = (a: Option, c: Option) => a.count - c.count || byTotal(a, c);
 
   for (const n of reach.values()) {
     if (standOk && !standOk(n)) continue; // 只从这些格子出手（吃鸡：不站到毒圈外）
     const at = { x: n.x, y: n.y };
-    const self = b.towerSelf({ ...u, x: n.x, y: n.y });
     for (const skill of skills)
       for (const cell of b.skillCells(u, skill, at)) {
         // 远射技选点多：落点附近（范围大小 + 1 以内）没有敌人就跳过
@@ -81,45 +81,26 @@ export function bestAttack(b: Battle, u: Unit, only?: Unit, budget = u.stats.mov
         const hit = b.affected(u, skill, cell, at, occ);
         // 绑住的人一律不碰：落点会波及被绑的人就不选【新】
         if (!hit.length || (only && !hit.includes(only)) || hit.some((t) => b.isBound(t))) continue;
-        // 门卫不受墙外的人伤害【新】（三打祝家庄）：从墙外打只打得着门卫的落点不选
-        if (hit.every((t) => b.walled(t, at))) continue;
-        let expected = 0, kills = 0;
-        for (const t of hit) {
-          if (b.walled(t, at)) continue;
-          const p = previewAttack(self, t, falloffSkill(skill, at, cell, t));
-          // 含命中、必杀概率，并按剩余体力截断；不预掷命中，不因耗气或少走路压过人数/伤害。
-          expected += (p.hit / 100) * ((1 - p.crit / 100) * Math.min(t.hp, p.damage) + (p.crit / 100) * Math.min(t.hp, p.critDamage));
-          if (p.hit > 0 && p.damage >= t.hp) kills++;
-        }
+        // 门卫不受墙外的人伤害【新】（三打祝家庄）：墙外打不着的门卫不算人数
+        const count = hit.filter((t) => !b.walled(t, at)).length;
+        if (!count) continue;
         const onCell = b.unitAt(cell.x, cell.y);
         const target = onCell && hit.includes(onCell) ? onCell : hit[0];
-        const area = !legacy && b.skillArea(u, skill, cell, at).length > 1;
-        const o: Option = { cell, skill, at, target, count: hit.length, pref: b.prefers(u, skill), kills, expected };
+        const o: Option = { cell, skill, at, target, count, total: count * values.get(skill)! };
         // 主线§6.6：远射技只打一个人时，必须没有其他可用攻击才采用。
-        if (skill.volley && hit.length < 2) {
-          consider(b, loneVolley, o, legacy ? byLegacy : byArea);
-          continue;
-        }
-        if (legacy) {
-          if (!bestLegacy || byLegacy(o, bestLegacy) > 0) bestLegacy = o;
-        } else {
-          consider(b, bestArea, o, byArea);
-          if (area && !hasArea) { hasArea = true; singles.clear(); }
-          if (!hasArea) {
-            const choice = singles.get(target.uid) ?? { best: null, ties: 0 };
-            singles.set(target.uid, choice);
-            consider(b, choice, o, byDamage);
-          }
+        if (skill.volley && count < 2) consider(b, loneVolley, o, byTotal);
+        else if (count >= 2) consider(b, bestArea, o, byCount);
+        else {
+          const choice = singles.get(target.uid) ?? { best: null, ties: 0 };
+          singles.set(target.uid, choice);
+          consider(b, choice, o, byTotal);
         }
       }
   }
-  let best = bestLegacy;
-  if (!legacy) {
-    // 按角色去重后再抽，站位多、可用技能多不会提高该目标被选中的概率。
-    best = hasArea ? bestArea.best : singles.size ? [...singles.values()][b.rng.int(singles.size)].best : null;
-  }
-
-  best ??= loneVolley.best;
+  // 单体按角色去重后再抽，站位多、可用技能多不会提高该目标被选中的概率。
+  const single = singles.size ? [...singles.values()][b.rng.int(singles.size)].best : null;
+  const area = bestArea.best;
+  const best = area && (!single || area.total >= single.total) ? area : single ?? loneVolley.best;
   return best ? { path: b.pathOf(reach, best.at), target: best.target, skill: best.skill, cell: best.cell } : null;
 }
 
