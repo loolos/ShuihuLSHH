@@ -770,9 +770,17 @@ export class Battle {
   active() {
     return this.units.filter((u) => u.alive && u.present);
   }
-  /** 扩展包：AI 是否该优先用这个技能（列在 aiPrefer 里、本关还没用过） */
-  prefers(u: Unit, skill: SkillDef): boolean {
-    return !!this.aiPrefer[u.classId]?.includes(skill.skillId) && !this.used[u.uid]?.includes(skill.skillId);
+  /**
+   * 连招（AI 模式 22 combo）下一招【新】（负责人 2026-12-01，景阳冈老虎一扑、一掀、一剪）：aiPrefer 按顺序列的技能里，
+   * 第一个本关还没用过的技能号；全用过了（或没列）返回 undefined。
+   */
+  nextCombo(u: Unit): number | undefined {
+    const used = this.used[u.uid] ?? [];
+    return this.aiPrefer[u.classId]?.find((id) => !used.includes(id));
+  }
+  /** 列在 aiPrefer 里的技能（连招的招式） */
+  comboSkill(u: Unit, id: number): boolean {
+    return !!this.aiPrefer[u.classId]?.includes(id);
   }
   unitAt(x: number, y: number) {
     return this.active().find((u) => u.x === x && u.y === y);
@@ -805,7 +813,7 @@ export class Battle {
    * 没写（0）就看对面：能打的（没观战的）只剩一个人就是他，否则没有对手（这一下按默认行动）。
    */
   duelFoe(d: Unit): Unit | undefined {
-    if (d.ai.mode !== 21) return undefined;
+    if (d.ai.mode !== 21 && d.ai.mode !== 22) return undefined;
     if (d.ai.target) return this.unitByChar(d.ai.target);
     const foes = this.foesOf(d);
     return foes.length === 1 ? foes[0] : undefined;
