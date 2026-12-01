@@ -1,6 +1,6 @@
 {
  "name": "寨主",
- "_说明": "大头目档的绿林头领（寨主，不具名的山寨头目）：红布包头、络腮胡，敞怀黑短褂，肩披虎皮（黄底黑纹），宽红腰带，皮护腕，开山大斧。动作借 Mixamo 战斧包（AXE_，见 README）",
+ "_说明": "大头目档的绿林头领（寨主，不具名的山寨头目）：红布包头、络腮胡，敞怀黑短褂，肩披虎皮（黄底黑纹），宽红腰带，皮护腕，开山大斧。动作借 Mixamo 战斧包（AXE_，见 README）。待机（拄斧叉腰）另用 zhaizhu-idle.json 渲染（斧头换成兵器骨骼才能单独摆），--only idle 并进同一目录；这份不带 --only 整套重渲时 idle 会被清掉，要再跑一次 zhaizhu-idle",
  "body": "male",
  "height": 1.86,
  "outfit": [
@@ -257,7 +257,6 @@
  "out": "packs/mainline/sprites/zhaizhu",
  "frames": 8,
  "actions": {
-  "idle": "AXE_standing_idle",
   "walk": "AXE_standing_walk_forward",
   "hit": {
    "from": "AXE_standing_react_large_gut",

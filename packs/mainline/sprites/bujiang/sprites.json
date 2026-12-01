@@ -10,7 +10,7 @@
  "ppm": 50.0,
  "actions": {
   "idle": {
-   "source": "GS_great_sword_idle",
+   "source": "Blade_Boss_Shoulder",
    "front": {
     "file": "idle-front.png",
     "frames": 8,

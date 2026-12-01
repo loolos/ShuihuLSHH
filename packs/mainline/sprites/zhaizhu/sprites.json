@@ -10,16 +10,16 @@
  "ppm": 50.0,
  "actions": {
   "idle": {
-   "source": "AXE_standing_idle",
+   "source": "Axe_Boss_Plant",
    "front": {
     "file": "idle-front.png",
     "frames": 8,
-    "ms": 225
+    "ms": 250
    },
    "back": {
     "file": "idle-back.png",
     "frames": 8,
-    "ms": 225
+    "ms": 250
    }
   },
   "walk": {

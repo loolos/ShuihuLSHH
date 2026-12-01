@@ -1,0 +1,166 @@
+{
+ "name": "寨主（待机）",
+ "_说明": "寨主待机那一条（拄斧叉腰，负责人 2026-12-01）：同 zhaizhu.json 的扮相，只把手上的斧头部件换成 outfits/weapon-axe.json 的兵器骨骼，用 poses/boss-idle.json 的 Axe_Boss_Plant。渲染时加 --only idle，图条并进 sprites/zhaizhu",
+ "body": "male",
+ "height": 1.86,
+ "outfit": [
+  "outfits/male-base.json",
+  "outfits/weapon-axe.json"
+ ],
+ "remove": [
+  "中衣",
+  "发髻"
+ ],
+ "colors": {
+  "skin": [
+   188,
+   136,
+   92
+  ],
+  "头巾": [
+   170,
+   36,
+   30
+  ],
+  "短褂": {
+   "color": [
+    40,
+    36,
+    34
+   ],
+   "colors": [
+    [
+     150,
+     40,
+     30
+    ],
+    [
+     150,
+     40,
+     30
+    ],
+    [
+     150,
+     40,
+     30
+    ]
+   ]
+  },
+  "腰带": [
+   170,
+   36,
+   30
+  ],
+  "腰带结": [
+   170,
+   36,
+   30
+  ],
+  "腰带垂": [
+   170,
+   36,
+   30
+  ],
+  "宽裤": [
+   70,
+   60,
+   50
+  ],
+  "裹腿": {
+   "color": [
+    110,
+    80,
+    50
+   ],
+   "colors": [
+    [
+     70,
+     50,
+     32
+    ]
+   ]
+  },
+  "鞋": [
+   30,
+   26,
+   24
+  ],
+  "头发": [
+   160,
+   34,
+   28
+  ]
+ },
+ "add": {
+  "layers": [
+   {
+    "name": "虎皮",
+    "bones": [
+     "clavicle_.*",
+     "upperarm_l",
+     "spine_03"
+    ],
+    "when": "z > 1.36 and x > -0.05 and ax < 0.34",
+    "offset": 0.05,
+    "thickness": 0.012,
+    "color": [
+     206,
+     150,
+     60
+    ],
+    "colors": [
+     {
+      "when": "int(x * 30 + z * 20) % 3 == 0",
+      "color": [
+       40,
+       30,
+       24
+      ]
+     }
+    ]
+   },
+   {
+    "name": "护腕",
+    "bones": [
+     "lowerarm_.*"
+    ],
+    "when": "0.30 < ax < 0.52",
+    "offset": 0.02,
+    "thickness": 0.01,
+    "color": [
+     96,
+     62,
+     38
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "name": "胡须",
+    "bones": [
+     "Head"
+    ],
+    "when": "y < -0.02 and z < 1.63",
+    "color": [
+     26,
+     20,
+     18
+    ],
+    "inflate": 0.012
+   }
+  ],
+  "props": []
+ },
+ "out": "packs/mainline/sprites/zhaizhu",
+ "frames": 8,
+ "actions": {
+  "idle": {"from": "Axe_Boss_Plant", "ms": 250}
+ },
+ "render": {
+  "toonRange": [
+   0.75,
+   1.15
+  ]
+ },
+ "poses": "poses/boss-idle.json"
+}
