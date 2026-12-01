@@ -28,7 +28,7 @@
     },
     {
       "if": "surrendered",
-      "win": "打退仍在抵抗的寨兵与刘高家丁"
+      "win": "打退仍在抵抗的寨兵、刘高家丁和青州马军"
     },
     {
       "unless": "wave2",
@@ -638,6 +638,262 @@
       "ai": "still",
       "hidden": true,
       "name": "花荣之妹"
+    },
+    {
+      "id": "qz-1",
+      "class": 43,
+      "side": "enemy",
+      "x": 27,
+      "y": 27,
+      "level": 29,
+      "levelOffset": 2,
+      "hidden": true,
+      "name": "马军",
+      "ai": "default",
+      "facing": 0,
+      "tags": [
+        "qz"
+      ]
+    },
+    {
+      "id": "qz-2",
+      "class": 43,
+      "side": "enemy",
+      "x": 28,
+      "y": 27,
+      "level": 29,
+      "levelOffset": 2,
+      "hidden": true,
+      "name": "马军",
+      "ai": "default",
+      "facing": 0,
+      "tags": [
+        "qz"
+      ]
+    },
+    {
+      "id": "qz-chief",
+      "class": "qibing-chief",
+      "side": "enemy",
+      "x": 29,
+      "y": 27,
+      "level": 29,
+      "levelOffset": 2,
+      "hidden": true,
+      "name": "马军统制",
+      "ai": "default",
+      "facing": 0,
+      "tags": [
+        "qz"
+      ]
+    },
+    {
+      "id": "qz-3",
+      "class": 43,
+      "side": "enemy",
+      "x": 30,
+      "y": 27,
+      "level": 29,
+      "levelOffset": 2,
+      "hidden": true,
+      "name": "马军",
+      "ai": "default",
+      "facing": 0,
+      "tags": [
+        "qz"
+      ]
+    },
+    {
+      "id": "qz-4",
+      "class": 43,
+      "side": "enemy",
+      "x": 31,
+      "y": 27,
+      "level": 29,
+      "levelOffset": 2,
+      "hidden": true,
+      "name": "马军",
+      "ai": "default",
+      "facing": 0,
+      "tags": [
+        "qz"
+      ]
+    },
+    {
+      "id": "qz-5",
+      "class": "qishe",
+      "side": "enemy",
+      "x": 28,
+      "y": 28,
+      "level": 29,
+      "levelOffset": 2,
+      "hidden": true,
+      "name": "骑射兵",
+      "ai": "default",
+      "facing": 0,
+      "tags": [
+        "qz"
+      ]
+    },
+    {
+      "id": "qz-6",
+      "class": "qishe",
+      "side": "enemy",
+      "x": 30,
+      "y": 28,
+      "level": 29,
+      "levelOffset": 2,
+      "hidden": true,
+      "name": "骑射兵",
+      "ai": "default",
+      "facing": 0,
+      "tags": [
+        "qz"
+      ]
+    },
+    {
+      "id": "qz-7",
+      "class": 43,
+      "side": "enemy",
+      "x": 2,
+      "y": 25,
+      "level": 29,
+      "levelOffset": 2,
+      "hidden": true,
+      "name": "马军",
+      "ai": "default",
+      "facing": 3,
+      "tags": [
+        "qz"
+      ]
+    },
+    {
+      "id": "qz-8",
+      "class": "qibing-chief",
+      "side": "enemy",
+      "x": 2,
+      "y": 26,
+      "level": 29,
+      "levelOffset": 2,
+      "hidden": true,
+      "name": "马军统制",
+      "ai": "default",
+      "facing": 3,
+      "tags": [
+        "qz"
+      ]
+    },
+    {
+      "id": "qz-9",
+      "class": 43,
+      "side": "enemy",
+      "x": 2,
+      "y": 27,
+      "level": 29,
+      "levelOffset": 2,
+      "hidden": true,
+      "name": "马军",
+      "ai": "default",
+      "facing": 3,
+      "tags": [
+        "qz"
+      ]
+    },
+    {
+      "id": "qz-10",
+      "class": 43,
+      "side": "enemy",
+      "x": 2,
+      "y": 28,
+      "level": 29,
+      "levelOffset": 2,
+      "hidden": true,
+      "name": "马军",
+      "ai": "default",
+      "facing": 3,
+      "tags": [
+        "qz"
+      ]
+    },
+    {
+      "id": "qz-11",
+      "class": "qishe",
+      "side": "enemy",
+      "x": 1,
+      "y": 25,
+      "level": 29,
+      "levelOffset": 2,
+      "hidden": true,
+      "name": "骑射兵",
+      "ai": "default",
+      "facing": 3,
+      "tags": [
+        "qz"
+      ]
+    },
+    {
+      "id": "qz-12",
+      "class": "qishe",
+      "side": "enemy",
+      "x": 1,
+      "y": 27,
+      "level": 29,
+      "levelOffset": 2,
+      "hidden": true,
+      "name": "骑射兵",
+      "ai": "default",
+      "facing": 3,
+      "tags": [
+        "qz"
+      ]
+    },
+    {
+      "id": "qz-13",
+      "class": "qishe",
+      "side": "enemy",
+      "x": 29,
+      "y": 28,
+      "level": 29,
+      "levelOffset": 2,
+      "hidden": true,
+      "name": "骑射兵",
+      "ai": "default",
+      "facing": 0,
+      "tags": [
+        "qz"
+      ]
+    },
+    {
+      "id": "qz-14",
+      "class": 43,
+      "side": "enemy",
+      "x": 1,
+      "y": 28,
+      "level": 29,
+      "levelOffset": 2,
+      "hidden": true,
+      "name": "马军",
+      "ai": "default",
+      "facing": 3,
+      "tags": [
+        "qz"
+      ]
+    },
+    {
+      "id": "qz-15",
+      "class": "qishe",
+      "side": "enemy",
+      "x": 1,
+      "y": 26,
+      "level": 29,
+      "levelOffset": 2,
+      "hidden": true,
+      "name": "骑射兵",
+      "ai": "default",
+      "facing": 3,
+      "tags": [
+        "qz"
+      ]
     }
   ],
   "script": [
@@ -845,6 +1101,28 @@
         [
           "flag",
           "surrendered"
+        ],
+        [
+          "narrate",
+          "忽听得寨外马蹄声急——青州府差来两队马军，听得清风寨有变，从南边大路和西边道口直扑过来！"
+        ],
+        [
+          "appear",
+          "@qz"
+        ],
+        [
+          "focus",
+          "qz-chief"
+        ],
+        [
+          "say",
+          "qz-chief",
+          "慕容知府有令：清风寨反贼，一个也休放走！"
+        ],
+        [
+          "say",
+          "songjiang",
+          "青州的马军到了！众兄弟并力杀退他们，方好脱身！"
         ]
       ]
     },
@@ -891,6 +1169,28 @@
         [
           "flag",
           "surrendered"
+        ],
+        [
+          "narrate",
+          "忽听得寨外马蹄声急——青州府差来两队马军，听得清风寨有变，从南边大路和西边道口直扑过来！"
+        ],
+        [
+          "appear",
+          "@qz"
+        ],
+        [
+          "focus",
+          "qz-chief"
+        ],
+        [
+          "say",
+          "qz-chief",
+          "慕容知府有令：清风寨反贼，一个也休放走！"
+        ],
+        [
+          "say",
+          "songjiang",
+          "青州的马军到了！众兄弟并力杀退他们，方好脱身！"
         ]
       ]
     },
