@@ -17,8 +17,8 @@ import { attackRange } from '../src/rules/unit.ts';
 import { planAi } from '../src/rules/ai.ts';
 
 export interface SimOrder {
-  /** 角色号（主角 0） */
-  char: number;
+  /** 角色号（主角 0）；扩展包职业写职业名（pack.json 里的 id），包里插了新职业编号也不会错位 */
+  char: number | string;
   /** 哪几回合照指令走，[起, 止]（含两端） */
   turns: [number, number];
   act: 'back' | 'hold' | 'follow' | { to: [number, number] };
@@ -30,8 +30,13 @@ export interface SimOrder {
 /** 劫牢：死囚牢还没开（解珍还绑着） */
 const jailShut = (b: Battle) => b.units.some((u) => u.name === '解珍' && b.isBound(u));
 
-/** 三打祝家庄的内应（主线包职业号 = 72 + pack.json 里的先后） */
-const SANDA = { sunli: 158, sunxin: 159, lehe: 157, gudasao: 134, jiezhen: 153, jiebao: 154 };
+/** 三打祝家庄的内应 */
+const SANDA = { sunli: 'sunli', sunxin: 'sunxin', lehe: 'lehe', gudasao: 'gudasao', jiezhen: 'jiezhen', jiebao: 'jiebao' };
+
+/** 扩展包职业名 → 职业号（sim-pack 载入扩展包后设置） */
+let packClassIds = new Map<string, number>();
+export function setPackClassIds(m: Map<string, number>) { packClassIds = m; }
+const charOf = (o: SimOrder) => (typeof o.char === 'number' ? o.char : (packClassIds.get(o.char) ?? -1));
 
 /** 键：原版关卡用地图名（如 N10），扩展包用「包名/关卡」（如 mainline/jingyanggang） */
 export const STAGE_ORDERS: Record<string, SimOrder[]> = {
@@ -39,20 +44,19 @@ export const STAGE_ORDERS: Record<string, SimOrder[]> = {
   N10: [{ char: 14, turns: [1, 3], act: 'back' }],
   // 怒破何观察：十几个官兵开场专追杨志（失败条件），前几回合和体力不到六成时往后退
   'N-ADD14': [{ char: 14, turns: [1, 3], act: 'back', hpBelow: 0.6 }],
-  // 长街遇石秀：只有石秀能替杨雄挣脱，先让他直奔杨雄（133 = 主线包职业 shixiu，包里职业只往后加，编号不变）
-  'mainline/changjie': [{ char: 133, turns: [1, 8], act: { to: [13, 9] } }],
-  // 一丈青：扈三娘专找宋江（72 = 主线包职业 sj-fugitive），宋江别冲到前面
-  'mainline/yizhangqing': [{ char: 72, turns: [1, 20], act: 'back' }],
-  // 劫牢：乐和（156）、顾大嫂（134）伪装着先走到死囚牢门前开门，路上别动手
-  // 包职业号按 pack.json 里的先后排；前面插了职业（扈三娘步战 husanniang-bu）以后乐和从 156 变成 157
-  'mainline/jielao': [{ char: 157, turns: [1, 10], act: { to: [7, 3] }, when: jailShut }, { char: 134, turns: [1, 10], act: { to: [7, 4] }, when: jailShut }],
+  // 长街遇石秀：只有石秀能替杨雄挣脱，先让他直奔杨雄
+  'mainline/changjie': [{ char: 'shixiu', turns: [1, 8], act: { to: [13, 9] } }],
+  // 一丈青：扈三娘专找宋江（主线包职业 sj-fugitive），宋江别冲到前面
+  'mainline/yizhangqing': [{ char: 'sj-fugitive', turns: [1, 20], act: 'back' }],
+  // 劫牢：乐和、顾大嫂伪装着先走到死囚牢门前开门，路上别动手
+  'mainline/jielao': [{ char: 'lehe', turns: [1, 10], act: { to: [7, 3] }, when: jailShut }, { char: 'gudasao', turns: [1, 10], act: { to: [7, 4] }, when: jailShut }],
   // 三打祝家庄：内应伪装着先摆到要紧处，等第 6 回合发号（试打 AI 不会用发号的招）
   'mainline/sanda': [
     { char: SANDA.sunli, turns: [1, 5], act: { to: [31, 21] } }, { char: SANDA.sunxin, turns: [1, 5], act: { to: [48, 21] } },
     { char: SANDA.lehe, turns: [1, 5], act: { to: [14, 21] } }, { char: SANDA.gudasao, turns: [1, 5], act: { to: [7, 9] } },
     { char: SANDA.jiezhen, turns: [1, 7], act: { to: [53, 8] } }, { char: SANDA.jiebao, turns: [1, 5], act: { to: [54, 11] } },
-    // 宋江（72）是失败条件：跟着大部队走，站在众好汉身后（负责人 2026-11-25：back 会被两角伏兵逼到庄门底下，hold 守营寨会被伏兵围死）
-    { char: 72, turns: [1, 50], act: 'follow' },
+    // 宋江（sj-fugitive）是失败条件：跟着大部队走，站在众好汉身后（负责人 2026-11-25：back 会被两角伏兵逼到庄门底下，hold 守营寨会被伏兵围死）
+    { char: 'sj-fugitive', turns: [1, 50], act: 'follow' },
   ],
 };
 
@@ -139,12 +143,12 @@ function follow(b: Battle, u: Unit, ev: unknown[]): boolean {
  */
 /** 这一回合关卡有没有给这个角色下指令 */
 export function hasOrder(b: Battle, stageKey: string, char: number, turn: number): boolean {
-  return !!STAGE_ORDERS[stageKey]?.some((o) => o.char === char && (!o.when || o.when(b)) && turn >= o.turns[0] && turn <= o.turns[1]);
+  return !!STAGE_ORDERS[stageKey]?.some((o) => charOf(o) === char && (!o.when || o.when(b)) && turn >= o.turns[0] && turn <= o.turns[1]);
 }
 
 export function applyOrders(b: Battle, u: Unit, stageKey: string, ev: unknown[], walkTo: (x: number, y: number) => void): boolean {
   const order = STAGE_ORDERS[stageKey]?.find(
-    (o) => o.char === u.classId && (!o.when || o.when(b)) && ((b.turn >= o.turns[0] && b.turn <= o.turns[1]) || (o.hpBelow !== undefined && u.hp < u.stats.maxHp * o.hpBelow)),
+    (o) => charOf(o) === u.classId && (!o.when || o.when(b)) && ((b.turn >= o.turns[0] && b.turn <= o.turns[1]) || (o.hpBelow !== undefined && u.hp < u.stats.maxHp * o.hpBelow)),
   );
   if (order) {
     if (order.act === 'hold') {
@@ -156,6 +160,6 @@ export function applyOrders(b: Battle, u: Unit, stageKey: string, ev: unknown[],
     walkTo(order.act.to[0], order.act.to[1]);
     return true;
   }
-  if (process.env.SIM_AUTO_BACK === '0' || b.turn > AUTO_TURNS || !b.foesOf(u).length) return false;
+  if (process.env.SIM_AUTO_BACK === '0' || (process.env.SIM_AI !== 'old' && !b.cart) || b.turn > AUTO_TURNS || !b.foesOf(u).length) return false;
   return autoBack(b, u, ev);
 }

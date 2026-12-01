@@ -36,7 +36,7 @@
 | `node --experimental-transform-types tools/est-exp.ts` | 不跑战斗、按期望值估算每关经验总量和我方等级（0.1 秒；假定敌人全部打倒，对照列「设计」= 自有敌人基础等级平均 + 1） |
 | `node tools/gen-sound.ts <原版 Sound 目录>` | 把原版音效压成 MP3（去重）写到 `gamedata/sound/`（需要 ffmpeg；负责人 2026-11-12 同意入库） |
 | `node --experimental-transform-types tools/measure-assets.ts` | 统计网页版启动和每关要下载的图像 |
-| `node --experimental-transform-types tools/sim-pack.ts [包名] [关卡 \| --all] [局数] [-j 进程数] [-v]` | 扩展包关卡试打：双方都交给 AI，打印胜率、回合数、剧情触发（`SIM_STORY_ITEM=1` 让我方用剧情道具，如破高廉的天书）。种子分给多个进程同时跑（默认 CPU 核数，结果与 `-j 1` 一样）；`--all` 试打包里每一关要打的，每关一行胜率 |
+| `node --experimental-transform-types tools/sim-pack.ts [包名] [关卡 \| --all] [局数] [-j 进程数] [-v]` | 扩展包关卡试打：双方都交给 AI，打印胜率、回合数、剧情触发。我方用聪明的试打 AI（`tools/sim-player-ai.ts`：保护不能死的人、集火补刀、落脚点安全；`SIM_AI=old` 切回旧逻辑对照；`SIM_STORY_ITEM=1` 让我方用剧情道具，如破高廉的天书）。种子分给多个进程同时跑（默认 CPU 核数，结果与 `-j 1` 一样）；`--all` 试打包里每一关要打的，每关一行胜率 |
 | `node --experimental-transform-types tools/check-facing.ts [--side] [--fix]` | 查关卡开场朝向：开场就在场上的人背对最近的对手就列出来（扩展包关卡、改过的原版关卡；原版本来的朝向、潜行哨兵不算），`--fix` 直接改 JSON（负责人 2026-11-21：士兵要看着要抓的人） |
 | `node --experimental-transform-types tools/compact-script.ts [--write] [包/关卡 …]` | 压缩扩展包关卡剧本：同一组人连着的同样指令并成 `"@标签"`，只差回合号的区块并成 `on.turn: [从, 到]` + `repeat`（展开回去核对行为不变；§15.2「剧本简写」） |
 | `node --experimental-transform-types tools/stage-kit/example.ts` | 关卡生成工具 `tools/stage-kit`（找空格、阵型、增援波、亲兵、过场站位、可达检查）的示例；新关卡的生成脚本用它写、放进仓库 `tools/stages/`，说明见 `tools/stage-kit/README.md` |

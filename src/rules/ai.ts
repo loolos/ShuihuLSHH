@@ -137,7 +137,7 @@ export function duelAttack(b: Battle, u: Unit, foe: Unit, pick?: (s: SkillDef) =
 }
 
 /** 朝目标移动：在移动范围内取离目标地形距离最近的格子（stopAt：到这个距离就停，如跟随时停在相邻格） */
-function approach(b: Battle, u: Unit, goals: Cell[], stopAt = 1, budget = u.stats.move): AiPlan {
+export function approach(b: Battle, u: Unit, goals: Cell[], stopAt = 1, budget = u.stats.move): AiPlan {
   if (!goals.length) return {};
   const field = b.fieldFor(u, goals);
   const reach = b.reachOf(u, budget);
@@ -180,7 +180,7 @@ export function marchPlan(b: Battle, u: Unit, goals: Cell[]): AiPlan | null {
   return { ...plan, rest: true };
 }
 
-function healIfLow(b: Battle, u: Unit): AiPlan | null {
+export function healIfLow(b: Battle, u: Unit): AiPlan | null {
   if (u.hp < u.stats.maxHp / 5) {
     const slot = u.slots.findIndex((id) => isHealing(itemOf(b.data, id)) && itemOf(b.data, id)!.healHp !== 0);
     if (slot >= 0) return { healSlot: slot };
@@ -319,7 +319,7 @@ function defaultPlan(b: Battle, u: Unit, standOk?: (c: Cell) => boolean): AiPlan
   return plan;
 }
 
-function allyChargePlan(b: Battle, u: Unit): AiPlan | null {
+export function allyChargePlan(b: Battle, u: Unit): AiPlan | null {
   let best: { skill: SkillDef; cell: Cell; restored: number } | null = null;
   for (const skill of learnedSkills(u, b.data).filter(isAllyChargeSkill)) { // 气力够不够由 skillTargets 按施放点算（对自己不耗气）
     for (const cell of b.skillTargets(u, skill)) {

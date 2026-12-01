@@ -3,7 +3,8 @@
 //      关卡写 --all：试打包里每一关要打的（剧情过场不算），每关只打印一行胜率（-v 也打印每局）。
 //      种子分给几个进程同时跑（默认 = CPU 核数，-j 1 不分），打印的内容和顺序与一个进程跑完全一样（SIM_CHILD 由父进程设置）。
 //      包名写 original 时试打原版关卡（关卡写地图名，如 N10），我方按选关跳关的等级和装备。
-// 我方开局站得太靠前的人先后撤（tools/sim-orders.ts；SIM_AUTO_BACK=0 关掉，TRACE_ORDERS=1 打印）。
+// 我方默认用聪明的试打 AI（tools/sim-player-ai.ts：保护不能死的人、集火补刀、落脚点安全；SIM_AI=old 切回旧逻辑，TRACE_SMART=1 打印）。
+// 关卡指定的开局指令见 tools/sim-orders.ts（TRACE_ORDERS=1 打印）。
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -23,7 +24,8 @@ import { buildPack, compileStage, stageKind, type SpriteSheetJson } from '../src
 import { itemOf } from '../src/rules/data.ts';
 import { DATA, NodeFiles } from './sim-lib.ts';
 import { readPackDir } from '../src/packs/source-node.ts';
-import { applyOrders, FIGHT_FIRST, hasOrder } from './sim-orders.ts';
+import { applyOrders, FIGHT_FIRST, hasOrder, setPackClassIds } from './sim-orders.ts';
+import { actOrder, noteTurn, SMART, smartPlan, vipUids } from './sim-player-ai.ts';
 
 useDiskCustomMaps(); // 自拼地图 packs/maps/*.json（§15.15）
 
@@ -136,6 +138,7 @@ if (isMain && !parallel) {
     make = (seed) => loadStage(files, data, st.mapName, { seed, text: tr, party: partyOf(c), joinLevel: joinLevel(c) });
   } else {
     const rt = loadPackFromDisk(id, data);
+    setPackClassIds(rt.classIds);
     const ps = rt.stages.find((s) => !stageId || s.id === stageId)!;
     stage = ps;
     make = (seed) => compileStage(rt, ps, files, { seed, text: tr, preset: id === 'mainline' });
@@ -179,6 +182,9 @@ if (isMain && !parallel) {
     /** 场上没有别的自己人（我方、友军）能替他清路 */
     const alone = (u: Battle['units'][number]) => !b.active().some((x) => x !== u && (x.side === 'player' || x.side === 'ally') && !b.spectators.has(x.uid));
     /** 剧本里「他死了就设标志 / 过关」、又不判负的敌人（失陷高唐州的殷天锡）：还在场上就是首要目标 */
+    /** 要进区域的是跟着这个人走的友军（护母奔延安的王母跟着王進）：她身边 8 格内没敌人时这人带路，有敌人就先打【新】 */
+    const leads = (u: Battle['units'][number], who: number[]) =>
+      SMART && b.active().some((x) => x.side === 'ally' && x.ai.mode === 5 && who.includes(x.classId) && b.unitByChar(x.ai.target) === u && !b.foesOf(x).some((f) => dist(f, x) <= 8));
     const killBlocks = input.blocks.filter((x) => x.trigger.kind === 'death' && x.ops.some((o) => o.op === 29 || o.op === 103) && !x.ops.some((o) => o.op === 30));
     const killTarget = () => {
       for (const k of killBlocks) {
@@ -243,7 +249,10 @@ if (isMain && !parallel) {
           return open ? takeFerry(b, u, open.z) : null;
         });
       }
-      for (const u of b.active().filter((x) => x.side === 'player')) {
+      // 聪明的我方 AI（tools/sim-player-ai.ts）：认出倒下就判负的人，他们最后动
+      const vip = SMART ? vipUids(b, input) : new Set<number>();
+      if (SMART) noteTurn(b);
+      for (const u of actOrder(b.active().filter((x) => x.side === 'player'), vip)) {
         if (b.status !== 'playing') break;
         if (!b.canAct(u)) continue;
         const zone = assigned.get(u.uid);
@@ -329,32 +338,34 @@ if (isMain && !parallel) {
         // 像真人一样护送：附近 5 格内有敌人就原地防御，等别人清出路来再走
         // 过关区域还没启用（剧本标志没设）而关卡给这人下了指令（一丈青：扈三娘没捉住前宋江别先跑回营寨）：先照指令走
         const gtIdle = !!gt?.flagged && !(b as unknown as { flagsOk(x: unknown): boolean }).flagsOk(goalBlock);
-        if (goal && goal.who.includes(u.classId) && !(gtIdle && (hasOrder(b, stageKey, u.classId, b.turn) || FIGHT_FIRST.has(stageKey)))) {
+        if (goal && (goal.who.includes(u.classId) || leads(u, goal.who)) && !(gtIdle && (hasOrder(b, stageKey, u.classId, b.turn) || FIGHT_FIRST.has(stageKey)))) {
           // 这回合走得进区域就直接进去（还道村宋江钻神帐）【新】
           const inReach = b.moveRange(u).green.find((c) => inGoal(c) && !b.active().some((o) => o !== u && o.x === c.x && o.y === c.y));
-          if (inReach && !inGoal(u)) { ev.push(...b.move(u, inReach.x, inReach.y)); if (b.canAct(u)) ev.push(...b.defend(u)); }
+          if (inReach && !inGoal(u)) { ev.push(...b.move(u, inReach.x, inReach.y)); if (b.canAct(u)) ev.push(...b.defend(u)); continue; }
+          // 像真人一样绕开敌人：这回合走得到的格子里，离区域近、又不贴着敌人（4 格内）的优先【新】
+          // 从区域往外广搜，敌人 5 格内的格子当成走不通（都绕不开时退回普通距离）
+          const W = b.board.width, H = b.board.height, foes = b.foesOf(u);
+          const safeField = new Float64Array(W * H).fill(Infinity);
+          const q: number[] = [];
+          for (let y = goal.y1; y <= Math.min(goal.y2, H - 1); y++) for (let x = goal.x1; x <= Math.min(goal.x2, W - 1); x++) { safeField[y * W + x] = 0; q.push(y * W + x); }
+          for (let i = 0; i < q.length; i++) {
+            const x = q[i] % W, y = (q[i] / W) | 0;
+            for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+              const X = x + dx, Y = y + dy, k = Y * W + X;
+              if (X < 0 || Y < 0 || X >= W || Y >= H || safeField[k] !== Infinity || !b.board.passable(X, Y)) continue;
+              if (foes.some((f) => dist(f, { x: X, y: Y }) <= 5)) continue;
+              safeField[k] = safeField[q[i]] + 1; q.push(k);
+            }
+          }
+          const field = b.board.distanceField([{ x: goal.x, y: goal.y }]);
+          const score = (c: { x: number; y: number }) => (safeField[c.y * W + c.x] !== Infinity ? safeField[c.y * W + c.x] : 1000 + field[c.y * W + c.x]);
+          const c = b.moveRange(u).green.filter((g) => !b.active().some((o) => o !== u && o.x === g.x && o.y === g.y)).reduce((a, g) => (score(g) < score(a) ? g : a), { x: u.x, y: u.y });
+          // 附近 5 格有敌人、又有人替他清路：原地防御等一等；聪明 AI 下绕得开（走得到离敌人 5 格以外、通往区域的格子）就绕着走（旱地忽律朱贵去水亭放号箭）【新】
+          const detour = SMART && safeField[c.y * W + c.x] !== Infinity && (c.x !== u.x || c.y !== u.y);
           // 只剩自己一个（失陷高唐州李逵从后门逃）：没人替他清路，等也没用，就一直往区域赶，落脚处够得着人才顺手打（负责人 2026-12-01：像夺渡口那样赶路）
-          else if (b.foesOf(u).some((f) => dist(f, u) <= 5) && !alone(u)) ev.push(...b.defend(u));
+          if (b.foesOf(u).some((f) => dist(f, u) <= 5) && !alone(u) && !detour) ev.push(...b.defend(u));
           else if (inGoal(u)) ev.push(...b.defend(u));
           else {
-            // 像真人一样绕开敌人：这回合走得到的格子里，离区域近、又不贴着敌人（4 格内）的优先【新】
-            // 从区域往外广搜，敌人 5 格内的格子当成走不通（都绕不开时退回普通距离）
-            const W = b.board.width, H = b.board.height, foes = b.foesOf(u);
-            const safeField = new Float64Array(W * H).fill(Infinity);
-            const q: number[] = [];
-            for (let y = goal.y1; y <= Math.min(goal.y2, H - 1); y++) for (let x = goal.x1; x <= Math.min(goal.x2, W - 1); x++) { safeField[y * W + x] = 0; q.push(y * W + x); }
-            for (let i = 0; i < q.length; i++) {
-              const x = q[i] % W, y = (q[i] / W) | 0;
-              for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-                const X = x + dx, Y = y + dy, k = Y * W + X;
-                if (X < 0 || Y < 0 || X >= W || Y >= H || safeField[k] !== Infinity || !b.board.passable(X, Y)) continue;
-                if (foes.some((f) => dist(f, { x: X, y: Y }) <= 5)) continue;
-                safeField[k] = safeField[q[i]] + 1; q.push(k);
-              }
-            }
-            const field = b.board.distanceField([{ x: goal.x, y: goal.y }]);
-            const score = (c: { x: number; y: number }) => (safeField[c.y * W + c.x] !== Infinity ? safeField[c.y * W + c.x] : 1000 + field[c.y * W + c.x]);
-            const c = b.moveRange(u).green.filter((g) => !b.active().some((o) => o !== u && o.x === g.x && o.y === g.y)).reduce((a, g) => (score(g) < score(a) ? g : a), { x: u.x, y: u.y });
             if (c.x !== u.x || c.y !== u.y) ev.push(...b.move(u, c.x, c.y));
             if (alone(u) && b.canAct(u)) runPlan(u, bestAttack(b, u, undefined, 0) ?? {});
             if (b.canAct(u)) ev.push(...b.defend(u));
@@ -363,9 +374,11 @@ if (isMain && !parallel) {
         }
         // 能劝人收手的人（梁山截路的宋江）走到最近一个还没劝住的人身边；走到某人身边就过关的（赌坊劝架拦李逵），谁都往那人身边走
         const plea = input.blocks
-          .filter((x) => x.trigger.kind === 'near' && !b.hasFired(x.index) && ((x.trigger.by === u.classId && x.ops.some((o) => o.op === 121 || o.op === 103)) || (x.trigger.by === undefined && x.ops.some((o) => o.op === 29 || o.op === 103))))
+          // 聪明 AI：剧本条件还没满足（山径收草寇要等头领伤重才能劝降）就先不去【新】
+          .filter((x) => x.trigger.kind === 'near' && !b.hasFired(x.index) && (!SMART || (b as unknown as { flagsOk(x: unknown): boolean }).flagsOk(x)) && ((x.trigger.by === u.classId && x.ops.some((o) => o.op === 121 || o.op === 103)) || (x.trigger.by === undefined && x.ops.some((o) => o.op === 29 || o.op === 103))))
           .map((x) => x.trigger)
-          .map((t) => (t.kind === 'near' ? b.units.find((f) => f.uid === t.uid && f.alive && f.present && (f.side === 'enemy' || f.side === 'ally')) : undefined))
+          // 指定了谁去的、被揪住的自己人也算（长街遇石秀：石秀走到杨雄身边替他挣脱）【新】
+          .map((t) => (t.kind === 'near' ? b.units.find((f) => f.uid === t.uid && f.alive && f.present && (f.side === 'enemy' || f.side === 'ally' || (SMART && t.by === u.classId && b.isBound(f)))) : undefined))
           .filter((t) => t !== undefined)
           .sort((p, q) => dist(p, u) - dist(q, u))[0];
         if (plea) {
@@ -382,7 +395,7 @@ if (isMain && !parallel) {
         // 开局站得太靠前的人先后撤；关卡指定的开局指令（tools/sim-orders.ts）
         if (applyOrders(b, u, stageKey, ev, (x, y) => walkTo(b, u, x, y, ev))) continue;
         // 我方也按敌方 AI 走：打得到就打（含技能），血少于一半先吃药，否则朝老虎走
-        const heal = u.hp < u.stats.maxHp * 0.45 ? b.usableSlots(u)[0] : undefined;
+        const heal = u.hp < u.stats.maxHp * (vip.has(u.uid) ? 0.6 : 0.45) ? b.usableSlots(u)[0] : undefined;
         if (heal !== undefined) ev.push(...b.useItem(u, heal, u));
         // 气不到三成：包里有只回气的药（包子之类）就吃（负责人 2026-11-27）
         // SIM_STORY_ITEM=1：剧情道具（破高廉的天书）身边 8 步内有 6 个以上敌人就用（默认不用，算悲观的胜率）
@@ -407,7 +420,8 @@ if (isMain && !parallel) {
           if (hit) { runPlan(u, hit); continue; }
         }
         // 夺渡口（白龙庙）：宋江和身边一人照常打；每个我方渡口留离它最近的两人守；其余的人去夺离自己最近、不在我方手里的渡口
-        const plan = (b.ferry && ferryOrders.get(u.uid)?.(u)) || planAi(b, u);
+        const plan = (b.ferry && ferryOrders.get(u.uid)?.(u)) || (SMART ? smartPlan(b, u, vip) : planAi(b, u));
+        if (SMART && plan.healSlot !== undefined && b.usableSlots(u).includes(plan.healSlot)) ev.push(...b.useItem(u, plan.healSlot, u));
         const last = plan.path?.at(-1);
         if (last && plan.path!.length > 1) ev.push(...b.move(u, last.x, last.y));
         if (plan.skill && plan.cell && plan.skill !== attackSkill(u, b.data)) ev.push(...b.useSkill(u, plan.skill, plan.cell));
