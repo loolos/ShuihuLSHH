@@ -10,6 +10,8 @@
 //    - hold：原地防御；
 //    - to：走向某一格然后防御（如退回庄门）；
 //    - follow：跟着大部队走，站在我方好汉（中位数位置）身后 FOLLOW_BEHIND 格附近、敌人够得着最少的格子，然后防御（三打祝家庄的宋江）；
+//    - lead：带路，往某一格走，走完打得到敌人就顺手打一个（体力最少的），打不到才防御（N01 王进带王母去出口）；
+//      带路的人或跟着他的人（AI 5 跟随他的友军）下回合会被敌人够得着时先不带路，照常打（先清掉跟前的敌人）；
 //    hpBelow：在 turns 之外，体力低于这个比例时也照这条指令走（如"体力不到六成退回庄门"）。
 import type { Battle } from '../src/rules/battle.ts';
 import type { Unit } from '../src/rules/unit.ts';
@@ -21,7 +23,7 @@ export interface SimOrder {
   char: number | string;
   /** 哪几回合照指令走，[起, 止]（含两端） */
   turns: [number, number];
-  act: 'back' | 'hold' | 'follow' | { to: [number, number] };
+  act: 'back' | 'hold' | 'follow' | { to: [number, number] } | { lead: [number, number] };
   hpBelow?: number;
   /** 另加的条件：为假时这条指令不算（劫牢：牢门开了就照常打） */
   when?: (b: Battle) => boolean;
@@ -40,6 +42,8 @@ const charOf = (o: SimOrder) => (typeof o.char === 'number' ? o.char : (packClas
 
 /** 键：原版关卡用地图名（如 N10），扩展包用「包名/关卡」（如 mainline/jingyanggang） */
 export const STAGE_ORDERS: Record<string, SimOrder[]> = {
+  // 史家村：王母跟着王进走（AI 5），王母走进南边出口才过关；王进一路往出口带，路上顺手打（负责人 2026-12-02）
+  N01: [{ char: 1, turns: [1, 50], act: { lead: [24, 53] } }],
   // 双夺宝珠寺：七个喽啰头目一开场就专追杨志，他别冲在前面
   N10: [{ char: 14, turns: [1, 3], act: 'back' }],
   // 怒破何观察：十几个官兵开场专追杨志（失败条件），前几回合和体力不到六成时往后退
@@ -137,6 +141,21 @@ function follow(b: Battle, u: Unit, ev: unknown[]): boolean {
   return true;
 }
 
+/** lead：往目标格走（按地形距离），走完打得到就打体力最少的，打不到就防御 */
+function lead(b: Battle, u: Unit, x: number, y: number, ev: unknown[]): boolean {
+  const party = [u, ...b.active().filter((f) => f.side === 'ally' && f.ai.mode === 5)];
+  if (party.some((p) => threatsAt(b, p, p) > 0)) return false;
+  const field = b.board.distanceField([{ x, y }]);
+  const d = (c: { x: number; y: number }) => field[c.y * b.board.width + c.x];
+  const c = b.moveRange(u).green.reduce((a, g) => (d(g) < d(a) ? g : a), { x: u.x, y: u.y });
+  if (c.x !== u.x || c.y !== u.y) ev.push(...b.move(u, c.x, c.y));
+  const t = b.canAct(u) ? b.attackTargets(u).sort((p, q) => p.hp - q.hp)[0] : undefined;
+  if (t) ev.push(...b.attack(u, t));
+  if (b.canAct(u)) ev.push(...b.defend(u));
+  if (process.env.TRACE_ORDERS) console.log(`  第 ${b.turn} 回合 ${u.name} 带路 → (${c.x},${c.y})${t ? ' 打 ' + t.name : ''}`);
+  return true;
+}
+
 /**
  * 给这个人套开局指令；走完了（本回合不用再管他）返回 true。
  * walkTo：调用方的"走到某格然后防御"
@@ -157,6 +176,7 @@ export function applyOrders(b: Battle, u: Unit, stageKey: string, ev: unknown[],
     }
     if (order.act === 'back') return stepBack(b, u, ev);
     if (order.act === 'follow') return follow(b, u, ev);
+    if ('lead' in order.act) return lead(b, u, order.act.lead[0], order.act.lead[1], ev);
     walkTo(order.act.to[0], order.act.to[1]);
     return true;
   }
