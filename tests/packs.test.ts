@@ -947,7 +947,7 @@ describe.skipIf(!has)('孟州续篇：存档、援军与结算', () => {
     const wu = b.units.find(u => u.classId === cid('wusong'))!;
     const shien = b.units.find(u => u.classId === cid('shien'))!;
     expect(shien.side).toBe('ally');
-    expect(shien.ai.mode).toBe(0);
+    expect(shien.ai.mode).toBe(15); // 保镖：跟着武松，武松身边有敌人才出手（负责人 2026-12-02）
     expect(b.canAct(shien)).toBe(false); // 玩家阶段不可操作友军。
     expect(b.canMove(shien)).toBe(false);
     const check = () => (b as unknown as { afterAction: () => void }).afterAction();
@@ -969,10 +969,18 @@ describe.skipIf(!has)('孟州续篇：存档、援军与结算', () => {
       check();
       expect(wu.buffs.length).toBe(before + 2); // 反复靠近只给一次酒劲。
     }
-    // 友军采用会行动、会攻击的 AI；并非恢复成原地不动的 AI8。
+    // 开局没有敌人现身时，施恩也朝武松走，不站着不动。
+    wu.x = 12; wu.y = 22;
+    shien.x = 12; shien.y = 14;
+    const walk = planAi(b, shien).path ?? [];
+    expect(walk.length).toBeGreaterThan(0);
+    const end = walk.at(-1)!;
+    expect(Math.abs(end.x - wu.x) + Math.abs(end.y - wu.y)).toBeLessThan(Math.abs(12 - wu.x) + Math.abs(14 - wu.y));
+    // 武松身边有敌人时施恩会出手；并非恢复成原地不动的 AI8。
     const guard = b.unit(s.units.findIndex(u => u.id === 'guard-1'))!;
     guard.present = true;
-    shien.x = guard.x; shien.y = guard.y + 2;
+    wu.x = guard.x; wu.y = guard.y + 1;
+    shien.x = guard.x; shien.y = guard.y + 3;
     expect(planAi(b, shien).target?.side).toBe('enemy');
   });
 

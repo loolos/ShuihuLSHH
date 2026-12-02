@@ -82,7 +82,8 @@
       "x": 14,
       "y": 23,
       "level": 27,
-      "ai": "default"
+      "ai": "bodyguard",
+      "target": "wusong"
     },
     {
       "id": "wine-1",
