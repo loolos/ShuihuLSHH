@@ -27,6 +27,8 @@ export interface TitleOptions {
   /** 清空存档（主线存档和外传进度），之后回到标题画面 */
   onClear: () => void;
   onJump: (value: string) => void;
+  /** 水浒大富翁（src/game/fuweng.ts） */
+  onFuweng?: () => void;
   /** 从游戏顶栏直接打开选关页时：「返回」/ Esc 回到游戏，不经过标题主菜单 */
   onBack?: () => void;
 }
@@ -134,7 +136,9 @@ export class TitleScreen {
     clear.disabled = !save;
     const lt = loadLevelTarget();
     const levels = this.button('等级调整', () => this.levels(), `己方 ${targetLabel(lt.player)} · 敌方 ${targetLabel(lt.enemy)}`);
-    nav.append(start, load, jump, levels, clear);
+    nav.append(start, load, jump);
+    if (this.o.onFuweng) nav.append(this.button('水浒大富翁', this.o.onFuweng, '小游戏：好汉们掷骰子买州县、收过路银'));
+    nav.append(levels, clear);
     this.frame('menu', nav);
     (save ? load : start).focus();
   }
