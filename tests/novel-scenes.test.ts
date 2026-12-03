@@ -10,7 +10,7 @@ import { loadPackFromDisk } from '../tools/sim-pack.ts';
 import { DATA, NodeFiles } from '../tools/sim-lib.ts';
 import { useDiskCustomMaps } from '../src/packs/custom-maps-node.ts';
 
-const SCENES = ['sheji', 'songjiang-yanshixi', 'zhuangfeng'];
+const SCENES = ['youjie', 'sheji', 'songjiang-yanshixi', 'zhuangfeng'];
 
 describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('补原著情节的过场', () => {
   useDiskCustomMaps();
