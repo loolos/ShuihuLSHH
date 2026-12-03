@@ -1,0 +1,21 @@
+{
+  "id": "panqiaoyun",
+  "name": "潘巧云",
+  "base": {
+    "hp": 40,
+    "mp": 20,
+    "attack": 10,
+    "defense": 5,
+    "hit": 50,
+    "agility": 30,
+    "crit": 0
+  },
+  "move": 4,
+  "skills": [],
+  "sprite": {
+    "fromClass": 30
+  },
+  "face": {
+    "file": "faces/panqiaoyun.png"
+  }
+}
