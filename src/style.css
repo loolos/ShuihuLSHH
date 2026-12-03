@@ -5,6 +5,11 @@
   --muted: #b7a88c;
   --accent: #c8963e;
   --danger: #d0603e;
+  /* 刘海 / 状态栏 / 圆角让出的安全区（加到主屏幕当 App 打开时内容会铺到状态栏底下）。四边都留，横屏时刘海在左右 */
+  --sat: env(safe-area-inset-top, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
   font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
   color: var(--ink);
   background: var(--bg);
@@ -19,7 +24,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); c
 #hud {
   position: fixed; left: 0; right: 0; top: 0;
   display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
-  padding: 6px max(8px, env(safe-area-inset-left));
+  padding: max(6px, var(--sat)) max(8px, var(--sar)) 6px max(8px, var(--sal));
   background: rgba(20, 17, 13, 0.82); border-bottom: 1px solid #4a3b29;
   font-size: 14px; z-index: 2;
 }
@@ -40,7 +45,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); c
 
 /* 左上角的小地图：顶栏下面，可收起；半透明，鼠标移上去变清楚 */
 #minimap {
-  position: fixed; left: max(6px, env(safe-area-inset-left)); top: calc(var(--hud-h, 46px) + 6px); z-index: 2;
+  position: fixed; left: max(6px, var(--sal)); top: calc(var(--hud-h, 46px) + 6px); z-index: 2;
   display: flex; flex-direction: column; align-items: flex-start; gap: 4px; pointer-events: none;
 }
 #minimap[hidden], #minimap [hidden] { display: none !important; }
@@ -73,7 +78,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); c
 #toast button.primary { background: var(--accent); color: #1b1610; border-color: var(--accent); font-weight: bold; }
 
 #setup {
-  position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; z-index: 3;
+  position: fixed; inset: 0; display: grid; place-items: center; padding: max(16px, var(--sat)) max(16px, var(--sar)) max(16px, var(--sab)) max(16px, var(--sal)); z-index: 3;
   background: radial-gradient(circle at 50% 30%, #3a2c1c, var(--bg) 70%);
 }
 #setup[hidden] { display: none; }
@@ -100,7 +105,7 @@ code { color: var(--ink); }
 
 #bottom {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 2; pointer-events: none;
-  display: flex; gap: 8px; align-items: flex-end; padding: 8px max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-bottom));
+  display: flex; gap: 8px; align-items: flex-end; padding: 8px max(8px, var(--sar)) max(8px, var(--sab)) max(8px, var(--sal));
 }
 #bottom[hidden], #bottom [hidden] { display: none !important; }
 #bottom > * { pointer-events: auto; background: rgba(20, 17, 13, 0.88); border: 1px solid #4a3b29; border-radius: 6px; }
@@ -168,8 +173,8 @@ code { color: var(--ink); }
 #unit-panel .item-detail .warn { color: var(--danger); }
 
 #dialog {
-  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 4;
-  width: min(760px, calc(100% - 16px)); min-height: 110px; padding: 12px 18px 26px; cursor: pointer;
+  position: fixed; left: 50%; bottom: calc(16px + var(--sab)); transform: translateX(-50%); z-index: 4;
+  width: min(760px, calc(100% - 16px - 2 * max(var(--sal), var(--sar)))); min-height: 110px; padding: 12px 18px 26px; cursor: pointer;
   background: #000; color: #fff; border: 2px solid var(--accent); border-radius: 8px; user-select: none;
 }
 #dialog[hidden] { display: none; }
@@ -187,7 +192,7 @@ code { color: var(--ink); }
 #dialog-skip { position: absolute; top: -17px; right: 12px; font: inherit; font-size: 13px; color: var(--ink); background: var(--panel); border: 1px solid #5a4832; border-radius: 4px; padding: 4px 10px; cursor: pointer; }
 #dialog-hint { position: absolute; right: 12px; bottom: 6px; font-size: 12px; color: var(--muted); }
 
-#result { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 16px; background: rgba(10, 8, 6, 0.7); }
+#result { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: max(16px, var(--sat)) max(16px, var(--sar)) max(16px, var(--sab)) max(16px, var(--sal)); background: rgba(10, 8, 6, 0.7); }
 #result[hidden] { display: none; }
 #result h2 { margin: 0 0 12px; color: var(--accent); font-size: 28px; letter-spacing: 0.2em; }
 #result p { line-height: 1.8; text-align: left; white-space: pre-line; }
@@ -198,9 +203,9 @@ code { color: var(--ink); }
 #result-actions button small { display: block; margin-top: 4px; font-size: 14px; color: #3a2a14; white-space: pre-line; text-align: center; } /* 选项下的小字在金色按钮上：用深色（负责人 2026-11-26：浅色看不见） */
 
 /* ───────── 选人（训练关、断后） ───────── */
-#unit-pick { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 16px; background: rgba(10, 8, 6, 0.7); }
+#unit-pick { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: max(16px, var(--sat)) max(16px, var(--sar)) max(16px, var(--sab)) max(16px, var(--sal)); background: rgba(10, 8, 6, 0.7); }
 #unit-pick[hidden] { display: none; }
-#unit-pick .panel { width: min(640px, 100%); max-height: calc(100dvh - 32px); display: flex; flex-direction: column; gap: 10px; padding: 18px; }
+#unit-pick .panel { width: min(640px, 100%); max-height: calc(100dvh - 32px - var(--sat) - var(--sab)); display: flex; flex-direction: column; gap: 10px; padding: 18px; }
 #unit-pick h2 { margin: 0; color: var(--accent); font-size: 24px; letter-spacing: 0.15em; }
 #unit-pick-hint { margin: 0; color: var(--muted); font-size: 14px; }
 #unit-pick-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; overflow: auto; min-height: 0; }
@@ -227,8 +232,8 @@ code { color: var(--ink); }
 #unit-pick-row #unit-pick-ok { min-width: 110px; }
 #unit-pick-ok:disabled { opacity: 0.45; cursor: default; }
 @media (max-width: 640px) {
-  #unit-pick { padding: 8px; }
-  #unit-pick .panel { padding: 12px; gap: 8px; max-height: calc(100dvh - 16px); }
+  #unit-pick { padding: max(8px, var(--sat)) max(8px, var(--sar)) max(8px, var(--sab)) max(8px, var(--sal)); }
+  #unit-pick .panel { padding: 12px; gap: 8px; max-height: calc(100dvh - 16px - var(--sat) - var(--sab)); }
   #unit-pick h2 { font-size: 19px; }
   #unit-pick-list { grid-template-columns: 1fr 1fr; gap: 6px; }
   #unit-pick-list button { font-size: 12px; padding: 4px 6px; gap: 6px; }
@@ -239,12 +244,12 @@ code { color: var(--ink); }
 /* ───────── 城镇与整备 ───────── */
 #town {
   position: fixed; inset: 0; z-index: 6; overflow: auto; display: flex; flex-direction: column; gap: 10px;
-  padding: 12px max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-bottom));
+  padding: max(12px, var(--sat)) max(12px, var(--sar)) max(12px, var(--sab)) max(12px, var(--sal));
   background: radial-gradient(circle at 50% 0%, #3a2c1c, var(--bg) 75%);
 }
 #town[hidden] { display: none; }
 /* 在城镇里顶栏照常显示在上面（选关等），城镇界面从顶栏下面开始；战斗专用的按钮不显示 */
-body.in-town #town { top: var(--hud-h, 0px); }
+body.in-town #town { top: var(--hud-h, 0px); padding-top: 10px; } /* 顶栏已经让过状态栏 */
 body.in-town #hud :is(#turn, #team-exp, #objective-btn, #zoom-out, #zoom-in, #rewind, #end-turn) { display: none; }
 /* 说书时对白框和选项面板盖在城镇界面上 */
 body.storytelling #dialog, body.storytelling #result { z-index: 7; }
@@ -295,7 +300,8 @@ body.storytelling #dialog, body.storytelling #result { z-index: 7; }
 #town .who small { color: var(--muted); }
 #town .face { height: 52px; width: auto; }
 @media (max-width: 640px) {
-  #town { padding: 8px 8px max(8px, env(safe-area-inset-bottom)); gap: 8px; }
+  #town { padding: max(8px, var(--sat)) max(8px, var(--sar)) max(8px, var(--sab)) max(8px, var(--sal)); gap: 8px; }
+  body.in-town #town { padding-top: 8px; }
   .town-head h2 { font-size: 18px; }
   .town-body { grid-template-columns: 1fr; }
   #town button { padding: 4px 8px; min-height: 32px; }
@@ -304,12 +310,12 @@ body.storytelling #dialog, body.storytelling #result { z-index: 7; }
 }
 
 @media (max-width: 640px) {
-  #hud { font-size: 13px; gap: 4px; padding: 4px 6px; }
+  #hud { font-size: 13px; gap: 4px; padding: max(4px, var(--sat)) max(6px, var(--sar)) 4px max(6px, var(--sal)); }
   #stage { max-width: 40vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #hud button { padding: 2px 6px; min-height: 30px; }
   #reset { display: none; }
   #toast { font-size: 13px; }
-  #bottom { flex-direction: column; align-items: stretch; gap: 4px; padding: 4px 6px max(4px, env(safe-area-inset-bottom)); }
+  #bottom { flex-direction: column; align-items: stretch; gap: 4px; padding: 4px max(6px, var(--sar)) max(4px, var(--sab)) max(6px, var(--sal)); }
   #log { max-height: 42px; font-size: 12px; padding: 3px 8px; }
   #unit-panel { width: 100%; min-width: 0; padding: 4px 8px; font-size: 12px; line-height: 1.35; }
   #unit-panel .name { font-size: 14px; }
@@ -322,7 +328,7 @@ body.storytelling #dialog, body.storytelling #result { z-index: 7; }
   #cmd-float button small { font-size: 11px; max-width: 160px; }
   .skill-tag { font-size: 9px; line-height: 13px; padding: 0 3px; }
   #cmd button { flex: 1 1 auto; min-width: 56px; min-height: 32px; font-size: 14px; text-align: center; padding: 2px 6px; }
-  #dialog { bottom: 8px; padding: 8px 12px 22px; min-height: 90px; }
+  #dialog { bottom: calc(8px + var(--sab)); padding: 8px 12px 22px; min-height: 90px; }
   #dialog-text, #dialog-who { font-size: 15px; }
   #dialog.has-face { padding-left: 82px; }
   #dialog-face { height: 96px; left: 6px; bottom: 6px; }
@@ -335,7 +341,7 @@ body.storytelling #dialog, body.storytelling #result { z-index: 7; }
 #title {
   position: fixed; inset: 0; z-index: 8; overflow: auto;
   display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 3vh, 28px);
-  padding: max(16px, env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom));
+  padding: max(16px, var(--sat)) max(16px, var(--sar)) max(12px, var(--sab)) max(16px, var(--sal));
   background:
     radial-gradient(ellipse at 50% 18%, rgba(200, 150, 62, 0.22), transparent 55%),
     radial-gradient(circle at 50% 120%, #3a1f14, transparent 60%),
