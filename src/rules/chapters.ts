@@ -57,7 +57,7 @@ export const CHAPTERS: ChapterDef[] = [
   // 负责人 2026-11-21：智取无为军（原著第 41 回）：薛永、侯健、白胜潜入城中摸清两座黄宅，侯健骗开黄文炳家大门，武龙、晁盖杀入放火；
   // 江上擒黄文炳只用对白，穆家庄割黄文炳为过场；黄门山收四人先不做
   // 负责人 2026-12-01：章末过场 juyiting「宋公明上梁山」（原著第 41 回末–42 回开头）：聚义厅让位、新旧头领分左右坐、李逵闹做皇帝、宋江下山取父
-  { name: '智取无为军', stages: ['mainline/wuweijun', 'mainline/jiehuang', 'mainline/juyiting'] },
+  { name: '智取无为军', stages: ['mainline/wuweijun', 'mainline/jiehuang', 'mainline/huangmenshan', 'mainline/juyiting'] },
   // 负责人 2026-11-21：还道村受天书（原著第 42 回）：宋江独自回乡被赵能、赵得追进还道村玄女庙，黑尘怪风吹散土兵，
   // 玄女授三卷天书；李逵、刘唐、石勇、李立和黄门山的欧鹏、陶宗旺（友军）杀进庙来；
   // 回山之后父子团圆、宋江讲天书、公孙胜辞行回蓟州（过场 tuanyuan）
