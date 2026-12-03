@@ -82,6 +82,13 @@ export class TownUI {
     return !this.root.hidden;
   }
 
+  /** 酒店里和好汉们玩水浒大富翁（src/game/fuweng.ts）；main.ts 设 */
+  onFuweng?: () => void;
+  /** 玩完大富翁回到酒店 */
+  backToInn() {
+    if (this.open) this.enter(0);
+  }
+
   setAssets(assets: Assets) { this.assets = assets; this.icons.clear(); }
 
   show(c: CampaignState, o: TownOptions) {
@@ -279,6 +286,9 @@ export class TownUI {
       case 'feast':
         void this.feast();
         return;
+      case 'fuweng':
+        if (!this.telling) this.onFuweng?.();
+        return;
       case 'leave':
         this.hide();
         return this.o.onLeave(this.c);
@@ -322,7 +332,8 @@ export class TownUI {
         : SHOPS[this.shop].actions
             .map((a) => `<button data-do="action" data-v="${['talk', 'buy', 'items', 'forge', 'pawn'].indexOf(a)}" class="${this.action === a ? 'on' : ''}">${this.tr(ACTION_LABEL[a])}</button>`)
             .join('') + (this.shop === 0 && this.taleHere() && this.stage ? `<button data-do="story" class="story">${this.tr('說書')}</button>` : '') +
-          (this.shop === 0 && this.o.feast && this.stage ? `<button data-do="feast" class="story" ${feasted(this.c, this.o.feast.stages) ? 'disabled' : ''}>${feasted(this.c, this.o.feast.stages) ? '已请客' : '请客'}</button>` : '');
+          (this.shop === 0 && this.o.feast && this.stage ? `<button data-do="feast" class="story" ${feasted(this.c, this.o.feast.stages) ? 'disabled' : ''}>${feasted(this.c, this.o.feast.stages) ? '已请客' : '请客'}</button>` : '') +
+          (this.shop === 0 && this.onFuweng ? `<button data-do="fuweng" class="story" title="和好汉们掷骰子玩水浒大富翁（不花队伍的银子）">大富翁</button>` : '');
     this.root.innerHTML = `
       <div class="town-head">
         <h2>${esc(this.tr(this.o.title))}</h2>

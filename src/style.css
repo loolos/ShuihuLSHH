@@ -422,3 +422,125 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 #hud #offline {
   display: none;
 }
+
+/* ---------------- 水浒大富翁（src/game/fuweng.ts） ---------------- */
+#fuweng {
+  position: fixed; inset: 0; z-index: 8; overflow: auto;
+  padding: max(8px, var(--sat)) max(8px, var(--sar)) max(8px, var(--sab)) max(8px, var(--sal));
+  background: radial-gradient(circle at 50% 0%, #3a2c1c, var(--bg) 75%);
+  --cell: min(calc((100vh - 16px) / 8), calc((100vw - 360px) / 8));
+}
+#fuweng[hidden] { display: none; }
+#fuweng button {
+  font: inherit; color: var(--ink); background: var(--panel); border: 1px solid #5a4832; border-radius: 4px;
+  padding: 6px 12px; min-height: 36px; cursor: pointer;
+}
+#fuweng button:hover:not(:disabled) { border-color: var(--accent); }
+#fuweng button.on, #fuweng button.primary { background: var(--accent); color: #1b1610; border-color: var(--accent); }
+#fuweng button.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+#fuweng button:disabled { opacity: 0.45; cursor: default; }
+.fw-face { width: 48px; height: 48px; object-fit: cover; object-position: top; border-radius: 4px; background: #000; flex: none; }
+.fw-nick { color: var(--muted); font-size: 12px; margin-left: 4px; }
+.fw-skill { color: var(--muted); font-size: 12px; line-height: 1.4; }
+
+/* 开局 */
+.fw-setup { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+.fw-setup-head { display: flex; align-items: center; gap: 12px; }
+.fw-setup-head h2 { margin: 0; color: var(--accent); font-size: 26px; letter-spacing: 0.1em; }
+.fw-setup h3 { margin: 6px 0 0; color: var(--accent); font-size: 16px; }
+.fw-hint { margin: 0; color: var(--muted); line-height: 1.6; }
+.fw-heroes { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+#fuweng .fw-hero { display: flex; gap: 8px; align-items: flex-start; text-align: left; padding: 8px; }
+#fuweng .fw-hero.on { background: #4a3a22; color: var(--ink); }
+#fuweng .fw-hero.on .fw-skill, #fuweng .fw-hero.on .fw-nick { color: #e8d6b0; }
+.fw-opt { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.fw-opt > span { width: 3em; color: var(--muted); }
+#fuweng .fw-go { align-self: flex-start; padding: 8px 28px; font-size: 18px; }
+#fuweng .fw-continue { display: flex; flex-direction: column; align-items: flex-start; align-self: flex-start; }
+.fw-continue small { opacity: 0.8; }
+
+/* 棋盘 */
+.fw-game { display: flex; gap: 10px; align-items: flex-start; justify-content: center; }
+.fw-board {
+  display: grid; grid-template-columns: repeat(8, var(--cell)); grid-template-rows: repeat(8, var(--cell));
+  gap: 2px; flex: none; position: relative;
+}
+#fuweng .fw-tile {
+  position: relative; padding: 2px; min-height: 0; border-radius: 3px; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  background: #2f261b; border: 1px solid #4a3b29; font-size: calc(var(--cell) * 0.2); line-height: 1.15;
+}
+#fuweng .fw-tile.owned { background: color-mix(in srgb, var(--own) 32%, #2a2219); border-color: var(--own); }
+#fuweng .fw-tile.sel { outline: 2px solid var(--ink); }
+.fw-town::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 14%; background: var(--grp); }
+.fw-tile .fw-name { margin-top: 12%; text-align: center; word-break: break-all; }
+.fw-corner .fw-name, .fw-card .fw-name { color: var(--accent); font-weight: bold; }
+#fuweng .fw-corner { background: #3a2c1a; }
+#fuweng .fw-camp { background: #24301f; }
+#fuweng .fw-inn { background: #35241c; }
+#fuweng .fw-card, #fuweng .fw-tax { background: #2b2433; }
+.fw-tile .fw-price { color: var(--muted); font-size: 0.85em; }
+.fw-tile .fw-lv { color: #f0c860; font-size: 0.85em; }
+.fw-tokens { position: absolute; left: 1px; right: 1px; bottom: 1px; display: flex; justify-content: center; }
+.fw-token {
+  width: calc(var(--cell) * 0.42); height: calc(var(--cell) * 0.42); border-radius: 50%; object-fit: cover; object-position: top;
+  border: 2px solid; background: #000; margin: 0 calc(var(--cell) * -0.08);
+}
+.fw-token.cur { z-index: 1; box-shadow: 0 0 6px #fff8; }
+
+.fw-center {
+  grid-area: 2 / 2 / 8 / 8; display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: flex-start;
+  padding: 8px; overflow: auto; text-align: center;
+  background: rgba(20, 17, 13, 0.6); border: 1px solid #4a3b29; border-radius: 6px;
+}
+.fw-top { align-self: stretch; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.fw-round { color: var(--muted); font-size: 14px; }
+.fw-title { color: var(--accent); font-size: calc(var(--cell) * 0.5); letter-spacing: 0.15em; font-weight: bold; }
+.fw-turn { font-size: 18px; }
+.fw-dice { font-size: 28px; color: #f0c860; }
+#fuweng .fw-drawn {
+  max-width: 100%; padding: 8px 12px; border: 1px solid var(--accent); border-radius: 6px; background: #2a2219; line-height: 1.5;
+}
+.fw-drawn b { color: var(--accent); }
+.fw-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.fw-wait { color: var(--muted); }
+.fw-info { display: flex; flex-direction: column; gap: 4px; line-height: 1.5; max-width: 100%; }
+.fw-info > b { color: var(--accent); font-size: 18px; }
+.fw-note, .fw-rent { color: var(--muted); font-size: 13px; }
+.fw-rank { text-align: left; margin: 0; }
+
+/* 右侧：各家与记录 */
+.fw-side { width: 340px; flex: none; display: flex; flex-direction: column; gap: 8px; max-height: calc(100vh - 16px); }
+.fw-players { display: flex; flex-direction: column; gap: 6px; }
+.fw-player { display: flex; gap: 8px; padding: 6px; background: rgba(20, 17, 13, 0.85); border: 1px solid #4a3b29; border-left: 4px solid; border-radius: 4px; }
+.fw-player.cur { background: #3a2e1e; }
+.fw-player.out { opacity: 0.45; }
+.fw-cash { color: #f0c860; font-size: 18px; }
+.fw-tags { color: var(--muted); font-size: 12px; }
+.fw-ptext { min-width: 0; }
+.fw-log {
+  flex: 1 1 auto; min-height: 120px; overflow: auto; padding: 6px; font-size: 13px; line-height: 1.5;
+  background: rgba(20, 17, 13, 0.85); border: 1px solid #4a3b29; border-radius: 4px;
+}
+.fw-log > div { border-left: 3px solid transparent; padding-left: 6px; }
+
+/* 竖屏 / 手机：棋盘占满宽度，各家和记录排在下面 */
+@media (max-aspect-ratio: 5/4), (max-width: 760px) {
+  #fuweng { --cell: min(calc((100vw - 16px - 14px) / 8), calc((100vh - 220px) / 8)); }
+  .fw-game { flex-direction: column; align-items: center; }
+  .fw-side { width: min(100%, calc(var(--cell) * 8 + 14px)); max-height: none; }
+  .fw-players { display: grid; grid-template-columns: 1fr 1fr; }
+  .fw-player .fw-skill { display: none; }
+  .fw-player .fw-face { width: 36px; height: 36px; }
+  .fw-log { max-height: 220px; }
+  .fw-title { display: none; }
+  .fw-turn { font-size: 15px; }
+  .fw-dice { font-size: 22px; }
+  .fw-center { gap: 5px; padding: 5px; }
+  #fuweng .fw-center button { padding: 4px 8px; min-height: 32px; font-size: 13px; }
+  .fw-drawn { font-size: 12px; }
+}
+@media (max-aspect-ratio: 5/4), (max-width: 760px) {
+  .fw-info .fw-note { display: none; }
+  .fw-note, .fw-rent { font-size: 12px; }
+}
