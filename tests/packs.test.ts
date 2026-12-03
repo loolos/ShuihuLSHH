@@ -81,32 +81,30 @@ describe.skipIf(!has)('花荣与白胜监守自盗远程衰减', () => {
 });
 
 describe('宋江杀惜剧本', () => {
-  it('送别后阎婆惜才入场看信，宋江回来后才起争执', () => {
+  it('送走刘唐 → 阎婆拖回乌龙院 → 唐牛儿挨打 → 坐楼一夜忘了招文袋 → 婆惜看信 → 宋江回来争执 → 县前扭住、唐牛儿解围（原著第 20–21 回）', () => {
     const stage = JSON.parse(fs.readFileSync('packs/mainline/stages/songjiang-yanshixi.json', 'utf8'));
     const actions = stage.script[0].do as string[][];
-    const index = (action: string, value: string) => actions.findIndex((a) => a[0] === action && a[1] === value);
-    const liuLeaves = index('leave', 'liutang');
-    const songLeaves = index('leave', 'songjiang');
-    const enters = (id: string, from = 0) => actions.findIndex((a, i) => i >= from && (a[0] === 'appear' || a[0] === 'move') && a[1] === id);
-    const liuEnters = enters('liutang');
-    const yanAppears = enters('yanpoxishi');
-    const readsLetter = actions.findIndex((a) => a[0] === 'narrate' && a[1].includes('藏起'));
-    const songReturns = enters('songjiang', songLeaves);
-    const dispute = actions.findIndex((a, i) => i > songReturns && a[0] === 'say' && a[1] === 'songjiang');
-    expect(stage.units.find((u: { id: string }) => u.id === 'yanpoxishi').hidden).toBe(true);
-    expect(stage.units.find((u: { id: string }) => u.id === 'liutang').hidden).toBe(true);
-    // 刘唐、宋江进出门都走路：入场第一个动作是 move，每次退场前最后一个动作也是 move
-    const lastMoveBefore = (id: string, i: number) => actions.slice(0, i).filter((x) => x[1] === id && x[0] !== 'say').at(-1)?.[0];
+    const at = (pred: (a: string[]) => boolean, from = 0) => actions.findIndex((a, i) => i >= from && pred(a));
+    const text = (s: string, from = 0) => at((a) => a.some((x) => typeof x === 'string' && x.includes(s)), from);
+    for (const id of ['yanpoxishi', 'liutang', 'yanpo', 'tangniuer']) expect(stage.units.find((u: { id: string }) => u.id === id).hidden, id).toBe(true);
+    // 刘唐进出都走路
+    const liuEnters = at((a) => (a[0] === 'appear' || a[0] === 'move') && a[1] === 'liutang');
+    const liuLeaves = at((a) => a[0] === 'leave' && a[1] === 'liutang');
     expect(actions[liuEnters][0]).toBe('move');
-    expect(lastMoveBefore('liutang', liuLeaves)).toBe('move');
-    actions.forEach((x, i) => { if (x[0] === 'leave' && x[1] === 'songjiang') expect(lastMoveBefore('songjiang', i)).toBe('move'); });
-    expect(actions[songReturns][0]).toBe('move');
-    expect(liuLeaves).toBeGreaterThan(-1);
-    expect(songLeaves).toBeGreaterThan(liuLeaves);
-    expect(yanAppears).toBeGreaterThan(songLeaves);
-    expect(readsLetter).toBeGreaterThan(yanAppears);
-    expect(songReturns).toBeGreaterThan(readsLetter);
-    expect(dispute).toBeGreaterThan(songReturns);
+    expect(actions.slice(0, liuLeaves).filter((x) => x[1] === 'liutang' && x[0] !== 'say').at(-1)?.[0]).toBe('move');
+    const dragged = text('只得随她到县西巷乌龙院', liuLeaves);
+    const yanAppears = at((a) => a[0] === 'appear' && a[1] === 'yanpoxishi');
+    const slapped = text('打得唐牛儿眼前金星乱迸');
+    const forgets = text('忘在床头栏干上');
+    const reads = text('藏起');
+    const returns = at((a) => a[0] === 'move' && a[1] === 'songjiang', reads);
+    const dispute = at((a) => a[0] === 'say' && a[1] === 'songjiang', returns);
+    const grabbed = text('有杀人贼在这里');
+    const freed = text('宋江得脱');
+    const bound = at((a) => a[0] === 'bind' && a[1] === 'tangniuer');
+    const order = [liuLeaves, dragged, yanAppears, slapped, forgets, reads, returns, dispute, grabbed, freed, bound];
+    expect(order.every((x) => x > -1), String(order)).toBe(true);
+    expect([...order].sort((x, y) => x - y)).toEqual(order);
     expect(actions.slice(0, yanAppears).some((a) => a[0] === 'say' && a[1] === 'yanpoxishi')).toBe(false);
   });
 });
@@ -481,7 +479,7 @@ describe.skipIf(!has)('主线插关：火烧瓦罐寺、说三阮撞筹（§15.8
   });
   it('武松四段（§15.12）：接在义释宋公明后面；单位和 move 的目标格都可通行；过场里每个 move 都走得到；过场演完就过关', () => {
     const after = insertPlaces().filter((p) => p.after === 'N14').map((p) => p.ref.slice('mainline/'.length));
-    expect(after).toEqual(['songjiang-yanshixi', 'songjiazhuang', 'chaijin-liubin', 'jingyanggang', 'tiaolian', 'shizilou', 'shizipo','anpingzhai','kuaihuolin','zhangfu','feiyunpu','yuanyanglou','xingzhe','wugongling','kongliang','kongjiazhuang','qingfengshan','xingjiutang','yuanxiao','qianghuarong','zhizhan','jieqiuche','yekun','yeshuo','gongpo','duiyingshan','liufeng','shiyong','bensang','toushou','liangshan-jielu','liangshan-songbie','jieyangling','jieyangzhen','mujiazhuang','chuanhuoer','jiangzhou-laocheng','dufang','pipating','xunyanglou','zhuguidian','liangshan-dingji','zhuanshang','jiaxin','fachang','bailongmiao','wuweijun','jiehuang','juyiting','banqu','huandaocun','tuanyuan','yiling','caozhuang','zhufu','yinmachuan','changjie','jieyi','shapeiruhai','cuipingshan','zhujiadian','lijiazhuang','yibing','tanzhuang','panduolu','yizhangqing','hucheng','shehu','laihu','qingsunli','jielao','ruzhuang','sanda','zhongli','liying-shangshan','leiheng-zhutong','yintianxi','baoxin','shenbing', 'jiama', 'erxianshan', 'pijian', 'jizhoufu', 'chuanfa', 'polian', 'jiuchai', 'gaotaiwei', 'guashuai', 'honglei', 'xianji', 'daojia', 'shijia', 'zhuigan', 'zhuanxuning', 'polianma', 'hantao-guixiang']);
+    expect(after).toEqual(['songjiang-yanshixi', 'songjiazhuang', 'chaijin-liubin', 'jingyanggang', 'tiaolian', 'sheji', 'shizilou', 'shizipo','anpingzhai','kuaihuolin','zhangfu','feiyunpu','yuanyanglou','xingzhe','wugongling','kongliang','kongjiazhuang','qingfengshan','xingjiutang','yuanxiao','qianghuarong','zhizhan','jieqiuche','yekun','yeshuo','gongpo','duiyingshan','liufeng','shiyong','bensang','toushou','liangshan-jielu','liangshan-songbie','jieyangling','jieyangzhen','mujiazhuang','chuanhuoer','jiangzhou-laocheng','dufang','pipating','xunyanglou','zhuguidian','liangshan-dingji','zhuanshang','jiaxin','fachang','bailongmiao','wuweijun','jiehuang','juyiting','banqu','huandaocun','tuanyuan','yiling','caozhuang','zhufu','yinmachuan','changjie','jieyi','shapeiruhai','cuipingshan','zhujiadian','lijiazhuang','yibing','tanzhuang','panduolu','yizhangqing','hucheng','shehu','laihu','qingsunli','jielao','ruzhuang','sanda','zhongli','liying-shangshan','leiheng-zhutong','yintianxi','baoxin','shenbing', 'jiama', 'erxianshan', 'pijian', 'jizhoufu', 'chuanfa', 'polian', 'jiuchai', 'gaotaiwei', 'guashuai', 'honglei', 'xianji', 'daojia', 'shijia', 'zhuigan', 'zhuanxuning', 'polianma', 'hantao-guixiang']);
     for (const id of ['chaijin-liubin', 'jingyanggang', 'tiaolian', 'shizilou']) {
       const stage = stageOf(id);
       const b = new Battle(compileStage(rt, stage, files, { seed: 1, text: tr }));
@@ -679,24 +677,19 @@ describe.skipIf(!has)('主线插关：火烧瓦罐寺、说三阮撞筹（§15.8
     const ev = b.begin();
     expect(b.status).toBe('won');
     const lines = ev.filter((e) => e.type === 'say' || e.type === 'narrate').map((e) => e.text).join('\n');
-    expect(lines).toMatch(/收下/);
-    expect(lines).toMatch(/阎婆惜/);
-    expect(lines).toMatch(/逃走/);
+    for (const re of [/收下/, /阎婆惜/, /唐牛儿/, /招文袋/, /宋家庄/]) expect(lines).toMatch(re);
     const song = b.units.find((u) => u.name === '宋江')!;
     const liu = b.units.find((u) => u.name === '刘唐')!;
     const yan = b.units.find((u) => u.name === '阎婆惜')!;
-    const eventIndex = (type: 'leave' | 'appear', uid: number) => ev.findIndex((e) => e.type === type && e.uid === uid);
-    const liuLeaves = eventIndex('leave', liu.uid);
-    const songLeaves = eventIndex('leave', song.uid);
-    const yanAppears = eventIndex('appear', yan.uid);
-    const songReturns = eventIndex('appear', song.uid);
+    const liuLeaves = ev.findIndex((e) => e.type === 'leave' && e.uid === liu.uid);
+    const yanAppears = ev.findIndex((e) => e.type === 'appear' && e.uid === yan.uid);
     const readsLetter = ev.findIndex((e) => (e.type === 'say' || e.type === 'narrate') && e.text.includes('藏起'));
+    const songLeaves = ev.findIndex((e) => e.type === 'leave' && e.uid === song.uid);
     expect(liuLeaves).toBeGreaterThan(-1);
-    expect(songLeaves).toBeGreaterThan(liuLeaves);
-    expect(yanAppears).toBeGreaterThan(songLeaves);
+    expect(yanAppears).toBeGreaterThan(liuLeaves);
     expect(readsLetter).toBeGreaterThan(yanAppears);
-    expect(songReturns).toBeGreaterThan(readsLetter);
-    expect(ev.some((e, i) => i > songReturns && e.type === 'say' && e.uid === yan.uid)).toBe(true);
+    expect(songLeaves).toBeGreaterThan(readsLetter);
+    expect(ev.some((e, i) => i > readsLetter && e.type === 'say' && e.uid === yan.uid)).toBe(true);
   });
 
   it('瓦罐寺：我方按职业号套用主线进度；过关奖励用关卡里写的银子', () => {
