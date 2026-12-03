@@ -13,6 +13,7 @@ const areaSize = (s: SkillDef) => areaCells(openBoard, { x: 0, y: 0 }, s, s.rang
 
 /** 职业名 → 按级衰减的技能（去掉 LVn 的名字）；整招最高一级不到 20 格的不列（负责人 2026-11-28：阮小二、陳達、朱武、鸳鸯脚、插翅飞涧）。萬夫莫敵（按行）、母大虫旋刀（按层）另有衰减，不在这里 */
 export const TIER_FALLOFF_SKILLS: Record<string, string[]> = {
+  王進: ['氣蓋山河'],
   公孫勝: ['五雷咒'],
   史進: ['狂龍出海'],
   吳用: ['星羅棋布'],

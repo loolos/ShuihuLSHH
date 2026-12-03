@@ -59,9 +59,10 @@ export function lateHeroSkills(cls: number, existing: SkillDef[]): SkillDef[] {
  // 不同折向使用稳定的技能对象，技能菜单和useSkill的身份校验保持一致。
  for(const s of [...out]) if(s.name==='跳涧飞枪'||s.name==='游蛇追命')
   out.push({...s,name:s.name+'·左折',skillId:s.skillId+80,areaPattern:s.areaPattern!.map(([x,y])=>[-x,y] as const)});
- if([4,13,15].includes(cls)&&!existing.some(s=>s.type===8&&!s.chargeTarget)){
-  const names:Record<number,string>={4:'藏锋养气',13:'伏虎调息',15:'盘蛇吐纳'};
-  out.push({...own,skillId:1230+cls,soundId:own.skillId,name:names[cls],type:8,hidden:false,learnLevel:cls===4?26:8,mpCost:0,power:2,
+ // 王進原版没有回气技（负责人 2026-12-03 要补）：6 级学会，主线教场之后就能用
+ if([1,4,13,15].includes(cls)&&!existing.some(s=>s.type===8&&!s.chargeTarget)){
+  const names:Record<number,string>={1:'横枪调息',4:'藏锋养气',13:'伏虎调息',15:'盘蛇吐纳'};
+  out.push({...own,skillId:1230+cls,soundId:own.skillId,name:names[cls],type:8,hidden:false,learnLevel:cls===4?26:cls===1?6:8,mpCost:0,power:2,
    rangeMin:0,rangeMax:0,area:0,hits:[],effect:0,effect2:0,effect3:0,poison:0,stun:0,hitMod:0,critMod:0,raw:''});
  }
  return out;
@@ -105,8 +106,47 @@ export function heroSkillTiers(cls: number, own: SkillDef[]): SkillDef[] {
  });
 }
 
+/**
+ * 王進三招分级（负责人 2026-12-03，game-design §6.5.2）：一柱擎天每级多一段，石破天驚每级一线长 2 格，
+ * 氣蓋山河扇形每级往后多一行（LV3 起满 20 格，按级衰减见 TIER_FALLOFF_SKILLS）。
+ * 主线王進只到约 10 级（教场到史家村），后面的档给好汉聚义（30 级）和以后再出场时用。
+ */
+const WANGJIN_TIERS: Record<number, { id: number; level: number; power: number; mp: number; hit: number; area?: number; frames?: number[] }[]> = {
+ // 一柱擎天（类型 6，射程 1–2 单体，出手动作第 2 组 27 帧，原版第 15 帧一段）
+ 15: [
+  { id: 15, level: 1, power: 20, mp: 30, hit: 10, frames: [15] },
+  { id: 1340, level: 8, power: 35, mp: 35, hit: 15, frames: [11, 15] },
+  { id: 1341, level: 16, power: 50, mp: 40, hit: 20, frames: [9, 13, 17] },
+  { id: 1342, level: 24, power: 65, mp: 50, hit: 25, frames: [8, 11, 15, 19] },
+  { id: 1343, level: 32, power: 80, mp: 60, hit: 30, frames: [7, 10, 13, 16, 20] },
+ ],
+ // 石破天驚（类型 0，落点往前一线）：6 / 8 / 10 / 12 格
+ 16: [
+  { id: 16, level: 4, power: 20, mp: 50, hit: 5, area: 6 },
+  { id: 1344, level: 12, power: 35, mp: 70, hit: 10, area: 8 },
+  { id: 1345, level: 20, power: 50, mp: 95, hit: 15, area: 10 },
+  { id: 1346, level: 30, power: 65, mp: 125, hit: 20, area: 12 },
+ ],
+ // 氣蓋山河（类型 1 扇形）：5 / 6 / 7 / 8 行 = 13 / 18 / 25 / 32 格
+ 17: [
+  { id: 17, level: 5, power: 20, mp: 80, hit: 5, area: 5 },
+  { id: 1347, level: 10, power: 30, mp: 100, hit: 10, area: 6 },
+  { id: 1348, level: 18, power: 40, mp: 130, hit: 15, area: 7 },
+  { id: 1349, level: 28, power: 50, mp: 165, hit: 20, area: 8 },
+ ],
+};
+
 function heroSkillTiersBase(cls: number, own: SkillDef[]): SkillDef[] {
  return own.flatMap(s => {
+  if(cls===1&&WANGJIN_TIERS[s.skillId]){
+   const tiers=WANGJIN_TIERS[s.skillId];
+   return tiers.map((t,i)=>{
+    const w=t.frames?Math.floor(100/t.frames.length):0;
+    return {...s,skillId:t.id,soundId:s.soundId??s.skillId,name:`${s.name}LV${i+1}`,learnLevel:t.level,
+     power:t.power,mpCost:t.mp,hitMod:t.hit,area:t.area??s.area,
+     hits:t.frames?t.frames.map((frame,k)=>({frame,percent:k===t.frames!.length-1?100-w*k:w,dir:0})):s.hits.map(h=>({...h}))};
+   });
+  }
   if(cls===0&&[10,11,12].includes(s.skillId)){
    const tier=s.skillId-10;
    // 负责人 2026-11-28：扇形越往后伤害越低，每行 −3.75%（第 9 行 = LV5 最后一行 70%），各级同一行同一系数
