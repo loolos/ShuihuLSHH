@@ -1,0 +1,467 @@
+// 水浒大富翁的棋盘【新：负责人 2026-12-03】：用原版地图图块画成一张等距小地图，州县、酒店、山寨摆原版地图上截下来缩小的建筑，
+// 棋子是好汉的人物小人（走路动画）。纯 Canvas 2D，不经过 Phaser。设计见 docs/design/15.42.md。
+import { mapFromJson, cropMap, type MapJson } from '../formats/map.ts';
+import type { Frame } from '../formats/image.ts';
+import { recolorLut, type RecolorGroup } from '../packs/recolor.ts';
+import { BOARD, GROUP_COLORS, LEVEL_NAMES, type GameState, type HeroId } from '../rules/fuweng.ts';
+import { frameToCanvas, manClassOf, type Assets } from './assets.ts';
+import { cellToWorld, worldToCell, HALF_H, HALF_W } from './iso.ts';
+import { packFaceUrl } from './packs.ts';
+import { idleAction } from './sprites.ts';
+import { STAMPS, type StampId } from './fuweng-stamps.ts';
+import shiqianClass from '../../packs/mainline/classes/shiqian.json';
+
+/** 棋盘边长（格）：角 3 格，每边 6 块地各 2 格宽，3 格深（外面一格是路，里面 2 × 2 是地块） */
+const N = 18;
+const ROAD = 29, GRASS = 81, WATER = 314, STONE = 278;
+/** 世界坐标范围（地图像素）：左右各 N 格半宽，上面给最上一排的楼留出高度 */
+const WX0 = -N * HALF_W - 10, WX1 = N * HALF_W + 10, WY0 = -190, WY1 = (2 * N - 1) * HALF_H + 20;
+export const WORLD_W = WX1 - WX0, WORLD_H = WY1 - WY0;
+
+/** 好汉的人物小人：原版职业的动画，或扩展包的 3D 渲染图条 */
+type Look = { kind: 'man'; cls: number; recolor?: RecolorGroup[] } | { kind: 'sheet'; sheet: string };
+const LOOKS: Record<HeroId, Look> = {
+  songjiang: { kind: 'man', cls: 6 },
+  wuyong: { kind: 'man', cls: 10 },
+  linchong: { kind: 'man', cls: 11 },
+  luzhishen: { kind: 'man', cls: 16 },
+  chaijin: { kind: 'man', cls: 26 },
+  // 时迁借白胜（4 号）的动画换色，同扩展包 mainline 的时迁
+  shiqian: { kind: 'man', cls: 4, recolor: (shiqianClass as unknown as { sprite: { recolor: RecolorGroup[] } }).sprite.recolor },
+  wusong: { kind: 'sheet', sheet: 'wusong' },
+  daizong: { kind: 'sheet', sheet: 'daizong' },
+};
+/** 扩展包图条：每帧 160 × 160，脚底锚点 (80, 120)，正面 / 背面两条，另两个朝向水平镜像 */
+const SHEET = { w: 160, h: 160, ax: 80, ay: 120, frames: 8, walkMs: 167, idleMs: 150 };
+const WALK_MS = 120;
+/** 棋子比地图原比例放大一些（建筑缩小了，人要看得清） */
+const TOKEN_K = 1.3;
+
+/** 一块地在 8 段里的格子起点和长度：两头的角 3 格，当中 2 格 */
+const span = (s: number): [number, number] => (s === 0 ? [0, 3] : s === 7 ? [15, 3] : [3 + 2 * (s - 1), 2]);
+
+/** 第 i 块地在 8 × 8 外圈上的行列（梁山泊在右下角，沿底边往左走） */
+export function tileCell(i: number): [row: number, col: number] {
+  if (i < 7) return [7, 7 - i];
+  if (i < 14) return [7 - (i - 7), 0];
+  if (i < 21) return [0, i - 14];
+  return [i - 21, 7];
+}
+
+interface Spot {
+  /** 地块占的格子范围 */
+  x0: number;
+  y0: number;
+  w: number;
+  h: number;
+  /** 棋子站的格子（路上） */
+  stand: { x: number; y: number };
+  /** 建筑摆的 2 × 2 地块左上格 */
+  lot: { x: number; y: number };
+}
+
+function spotOf(i: number): Spot {
+  const [r, c] = tileCell(i);
+  const [x0, w] = span(c), [y0, h] = span(r);
+  // 路在外圈：x 或 y 贴着棋盘边
+  const outX = c === 0 ? 0 : c === 7 ? N - 1 : null;
+  const outY = r === 0 ? 0 : r === 7 ? N - 1 : null;
+  const stand = { x: outX ?? x0 + (w - 1) / 2, y: outY ?? y0 + (h - 1) / 2 };
+  const lot = { x: c === 0 ? 1 : c === 7 ? 15 : x0, y: r === 0 ? 1 : r === 7 ? 15 : y0 };
+  return { x0, y0, w, h, stand, lot };
+}
+export const SPOTS: Spot[] = BOARD.map((_, i) => spotOf(i));
+
+/** 格子 → 哪一块地（不在棋盘外圈上的是 -1） */
+const CELL_TILE = (() => {
+  const g = new Int8Array(N * N).fill(-1);
+  SPOTS.forEach((s, i) => {
+    for (let y = s.y0; y < s.y0 + s.h; y++) for (let x = s.x0; x < s.x0 + s.w; x++) g[y * N + x] = i;
+  });
+  return g;
+})();
+
+/** 这块地上摆什么建筑 */
+function stampFor(i: number, s: GameState): StampId | null {
+  const t = BOARD[i];
+  switch (t.kind) {
+    case 'start':
+      return 'liangshan';
+    case 'jail':
+      return 'jail';
+    case 'pot':
+      return 'huangnigang';
+    case 'gojail':
+      return 'court';
+    case 'tax':
+      return 'tax';
+    case 'card':
+      return t.deck === 'jinnang' ? 'jinnang' : 'chuanwen';
+    case 'camp':
+      return 'camp';
+    case 'inn':
+      return t.name === '浔阳楼' ? 'inn-xunyang' : 'inn-shizipo';
+    case 'town': {
+      if (s.owner[i] === null) return null;
+      return (['fence', 'teahouse', 'tavern', 'manor'] as const)[s.level[i]];
+    }
+  }
+}
+
+interface Pic {
+  c: HTMLCanvasElement;
+  ax: number;
+  ay: number;
+}
+
+export interface TokenView {
+  hero: HeroId;
+  color: string;
+  /** 位置（格子坐标，走路时是两块地之间的插值） */
+  x: number;
+  y: number;
+  facing: number;
+  walking: boolean;
+  current: boolean;
+  out: boolean;
+  /** 通缉星级（头顶画红星） */
+  stars: number;
+}
+
+export class FuwengBoard {
+  readonly canvas = document.createElement('canvas');
+  private bg: HTMLCanvasElement | null = null;
+  private layer: HTMLCanvasElement | null = null;
+  private layerKey = '';
+  private stamps = new Map<StampId, Pic>();
+  private frames = new Map<string, Pic>();
+  private images = new Map<string, HTMLImageElement>();
+  private ready = false;
+  selected: number | null = null;
+
+  constructor(private assets: Assets) {
+    this.canvas.className = 'fw-canvas';
+  }
+
+  /** 下载这张棋盘要用的图块、建筑、人物（只第一次） */
+  async load(progress?: (msg: string, r?: number) => void) {
+    if (this.ready) return;
+    const a = this.assets;
+    const parts = Object.values(STAMPS).flat();
+    const maps = new Map(parts.map((p) => [p.map, mapFromJson(a.files.json(`maps/${p.map}.json`) as MapJson)]));
+    const upper = new Set<number>();
+    for (const p of parts) for (const cell of cropMap(maps.get(p.map)!, ...p.rect).cells) for (const l of cell.slice(1)) upper.add(l.tile);
+    const paths = [...[ROAD, GRASS, WATER, STONE].map((t) => a.ground.sheetOf(t)), ...[...upper].map((t) => a.upper.sheetOf(t))];
+    for (const look of Object.values(LOOKS)) {
+      if (look.kind !== 'man') continue;
+      const c = a.man.classes[manClassOf(a, look.cls)];
+      for (const act of [0, idleAction(a, look.cls)]) for (let d = 0; d < 4; d++) if (c.first + act * 4 + d <= c.last) paths.push(a.man.sheetOf(c.first + act * 4 + d));
+    }
+    await a.files.ensure(paths, progress, '下载棋盘素材');
+    await Promise.all(
+      Object.values(LOOKS).flatMap((look) =>
+        look.kind === 'sheet'
+          ? ['walk', 'idle'].flatMap((act) =>
+              ['front', 'back'].map(async (side) => {
+                const file = `sprites/${look.sheet}/${act}-${side}.png`;
+                const url = packFaceUrl('mainline', file);
+                if (!url) return;
+                const img = new Image();
+                img.src = url;
+                await img.decode().catch(() => {});
+                this.images.set(file, img);
+              }),
+            )
+          : [],
+      ),
+    );
+    for (const [id, ps] of Object.entries(STAMPS) as [StampId, typeof parts][]) this.stamps.set(id, this.renderStamp(ps, maps));
+    this.bg = this.renderGround();
+    this.ready = true;
+  }
+
+  private tileFrame(kind: 'ground' | 'upper', t: number): Pic {
+    const k = `${kind}:${t}`;
+    let p = this.frames.get(k);
+    if (!p) {
+      const fr: Frame = (kind === 'ground' ? this.assets.ground : this.assets.upper).frame(t);
+      p = { c: frameToCanvas(fr, this.assets.palette), ax: fr.anchorX, ay: fr.anchorY };
+      this.frames.set(k, p);
+    }
+    return p;
+  }
+
+  /** 截一块原版地图的地上物，画成一张图；锚点 = 截取范围最下面那个格子的中心 */
+  private renderStamp(parts: { map: string; rect: [number, number, number, number] }[], maps: Map<string, ReturnType<typeof mapFromJson>>): Pic {
+    const draws: { p: Pic; x: number; y: number }[] = [];
+    // 几块截图左右排开：第 k 块往右挪
+    let shift = 0;
+    for (const part of parts) {
+      const m = cropMap(maps.get(part.map)!, ...part.rect);
+      const [, , w, h] = part.rect;
+      for (let d = 0; d < w + h - 1; d++)
+        for (let x = 0; x < w; x++) {
+          const y = d - x;
+          if (y < 0 || y >= h) continue;
+          // 截取范围的底角对齐原点
+          const o = cellToWorld(x - (w - 1), y - (h - 1));
+          for (const l of m.cells[y * w + x].slice(1)) draws.push({ p: this.tileFrame('upper', l.tile), x: o.x + shift, y: o.y - l.flags });
+        }
+      shift += (w + h) * HALF_W * 0.45;
+    }
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const d of draws) {
+      x0 = Math.min(x0, d.x - d.p.ax);
+      y0 = Math.min(y0, d.y - d.p.ay);
+      x1 = Math.max(x1, d.x - d.p.ax + d.p.c.width);
+      y1 = Math.max(y1, d.y - d.p.ay + d.p.c.height);
+    }
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.ceil(x1 - x0));
+    c.height = Math.max(1, Math.ceil(y1 - y0));
+    const ctx = c.getContext('2d')!;
+    for (const d of draws) ctx.drawImage(d.p.c, Math.round(d.x - d.p.ax - x0), Math.round(d.y - d.p.ay - y0));
+    // 锚点：底边中点往上一点（建筑底座落在地块中心偏下）
+    return { c, ax: c.width / 2, ay: c.height - 14 };
+  }
+
+  private world(x: number, y: number) {
+    const p = cellToWorld(x, y);
+    return { x: p.x - WX0, y: p.y - WY0 };
+  }
+
+  /** 地面：外圈黄土路、地块草地、当中一片湖（梁山泊） */
+  private renderGround(): HTMLCanvasElement {
+    const c = document.createElement('canvas');
+    c.width = WORLD_W;
+    c.height = WORLD_H;
+    const ctx = c.getContext('2d')!;
+    const lake = (x: number, y: number) => x >= 6 && x <= 11 && y >= 6 && y <= 11 && !(x >= 8 && x <= 9 && y >= 8 && y <= 9);
+    for (let y = 0; y < N; y++)
+      for (let x = 0; x < N; x++) {
+        const road = x === 0 || y === 0 || x === N - 1 || y === N - 1;
+        const t = road ? ROAD : lake(x, y) ? WATER : GRASS;
+        const p = this.tileFrame('ground', t), w = this.world(x, y);
+        ctx.drawImage(p.c, w.x - p.ax, w.y - p.ay);
+      }
+    return c;
+  }
+
+  /** 地块的菱形路径（格子范围） */
+  private diamond(ctx: CanvasRenderingContext2D, x0: number, y0: number, w: number, h: number, inset = 0) {
+    const a = this.world(x0 - 0.5 + inset, y0 - 0.5 + inset), b = this.world(x0 + w - 0.5 - inset, y0 - 0.5 + inset);
+    const c = this.world(x0 + w - 0.5 - inset, y0 + h - 0.5 - inset), d = this.world(x0 - 0.5 + inset, y0 + h - 0.5 - inset);
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    ctx.lineTo(c.x, c.y);
+    ctx.lineTo(d.x, d.y);
+    ctx.closePath();
+  }
+
+  /** 建筑、地主颜色、地名：地产或建筑变了才重画 */
+  private renderLayer(s: GameState, colors: string[]): HTMLCanvasElement {
+    const key = `${s.owner.join(',')}|${s.level.join(',')}|${s.pot}|${this.selected}`;
+    if (this.layer && key === this.layerKey) return this.layer;
+    const c = this.layer ?? document.createElement('canvas');
+    c.width = WORLD_W;
+    c.height = WORLD_H;
+    const ctx = c.getContext('2d')!;
+    ctx.clearRect(0, 0, c.width, c.height);
+    // 地块底色：同组颜色描边，有主的铺上主人的颜色
+    BOARD.forEach((t, i) => {
+      const sp = SPOTS[i], o = s.owner[i];
+      this.diamond(ctx, sp.lot.x, sp.lot.y, 2, 2, 0.08);
+      if (o !== null) {
+        ctx.fillStyle = colors[o] + '66';
+        ctx.fill();
+      }
+      if (t.group !== undefined) {
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = GROUP_COLORS[t.group];
+        ctx.stroke();
+      }
+    });
+    // 湖心岛
+    const hall = this.stamps.get('hall')!;
+    const order = BOARD.map((_, i) => i).sort((a, b) => SPOTS[a].lot.x + SPOTS[a].lot.y - (SPOTS[b].lot.x + SPOTS[b].lot.y));
+    const drawStamp = (p: Pic, cx: number, cy: number, maxW: number, maxH: number) => {
+      const k = Math.min(1, maxW / p.c.width, maxH / p.c.height);
+      const w = this.world(cx, cy);
+      ctx.drawImage(p.c, w.x - p.ax * k, w.y + HALF_H * 1.3 - p.ay * k, p.c.width * k, p.c.height * k);
+    };
+    drawStamp(hall, 8.5, 8.5, 190, 170);
+    for (const i of order) {
+      const id = stampFor(i, s);
+      if (!id) continue;
+      const lot = SPOTS[i].lot;
+      drawStamp(this.stamps.get(id)!, lot.x + 0.5, lot.y + 0.5, 190, 165);
+    }
+    // 地名牌：地块前面（靠路一侧）
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    BOARD.forEach((t, i) => {
+      const sp = SPOTS[i];
+      const w = this.world(sp.lot.x + 0.5, sp.lot.y + 0.5);
+      const y = w.y + HALF_H * 1.45;
+      const sub = t.price ? (s.level[i] ? LEVEL_NAMES[s.level[i]] : s.owner[i] === null ? `${t.price}` : '') : t.kind === 'pot' && s.pot ? `${s.pot} 两` : '';
+      ctx.font = 'bold 26px "Noto Serif SC", "Songti SC", serif';
+      const tw = Math.max(ctx.measureText(t.name).width, sub ? ctx.measureText(sub).width * 0.8 : 0) + 14;
+      const h = sub ? 52 : 32;
+      ctx.fillStyle = 'rgba(20,17,13,0.78)';
+      ctx.strokeStyle = this.selected === i ? '#fff' : s.owner[i] !== null ? colors[s.owner[i]!] : '#7a6446';
+      ctx.lineWidth = this.selected === i ? 4 : 2;
+      ctx.beginPath();
+      ctx.roundRect(w.x - tw / 2, y - 16, tw, h, 5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = t.kind === 'town' || t.kind === 'camp' || t.kind === 'inn' ? '#f1e6d0' : '#e7b85a';
+      ctx.fillText(t.name, w.x, y);
+      if (sub) {
+        ctx.font = '21px "Noto Serif SC", "Songti SC", serif';
+        ctx.fillStyle = '#f0c860';
+        ctx.fillText(sub, w.x, y + 23);
+      }
+    });
+    this.layer = c;
+    this.layerKey = key;
+    return c;
+  }
+
+  /** 人物一帧：walk = 走路循环，否则待机 */
+  private heroFrame(hero: HeroId, facing: number, walking: boolean, now: number): Pic | null {
+    const look = LOOKS[hero], a = this.assets;
+    if (look.kind === 'sheet') {
+      const front = (facing & 3) >= 2, flip = (facing & 3) === 1 || (facing & 3) === 3;
+      const act = walking ? 'walk' : 'idle';
+      const file = `sprites/${look.sheet}/${act}-${front ? 'front' : 'back'}.png`;
+      const k = Math.floor(now / (walking ? SHEET.walkMs : SHEET.idleMs)) % SHEET.frames;
+      const key = `${file}:${k}:${flip}`;
+      let p = this.frames.get(key);
+      if (!p) {
+        const img = this.images.get(file);
+        if (!img) return null;
+        const c = document.createElement('canvas');
+        c.width = SHEET.w;
+        c.height = SHEET.h;
+        const ctx = c.getContext('2d')!;
+        if (flip) {
+          ctx.translate(SHEET.w, 0);
+          ctx.scale(-1, 1);
+        }
+        ctx.drawImage(img, k * SHEET.w, 0, SHEET.w, SHEET.h, 0, 0, SHEET.w, SHEET.h);
+        p = { c, ax: flip ? SHEET.w - SHEET.ax : SHEET.ax, ay: SHEET.ay };
+        this.frames.set(key, p);
+      }
+      return p;
+    }
+    const c = a.man.classes[manClassOf(a, look.cls)];
+    const act = walking ? 0 : idleAction(a, look.cls);
+    const g = c.first + act * 4 + (facing & 3);
+    const range = g <= c.last ? a.man.actions[g] : undefined;
+    if (!range) return null;
+    const n = range.last - range.first + 1;
+    const i = range.first + (walking ? Math.floor(now / WALK_MS) % n : 0);
+    const key = `man:${hero}:${i}`;
+    let p = this.frames.get(key);
+    if (!p) {
+      const fr = a.man.frame(i);
+      const lut = look.recolor ? recolorLut(a.palette, look.recolor) : null;
+      const c2 = frameToCanvas(lut ? { ...fr, pixels: fr.pixels.map((x) => lut[x]) } : fr, a.palette);
+      p = { c: c2, ax: fr.anchorX, ay: fr.anchorY };
+      this.frames.set(key, p);
+    }
+    return p;
+  }
+
+  /** 画一帧：cssW = 画布在页面上的宽度（像素） */
+  draw(s: GameState, tokens: TokenView[], colors: string[], cssW: number, now: number) {
+    if (!this.ready || !this.bg) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const cssH = (cssW * WORLD_H) / WORLD_W;
+    const W = Math.round(cssW * dpr), H = Math.round(cssH * dpr);
+    if (this.canvas.width !== W || this.canvas.height !== H) {
+      this.canvas.width = W;
+      this.canvas.height = H;
+    }
+    const ctx = this.canvas.getContext('2d')!;
+    const k = W / WORLD_W;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(this.bg, 0, 0, W, H);
+    ctx.drawImage(this.renderLayer(s, colors), 0, 0, W, H);
+    ctx.setTransform(k, 0, 0, k, 0, 0);
+    // 同一块地上站几个人时错开
+    const crowd = new Map<string, number>();
+    const list = tokens.filter((t) => !t.out).sort((a, b) => a.x + a.y - (b.x + b.y));
+    for (const t of list) {
+      const key = `${Math.round(t.x * 2)},${Math.round(t.y * 2)}`;
+      const n = crowd.get(key) ?? 0;
+      crowd.set(key, n + 1);
+      const w = this.world(t.x, t.y);
+      const ox = [0, 26, -26, 0][n % 4], oy = [0, -8, -8, -16][n % 4];
+      const p = this.heroFrame(t.hero, t.facing, t.walking, now);
+      // 脚下一圈本家的颜色
+      ctx.beginPath();
+      ctx.ellipse(w.x + ox, w.y + oy, 26, 13, 0, 0, Math.PI * 2);
+      ctx.fillStyle = t.color + (t.current ? 'cc' : '88');
+      ctx.fill();
+      if (t.current) {
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#fff';
+        ctx.stroke();
+      }
+      if (p) ctx.drawImage(p.c, w.x + ox - p.ax * TOKEN_K, w.y + oy - p.ay * TOKEN_K, p.c.width * TOKEN_K, p.c.height * TOKEN_K);
+      if (t.stars) {
+        ctx.font = 'bold 22px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#1b1610';
+        const txt = '★'.repeat(t.stars);
+        ctx.strokeText(txt, w.x + ox, w.y + oy - 100);
+        ctx.fillStyle = '#ff4a3a';
+        ctx.fillText(txt, w.x + ox, w.y + oy - 100);
+      }
+      if (t.current) {
+        // 头顶一个上下跳的小三角
+        const bob = Math.sin(now / 180) * 5;
+        const top = w.y + oy - 112 + bob - (t.stars ? 22 : 0);
+        ctx.beginPath();
+        ctx.moveTo(w.x + ox - 12, top);
+        ctx.lineTo(w.x + ox + 12, top);
+        ctx.lineTo(w.x + ox, top + 16);
+        ctx.closePath();
+        ctx.fillStyle = t.color;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#1b1610';
+        ctx.stroke();
+      }
+    }
+  }
+
+  /** 页面上的点 → 哪一块地 */
+  tileAt(cssX: number, cssY: number, cssW: number): number | null {
+    const k = cssW / WORLD_W;
+    const c = worldToCell(cssX / k + WX0, cssY / k + WY0);
+    if (c.x < 0 || c.y < 0 || c.x >= N || c.y >= N) return null;
+    const i = CELL_TILE[c.y * N + c.x];
+    return i < 0 ? null : i;
+  }
+
+  /** 第 i 块地棋子站的位置在画布上的横坐标（手机上横向卷动时跟着当前棋子） */
+  standX(i: number, cssW: number): number {
+    const st = SPOTS[i].stand;
+    return (this.world(st.x, st.y).x * cssW) / WORLD_W;
+  }
+}
+
+/** 两块地之间走一步时的朝向（同 battle 的约定：x 增 3、x 减 1、y 增 2、y 减 0） */
+export function facingBetween(a: number, b: number): number {
+  const p = SPOTS[a].stand, q = SPOTS[b].stand;
+  const dx = q.x - p.x, dy = q.y - p.y;
+  if (Math.abs(dx) >= Math.abs(dy)) return dx > 0 ? 3 : 1;
+  return dy > 0 ? 2 : 0;
+}

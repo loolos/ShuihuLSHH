@@ -459,37 +459,13 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 #fuweng .fw-continue { display: flex; flex-direction: column; align-items: flex-start; align-self: flex-start; }
 .fw-continue small { opacity: 0.8; }
 
-/* 棋盘 */
-.fw-game { display: flex; gap: 10px; align-items: flex-start; justify-content: center; }
-.fw-board {
-  display: grid; grid-template-columns: repeat(8, var(--cell)); grid-template-rows: repeat(8, var(--cell));
-  gap: 2px; flex: none; position: relative;
-}
-#fuweng .fw-tile {
-  position: relative; padding: 2px; min-height: 0; border-radius: 3px; overflow: hidden;
-  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-  background: #2f261b; border: 1px solid #4a3b29; font-size: calc(var(--cell) * 0.2); line-height: 1.15;
-}
-#fuweng .fw-tile.owned { background: color-mix(in srgb, var(--own) 32%, #2a2219); border-color: var(--own); }
-#fuweng .fw-tile.sel { outline: 2px solid var(--ink); }
-.fw-town::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 14%; background: var(--grp); }
-.fw-tile .fw-name { margin-top: 12%; text-align: center; word-break: break-all; }
-.fw-corner .fw-name, .fw-card .fw-name { color: var(--accent); font-weight: bold; }
-#fuweng .fw-corner { background: #3a2c1a; }
-#fuweng .fw-camp { background: #24301f; }
-#fuweng .fw-inn { background: #35241c; }
-#fuweng .fw-card, #fuweng .fw-tax { background: #2b2433; }
-.fw-tile .fw-price { color: var(--muted); font-size: 0.85em; }
-.fw-tile .fw-lv { color: #f0c860; font-size: 0.85em; }
-.fw-tokens { position: absolute; left: 1px; right: 1px; bottom: 1px; display: flex; justify-content: center; }
-.fw-token {
-  width: calc(var(--cell) * 0.42); height: calc(var(--cell) * 0.42); border-radius: 50%; object-fit: cover; object-position: top;
-  border: 2px solid; background: #000; margin: 0 calc(var(--cell) * -0.08);
-}
-.fw-token.cur { z-index: 1; box-shadow: 0 0 6px #fff8; }
-
+/* 棋盘（画布，src/game/fuweng-board.ts） */
+.fw-game { display: flex; gap: 10px; align-items: flex-start; }
+.fw-boardbox { flex: 1 1 auto; min-width: 0; overflow-x: auto; overflow-y: hidden; display: flex; justify-content: center; }
+.fw-canvas { display: block; flex: none; cursor: pointer; }
+.fw-loading { text-align: center; color: var(--muted); margin-top: 30vh; }
 .fw-center {
-  grid-area: 2 / 2 / 8 / 8; display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: flex-start;
+  display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: flex-start;
   padding: 8px; overflow: auto; text-align: center;
   background: rgba(20, 17, 13, 0.6); border: 1px solid #4a3b29; border-radius: 6px;
 }
@@ -510,7 +486,7 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 .fw-rank { text-align: left; margin: 0; }
 
 /* 右侧：各家与记录 */
-.fw-side { width: 340px; flex: none; display: flex; flex-direction: column; gap: 8px; max-height: calc(100vh - 16px); }
+.fw-side { width: 360px; flex: none; display: flex; flex-direction: column; gap: 8px; max-height: calc(100vh - 16px); }
 .fw-players { display: flex; flex-direction: column; gap: 6px; }
 .fw-player { display: flex; gap: 8px; padding: 6px; background: rgba(20, 17, 13, 0.85); border: 1px solid #4a3b29; border-left: 4px solid; border-radius: 4px; }
 .fw-player.cur { background: #3a2e1e; }
@@ -527,8 +503,9 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 /* 竖屏 / 手机：棋盘占满宽度，各家和记录排在下面 */
 @media (max-aspect-ratio: 5/4), (max-width: 760px) {
   #fuweng { --cell: min(calc((100vw - 16px - 14px) / 8), calc((100vh - 220px) / 8)); }
-  .fw-game { flex-direction: column; align-items: center; }
-  .fw-side { width: min(100%, calc(var(--cell) * 8 + 14px)); max-height: none; }
+  .fw-game { flex-direction: column; align-items: stretch; }
+  .fw-boardbox { justify-content: flex-start; }
+  .fw-side { width: 100%; max-height: none; }
   .fw-players { display: grid; grid-template-columns: 1fr 1fr; }
   .fw-player .fw-skill { display: none; }
   .fw-player .fw-face { width: 36px; height: 36px; }
@@ -544,3 +521,10 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
   .fw-info .fw-note { display: none; }
   .fw-note, .fw-rent { font-size: 12px; }
 }
+.fw-rep { display: flex; flex-wrap: wrap; gap: 2px 8px; font-size: 12px; color: var(--muted); }
+.fw-rep .good { color: #8fd07a; }
+.fw-rep .bad { color: #e07a5f; }
+.fw-rep .wanted { color: #ff4a3a; font-weight: bold; }
+.fw-actions.fw-choices { flex-direction: column; align-items: stretch; }
+#fuweng .fw-choices button { text-align: left; white-space: normal; }
+.fw-side > .fw-center, .fw-side > .fw-players { flex: none; }

@@ -1,0 +1,170 @@
+// 水浒大富翁的地点事件【新：负责人 2026-12-03】：停在某个地方时有机会碰上原著里的事。
+// 三种：好汉专属的奇遇（只有选了那位好汉才会碰上）、要你做选择的事（影响和官府、绿林、柴家庄的关系）、谁都可能碰上的随机事。
+// 规则在 src/rules/fuweng.ts 的 arrive()，设计见 docs/design/15.42.md。
+import type { HeroId } from './fuweng.ts';
+
+/** 三方势力：官府（负数 = 通缉星级）、绿林（各山头）、柴家庄 */
+export type Faction = 'gov' | 'lulin' | 'chai';
+export const FACTION_NAMES: Record<Faction, string> = { gov: '官府', lulin: '绿林', chai: '柴家庄' };
+export const REP_MIN = -3, REP_MAX = 3;
+
+export type Fx =
+  | { t: 'gain'; n: number }
+  | { t: 'pay'; n: number }
+  /** 付给这块地的主人（没主就堆到黄泥冈） */
+  | { t: 'payOwner'; n: number }
+  | { t: 'to'; tile: number }
+  | { t: 'goto'; name: string }
+  | { t: 'back'; n: number }
+  | { t: 'jail' }
+  | { t: 'pardon' }
+  | { t: 'payEach'; n: number }
+  | { t: 'collectEach'; n: number }
+  | { t: 'repair'; n: number }
+  | { t: 'skip' }
+  | { t: 'steal'; n: number }
+  | { t: 'nearestCamp' }
+  | { t: 'rep'; f: Faction; n: number }
+  /** 劫走黄泥冈的生辰纲 */
+  | { t: 'pot' }
+  /** 这块地（name，默认脚下这块）没主就白占了，有主就改得 n 两 */
+  | { t: 'claim'; n: number; name?: string };
+
+export interface EventOption {
+  label: string;
+  fx: Fx[];
+}
+
+export interface PlaceEvent {
+  /** 地名（可以几处） */
+  at: string[];
+  /** 只有这位好汉会碰上 */
+  hero?: HeroId;
+  /** 别的好汉才会碰上（柴进不会去「投奔柴进」） */
+  notHero?: HeroId;
+  /** 停下时碰上的机会 */
+  p: number;
+  /**
+   * 条件：unowned = 这块地没主；others = 这块地不是自己的；pot = 黄泥冈有生辰纲；wanted = 被官府通缉；
+   * notFriend = 和绿林关系不到 +1；govLow = 和官府关系不到 +2
+   */
+  when?: ('unowned' | 'others' | 'pot' | 'wanted' | 'notFriend' | 'govLow')[];
+  title: string;
+  text: string;
+  /** 随机事：直接生效 */
+  fx?: Fx[];
+  /** 选择事：几个选项 */
+  options?: EventOption[];
+}
+
+const rep = (f: Faction, n: number): Fx => ({ t: 'rep', f, n });
+const CAMPS = ['少华山', '二龙山', '桃花山'];
+
+export const EVENTS: PlaceEvent[] = [
+  // ------------------------------------------------ 好汉专属的奇遇
+  { at: ['景阳冈'], hero: 'wusong', p: 0.7, title: '景阳冈打虎', text: '三碗不过冈，武松赤手空拳打死吊睛白额大虫，阳谷县赏银 300 两，知县抬举他做了都头。', fx: [{ t: 'gain', n: 300 }, rep('gov', 1)] },
+  { at: ['孟州'], hero: 'wusong', p: 0.6, title: '醉打蒋门神', text: '武松一路喝过去，醉打蒋门神，替施恩夺回快活林。快活林没主就归你，有主就得谢银 150 两。', fx: [{ t: 'claim', n: 150, name: '快活林' }, rep('lulin', 1)] },
+  {
+    at: ['阳谷县'], hero: 'wusong', p: 0.6, title: '斗杀西门庆', text: '兄长武大郎死得不明不白，西门庆就在狮子楼上吃酒。',
+    options: [
+      { label: '狮子楼上斗杀西门庆（官府 -2，绿林 +1，抄得 150 两）', fx: [rep('gov', -2), rep('lulin', 1), { t: 'gain', n: 150 }] },
+      { label: '写状子告官（官府 +1）', fx: [rep('gov', 1)] },
+    ],
+  },
+  { at: ['沧州'], hero: 'linchong', p: 0.6, title: '风雪山神庙', text: '草料场火起，林冲在山神庙杀了陆谦，连夜投奔梁山。官府 -1，柴家庄 +1，前往梁山泊。', fx: [rep('gov', -1), rep('chai', 1), { t: 'goto', name: '梁山泊' }] },
+  { at: ['东京'], hero: 'linchong', p: 0.5, title: '误入白虎节堂', text: '高太尉设计赚林冲带刀进了白虎节堂，拿下刺配。官府 -1，押入牢城营。', fx: [rep('gov', -1), { t: 'jail' }] },
+  { at: ['浔阳楼'], hero: 'songjiang', p: 0.5, title: '浔阳楼题反诗', text: '宋江酒后在粉壁上题了反诗，被黄文炳告发。官府 -1，押入牢城营。', fx: [rep('gov', -1), { t: 'jail' }] },
+  { at: ['江州'], hero: 'songjiang', p: 0.6, title: '梁山好汉劫法场', text: '众好汉大闹江州劫了法场，众人感念及时雨的义气。绿林 +2，得 100 两。', fx: [rep('lulin', 2), { t: 'gain', n: 100 }] },
+  { at: ['清风寨'], hero: 'songjiang', p: 0.5, title: '元宵看灯被擒', text: '宋江看灯被刘高认出拿下，花荣带人抢了回来。歇一回合，绿林 +1。', fx: [{ t: 'skip' }, rep('lulin', 1)] },
+  { at: ['黄泥冈'], hero: 'wuyong', p: 0.7, when: ['pot'], title: '智取生辰纲', text: '吴用扮作贩枣客人，酒里下了蒙汗药，生辰纲手到擒来，另得 100 两。', fx: [{ t: 'pot' }, { t: 'gain', n: 100 }, rep('gov', -1), rep('lulin', 1)] },
+  { at: ['石碣村'], hero: 'wuyong', p: 0.6, title: '说三阮撞筹', text: '吴用到石碣村说动阮氏三雄入伙。绿林 +1，得 100 两。', fx: [rep('lulin', 1), { t: 'gain', n: 100 }] },
+  { at: ['二龙山'], hero: 'luzhishen', p: 0.7, title: '智取宝珠寺', text: '鲁智深和杨志、曹正赚开宝珠寺，占了二龙山。二龙山没主就归你，有主就得 120 两。绿林 +1。', fx: [{ t: 'claim', n: 120 }, rep('lulin', 1)] },
+  { at: ['东京'], hero: 'luzhishen', p: 0.6, title: '倒拔垂杨柳', text: '大相国寺菜园的泼皮看鲁智深倒拔垂杨柳，个个拜服，凑钱孝敬 120 两。', fx: [{ t: 'gain', n: 120 }] },
+  { at: ['沧州'], hero: 'chaijin', p: 0.7, title: '回到自家庄院', text: '柴大官人回到庄上，庄客奉上租银 200 两。柴家庄 +1。', fx: [{ t: 'gain', n: 200 }, rep('chai', 1)] },
+  { at: ['高唐州'], hero: 'chaijin', p: 0.5, title: '陷落枯井', text: '柴进替叔叔争庄子，被高廉打入死牢、推下枯井。官府 -1，押入牢城营。', fx: [rep('gov', -1), { t: 'jail' }] },
+  { at: ['江州'], hero: 'daizong', p: 0.6, title: '神行送书', text: '戴宗拴上甲马作起神行法，一日八百里，直到梁山泊。', fx: [{ t: 'goto', name: '梁山泊' }] },
+  { at: ['浔阳楼'], hero: 'daizong', p: 0.6, title: '结识黑旋风', text: '戴宗在浔阳楼请李逵吃酒，铁牛从此认他做哥哥。绿林 +1，得 50 两。', fx: [rep('lulin', 1), { t: 'gain', n: 50 }] },
+  { at: ['东京'], hero: 'shiqian', p: 0.6, title: '盗取雁翎甲', text: '时迁夜入徐宁家，从梁上盗走雁翎锁子甲，顺手牵走最富那家的 200 两。官府 -1。', fx: [{ t: 'steal', n: 200 }, rep('gov', -1)] },
+  { at: ['大名府'], hero: 'shiqian', p: 0.6, title: '翠云楼放火', text: '元宵夜时迁在翠云楼上放火为号，城里大乱，趁乱得了 150 两。官府 -1。', fx: [{ t: 'gain', n: 150 }, rep('gov', -1)] },
+
+  // ------------------------------------------------ 选择事（影响三方关系）
+  {
+    at: ['黄泥冈'], p: 1, when: ['pot'], title: '生辰纲', text: '梁中书给蔡太师贺寿的生辰纲正从黄泥冈过，押送的军汉热得走不动了。',
+    options: [
+      { label: '劫了生辰纲（官府 -1，绿林 +1）', fx: [{ t: 'pot' }, rep('gov', -1), rep('lulin', 1)] },
+      { label: '不劫，赶自己的路', fx: [] },
+    ],
+  },
+  {
+    at: CAMPS, p: 0.5, when: ['others'], title: '山寨好汉拦路', text: '一伙喽啰跳出来拦住去路：「此山是我开，此树是我栽……」',
+    options: [
+      { label: '入伙结义（付 50 两，绿林 +1，官府 -1）', fx: [{ t: 'pay', n: 50 }, rep('lulin', 1), rep('gov', -1)] },
+      { label: '交买路钱（付 40 两给山寨主人）', fx: [{ t: 'payOwner', n: 40 }] },
+      { label: '跑去报官（官府 +1，绿林 -2）', fx: [rep('gov', 1), rep('lulin', -2)] },
+    ],
+  },
+  {
+    at: ['东京'], p: 0.5, title: '太尉府', text: '高太尉府上的干办出来说话：太尉过寿，各路都有孝敬。',
+    options: [
+      { label: '备一份厚礼（付 120 两，官府 +2）', fx: [{ t: 'pay', n: 120 }, rep('gov', 2)] },
+      { label: '装作没听见', fx: [] },
+    ],
+  },
+  {
+    at: ['沧州'], notHero: 'chaijin', p: 0.5, title: '柴大官人庄上', text: '小旋风柴进最爱结交好汉，门下养着许多流配来的犯人。',
+    options: [
+      { label: '投奔做客（得 50 两，柴家庄 +1）', fx: [{ t: 'gain', n: 50 }, rep('chai', 1)] },
+      { label: '替柴进给梁山送信（柴家庄 +1，绿林 +1，官府 -1）', fx: [rep('chai', 1), rep('lulin', 1), rep('gov', -1)] },
+    ],
+  },
+  {
+    at: ['官府课税'], p: 1, when: ['govLow'], title: '衙门打点', text: '押司在衙门口候着：多使几两银子，公文上好说话。',
+    options: [
+      { label: '多使 100 两打点（官府 +1）', fx: [{ t: 'pay', n: 100 }, rep('gov', 1)] },
+      { label: '照章交税就走', fx: [] },
+    ],
+  },
+  {
+    at: ['快活林'], p: 0.45, title: '路见不平', text: '蒋门神仗着张团练的势，强占了施恩的酒肉店。',
+    options: [
+      { label: '出手相助（官府 -1，绿林 +1，施恩谢 100 两）', fx: [rep('gov', -1), rep('lulin', 1), { t: 'gain', n: 100 }] },
+      { label: '少管闲事', fx: [] },
+    ],
+  },
+  {
+    at: ['无为军'], p: 0.45, title: '黄文炳的宅子', text: '害人的黄文炳家就在城边，家财万贯。',
+    options: [
+      { label: '夜里抄了他的家（得 200 两，官府 -2，绿林 +1）', fx: [{ t: 'gain', n: 200 }, rep('gov', -2), rep('lulin', 1)] },
+      { label: '不去惹事', fx: [] },
+    ],
+  },
+  {
+    at: ['大名府'], p: 0.45, title: '押运生辰纲', text: '梁中书要找人押运给蔡太师的寿礼。',
+    options: [
+      { label: '应征押运（得 100 两，官府 +1，绿林 -1）', fx: [{ t: 'gain', n: 100 }, rep('gov', 1), rep('lulin', -1)] },
+      { label: '推辞', fx: [] },
+    ],
+  },
+  {
+    at: ['清风寨'], p: 0.45, title: '刘知寨拿人', text: '刘知寨的夫人诬陷好人，囚车正要押往青州。',
+    options: [
+      { label: '半路劫了囚车（官府 -1，绿林 +1）', fx: [rep('gov', -1), rep('lulin', 1)] },
+      { label: '替官府作证（官府 +1，绿林 -1）', fx: [rep('gov', 1), rep('lulin', -1)] },
+    ],
+  },
+
+  // ------------------------------------------------ 谁都可能碰上的随机事
+  { at: ['石碣村'], p: 0.3, title: '阮家请吃鱼', text: '阮小七捞了几尾金色鲤鱼请你吃酒，临走送你 50 两。', fx: [{ t: 'gain', n: 50 }] },
+  { at: ['东溪村'], p: 0.3, title: '晁保正资助', text: '托塔天王晁盖仗义疏财，送你 80 两盘缠。', fx: [{ t: 'gain', n: 80 }] },
+  { at: ['景阳冈'], notHero: 'wusong', p: 0.3, title: '冈上有大虫', text: '天色已晚，林子里跳出一只吊睛白额大虫！吓得往回跑 3 步。', fx: [{ t: 'back', n: 3 }] },
+  { at: ['十字坡酒店'], notHero: 'wusong', p: 0.3, when: ['others'], title: '人肉包子', text: '孙二娘的酒里下了蒙汗药，歇一回合。', fx: [{ t: 'skip' }] },
+  { at: ['少华山', '桃花山'], p: 0.3, when: ['others', 'notFriend'], title: '喽啰剪径', text: '山上喽啰不认得你，剪径抢去 60 两。', fx: [{ t: 'pay', n: 60 }] },
+  { at: ['青州'], p: 0.5, when: ['wanted'], title: '霹雳火巡城', text: '青州兵马总管秦明正在城中巡查，认出了你的海捕文书。押入牢城营。', fx: [{ t: 'jail' }] },
+  { at: ['高唐州'], p: 0.3, title: '高廉妖法', text: '知府高廉作起妖法，飞沙走石，迷了路。歇一回合。', fx: [{ t: 'skip' }] },
+  { at: ['东京'], p: 0.25, title: '高衙内的爪牙', text: '高衙内手下的帮闲讹了你一笔，付 100 两。', fx: [{ t: 'pay', n: 100 }] },
+  { at: ['江州'], p: 0.3, title: '浔阳江上', text: '船火儿张横问你吃「板刀面」还是「馄饨」，只好掏出 80 两。', fx: [{ t: 'pay', n: 80 }] },
+  { at: ['大名府'], p: 0.3, title: '卢员外施粥', text: '卢俊义开仓施粥，你也领了 80 两。', fx: [{ t: 'gain', n: 80 }] },
+  { at: ['牢城营'], p: 0.35, title: '差拨要常例钱', text: '来探监也得给差拨常例钱，付 30 两。', fx: [{ t: 'pay', n: 30 }] },
+  { at: ['梁山泊'], p: 0.3, title: '聚义分金', text: '梁山泊大秤分金，众头领也分你一份。得 50 两，绿林 +1。', fx: [{ t: 'gain', n: 50 }, rep('lulin', 1)] },
+  { at: ['孟州'], notHero: 'wusong', p: 0.2, title: '张都监设宴', text: '张都监请你吃酒，半夜却诬你做贼。押入牢城营。', fx: [{ t: 'jail' }] },
+];
