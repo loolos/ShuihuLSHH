@@ -12,10 +12,11 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('宋公明上
   const rt = loadPackFromDisk('mainline'), files = new NodeFiles(DATA);
   const stage = rt.stages.find((s) => s.id === 'juyiting')!;
 
-  it('接在割黄文炳之后、搬取宋太公之前；众人走到座位上，演完就过关', () => {
+  it('接在割黄文炳、黄门山之后、搬取宋太公之前；众人走到座位上，演完就过关', () => {
     expect(chapterOf('mainline/juyiting')).toBe(25);
     const ch = CHAPTERS[24].stages;
-    expect(ch.indexOf('mainline/juyiting')).toBe(ch.indexOf('mainline/jiehuang') + 1);
+    expect(ch.indexOf('mainline/huangmenshan')).toBe(ch.indexOf('mainline/jiehuang') + 1);
+    expect(ch.indexOf('mainline/juyiting')).toBe(ch.indexOf('mainline/huangmenshan') + 1);
     expect(chapterOf('mainline/banqu')).toBe(26);
     const b = new Battle(compileStage(rt, stage, files, { seed: 1 }));
     const seen = new Set<string>();

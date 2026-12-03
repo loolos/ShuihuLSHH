@@ -1,0 +1,716 @@
+{
+  "id": "huangmenshan",
+  "title": "黄门山遇四杰",
+  "dynamicLevels": true,
+  "rewards": {
+    "gold": 800
+  },
+  "map": {
+    "custom": "wugongling"
+  },
+  "bgm": [
+    "tense",
+    "brothers"
+  ],
+  "goals": [
+    {
+      "win": "第一阵：武龙单挑欧鹏，把欧鹏的体力压到五成以下",
+      "lose": "武龙体力不到两成（单挑败阵）",
+      "hint": "单挑只打对阵的人，其余人都在一旁观战。"
+    },
+    {
+      "if": "d2",
+      "win": "第二阵：李逵单挑马麟，把马麟的体力压到五成以下",
+      "lose": "李逵体力不到两成（单挑败阵）"
+    },
+    {
+      "if": "d3",
+      "win": "",
+      "lose": ""
+    }
+  ],
+  "units": [
+    {
+      "id": "songjiang",
+      "class": "sj-fugitive",
+      "side": "player",
+      "x": 6,
+      "y": 12,
+      "level": 30,
+      "facing": 1,
+      "spectator": true
+    },
+    {
+      "id": "hero",
+      "class": 0,
+      "side": "player",
+      "x": 8,
+      "y": 11,
+      "level": 30,
+      "facing": 1
+    },
+    {
+      "id": "likui",
+      "class": "likui",
+      "side": "player",
+      "x": 9,
+      "y": 11,
+      "level": 30,
+      "facing": 1,
+      "spectator": true
+    },
+    {
+      "id": "xueyong",
+      "class": "xueyong",
+      "side": "player",
+      "x": 5,
+      "y": 12,
+      "level": 30,
+      "facing": 1,
+      "spectator": true
+    },
+    {
+      "id": "houjian",
+      "class": "houjian",
+      "side": "player",
+      "x": 4,
+      "y": 12,
+      "level": 30,
+      "facing": 1,
+      "spectator": true
+    },
+    {
+      "id": "chaogai",
+      "class": 12,
+      "side": "ally",
+      "x": 7,
+      "y": 12,
+      "level": 30,
+      "facing": 1,
+      "ai": "still",
+      "spectator": true,
+      "name": "晁盖"
+    },
+    {
+      "id": "zhangshun",
+      "class": "zhangshun",
+      "side": "ally",
+      "x": 6,
+      "y": 13,
+      "level": 30,
+      "facing": 1,
+      "ai": "still",
+      "spectator": true
+    },
+    {
+      "id": "lijun",
+      "class": "lijun",
+      "side": "ally",
+      "x": 7,
+      "y": 13,
+      "level": 30,
+      "facing": 1,
+      "ai": "still",
+      "spectator": true
+    },
+    {
+      "id": "muhong",
+      "class": "muhong",
+      "side": "ally",
+      "x": 8,
+      "y": 13,
+      "level": 30,
+      "facing": 1,
+      "ai": "still",
+      "spectator": true
+    },
+    {
+      "id": "oupeng",
+      "class": 65,
+      "side": "enemy",
+      "x": 10,
+      "y": 5,
+      "level": 30,
+      "facing": 3,
+      "ai": "duel",
+      "target": "hero",
+      "enemyRank": "leader",
+      "levelOffset": 0,
+      "hpMultiplier": 3.5,
+      "name": "摩云金翅欧鹏"
+    },
+    {
+      "id": "malin",
+      "class": "malin",
+      "side": "enemy",
+      "x": 12,
+      "y": 5,
+      "level": 30,
+      "facing": 3,
+      "ai": "duel",
+      "target": "likui",
+      "enemyRank": "leader",
+      "levelOffset": 0,
+      "hpMultiplier": 3,
+      "spectator": true,
+      "name": "铁笛仙马麟"
+    },
+    {
+      "id": "jiangjing",
+      "class": "jiangjing",
+      "side": "enemy",
+      "x": 11,
+      "y": 4,
+      "level": 30,
+      "facing": 3,
+      "ai": "still",
+      "spectator": true,
+      "name": "神算子蒋敬"
+    },
+    {
+      "id": "taozongwang",
+      "class": 20,
+      "side": "enemy",
+      "x": 13,
+      "y": 4,
+      "level": 30,
+      "facing": 3,
+      "ai": "still",
+      "spectator": true,
+      "name": "九尾龟陶宗旺",
+      "hpMultiplier": 1.3
+    },
+    {
+      "id": "lou0",
+      "class": 44,
+      "side": "enemy",
+      "x": 12,
+      "y": 3,
+      "level": 30,
+      "facing": 3,
+      "ai": "still",
+      "spectator": true,
+      "name": "喽啰",
+      "tags": [
+        "lou"
+      ]
+    },
+    {
+      "id": "lou1",
+      "class": 45,
+      "side": "enemy",
+      "x": 13,
+      "y": 3,
+      "level": 30,
+      "facing": 3,
+      "ai": "still",
+      "spectator": true,
+      "name": "喽啰",
+      "tags": [
+        "lou"
+      ]
+    },
+    {
+      "id": "lou2",
+      "class": 44,
+      "side": "enemy",
+      "x": 14,
+      "y": 3,
+      "level": 30,
+      "facing": 3,
+      "ai": "still",
+      "spectator": true,
+      "name": "喽啰",
+      "tags": [
+        "lou"
+      ]
+    },
+    {
+      "id": "lou3",
+      "class": 45,
+      "side": "enemy",
+      "x": 14,
+      "y": 4,
+      "level": 30,
+      "facing": 3,
+      "ai": "still",
+      "spectator": true,
+      "name": "喽啰",
+      "tags": [
+        "lou"
+      ]
+    },
+    {
+      "id": "lou4",
+      "class": 44,
+      "side": "enemy",
+      "x": 14,
+      "y": 5,
+      "level": 30,
+      "facing": 3,
+      "ai": "still",
+      "spectator": true,
+      "name": "喽啰",
+      "tags": [
+        "lou"
+      ]
+    },
+    {
+      "id": "lou5",
+      "class": 45,
+      "side": "enemy",
+      "x": 15,
+      "y": 5,
+      "level": 30,
+      "facing": 3,
+      "ai": "still",
+      "spectator": true,
+      "name": "喽啰",
+      "tags": [
+        "lou"
+      ]
+    },
+    {
+      "id": "lou6",
+      "class": 44,
+      "side": "enemy",
+      "x": 9,
+      "y": 4,
+      "level": 30,
+      "facing": 3,
+      "ai": "still",
+      "spectator": true,
+      "name": "喽啰",
+      "tags": [
+        "lou"
+      ]
+    },
+    {
+      "id": "lou7",
+      "class": 45,
+      "side": "enemy",
+      "x": 10,
+      "y": 4,
+      "level": 30,
+      "facing": 3,
+      "ai": "still",
+      "spectator": true,
+      "name": "喽啰",
+      "tags": [
+        "lou"
+      ]
+    }
+  ],
+  "script": [
+    {
+      "on": "start",
+      "do": [
+        [
+          "title",
+          "黄门山"
+        ],
+        [
+          "narrate",
+          "宋江、晁盖众人离了无为军，取路望梁山泊来。行不到半日，前面一座高山，山势险峻，正是黄门山。只听得山坡上一棒锣响，三五百小喽啰簇拥着四筹好汉，拦住去路。"
+        ],
+        [
+          "focus",
+          "oupeng"
+        ],
+        [
+          "say",
+          "oupeng",
+          "你等大闹了江州，劫掠了无为军，杀害了许多官军百姓，待回梁山泊去！我四个等你多时。会事的，只留下宋江，都饶了你们性命！"
+        ],
+        [
+          "say",
+          "likui",
+          "放你娘的屁！要俺哥哥，先吃俺两斧！"
+        ],
+        [
+          "say",
+          "songjiang",
+          "（拦住李逵）铁牛休莽。他只要我一个，不伤众人，且看他们是甚么来路。"
+        ],
+        [
+          "say",
+          "hero",
+          "哥哥，这伙人拦路，倒不像剪径的。武龙先去会他一会，手底下留些分寸便是。"
+        ],
+        [
+          "say",
+          "oupeng",
+          "好汉子！我摩云金翅欧鹏，便与你单打独斗。赢得我手里这条枪，再说话！"
+        ],
+        [
+          "move",
+          "hero",
+          8,
+          9,
+          {
+            "nearest": true,
+            "through": true
+          }
+        ],
+        [
+          "move",
+          "oupeng",
+          8,
+          8,
+          {
+            "nearest": true,
+            "through": true
+          }
+        ],
+        [
+          "face",
+          "hero",
+          "oupeng"
+        ],
+        [
+          "face",
+          "oupeng",
+          "hero"
+        ],
+        [
+          "flag",
+          "d1"
+        ]
+      ]
+    },
+    {
+      "on": {
+        "hp": "oupeng",
+        "below": 50,
+        "spare": true
+      },
+      "if": "d1",
+      "unless": "d2",
+      "do": [
+        [
+          "say",
+          "oupeng",
+          "（收住枪）好本事！……马麟兄弟，你去会那黑大汉！"
+        ],
+        [
+          "move",
+          "oupeng",
+          10,
+          5,
+          {
+            "nearest": true,
+            "through": true
+          }
+        ],
+        [
+          "face",
+          "oupeng",
+          3
+        ],
+        [
+          "spectate",
+          "oupeng",
+          true
+        ],
+        [
+          "move",
+          "hero",
+          8,
+          11,
+          {
+            "nearest": true,
+            "through": true
+          }
+        ],
+        [
+          "spectate",
+          "hero",
+          true
+        ],
+        [
+          "spectate",
+          "likui",
+          false
+        ],
+        [
+          "spectate",
+          "malin",
+          false
+        ],
+        [
+          "move",
+          "likui",
+          8,
+          9,
+          {
+            "nearest": true,
+            "through": true
+          }
+        ],
+        [
+          "move",
+          "malin",
+          8,
+          8,
+          {
+            "nearest": true,
+            "through": true
+          }
+        ],
+        [
+          "face",
+          "likui",
+          "malin"
+        ],
+        [
+          "face",
+          "malin",
+          "likui"
+        ],
+        [
+          "say",
+          "malin",
+          "铁笛仙马麟在此！黑厮，吃我一刀！"
+        ],
+        [
+          "say",
+          "likui",
+          "来来来！俺正手痒！"
+        ],
+        [
+          "flag",
+          "d2"
+        ]
+      ]
+    },
+    {
+      "on": {
+        "hp": "hero",
+        "below": 20,
+        "spare": true
+      },
+      "if": "d1",
+      "unless": "d2",
+      "do": [
+        [
+          "say",
+          "oupeng",
+          "也不过如此！留下宋江来！"
+        ],
+        [
+          "defeat",
+          "武龙单挑败阵"
+        ]
+      ]
+    },
+    {
+      "on": {
+        "hp": "malin",
+        "below": 50,
+        "spare": true
+      },
+      "if": "d2",
+      "unless": "d3",
+      "do": [
+        [
+          "narrate",
+          "李逵两把板斧风车也似砍将入去，马麟两口大滚刀只办得遮拦。"
+        ],
+        [
+          "say",
+          "jiangjing",
+          "两边且住手！"
+        ],
+        [
+          "move",
+          "malin",
+          12,
+          5,
+          {
+            "nearest": true,
+            "through": true
+          }
+        ],
+        [
+          "spectate",
+          "malin",
+          true
+        ],
+        [
+          "move",
+          "likui",
+          9,
+          11,
+          {
+            "nearest": true,
+            "through": true
+          }
+        ],
+        [
+          "spectate",
+          "likui",
+          true
+        ],
+        [
+          "flag",
+          "d3"
+        ],
+        [
+          "say",
+          "jiangjing",
+          "适才看你众位，个个了得，不是寻常客商。只敢问：你们中间，哪一位是山东宋公明？"
+        ],
+        [
+          "move",
+          "songjiang",
+          8,
+          9,
+          {
+            "nearest": true,
+            "through": true
+          }
+        ],
+        [
+          "say",
+          "songjiang",
+          "宋江便是。"
+        ],
+        [
+          "move",
+          "oupeng",
+          8,
+          7,
+          {
+            "nearest": true,
+            "through": true
+          }
+        ],
+        [
+          "move",
+          "jiangjing",
+          9,
+          7,
+          {
+            "nearest": true,
+            "through": true
+          }
+        ],
+        [
+          "move",
+          "malin",
+          7,
+          7,
+          {
+            "nearest": true,
+            "through": true
+          }
+        ],
+        [
+          "move",
+          "taozongwang",
+          10,
+          7,
+          {
+            "nearest": true,
+            "through": true
+          }
+        ],
+        [
+          "face",
+          "oupeng",
+          "songjiang"
+        ],
+        [
+          "face",
+          "jiangjing",
+          "songjiang"
+        ],
+        [
+          "face",
+          "malin",
+          "songjiang"
+        ],
+        [
+          "face",
+          "taozongwang",
+          "songjiang"
+        ],
+        [
+          "narrate",
+          "四筹好汉听了，撇了枪刀，扑翻身便拜。"
+        ],
+        [
+          "say",
+          "oupeng",
+          "俺弟兄四个，只闻山东及时雨宋公明大名，想杀也不能够见面。听知哥哥在江州为事，弟兄们商议定了，正要来劫牢，只是不得个实信。又听得好汉们劫了法场，烧了无为军，料想哥哥必从这里经过，节次使人在路上等候。"
+        ],
+        [
+          "say",
+          "oupeng",
+          "方才说要留下宋江，只怕有人冒了哥哥的名头，因此斗胆试一试众位的手段。多有冒犯，哥哥恕罪！"
+        ],
+        [
+          "say",
+          "songjiang",
+          "（连忙扶起）众位好汉请起。宋江有何德能，教众位兄弟这般挂心！"
+        ],
+        [
+          "narrate",
+          "宋江问起四人名姓。为头的欧鹏，黄州人，原是守把大江的军户，因恶了本官，逃走在江湖上，人唤摩云金翅；第二个蒋敬，湖南潭州人，原是落科举子，弃文就武，颇有谋略，精通书算，积万累千，纤毫不差，人唤神算子。"
+        ],
+        [
+          "narrate",
+          "第三个马麟，南京建康人，小番子闲汉出身，吹得双铁笛，使得好大滚刀，人唤铁笛仙；第四个陶宗旺，光州人，庄家田户出身，惯使一把铁锹，有的是气力，人唤九尾龟。"
+        ],
+        [
+          "say",
+          "jiangjing",
+          "小弟没甚本事，只会写写算算。哥哥若不嫌弃，愿随哥哥上梁山，替众兄弟管些钱粮账目。"
+        ],
+        [
+          "say",
+          "taozongwang",
+          "俺陶宗旺是个庄稼汉，只会使铁锹。哥哥上山，俺便去替山寨修城开渠！"
+        ],
+        [
+          "say",
+          "chaogai",
+          "好！四位兄弟一同上山，大家聚义便了。"
+        ],
+        [
+          "say",
+          "likui",
+          "（揉着胳膊）马麟兄弟这两口刀倒使得好。改日再来斗过！"
+        ],
+        [
+          "narrate",
+          "四筹好汉邀请宋江、晁盖众人上山，杀牛宰马，管待了一日。次日收拾了山寨钱粮，放火烧了寨栅，带着小喽啰，跟随宋江一同投梁山泊来。"
+        ],
+        [
+          "victory",
+          "黄门山四杰入伙"
+        ]
+      ]
+    },
+    {
+      "on": {
+        "hp": "likui",
+        "below": 20,
+        "spare": true
+      },
+      "if": "d2",
+      "unless": "d3",
+      "do": [
+        [
+          "say",
+          "malin",
+          "黑厮，还要斗么？"
+        ],
+        [
+          "defeat",
+          "李逵单挑败阵"
+        ]
+      ]
+    }
+  ]
+}

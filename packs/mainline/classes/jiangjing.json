@@ -1,0 +1,68 @@
+{
+  "id": "jiangjing",
+  "name": "蒋敬",
+  "hero": true,
+  "base": {
+    "hp": 85,
+    "mp": 90,
+    "attack": 50,
+    "defense": 22,
+    "hit": 92,
+    "agility": 38,
+    "crit": 8
+  },
+  "move": 5,
+  "weaponType": 1,
+  "items": [
+    0,
+    85,
+    0
+  ],
+  "skills": [
+    {
+      "id": "jj-qiang",
+      "name": "点钢枪",
+      "from": 221,
+      "anim": 0
+    },
+    {
+      "id": "jj-ci",
+      "name": "算定一枪",
+      "from": 222,
+      "anim": 1,
+      "learnLevel": 1,
+      "rangeMax": 2,
+      "power": 24,
+      "mpCost": 20,
+      "hitFx": "impact"
+    },
+    {
+      "id": "jj-qi",
+      "name": "调息",
+      "from": 227,
+      "anim": 0,
+      "learnLevel": 5
+    }
+  ],
+  "sprite": {
+    "fromClass": 36,
+    "recolor": [
+      {
+        "src": [
+          [
+            16,
+            31
+          ]
+        ],
+        "dst": [
+          176,
+          191
+        ],
+        "k": 0.9
+      }
+    ]
+  },
+  "face": {
+    "fromHead": 36
+  }
+}

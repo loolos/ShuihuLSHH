@@ -1,0 +1,454 @@
+{
+  "id": "zhuangfeng",
+  "title": "宋公明佯狂",
+  "pov": true,
+  "dynamicLevels": true,
+  "rewards": {
+    "gold": 0
+  },
+  "map": {
+    "custom": "laocheng"
+  },
+  "bgm": [
+    "jiangzhou",
+    "tense"
+  ],
+  "units": [
+    {
+      "id": "songjiang",
+      "class": "sj-fugitive",
+      "side": "player",
+      "x": 2,
+      "y": 7,
+      "facing": 1,
+      "level": 25
+    },
+    {
+      "id": "hero",
+      "class": 0,
+      "side": "player",
+      "x": 0,
+      "y": 0,
+      "level": 30,
+      "offstage": true
+    },
+    {
+      "id": "daizong",
+      "class": "daizong",
+      "side": "ally",
+      "x": 11,
+      "y": 21,
+      "facing": 0,
+      "level": 25,
+      "ai": "still",
+      "hidden": true
+    },
+    {
+      "id": "gongren-a",
+      "class": 32,
+      "side": "ally",
+      "x": 6,
+      "y": 6,
+      "facing": 3,
+      "level": 20,
+      "ai": "still",
+      "hidden": true,
+      "name": "做公的"
+    },
+    {
+      "id": "gongren-b",
+      "class": 33,
+      "side": "ally",
+      "x": 6,
+      "y": 8,
+      "facing": 3,
+      "level": 20,
+      "ai": "still",
+      "hidden": true,
+      "name": "做公的"
+    },
+    {
+      "id": "caijiu",
+      "class": "caijiu",
+      "side": "ally",
+      "x": 12,
+      "y": 4,
+      "facing": 2,
+      "level": 25,
+      "ai": "still",
+      "hidden": true
+    },
+    {
+      "id": "huangwenbing",
+      "class": "huangwenbing",
+      "side": "ally",
+      "x": 11,
+      "y": 4,
+      "facing": 2,
+      "level": 20,
+      "ai": "still",
+      "hidden": true,
+      "name": "黄文炳"
+    },
+    {
+      "id": "guanying",
+      "class": 64,
+      "side": "ally",
+      "x": 14,
+      "y": 7,
+      "facing": 1,
+      "level": 20,
+      "ai": "still",
+      "hidden": true,
+      "name": "管营"
+    }
+  ],
+  "script": [
+    {
+      "on": "start",
+      "do": [
+        [
+          "title",
+          "江州 · 牢城营抄事房"
+        ],
+        [
+          "narrate",
+          "却说戴宗领了知府钧旨，吃了一惊，心里只叫得苦。先教众做公的各去家里取了器械，在城隍庙里等候；自己作起神行法，先奔到牢城营抄事房里来。"
+        ],
+        [
+          "appear",
+          "daizong",
+          {
+            "at": [
+              6,
+              7
+            ]
+          }
+        ],
+        [
+          "move",
+          "daizong",
+          3,
+          7
+        ],
+        [
+          "face",
+          "songjiang",
+          "daizong"
+        ],
+        [
+          "face",
+          "daizong",
+          "songjiang"
+        ],
+        [
+          "say",
+          "daizong",
+          "哥哥，你前日在浔阳楼上题了甚么言语？"
+        ],
+        [
+          "say",
+          "songjiang",
+          "醉后狂言，谁个记得。"
+        ],
+        [
+          "say",
+          "daizong",
+          "如今黄文炳那厮看了，报与知府，说是反诗。知府差我带领众做公的来拿你。哥哥，却怎地好？"
+        ],
+        [
+          "say",
+          "songjiang",
+          "（搔头不知痒处）我今番必是死也！"
+        ],
+        [
+          "say",
+          "daizong",
+          "我教哥哥一着解手。我如今稍迟去，只说寻不着。哥哥可披乱了头发，把尿屎泼在地上，就倒在里面诈作疯魔。我和众人来时，你便口里胡言乱语，只做失心风，我自去替你回复知府。"
+        ],
+        [
+          "say",
+          "songjiang",
+          "感谢贤弟指教，万望维持则个！"
+        ],
+        [
+          "move",
+          "daizong",
+          11,
+          21
+        ],
+        [
+          "leave",
+          "daizong"
+        ],
+        [
+          "narrate",
+          "宋江依着戴宗，披散了头发，把尿屎泼了一地，倒在里面打滚。不多时，戴宗引着众做公的，径奔抄事房来。"
+        ],
+        [
+          "appear",
+          "daizong",
+          {
+            "at": [
+              6,
+              7
+            ]
+          }
+        ],
+        [
+          "appear",
+          "gongren-a"
+        ],
+        [
+          "appear",
+          "gongren-b"
+        ],
+        [
+          "move",
+          "daizong",
+          4,
+          7
+        ],
+        [
+          "face",
+          "songjiang",
+          "daizong"
+        ],
+        [
+          "say",
+          "songjiang",
+          "你们是甚么鸟人？我是玉皇大帝的女婿！丈人教我领十万天兵，来杀你江州人：阎罗大王做先锋，五道将军做合后，与我一颗金印，重八百余斤！杀你这般鸟人！"
+        ],
+        [
+          "say",
+          "gongren-a",
+          "（掩着鼻子）原来是个失心风的。我们拿他去何用？"
+        ],
+        [
+          "say",
+          "daizong",
+          "说得是。我们且去回话，要拿时，再来。"
+        ],
+        [
+          "leave",
+          "daizong"
+        ],
+        [
+          "leave",
+          "gongren-a"
+        ],
+        [
+          "leave",
+          "gongren-b"
+        ],
+        [
+          "title",
+          "江州府厅"
+        ],
+        [
+          "appear",
+          "caijiu"
+        ],
+        [
+          "appear",
+          "huangwenbing"
+        ],
+        [
+          "appear",
+          "daizong",
+          {
+            "at": [
+              11,
+              6
+            ]
+          }
+        ],
+        [
+          "face",
+          "daizong",
+          "caijiu"
+        ],
+        [
+          "face",
+          "caijiu",
+          "daizong"
+        ],
+        [
+          "say",
+          "daizong",
+          "禀相公：原来这宋江是个失心风的人，尿屎秽污全不顾，口里胡言乱语，浑身臭粪不可当，因此不敢拿来。"
+        ],
+        [
+          "say",
+          "caijiu",
+          "……原来是个疯子？"
+        ],
+        [
+          "face",
+          "huangwenbing",
+          "caijiu"
+        ],
+        [
+          "say",
+          "huangwenbing",
+          "相公休信这话。本人作的诗词、写的笔迹，不是有疯症的人，其中有诈。且唤管营来问：这人来时有疯，还是近日才疯？若是来时便疯，必是真症；若是近日才疯，必是诈风。"
+        ],
+        [
+          "appear",
+          "guanying"
+        ],
+        [
+          "face",
+          "guanying",
+          "caijiu"
+        ],
+        [
+          "say",
+          "guanying",
+          "这人来时，不见有疯病，敢只是近日举发此症。"
+        ],
+        [
+          "say",
+          "caijiu",
+          "既如此，不管他疯不疯，扛也与我扛将来！"
+        ],
+        [
+          "narrate",
+          "做公的只得去牢城营里，把宋江扛到厅下。"
+        ],
+        [
+          "leave",
+          "songjiang"
+        ],
+        [
+          "appear",
+          "songjiang",
+          {
+            "at": [
+              12,
+              7
+            ]
+          }
+        ],
+        [
+          "appear",
+          "gongren-a",
+          {
+            "at": [
+              11,
+              8
+            ]
+          }
+        ],
+        [
+          "appear",
+          "gongren-b",
+          {
+            "at": [
+              13,
+              8
+            ]
+          }
+        ],
+        [
+          "face",
+          "songjiang",
+          "caijiu"
+        ],
+        [
+          "say",
+          "songjiang",
+          "你是甚么鸟人，敢来问我！我是玉皇大帝的女婿，丈人教我领十万天兵——"
+        ],
+        [
+          "say",
+          "caijiu",
+          "这厮不打，如何肯招！左右，与我加力打！"
+        ],
+        [
+          "act",
+          "gongren-a",
+          "attack",
+          "songjiang"
+        ],
+        [
+          "act",
+          "songjiang",
+          "hurt"
+        ],
+        [
+          "act",
+          "gongren-b",
+          "attack",
+          "songjiang"
+        ],
+        [
+          "act",
+          "songjiang",
+          "hurt"
+        ],
+        [
+          "narrate",
+          "一连打了五十下，打得宋江皮开肉绽，昏晕了几次。戴宗在旁看了，只叫得苦，又没做道理救他处。"
+        ],
+        [
+          "say",
+          "songjiang",
+          "（喘息）……我自不合一时酒后，误写反诗，别无主意。"
+        ],
+        [
+          "narrate",
+          "蔡九知府取了招状，将一面二十五斤死囚枷枷了，推放大牢里收禁。"
+        ],
+        [
+          "bind",
+          "songjiang"
+        ],
+        [
+          "leave",
+          "songjiang"
+        ],
+        [
+          "leave",
+          "gongren-a"
+        ],
+        [
+          "leave",
+          "gongren-b"
+        ],
+        [
+          "leave",
+          "guanying"
+        ],
+        [
+          "say",
+          "huangwenbing",
+          "相公，此事不可迟。宜修一封书，差人星夜上京，禀明恩相：若要活的，便着一辆囚车解上京去；如不要活的，就这里斩首号令，以除大患。"
+        ],
+        [
+          "say",
+          "caijiu",
+          "通判见得极明。就差两院节级戴宗，赍了家书，星夜去东京走一遭。"
+        ],
+        [
+          "say",
+          "daizong",
+          "（心里只叫得苦）……小人领钧旨。"
+        ],
+        [
+          "narrate",
+          "戴宗回到牢里，嘱咐小牢子好生看觑宋江，早晚茶饭不缺；自己拴了甲马，作起神行法，取路投东京去了。"
+        ],
+        [
+          "say",
+          "hero",
+          "（城外下处）哥哥装疯也没瞒过黄文炳，吃了五十棍，下在死囚牢里……武龙且在江州守着，看戴院长此去如何。"
+        ],
+        [
+          "victory",
+          ""
+        ]
+      ]
+    }
+  ]
+}

@@ -37,7 +37,7 @@ export const CHAPTERS: ChapterDef[] = [
   { name: '石碣村三雄', stages: ['N-add15', 'Act13-2', 'N13', 'Act14-1'] },
   { name: '投奔梁山泊', stages: ['N-add16', 'Train2', 'Act14-2', 'Act14-3'] },
   { name: '梁山泊聚义', stages: ['N14', 'mainline/songjiang-yanshixi', 'mainline/songjiazhuang'] },
-  { name: '景阳冈打虎', stages: ['mainline/chaijin-liubin', 'mainline/jingyanggang', 'mainline/tiaolian', 'mainline/shizilou'] },
+  { name: '景阳冈打虎', stages: ['mainline/chaijin-liubin', 'mainline/jingyanggang', 'mainline/youjie', 'mainline/tiaolian', 'mainline/sheji', 'mainline/shizilou'] },
   // 负责人 2026-11-15：十字坡到鸳鸯楼合成一章（原第十七章 孟州风雨、第十八章 血溅鸳鸯楼）
   { name: '血溅鸳鸯楼', stages: ['mainline/shizipo', 'mainline/anpingzhai', 'mainline/kuaihuolin', 'mainline/zhangfu', 'mainline/feiyunpu', 'mainline/yuanyanglou'] },
   // 负责人 2026-11-16：鸳鸯楼后众人散去，武龙、李逵、花荣随武松；十字坡扮行者为开场剧情，蜈蚣岭夜战（原著第 31–32 回）；
@@ -50,14 +50,14 @@ export const CHAPTERS: ChapterDef[] = [
   { name: '夜走瓦砾场', stages: ['mainline/yekun', 'mainline/yeshuo', 'mainline/gongpo', 'mainline/duiyingshan', 'mainline/liufeng', 'mainline/shiyong'] },
   // 负责人 2026-11-19：宋江刺配江州（原著第 36 回）：奔丧归庄（选项）、梁山截路（宋江劝住）、梁山送别、揭阳岭（限时救人）；武龙受吴用之托一路暗中护送
   { name: '刺配江州', stages: ['mainline/bensang', 'mainline/toushou', 'mainline/liangshan-jielu', 'mainline/liangshan-songbie', 'mainline/jieyangling', 'mainline/jieyangzhen', 'mainline/mujiazhuang', 'mainline/chuanhuoer'] },
-  { name: '浔阳江头', stages: ['mainline/jiangzhou-laocheng', 'mainline/dufang', 'mainline/pipating', 'mainline/xunyanglou'] },
+  { name: '浔阳江头', stages: ['mainline/jiangzhou-laocheng', 'mainline/dufang', 'mainline/pipating', 'mainline/xunyanglou', 'mainline/zhuangfeng'] },
   // 负责人 2026-11-19：戴宗送信上东京（原著第 39 回）：朱贵酒店、梁山定计、赚萧让金大坚、假信被识破；新好汉朱贵、萧让、金大坚
   { name: '戴宗传假信', stages: ['mainline/zhuguidian', 'mainline/liangshan-dingji', 'mainline/zhuanshang', 'mainline/jiaxin'] },
   { name: '江州劫法场', stages: ['mainline/fachang', 'mainline/bailongmiao'] },
   // 负责人 2026-11-21：智取无为军（原著第 41 回）：薛永、侯健、白胜潜入城中摸清两座黄宅，侯健骗开黄文炳家大门，武龙、晁盖杀入放火；
   // 江上擒黄文炳只用对白，穆家庄割黄文炳为过场；黄门山收四人先不做
   // 负责人 2026-12-01：章末过场 juyiting「宋公明上梁山」（原著第 41 回末–42 回开头）：聚义厅让位、新旧头领分左右坐、李逵闹做皇帝、宋江下山取父
-  { name: '智取无为军', stages: ['mainline/wuweijun', 'mainline/jiehuang', 'mainline/juyiting'] },
+  { name: '智取无为军', stages: ['mainline/wuweijun', 'mainline/jiehuang', 'mainline/huangmenshan', 'mainline/juyiting'] },
   // 负责人 2026-11-21：还道村受天书（原著第 42 回）：宋江独自回乡被赵能、赵得追进还道村玄女庙，黑尘怪风吹散土兵，
   // 玄女授三卷天书；李逵、刘唐、石勇、李立和黄门山的欧鹏、陶宗旺（友军）杀进庙来；
   // 回山之后父子团圆、宋江讲天书、公孙胜辞行回蓟州（过场 tuanyuan）
