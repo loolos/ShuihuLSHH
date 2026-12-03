@@ -367,7 +367,7 @@ function startGame(assets: Assets) {
     },
   });
   // 水浒大富翁（src/game/fuweng.ts）：标题画面和城镇酒店都能进
-  const fuweng = new FuwengUI((h) => (typeof h.face === 'number' ? headUrl(h.face) : (packFaceUrl('mainline', h.face) ?? null)));
+  const fuweng = new FuwengUI((h) => (typeof h.face === 'number' ? headUrl(h.face) : (packFaceUrl('mainline', h.face) ?? null)), assets);
   town.onFuweng = () => fuweng.show({ from: '酒店', onExit: () => town.backToInn() });
   /** 酒店请客（src/rules/feast.ts）：这一城能不能请、请了管哪几关（分路的两关都算） */
   const feastOption = (key: string, n: ReturnType<typeof nextOf>, resolve: (k: string) => number | undefined) => {

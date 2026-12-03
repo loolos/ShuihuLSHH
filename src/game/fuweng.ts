@@ -13,7 +13,10 @@ import {
   type HeroDef,
   type HeroId,
 } from '../rules/fuweng.ts';
+import { EVENTS, FACTION_NAMES, type Faction } from '../rules/fuweng-events.ts';
 import { music } from './music.ts';
+import type { Assets } from './assets.ts';
+import { FuwengBoard, SPOTS, facingBetween, type TokenView } from './fuweng-board.ts';
 import { sound } from './sound.ts';
 
 const SAVE_KEY = 'shuihu.fuweng';
@@ -21,6 +24,12 @@ const PREFS_KEY = 'shuihu.fuweng.prefs';
 /** 四家的颜色：地产的底色、棋子的边框 */
 const SEAT_COLORS = ['#e0b04a', '#d0503e', '#4f9fd0', '#7cc06a'];
 const DICE = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+/** 动画快慢（毫秒）：真人看得清，电脑快一些（负责人 2026-12-03：电脑行动快一点，不用一直等）；电脑「快进」时不放动画 */
+const PACE = {
+  human: { think: 0, dice: 380, step: 200, card: 1100, log: 140 },
+  ai: { think: 160, dice: 220, step: 95, card: 650, log: 60 },
+  skip: { think: 0, dice: 0, step: 0, card: 0, log: 0 },
+};
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
   const e = document.createElement(tag);
@@ -29,14 +38,6 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: 
   return e;
 };
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
-/** 第 i 格在 8 × 8 外圈上的行列：梁山泊在右下角，沿底边往左、左边往上、顶边往右、右边往下 */
-export function tileCell(i: number): [row: number, col: number] {
-  if (i < 7) return [7, 7 - i];
-  if (i < 14) return [7 - (i - 7), 0];
-  if (i < 21) return [0, i - 14];
-  return [i - 21, 7];
-}
 
 function loadJson<T>(key: string): T | null {
   try {
@@ -59,6 +60,8 @@ interface Prefs {
   hero: HeroId;
   rivals: number;
   rounds: number;
+  /** 电脑回合快进（不放动画） */
+  skipAi?: boolean;
 }
 
 export interface FuwengShowOptions {
@@ -81,8 +84,17 @@ export class FuwengUI {
   private info: number | null = null;
   private lastCard: { deck: string; title: string; text: string } | null = null;
   private logLines: { text: string; who?: number }[] = [];
+  private board: FuwengBoard;
+  private side: HTMLElement | null = null;
+  private boardBox: HTMLElement | null = null;
+  /** 棋子的朝向、正在走的那一步 */
+  private facing: number[] = [];
+  private walk: { who: number; from: number; to: number; t0: number; ms: number } | null = null;
+  private raf = 0;
+  private skipAi = false;
 
-  constructor(private face: (h: HeroDef) => string | null) {
+  constructor(private face: (h: HeroDef) => string | null, assets: Assets) {
+    this.board = new FuwengBoard(assets);
     this.root = document.getElementById('fuweng')!;
     window.addEventListener(
       'keydown',
@@ -91,10 +103,8 @@ export class FuwengUI {
         e.stopPropagation();
         if (e.key === 'Escape') {
           e.preventDefault();
-          if (this.info !== null) {
-            this.info = null;
-            this.render();
-          } else this.quit();
+          if (this.info !== null) this.select(null);
+          else this.quit();
         } else if ((e.key === ' ' || e.key === 'Enter') && !(document.activeElement instanceof HTMLButtonElement)) {
           const b = this.root.querySelector<HTMLButtonElement>('.fw-actions button.primary:not(:disabled)');
           if (b) {
@@ -120,6 +130,8 @@ export class FuwengUI {
   }
 
   private close() {
+    cancelAnimationFrame(this.raf);
+    this.side = this.boardBox = null;
     this.epoch++;
     this.busy = false;
     this.g = null;
@@ -150,6 +162,9 @@ export class FuwengUI {
   // ------------------------------------------------------------ 开局
 
   private setup() {
+    cancelAnimationFrame(this.raf);
+    this.side = this.boardBox = null;
+    this.g = null;
     const prefs: Prefs = { hero: 'songjiang', rivals: 3, rounds: 30, ...loadJson<Prefs>(PREFS_KEY) };
     const saved = loadJson<GameState>(SAVE_KEY);
     const page = el('div', 'fw-setup');
@@ -158,7 +173,7 @@ export class FuwengUI {
     back.type = 'button';
     back.onclick = () => this.close();
     head.append(back, el('h2', undefined, '水浒大富翁'));
-    page.append(head, el('p', 'fw-hint', '掷骰子绕着江湖走一圈：买下州县、山寨、酒店收过路银，走到自己的州县上加盖茶坊、酒楼、庄园。别人倾家荡产就出局；打满轮数时身家（现银 + 地产 + 建筑）最多的赢。'));
+    page.append(head, el('p', 'fw-hint', '掷骰子绕着江湖走一圈：买下州县、山寨、酒店收过路银，走到自己的州县上加盖茶坊、酒楼、庄园。别人倾家荡产就出局；打满轮数时身家（现银 + 地产 + 建筑）最多的赢。路上会碰到原著里的事，有的要你选择：劫不劫生辰纲、入不入伙……和官府、绿林、柴家庄的关系会变，得罪官府就被通缉，被官差撞见要下狱。'));
 
     if (saved && saved.phase !== 'over') {
       const cont = el('button', 'primary fw-continue');
@@ -219,16 +234,100 @@ export class FuwengUI {
     go.focus({ preventScroll: true });
   }
 
-  private start(g: Fuweng) {
+  private async start(g: Fuweng) {
+    const epoch = ++this.epoch;
+    const msg = el('p', 'fw-loading', '正在准备棋盘…');
+    this.root.replaceChildren(msg);
+    try {
+      await this.board.load((m) => (msg.textContent = m));
+    } catch (e) {
+      msg.textContent = `棋盘素材下载失败：${(e as Error).message}。请检查网络后重试。`;
+      return;
+    }
+    if (epoch !== this.epoch) return;
     this.g = g;
+    this.skipAi = !!loadJson<Prefs>(PREFS_KEY)?.skipAi;
     this.shownPos = g.s.players.map((p) => p.pos);
     this.shownCash = g.s.players.map((p) => p.cash);
+    this.facing = g.s.players.map(() => 1);
+    this.walk = null;
     this.info = null;
+    this.board.selected = null;
     this.lastCard = null;
     this.logLines = [{ text: g.s.round === 1 && g.s.turn === 0 && g.s.phase === 'start' ? '各路好汉齐聚梁山泊，开局！' : '接着上一局。' }];
     this.quitArmed = false;
+    // 左边（手机上面）棋盘画布，右边（手机下面）操作、各家、记录
+    const wrap = el('div', 'fw-game');
+    this.boardBox = el('div', 'fw-boardbox');
+    this.boardBox.append(this.board.canvas);
+    this.board.canvas.onclick = (e) => {
+      const r = this.board.canvas.getBoundingClientRect();
+      const i = this.board.tileAt(e.clientX - r.left, e.clientY - r.top, r.width);
+      this.select(i === this.info ? null : i);
+    };
+    this.side = el('div', 'fw-side');
+    wrap.append(this.boardBox, this.side);
+    this.root.replaceChildren(wrap);
     this.render();
+    const frame = (now: number) => {
+      if (!this.g || !this.boardBox) return;
+      this.drawBoard(now);
+      this.raf = requestAnimationFrame(frame);
+    };
+    this.raf = requestAnimationFrame(frame);
     void this.loop();
+  }
+
+  private select(i: number | null) {
+    this.info = i;
+    this.board.selected = i;
+    this.render();
+  }
+
+  /** 画布在页面上的宽度：电脑上占满左边但不超过窗口高度，手机上至少 560 像素宽（左右卷动看） */
+  private boardWidth(): number {
+    const box = this.boardBox!;
+    const ratio = this.board.canvas.height && this.board.canvas.width ? this.board.canvas.height / this.board.canvas.width : 0.61;
+    const narrow = window.innerWidth <= 760 || window.innerWidth / window.innerHeight < 1.25;
+    if (narrow) return Math.max(box.clientWidth, 560);
+    return Math.min(box.clientWidth, (window.innerHeight - 20) / ratio);
+  }
+
+  private drawBoard(now: number) {
+    const g = this.g!, s = g.s;
+    const tokens: TokenView[] = s.players.map((p, k) => {
+      let pos = SPOTS[this.shownPos[k]].stand, walking = false;
+      const w = this.walk;
+      if (w && w.who === k) {
+        const t = Math.min(1, (now - w.t0) / w.ms);
+        const a = SPOTS[w.from].stand, b = SPOTS[w.to].stand;
+        pos = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+        walking = t < 1;
+      }
+      return {
+        hero: p.hero,
+        color: SEAT_COLORS[k],
+        x: pos.x,
+        y: pos.y,
+        facing: this.facing[k] ?? 1,
+        walking,
+        current: k === s.turn && s.phase !== 'over',
+        out: p.out,
+        stars: g.wanted(k),
+      };
+    });
+    const cssW = this.boardWidth();
+    this.board.canvas.style.width = `${cssW}px`;
+    this.board.draw(s, tokens, SEAT_COLORS, cssW, now);
+  }
+
+  /** 手机上棋盘左右卷动：跟着正在走的棋子 */
+  private follow(i: number) {
+    const box = this.boardBox;
+    if (!box || box.scrollWidth <= box.clientWidth + 4) return;
+    const x = this.board.standX(i, this.board.canvas.getBoundingClientRect().width);
+    const want = x - box.clientWidth / 2;
+    if (Math.abs(box.scrollLeft - want) > box.clientWidth * 0.3) box.scrollTo({ left: want, behavior: 'smooth' });
   }
 
   // ------------------------------------------------------------ 流程
@@ -250,7 +349,7 @@ export class FuwengUI {
           await this.play(g.take(), epoch);
           continue;
         }
-        await sleep(g.s.phase === 'start' ? 450 : 250);
+        await sleep(this.pace(g.s.turn).think * (g.s.phase === 'start' ? 2 : 1));
         if (epoch !== this.epoch) break;
         g.aiStep();
         await this.play(g.take(), epoch);
@@ -273,43 +372,67 @@ export class FuwengUI {
     saveJson(SAVE_KEY, g.s.phase === 'over' ? null : g.s);
   }
 
+  private pace(who: number) {
+    const p = this.g!.s.players[who];
+    return p.human ? PACE.human : this.skipAi ? PACE.skip : PACE.ai;
+  }
+
   /** 播放一串事件：骰子、走棋、抽卡、记录 */
   private async play(beats: Beat[], epoch: number) {
+    const g = this.g!;
     for (const b of beats) {
       if (epoch !== this.epoch) return;
+      const pace = this.pace(b.t === 'log' || b.t === 'cash' ? g.s.turn : b.who);
       switch (b.t) {
         case 'dice':
-          sound.play('click');
+          if (pace.dice) sound.play('click');
           this.render(b.dice);
-          await sleep(350);
+          await sleep(pace.dice);
           break;
-        case 'move':
+        case 'move': {
+          // 一步一步走；直接押去牢城营这种（只有一格且不相邻）就瞬移
+          const d = (b.path[0] - this.shownPos[b.who] + BOARD.length) % BOARD.length;
+          const far = b.path.length === 1 && d !== 1 && d !== BOARD.length - 1;
           for (const i of b.path) {
+            const from = this.shownPos[b.who];
+            if (!far && pace.step) {
+              this.facing[b.who] = facingBetween(from, i);
+              this.walk = { who: b.who, from, to: i, t0: performance.now(), ms: pace.step };
+              this.follow(i);
+              await sleep(pace.step);
+            }
+            this.walk = null;
             this.shownPos[b.who] = i;
-            this.render();
-            await sleep(b.path.length > 1 ? 110 : 250);
           }
+          if (far) await sleep(pace.step * 2);
           break;
+        }
         case 'card':
           this.lastCard = { deck: b.deck === 'jinnang' ? '锦囊' : '江湖传闻', title: b.card.title, text: b.card.text };
           this.logLines.push({ text: `【${this.lastCard.deck}·${b.card.title}】${b.card.text}`, who: b.who });
-          sound.play('status');
+          if (pace.card) sound.play('status');
           this.render();
-          await sleep(1100);
+          await sleep(pace.card);
+          break;
+        case 'event':
+          this.lastCard = { deck: '江湖奇遇', title: b.title, text: b.text };
+          if (pace.card) sound.play('status');
+          this.render();
+          await sleep(pace.card);
           break;
         case 'cash':
           this.shownCash[b.who] += b.delta;
-          if (b.delta < 0 && this.g!.s.players[b.who].human) sound.play('hit');
+          if (b.delta < 0 && g.s.players[b.who].human) sound.play('hit');
           break;
         case 'log':
           this.logLines.push({ text: b.text, who: b.who });
-          this.render();
-          await sleep(220);
+          if (pace.log) this.render();
+          await sleep(pace.log);
           break;
       }
     }
     // 动画放完，显示和规则对齐
-    const g = this.g!;
+    this.walk = null;
     this.shownPos = g.s.players.map((p) => p.pos);
     this.shownCash = g.s.players.map((p) => p.cash);
     if (this.logLines.length > 80) this.logLines.splice(0, this.logLines.length - 80);
@@ -334,45 +457,9 @@ export class FuwengUI {
 
   private render(dice?: number[]) {
     const g = this.g;
-    if (!g) return;
-    const s = g.s;
-    const wrap = el('div', 'fw-game');
-    const board = el('div', 'fw-board');
-    BOARD.forEach((t, i) => {
-      const [r, c] = tileCell(i);
-      const cell = el('button', `fw-tile fw-${t.kind}${r === 0 || r === 7 ? (c === 0 || c === 7 ? ' fw-corner' : '') : ''}`);
-      cell.type = 'button';
-      cell.style.gridArea = `${r + 1} / ${c + 1}`;
-      const o = s.owner[i];
-      if (o !== null) cell.style.setProperty('--own', SEAT_COLORS[o]);
-      if (o !== null) cell.classList.add('owned');
-      if (t.group !== undefined) cell.style.setProperty('--grp', GROUP_COLORS[t.group]);
-      cell.append(el('span', 'fw-name', t.name));
-      if (s.level[i]) cell.append(el('span', 'fw-lv', LEVEL_NAMES[s.level[i]]));
-      else if (t.price && o === null) cell.append(el('span', 'fw-price', `${t.price}`));
-      else if (t.kind === 'pot' && s.pot) cell.append(el('span', 'fw-price', `${s.pot}`));
-      const toks = el('span', 'fw-tokens');
-      s.players.forEach((p, k) => {
-        if (p.out || this.shownPos[k] !== i) return;
-        const img = this.faceImg(heroOf(p.hero), 'fw-token');
-        img.style.borderColor = SEAT_COLORS[k];
-        if (k === s.turn) img.classList.add('cur');
-        toks.append(img);
-      });
-      cell.append(toks);
-      cell.onclick = () => {
-        this.info = this.info === i ? null : i;
-        this.render();
-      };
-      if (this.info === i) cell.classList.add('sel');
-      board.append(cell);
-    });
-    board.append(this.center(dice));
-    const side = el('div', 'fw-side');
-    side.append(this.playersPanel(), this.logPanel());
-    wrap.append(board, side);
-    this.root.replaceChildren(wrap);
-    const log = this.root.querySelector('.fw-log');
+    if (!g || !this.side) return;
+    this.side.replaceChildren(this.center(dice), this.playersPanel(), this.logPanel());
+    const log = this.side.querySelector('.fw-log');
     if (log) log.scrollTop = log.scrollHeight;
   }
 
@@ -383,8 +470,16 @@ export class FuwengUI {
     const quit = el('button', this.quitArmed ? 'danger' : undefined, this.quitArmed ? '再点一下退出（这局会保存）' : `‹ ${this.o.from}`);
     quit.type = 'button';
     quit.onclick = () => this.quit();
-    top.append(quit, el('span', 'fw-round', s.rounds ? `第 ${Math.min(s.round, s.rounds)} / ${s.rounds} 轮` : `第 ${s.round} 轮`));
-    box.append(top, el('div', 'fw-title', '水浒大富翁'));
+    const skip = el('button', this.skipAi ? 'on' : undefined, this.skipAi ? '电脑快进：开' : '电脑快进：关');
+    skip.type = 'button';
+    skip.title = '开了以后电脑的回合不放动画，一下走完';
+    skip.onclick = () => {
+      this.skipAi = !this.skipAi;
+      saveJson(PREFS_KEY, { ...loadJson<Prefs>(PREFS_KEY), skipAi: this.skipAi });
+      this.render();
+    };
+    top.append(quit, el('span', 'fw-round', s.rounds ? `第 ${Math.min(s.round, s.rounds)} / ${s.rounds} 轮` : `第 ${s.round} 轮`), skip);
+    box.append(top);
 
     if (this.info !== null) {
       box.append(this.tileInfo(this.info));
@@ -420,6 +515,9 @@ export class FuwengUI {
         }
       } else if (s.phase === 'rolled') {
         acts.append(this.btn(`走 ${s.dice.reduce((a, b) => a + b, 0)} 步`, () => g.go(), true), this.btn(`重掷（还剩 ${p.rerolls} 次）`, () => g.reroll()));
+      } else if (s.phase === 'choice' && s.choice != null) {
+        acts.classList.add('fw-choices');
+        EVENTS[s.choice].options!.forEach((o, k) => acts.append(this.btn(o.label, () => g.choose(k), k === 0)));
       } else if (s.phase === 'buy') {
         const i = p.pos, t = BOARD[i];
         if (g.offer === 'buy') {
@@ -480,10 +578,7 @@ export class FuwengUI {
     if (!compact) {
       const close = el('button', undefined, '收起');
       close.type = 'button';
-      close.onclick = () => {
-        this.info = null;
-        this.render();
-      };
+      close.onclick = () => this.select(null);
       const acts = el('div', 'fw-actions');
       acts.append(close);
       box.append(acts);
@@ -507,6 +602,7 @@ export class FuwengUI {
         el('div', undefined, `${h.name} `),
         el('div', 'fw-cash', p.out ? '出局' : `${this.shownCash[k]} 两`),
         el('div', 'fw-tags', `${tags}${p.out ? '' : ` · 身家 ${g.worth(k)}`}`),
+        this.repLine(p.rep, g.wanted(k)),
         el('div', 'fw-skill', `【${h.skill}】${h.text}`),
       );
       txt.firstChild!.appendChild(el('span', 'fw-nick', h.nick));
@@ -514,6 +610,18 @@ export class FuwengUI {
       box.append(row);
     });
     return box;
+  }
+
+  /** 三方关系：官府为负显示成通缉星 */
+  private repLine(r: Record<Faction, number>, stars: number) {
+    const line = el('div', 'fw-rep');
+    const fmt = (n: number) => (n > 0 ? `+${n}` : `${n}`);
+    for (const f of ['gov', 'lulin', 'chai'] as Faction[]) {
+      const sp = el('span', r[f] > 0 ? 'good' : r[f] < 0 ? 'bad' : undefined, `${FACTION_NAMES[f]} ${fmt(r[f])}`);
+      line.append(sp);
+    }
+    if (stars) line.append(el('span', 'wanted', `通缉${'★'.repeat(stars)}`));
+    return line;
   }
 
   private logPanel() {

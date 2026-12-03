@@ -50,6 +50,7 @@ describe('水浒大富翁', () => {
     g.s.phase = 'rolled';
     g.s.dice = [1, 1];
     g.go();
+    if ((g.s.phase as string) === 'choice') g.choose(1); // 阳谷县的选择事
     expect(g.offer).toBe('build');
     g.buy(true);
     expect(g.s.level[a]).toBe(1);
@@ -72,6 +73,7 @@ describe('水浒大富翁', () => {
     g.s.dice = [1, 1];
     const before = g.s.players[0].cash;
     g.go();
+    if ((g.s.phase as string) === 'choice') g.choose(1); // 太尉府：装作没听见
     expect(p.out).toBe(true);
     expect(g.s.players[0].cash - before).toBe(100 + 30);
     expect(g.s.winner).toBe(0);
@@ -87,5 +89,30 @@ describe('水浒大富翁', () => {
     g.next();
     expect(g.s.turn).toBe(0);
     expect(g.s.players[0].jail).toBe(0);
+  });
+});
+
+describe('水浒大富翁 · 江湖关系', () => {
+  it('黄泥冈有生辰纲时问劫不劫；劫了得罪官府、绿林看重', () => {
+    const g = new Fuweng({ seats: seats(['linchong', 'chaijin']), rounds: 0, seed: 5 });
+    g.s.pot = 300;
+    const p = g.s.players[0];
+    p.pos = 12;
+    g.s.phase = 'rolled';
+    g.s.dice = [1, 1];
+    g.go();
+    expect(g.s.phase).toBe('choice');
+    const cash = p.cash;
+    g.choose(0);
+    expect(p.cash).toBe(cash + 300);
+    expect(p.rep.gov).toBe(-1);
+    expect(p.rep.lulin).toBe(1);
+    expect(g.wanted(0)).toBe(1);
+  });
+
+  it('柴进开局和柴家庄关系 +2', () => {
+    const g = new Fuweng({ seats: seats(['chaijin', 'wusong']), rounds: 0, seed: 1 });
+    expect(g.s.players[0].rep.chai).toBe(2);
+    expect(g.s.players[1].rep.chai).toBe(0);
   });
 });

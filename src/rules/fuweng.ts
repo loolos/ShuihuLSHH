@@ -1,5 +1,6 @@
 // 水浒大富翁【新：负责人 2026-12-03 要求】：掷骰绕一圈棋盘、买州县和山寨收过路银、锦囊与江湖传闻、好汉各有一个本事。
 // 纯规则，不依赖界面；界面在 src/game/fuweng.ts。设计见 docs/design/15.42.md。
+import { EVENTS, FACTION_NAMES, REP_MAX, REP_MIN, type Faction, type Fx, type PlaceEvent } from './fuweng-events.ts';
 
 export type TileKind = 'start' | 'town' | 'camp' | 'inn' | 'card' | 'tax' | 'jail' | 'pot' | 'gojail';
 export type Deck = 'jinnang' | 'chuanwen';
@@ -99,24 +100,10 @@ export const heroOf = (id: HeroId) => HEROES.find((h) => h.id === id)!;
 
 // ---------------------------------------------------------------- 卡
 
-type CardFx =
-  | { t: 'gain'; n: number }
-  | { t: 'pay'; n: number }
-  | { t: 'to'; tile: number }
-  | { t: 'back'; n: number }
-  | { t: 'jail' }
-  | { t: 'pardon' }
-  | { t: 'payEach'; n: number }
-  | { t: 'collectEach'; n: number }
-  | { t: 'repair'; n: number }
-  | { t: 'skip' }
-  | { t: 'steal'; n: number }
-  | { t: 'nearestCamp' };
-
 export interface Card {
   title: string;
   text: string;
-  fx: CardFx;
+  fx: Fx;
 }
 
 const at = (name: string) => BOARD.findIndex((t) => t.name === name);
@@ -169,12 +156,16 @@ export interface Player {
   skip: boolean;
   /** 本回合掷出对子的次数 */
   doubles: number;
+  /** 和官府、绿林、柴家庄的关系（-3 到 +3）；官府为负 = 被通缉，星级 = 负几 */
+  rep: Record<Faction, number>;
 }
 
 export type Beat =
   | { t: 'dice'; who: number; dice: number[] }
   | { t: 'move'; who: number; path: number[] }
   | { t: 'card'; who: number; deck: Deck; card: Card }
+  /** 地点事件（奇遇、选择事的结果） */
+  | { t: 'event'; who: number; title: string; text: string }
   | { t: 'log'; text: string; who?: number }
   | { t: 'cash'; who: number; delta: number };
 
@@ -185,6 +176,8 @@ export type Phase =
   | 'rolled'
   /** 停在没主的州县、山寨、酒店上，问买不买 */
   | 'buy'
+  /** 地点事件要你做选择（s.choice） */
+  | 'choice'
   /** 这一步做完了：对子可再掷，否则结束回合 */
   | 'done'
   | 'over';
@@ -211,6 +204,8 @@ export interface GameState {
   decks: Record<Deck, number[]>;
   winner: number | null;
   seed: number;
+  /** 正在等的选择事：EVENTS 里的序号 */
+  choice?: number | null;
 }
 
 const START_CASH = 1500;
@@ -225,6 +220,7 @@ export class Fuweng {
   static load(state: GameState): Fuweng {
     const g = new Fuweng({ seats: state.players.map((p) => ({ hero: p.hero, human: p.human })), rounds: state.rounds, seed: 1 });
     g.s = structuredClone(state);
+    for (const p of g.s.players) p.rep ??= { gov: 0, lulin: 0, chai: 0 }; // 旧存档没有关系值
     return g;
   }
 
@@ -243,6 +239,7 @@ export class Fuweng {
         pardons: 0,
         skip: false,
         doubles: 0,
+        rep: { gov: 0, lulin: 0, chai: x.hero === 'chaijin' ? 2 : 0 },
       })),
       owner: BOARD.map(() => null),
       level: BOARD.map(() => 0),
@@ -501,8 +498,107 @@ export class Fuweng {
     }
   }
 
-  /** 停下以后的结算 */
-  private land(who: number) {
+  /** 停下以后：先看地点事件（通缉、奇遇、选择），再照常结算；events = false 时（卡、事件把人挪过来）不再触发事件 */
+  private land(who: number, events = true) {
+    const s = this.s;
+    s.phase = 'done';
+    if (events && this.arrive(who)) {
+      if (s.winner !== null) s.phase = 'over';
+      return;
+    }
+    this.settle(who, !events);
+  }
+
+  /** 通缉 星级 */
+  wanted(who: number): number {
+    return Math.max(0, -this.s.players[who].rep.gov);
+  }
+
+  /** 事件的条件 */
+  private eventOk(e: PlaceEvent, who: number): boolean {
+    const s = this.s, p = s.players[who], i = p.pos;
+    if (!e.at.includes(BOARD[i].name)) return false;
+    if (e.hero && e.hero !== p.hero) return false;
+    if (e.notHero && e.notHero === p.hero) return false;
+    for (const w of e.when ?? []) {
+      if (w === 'unowned' && s.owner[i] !== null) return false;
+      if (w === 'others' && s.owner[i] === who) return false;
+      if (w === 'pot' && !s.pot) return false;
+      if (w === 'wanted' && !this.wanted(who)) return false;
+      if (w === 'notFriend' && p.rep.lulin >= 1) return false;
+      if (w === 'govLow' && p.rep.gov >= 2) return false;
+    }
+    return true;
+  }
+
+  /** 到了一个地方：被官差拿下、柴家庄收留、奇遇或选择事。返回 true = 这一步到此为止（被抓、被挪走或要做选择） */
+  private arrive(who: number): boolean {
+    const s = this.s, p = s.players[who], t = BOARD[p.pos];
+    // 通缉：停在别人的州县上，每颗星 12% 的机会被官差认出来
+    const stars = this.wanted(who);
+    if (stars && t.kind === 'town' && s.owner[p.pos] !== who && this.rand() < 0.12 * stars) {
+      this.event(who, '官差拿人', `${t.name}的做公的认出了${p.name}的海捕文书（通缉${'★'.repeat(stars)}）。`);
+      if (p.rep.lulin >= 2 && this.rand() < 0.5) {
+        this.log(`绿林兄弟半路劫了囚车，把${p.name}救走了！`, who);
+        return false;
+      }
+      this.log(`${p.name}被拿下，押入牢城营。`, who);
+      this.sendToJail(who);
+      s.again = false;
+      return true;
+    }
+    // 柴家庄关系好：到沧州领钱，还能藏身（通缉降一级）
+    if (t.name === '沧州' && p.rep.chai >= 2) {
+      this.log(`柴大官人留${p.name}在庄上住了几日，送上 100 两${p.rep.gov < 0 ? '，又托人在官府那边说情（通缉降一级）' : ''}。`, who);
+      this.cash(who, 100);
+      if (p.rep.gov < 0) p.rep.gov++;
+    }
+    // 依次：好汉专属、要选择的、随机的；碰上一件就停
+    for (const e of EVENTS) {
+      if (!this.eventOk(e, who) || this.rand() >= e.p) continue;
+      const k = EVENTS.indexOf(e);
+      if (e.options) {
+        s.choice = k;
+        s.phase = 'choice';
+        this.beats.push({ t: 'event', who, title: e.title, text: e.text });
+        return true;
+      }
+      this.event(who, e.title, e.text);
+      return this.applyAll(who, e.fx ?? []);
+    }
+    return false;
+  }
+
+  private event(who: number, title: string, text: string) {
+    this.beats.push({ t: 'event', who, title, text });
+    this.log(`【${title}】${text}`, who);
+  }
+
+  /** 依次生效；人被挪走、下狱或出局就返回 true */
+  private applyAll(who: number, fxs: Fx[]): boolean {
+    const p = this.s.players[who], pos = p.pos;
+    for (const fx of fxs) {
+      if (p.out) return true;
+      this.applyFx(who, fx);
+    }
+    return p.out || p.jail > 0 || p.pos !== pos;
+  }
+
+  /** 选择事选了第 k 项 */
+  choose(k: number): boolean {
+    const s = this.s, who = s.turn, e = s.choice != null ? EVENTS[s.choice] : undefined;
+    if (s.phase !== 'choice' || !e?.options?.[k]) return false;
+    const o = e.options[k];
+    s.choice = null;
+    s.phase = 'done';
+    this.log(`${this.cur.name}：${o.label}`, who);
+    if (!this.applyAll(who, o.fx)) this.settle(who, false);
+    if (s.winner !== null) s.phase = 'over';
+    return true;
+  }
+
+  /** 照常结算：买地、交过路银、抽卡、课税……；autoPot = 黄泥冈直接劫（没经过选择事时） */
+  private settle(who: number, autoPot: boolean) {
     const s = this.s, p = s.players[who], i = p.pos, t = BOARD[i];
     s.phase = 'done';
     switch (t.kind) {
@@ -521,11 +617,17 @@ export class Fuweng {
         this.drawCard(who, t.deck!);
         break;
       case 'tax':
+        if (p.rep.gov >= 2) {
+          this.log(`官府上下都认得${p.name}，课税免了。`, who);
+          break;
+        }
         this.log(`${p.name}被官府课税 ${t.tax} 两。`, who);
         this.charge(who, t.tax!, null);
         break;
       case 'pot':
-        if (s.pot) {
+        if (!autoPot) {
+          if (!s.pot) this.log(`${p.name}在黄泥冈歇脚，这回没有生辰纲可劫。`, who);
+        } else if (s.pot) {
           this.log(`${p.name}在黄泥冈智取生辰纲，劫得 ${s.pot} 两！`, who);
           this.cash(who, s.pot);
           s.pot = 0;
@@ -550,7 +652,11 @@ export class Fuweng {
       return;
     }
     const roll = s.dice.reduce((a, b) => a + b, 0);
-    const n = this.rent(i, roll);
+    let n = this.rent(i, roll);
+    if (t.kind === 'camp' && p.rep.lulin >= 2) {
+      n = Math.ceil(n / 2);
+      this.log(`山上认得${p.name}是绿林兄弟，过路银减半。`, who);
+    }
     if (p.hero === 'shiqian' && this.rand() < 1 / 4) {
       this.log(`${p.name}飞檐走壁，没交${owner.name} ${n} 两过路银就溜了。`, who);
       return;
@@ -606,7 +712,11 @@ export class Fuweng {
     if (!s.decks[deck].length) s.decks[deck] = this.shuffle(CARDS[deck].length);
     const c = CARDS[deck][s.decks[deck].shift()!];
     this.beats.push({ t: 'card', who, deck, card: c });
-    const fx = c.fx;
+    this.applyFx(who, c.fx);
+  }
+
+  private applyFx(who: number, fx: Fx) {
+    const s = this.s, p = s.players[who];
     const others = s.players.map((_, k) => k).filter((k) => k !== who && !s.players[k].out);
     switch (fx.t) {
       case 'gain':
@@ -617,12 +727,43 @@ export class Fuweng {
         break;
       case 'to':
         this.moveTo(who, fx.tile);
-        this.land(who);
+        this.land(who, false);
+        break;
+      case 'goto':
+        this.moveTo(who, BOARD.findIndex((t) => t.name === fx.name));
+        this.land(who, false);
         break;
       case 'back':
         this.advance(who, -fx.n);
-        this.land(who);
+        this.land(who, false);
         break;
+      case 'payOwner': {
+        const o = s.owner[p.pos];
+        this.charge(who, fx.n, o === null || o === who ? null : o);
+        break;
+      }
+      case 'rep': {
+        const old = p.rep[fx.f];
+        p.rep[fx.f] = Math.max(REP_MIN, Math.min(REP_MAX, old + fx.n));
+        const d = p.rep[fx.f] - old;
+        if (d) this.log(`${p.name}和${FACTION_NAMES[fx.f]}的关系 ${d > 0 ? '+' : ''}${d}（现在 ${p.rep[fx.f] > 0 ? '+' : ''}${p.rep[fx.f]}）${fx.f === 'gov' && p.rep.gov < 0 ? `，通缉${'★'.repeat(-p.rep.gov)}` : ''}。`, who);
+        break;
+      }
+      case 'pot':
+        if (s.pot) {
+          this.log(`${p.name}劫走生辰纲 ${s.pot} 两！`, who);
+          this.cash(who, s.pot);
+          s.pot = 0;
+        }
+        break;
+      case 'claim': {
+        const i = fx.name ? BOARD.findIndex((t) => t.name === fx.name) : p.pos;
+        if (s.owner[i] === null && BOARD[i].price) {
+          s.owner[i] = who;
+          this.log(`${BOARD[i].name}归了${p.name}。`, who);
+        } else this.cash(who, fx.n);
+        break;
+      }
       case 'jail':
         this.sendToJail(who);
         s.again = false;
@@ -663,7 +804,7 @@ export class Fuweng {
         do k = (k + 1) % N;
         while (BOARD[k].kind !== 'camp');
         this.moveTo(who, k);
-        this.land(who);
+        this.land(who, false);
         break;
       }
     }
@@ -774,6 +915,8 @@ export class Fuweng {
         const reserve = 120 + s.round * 8;
         return this.buy(p.cash - this.priceFor(p.pos) >= reserve || this.completesGroup(s.turn, p.pos));
       }
+      case 'choice':
+        return this.choose(this.aiChoice());
       case 'done':
         return this.next();
     }
@@ -784,6 +927,32 @@ export class Fuweng {
     const t = BOARD[i];
     if (t.kind !== 'town') return false;
     return this.groupTiles(t.group!).every((j) => j === i || this.s.owner[j] === who);
+  }
+
+  /** 电脑做选择：银子 + 关系折成银子比一比，再加一点随机（各家脾气不一样） */
+  private aiChoice(): number {
+    const s = this.s, p = this.cur, e = EVENTS[s.choice!];
+    let best = 0, bestV = -Infinity;
+    e.options!.forEach((o, k) => {
+      let v = (this.rand() - 0.5) * 60, gov = p.rep.gov;
+      for (const fx of o.fx) {
+        if (fx.t === 'gain') v += fx.n;
+        else if (fx.t === 'pay' || fx.t === 'payOwner') v -= fx.n * (p.cash < fx.n + 100 ? 3 : 1);
+        else if (fx.t === 'pot') v += s.pot;
+        else if (fx.t === 'jail') v -= 200;
+        else if (fx.t === 'skip') v -= 100;
+        else if (fx.t === 'rep') {
+          if (fx.f === 'gov') {
+            // 通缉越重越怕
+            const after = Math.max(REP_MIN, Math.min(REP_MAX, gov + fx.n));
+            v += (after - gov) * (Math.min(gov, after) < 0 ? 80 + 20 * this.wanted(s.turn) : 35);
+            gov = after;
+          } else v += fx.n * (fx.f === 'lulin' ? (p.hero === 'chaijin' ? 30 : 45) : p.hero === 'chaijin' ? 60 : 35);
+        }
+      }
+      if (v > bestV) (bestV = v), (best = k);
+    });
+    return best;
   }
 
   /** 吴用：照现在的骰点会停在别人很贵的地上就重掷 */
