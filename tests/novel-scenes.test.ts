@@ -10,7 +10,7 @@ import { loadPackFromDisk } from '../tools/sim-pack.ts';
 import { DATA, NodeFiles } from '../tools/sim-lib.ts';
 import { useDiskCustomMaps } from '../src/packs/custom-maps-node.ts';
 
-const SCENES = ['sheji', 'songjiang-yanshixi'];
+const SCENES = ['sheji', 'songjiang-yanshixi', 'zhuangfeng'];
 
 describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('补原著情节的过场', () => {
   useDiskCustomMaps();
@@ -19,7 +19,7 @@ describe.skipIf(!fs.existsSync(path.join(DATA, 'Data/Human.hum')))('补原著情
     it(id, () => {
       const stage = rt.stages.find((s) => s.id === id)!;
       const b = new Battle(compileStage(rt, stage, files, { seed: 1 }));
-      for (const u of stage.units) expect(b.board.passable(u.x, u.y), u.id).toBe(true);
+      for (const u of stage.units.filter((x) => !x.offstage)) expect(b.board.passable(u.x, u.y), u.id).toBe(true);
       const raw = JSON.parse(fs.readFileSync(path.join(`packs/mainline/stages/${id}.json`), 'utf8'));
       for (const s of raw.script[0].do) {
         if (s[0] === 'move') expect(b.board.passable(s[2], s[3]), `${s[1]} → ${s[2]},${s[3]}`).toBe(true);
