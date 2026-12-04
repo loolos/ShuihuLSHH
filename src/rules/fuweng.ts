@@ -220,7 +220,19 @@ export type Beat =
   /** 地点事件（奇遇、选择事的结果） */
   | { t: 'event'; who: number; title: string; text: string }
   | { t: 'log'; text: string; who?: number }
-  | { t: 'cash'; who: number; delta: number };
+  | { t: 'cash'; who: number; delta: number }
+  /** 比武（劫纲 / 护送、拿人 / 被通缉、七星聚义）：界面给卷进去的玩家放对决动画 */
+  | { t: 'fight'; who: number; title: string; atk: FightSide; def: FightSide; atkWin: boolean };
+
+export interface FightSide {
+  /** 带头的在前；七星聚义这种没有玩家的是空的，用 npc 名字 */
+  ids: number[];
+  npc?: string;
+  /** 这一方是干什么的，如「劫纲」「护送」「拿人」「被通缉」 */
+  label: string;
+  roll: number;
+  power: number;
+}
 
 export type Phase =
   /** 回合开始：能掷骰（坐牢时能打点）、能起建筑 */
@@ -609,6 +621,11 @@ export class Fuweng {
     const p = this.s.players[who], c = p.convoy!, m = MISSIONS[c.m];
     const d = (HERO_POWER[p.hero] ?? 0) + (c.guard ? GUARD_POWER : 0) + (p.rep.gov >= 2 ? 1 : 0);
     const x = this.die(), y = this.die();
+    this.beats.push({
+      t: 'fight', who, title: `七星聚义 · 劫${m.name}`, atkWin: x + NPC_ROB_POWER > y + d,
+      atk: { ids: [], npc: '晁盖等七星', label: '劫纲', roll: x, power: NPC_ROB_POWER },
+      def: { ids: [who], label: '押运', roll: y, power: d },
+    });
     this.event(who, '七星聚义', `晁盖、吴用七条好汉扮作贩枣客人，在${m.via}上拿蒙汗药酒等着${p.name}的${m.name}。比武：好汉们 ${x}+${NPC_ROB_POWER}，${p.name} ${y}+${d}。`);
     if (x + NPC_ROB_POWER > y + d) {
       p.convoy = null;
@@ -879,6 +896,13 @@ export class Fuweng {
     const x = this.die(), y = this.die();
     const side = (lead: number, help: number[]) => [lead, ...help].map((k) => P[k].name).join('、');
     const atkWin = x + a > y + d;
+    const convoy = f.kind === 'convoy';
+    this.beats.push({
+      t: 'fight', who: f.atk, atkWin,
+      title: convoy ? `劫${MISSIONS[P[f.def].convoy!.m].name}` : `悬赏拿人（通缉${'★'.repeat(this.wanted(f.def))}）`,
+      atk: { ids: [f.atk, ...f.atks], label: convoy ? '劫纲' : '拿人', roll: x, power: a },
+      def: { ids: [f.def, ...f.defs], label: convoy ? '护送' : '被通缉', roll: y, power: d },
+    });
     const score = `${side(f.atk, f.atks)} ${x}+${a}，${side(f.def, f.defs)} ${y}+${d}`;
     if (f.kind === 'convoy') {
       const c = P[f.def].convoy!, m = MISSIONS[c.m];
