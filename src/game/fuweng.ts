@@ -17,7 +17,7 @@ import { FACTION_NAMES, type Faction } from '../rules/fuweng-events.ts';
 import { FESTIVALS, MISSIONS, SALT_BUY_AT, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE, dateOf } from '../rules/fuweng-song.ts';
 import { music } from './music.ts';
 import type { Assets } from './assets.ts';
-import { FuwengBoard, SPOTS, facingBetween, tileCell, type TokenView } from './fuweng-board.ts';
+import { FuwengBoard, SPOTS, facingBetween, tileCell, type RouteView, type TokenView } from './fuweng-board.ts';
 import { TIPS, setTipsOff, tipOf, tipsOff, type TipId } from './fuweng-tips.ts';
 import { sound } from './sound.ts';
 
@@ -100,6 +100,8 @@ export class FuwengUI {
   /** 这一局已经弹过的说明；播放事件时记下要弹的 */
   private tipsSeen = new Set<TipId>();
   private tipsDue = new Set<TipId>();
+  /** 自己的关系值上次看到的样子（变了才弹「江湖关系」；开局柴进本来就 +2 不算） */
+  private repShown: string | null = null;
   /** 正开着的说明弹窗：按回车 / Esc 关掉 */
   private modalClose: (() => void) | null = null;
 
@@ -269,6 +271,7 @@ export class FuwengUI {
     this.view = loadJson<Prefs>(PREFS_KEY)?.view === 'grid' ? 'grid' : 'map';
     this.tipsSeen = new Set();
     this.tipsDue = new Set();
+    this.repShown = null;
     this.shownPos = g.s.players.map((p) => p.pos);
     this.shownCash = g.s.players.map((p) => p.cash);
     this.facing = g.s.players.map(() => 1);
@@ -341,7 +344,28 @@ export class FuwengUI {
     });
     const cssW = this.boardWidth();
     this.board.canvas.style.width = `${cssW}px`;
-    this.board.draw(s, tokens, SEAT_COLORS, cssW, now);
+    this.board.draw(s, tokens, SEAT_COLORS, cssW, now, this.routes());
+  }
+
+  /** 各家押运的路线：从棋子现在的格子往前走到目的地（生辰纲先到黄泥冈） */
+  private routes(): RouteView[] {
+    const s = this.g!.s, at = (name: string) => BOARD.findIndex((t) => t.name === name);
+    const out: RouteView[] = [];
+    s.players.forEach((p, k) => {
+      if (!p.convoy || p.out) return;
+      const m = MISSIONS[p.convoy.m];
+      const via = m.via && !p.convoy.via ? at(m.via) : null, dest = at(m.to);
+      const path = [this.shownPos[k]];
+      let i = path[0];
+      for (const stop of via !== null ? [via, dest] : [dest]) {
+        while (i !== stop) {
+          i = (i + 1) % BOARD.length;
+          path.push(i);
+        }
+      }
+      out.push({ color: SEAT_COLORS[k], path, via, dest, label: `${p.name}·${m.name}终点` });
+    });
+    return out;
   }
 
   /** 手机上棋盘左右卷动：跟着正在走的棋子 */
@@ -402,14 +426,15 @@ export class FuwengUI {
     if (me < 0) return;
     const p = s.players[me], ask = this.myPrompt();
     const due = this.tipsDue;
-    due.add('basics');
-    if (g.festival) due.add('festival');
+    // 只看自己碰上的事（负责人 2026-12-04：碰到这件事才弹，不要一开局全弹）；「怎么玩」只在「玩法」里看
     if (g.cur.human && s.phase === 'buy' && g.offer === 'build') due.add('build');
     if (p.jail) due.add('jail');
     if (ask?.kind === 'event') due.add('choice');
-    if (Object.values(p.rep).some((v) => v !== 0)) due.add('rep');
-    if (s.players.some((q, k) => !q.out && g.wanted(k))) due.add('wanted');
-    if (ask?.kind === 'mission' || s.players.some((q) => q.convoy)) due.add('mission');
+    const rep = JSON.stringify(p.rep);
+    if (this.repShown !== null && rep !== this.repShown) due.add('rep');
+    this.repShown = rep;
+    if (g.wanted(me)) due.add('wanted');
+    if (ask?.kind === 'mission' || p.convoy) due.add('mission');
     if (ask?.kind === 'convoy' || ask?.kind === 'join') due.add('rob');
     if (ask?.kind === 'bounty') due.add('bounty');
     if (ask?.kind === 'buySalt' || ask?.kind === 'sellSalt' || p.yin) due.add('salt');
@@ -556,9 +581,15 @@ export class FuwengUI {
           break;
         case 'event':
           this.lastCard = { deck: '江湖奇遇', title: b.title, text: b.text };
-          if (b.title === '官差拿人') this.tipsDue.add('arrest');
-          if (/被劫$|保住了$|^七星聚义$/.test(b.title)) this.tipsDue.add('rob');
-          if (b.title.startsWith('拿人')) this.tipsDue.add('bounty');
+          {
+            // 只在跟自己有关时弹：自己碰上的，或说的是自己
+            const me = g.s.players.find((q) => q.human);
+            const mine = g.s.players[b.who]?.human || (!!me && b.text.includes(me.name));
+            if (mine && b.title === '官差拿人') this.tipsDue.add('arrest');
+            if (mine && /被劫$|保住了$|^七星聚义$/.test(b.title)) this.tipsDue.add('rob');
+            if (mine && b.title.startsWith('拿人')) this.tipsDue.add('bounty');
+            if (b.title.includes(' · ')) this.tipsDue.add('festival'); // 到了节令的月份
+          }
           if (pace.card) sound.play('status');
           this.render();
           await sleep(pace.card);
@@ -620,6 +651,7 @@ export class FuwengUI {
   private gridBoard(dice?: number[]) {
     const g = this.g!, s = g.s;
     const board = el('div', 'fw-board');
+    const routes = this.routes();
     BOARD.forEach((t, i) => {
       const [r, c] = tileCell(i);
       const corner = (r === 0 || r === 7) && (c === 0 || c === 7);
@@ -633,6 +665,21 @@ export class FuwengUI {
       }
       if (t.group !== undefined) cell.style.setProperty('--grp', GROUP_COLORS[t.group]);
       cell.append(el('span', 'fw-name', t.name));
+      // 押运路线：路过的格子描一圈押运那家的虚线，目的地挂牌
+      const rings: string[] = [];
+      for (const r of routes) {
+        if (r.path.includes(i)) rings.push(`inset 0 0 0 ${3 * (rings.length + 1)}px ${r.color}`);
+        if (r.dest === i || r.via === i) {
+          const tag = el('span', 'fw-route-tag', r.dest === i ? r.label.replace('·', ' ') : '先过此地');
+          tag.style.background = r.color;
+          cell.append(tag);
+        }
+      }
+      if (rings.length) {
+        // 几家的路线叠在同一格：一圈套一圈
+        cell.classList.add('route');
+        cell.style.boxShadow = rings.join(', '); // 先写的在上面：细的压在粗的上
+      }
       if (s.level[i]) cell.append(el('span', 'fw-lv', LEVEL_NAMES[s.level[i]]));
       else if (t.price && o === null) cell.append(el('span', 'fw-price', `${t.price}`));
       else if (t.kind === 'pot' && s.pot) cell.append(el('span', 'fw-price', `${s.pot}`));
@@ -693,6 +740,14 @@ export class FuwengUI {
     if (fest) cal.append(el('span', 'fw-fest', `${fest.name}：${fest.rule}`));
     cal.append(el('span', 'fw-salt', `盐引 ${s.salt} 两`));
     box.append(cal);
+    // 谁在押运、送到哪
+    s.players.forEach((q, k) => {
+      if (!q.convoy || q.out) return;
+      const m = MISSIONS[q.convoy.m];
+      const line = el('div', 'fw-convoy', `🚩 ${q.name}押${m.name}：${m.via && !q.convoy.via ? `先过${m.via}，` : ''}送到${m.to}，剩 ${g.convoyLeft(k)} 回合${q.convoy.guard ? '，有镖师' : ''}`);
+      line.style.borderLeftColor = SEAT_COLORS[k];
+      box.append(line);
+    });
 
     if (this.info !== null) {
       box.append(this.tileInfo(this.info));
