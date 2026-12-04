@@ -752,7 +752,7 @@ export class Fuweng {
           if (!this.eventOk(e, who) || this.rand() >= e.p) continue;
           const ref = EVENTS.indexOf(e);
           if (e.options) {
-            this.beats.push({ t: 'event', who, title: e.title, text: e.text });
+            this.event(who, e.title, e.text);
             return this.ask({ kind: 'event', who, title: e.title, text: e.text, options: e.options.map((o, j) => ({ key: String(j), label: o.label })), ref });
           }
           this.event(who, e.title, e.text);

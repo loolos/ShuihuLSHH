@@ -88,7 +88,8 @@ export class FuwengUI {
   /** 关掉界面（退出）时让正在跑的电脑回合停下 */
   private epoch = 0;
   private info: number | null = null;
-  private lastCard: { deck: string; title: string; text: string } | null = null;
+  /** 当中那张结果卡：只放自己碰上的（或牵扯到自己的）事和节令；who = 碰上的好汉（节令没有） */
+  private lastCard: { deck: string; title: string; text: string; who: number | null } | null = null;
   private logLines: { text: string; who?: number }[] = [];
   private board: FuwengBoard;
   private side: HTMLElement | null = null;
@@ -550,6 +551,7 @@ export class FuwengUI {
       const pace = this.pace(b.t === 'log' || b.t === 'cash' ? g.s.turn : b.who);
       switch (b.t) {
         case 'dice':
+          if (g.s.players[b.who].human) this.lastCard = null; // 自己新掷一次，上一张结果收起
           if (pace.dice) sound.play('click');
           this.render(b.dice);
           await sleep(pace.dice);
@@ -574,23 +576,39 @@ export class FuwengUI {
           break;
         }
         case 'card':
-          this.lastCard = { deck: b.deck === 'jinnang' ? '锦囊' : '江湖传闻', title: b.card.title, text: b.card.text };
-          this.logLines.push({ text: `【${this.lastCard.deck}·${b.card.title}】${b.card.text}`, who: b.who });
-          if (g.s.players[b.who].human) this.tipsDue.add('cards');
+        {
+          const deck = b.deck === 'jinnang' ? '锦囊' : '江湖传闻';
+          this.logLines.push({ text: `【${deck}·${b.card.title}】${b.card.text}`, who: b.who });
+          // 电脑抽的卡只记在日志里（负责人 2026-12-04）
+          if (!g.s.players[b.who].human) {
+            if (pace.log) this.render();
+            await sleep(pace.log);
+            break;
+          }
+          this.lastCard = { deck, title: b.card.title, text: b.card.text, who: b.who };
+          this.tipsDue.add('cards');
           if (pace.card) sound.play('status');
           this.render();
           await sleep(pace.card);
           break;
+        }
         case 'event':
-          this.lastCard = { deck: '江湖奇遇', title: b.title, text: b.text };
-          {
+        {
             // 只在跟自己有关时弹：自己碰上的，或说的是自己
             const me = g.s.players.find((q) => q.human);
             const mine = g.s.players[b.who]?.human || (!!me && b.text.includes(me.name));
+            const fest = b.title.includes(' · ');
             if (mine && b.title === '官差拿人') this.tipsDue.add('arrest');
             if (mine && /被劫$|保住了$|^七星聚义$/.test(b.title)) this.tipsDue.add('rob');
             if (mine && b.title.startsWith('拿人')) this.tipsDue.add('bounty');
-            if (b.title.includes(' · ')) this.tipsDue.add('festival'); // 到了节令的月份
+            if (fest) this.tipsDue.add('festival'); // 到了节令的月份
+            // 电脑碰上、又没牵扯到自己的事只记在日志里（负责人 2026-12-04）
+            if (!mine && !fest) {
+              if (pace.log) this.render();
+              await sleep(pace.log);
+              break;
+            }
+            this.lastCard = { deck: fest ? '节令' : '江湖奇遇', title: b.title, text: b.text, who: fest ? null : b.who };
           }
           if (pace.card) sound.play('status');
           this.render();
@@ -809,8 +827,16 @@ export class FuwengUI {
       box.insertBefore(c, acts);
     } else if (p.human && !this.busy && s.phase === 'buy') box.append(this.tileInfo(p.pos, true));
     else if (this.lastCard) {
-      const c = el('div', 'fw-drawn');
-      c.append(el('b', undefined, `${this.lastCard.deck} · ${this.lastCard.title}`), el('div', undefined, this.lastCard.text));
+      // 前面带上碰上这件事的好汉名字和本家颜色
+      const lc = this.lastCard, c = el('div', 'fw-drawn');
+      if (lc.who !== null) c.style.borderLeft = `6px solid ${SEAT_COLORS[lc.who]}`;
+      const head = el('b', undefined, `${lc.deck} · ${lc.title}`);
+      if (lc.who !== null) {
+        const tag = el('span', 'fw-drawn-who', s.players[lc.who].name);
+        tag.style.background = SEAT_COLORS[lc.who];
+        head.prepend(tag);
+      }
+      c.append(head, el('div', undefined, lc.text));
       box.append(c);
     }
     return box;
