@@ -534,6 +534,7 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
   max-width: 100%; padding: 8px 12px; border: 1px solid var(--accent); border-radius: 6px; background: #2a2219; line-height: 1.5;
 }
 .fw-drawn b { color: var(--accent); }
+.fw-drawn-who { color: #1b1610; padding: 0 6px; margin-right: 6px; border-radius: 3px; font-weight: bold; }
 .fw-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 .fw-wait { color: var(--muted); }
 .fw-info { display: flex; flex-direction: column; gap: 4px; line-height: 1.5; max-width: 100%; }
