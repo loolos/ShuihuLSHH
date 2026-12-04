@@ -531,7 +531,7 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 .fw-turn { font-size: 18px; }
 .fw-dice { font-size: 28px; color: #f0c860; }
 #fuweng .fw-drawn {
-  max-width: 100%; padding: 8px 12px; border: 1px solid var(--accent); border-radius: 6px; background: #2a2219; line-height: 1.5;
+  align-self: stretch; box-sizing: border-box; max-width: 100%; padding: 8px 12px; border: 1px solid var(--accent); border-radius: 6px; background: #2a2219; line-height: 1.5;
 }
 .fw-drawn b { color: var(--accent); }
 .fw-drawn-who { color: #1b1610; padding: 0 6px; margin-right: 6px; border-radius: 3px; font-weight: bold; }
@@ -548,9 +548,9 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 .fw-player { display: flex; gap: 8px; padding: 6px; background: rgba(20, 17, 13, 0.85); border: 1px solid #4a3b29; border-left: 4px solid; border-radius: 4px; }
 .fw-player.cur { background: #3a2e1e; }
 .fw-player { cursor: pointer; }
-.fw-news { color: #e8d6b0; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fw-news { color: #e8d6b0; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; } /* 长了就换行，不撑宽好汉栏 */
 .fw-more { float: right; color: var(--muted); font-size: 12px; }
-.fw-ptext { flex: 1 1 auto; }
+.fw-ptext { flex: 1 1 auto; min-width: 0; }
 .fw-player.out { opacity: 0.45; }
 .fw-cash { color: #f0c860; font-size: 18px; }
 .fw-tags { color: var(--muted); font-size: 12px; }
@@ -567,7 +567,7 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
   .fw-game { flex-direction: column; align-items: stretch; }
   .fw-boardbox { justify-content: flex-start; }
   .fw-side { width: 100%; max-height: none; }
-  .fw-players { display: grid; grid-template-columns: 1fr 1fr; }
+  .fw-players { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .fw-player:not(.open) .fw-skill { display: none; }
   .fw-player .fw-face { width: 36px; height: 36px; }
   .fw-log { max-height: 220px; }
