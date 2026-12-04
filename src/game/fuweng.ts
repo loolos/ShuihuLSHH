@@ -24,6 +24,8 @@ import { sound } from './sound.ts';
 const SAVE_KEY = 'shuihu.fuweng';
 const PREFS_KEY = 'shuihu.fuweng.prefs';
 /** 四家的颜色：地产的底色、棋子的边框 */
+/** 状态栏上的关系缩成一个字（负责人 2026-12-04） */
+const FACTION_SHORT: Record<Faction, string> = { gov: '官', lulin: '绿', chai: '柴' };
 const SEAT_COLORS = ['#e0b04a', '#d0503e', '#4f9fd0', '#7cc06a'];
 const DICE = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 /** 动画快慢（毫秒）：真人看得清，电脑快一些（负责人 2026-12-03：电脑行动快一点，不用一直等）；电脑「快进」时不放动画 */
@@ -880,7 +882,7 @@ export class FuwengUI {
         p.human ? '你' : '电脑',
         p.jail ? '坐牢' : '',
         cv ? `押${cv.name}→${cv.via && !p.convoy!.via ? `${cv.via}→` : ''}${cv.to}（剩 ${g.convoyLeft(k)} 回合${p.convoy!.guard ? '，有镖师' : ''}）` : '',
-        p.yin ? `盐引 ×${p.yin}` : '',
+        p.out ? '' : `盐引 ${p.yin} 张`,
         p.pardons ? `书信 ×${p.pardons}` : '',
         p.rerolls ? `重掷 ×${p.rerolls}` : '',
         p.skip ? '昏睡' : '',
@@ -906,7 +908,8 @@ export class FuwengUI {
     const line = el('div', 'fw-rep');
     const fmt = (n: number) => (n > 0 ? `+${n}` : `${n}`);
     for (const f of ['gov', 'lulin', 'chai'] as Faction[]) {
-      const sp = el('span', r[f] > 0 ? 'good' : r[f] < 0 ? 'bad' : undefined, `${FACTION_NAMES[f]} ${fmt(r[f])}`);
+      const sp = el('span', r[f] > 0 ? 'good' : r[f] < 0 ? 'bad' : undefined, `${FACTION_SHORT[f]}${fmt(r[f])}`);
+      sp.title = FACTION_NAMES[f];
       line.append(sp);
     }
     if (stars) line.append(el('span', 'wanted', `通缉${'★'.repeat(stars)}`));
