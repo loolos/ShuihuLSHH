@@ -428,7 +428,7 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
   position: fixed; inset: 0; z-index: 8; overflow: auto;
   padding: max(8px, var(--sat)) max(8px, var(--sar)) max(8px, var(--sab)) max(8px, var(--sal));
   background: radial-gradient(circle at 50% 0%, #3a2c1c, var(--bg) 75%);
-  --cell: min(calc((100vh - 16px) / 8), calc((100vw - 360px) / 8));
+  --cell: min(calc((100vh - 16px - 16px) / 8), calc((100vw - 16px - 380px) / 8));
 }
 #fuweng[hidden] { display: none; }
 #fuweng button {
@@ -471,6 +471,55 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 }
 .fw-top { align-self: stretch; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
 .fw-round { color: var(--muted); font-size: 14px; }
+.fw-tools { align-self: stretch; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+#fuweng .fw-tools button { padding: 3px 10px; font-size: 13px; }
+
+/* 格子棋盘（原来的界面，能和地图切换） */
+.fw-boardbox.grid { overflow: visible; }
+.fw-board {
+  display: grid; grid-template-columns: repeat(8, var(--cell)); grid-template-rows: repeat(8, var(--cell));
+  gap: 2px; flex: none; position: relative;
+}
+.fw-board > .fw-center { grid-area: 2 / 2 / 8 / 8; min-height: 0; }
+#fuweng .fw-tile {
+  position: relative; padding: 2px; min-height: 0; border-radius: 3px; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  background: #2f261b; border: 1px solid #4a3b29; font-size: calc(var(--cell) * 0.2); line-height: 1.15;
+}
+#fuweng .fw-tile.owned { background: color-mix(in srgb, var(--own) 55%, #2a2219); border: 2px solid var(--own); }
+#fuweng .fw-tile.sel { outline: 2px solid #fff; }
+.fw-k-town::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 14%; background: var(--grp); }
+.fw-tile .fw-name { margin-top: 12%; text-align: center; word-break: break-all; }
+.fw-corner .fw-name, .fw-k-card .fw-name { color: var(--accent); font-weight: bold; }
+.fw-tile.owned .fw-name { color: #fff; text-shadow: 0 1px 2px #000; }
+#fuweng .fw-corner { background: #3a2c1a; }
+#fuweng .fw-k-camp:not(.owned) { background: #24301f; }
+#fuweng .fw-k-inn:not(.owned) { background: #35241c; }
+#fuweng .fw-k-card, #fuweng .fw-k-tax { background: #2b2433; }
+.fw-tile .fw-price { color: var(--muted); font-size: 0.85em; }
+.fw-tile .fw-lv { color: #f0c860; font-size: 0.85em; text-shadow: 0 1px 2px #000; }
+.fw-tokens { position: absolute; left: 1px; right: 1px; bottom: 1px; display: flex; justify-content: center; }
+.fw-token {
+  position: relative; width: calc(var(--cell) * 0.42); height: calc(var(--cell) * 0.42); border-radius: 50%;
+  border: 2px solid; background: #000; margin: 0 calc(var(--cell) * -0.08); flex: none;
+}
+.fw-token-face { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: top; display: block; }
+.fw-token.cur { z-index: 1; box-shadow: 0 0 6px #fff; }
+.fw-token-star { position: absolute; left: 50%; top: -0.9em; transform: translateX(-50%); color: #ff4a3a; font-size: 0.8em; white-space: nowrap; text-shadow: 0 0 2px #000; }
+.fw-token-flag { position: absolute; right: -0.5em; top: -0.4em; background: #f2c94c; color: #b3261e; font-size: 0.75em; font-weight: bold; padding: 0 2px; border: 1px solid #b3261e; }
+
+/* 玩法说明弹窗 */
+.fw-modal { position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.fw-modal-box {
+  max-width: 560px; width: 100%; max-height: calc(100vh - 32px); overflow: auto; padding: 14px 18px;
+  background: #2a2219; border: 1px solid var(--accent); border-radius: 8px; line-height: 1.6; text-align: left;
+}
+.fw-modal-box h3 { margin: 0 0 6px; color: var(--accent); }
+.fw-modal-box h4 { margin: 12px 0 4px; color: var(--accent); }
+.fw-modal-box ul { margin: 0; padding-left: 1.3em; }
+.fw-modal-box li { margin: 2px 0; }
+.fw-modal-check { display: flex; align-items: center; gap: 4px; margin-top: 10px; color: var(--muted); font-size: 14px; cursor: pointer; }
+.fw-modal-acts { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .fw-cal { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: center; align-items: baseline; font-size: 13px; }
 .fw-cal b { color: #f0dcb0; }
 .fw-fest { color: #f2c94c; }

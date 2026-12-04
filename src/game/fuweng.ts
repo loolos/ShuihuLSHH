@@ -17,7 +17,8 @@ import { FACTION_NAMES, type Faction } from '../rules/fuweng-events.ts';
 import { FESTIVALS, MISSIONS, SALT_BUY_AT, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE, dateOf } from '../rules/fuweng-song.ts';
 import { music } from './music.ts';
 import type { Assets } from './assets.ts';
-import { FuwengBoard, SPOTS, facingBetween, type TokenView } from './fuweng-board.ts';
+import { FuwengBoard, SPOTS, facingBetween, tileCell, type TokenView } from './fuweng-board.ts';
+import { TIPS, setTipsOff, tipOf, tipsOff, type TipId } from './fuweng-tips.ts';
 import { sound } from './sound.ts';
 
 const SAVE_KEY = 'shuihu.fuweng';
@@ -63,6 +64,8 @@ interface Prefs {
   rounds: number;
   /** 电脑回合快进（不放动画） */
   skipAi?: boolean;
+  /** 棋盘画面：等距地图（默认）或原来的格子 */
+  view?: 'map' | 'grid';
 }
 
 export interface FuwengShowOptions {
@@ -93,6 +96,12 @@ export class FuwengUI {
   private walk: { who: number; from: number; to: number; t0: number; ms: number } | null = null;
   private raf = 0;
   private skipAi = false;
+  private view: 'map' | 'grid' = 'map';
+  /** 这一局已经弹过的说明；播放事件时记下要弹的 */
+  private tipsSeen = new Set<TipId>();
+  private tipsDue = new Set<TipId>();
+  /** 正开着的说明弹窗：按回车 / Esc 关掉 */
+  private modalClose: (() => void) | null = null;
 
   constructor(private face: (h: HeroDef) => string | null, assets: Assets) {
     this.board = new FuwengBoard(assets);
@@ -102,6 +111,13 @@ export class FuwengUI {
       (e) => {
         if (this.root.hidden) return;
         e.stopPropagation();
+        if (this.modalClose) {
+          if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            this.modalClose();
+          }
+          return;
+        }
         if (e.key === 'Escape') {
           e.preventDefault();
           if (this.info !== null) this.select(null);
@@ -131,6 +147,7 @@ export class FuwengUI {
   }
 
   private close() {
+    this.modalClose?.();
     cancelAnimationFrame(this.raf);
     this.side = this.boardBox = null;
     this.epoch++;
@@ -249,6 +266,9 @@ export class FuwengUI {
     if (epoch !== this.epoch) return;
     this.g = g;
     this.skipAi = !!loadJson<Prefs>(PREFS_KEY)?.skipAi;
+    this.view = loadJson<Prefs>(PREFS_KEY)?.view === 'grid' ? 'grid' : 'map';
+    this.tipsSeen = new Set();
+    this.tipsDue = new Set();
     this.shownPos = g.s.players.map((p) => p.pos);
     this.shownCash = g.s.players.map((p) => p.cash);
     this.facing = g.s.players.map(() => 1);
@@ -273,7 +293,7 @@ export class FuwengUI {
     this.render();
     const frame = (now: number) => {
       if (!this.g || !this.boardBox) return;
-      this.drawBoard(now);
+      if (this.view === 'map') this.drawBoard(now);
       this.raf = requestAnimationFrame(frame);
     };
     this.raf = requestAnimationFrame(frame);
@@ -327,7 +347,7 @@ export class FuwengUI {
   /** 手机上棋盘左右卷动：跟着正在走的棋子 */
   private follow(i: number) {
     const box = this.boardBox;
-    if (!box || box.scrollWidth <= box.clientWidth + 4) return;
+    if (!box || this.view !== 'map' || box.scrollWidth <= box.clientWidth + 4) return;
     const x = this.board.standX(i, this.board.canvas.getBoundingClientRect().width);
     const want = x - box.clientWidth / 2;
     if (Math.abs(box.scrollLeft - want) > box.clientWidth * 0.3) box.scrollTo({ left: want, behavior: 'smooth' });
@@ -341,6 +361,7 @@ export class FuwengUI {
     if (this.busy) return;
     this.busy = true;
     try {
+      await this.tips(epoch);
       for (;;) {
         if (epoch !== this.epoch || g.s.phase === 'over') break;
         // 等谁：做选择时是被问的那家（可能不是当前回合的人）
@@ -352,12 +373,14 @@ export class FuwengUI {
           else if (g.s.phase === 'done') g.next();
           else break;
           await this.play(g.take(), epoch);
+          await this.tips(epoch);
           continue;
         }
         await sleep(this.pace(who).think * (g.s.phase === 'start' ? 2 : 1));
         if (epoch !== this.epoch) break;
         g.aiStep();
         await this.play(g.take(), epoch);
+        await this.tips(epoch);
       }
     } finally {
       if (epoch === this.epoch) {
@@ -369,6 +392,110 @@ export class FuwengUI {
         } else if ((g.cur.human && g.s.phase === 'start') || this.myPrompt()) sound.play('turn');
       }
     }
+  }
+
+  /** 看看有没有该弹的说明（每局每条第一次碰上弹一次，勾了「不再显示」的不弹），一条一条等玩家关掉 */
+  private async tips(epoch: number) {
+    const g = this.g;
+    if (!g || epoch !== this.epoch) return;
+    const s = g.s, me = s.players.findIndex((p) => p.human);
+    if (me < 0) return;
+    const p = s.players[me], ask = this.myPrompt();
+    const due = this.tipsDue;
+    due.add('basics');
+    if (g.festival) due.add('festival');
+    if (g.cur.human && s.phase === 'buy' && g.offer === 'build') due.add('build');
+    if (p.jail) due.add('jail');
+    if (ask?.kind === 'event') due.add('choice');
+    if (Object.values(p.rep).some((v) => v !== 0)) due.add('rep');
+    if (s.players.some((q, k) => !q.out && g.wanted(k))) due.add('wanted');
+    if (ask?.kind === 'mission' || s.players.some((q) => q.convoy)) due.add('mission');
+    if (ask?.kind === 'convoy' || ask?.kind === 'join') due.add('rob');
+    if (ask?.kind === 'bounty') due.add('bounty');
+    if (ask?.kind === 'buySalt' || ask?.kind === 'sellSalt' || p.yin) due.add('salt');
+    const off = tipsOff();
+    for (const t of TIPS) {
+      if (!due.has(t.id) || this.tipsSeen.has(t.id)) continue;
+      this.tipsSeen.add(t.id);
+      if (off.has(t.id)) continue;
+      // 押运、劫纲连着来时，先讲押运
+      if (t.id === 'rob' && !this.tipsSeen.has('mission')) {
+        this.tipsSeen.add('mission');
+        if (!off.has('mission')) await this.showTips(['mission']);
+      }
+      if (epoch !== this.epoch) return;
+      this.render();
+      await this.showTips([t.id]);
+      if (epoch !== this.epoch) return;
+    }
+    due.clear();
+  }
+
+  /** 弹窗：一条说明（带「不再显示」），或「玩法」里的全部说明 */
+  private showTips(ids: TipId[], all = false): Promise<void> {
+    this.modalClose?.();
+    return new Promise((done) => {
+      const wrap = el('div', 'fw-modal');
+      const box = el('div', 'fw-modal-box');
+      wrap.append(box);
+      const off = tipsOff();
+      const checks: [TipId, HTMLInputElement][] = [];
+      if (all) box.append(el('h3', undefined, '玩法'));
+      for (const id of ids) {
+        const t = tipOf(id);
+        const sec = el('section');
+        sec.append(el(all ? 'h4' : 'h3', undefined, t.title));
+        const ul = el('ul');
+        for (const l of t.lines) ul.append(el('li', undefined, l));
+        sec.append(ul);
+        if (!all) {
+          const lab = el('label', 'fw-modal-check');
+          const cb = el('input');
+          cb.type = 'checkbox';
+          cb.checked = off.has(id);
+          checks.push([id, cb]);
+          lab.append(cb, document.createTextNode(' 不再显示这条提示'));
+          sec.append(lab);
+        }
+        box.append(sec);
+      }
+      const acts = el('div', 'fw-modal-acts');
+      if (all) {
+        const n = off.size;
+        const reset = el('button', undefined, n ? `重新显示已关掉的 ${n} 条提示` : '提示都开着');
+        reset.type = 'button';
+        reset.disabled = !n;
+        reset.onclick = () => {
+          setTipsOff(new Set());
+          reset.textContent = '已重新打开所有提示';
+          reset.disabled = true;
+        };
+        acts.append(reset);
+      }
+      const ok = el('button', 'primary', all ? '关上' : '知道了');
+      ok.type = 'button';
+      acts.append(ok);
+      box.append(acts);
+      const close = () => {
+        if (!checks.length) {
+          /* 「玩法」不改设置 */
+        } else {
+          const cur = tipsOff();
+          for (const [id, cb] of checks) cb.checked ? cur.add(id) : cur.delete(id);
+          setTipsOff(cur);
+        }
+        wrap.remove();
+        this.modalClose = null;
+        done();
+      };
+      ok.onclick = close;
+      wrap.onclick = (e) => {
+        if (e.target === wrap && all) close();
+      };
+      this.modalClose = close;
+      this.root.append(wrap);
+      ok.focus({ preventScroll: true });
+    });
   }
 
   /** 正在等真人做的选择 */
@@ -414,6 +541,7 @@ export class FuwengUI {
             }
             this.walk = null;
             this.shownPos[b.who] = i;
+            if (this.view === 'grid' && pace.step) this.render();
           }
           if (far) await sleep(pace.step * 2);
           break;
@@ -421,12 +549,16 @@ export class FuwengUI {
         case 'card':
           this.lastCard = { deck: b.deck === 'jinnang' ? '锦囊' : '江湖传闻', title: b.card.title, text: b.card.text };
           this.logLines.push({ text: `【${this.lastCard.deck}·${b.card.title}】${b.card.text}`, who: b.who });
+          if (g.s.players[b.who].human) this.tipsDue.add('cards');
           if (pace.card) sound.play('status');
           this.render();
           await sleep(pace.card);
           break;
         case 'event':
           this.lastCard = { deck: '江湖奇遇', title: b.title, text: b.text };
+          if (b.title === '官差拿人') this.tipsDue.add('arrest');
+          if (/被劫$|保住了$|^七星聚义$/.test(b.title)) this.tipsDue.add('rob');
+          if (b.title.startsWith('拿人')) this.tipsDue.add('bounty');
           if (pace.card) sound.play('status');
           this.render();
           await sleep(pace.card);
@@ -437,6 +569,7 @@ export class FuwengUI {
           break;
         case 'log':
           this.logLines.push({ text: b.text, who: b.who });
+          if (b.who !== undefined && g.s.players[b.who]?.human && b.text.includes('缺银子')) this.tipsDue.add('debt');
           if (pace.log) this.render();
           await sleep(pace.log);
           break;
@@ -456,7 +589,8 @@ export class FuwengUI {
     if (!f(g)) return;
     this.busy = true;
     const epoch = this.epoch;
-    void this.play(g.take(), epoch).then(() => {
+    void this.play(g.take(), epoch).then(async () => {
+      await this.tips(epoch);
       if (epoch !== this.epoch) return;
       this.busy = false;
       this.render();
@@ -468,10 +602,58 @@ export class FuwengUI {
 
   private render(dice?: number[]) {
     const g = this.g;
-    if (!g || !this.side) return;
-    this.side.replaceChildren(this.center(dice), this.playersPanel(), this.logPanel());
+    if (!g || !this.side || !this.boardBox) return;
+    this.boardBox.classList.toggle('grid', this.view === 'grid');
+    if (this.view === 'grid') {
+      // 原来的格子棋盘：8 × 8 外圈，操作区在当中
+      this.boardBox.replaceChildren(this.gridBoard(dice));
+      this.side.replaceChildren(this.playersPanel(), this.logPanel());
+    } else {
+      if (this.board.canvas.parentElement !== this.boardBox) this.boardBox.replaceChildren(this.board.canvas);
+      this.side.replaceChildren(this.center(dice), this.playersPanel(), this.logPanel());
+    }
     const log = this.side.querySelector('.fw-log');
     if (log) log.scrollTop = log.scrollHeight;
+  }
+
+  /** 格子棋盘（负责人 2026-12-04：保留原来的格子界面，能和地图切换） */
+  private gridBoard(dice?: number[]) {
+    const g = this.g!, s = g.s;
+    const board = el('div', 'fw-board');
+    BOARD.forEach((t, i) => {
+      const [r, c] = tileCell(i);
+      const corner = (r === 0 || r === 7) && (c === 0 || c === 7);
+      const cell = el('button', `fw-tile fw-k-${t.kind}${corner ? ' fw-corner' : ''}`);
+      cell.type = 'button';
+      cell.style.gridArea = `${r + 1} / ${c + 1}`;
+      const o = s.owner[i];
+      if (o !== null) {
+        cell.style.setProperty('--own', SEAT_COLORS[o]);
+        cell.classList.add('owned');
+      }
+      if (t.group !== undefined) cell.style.setProperty('--grp', GROUP_COLORS[t.group]);
+      cell.append(el('span', 'fw-name', t.name));
+      if (s.level[i]) cell.append(el('span', 'fw-lv', LEVEL_NAMES[s.level[i]]));
+      else if (t.price && o === null) cell.append(el('span', 'fw-price', `${t.price}`));
+      else if (t.kind === 'pot' && s.pot) cell.append(el('span', 'fw-price', `${s.pot}`));
+      const toks = el('span', 'fw-tokens');
+      s.players.forEach((p, k) => {
+        if (p.out || this.shownPos[k] !== i) return;
+        const tok = el('span', `fw-token${k === s.turn && s.phase !== 'over' ? ' cur' : ''}`);
+        tok.style.borderColor = SEAT_COLORS[k];
+        tok.append(this.faceImg(heroOf(p.hero), 'fw-token-face'));
+        const stars = g.wanted(k);
+        if (stars) tok.append(el('span', 'fw-token-star', '★'.repeat(stars)));
+        if (p.convoy) tok.append(el('span', 'fw-token-flag', MISSIONS[p.convoy.m].name[0]));
+        toks.append(tok);
+      });
+      cell.append(toks);
+      cell.onclick = () => this.select(this.info === i ? null : i);
+      if (this.info === i) cell.classList.add('sel');
+      board.append(cell);
+    });
+    board.append(this.center(dice));
+    return board;
   }
 
   private center(dice?: number[]) {
@@ -489,8 +671,21 @@ export class FuwengUI {
       saveJson(PREFS_KEY, { ...loadJson<Prefs>(PREFS_KEY), skipAi: this.skipAi });
       this.render();
     };
-    top.append(quit, el('span', 'fw-round', s.rounds ? `第 ${Math.min(s.round, s.rounds)} / ${s.rounds} 轮` : `第 ${s.round} / 96 轮`), skip);
-    box.append(top);
+    const view = el('button', undefined, this.view === 'map' ? '棋盘：地图' : '棋盘：格子');
+    view.type = 'button';
+    view.title = '在等距地图和原来的格子棋盘之间切换';
+    view.onclick = () => {
+      this.view = this.view === 'map' ? 'grid' : 'map';
+      saveJson(PREFS_KEY, { ...loadJson<Prefs>(PREFS_KEY), view: this.view });
+      this.render();
+    };
+    const help = el('button', undefined, '玩法');
+    help.type = 'button';
+    help.onclick = () => void this.showTips(TIPS.map((t) => t.id), true);
+    top.append(quit, el('span', 'fw-round', s.rounds ? `第 ${Math.min(s.round, s.rounds)} / ${s.rounds} 轮` : `第 ${s.round} / 96 轮`));
+    const tools = el('div', 'fw-tools');
+    tools.append(help, view, skip);
+    box.append(top, tools);
     // 年月、节令、盐引行价
     const cal = el('div', 'fw-cal');
     const fest = g.festival;
