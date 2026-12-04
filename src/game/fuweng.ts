@@ -9,6 +9,7 @@ import {
   LEVEL_NAMES,
   heroOf,
   type Beat,
+  type FightSide,
   type GameState,
   type HeroDef,
   type HeroId,
@@ -468,6 +469,109 @@ export class FuwengUI {
     due.clear();
   }
 
+  /** 对决动画：两边带头的好汉对面站，点一下掷骰，骰子转一会儿停下、亮出点数和胜负，再点一下收起 */
+  private duel(title: string, atk: FightSide, def: FightSide, atkWin: boolean): Promise<void> {
+    this.modalClose?.();
+    const P = this.g!.s.players;
+    return new Promise((done) => {
+      const wrap = el('div', 'fw-modal fw-duelwrap');
+      const box = el('div', 'fw-duel');
+      box.append(el('div', 'fw-duel-title', title));
+      const row = el('div', 'fw-duel-row');
+      const dice: HTMLElement[] = [];
+      const sides: HTMLElement[] = [];
+      for (const side of [atk, def]) {
+        const col = el('div', 'fw-duel-side');
+        col.append(el('div', 'fw-duel-label', side.label));
+        const lead = side.ids[0];
+        const face = el('div', 'fw-duel-face');
+        if (lead !== undefined) {
+          face.append(this.faceImg(heroOf(P[lead].hero)));
+          face.style.borderColor = SEAT_COLORS[lead];
+        } else face.append(el('span', 'fw-duel-npc', '七星'));
+        col.append(face, el('div', 'fw-duel-name', lead !== undefined ? `${P[lead].name}${P[lead].human ? '（你）' : ''}` : side.npc ?? ''));
+        if (side.ids.length > 1) col.append(el('div', 'fw-duel-help', `帮手：${side.ids.slice(1).map((k) => P[k].name).join('、')}`));
+        col.append(el('div', 'fw-duel-power', `本事 +${side.power}`));
+        const d = el('div', 'fw-duel-die', '🎲');
+        dice.push(d);
+        col.append(d);
+        sides.push(col);
+        row.append(col);
+        if (side === atk) row.append(el('div', 'fw-duel-vs', '对'));
+      }
+      box.append(row);
+      const result = el('div', 'fw-duel-result', '点一下掷骰比武');
+      box.append(result);
+      wrap.append(box);
+      let stage = 0, timer = 0;
+      const step = () => {
+        if (stage === 0) {
+          stage = 1;
+          box.classList.add('fight');
+          sound.play('click');
+          result.textContent = '……';
+          // 骰子乱转 0.9 秒再停
+          timer = window.setInterval(() => {
+            for (const d of dice) d.textContent = DICE[1 + Math.floor(Math.random() * 6)];
+          }, 70);
+          window.setTimeout(() => {
+            clearInterval(timer);
+            [atk, def].forEach((side, k) => (dice[k].textContent = `${DICE[side.roll]} ${side.roll}+${side.power}=${side.roll + side.power}`));
+            sides[atkWin ? 0 : 1].classList.add('win');
+            sides[atkWin ? 1 : 0].classList.add('lose');
+            const winner = atkWin ? atk : def;
+            const meWon = (atkWin ? atk : def).ids.some((k) => P[k].human);
+            result.textContent = `${winner.label}的一方赢了${atk.roll + atk.power === def.roll + def.power ? '（平手算守的一方赢）' : ''}！点一下收起`;
+            sound.play(meWon ? 'win' : 'hit');
+            stage = 2;
+          }, 900);
+          return;
+        }
+        if (stage === 1) return;
+        clearInterval(timer);
+        wrap.remove();
+        this.modalClose = null;
+        done();
+      };
+      wrap.onclick = step;
+      this.modalClose = step;
+      this.root.append(wrap);
+    });
+  }
+
+  /** 抽卡动画：合着的卡在当中，点一下（或按回车）翻开，再点一下收起 */
+  private cardReveal(kind: 'jinnang' | 'chuanwen', deck: string, title: string, text: string): Promise<void> {
+    this.modalClose?.();
+    return new Promise((done) => {
+      const wrap = el('div', 'fw-modal fw-cardwrap');
+      const card = el('div', `fw-flip fw-flip-${kind}`);
+      const inner = el('div', 'fw-flip-inner');
+      const back = el('div', 'fw-flip-back');
+      back.append(el('div', 'fw-flip-seal', kind === 'jinnang' ? '锦' : '传'), el('div', 'fw-flip-name', deck), el('div', 'fw-flip-hint', '点一下打开'));
+      const front = el('div', 'fw-flip-front');
+      front.append(el('div', 'fw-flip-deck', deck), el('b', undefined, title), el('p', undefined, text), el('div', 'fw-flip-hint', '点一下收起'));
+      inner.append(back, front);
+      card.append(inner);
+      wrap.append(card);
+      let opened = false;
+      const step = () => {
+        if (!opened) {
+          opened = true;
+          card.classList.add('open');
+          sound.play('status');
+          return;
+        }
+        wrap.remove();
+        this.modalClose = null;
+        done();
+      };
+      wrap.onclick = step;
+      this.modalClose = step;
+      sound.play('click');
+      this.root.append(wrap);
+    });
+  }
+
   /** 弹窗：一条说明（带「不再显示」），或「玩法」里的全部说明 */
   private showTips(ids: TipId[], all = false): Promise<void> {
     this.modalClose?.();
@@ -607,9 +711,10 @@ export class FuwengUI {
           }
           this.lastCard = { deck, title: b.card.title, text: b.card.text, who: b.who };
           this.tipsDue.add('cards');
-          if (pace.card) sound.play('status');
+          // 自己抽卡：先亮出一张合着的锦囊 / 传闻，点一下翻开（负责人 2026-12-04）
+          await this.cardReveal(b.deck, deck, b.card.title, b.card.text);
+          if (epoch !== this.epoch) return;
           this.render();
-          await sleep(pace.card);
           break;
         }
         case 'event':
@@ -633,6 +738,13 @@ export class FuwengUI {
           if (pace.card) sound.play('status');
           this.render();
           await sleep(pace.card);
+          break;
+        case 'fight':
+          // 卷进去的是自己才放对决动画（负责人 2026-12-04）；电脑之间的直接过
+          if ([...b.atk.ids, ...b.def.ids].some((k) => g.s.players[k].human)) {
+            await this.duel(b.title, b.atk, b.def, b.atkWin);
+            if (epoch !== this.epoch) return;
+          }
           break;
         case 'cash':
           this.shownCash[b.who] += b.delta;
