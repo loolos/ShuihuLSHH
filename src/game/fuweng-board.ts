@@ -126,6 +126,8 @@ export interface TokenView {
   out: boolean;
   /** 通缉星级（头顶画红星） */
   stars: number;
+  /** 押运的纲（旗上写一个字，如「花」） */
+  flag?: string;
 }
 
 export class FuwengBoard {
@@ -412,6 +414,30 @@ export class FuwengBoard {
         ctx.lineWidth = 3;
         ctx.strokeStyle = '#fff';
         ctx.stroke();
+      }
+      if (t.flag) {
+        // 押运的镖旗：背后一根旗杆挂一面三角旗
+        const fx = w.x + ox + 20, fy = w.y + oy - 4;
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#3a2a18';
+        ctx.beginPath();
+        ctx.moveTo(fx, fy);
+        ctx.lineTo(fx, fy - 96);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(fx, fy - 96);
+        ctx.lineTo(fx + 40, fy - 82);
+        ctx.lineTo(fx, fy - 66);
+        ctx.closePath();
+        ctx.fillStyle = '#f2c94c';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#b3261e';
+        ctx.stroke();
+        ctx.font = 'bold 17px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#b3261e';
+        ctx.fillText(t.flag, fx + 14, fy - 75);
       }
       if (p) ctx.drawImage(p.c, w.x + ox - p.ax * TOKEN_K, w.y + oy - p.ay * TOKEN_K, p.c.width * TOKEN_K, p.c.height * TOKEN_K);
       if (t.stars) {

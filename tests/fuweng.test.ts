@@ -1,5 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import { BOARD, Fuweng, HEROES, JAIL, type HeroId } from '../src/rules/fuweng.ts';
+import { MISSIONS, SALT_PROFIT, dateOf } from '../src/rules/fuweng-song.ts';
+
+const tile = (name: string) => BOARD.findIndex((t) => t.name === name);
+/** 有选择就选最后一项（多半是「不」） */
+const declineAll = (g: Fuweng) => {
+  while ((g.s.phase as string) === 'choice') g.choose(g.s.prompt!.options.length - 1);
+};
+/** 让第 who 家从 from 走 n 步（两颗骰子凑出 n） */
+const walk = (g: Fuweng, who: number, from: number, n: number) => {
+  g.s.turn = who;
+  g.s.players[who].pos = from;
+  g.s.phase = 'rolled';
+  g.s.dice = [Math.ceil(n / 2), Math.floor(n / 2)];
+  g.go(false);
+};
 
 const seats = (ids: HeroId[]) => ids.map((hero) => ({ hero, human: false }));
 
@@ -73,7 +88,7 @@ describe('水浒大富翁', () => {
     g.s.dice = [1, 1];
     const before = g.s.players[0].cash;
     g.go();
-    if ((g.s.phase as string) === 'choice') g.choose(1); // 太尉府：装作没听见
+    declineAll(g); // 军饷、盐引、太尉府：都不要
     expect(p.out).toBe(true);
     expect(g.s.players[0].cash - before).toBe(100 + 30);
     expect(g.s.winner).toBe(0);
@@ -114,5 +129,94 @@ describe('水浒大富翁 · 江湖关系', () => {
     const g = new Fuweng({ seats: seats(['chaijin', 'wusong']), rounds: 0, seed: 1 });
     expect(g.s.players[0].rep.chai).toBe(2);
     expect(g.s.players[1].rep.chai).toBe(0);
+  });
+});
+
+describe('水浒大富翁 · 宋代玩法', () => {
+  it('一轮一个月，宣和元年正月起', () => {
+    expect(dateOf(1)).toBe('宣和元年 正月');
+    expect(dateOf(12)).toBe('宣和元年 腊月');
+    expect(dateOf(13)).toBe('宣和二年 正月');
+    expect(dateOf(85)).toBe('靖康元年 正月');
+  });
+
+  it('节令：元宵酒店过路银翻倍，清明买地九折', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
+    const inn = tile('十字坡酒店');
+    g.s.owner[inn] = 0;
+    expect(g.festival?.name).toBe('元宵');
+    expect(g.rent(inn, 7)).toBe(70);
+    g.s.round = 2;
+    expect(g.rent(inn, 7)).toBe(35);
+    g.s.round = 3;
+    expect(g.priceFor(tile('东京'), 1)).toBe(360);
+  });
+
+  it('押运送到领赏、官府 +1；误了期限罚银', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 2 });
+    const p = g.s.players[0];
+    p.convoy = { m: 0, left: 3, via: false, guard: false }; // 花石纲 无为军 → 东京
+    const cash = p.cash;
+    walk(g, 0, tile('无为军'), 7);
+    expect(p.convoy).toBeNull();
+    expect(p.rep.gov).toBe(1);
+    expect(p.cash).toBeGreaterThanOrEqual(cash + MISSIONS[0].reward - 400); // 落在东京可能还有别的事
+    // 误期
+    const q = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 2 });
+    q.s.players[0].convoy = { m: 1, left: 1, via: false, guard: false };
+    q.s.phase = 'done';
+    const c0 = q.s.players[0].cash;
+    q.next();
+    expect(q.s.players[0].convoy).toBeNull();
+    expect(q.s.players[0].cash).toBe(c0 - 150);
+    expect(q.s.players[0].rep.gov).toBe(-1);
+  });
+
+  it('路过押运队问劫不劫，劫了以后其他家选边；真人被问时电脑停下等', () => {
+    const g = new Fuweng({ seats: [{ hero: 'songjiang', human: false }, { hero: 'wusong', human: false }, { hero: 'linchong', human: true }], rounds: 0, seed: 4 });
+    const carrier = g.s.players[0], robber = g.s.players[1];
+    carrier.convoy = { m: 3, left: 4, via: false, guard: false };
+    carrier.pos = tile('快活林');
+    g.s.players[2].pos = 1;
+    walk(g, 1, tile('孟州') - 1, 3); // 从牢城营走过快活林
+    expect(g.s.phase).toBe('choice');
+    expect(g.s.prompt!.kind).toBe('convoy');
+    expect(g.s.prompt!.who).toBe(1);
+    const before = [carrier.cash, robber.cash];
+    g.choose(0); // 劫纲
+    expect(g.s.prompt!.kind).toBe('join');
+    expect(g.s.prompt!.who).toBe(2);
+    expect(g.aiStep()).toBe(false); // 等真人
+    g.choose(2); // 袖手旁观
+    if (carrier.convoy) expect(robber.cash).toBeLessThan(before[1]); // 没劫成要赔
+    else expect(robber.rep.lulin).toBe(1);
+    expect(robber.rep.gov).toBe(-1);
+  });
+
+  it('碰上被通缉的人能拿人领赏', () => {
+    const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 6 });
+    const target = g.s.players[1];
+    target.rep.gov = -2;
+    target.pos = tile('阳谷县');
+    walk(g, 0, tile('阳谷县') - 2, 4);
+    expect(g.s.prompt?.kind).toBe('bounty');
+    const cash = g.s.players[0].cash;
+    g.choose(0);
+    if (target.jail) {
+      expect(target.rep.gov).toBe(-1);
+      expect(g.s.players[0].rep.gov).toBe(1);
+    } else expect(g.s.players[0].cash).toBeLessThan(cash + 1);
+  });
+
+  it('盐引在盐场兑出：行价 + 40', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
+    const p = g.s.players[0];
+    p.yin = 3;
+    walk(g, 0, tile('沧州') - 2, 2);
+    expect(g.s.prompt?.kind).toBe('sellSalt');
+    const cash = p.cash;
+    g.choose(0);
+    expect(p.yin).toBe(0);
+    expect(p.cash).toBe(cash + 3 * (g.s.salt + SALT_PROFIT));
   });
 });
