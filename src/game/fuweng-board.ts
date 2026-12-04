@@ -270,15 +270,23 @@ export class FuwengBoard {
     c.height = WORLD_H;
     const ctx = c.getContext('2d')!;
     ctx.clearRect(0, 0, c.width, c.height);
-    // 地块底色：同组颜色描边，有主的铺上主人的颜色
+    // 地块底色：无主的描同组颜色；有主的整块铺满主人的颜色、粗边也是主人的颜色（负责人 2026-12-04：买过的地和玩家同色），里面再描一圈细细的组色
     BOARD.forEach((t, i) => {
       const sp = SPOTS[i], o = s.owner[i];
       this.diamond(ctx, sp.lot.x, sp.lot.y, 2, 2, 0.08);
       if (o !== null) {
-        ctx.fillStyle = colors[o] + '66';
+        ctx.fillStyle = colors[o] + 'c0';
         ctx.fill();
-      }
-      if (t.group !== undefined) {
+        ctx.lineWidth = 9;
+        ctx.strokeStyle = colors[o];
+        ctx.stroke();
+        if (t.group !== undefined) {
+          this.diamond(ctx, sp.lot.x, sp.lot.y, 2, 2, 0.2);
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = GROUP_COLORS[t.group];
+          ctx.stroke();
+        }
+      } else if (t.group !== undefined) {
         ctx.lineWidth = 5;
         ctx.strokeStyle = GROUP_COLORS[t.group];
         ctx.stroke();
@@ -310,18 +318,20 @@ export class FuwengBoard {
       ctx.font = 'bold 26px "Noto Serif SC", "Songti SC", serif';
       const tw = Math.max(ctx.measureText(t.name).width, sub ? ctx.measureText(sub).width * 0.8 : 0) + 14;
       const h = sub ? 52 : 32;
-      ctx.fillStyle = 'rgba(20,17,13,0.78)';
-      ctx.strokeStyle = this.selected === i ? '#fff' : s.owner[i] !== null ? colors[s.owner[i]!] : '#7a6446';
+      const own = s.owner[i];
+      // 有主的地名牌也换成主人的颜色
+      ctx.fillStyle = own !== null ? colors[own] : 'rgba(20,17,13,0.78)';
+      ctx.strokeStyle = this.selected === i ? '#fff' : own !== null ? '#1b1610' : '#7a6446';
       ctx.lineWidth = this.selected === i ? 4 : 2;
       ctx.beginPath();
       ctx.roundRect(w.x - tw / 2, y - 16, tw, h, 5);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = t.kind === 'town' || t.kind === 'camp' || t.kind === 'inn' ? '#f1e6d0' : '#e7b85a';
+      ctx.fillStyle = own !== null ? '#1b1610' : t.kind === 'town' || t.kind === 'camp' || t.kind === 'inn' ? '#f1e6d0' : '#e7b85a';
       ctx.fillText(t.name, w.x, y);
       if (sub) {
         ctx.font = '21px "Noto Serif SC", "Songti SC", serif';
-        ctx.fillStyle = '#f0c860';
+        ctx.fillStyle = own !== null ? '#1b1610' : '#f0c860';
         ctx.fillText(sub, w.x, y + 23);
       }
     });
