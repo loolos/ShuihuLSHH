@@ -114,6 +114,18 @@ interface Pic {
   ay: number;
 }
 
+/** 押运路线（负责人 2026-12-04：地图上看得出谁在押运、怎么走、送到哪） */
+export interface RouteView {
+  color: string;
+  /** 从现在的格子起，一格一格到目的地（含两头） */
+  path: number[];
+  /** 要先经过的格子（生辰纲的黄泥冈），没有就是 null */
+  via: number | null;
+  dest: number;
+  /** 目的地上写的字，如「茶纲终点」 */
+  label: string;
+}
+
 export interface TokenView {
   hero: HeroId;
   color: string;
@@ -387,7 +399,7 @@ export class FuwengBoard {
   }
 
   /** 画一帧：cssW = 画布在页面上的宽度（像素） */
-  draw(s: GameState, tokens: TokenView[], colors: string[], cssW: number, now: number) {
+  draw(s: GameState, tokens: TokenView[], colors: string[], cssW: number, now: number, routes: RouteView[] = []) {
     if (!this.ready || !this.bg) return;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     const cssH = (cssW * WORLD_H) / WORLD_W;
@@ -406,6 +418,7 @@ export class FuwengBoard {
     ctx.drawImage(this.renderLayer(s, colors), 0, 0, W, H);
     ctx.setTransform(k, 0, 0, k, 0, 0);
     // 同一块地上站几个人时错开
+    this.drawRoutes(ctx, routes, now);
     const crowd = new Map<string, number>();
     const list = tokens.filter((t) => !t.out).sort((a, b) => a.x + a.y - (b.x + b.y));
     for (const t of list) {
@@ -476,6 +489,58 @@ export class FuwengBoard {
         ctx.stroke();
       }
     }
+  }
+
+  /** 押运路线：沿路画一条本家颜色的流动虚线，目的地立一块牌子 */
+  private drawRoutes(ctx: CanvasRenderingContext2D, routes: RouteView[], now: number) {
+    routes.forEach((r, n) => {
+      const off = (n - (routes.length - 1) / 2) * 13; // 几条路线叠在一起时错开一点
+      ctx.save();
+      ctx.beginPath();
+      r.path.forEach((i, k) => {
+        const w = this.world(SPOTS[i].stand.x, SPOTS[i].stand.y);
+        if (k) ctx.lineTo(w.x, w.y + off);
+        else ctx.moveTo(w.x, w.y + off);
+      });
+      ctx.lineWidth = 11;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(20,17,13,0.55)';
+      ctx.stroke();
+      ctx.lineWidth = 6;
+      ctx.setLineDash([18, 12]);
+      ctx.lineDashOffset = -now / 40;
+      ctx.strokeStyle = r.color;
+      ctx.stroke();
+      ctx.restore();
+      const mark = (i: number, text: string, big: boolean) => {
+        const lot = SPOTS[i].lot;
+        const w = this.world(lot.x + 0.5, lot.y + 0.5);
+        const y = w.y - 70 - (big ? Math.sin(now / 300) * 4 : 0);
+        ctx.font = `bold ${big ? 24 : 20}px "Noto Serif SC", "Songti SC", serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const tw = ctx.measureText(text).width + 16;
+        ctx.fillStyle = r.color;
+        ctx.strokeStyle = '#1b1610';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(w.x - tw / 2, y - 16, tw, 32, 5);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(w.x - 8, y + 16);
+        ctx.lineTo(w.x + 8, y + 16);
+        ctx.lineTo(w.x, y + 28);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#1b1610';
+        ctx.fillText(text, w.x, y + 1);
+      };
+      if (r.via !== null) mark(r.via, '先过此地', false);
+      mark(r.dest, r.label, true);
+    });
   }
 
   /** 页面上的点 → 哪一块地 */

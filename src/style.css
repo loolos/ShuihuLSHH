@@ -520,6 +520,8 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 .fw-modal-box li { margin: 2px 0; }
 .fw-modal-check { display: flex; align-items: center; gap: 4px; margin-top: 10px; color: var(--muted); font-size: 14px; cursor: pointer; }
 .fw-modal-acts { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.fw-route-tag { position: absolute; left: 0; right: 0; top: 0; color: #1b1610; font-size: 0.62em; font-weight: bold; line-height: 1.2; z-index: 1; }
+.fw-convoy { align-self: stretch; text-align: left; font-size: 13px; padding: 2px 6px; border-left: 4px solid; background: rgba(0, 0, 0, 0.25); }
 .fw-cal { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: center; align-items: baseline; font-size: 13px; }
 .fw-cal b { color: #f0dcb0; }
 .fw-fest { color: #f2c94c; }
