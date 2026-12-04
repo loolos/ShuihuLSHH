@@ -28,7 +28,11 @@ export type Fx =
   /** 劫走黄泥冈的生辰纲 */
   | { t: 'pot' }
   /** 这块地（name，默认脚下这块）没主就白占了，有主就改得 n 两 */
-  | { t: 'claim'; n: number; name?: string };
+  | { t: 'claim'; n: number; name?: string }
+  /** 盐引行价涨跌 n 两 */
+  | { t: 'saltPrice'; n: number }
+  /** 朝廷改盐法：各家的盐引作废一半 */
+  | { t: 'saltCut' };
 
 export interface EventOption {
   label: string;
@@ -139,10 +143,10 @@ export const EVENTS: PlaceEvent[] = [
     ],
   },
   {
-    at: ['大名府'], p: 0.45, title: '押运生辰纲', text: '梁中书要找人押运给蔡太师的寿礼。',
+    at: ['江州', '石碣村'], p: 0.35, title: '贩私盐', text: '混江龙李俊和童威、童猛在江上贩私盐，问你搭不搭一船。宋朝盐归官卖，贩私盐是重罪。',
     options: [
-      { label: '应征押运（得 100 两，官府 +1，绿林 -1）', fx: [{ t: 'gain', n: 100 }, rep('gov', 1), rep('lulin', -1)] },
-      { label: '推辞', fx: [] },
+      { label: '搭一船私盐（付 100 两，得 260 两，官府 -1，绿林 +1）', fx: [{ t: 'pay', n: 100 }, { t: 'gain', n: 260 }, rep('gov', -1), rep('lulin', 1)] },
+      { label: '不沾这个', fx: [] },
     ],
   },
   {

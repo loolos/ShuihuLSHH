@@ -471,6 +471,11 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 }
 .fw-top { align-self: stretch; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
 .fw-round { color: var(--muted); font-size: 14px; }
+.fw-cal { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: center; align-items: baseline; font-size: 13px; }
+.fw-cal b { color: #f0dcb0; }
+.fw-fest { color: #f2c94c; }
+.fw-salt { color: var(--muted); }
+#fuweng .fw-ask { text-align: left; }
 .fw-title { color: var(--accent); font-size: calc(var(--cell) * 0.5); letter-spacing: 0.15em; font-weight: bold; }
 .fw-turn { font-size: 18px; }
 .fw-dice { font-size: 28px; color: #f0c860; }

@@ -13,7 +13,8 @@ import {
   type HeroDef,
   type HeroId,
 } from '../rules/fuweng.ts';
-import { EVENTS, FACTION_NAMES, type Faction } from '../rules/fuweng-events.ts';
+import { FACTION_NAMES, type Faction } from '../rules/fuweng-events.ts';
+import { FESTIVALS, MISSIONS, SALT_BUY_AT, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE, dateOf } from '../rules/fuweng-song.ts';
 import { music } from './music.ts';
 import type { Assets } from './assets.ts';
 import { FuwengBoard, SPOTS, facingBetween, type TokenView } from './fuweng-board.ts';
@@ -173,13 +174,14 @@ export class FuwengUI {
     back.type = 'button';
     back.onclick = () => this.close();
     head.append(back, el('h2', undefined, '水浒大富翁'));
-    page.append(head, el('p', 'fw-hint', '掷骰子绕着江湖走一圈：买下州县、山寨、酒店收过路银，走到自己的州县上加盖茶坊、酒楼、庄园。别人倾家荡产就出局；打满轮数时身家（现银 + 地产 + 建筑）最多的赢。路上会碰到原著里的事，有的要你选择：劫不劫生辰纲、入不入伙……和官府、绿林、柴家庄的关系会变，得罪官府就被通缉，被官差撞见要下狱。'));
+    page.append(head, el('p', 'fw-hint', '掷骰子绕着江湖走一圈：买下州县、山寨、酒店收过路银，走到自己的州县上加盖茶坊、酒楼、庄园。别人倾家荡产就出局；打满轮数时身家（现银 + 地产 + 建筑）最多的赢。路上会碰到原著里的事，有的要你选择：劫不劫生辰纲、入不入伙……和官府、绿林、柴家庄的关系会变，得罪官府就被通缉，被官差撞见要下狱。'),
+      el('p', 'fw-hint', `从宣和元年正月起，一轮一个月，逢${FESTIVALS.map((f) => f.name).join('、')}各有讲究。在${MISSIONS.map((m) => m.from).join('、')}能接押运（${MISSIONS.map((m) => m.name).join('、')}），路上别家可以劫纲，其他人选边帮劫或帮护送；碰上被通缉的人可以拿人领赏；京城买盐引，到盐场兑出赚差价。`));
 
     if (saved && saved.phase !== 'over') {
       const cont = el('button', 'primary fw-continue');
       cont.type = 'button';
       const me = saved.players.find((p) => p.human);
-      cont.append(el('span', undefined, '继续上一局'), el('small', undefined, `${me?.name ?? ''} · 第 ${saved.round} 轮${saved.rounds ? ` / ${saved.rounds}` : ''}`));
+      cont.append(el('span', undefined, '继续上一局'), el('small', undefined, `${me?.name ?? ''} · 第 ${saved.round} 轮${saved.rounds ? ` / ${saved.rounds}` : ''} · ${dateOf(saved.round)}`));
       cont.onclick = () => this.start(Fuweng.load(saved));
       page.append(cont);
     }
@@ -218,7 +220,7 @@ export class FuwengUI {
     };
     page.append(
       row('对手', [['1 家', 1], ['2 家', 2], ['3 家', 3]], () => prefs.rivals, (v) => (prefs.rivals = v)),
-      row('轮数', [['20 轮', 20], ['30 轮', 30], ['不限（打到只剩一家）', 0]], () => prefs.rounds, (v) => (prefs.rounds = v)),
+      row('轮数', [['20 轮', 20], ['30 轮', 30], ['打到靖康之变（96 轮）', 0]], () => prefs.rounds, (v) => (prefs.rounds = v)),
     );
     const go = el('button', 'primary fw-go', saved && saved.phase !== 'over' ? '开新局（覆盖上一局）' : '开局');
     go.type = 'button';
@@ -314,6 +316,7 @@ export class FuwengUI {
         current: k === s.turn && s.phase !== 'over',
         out: p.out,
         stars: g.wanted(k),
+        flag: p.convoy ? MISSIONS[p.convoy.m].name[0] : undefined,
       };
     });
     const cssW = this.boardWidth();
@@ -340,7 +343,9 @@ export class FuwengUI {
     try {
       for (;;) {
         if (epoch !== this.epoch || g.s.phase === 'over') break;
-        const p = g.cur;
+        // 等谁：做选择时是被问的那家（可能不是当前回合的人）
+        const who = g.s.phase === 'choice' && g.s.prompt ? g.s.prompt.who : g.s.turn;
+        const p = g.s.players[who];
         if (p.human) {
           // 真人：掷完骰子没有可选的（不是吴用）就直接走；这一步做完了就自动下一步
           if (g.s.phase === 'rolled' && p.rerolls <= 0) g.go();
@@ -349,7 +354,7 @@ export class FuwengUI {
           await this.play(g.take(), epoch);
           continue;
         }
-        await sleep(this.pace(g.s.turn).think * (g.s.phase === 'start' ? 2 : 1));
+        await sleep(this.pace(who).think * (g.s.phase === 'start' ? 2 : 1));
         if (epoch !== this.epoch) break;
         g.aiStep();
         await this.play(g.take(), epoch);
@@ -361,9 +366,15 @@ export class FuwengUI {
         this.render();
         if (g.s.phase === 'over') {
           sound.play(g.s.players[g.s.winner!]?.human ? 'win' : 'lose');
-        } else if (g.cur.human && g.s.phase === 'start') sound.play('turn');
+        } else if ((g.cur.human && g.s.phase === 'start') || this.myPrompt()) sound.play('turn');
       }
     }
+  }
+
+  /** 正在等真人做的选择 */
+  private myPrompt() {
+    const s = this.g?.s;
+    return s && s.phase === 'choice' && s.prompt && s.players[s.prompt.who].human ? s.prompt : null;
   }
 
   private persist() {
@@ -478,8 +489,15 @@ export class FuwengUI {
       saveJson(PREFS_KEY, { ...loadJson<Prefs>(PREFS_KEY), skipAi: this.skipAi });
       this.render();
     };
-    top.append(quit, el('span', 'fw-round', s.rounds ? `第 ${Math.min(s.round, s.rounds)} / ${s.rounds} 轮` : `第 ${s.round} 轮`), skip);
+    top.append(quit, el('span', 'fw-round', s.rounds ? `第 ${Math.min(s.round, s.rounds)} / ${s.rounds} 轮` : `第 ${s.round} / 96 轮`), skip);
     box.append(top);
+    // 年月、节令、盐引行价
+    const cal = el('div', 'fw-cal');
+    const fest = g.festival;
+    cal.append(el('b', undefined, g.date));
+    if (fest) cal.append(el('span', 'fw-fest', `${fest.name}：${fest.rule}`));
+    cal.append(el('span', 'fw-salt', `盐引 ${s.salt} 两`));
+    box.append(cal);
 
     if (this.info !== null) {
       box.append(this.tileInfo(this.info));
@@ -499,10 +517,14 @@ export class FuwengUI {
       return box;
     }
     box.append(el('div', 'fw-turn', `轮到 ${p.name}${p.human ? '（你）' : ''}${p.jail ? ' · 在牢城营' : ''}`));
+    const ask = this.busy ? null : this.myPrompt();
     if (d.length) box.append(el('div', 'fw-dice', d.map((x) => DICE[x]).join(' ') + `  ${d.reduce((a, b) => a + b, 0)} 点`));
     const acts = el('div', 'fw-actions');
     box.append(acts);
-    if (p.human && !this.busy) {
+    if (ask) {
+      acts.classList.add('fw-choices');
+      ask.options.forEach((o, k) => acts.append(this.btn(o.label, () => g.choose(k), k === 0)));
+    } else if (p.human && !this.busy) {
       if (s.phase === 'start') {
         if (p.jail) {
           if (p.pardons) acts.append(this.btn('拿出柴大官人的书信出狱', () => g.bail()));
@@ -515,9 +537,6 @@ export class FuwengUI {
         }
       } else if (s.phase === 'rolled') {
         acts.append(this.btn(`走 ${s.dice.reduce((a, b) => a + b, 0)} 步`, () => g.go(), true), this.btn(`重掷（还剩 ${p.rerolls} 次）`, () => g.reroll()));
-      } else if (s.phase === 'choice' && s.choice != null) {
-        acts.classList.add('fw-choices');
-        EVENTS[s.choice].options!.forEach((o, k) => acts.append(this.btn(o.label, () => g.choose(k), k === 0)));
       } else if (s.phase === 'buy') {
         const i = p.pos, t = BOARD[i];
         if (g.offer === 'buy') {
@@ -526,11 +545,17 @@ export class FuwengUI {
           acts.append(this.btn(`盖${LEVEL_NAMES[s.level[i] + 1]}（${BUILD_COST[t.group!]} 两）`, () => g.buy(true), true), this.btn('不盖', () => g.buy(false)));
         }
       }
+    } else if (s.phase === 'choice' && s.prompt) {
+      acts.append(el('span', 'fw-wait', `${s.players[s.prompt.who].name}正在盘算…`));
     } else if (!p.human) {
       acts.append(el('span', 'fw-wait', `${p.name}正在盘算…`));
     }
-    // 买地 / 盖楼时附上这块地的说明，否则显示刚抽到的卡
-    if (p.human && !this.busy && s.phase === 'buy') box.append(this.tileInfo(p.pos, true));
+    // 要你选：附上这件事的来由；买地 / 盖楼时附上这块地的说明；否则显示刚抽到的卡
+    if (ask) {
+      const c = el('div', 'fw-drawn fw-ask');
+      c.append(el('b', undefined, ask.who === s.turn ? ask.title : `${ask.title}（问你）`), el('div', undefined, ask.text));
+      box.insertBefore(c, acts);
+    } else if (p.human && !this.busy && s.phase === 'buy') box.append(this.tileInfo(p.pos, true));
     else if (this.lastCard) {
       const c = el('div', 'fw-drawn');
       c.append(el('b', undefined, `${this.lastCard.deck} · ${this.lastCard.title}`), el('div', undefined, this.lastCard.text));
@@ -575,6 +600,11 @@ export class FuwengUI {
       }
     }
     if (t.kind === 'card') box.append(el('div', 'fw-rent', `共 ${CARDS[t.deck!].length} 张，抽完重洗`));
+    for (const m of MISSIONS) {
+      if (m.from === t.name) box.append(el('div', 'fw-rent', `接镖：${m.name}，送到${m.to}${m.via ? `（取道${m.via}）` : ''}，限 ${m.turns} 回合，赏银 ${m.reward} 两${m.yin ? `、盐引 ${m.yin} 张` : ''}`));
+    }
+    if (SALT_BUY_AT.includes(t.name)) box.append(el('div', 'fw-rent', `榷货务：买盐引，每张 ${s.salt} 两`));
+    if (SALT_SELL_AT.includes(t.name)) box.append(el('div', 'fw-rent', `${SALT_SELL_NOTE[t.name]}：盐引兑出每张 ${s.salt + SALT_PROFIT} 两`));
     if (!compact) {
       const close = el('button', undefined, '收起');
       close.type = 'button';
@@ -595,7 +625,16 @@ export class FuwengUI {
       row.style.borderLeftColor = SEAT_COLORS[k];
       const img = this.faceImg(h);
       const txt = el('div', 'fw-ptext');
-      const tags = [p.human ? '你' : '电脑', p.jail ? '坐牢' : '', p.pardons ? `书信 ×${p.pardons}` : '', p.rerolls ? `重掷 ×${p.rerolls}` : '', p.skip ? '昏睡' : '']
+      const cv = p.convoy ? MISSIONS[p.convoy.m] : null;
+      const tags = [
+        p.human ? '你' : '电脑',
+        p.jail ? '坐牢' : '',
+        cv ? `押${cv.name}→${cv.via && !p.convoy!.via ? `${cv.via}→` : ''}${cv.to}（剩 ${g.convoyLeft(k)} 回合${p.convoy!.guard ? '，有镖师' : ''}）` : '',
+        p.yin ? `盐引 ×${p.yin}` : '',
+        p.pardons ? `书信 ×${p.pardons}` : '',
+        p.rerolls ? `重掷 ×${p.rerolls}` : '',
+        p.skip ? '昏睡' : '',
+      ]
         .filter(Boolean)
         .join(' · ');
       txt.append(
