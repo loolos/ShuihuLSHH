@@ -105,6 +105,11 @@ export class FuwengUI {
   private tipsDue = new Set<TipId>();
   /** 自己的关系值上次看到的样子（变了才弹「江湖关系」；开局柴进本来就 +2 不算） */
   private repShown: string | null = null;
+  /** 好汉栏：各家这一回合（或上一回合）最后碰上的事；点开的几家显示详细状态（负责人 2026-12-04：平时只显示银两和遭遇） */
+  private news: string[] = [];
+  private newsOwner = -1;
+  private newsBig = new Set<number>();
+  private expanded = new Set<number>();
   /** 正开着的说明弹窗：按回车 / Esc 关掉 */
   private modalClose: (() => void) | null = null;
 
@@ -275,6 +280,10 @@ export class FuwengUI {
     this.tipsSeen = new Set();
     this.tipsDue = new Set();
     this.repShown = null;
+    this.news = g.s.players.map(() => '');
+    this.newsOwner = -1;
+    this.newsBig = new Set();
+    this.expanded = new Set();
     this.shownPos = g.s.players.map((p) => p.pos);
     this.shownCash = g.s.players.map((p) => p.cash);
     this.facing = g.s.players.map(() => 1);
@@ -548,6 +557,17 @@ export class FuwengUI {
     const g = this.g!;
     for (const b of beats) {
       if (epoch !== this.epoch) return;
+      // 记下各家的遭遇：轮到谁第一次掷骰时清掉他上一回合的
+      if (b.t === 'dice' && b.who !== this.newsOwner) {
+        this.newsOwner = b.who;
+        this.news[b.who] = '';
+        this.newsBig.delete(b.who);
+      }
+      // 抽卡、奇遇比流水记录要紧：这一回合碰上过就留着，不让后面的「关系 +1」「领 150 两」盖掉
+      if (b.t === 'card' || b.t === 'event') {
+        this.news[b.who] = b.t === 'card' ? `${b.deck === 'jinnang' ? '锦囊' : '江湖传闻'}：${b.card.title}` : b.title;
+        this.newsBig.add(b.who);
+      } else if (b.t === 'log' && b.who !== undefined && !b.text.startsWith('【') && !this.newsBig.has(b.who)) this.news[b.who] = b.text;
       const pace = this.pace(b.t === 'log' || b.t === 'cash' ? g.s.turn : b.who);
       switch (b.t) {
         case 'dice':
@@ -899,8 +919,15 @@ export class FuwengUI {
     const box = el('div', 'fw-players');
     s.players.forEach((p, k) => {
       const h = heroOf(p.hero);
-      const row = el('div', `fw-player${k === s.turn && s.phase !== 'over' ? ' cur' : ''}${p.out ? ' out' : ''}`);
+      const open = this.expanded.has(k);
+      const row = el('div', `fw-player${k === s.turn && s.phase !== 'over' ? ' cur' : ''}${p.out ? ' out' : ''}${open ? ' open' : ''}`);
       row.style.borderLeftColor = SEAT_COLORS[k];
+      row.title = open ? '点一下收起' : '点一下看详细状态';
+      row.onclick = () => {
+        if (open) this.expanded.delete(k);
+        else this.expanded.add(k);
+        this.render();
+      };
       const img = this.faceImg(h);
       const txt = el('div', 'fw-ptext');
       const cv = p.convoy ? MISSIONS[p.convoy.m] : null;
@@ -915,14 +942,19 @@ export class FuwengUI {
       ]
         .filter(Boolean)
         .join(' · ');
-      txt.append(
-        el('div', undefined, `${h.name} `),
-        el('div', 'fw-cash', p.out ? '出局' : `${this.shownCash[k]} 两`),
-        el('div', 'fw-tags', `${tags}${p.out ? '' : ` · 身家 ${g.worth(k)}`}`),
-        this.repLine(p.rep, g.wanted(k)),
-        el('div', 'fw-skill', `【${h.skill}】${h.text}`),
-      );
-      txt.firstChild!.appendChild(el('span', 'fw-nick', h.nick));
+      const news = el('div', 'fw-news', this.news[k] || (p.out ? '' : '—'));
+      news.title = this.news[k] ?? '';
+      txt.append(el('div', undefined, `${h.name} `), el('div', 'fw-cash', p.out ? '出局' : `${this.shownCash[k]} 两`), news);
+      // 详细状态点开才显示
+      if (open) {
+        txt.append(
+          el('div', 'fw-tags', `${tags}${p.out ? '' : ` · 身家 ${g.worth(k)}`}`),
+          this.repLine(p.rep, g.wanted(k)),
+          el('div', 'fw-skill', `【${h.skill}】${h.text}`),
+        );
+      }
+      txt.firstChild!.appendChild(el('span', 'fw-nick', `${h.nick}${p.human ? ' · 你' : ''}`));
+      txt.firstChild!.appendChild(el('span', 'fw-more', open ? '▴' : '▾'));
       row.append(img, txt);
       box.append(row);
     });
