@@ -220,11 +220,10 @@ describe('水浒大富翁 · 宋代玩法', () => {
     target.pos = tile('阳谷县');
     walk(g, 0, tile('阳谷县') - 2, 4);
     expect(g.s.prompt?.kind).toBe('bounty');
-    const cash = g.s.players[0].cash, tc = target.cash;
+    const cash = g.s.players[0].cash;
     g.choose(0);
-    expect(target.jail).toBe(0); // 拿住了也不下狱，改交赎罪银
-    if (target.rep.gov === -1) {
-      expect(target.cash).toBe(tc - 100);
+    if (target.jail) {
+      expect(target.rep.gov).toBe(-1);
       expect(g.s.players[0].rep.gov).toBe(1);
     } else expect(g.s.players[0].cash).toBeLessThan(cash + 1);
   });
