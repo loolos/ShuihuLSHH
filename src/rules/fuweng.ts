@@ -332,6 +332,8 @@ const PASS_GO = 150;
 const BAIL = 50;
 /** 打点出狱按通缉星数的倍数：0–5 星（负责人 2026-12-05） */
 export const BAIL_STAR_K = [1, 1, 3, 6, 10, 15];
+/** 绿林 +3 / +4 / +5：坐牢时每回合开头被山寨兄弟劫牢的机会（负责人 2026-12-05） */
+export const JAILBREAK_P: Record<number, number> = { 3: 0.06, 4: 0.08, 5: 0.1 };
 /** 物价：每 PRICE_YEARS 轮涨 PRICE_STEP */
 export const PRICE_YEARS = 24, PRICE_STEP = 0.1;
 /** 强买另付几次过路银 */
@@ -1737,6 +1739,11 @@ export class Fuweng {
     if (p.jail && p.hero === 'linchong') {
       p.jail = 0;
       this.log(`${p.name}刺配惯了，管营不为难，直接出了牢城营。`);
+    } else if (p.jail && this.rand() < (JAILBREAK_P[p.rep.lulin] ?? 0)) {
+      // 绿林 +3 以上：山寨兄弟劫牢，出狱照常掷骰，通缉加一星（负责人 2026-12-05）
+      p.jail = 0;
+      this.event(s.turn, '劫牢', `${p.name}的山寨兄弟夜里打进牢城营，把他劫了出来。官府又记下一桩罪。`);
+      this.repFx(s.turn, 'gov', -1);
     }
     s.phase = 'start';
     s.dice = [];
