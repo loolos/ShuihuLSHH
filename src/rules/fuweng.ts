@@ -65,7 +65,7 @@ const card = (deck: Deck): Tile =>
 
 /** 棋盘：28 格绕一圈（8 × 8 的外圈），从梁山泊出发顺时针走 */
 export const BOARD: Tile[] = [
-  { kind: 'start', name: '梁山泊', note: '起点。每次经过或停下领 150 两（宋江 300 两）。' },
+  { kind: 'start', name: '梁山泊', note: '起点。每次经过或停下领 150 两（宋江 300 两起，每过一轮多 2 两）。' },
   town('石碣村', 60, 0, '阮氏三雄打鱼的地方。'),
   card('chuanwen'),
   town('东溪村', 60, 0, '晁盖做保正的村子。'),
@@ -113,11 +113,11 @@ export interface HeroDef {
 }
 
 export const HEROES: HeroDef[] = [
-  { id: 'songjiang', name: '宋江', nick: '及时雨', skill: '仗义疏财', text: '经过或停在梁山泊领 300 两（别人 150 两）。', face: 6 },
+  { id: 'songjiang', name: '宋江', nick: '及时雨', skill: '仗义疏财', text: '经过或停在梁山泊领 300 两（别人 150 两），名声越传越远，每过一轮再多 2 两。', face: 6 },
   { id: 'wuyong', name: '吴用', nick: '智多星', skill: '运筹帷幄', text: '每局可重掷骰子 2 次（掷完、走之前用）。', face: 10 },
   { id: 'linchong', name: '林冲', nick: '豹子头', skill: '禁军教头', text: '别人停在他的地上，过路银多收四分之一；发配牢城营后下回合直接出狱。', face: 11 },
   { id: 'luzhishen', name: '鲁智深', nick: '花和尚', skill: '占山为王', text: '自己山寨的过路银翻倍。', face: 16 },
-  { id: 'chaijin', name: '柴进', nick: '小旋风', skill: '大官人', text: '开局多带 300 两，买地、盖楼八折。', face: 26 },
+  { id: 'chaijin', name: '柴进', nick: '小旋风', skill: '大官人', text: '开局多带 300 两，买地、盖楼、扩建六五折。', face: 26 },
   { id: 'wusong', name: '武松', nick: '行者', skill: '打虎英雄', text: '在阳谷县、景阳冈、孟州不交过路银。', face: 'faces/wusong.png' },
   { id: 'daizong', name: '戴宗', nick: '神行太保', skill: '神行法', text: '每次可选掷 1、2 或 3 颗骰子（只有掷 2 颗算对子）。', face: 'faces/daizong.png' },
   { id: 'shiqian', name: '时迁', nick: '鼓上蚤', skill: '飞檐走壁', text: '交过路银时有四分之一的机会溜走不交。', face: 'faces/shiqian.png' },
@@ -329,6 +329,10 @@ export const SEAL_REP = 3, SEAL_COST = 2;
 export const FRAME_REP = 4, FRAME_COST = 3, FRAME_HIT = 2;
 export const TROOP_REP = 2, TROOP_COST = 1, TROOP_POWER = 2;
 const PASS_GO = 150;
+/** 柴进买地、盖楼、扩建的折扣（负责人 2026-12-05：八折 → 六五折） */
+export const CHAIJIN_RATE = 0.65;
+/** 宋江在梁山泊多领：150 + 每轮 2 两（及时雨名声越传越远；负责人 2026-12-05 嫌宋江长局弱） */
+export const SONGJIANG_BONUS = 150, SONGJIANG_PER_ROUND = 2;
 const BAIL = 50;
 /** 打点出狱按通缉星数的倍数：0–5 星（负责人 2026-12-05） */
 export const BAIL_STAR_K = [1, 1, 3, 6, 10, 15];
@@ -546,9 +550,9 @@ export class Fuweng {
     if (s.owner[i] !== s.turn || s.level[i] >= maxLevelOf(i)) return false;
     return this.cur.cash >= this.buildCost(i);
   }
-  /** 这一家在 i 加盖一级要花多少（柴进八折） */
+  /** 这一家在 i 加盖一级要花多少（柴进六五折） */
   buildCost(i: number, who = this.s.turn): number {
-    return Math.round(levelCost(i) * (this.s.players[who].hero === 'chaijin' ? 0.8 : 1) * (this.s.players[who].rep.shang >= REP_TOP ? 0.9 : 1));
+    return Math.round(levelCost(i) * (this.s.players[who].hero === 'chaijin' ? CHAIJIN_RATE : 1) * (this.s.players[who].rep.shang >= REP_TOP ? 0.9 : 1));
   }
   /** 商帮关系折扣：+4 以上九折，+2 以上九五折，-2 以下贵一成 */
   shangRate(who: number): number {
@@ -563,9 +567,9 @@ export class Fuweng {
   saltSell(who: number): number {
     return this.s.salt + SALT_PROFIT + (this.s.players[who].rep.shang >= 2 ? SHANG_SALT_BONUS : 0);
   }
-  /** 这一家买 i 要花多少（柴进八折，清明九折，商帮 +2 九五折、-2 贵一成） */
+  /** 这一家买 i 要花多少（柴进六五折，清明九折，商帮 +2 九五折、-2 贵一成） */
   priceFor(i: number, who = this.s.turn): number {
-    const p = (BOARD[i].price ?? 0) * (this.s.players[who].hero === 'chaijin' ? 0.8 : 1) * (this.isFest('qingming') ? 0.9 : 1) * this.shangRate(who);
+    const p = (BOARD[i].price ?? 0) * (this.s.players[who].hero === 'chaijin' ? CHAIJIN_RATE : 1) * (this.isFest('qingming') ? 0.9 : 1) * this.shangRate(who);
     return Math.round(p);
   }
   /** 现在问的是买地还是盖楼 */
@@ -797,7 +801,7 @@ export class Fuweng {
   }
   private passGo(who: number) {
     const p = this.s.players[who];
-    const n = (p.hero === 'songjiang' ? PASS_GO + 150 : PASS_GO) + (this.isFest('zhongqiu') ? 100 : 0);
+    const n = (p.hero === 'songjiang' ? PASS_GO + SONGJIANG_BONUS + SONGJIANG_PER_ROUND * this.s.round : PASS_GO) + (this.isFest('zhongqiu') ? 100 : 0);
     this.cash(who, n);
     this.log(`${p.name}回到梁山泊，领 ${n} 两${this.isFest('zhongqiu') ? '（中秋分金多 100 两）' : ''}。`, who);
   }
