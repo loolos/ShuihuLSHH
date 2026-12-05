@@ -4,7 +4,7 @@ import { ARREST_P, REPORT_REWARD, BOUNTY_PER_STAR, FESTIVALS, MISSIONS } from '.
 
 export type TipId =
   | 'basics' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'
-  | 'mission' | 'rob' | 'bounty' | 'festival' | 'salt' | 'debt';
+  | 'mission' | 'rob' | 'bounty' | 'raid' | 'festival' | 'salt' | 'debt';
 
 export interface Tip {
   id: TipId;
@@ -104,6 +104,15 @@ export const TIPS: Tip[] = [
     lines: [
       `你走动时路上（走过或停下的格子）碰上被通缉的人（你自己没被通缉），可以拿他领赏：每颗星 ${BOUNTY_PER_STAR} 两。只有拿人的一方走过去才算，被通缉的自己走过别人身边不会被拿。`,
       '比武同劫纲。拿住了：你官府 +1、绿林 -1；对方押进牢城营、通缉降一级（吃官司抵一桩罪），对方绿林 +2 以上一半机会被兄弟劫了囚车。拿不住：赔对方 60 两汤药钱。',
+    ],
+  },
+  {
+    id: 'raid', title: '劫寨',
+    lines: [
+      '绿林 +4 以上的好汉，停在别家盖到酒楼（3 级）以上的州县，可以不交过路银，用掉 2 点绿林人情带人劫寨。',
+      '两边各掷一颗骰子再加：劫寨的有本事、山寨兄弟助阵（绿林 +4 加 1、+5 加 2）；守寨的有本事、官府 +2 以上派兵 +1、庄园有庄客护院 +1。平手算守寨的赢。',
+      '劫寨赢了：这回不交过路银，每赢一点抢走过路银的两成，每赢两点拆掉一级（最多拆 3 级），官府 -1。',
+      '劫寨输了：照交过路银，另赔汤药钱（平手 100 两，每多输一点加 50 两），官府 -1；输 3 点以上被庄客拿住送官。',
     ],
   },
   {
