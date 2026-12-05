@@ -297,8 +297,8 @@ const START_CASH = 1500;
 const ARRIVE_STEPS = 8;
 /** 劫寨（负责人 2026-12-05）：盖到第几级起别家能劫；最多拆几级；每点赢面抢走几成过路银；输了的汤药钱（每差一点再加一份）；输几点以上被庄客拿住送官 */
 export const RAID_LEVEL = 3, RAID_MAX_DOWN = 3, RAID_LOOT = 0.2, RAID_FEE = 50, RAID_JAIL_DIFF = 3;
-/** 劫寨要绿林几点、每劫一回用掉几点人情（负责人 2026-12-05：绿林 4 以上才能劫，要用掉人情） */
-export const RAID_REP = 4, RAID_COST = 2;
+/** 劫寨要绿林几点、每劫一回用掉几点人情（负责人 2026-12-05：绿林 4 以上才能劫，要用掉人情；同日改成 +3） */
+export const RAID_REP = 3, RAID_COST = 2;
 const PASS_GO = 150;
 const BAIL = 50;
 /** 物价：每 PRICE_YEARS 轮涨 PRICE_STEP */
