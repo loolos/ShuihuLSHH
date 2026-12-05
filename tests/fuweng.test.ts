@@ -138,10 +138,25 @@ describe('水浒大富翁 · 江湖关系', () => {
     expect(g.wanted(0)).toBe(1);
   });
 
-  it('柴进开局和柴家庄关系 +2', () => {
+  it('柴进开局和商帮关系 +1', () => {
     const g = new Fuweng({ seats: seats(['chaijin', 'wusong']), rounds: 0, seed: 1 });
-    expect(g.s.players[0].rep.chai).toBe(2);
-    expect(g.s.players[1].rep.chai).toBe(0);
+    expect(g.s.players[0].rep.shang).toBe(1);
+    expect(g.s.players[1].rep.shang).toBe(0);
+  });
+
+  it('商帮：+2 买地九五折、兑盐引多 20 两，-2 买地贵一成；旧存档的柴家庄去掉', () => {
+    const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 1 });
+    g.s.round = 2;
+    const i = tile('阳谷县'), base = g.priceFor(i, 0);
+    g.s.players[0].rep.shang = 2;
+    expect(g.priceFor(i, 0)).toBe(Math.round(base * 0.95));
+    expect(g.saltSell(0)).toBe(g.s.salt + SALT_PROFIT + 20);
+    g.s.players[0].rep.shang = -2;
+    expect(g.priceFor(i, 0)).toBe(Math.round(base * 1.1));
+    const old = structuredClone(g.s);
+    (old.players[1].rep as Record<string, number>) = { gov: 0, lulin: 0, chai: 2 };
+    const h = Fuweng.load(old);
+    expect(h.s.players[1].rep).toEqual({ gov: 0, lulin: 0, shang: 0 });
   });
 });
 
