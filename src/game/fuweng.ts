@@ -1091,8 +1091,21 @@ export class FuwengUI {
   private logPanel() {
     const s = this.g!.s;
     const box = el('div', 'fw-log');
+    // 负责人 2026-12-05：日志里的好汉名字用本家颜色、加框
+    const names = s.players.map((p, i) => ({ name: p.name, i })).sort((a, b) => b.name.length - a.name.length);
+    const re = names.length ? new RegExp(`(${names.map((n) => n.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`) : null;
     for (const l of this.logLines.slice(-40)) {
-      const line = el('div', undefined, l.text);
+      const line = el('div');
+      for (const part of re ? l.text.split(re) : [l.text]) {
+        const hit = names.find((n) => n.name === part);
+        if (!hit) {
+          if (part) line.append(part);
+          continue;
+        }
+        const tag = el('span', 'fw-logname', part);
+        tag.style.color = tag.style.borderColor = SEAT_COLORS[hit.i];
+        line.append(tag);
+      }
       if (l.who !== undefined && s.players[l.who]) line.style.borderLeftColor = SEAT_COLORS[l.who];
       box.append(line);
     }
