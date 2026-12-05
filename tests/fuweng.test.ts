@@ -187,9 +187,19 @@ describe('水浒大富翁 · 江湖关系', () => {
     g.s.dice = [1, 1];
     g.go(false);
     expect(me.jail).toBe(0);
-    // 官府 -4：打点出狱翻倍
+    // 打点出狱随通缉星数、官府、绿林浮动；官府 -4 以下翻倍（负责人 2026-12-05）
+    me.rep.lulin = 0;
+    me.rep.gov = 0;
+    expect(g.bailCost(0)).toBe(50);
+    me.rep.gov = 3;
+    me.rep.lulin = 2;
+    expect(g.bailCost(0)).toBe(30);
+    me.rep.gov = -3;
+    me.rep.lulin = -2;
+    expect(g.bailCost(0)).toBe(170);
     me.rep.gov = -5;
-    expect(g.bailCost(0)).toBe(100);
+    me.rep.lulin = 0;
+    expect(g.bailCost(0)).toBe(400);
     // 绿林 -4：停在别人的山寨被喽啰抢 100 两
     me.rep.lulin = -4;
     const camp = tile('二龙山');

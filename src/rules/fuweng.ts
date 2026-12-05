@@ -329,7 +329,7 @@ export const SEAL_REP = 3, SEAL_COST = 2;
 export const FRAME_REP = 4, FRAME_COST = 3, FRAME_HIT = 2;
 export const TROOP_REP = 2, TROOP_COST = 1, TROOP_POWER = 2;
 const PASS_GO = 150;
-const BAIL = 50;
+const BAIL = 50, BAIL_STAR = 30;
 /** 物价：每 PRICE_YEARS 轮涨 PRICE_STEP */
 export const PRICE_YEARS = 24, PRICE_STEP = 0.1;
 /** 强买另付几次过路银 */
@@ -486,8 +486,16 @@ export class Fuweng {
     return (BOARD[i].tax ?? 0) * (this.isFest('qiushui') ? 2 : 1) * (this.s.players[who].rep.gov <= -REP_TOP ? 2 : 1);
   }
   /** 打点出狱要多少（官府 -4 以下翻倍） */
+  /** 打点出狱的价钱（负责人 2026-12-05：随通缉星数、官府、绿林关系浮动）：
+   *  底价 50，每颗通缉星 +30；官府每 +1 少一成；绿林每 +1 少 8%（牢里有兄弟照应），每 -1 多一成（牢里的仇家使坏）；
+   *  官府 -4 以下再翻倍；按 5 两取整，最少 20 两 */
   bailCost(who = this.s.turn): number {
-    return BAIL * (this.s.players[who].rep.gov <= -REP_TOP ? 2 : 1);
+    const r = this.s.players[who].rep;
+    let n = BAIL + BAIL_STAR * this.wanted(who);
+    n *= 1 - 0.1 * Math.max(0, r.gov);
+    n *= r.lulin >= 0 ? 1 - 0.08 * r.lulin : 1 - 0.1 * r.lulin;
+    if (r.gov <= -REP_TOP) n *= 2;
+    return Math.max(20, Math.round(n / 5) * 5);
   }
   /** 这块地正被官府查封（不收过路银） */
   isSealed(i: number): boolean {
@@ -1786,7 +1794,7 @@ export class Fuweng {
     if (p.human) return false;
     switch (s.phase) {
       case 'start': {
-        if (p.jail && (p.pardons || (p.cash > 300 && s.round < 12))) this.bail();
+        if (p.jail && (p.pardons || (p.cash > 250 + this.bailCost() && s.round < 12))) this.bail();
         const tgt = this.aiFrameTarget();
         if (tgt >= 0) this.frame(tgt);
         const fix = this.aiFixRoll();
