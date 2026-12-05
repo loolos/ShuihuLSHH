@@ -1019,7 +1019,7 @@ export class Fuweng {
         if (n > 0) {
           this.cash(mover, -n * s.salt);
           P[mover].yin += n;
-          this.log(`${P[mover].name}买了 ${n} 张盐引（每张 ${s.salt} 两）。`, mover);
+          this.log(`${P[mover].name}买了 ${n} 张盐引（每张 ${s.salt} 两，共 ${n * s.salt} 两）。`, mover);
         }
         break;
       }
@@ -1071,7 +1071,7 @@ export class Fuweng {
     if (guard && p.cash >= GUARD_COST) this.cash(who, -GUARD_COST);
     else guard = false;
     p.convoy = { m: ref, left: m.turns + 1, via: false, guard };
-    this.log(`${p.name}接下${m.name}${guard ? '，雇了镖师' : ''}，限 ${m.turns} 回合送到${m.to}。`, who);
+    this.log(`${p.name}接下${m.name}${guard ? `，花 ${GUARD_COST} 两雇了镖师` : ''}，限 ${m.turns} 回合送到${m.to}。`, who);
   }
 
   /** 押运还剩几回合（显示用） */
@@ -1152,6 +1152,8 @@ export class Fuweng {
   private charge(who: number, n: number, to: number | null) {
     this.cash(who, -n);
     const got = n - this.settleDebt(who);
+    // 负责人 2026-12-05：所有银两变动都要进日志；凑不齐的写明实际给了多少
+    if (got < n) this.log(`${this.s.players[who].name}只凑出 ${got} 两${to === null ? '' : `给${this.s.players[to].name}`}。`, who);
     if (to === null) this.s.pot += got;
     else this.cash(to, got);
   }
@@ -1244,7 +1246,10 @@ export class Fuweng {
         if (s.owner[i] === null && BOARD[i].price) {
           s.owner[i] = who;
           this.log(`${BOARD[i].name}归了${p.name}。`, who);
-        } else this.cash(who, fx.n);
+        } else {
+          this.log(`${BOARD[i].name}已经有主，${p.name}改得 ${fx.n} 两。`, who);
+          this.cash(who, fx.n);
+        }
         break;
       }
       case 'jail':
@@ -1257,15 +1262,22 @@ export class Fuweng {
       case 'payEach':
         for (const k of others) {
           if (p.out) break;
+          this.log(`${p.name}付给${s.players[k].name} ${fx.n} 两。`, who);
           this.charge(who, fx.n, k);
         }
         break;
       case 'collectEach':
-        for (const k of others) this.charge(k, fx.n, who);
+        for (const k of others) {
+          this.log(`${s.players[k].name}付给${p.name} ${fx.n} 两。`, k);
+          this.charge(k, fx.n, who);
+        }
         break;
       case 'repair': {
         const lv = BOARD.reduce((a, _, i) => a + (s.owner[i] === who ? s.level[i] : 0), 0);
-        if (lv) this.charge(who, lv * fx.n, null);
+        if (lv) {
+          this.log(`${p.name}有 ${lv} 级建筑，赔 ${lv * fx.n} 两。`, who);
+          this.charge(who, lv * fx.n, null);
+        }
         else this.log(`${p.name}没有建筑，不用赔。`, who);
         break;
       }
