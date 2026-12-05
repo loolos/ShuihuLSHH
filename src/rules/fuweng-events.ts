@@ -32,7 +32,9 @@ export type Fx =
   /** 盐引行价涨跌 n 两 */
   | { t: 'saltPrice'; n: number }
   /** 朝廷改盐法：各家的盐引作废一半 */
-  | { t: 'saltCut' };
+  | { t: 'saltCut' }
+  /** 得 n 张盐引（不超过上限） */
+  | { t: 'yin'; n: number };
 
 export interface EventOption {
   label: string;
