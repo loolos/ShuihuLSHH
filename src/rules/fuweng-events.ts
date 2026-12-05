@@ -1,11 +1,11 @@
 // 水浒大富翁的地点事件【新：负责人 2026-12-03】：停在某个地方时有机会碰上原著里的事。
-// 三种：好汉专属的奇遇（只有选了那位好汉才会碰上）、要你做选择的事（影响和官府、绿林、柴家庄的关系）、谁都可能碰上的随机事。
+// 三种：好汉专属的奇遇（只有选了那位好汉才会碰上）、要你做选择的事（影响和官府、绿林、商帮的关系）、谁都可能碰上的随机事。
 // 规则在 src/rules/fuweng.ts 的 arrive()，设计见 docs/design/15.42.md。
 import type { HeroId } from './fuweng.ts';
 
-/** 三方势力：官府（负数 = 通缉星级）、绿林（各山头）、柴家庄 */
-export type Faction = 'gov' | 'lulin' | 'chai';
-export const FACTION_NAMES: Record<Faction, string> = { gov: '官府', lulin: '绿林', chai: '柴家庄' };
+/** 三方势力：官府（负数 = 通缉星级）、绿林（各山头）、商帮（负责人 2026-12-05 换掉了柴家庄：买地、盐引、年租） */
+export type Faction = 'gov' | 'lulin' | 'shang';
+export const FACTION_NAMES: Record<Faction, string> = { gov: '官府', lulin: '绿林', shang: '商帮' };
 export const REP_MIN = -3, REP_MAX = 3;
 
 export type Fx =
@@ -77,7 +77,7 @@ export const EVENTS: PlaceEvent[] = [
       { label: '写状子告官（官府 +1）', fx: [rep('gov', 1)] },
     ],
   },
-  { at: ['沧州'], hero: 'linchong', p: 0.6, title: '风雪山神庙', text: '草料场火起，林冲在山神庙杀了陆谦，连夜投奔梁山。官府 -1，柴家庄 +1，前往梁山泊。', fx: [rep('gov', -1), rep('chai', 1), { t: 'goto', name: '梁山泊' }] },
+  { at: ['沧州'], hero: 'linchong', p: 0.6, title: '风雪山神庙', text: '草料场火起，林冲在山神庙杀了陆谦，连夜投奔梁山。官府 -1，前往梁山泊。', fx: [rep('gov', -1), { t: 'goto', name: '梁山泊' }] },
   { at: ['东京'], hero: 'linchong', p: 0.5, title: '误入白虎节堂', text: '高太尉设计赚林冲带刀进了白虎节堂，拿下刺配。官府 -1，押入牢城营。', fx: [rep('gov', -1), { t: 'jail' }] },
   { at: ['浔阳楼'], hero: 'songjiang', p: 0.5, title: '浔阳楼题反诗', text: '宋江酒后在粉壁上题了反诗，被黄文炳告发。官府 -1，押入牢城营。', fx: [rep('gov', -1), { t: 'jail' }] },
   { at: ['江州'], hero: 'songjiang', p: 0.6, title: '梁山好汉劫法场', text: '众好汉大闹江州劫了法场，众人感念及时雨的义气。绿林 +2，得 100 两。', fx: [rep('lulin', 2), { t: 'gain', n: 100 }] },
@@ -86,7 +86,7 @@ export const EVENTS: PlaceEvent[] = [
   { at: ['石碣村'], hero: 'wuyong', p: 0.6, title: '说三阮撞筹', text: '吴用到石碣村说动阮氏三雄入伙。绿林 +1，得 100 两。', fx: [rep('lulin', 1), { t: 'gain', n: 100 }] },
   { at: ['二龙山'], hero: 'luzhishen', p: 0.7, title: '智取宝珠寺', text: '鲁智深和杨志、曹正赚开宝珠寺，占了二龙山。二龙山没主就归你，有主就得 120 两。绿林 +1。', fx: [{ t: 'claim', n: 120 }, rep('lulin', 1)] },
   { at: ['东京'], hero: 'luzhishen', p: 0.6, title: '倒拔垂杨柳', text: '大相国寺菜园的泼皮看鲁智深倒拔垂杨柳，个个拜服，凑钱孝敬 120 两。', fx: [{ t: 'gain', n: 120 }] },
-  { at: ['沧州'], hero: 'chaijin', p: 0.7, title: '回到自家庄院', text: '柴大官人回到庄上，庄客奉上租银 200 两。柴家庄 +1。', fx: [{ t: 'gain', n: 200 }, rep('chai', 1)] },
+  { at: ['沧州'], hero: 'chaijin', p: 0.7, title: '回到自家庄院', text: '柴大官人回到庄上，庄客奉上租银 200 两，沧州的商户都来走动。商帮 +1。', fx: [{ t: 'gain', n: 200 }, rep('shang', 1)] },
   { at: ['高唐州'], hero: 'chaijin', p: 0.5, title: '陷落枯井', text: '柴进替叔叔争庄子，被高廉打入死牢、推下枯井。官府 -1，押入牢城营。', fx: [rep('gov', -1), { t: 'jail' }] },
   { at: ['江州'], hero: 'daizong', p: 0.6, title: '神行送书', text: '戴宗拴上甲马作起神行法，一日八百里，直到梁山泊。', fx: [{ t: 'goto', name: '梁山泊' }] },
   { at: ['浔阳楼'], hero: 'daizong', p: 0.6, title: '结识黑旋风', text: '戴宗在浔阳楼请李逵吃酒，铁牛从此认他做哥哥。绿林 +1，得 50 两。', fx: [rep('lulin', 1), { t: 'gain', n: 50 }] },
@@ -119,8 +119,8 @@ export const EVENTS: PlaceEvent[] = [
   {
     at: ['沧州'], notHero: 'chaijin', p: 0.5, title: '柴大官人庄上', text: '小旋风柴进最爱结交好汉，门下养着许多流配来的犯人。',
     options: [
-      { label: '投奔做客（得 50 两，柴家庄 +1）', fx: [{ t: 'gain', n: 50 }, rep('chai', 1)] },
-      { label: '替柴进给梁山送信（柴家庄 +1，绿林 +1，官府 -1）', fx: [rep('chai', 1), rep('lulin', 1), rep('gov', -1)] },
+      { label: '投奔做客（得 80 两）', fx: [{ t: 'gain', n: 80 }] },
+      { label: '替柴进给梁山送信（得 50 两，绿林 +1，官府 -1）', fx: [{ t: 'gain', n: 50 }, rep('lulin', 1), rep('gov', -1)] },
     ],
   },
   {
@@ -147,8 +147,24 @@ export const EVENTS: PlaceEvent[] = [
   {
     at: ['江州', '石碣村'], p: 0.35, title: '贩私盐', text: '混江龙李俊和童威、童猛在江上贩私盐，问你搭不搭一船。宋朝盐归官卖，贩私盐是重罪。',
     options: [
-      { label: '搭一船私盐（付 100 两，得 260 两，官府 -1，绿林 +1）', fx: [{ t: 'pay', n: 100 }, { t: 'gain', n: 260 }, rep('gov', -1), rep('lulin', 1)] },
+      { label: '搭一船私盐（付 100 两，得 260 两，官府 -1，绿林 +1，商帮 -1）', fx: [{ t: 'pay', n: 100 }, { t: 'gain', n: 260 }, rep('gov', -1), rep('lulin', 1), rep('shang', -1)] },
       { label: '不沾这个', fx: [] },
+    ],
+  },
+  // 商帮（负责人 2026-12-05：换掉柴家庄）
+  {
+    at: ['东京'], p: 0.35, title: '樊楼会馆', text: '东京樊楼底下是各路客商的会馆，行老请你入会，往后买卖好商量。',
+    options: [
+      { label: '交会钱入会（付 100 两，商帮 +1）', fx: [{ t: 'pay', n: 100 }, rep('shang', 1)] },
+      { label: '不入', fx: [] },
+    ],
+  },
+  {
+    at: ['大名府'], p: 0.35, title: '卢员外的商队', text: '玉麒麟卢俊义的商队要往泰安州去，路过梁山泊地界，管家李固托你照应。',
+    options: [
+      { label: '护送一程（得 60 两，商帮 +1）', fx: [{ t: 'gain', n: 60 }, rep('shang', 1)] },
+      { label: '半路劫了（得 160 两，商帮 -2，绿林 +1，官府 -1）', fx: [{ t: 'gain', n: 160 }, rep('shang', -2), rep('lulin', 1), rep('gov', -1)] },
+      { label: '不管', fx: [] },
     ],
   },
   {

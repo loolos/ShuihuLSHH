@@ -26,7 +26,7 @@ const SAVE_KEY = 'shuihu.fuweng';
 const PREFS_KEY = 'shuihu.fuweng.prefs';
 /** 四家的颜色：地产的底色、棋子的边框 */
 /** 状态栏上的关系缩成一个字（负责人 2026-12-04） */
-const FACTION_SHORT: Record<Faction, string> = { gov: '官', lulin: '绿', chai: '柴' };
+const FACTION_SHORT: Record<Faction, string> = { gov: '官', lulin: '绿', shang: '商' };
 const SEAT_COLORS = ['#e0b04a', '#d0503e', '#4f9fd0', '#7cc06a'];
 const DICE = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 /** 动画快慢（毫秒）：真人看得清，电脑快一些（负责人 2026-12-03：电脑行动快一点，不用一直等）；电脑「快进」时不放动画 */
@@ -1016,7 +1016,7 @@ export class FuwengUI {
       if (m.from === t.name) box.append(el('div', 'fw-rent', `接镖：${m.name}，送到${m.to}${m.via ? `（取道${m.via}）` : ''}，限 ${m.turns} 回合，赏银 ${m.reward} 两${m.yin ? `、盐引 ${m.yin} 张` : ''}`));
     }
     if (SALT_BUY_AT.includes(t.name)) box.append(el('div', 'fw-rent', `${SALT_BUY_NOTE[t.name]}：买盐引，每张 ${s.salt} 两`));
-    if (SALT_SELL_AT.includes(t.name)) box.append(el('div', 'fw-rent', `${SALT_SELL_NOTE[t.name]}：盐引兑出每张 ${s.salt + SALT_PROFIT} 两`));
+    if (SALT_SELL_AT.includes(t.name)) box.append(el('div', 'fw-rent', `${SALT_SELL_NOTE[t.name]}：盐引兑出每张 ${s.salt + SALT_PROFIT} 两（商帮 +2 以上再多 20 两）`));
     if (!compact) {
       const close = el('button', undefined, '收起');
       close.type = 'button';
@@ -1079,7 +1079,7 @@ export class FuwengUI {
   private repLine(r: Record<Faction, number>, stars: number) {
     const line = el('div', 'fw-rep');
     const fmt = (n: number) => (n > 0 ? `+${n}` : `${n}`);
-    for (const f of ['gov', 'lulin', 'chai'] as Faction[]) {
+    for (const f of ['gov', 'lulin', 'shang'] as Faction[]) {
       const sp = el('span', r[f] > 0 ? 'good' : r[f] < 0 ? 'bad' : undefined, `${FACTION_SHORT[f]}${fmt(r[f])}`);
       sp.title = FACTION_NAMES[f];
       line.append(sp);

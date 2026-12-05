@@ -3,7 +3,7 @@
 import { EVENTS, FACTION_NAMES, REP_MAX, REP_MIN, type Faction, type Fx, type PlaceEvent } from './fuweng-events.ts';
 import {
   BOUNTY_FAIL, BOUNTY_PER_STAR, ARREST_P, REPORT_REWARD, GUARD_COST, GUARD_POWER, HELP_FEE, HERO_POWER, LOOT_SHARE, MISSION_FINE, MISSIONS, NPC_ROB_P, NPC_ROB_POWER,
-  ROB_FINE, SALT_BUY_AT, SALT_BUY_NOTE, SALT_MAX, SALT_MIN, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE, SALT_START, WATER_TILES, YIN_MAX,
+  ROB_FINE, SALT_BUY_AT, SALT_BUY_NOTE, SALT_MAX, SALT_MIN, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE, SALT_START, SHANG_SALT_BONUS, WATER_TILES, YIN_MAX,
   JINGKANG_ROUND, dateOf, festivalOf, winChance,
 } from './fuweng-song.ts';
 
@@ -164,7 +164,7 @@ export interface Player {
   skip: boolean;
   /** 本回合掷出对子的次数 */
   doubles: number;
-  /** 和官府、绿林、柴家庄的关系（-3 到 +3）；官府为负 = 被通缉，星级 = 负几 */
+  /** 和官府、绿林、商帮的关系（-3 到 +3）；官府为负 = 被通缉，星级 = 负几 */
   rep: Record<Faction, number>;
   /** 正在押运的纲（MISSIONS 序号）；没有 = null */
   convoy: Convoy | null;
@@ -299,7 +299,11 @@ export class Fuweng {
     g.s = structuredClone(state);
     // 旧存档没有的字段
     for (const p of g.s.players) {
-      p.rep ??= { gov: 0, lulin: 0, chai: 0 };
+      p.rep ??= { gov: 0, lulin: 0, shang: 0 };
+      // 2026-12-05 柴家庄换成商帮
+      const old = p.rep as typeof p.rep & { chai?: number };
+      if (old.chai !== undefined) delete old.chai;
+      p.rep.shang ??= p.hero === 'chaijin' ? 1 : 0;
       p.convoy ??= null;
       p.yin ??= 0;
     }
@@ -329,7 +333,7 @@ export class Fuweng {
         pardons: 0,
         skip: false,
         doubles: 0,
-        rep: { gov: 0, lulin: 0, chai: x.hero === 'chaijin' ? 2 : 0 },
+        rep: { gov: 0, lulin: 0, shang: x.hero === 'chaijin' ? 1 : 0 },
         convoy: null,
         yin: 0,
       })),
@@ -457,9 +461,22 @@ export class Fuweng {
   buildCost(i: number, who = this.s.turn): number {
     return Math.round(BUILD_COST[BOARD[i].group!] * (this.s.players[who].hero === 'chaijin' ? 0.8 : 1));
   }
-  /** 这一家买 i 要花多少（柴进八折，清明九折） */
+  /** 商帮关系折扣：+2 以上九五折，-2 以下贵一成 */
+  shangRate(who: number): number {
+    const r = this.s.players[who].rep.shang;
+    return r >= 2 ? 0.95 : r <= -2 ? 1.1 : 1;
+  }
+  /** 这一家买一张盐引要花多少（行价 × 商帮折扣） */
+  saltBuy(who: number): number {
+    return Math.round(this.s.salt * this.shangRate(who));
+  }
+  /** 这一家在盐场兑一张盐引得多少（行价 + 40，商帮 +2 以上再 +20） */
+  saltSell(who: number): number {
+    return this.s.salt + SALT_PROFIT + (this.s.players[who].rep.shang >= 2 ? SHANG_SALT_BONUS : 0);
+  }
+  /** 这一家买 i 要花多少（柴进八折，清明九折，商帮 +2 九五折、-2 贵一成） */
   priceFor(i: number, who = this.s.turn): number {
-    const p = (BOARD[i].price ?? 0) * (this.s.players[who].hero === 'chaijin' ? 0.8 : 1) * (this.isFest('qingming') ? 0.9 : 1);
+    const p = (BOARD[i].price ?? 0) * (this.s.players[who].hero === 'chaijin' ? 0.8 : 1) * (this.isFest('qingming') ? 0.9 : 1) * this.shangRate(who);
     return Math.round(p);
   }
   /** 现在问的是买地还是盖楼 */
@@ -761,12 +778,7 @@ export class Fuweng {
         return 'stop';
       }
       case 2:
-        // 柴家庄关系好：到沧州领钱，还能藏身（通缉降一级）
-        if (t.name === '沧州' && p.rep.chai >= 2) {
-          this.log(`柴大官人留${p.name}在庄上住了几日，送上 100 两${p.rep.gov < 0 ? '，又托人在官府那边说情（通缉降一级）' : ''}。`, who);
-          this.cash(who, 100);
-          if (p.rep.gov < 0) p.rep.gov++;
-        }
+        // 原先柴家庄到沧州领钱、藏身；2026-12-05 柴家庄换成商帮，这一步空着（保留编号，旧存档的选择接着走）
         return 'go';
       case 3:
         if (this.isFest('duanwu') && WATER_TILES.has(t.name)) {
@@ -850,21 +862,22 @@ export class Fuweng {
   /** 京城买盐引；盐场兑出 */
   private offerSalt(who: number): 'go' | 'ask' {
     const s = this.s, p = s.players[who], name = BOARD[p.pos].name;
-    if (SALT_BUY_AT.includes(name) && p.yin < YIN_MAX && p.cash >= s.salt) {
-      const options = [{ key: '1', label: `买 1 张（${s.salt} 两）` }];
-      if (p.yin + 3 <= YIN_MAX && p.cash >= s.salt * 3) options.push({ key: '3', label: `买 3 张（${s.salt * 3} 两）` });
+    const buy = this.saltBuy(who);
+    if (SALT_BUY_AT.includes(name) && p.yin < YIN_MAX && p.cash >= buy) {
+      const options = [{ key: '1', label: `买 1 张（${buy} 两）` }];
+      if (p.yin + 3 <= YIN_MAX && p.cash >= buy * 3) options.push({ key: '3', label: `买 3 张（${buy * 3} 两）` });
       options.push({ key: '0', label: '不买' });
       return this.ask({
         kind: 'buySalt', who, title: `${SALT_BUY_NOTE[name] ?? name}卖盐引`,
-        text: `宋朝盐归官卖，商人在京城榷货务（各地交引铺也倒卖）买盐引，凭引到盐场支盐。行价每张 ${s.salt} 两，每月涨落；到${SALT_SELL_AT.join('、')}的盐场兑出，每张多卖 ${SALT_PROFIT} 两。你手里 ${p.yin} 张（最多 ${YIN_MAX} 张）。`,
+        text: `宋朝盐归官卖，商人在京城榷货务（各地交引铺也倒卖）买盐引，凭引到盐场支盐。行价每张 ${s.salt} 两${buy !== s.salt ? `（商帮关系${buy < s.salt ? '好，算你' : '差，要你'} ${buy} 两）` : ''}，每月涨落；到${SALT_SELL_AT.join('、')}的盐场兑出，每张多卖 ${SALT_PROFIT} 两。你手里 ${p.yin} 张（最多 ${YIN_MAX} 张）。`,
         options,
       });
     }
     if (SALT_SELL_AT.includes(name) && p.yin > 0) {
-      const each = s.salt + SALT_PROFIT;
+      const each = this.saltSell(who);
       return this.ask({
         kind: 'sellSalt', who, title: `${SALT_SELL_NOTE[name] ?? name}支盐`,
-        text: `凭盐引在${SALT_SELL_NOTE[name] ?? name}支盐转卖，每张 ${each} 两（行价 ${s.salt} 两，加 ${SALT_PROFIT} 两）。你手里 ${p.yin} 张。`,
+        text: `凭盐引在${SALT_SELL_NOTE[name] ?? name}支盐转卖，每张 ${each} 两（行价 ${s.salt} 两，加 ${SALT_PROFIT} 两${each > s.salt + SALT_PROFIT ? `，商帮照应再加 ${SHANG_SALT_BONUS} 两` : ''}）。你手里 ${p.yin} 张。`,
         options: [{ key: 'sell', label: `全部兑出（${each * p.yin} 两）` }, { key: 'keep', label: '留着等涨价' }],
       });
     }
@@ -1016,20 +1029,23 @@ export class Fuweng {
         if (key !== 'no') this.takeMission(mover, pr.ref!, key === 'guard');
         break;
       case 'buySalt': {
-        const n = Math.min(Number(key), YIN_MAX - P[mover].yin, Math.floor(P[mover].cash / s.salt));
+        const each = this.saltBuy(mover);
+        const n = Math.min(Number(key), YIN_MAX - P[mover].yin, Math.floor(P[mover].cash / each));
         if (n > 0) {
-          this.cash(mover, -n * s.salt);
+          this.cash(mover, -n * each);
           P[mover].yin += n;
-          this.log(`${P[mover].name}买了 ${n} 张盐引（每张 ${s.salt} 两，共 ${n * s.salt} 两）。`, mover);
+          this.log(`${P[mover].name}买了 ${n} 张盐引（每张 ${each} 两，共 ${n * each} 两）。`, mover);
         }
         break;
       }
       case 'sellSalt':
         if (key === 'sell') {
-          const n = P[mover].yin, each = s.salt + SALT_PROFIT;
+          const n = P[mover].yin, each = this.saltSell(mover);
           P[mover].yin = 0;
           this.cash(mover, n * each);
           this.log(`${P[mover].name}兑出 ${n} 张盐引，得 ${n * each} 两。`, mover);
+          // 大宗买卖做多了，商帮认你
+          if (n >= 3) this.repFx(mover, 'shang', 1);
         }
         break;
       case 'convoy':
@@ -1409,7 +1425,7 @@ export class Fuweng {
     this.event(s.turn, `${this.date} · ${f.name}`, `${f.text}本月：${f.rule}。`);
     if (f.id === 'nianguan') {
       s.players.forEach((p, k) => {
-        const n = p.out ? 0 : 20 * s.owner.filter((o) => o === k).length;
+        const n = p.out ? 0 : (p.rep.shang >= 2 ? 30 : 20) * s.owner.filter((o) => o === k).length;
         if (n) {
           this.cash(k, n);
           this.log(`${p.name}收来年租 ${n} 两。`, k);
@@ -1485,7 +1501,7 @@ export class Fuweng {
       const gov = p.rep.gov, after = Math.max(REP_MIN, Math.min(REP_MAX, gov + n));
       return (after - gov) * (Math.min(gov, after) < 0 ? 80 + 20 * this.wanted(who) : 35);
     }
-    return n * (f === 'lulin' ? (p.hero === 'chaijin' ? 30 : 45) : p.hero === 'chaijin' ? 60 : 35);
+    return n * (f === 'lulin' ? (p.hero === 'chaijin' ? 30 : 45) : 40);
   }
 
   /** 电脑做选择：银子 + 关系折成银子比一比，再加一点随机（各家脾气不一样）；返回选项序号 */
@@ -1548,7 +1564,7 @@ export class Fuweng {
         // 便宜就多买；留够银子
         const n = Number(key);
         if (!n) return 0;
-        const spare = p.cash - n * s.salt - 300;
+        const spare = p.cash - n * this.saltBuy(who) - 300;
         return spare < 0 ? -1000 : n * (SALT_START + SALT_PROFIT - s.salt - 20);
       }
       case 'sellSalt':
