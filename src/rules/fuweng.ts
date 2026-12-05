@@ -828,9 +828,10 @@ export class Fuweng {
           options: [{ key: 'rob', label: '劫纲（官府 -1，绿林 +1）' }, { key: 'no', label: '不理，走自己的路' }],
         });
       }
+      // 负责人 2026-12-05：只有拿人的一方走动、路过被通缉的人时才能拿；被通缉的自己走过别人身边不算
       const wm = this.wanted(who), wj = this.wanted(j);
-      if (wm !== 0 !== (wj !== 0)) {
-        const hunter = wm ? j : who, target = wm ? who : j, stars = wm || wj;
+      if (!wm && wj) {
+        const hunter = who, target = j, stars = wj;
         const fb: Fight = { kind: 'bounty', def: target, atk: hunter, defs: [], atks: [], resume: 0, at: 0 };
         const pc = Math.round(this.fightOdds(fb) * 100);
         return this.ask({
