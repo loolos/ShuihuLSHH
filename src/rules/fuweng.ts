@@ -92,15 +92,15 @@ export interface HeroDef {
 
 export const HEROES: HeroDef[] = [
   { id: 'songjiang', name: '宋江', nick: '及时雨', skill: '仗义疏财', text: '经过或停在梁山泊领 300 两（别人 150 两）。', face: 6 },
-  { id: 'wuyong', name: '吴用', nick: '智多星', skill: '运筹帷幄', text: '每局可重掷骰子 3 次（掷完、走之前用）。', face: 10 },
+  { id: 'wuyong', name: '吴用', nick: '智多星', skill: '运筹帷幄', text: '每局可重掷骰子 2 次（掷完、走之前用）。', face: 10 },
   { id: 'linchong', name: '林冲', nick: '豹子头', skill: '禁军教头', text: '别人停在他的地上，过路银多收四分之一；发配牢城营后下回合直接出狱。', face: 11 },
   { id: 'luzhishen', name: '鲁智深', nick: '花和尚', skill: '占山为王', text: '自己山寨的过路银翻倍。', face: 16 },
-  { id: 'chaijin', name: '柴进', nick: '小旋风', skill: '大官人', text: '开局多带 500 两，买地八折。', face: 26 },
-  { id: 'wusong', name: '武松', nick: '行者', skill: '打虎英雄', text: '在阳谷县、景阳冈、孟州、快活林不交过路银。', face: 'faces/wusong.png' },
+  { id: 'chaijin', name: '柴进', nick: '小旋风', skill: '大官人', text: '开局多带 300 两，买地、盖楼八折。', face: 26 },
+  { id: 'wusong', name: '武松', nick: '行者', skill: '打虎英雄', text: '在阳谷县、景阳冈、孟州不交过路银。', face: 'faces/wusong.png' },
   { id: 'daizong', name: '戴宗', nick: '神行太保', skill: '神行法', text: '每次可选掷 1、2 或 3 颗骰子（只有掷 2 颗算对子）。', face: 'faces/daizong.png' },
   { id: 'shiqian', name: '时迁', nick: '鼓上蚤', skill: '飞檐走壁', text: '交过路银时有四分之一的机会溜走不交。', face: 'faces/shiqian.png' },
 ];
-const WUSONG_FREE = new Set(['阳谷县', '景阳冈', '孟州', '快活林']);
+const WUSONG_FREE = new Set(['阳谷县', '景阳冈', '孟州']);
 export const heroOf = (id: HeroId) => HEROES.find((h) => h.id === id)!;
 
 // ---------------------------------------------------------------- 卡
@@ -318,11 +318,11 @@ export class Fuweng {
         hero: x.hero,
         name: heroOf(x.hero).name,
         human: x.human,
-        cash: START_CASH + (x.hero === 'chaijin' ? 500 : 0),
+        cash: START_CASH + (x.hero === 'chaijin' ? 300 : 0),
         pos: 0,
         jail: 0,
         out: false,
-        rerolls: x.hero === 'wuyong' ? 3 : 0,
+        rerolls: x.hero === 'wuyong' ? 2 : 0,
         pardons: 0,
         skip: false,
         doubles: 0,
@@ -448,7 +448,11 @@ export class Fuweng {
   canBuild(i: number): boolean {
     const t = BOARD[i], s = this.s;
     if (t.kind !== 'town' || s.owner[i] !== s.turn || s.level[i] >= 3) return false;
-    return this.cur.cash >= BUILD_COST[t.group!];
+    return this.cur.cash >= this.buildCost(i);
+  }
+  /** 这一家在 i 加盖一级要花多少（柴进八折） */
+  buildCost(i: number, who = this.s.turn): number {
+    return Math.round(BUILD_COST[BOARD[i].group!] * (this.s.players[who].hero === 'chaijin' ? 0.8 : 1));
   }
   /** 这一家买 i 要花多少（柴进八折，清明九折） */
   priceFor(i: number, who = this.s.turn): number {
@@ -469,10 +473,10 @@ export class Fuweng {
 
   private build(i: number): boolean {
     if (!this.canBuild(i)) return false;
-    const g = BOARD[i].group!;
-    this.cash(this.s.turn, -BUILD_COST[g]);
+    const cost = this.buildCost(i);
+    this.cash(this.s.turn, -cost);
     this.s.level[i]++;
-    this.log(`${this.cur.name}在${BOARD[i].name}盖起${LEVEL_NAMES[this.s.level[i]]}（花 ${BUILD_COST[g]} 两）。`);
+    this.log(`${this.cur.name}在${BOARD[i].name}盖起${LEVEL_NAMES[this.s.level[i]]}（花 ${cost} 两）。`);
     return true;
   }
 
@@ -1413,7 +1417,7 @@ export class Fuweng {
         return this.go();
       case 'buy': {
         const t = BOARD[p.pos];
-        if (this.offer === 'build') return this.buy(p.cash - BUILD_COST[t.group!] >= 150);
+        if (this.offer === 'build') return this.buy(p.cash - this.buildCost(p.pos) >= 150);
         const reserve = 120 + s.round * 8;
         return this.buy(p.cash - this.priceFor(p.pos) >= reserve || this.completesGroup(s.turn, p.pos));
       }
@@ -1526,7 +1530,7 @@ export class Fuweng {
       const dist = sumDist(n);
       let v = 0;
       dist.forEach((pr, sum) => {
-        if (pr) v += pr * this.tileValue((p.pos + sum) % N);
+        if (pr) v += pr * (this.tileValue((p.pos + sum) % N) + 6 * sum);
       });
       if (v > bestV) (bestV = v), (best = n);
     }

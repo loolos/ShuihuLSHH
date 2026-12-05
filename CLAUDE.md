@@ -41,6 +41,7 @@
 | `node --experimental-transform-types tools/compact-script.ts [--write] [包/关卡 …]` | 压缩扩展包关卡剧本：同一组人连着的同样指令并成 `"@标签"`，只差回合号的区块并成 `on.turn: [从, 到]` + `repeat`（展开回去核对行为不变；§15.2「剧本简写」） |
 | `node --experimental-transform-types tools/stage-kit/example.ts` | 关卡生成工具 `tools/stage-kit`（找空格、阵型、增援波、亲兵、过场站位、可达检查）的示例；新关卡的生成脚本用它写、放进仓库 `tools/stages/`，说明见 `tools/stage-kit/README.md` |
 | `node --experimental-transform-types tools/sim-cuju.ts [局数]` | 蹴鞠外传试打：双方都交给蹴鞠 AI，打印胜率、比分、出界 / 拦截次数（§15.25） |
+| `node --experimental-transform-types tools/sim-fuweng.ts [局数] [轮数]` | 水浒大富翁好汉平衡：电脑四家对打，打印每位好汉的胜率、平均身家、破产率（§15.42） |
 | `node --experimental-transform-types tools/sim-fuweng-jail.ts [局数] [轮数]` | 水浒大富翁电脑对打，统计每家进牢城营的次数和原因（§15.42） |
 | `node --experimental-transform-types tools/sim-royale.ts [局数] [玩家职业号]` | 好汉聚义（吃鸡外传）试打：玩家也交给吃鸡 AI，打印吃鸡率、名次、回合数、毒死 / 开宝箱数（§15.31；`WATCH=1` 玩家倒下后打完整局） |
 | `node --experimental-transform-types tools/charge-anim.ts [--all]` | 列出所有职业（原版 + 扩展包）集气技的施放时长（默认只列被加快的） |

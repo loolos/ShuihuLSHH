@@ -54,7 +54,7 @@ export const NPC_ROB_POWER = 3;
 
 /** 比武的本事（加在一颗骰子上） */
 export const HERO_POWER: Record<string, number> = {
-  wusong: 2, luzhishen: 2, linchong: 2, wuyong: 1, shiqian: 1, daizong: 1, songjiang: 0, chaijin: 0,
+  wusong: 1, luzhishen: 2, linchong: 2, wuyong: 1, shiqian: 1, daizong: 1, songjiang: 0, chaijin: 0,
 };
 /** 掷一颗骰子比武：进攻方 a 点本事、防守方 d 点本事，平手算防守方赢；返回进攻方赢的机会 */
 export function winChance(a: number, d: number): number {
