@@ -326,7 +326,9 @@ export class FuwengBoard {
       const sp = SPOTS[i];
       const w = this.world(sp.lot.x + 0.5, sp.lot.y + 0.5);
       const y = w.y + HALF_H * 1.45;
-      const sub = t.price ? (s.level[i] ? levelName(i, s.level[i]) : s.owner[i] === null ? `${t.price}` : '') : t.kind === 'pot' && s.pot ? `${s.pot} 两` : '';
+      const sealed = (s.sealed?.[i] ?? 0) >= s.round;
+      let sub = t.price ? (s.level[i] ? levelName(i, s.level[i]) : s.owner[i] === null ? `${t.price}` : '') : t.kind === 'pot' && s.pot ? `${s.pot} 两` : '';
+      if (sealed) sub = `封·${sub || '查封'}`;
       ctx.font = 'bold 26px "Noto Serif SC", "Songti SC", serif';
       const tw = Math.max(ctx.measureText(t.name).width, sub ? ctx.measureText(sub).width * 0.8 : 0) + 14;
       const h = sub ? 52 : 32;

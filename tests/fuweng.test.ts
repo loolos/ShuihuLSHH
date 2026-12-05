@@ -257,6 +257,69 @@ describe('水浒大富翁 · 江湖关系', () => {
     }
   });
 
+  it('官府人情：查封免这回过路银、封几回合掷骰定、不拆楼；陷害对方官府 -2；调兵护纲比武 +2（负责人 2026-12-05）', () => {
+    for (let seed = 1; seed <= 10; seed++) {
+      const g = new Fuweng({ seats: seats(['wusong', 'songjiang', 'linchong']), rounds: 0, seed });
+      const me = g.s.players[0], i = tile('青州');
+      g.s.owner[i] = 1;
+      g.s.level[i] = 4;
+      me.rep.gov = 2;
+      me.rep.lulin = 0;
+      walk(g, 0, i - 4, 4);
+      expect(g.s.prompt?.kind === 'raid').toBe(false);
+      declineAll(g);
+      me.rep.gov = 3;
+      walk(g, 0, i - 4, 4);
+      while ((g.s.phase as string) === 'choice' && g.s.prompt!.kind !== 'raid') g.choose(g.s.prompt!.options.length - 1);
+      expect(g.s.prompt?.options.map((o) => o.key)).toEqual(['seal', 'pay']);
+      const a = me.cash;
+      g.choose(0);
+      declineAll(g);
+      expect(me.rep.gov).toBe(1);
+      expect(g.s.level[i]).toBe(4);
+      expect(me.cash).toBeGreaterThanOrEqual(a);
+      const left = g.s.sealed[i] - g.s.round;
+      expect(left).toBeGreaterThanOrEqual(1);
+      expect(left).toBeLessThanOrEqual(6);
+      expect(g.rent(i)).toBe(0);
+      // 别人来也不收；封期过了照收
+      const q = g.s.players[2], b = q.cash;
+      walk(g, 2, i - 4, 4);
+      declineAll(g);
+      expect(q.cash).toBeGreaterThanOrEqual(b);
+      g.s.round += left + 1;
+      expect(g.rent(i)).toBeGreaterThan(0);
+    }
+    // 陷害
+    const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 1 });
+    g.s.turn = 0;
+    g.s.phase = 'start';
+    g.s.players[0].rep.gov = 3;
+    expect(g.canFrame()).toBe(false);
+    g.s.players[0].rep.gov = 4;
+    g.s.players[1].rep.gov = 1;
+    expect(g.frame(1)).toBe(true);
+    expect(g.s.players[0].rep.gov).toBe(1);
+    expect(g.s.players[1].rep.gov).toBe(-1);
+    expect(g.s.phase).toBe('start');
+    // 调兵护纲：押运的官府 ≥1 先被问
+    const h = new Fuweng({ seats: seats(['songjiang', 'wusong']), rounds: 0, seed: 4 });
+    const carrier = h.s.players[0];
+    carrier.convoy = { m: 3, left: 4, via: false, guard: false };
+    carrier.pos = tile('快活林');
+    carrier.rep.gov = 1;
+    walk(h, 1, tile('孟州') - 1, 3);
+    expect(h.s.prompt!.kind).toBe('convoy');
+    h.choose(0);
+    expect(h.s.prompt!.kind).toBe('troops');
+    expect(h.s.prompt!.who).toBe(0);
+    expect(h.s.prompt!.text).toContain('比武 +2');
+    const beats = (h.choose(0), h.take());
+    expect(carrier.rep.gov).toBeLessThanOrEqual(0); // 用掉 1 点（纲被劫走再 -1）
+    const fight = beats.find((b) => b.t === 'fight');
+    expect(fight && 'def' in fight && fight.def.parts.join()).toContain('调兵护纲 +2');
+  });
+
   it('山寨、酒店：买下入伙 / 入行，能扩建一次过路银翻倍（负责人 2026-12-05）', () => {
     const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
     const me = g.s.players[0];
