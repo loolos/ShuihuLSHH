@@ -241,6 +241,14 @@ describe('水浒大富翁 · 宋代玩法', () => {
     }
   });
 
+  it('被通缉的自己走过别人身边，不会被拿', () => {
+    const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 6 });
+    g.s.players[0].rep.gov = -2;
+    g.s.players[1].pos = tile('阳谷县');
+    walk(g, 0, tile('阳谷县') - 2, 4);
+    expect(g.s.prompt?.kind).not.toBe('bounty');
+  });
+
   it('碰上被通缉的人能拿人领赏', () => {
     const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 6 });
     const target = g.s.players[1];
