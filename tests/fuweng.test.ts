@@ -228,13 +228,13 @@ describe('水浒大富翁 · 江湖关系', () => {
     expect(a - p.cash).toBe(Math.ceil(rent / 2));
   });
 
-  it('劫寨：绿林 +4 才能劫 3 级以上的州县，用掉 2 点；赢了拆楼抢钱不交过路银，输了赔汤药钱（负责人 2026-12-05）', () => {
+  it('劫寨：绿林 +3 才能劫 3 级以上的州县，用掉 2 点；赢了拆楼抢钱不交过路银，输了赔汤药钱（负责人 2026-12-05）', () => {
     for (let seed = 1; seed <= 30; seed++) {
       const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed });
       const me = g.s.players[0], i = tile('青州');
       g.s.owner[i] = 1;
       g.s.level[i] = 5;
-      me.rep.lulin = 3;
+      me.rep.lulin = 2;
       walk(g, 0, i - 4, 4);
       expect(g.s.prompt?.kind === 'raid').toBe(false);
       declineAll(g);
