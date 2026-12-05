@@ -232,6 +232,8 @@ export interface FightSide {
   label: string;
   roll: number;
   power: number;
+  /** 加值逐项列出（负责人 2026-12-05：写清楚每样加几），如「本事 +1」「帮手 1 人 +2」 */
+  parts: string[];
 }
 
 export type Phase =
@@ -623,14 +625,18 @@ export class Fuweng {
 
   private npcRob(who: number) {
     const p = this.s.players[who], c = p.convoy!, m = MISSIONS[c.m];
-    const d = (HERO_POWER[p.hero] ?? 0) + (c.guard ? GUARD_POWER : 0) + (p.rep.gov >= 2 ? 1 : 0);
+    const parts: string[] = [];
+    if (HERO_POWER[p.hero]) parts.push(`本事 +${HERO_POWER[p.hero]}`);
+    if (c.guard) parts.push(`镖师 +${GUARD_POWER}`);
+    if (p.rep.gov >= 2) parts.push('官府派兵接应 +1');
+    const d = parts.reduce((t, x) => t + Number(x.split('+').pop()), 0);
     const x = this.die(), y = this.die();
     this.beats.push({
       t: 'fight', who, title: `七星聚义 · 劫${m.name}`, atkWin: x + NPC_ROB_POWER > y + d,
-      atk: { ids: [], npc: '晁盖等七星', label: '劫纲', roll: x, power: NPC_ROB_POWER },
-      def: { ids: [who], label: '押运', roll: y, power: d },
+      atk: { ids: [], npc: '晁盖等七星', label: '劫纲', roll: x, power: NPC_ROB_POWER, parts: [`七条好汉 +${NPC_ROB_POWER}`] },
+      def: { ids: [who], label: '押运', roll: y, power: d, parts },
     });
-    this.event(who, '七星聚义', `晁盖、吴用七条好汉扮作贩枣客人，在${m.via}上拿蒙汗药酒等着${p.name}的${m.name}。比武：好汉们 ${x}+${NPC_ROB_POWER}，${p.name} ${y}+${d}。`);
+    this.event(who, '七星聚义', `晁盖、吴用七条好汉扮作贩枣客人，在${m.via}上拿蒙汗药酒等着${p.name}的${m.name}。比武：好汉们掷 ${x}，七条好汉 +${NPC_ROB_POWER}，共 ${x + NPC_ROB_POWER}；${p.name}掷 ${y}${parts.map((t) => `，${t}`).join('')}，共 ${y + d}。`);
     if (x + NPC_ROB_POWER > y + d) {
       p.convoy = null;
       this.log(`${m.name}被劫走了！${p.name}失陷官物，和误期一样罚银 ${MISSION_FINE} 两。`, who);
@@ -800,22 +806,24 @@ export class Fuweng {
       if (!!me.convoy !== !!q.convoy) {
         const carrier = me.convoy ? who : j, robber = me.convoy ? j : who;
         const c = s.players[carrier].convoy!, m = MISSIONS[c.m];
-        const pc = Math.round(this.fightOdds({ kind: 'convoy', def: carrier, atk: robber, defs: [], atks: [], resume: 0, at: 0 }) * 100);
+        const fc: Fight = { kind: 'convoy', def: carrier, atk: robber, defs: [], atks: [], resume: 0, at: 0 };
+        const pc = Math.round(this.fightOdds(fc) * 100);
         return this.ask({
           kind: 'convoy', who: robber, other: carrier,
           title: `撞上${m.name}`,
-          text: `${s.players[carrier].name}押着${m.name}（赏银 ${m.reward} 两${c.guard ? '，雇了镖师' : ''}）从这里过。劫下来能分走 ${Math.round(m.reward * LOOT_SHARE)} 两，但官府 -1；别家会选边站，帮着劫或帮着护送。胜算约 ${pc}%。`,
+          text: `${s.players[carrier].name}押着${m.name}（赏银 ${m.reward} 两${c.guard ? '，雇了镖师' : ''}）从这里过。劫下来能分走 ${Math.round(m.reward * LOOT_SHARE)} 两，但官府 -1；别家会选边站，帮着劫或帮着护送（每个帮手 +2）。比武各掷一颗骰子再加：${this.powerText(fc)}。眼下胜算约 ${pc}%。`,
           options: [{ key: 'rob', label: '劫纲（官府 -1，绿林 +1）' }, { key: 'no', label: '不理，走自己的路' }],
         });
       }
       const wm = this.wanted(who), wj = this.wanted(j);
       if (wm !== 0 !== (wj !== 0)) {
         const hunter = wm ? j : who, target = wm ? who : j, stars = wm || wj;
-        const pc = Math.round(this.fightOdds({ kind: 'bounty', def: target, atk: hunter, defs: [], atks: [], resume: 0, at: 0 }) * 100);
+        const fb: Fight = { kind: 'bounty', def: target, atk: hunter, defs: [], atks: [], resume: 0, at: 0 };
+        const pc = Math.round(this.fightOdds(fb) * 100);
         return this.ask({
           kind: 'bounty', who: hunter, other: target,
           title: '悬赏拿人',
-          text: `${s.players[target].name}是通缉${'★'.repeat(stars)}的要犯，官府悬赏 ${BOUNTY_PER_STAR * stars} 两。拿住送官：官府 +1、绿林 -1；拿不住要赔 ${BOUNTY_FAIL} 两汤药钱。胜算约 ${pc}%。`,
+          text: `${s.players[target].name}是通缉${'★'.repeat(stars)}的要犯，官府悬赏 ${BOUNTY_PER_STAR * stars} 两。拿住送官：官府 +1、绿林 -1；拿不住要赔 ${BOUNTY_FAIL} 两汤药钱。比武各掷一颗骰子再加：${this.powerText(fb)}。胜算约 ${pc}%。`,
           options: [{ key: 'hunt', label: `拿人领赏（${BOUNTY_PER_STAR * stars} 两）` }, { key: 'no', label: '放他一马' }],
         });
       }
@@ -863,19 +871,32 @@ export class Fuweng {
   }
 
   /** 架两边的力气：一颗骰子 + 本事 + 帮手各 +2 + 镖师 + 关系 */
-  private fightPower(f: Fight): { a: number; d: number } {
+  private fightPower(f: Fight): { a: number; d: number; aParts: string[]; dParts: string[] } {
     const P = this.s.players;
-    const pw = (k: number) => HERO_POWER[P[k].hero] ?? 0;
-    let a = pw(f.atk) + 2 * f.atks.length, d = pw(f.def) + 2 * f.defs.length;
+    const aParts: string[] = [], dParts: string[] = [];
+    const add = (parts: string[], label: string, n: number) => n && parts.push(`${label} +${n}`);
+    const base = (parts: string[], lead: number, help: number) => {
+      add(parts, '本事', HERO_POWER[P[lead].hero] ?? 0);
+      add(parts, `帮手 ${help} 人`, 2 * help);
+    };
+    base(aParts, f.atk, f.atks.length);
+    base(dParts, f.def, f.defs.length);
     if (f.kind === 'convoy') {
-      if (P[f.def].convoy?.guard) d += GUARD_POWER;
-      if (P[f.def].rep.gov >= 2) d += 1; // 官府派兵接应
-      if (P[f.atk].rep.lulin >= 2) a += 1; // 山寨出人
+      if (P[f.def].convoy?.guard) add(dParts, '镖师', GUARD_POWER);
+      if (P[f.def].rep.gov >= 2) add(dParts, '官府派兵接应', 1);
+      if (P[f.atk].rep.lulin >= 2) add(aParts, '山寨出人', 1);
     } else {
-      if (P[f.def].rep.lulin >= 2) d += 1;
-      if (P[f.atk].rep.gov >= 2) a += 1;
+      if (P[f.def].rep.lulin >= 2) add(dParts, '绿林兄弟相助', 1);
+      if (P[f.atk].rep.gov >= 2) add(aParts, '官府派人', 1);
     }
-    return { a, d };
+    const sum = (parts: string[]) => parts.reduce((t, x) => t + Number(x.split('+').pop()), 0);
+    return { a: sum(aParts), d: sum(dParts), aParts, dParts };
+  }
+  /** 比武加值说明：「武松：本事 +1；宋江：镖师 +2」 */
+  private powerText(f: Fight): string {
+    const { aParts, dParts } = this.fightPower(f), P = this.s.players;
+    const one = (k: number, parts: string[]) => `${P[k].name}：${parts.length ? parts.join('、') : '不加'}`;
+    return `${one(f.atk, aParts)}；${one(f.def, dParts)}；平手算${f.kind === 'convoy' ? '押运' : '被拿'}的赢`;
   }
   /** 进攻方赢的机会 */
   fightOdds(f: Fight): number {
@@ -900,7 +921,7 @@ export class Fuweng {
   private resolveFight() {
     const s = this.s, f = s.fight!, P = s.players;
     s.fight = null;
-    const { a, d } = this.fightPower(f);
+    const { a, d, aParts, dParts } = this.fightPower(f);
     const x = this.die(), y = this.die();
     const side = (lead: number, help: number[]) => [lead, ...help].map((k) => P[k].name).join('、');
     const atkWin = x + a > y + d;
@@ -908,10 +929,12 @@ export class Fuweng {
     this.beats.push({
       t: 'fight', who: f.atk, atkWin,
       title: convoy ? `劫${MISSIONS[P[f.def].convoy!.m].name}` : `悬赏拿人（通缉${'★'.repeat(this.wanted(f.def))}）`,
-      atk: { ids: [f.atk, ...f.atks], label: convoy ? '劫纲' : '拿人', roll: x, power: a },
-      def: { ids: [f.def, ...f.defs], label: convoy ? '护送' : '被通缉', roll: y, power: d },
+      atk: { ids: [f.atk, ...f.atks], label: convoy ? '劫纲' : '拿人', roll: x, power: a, parts: aParts },
+      def: { ids: [f.def, ...f.defs], label: convoy ? '护送' : '被通缉', roll: y, power: d, parts: dParts },
     });
-    const score = `${side(f.atk, f.atks)} ${x}+${a}，${side(f.def, f.defs)} ${y}+${d}`;
+    const how = (roll: number, parts: string[]) => `掷 ${roll}${parts.map((t) => `，${t}`).join('')}，共 ${roll + sum(parts)}`;
+    const sum = (parts: string[]) => parts.reduce((t, x) => t + Number(x.split('+').pop()), 0);
+    const score = `${side(f.atk, f.atks)}${how(x, aParts)}；${side(f.def, f.defs)}${how(y, dParts)}`;
     if (f.kind === 'convoy') {
       const c = P[f.def].convoy!, m = MISSIONS[c.m];
       if (atkWin) {
