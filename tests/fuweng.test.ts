@@ -533,6 +533,40 @@ describe('水浒大富翁 · 宋代玩法', () => {
     expect(me.rep.gov).toBe(-1);
   });
 
+  it('劫牢：绿林 +3 以上坐牢时每回合开头有机会被劫出来，官府 -1（负责人 2026-12-05）', () => {
+    let broke = 0;
+    for (let seed = 1; seed <= 300; seed++) {
+      const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed });
+      const p = g.s.players[1];
+      p.rep.lulin = 5;
+      p.rep.gov = 0;
+      p.jail = 1;
+      p.pos = JAIL;
+      g.s.turn = 0;
+      g.s.phase = 'done';
+      g.next();
+      expect(g.s.turn).toBe(1);
+      if (!p.jail) {
+        broke++;
+        expect(p.rep.gov).toBe(-1);
+        expect(g.s.phase).toBe('start');
+      }
+    }
+    expect(broke).toBeGreaterThan(10);
+    expect(broke).toBeLessThan(60);
+    // 绿林 +2 不会被劫
+    const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 1 });
+    const p = g.s.players[1];
+    for (let k = 0; k < 50; k++) {
+      p.rep.lulin = 2;
+      p.jail = 1;
+      g.s.turn = 0;
+      g.s.phase = 'done';
+      g.next();
+      expect(p.jail).toBe(1);
+    }
+  });
+
   it('碰上被通缉的人能拿人领赏', () => {
     const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 6 });
     const target = g.s.players[1];
