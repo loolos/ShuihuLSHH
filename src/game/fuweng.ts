@@ -491,7 +491,9 @@ export class FuwengUI {
         } else face.append(el('span', 'fw-duel-npc', '七星'));
         col.append(face, el('div', 'fw-duel-name', lead !== undefined ? `${P[lead].name}${P[lead].human ? '（你）' : ''}` : side.npc ?? ''));
         if (side.ids.length > 1) col.append(el('div', 'fw-duel-help', `帮手：${side.ids.slice(1).map((k) => P[k].name).join('、')}`));
-        col.append(el('div', 'fw-duel-power', `本事 +${side.power}`));
+        const power = el('div', 'fw-duel-power');
+        for (const t of side.parts.length ? side.parts : ['没有加成']) power.append(el('div', undefined, t));
+        col.append(power);
         const d = el('div', 'fw-duel-die', '🎲');
         dice.push(d);
         col.append(d);
@@ -516,7 +518,7 @@ export class FuwengUI {
           }, 70);
           window.setTimeout(() => {
             clearInterval(timer);
-            [atk, def].forEach((side, k) => (dice[k].textContent = `${DICE[side.roll]} ${side.roll}+${side.power}=${side.roll + side.power}`));
+            [atk, def].forEach((side, k) => (dice[k].textContent = `${DICE[side.roll]} ${side.roll}${side.power ? ` + ${side.power} = ${side.roll + side.power}` : ''}`));
             sides[atkWin ? 0 : 1].classList.add('win');
             sides[atkWin ? 1 : 0].classList.add('lose');
             const winner = atkWin ? atk : def;
