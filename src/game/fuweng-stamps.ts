@@ -20,8 +20,8 @@ export const STAMPS: Record<StampId, StampPart[]> = {
   tavern: [{ map: 'N05', rect: [34, 26, 1, 3] }],
   lodge: [{ map: 'N05', rect: [24, 39, 4, 2] }],
   manor: [{ map: 'N05', rect: [30, 20, 4, 3] }],
-  // 买下还没盖楼：一段木栅栏圈地
-  fence: [{ map: 'N14', rect: [9, 13, 1, 4] }],
+  // 买下还没盖楼：一口水井 + 一垛草捆，开好的地基（负责人 2026-12-05：空地不要栅栏）
+  fence: [{ map: 'Act5-2', rect: [8, 6, 1, 1] }, { map: 'N09', rect: [1, 1, 1, 1] }],
   'inn-shizipo': [{ map: 'N05', rect: [11, 16, 6, 4] }],
   'inn-xunyang': [{ map: 'N05', rect: [18, 1, 10, 6] }],
   // 山寨：山石 + 兵器架、寨栅
