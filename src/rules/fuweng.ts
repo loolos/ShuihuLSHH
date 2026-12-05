@@ -72,7 +72,7 @@ export const BOARD: Tile[] = [
   camp('少华山', '史进、朱武落草的山寨。'),
   town('阳谷县', 100, 1, '武松做都头的县城。'),
   town('景阳冈', 120, 1, '武松打虎的山冈。'),
-  { kind: 'jail', name: '牢城营', note: '路过只是探监。被发配到这里的要坐牢：打点差拨，或掷出对子出狱（被通缉的对子点数要不小于星数），三回合后必须交银子出来。' },
+  { kind: 'jail', name: '牢城营', note: '路过只是探监。被发配到这里的要坐牢：打点差拨，或掷出对子出狱（被通缉的对子点数要不小于星数）。' },
   town('孟州', 140, 2, '武松醉打蒋门神、血溅鸳鸯楼的地方。'),
   inn('十字坡酒店', '孙二娘、张青开的酒店。过路银 = 骰点 × 5（两家都有 × 12）。'),
   town('快活林', 160, 2, '施恩的酒肉买卖商埠：买下商帮 +1。'),
@@ -625,19 +625,6 @@ export class Fuweng {
         s.phase = 'rolled';
         return this.go(false);
       }
-      if (p.jail >= 3) {
-        p.jail = 0;
-        const n = this.bailCost();
-        this.log(`${p.name}坐满三回合，交了 ${n} 两出狱。`);
-        this.charge(s.turn, n, null);
-        if (!p.out) this.leaveJail(s.turn);
-        if (p.out) {
-          s.phase = s.winner === null ? 'done' : 'over';
-          return true;
-        }
-        s.phase = 'rolled';
-        return this.go(false);
-      }
       p.jail++;
       this.log(dbl ? `${p.name}掷出 ${s.dice[0]} 点的对子，可通缉${'★'.repeat(stars)}看得紧，没出得去，又挨一回合。` : `${p.name}没掷出对子，在牢城营里又挨一回合。`);
       // 负责人 2026-12-05：每坐满两回合牢，通缉降一星（最多降到一星）
@@ -811,7 +798,7 @@ export class Fuweng {
     this.cash(who, n);
     this.log(`${p.name}回到梁山泊，领 ${n} 两${this.isFest('zhongqiu') ? '（中秋分金多 100 两）' : ''}。`, who);
   }
-  /** 打点或掷对子出狱：通缉降一星（负责人 2026-12-05；进牢时不再降） */
+  /** 打点或掷对子出狱：通缉降一星（负责人 2026-12-05；进牢时不再降；坐满三回合也不再强制交钱） */
   private leaveJail(who: number) {
     if (this.wanted(who)) this.repFx(who, 'gov', 1);
   }
@@ -1811,7 +1798,7 @@ export class Fuweng {
     if (p.human) return false;
     switch (s.phase) {
       case 'start': {
-        if (p.jail && (p.pardons || (p.cash > 250 + this.bailCost() && s.round < 12))) this.bail();
+        if (p.jail && (p.pardons || (p.cash > 250 + this.bailCost() && (s.round < 12 || p.jail >= 3)))) this.bail();
         const tgt = this.aiFrameTarget();
         if (tgt >= 0) this.frame(tgt);
         const fix = this.aiFixRoll();
