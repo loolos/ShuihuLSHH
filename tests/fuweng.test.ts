@@ -41,6 +41,19 @@ describe('水浒大富翁', () => {
     }
   });
 
+  it('每一笔银两变动都写进日志（负责人 2026-12-05）', () => {
+    for (let seed = 1; seed <= 30; seed++) {
+      const g = new Fuweng({ seats: seats(HEROES.slice(seed % 5, (seed % 5) + 4).map((h) => h.id)), rounds: 30, seed });
+      let steps = 0;
+      while (g.s.phase !== 'over' && steps++ < 30000) {
+        g.aiStep();
+        const bs = g.take();
+        const text = bs.map((b) => (b.t === 'log' ? b.text : b.t === 'event' ? b.title + b.text : b.t === 'card' ? b.card.text : '')).join('|');
+        for (const b of bs) if (b.t === 'cash') expect(text).toContain(String(Math.abs(b.delta)));
+      }
+    }
+  });
+
   it('八位好汉都能上场', () => {
     for (let seed = 1; seed <= 20; seed++) {
       const g = new Fuweng({ seats: seats(HEROES.slice(4).map((h) => h.id)), rounds: 0, seed });
