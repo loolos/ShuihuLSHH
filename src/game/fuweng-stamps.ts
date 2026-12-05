@@ -7,15 +7,18 @@ export interface StampPart {
   rect: [x: number, y: number, w: number, h: number];
 }
 export type StampId =
-  | 'teahouse' | 'tavern' | 'manor' | 'fence'
+  | 'teahouse' | 'shop' | 'tavern' | 'lodge' | 'manor' | 'fence'
   | 'inn-shizipo' | 'inn-xunyang'
   | 'camp' | 'jail' | 'liangshan' | 'huangnigang' | 'court' | 'tax'
   | 'jinnang' | 'chuanwen' | 'hall';
 
 export const STAMPS: Record<StampId, StampPart[]> = {
-  // 州县三级：茶坊（小屋）、酒楼（带廊的屋）、庄园（挂灯笼的两层楼，紫石街狮子楼那一类）
+  // 州县五级（负责人 2026-12-05 从三级加到五级）：茶坊（小屋）、酒肆（挂青灯笼、门口摆筐的屋）、酒楼（带廊的屋）、
+  // 客栈（挂灯笼的大屋带树）、庄园（挂灯笼的两层楼，紫石街狮子楼那一类）
   teahouse: [{ map: 'N05', rect: [19, 25, 2, 2] }],
+  shop: [{ map: 'N05', rect: [34, 38, 1, 3] }],
   tavern: [{ map: 'N05', rect: [34, 26, 1, 3] }],
+  lodge: [{ map: 'N05', rect: [24, 39, 4, 2] }],
   manor: [{ map: 'N05', rect: [30, 20, 4, 3] }],
   // 买下还没盖楼：一段木栅栏圈地
   fence: [{ map: 'N14', rect: [9, 13, 1, 4] }],

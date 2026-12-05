@@ -1,6 +1,6 @@
 // 水浒大富翁【新：负责人 2026-12-03 要求】：掷骰绕一圈棋盘、买州县和山寨收过路银、锦囊与江湖传闻、好汉各有一个本事。
 // 纯规则，不依赖界面；界面在 src/game/fuweng.ts。设计见 docs/design/15.42.md。
-import { EVENTS, FACTION_NAMES, REP_MAX, REP_MIN, type Faction, type Fx, type PlaceEvent } from './fuweng-events.ts';
+import { EVENTS, FACTION_NAMES, REP_MAX, REP_MIN, REP_TOP, type Faction, type Fx, type PlaceEvent } from './fuweng-events.ts';
 import {
   BOUNTY_FAIL, BOUNTY_PER_STAR, ARREST_P, REPORT_REWARD, GUARD_COST, GUARD_POWER, HELP_FEE, HERO_POWER, LOOT_SHARE, MISSION_FINE, MISSIONS, NPC_ROB_P, NPC_ROB_POWER,
   ROB_FINE, SALT_BUY_AT, SALT_BUY_NOTE, SALT_MAX, SALT_MIN, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE, SALT_START, SHANG_SALT_BONUS, SHANG_INN_BONUS, SHANG_PORTS, TAKEOVER_RATE, TAKEOVER_REP, WATER_TILES, YIN_MAX,
@@ -29,9 +29,11 @@ export const GROUP_COLORS = ['#8d6e4a', '#5f9f4f', '#3f8fb0', '#b05f9a', '#d08a2
 /** 每组建一级要花的银子 */
 export const BUILD_COST = [50, 50, 100, 100, 150, 150, 200];
 /** 建筑等级的名字（州县） */
-export const LEVEL_NAMES = ['', '茶坊', '酒楼', '庄园'];
-/** 州县过路银倍数：无建筑（凑齐一组 ×2 另算）、1–3 级 */
-const LEVEL_MULT = [1, 5, 15, 40];
+export const LEVEL_NAMES = ['', '茶坊', '酒肆', '酒楼', '客栈', '庄园'];
+/** 最高几级（负责人 2026-12-05：三级加到五级） */
+export const MAX_LEVEL = LEVEL_NAMES.length - 1;
+/** 州县过路银倍数：空地（凑齐一组 ×2）、1–5 级（盖了楼凑齐一组不再翻倍，和原版大富翁一样） */
+export const LEVEL_MULT = [1, 4, 10, 20, 30, 40];
 
 const town = (name: string, price: number, group: number, note: string): Tile => ({ kind: 'town', name, price, group, note });
 const camp = (name: string, note: string): Tile => ({ kind: 'camp', name, price: 200, note });
@@ -169,7 +171,7 @@ export interface Player {
   skip: boolean;
   /** 本回合掷出对子的次数 */
   doubles: number;
-  /** 和官府、绿林、商帮的关系（-3 到 +3）；官府为负 = 被通缉，星级 = 负几 */
+  /** 和官府、绿林、商帮的关系（-5 到 +5）；官府为负 = 被通缉，星级 = 负几 */
   rep: Record<Faction, number>;
   /** 正在押运的纲（MISSIONS 序号）；没有 = null */
   convoy: Convoy | null;
@@ -293,6 +295,10 @@ const START_CASH = 1500;
 const ARRIVE_STEPS = 7;
 const PASS_GO = 150;
 const BAIL = 50;
+/** 停在自己的州县上一次最多连盖几级 */
+export const BUILD_PER_STOP = 2;
+/** 绿林 -4 以下停在别人的山寨被抢多少 */
+const LULIN_FOE_ROB = 100;
 
 export class Fuweng {
   s: GameState;
@@ -422,9 +428,13 @@ export class Fuweng {
   private isFest(id: string): boolean {
     return this.festival?.id === id;
   }
-  /** 课税多少（秋税翻倍） */
-  taxOf(i: number): number {
-    return (BOARD[i].tax ?? 0) * (this.isFest('qiushui') ? 2 : 1);
+  /** 课税多少（秋税翻倍；官府 -4 以下画影图形，再翻倍） */
+  taxOf(i: number, who = this.s.turn): number {
+    return (BOARD[i].tax ?? 0) * (this.isFest('qiushui') ? 2 : 1) * (this.s.players[who].rep.gov <= -REP_TOP ? 2 : 1);
+  }
+  /** 打点出狱要多少（官府 -4 以下翻倍） */
+  bailCost(who = this.s.turn): number {
+    return BAIL * (this.s.players[who].rep.gov <= -REP_TOP ? 2 : 1);
   }
   /** 停在 i 要交的过路银（inn 要骰点） */
   rent(i: number, roll = 7): number {
@@ -437,14 +447,15 @@ export class Fuweng {
     const t = BOARD[i];
     if (t.kind === 'town') {
       const base = Math.round(t.price! / 6);
-      return base * LEVEL_MULT[this.s.level[i]] * (this.ownsGroup(o, t.group!) ? 2 : 1);
+      const lv = this.s.level[i];
+      return base * LEVEL_MULT[lv] * (!lv && this.ownsGroup(o, t.group!) ? 2 : 1);
     }
     if (t.kind === 'camp') {
       const r = 40 * 2 ** (this.countKind(o, 'camp') - 1) * (this.isFest('chongyang') ? 2 : 1);
       return this.s.players[o].hero === 'luzhishen' ? r * 2 : r;
     }
     // 商帮 -2 以下：客商绕着走，酒店过路银减半（负责人 2026-12-05）
-    if (t.kind === 'inn') return Math.round(roll * (this.countKind(o, 'inn') >= 2 ? 12 : 5) * (this.isFest('yuanxiao') ? 2 : 1) * (this.s.players[o].rep.shang <= -2 ? 0.5 : 1));
+    if (t.kind === 'inn') return Math.round(roll * (this.countKind(o, 'inn') >= 2 ? 12 : 5) * (this.isFest('yuanxiao') ? 2 : 1) * (this.s.players[o].rep.shang <= -REP_TOP ? 0 : this.s.players[o].rep.shang <= -2 ? 0.5 : 1));
     return 0;
   }
   /** 身家 = 现银 + 地价 + 建筑花费 + 盐引行价 */
@@ -460,17 +471,17 @@ export class Fuweng {
   /** 停在自己的州县上能不能加盖一级（像大富翁：走到自己的地上才能盖） */
   canBuild(i: number): boolean {
     const t = BOARD[i], s = this.s;
-    if (t.kind !== 'town' || s.owner[i] !== s.turn || s.level[i] >= 3) return false;
+    if (t.kind !== 'town' || s.owner[i] !== s.turn || s.level[i] >= MAX_LEVEL) return false;
     return this.cur.cash >= this.buildCost(i);
   }
   /** 这一家在 i 加盖一级要花多少（柴进八折） */
   buildCost(i: number, who = this.s.turn): number {
-    return Math.round(BUILD_COST[BOARD[i].group!] * (this.s.players[who].hero === 'chaijin' ? 0.8 : 1));
+    return Math.round(BUILD_COST[BOARD[i].group!] * (this.s.players[who].hero === 'chaijin' ? 0.8 : 1) * (this.s.players[who].rep.shang >= REP_TOP ? 0.9 : 1));
   }
-  /** 商帮关系折扣：+2 以上九五折，-2 以下贵一成 */
+  /** 商帮关系折扣：+4 以上九折，+2 以上九五折，-2 以下贵一成 */
   shangRate(who: number): number {
     const r = this.s.players[who].rep.shang;
-    return r >= 2 ? 0.95 : r <= -2 ? 1.1 : 1;
+    return r >= REP_TOP ? 0.9 : r >= 2 ? 0.95 : r <= -2 ? 1.1 : 1;
   }
   /** 这一家买一张盐引要花多少（行价 × 商帮折扣） */
   saltBuy(who: number): number {
@@ -504,7 +515,7 @@ export class Fuweng {
     this.s.level[i]++;
     this.log(`${this.cur.name}在${BOARD[i].name}盖起${LEVEL_NAMES[this.s.level[i]]}（花 ${cost} 两）。`);
     // 盖到酒楼、庄园，买卖做大了，商帮 +1（负责人 2026-12-05）
-    if (this.s.level[i] >= 2) this.repFx(this.s.turn, 'shang', 1);
+    if (this.s.level[i] === 3 || this.s.level[i] === 5) this.repFx(this.s.turn, 'shang', 1);
     return true;
   }
 
@@ -516,10 +527,11 @@ export class Fuweng {
       p.pardons--;
       this.log(`${p.name}拿出柴大官人的书信，管营当即放人。`);
     } else {
-      if (p.cash < BAIL) return false;
-      this.cash(this.s.turn, -BAIL);
-      this.s.pot += BAIL;
-      this.log(`${p.name}使了 ${BAIL} 两银子打点差拨，出了牢城营。`);
+      const n = this.bailCost();
+      if (p.cash < n) return false;
+      this.cash(this.s.turn, -n);
+      this.s.pot += n;
+      this.log(`${p.name}使了 ${n} 两银子打点差拨，出了牢城营。`);
     }
     p.jail = 0;
     return true;
@@ -542,8 +554,8 @@ export class Fuweng {
       }
       if (p.jail >= 3) {
         p.jail = 0;
-        this.log(`${p.name}坐满三回合，交了 ${BAIL} 两出狱。`);
-        this.charge(s.turn, BAIL, null);
+        this.log(`${p.name}坐满三回合，交了 ${this.bailCost()} 两出狱。`);
+        this.charge(s.turn, this.bailCost(), null);
         if (p.out) {
           s.phase = s.winner === null ? 'done' : 'over';
           return true;
@@ -568,6 +580,25 @@ export class Fuweng {
       }
     }
     s.again = dbl;
+    s.phase = 'rolled';
+    return true;
+  }
+
+  /** 绿林 +4 以上：用掉 1 点绿林，江湖眼线指路，这一步走几点自己定（2–12，负责人 2026-12-05）；不算对子 */
+  canFixRoll(): boolean {
+    const s = this.s, p = this.cur;
+    return s.phase === 'start' && !p.jail && p.rep.lulin >= REP_TOP;
+  }
+  fixRoll(total: number): boolean {
+    const s = this.s, p = this.cur;
+    if (!this.canFixRoll() || !Number.isInteger(total) || total < 2 || total > 12) return false;
+    let a = Math.min(6, total - 1), b = total - a;
+    if (a === b && total > 2 && total < 12) (a += 1), (b -= 1);
+    s.dice = [a, b];
+    this.beats.push({ t: 'dice', who: s.turn, dice: s.dice });
+    this.log(`${p.name}托绿林的眼线探好了路，这一步走 ${total} 点。`);
+    this.repFx(s.turn, 'lulin', -1);
+    s.again = false;
     s.phase = 'rolled';
     return true;
   }
@@ -606,6 +637,8 @@ export class Fuweng {
 
   /** 这回合掷骰走过的格子（含停下的），路上碰见别家用 */
   private lastPath: number[] = [];
+  /** 这一停已经连盖了几级 */
+  private builtHere = 0;
 
   /** 一步步走；路上领梁山泊的钱、押运过关卡时先把走过的这段放出去 */
   private advance(who: number, steps: number): number[] {
@@ -674,8 +707,9 @@ export class Fuweng {
   private deliver(who: number) {
     const p = this.s.players[who], m = MISSIONS[p.convoy!.m];
     p.convoy = null;
-    this.event(who, `${m.name}送到`, `${p.name}把${m.name}平安送到${m.to}，领赏银 ${m.reward} 两${m.yin ? `，另给盐引 ${m.yin} 张` : ''}。`);
-    this.cash(who, m.reward);
+    const reward = Math.round(m.reward * (p.rep.gov >= REP_TOP ? 1.5 : 1));
+    this.event(who, `${m.name}送到`, `${p.name}把${m.name}平安送到${m.to}，领赏银 ${reward} 两${reward > m.reward ? '（朝中有人，多给五成）' : ''}${m.yin ? `，另给盐引 ${m.yin} 张` : ''}。`);
+    this.cash(who, reward);
     if (m.yin) p.yin = Math.min(YIN_MAX, p.yin + m.yin);
     this.repFx(who, 'gov', 1);
   }
@@ -695,6 +729,10 @@ export class Fuweng {
   }
   private sendToJail(who: number) {
     const p = this.s.players[who];
+    if (p.rep.gov >= REP_TOP) {
+      this.log(`${p.name}朝中有人，衙门里说了句情，当堂开释，不用去牢城营。`, who);
+      return;
+    }
     p.pos = JAIL;
     p.jail = 1;
     p.doubles = 0;
@@ -771,9 +809,9 @@ export class Fuweng {
       case 1: {
         // 通缉：停在别人买下的州县上（没主的不拿，负责人 2026-12-05），每颗星 ARREST_P 的机会被地主举报、官差拿人；元宵金吾不禁
         const stars = this.wanted(who), owner = s.owner[p.pos];
-        if (!stars || this.isFest('yuanxiao') || t.kind !== 'town' || owner === null || owner === who || this.rand() >= ARREST_P * stars) return 'go';
+        if (!stars || this.isFest('yuanxiao') || t.kind !== 'town' || owner === null || owner === who || this.rand() >= ARREST_P * Math.min(3, stars)) return 'go';
         this.event(who, '官差拿人', `${s.players[owner].name}在${t.name}认出了${p.name}的海捕文书（通缉${'★'.repeat(stars)}），报了官。`);
-        if (p.rep.lulin >= 2 && this.rand() < 0.5) {
+        if (p.rep.lulin >= REP_TOP || (p.rep.lulin >= 2 && this.rand() < 0.5)) {
           this.log(`绿林兄弟半路劫了囚车，把${p.name}救走了！`, who);
           return 'go';
         }
@@ -865,7 +903,7 @@ export class Fuweng {
     if (p.cash < cost) return 'go';
     return this.ask({
       kind: 'takeover', who, other: o, ref: i, title: '商帮作保',
-      text: `商帮的行老都认得你，愿意作保替你出面，把${s.players[o].name}的${t.name}${s.level[i] ? `（连${LEVEL_NAMES[s.level[i]]}）` : ''}盘下来，对方不能不卖。要付 ${cost} 两（地价一倍半${s.level[i] ? ' + 建筑花费' : ''}），用光商帮的人情（商帮 -${TAKEOVER_REP}）。盘下来这回就不用交过路银。`,
+      text: `商帮的行老都认得你，愿意作保替你出面，把${s.players[o].name}的${t.name}${s.level[i] ? `（连${LEVEL_NAMES[s.level[i]]}）` : ''}盘下来，对方不能不卖。要付 ${cost} 两（地价一倍半${s.level[i] ? ' + 建筑花费' : ''}），用掉商帮的人情（商帮 -${TAKEOVER_REP}）。盘下来这回就不用交过路银。`,
       options: [{ key: 'buy', label: `盘下来（${cost} 两，商帮 -${TAKEOVER_REP}）` }, { key: 'no', label: '算了' }],
     });
   }
@@ -889,7 +927,9 @@ export class Fuweng {
   private offerSalt(who: number): 'go' | 'ask' {
     const s = this.s, p = s.players[who], name = BOARD[p.pos].name;
     const buy = this.saltBuy(who);
-    if (SALT_BUY_AT.includes(name) && p.yin < YIN_MAX && p.cash >= buy) {
+    if (SALT_BUY_AT.includes(name) && p.rep.shang <= -REP_TOP && p.yin < YIN_MAX) {
+      this.log(`${p.name}被行会除了名，${SALT_BUY_NOTE[name] ?? name}不卖盐引给他。`, who);
+    } else if (SALT_BUY_AT.includes(name) && p.yin < YIN_MAX && p.cash >= buy) {
       const options = [{ key: '1', label: `买 1 张（${buy} 两）` }];
       if (p.yin + 3 <= YIN_MAX && p.cash >= buy * 3) options.push({ key: '3', label: `买 3 张（${buy * 3} 两）` });
       options.push({ key: '0', label: '不买' });
@@ -1012,7 +1052,7 @@ export class Fuweng {
         this.repFx(f.atk, 'lulin', -1);
         this.repFx(f.def, 'gov', 1); // 吃了官司，抵一桩罪
         // 负责人 2026-12-05：路上被拿住照样坐牢；和官差拿人一样，绿林 +2 以上一半机会被兄弟劫了囚车
-        if (P[f.def].rep.lulin >= 2 && this.rand() < 0.5) {
+        if (P[f.def].rep.lulin >= REP_TOP || (P[f.def].rep.lulin >= 2 && this.rand() < 0.5)) {
           this.log(`绿林兄弟半路劫了囚车，把${P[f.def].name}救走了！`, f.def);
         } else {
           this.sendToJail(f.def);
@@ -1144,6 +1184,11 @@ export class Fuweng {
       case 'camp':
       case 'inn': {
         const o = s.owner[i];
+        if (t.kind === 'camp' && o !== who && p.rep.lulin <= -REP_TOP) {
+          this.log(`${p.name}是绿林的仇家，${t.name}的喽啰一拥而上，抢走 ${LULIN_FOE_ROB} 两。`, who);
+          this.charge(who, LULIN_FOE_ROB, o);
+          if (p.out) break;
+        }
         if (o === null) {
           if (p.cash >= this.priceFor(i, who)) s.phase = 'buy';
           else this.log(`${p.name}来到${t.name}，可惜银子不够 ${this.priceFor(i, who)} 两，买不下。`, who);
@@ -1166,8 +1211,8 @@ export class Fuweng {
           this.log(`官府上下都认得${p.name}，课税免了。`, who);
           break;
         }
-        this.log(`${p.name}被官府课税 ${this.taxOf(i)} 两${this.isFest('qiushui') ? '（秋税翻倍）' : ''}。`, who);
-        this.charge(who, this.taxOf(i), null);
+        this.log(`${p.name}被官府课税 ${this.taxOf(i, who)} 两${this.isFest('qiushui') ? '（秋税翻倍）' : ''}${p.rep.gov <= -REP_TOP ? '（画影图形的要犯，加倍）' : ''}。`, who);
+        this.charge(who, this.taxOf(i, who), null);
         break;
       case 'pot':
         if (!autoPot) {
@@ -1389,7 +1434,9 @@ export class Fuweng {
     const s = this.s, p = this.cur, i = p.pos, t = BOARD[i];
     if (s.phase !== 'buy') return false;
     if (s.owner[i] === s.turn) {
-      if (yes) this.build(i);
+      // 停一次最多连盖 BUILD_PER_STOP 级（负责人 2026-12-05 五级以后一级一级太慢）
+      if (yes && this.build(i) && ++this.builtHere < BUILD_PER_STOP && this.canBuild(i)) return true;
+      this.builtHere = 0;
       s.phase = 'done';
       return true;
     }
@@ -1476,7 +1523,7 @@ export class Fuweng {
     this.event(s.turn, `${this.date} · ${f.name}`, `${f.text}本月：${f.rule}。`);
     if (f.id === 'nianguan') {
       s.players.forEach((p, k) => {
-        const n = p.out ? 0 : (p.rep.shang >= 2 ? 30 : 20) * s.owner.filter((o) => o === k).length;
+        const n = p.out ? 0 : (p.rep.shang >= REP_TOP ? 40 : p.rep.shang >= 2 ? 30 : 20) * s.owner.filter((o) => o === k).length;
         if (n) {
           this.cash(k, n);
           this.log(`${p.name}收来年租 ${n} 两。`, k);
@@ -1522,6 +1569,8 @@ export class Fuweng {
     switch (s.phase) {
       case 'start': {
         if (p.jail && (p.pardons || (p.cash > 300 && s.round < 12))) this.bail();
+        const fix = this.aiFixRoll();
+        if (fix) return this.fixRoll(fix);
         return this.roll(this.aiDice());
       }
       case 'rolled':
@@ -1552,7 +1601,8 @@ export class Fuweng {
       const gov = p.rep.gov, after = Math.max(REP_MIN, Math.min(REP_MAX, gov + n));
       return (after - gov) * (Math.min(gov, after) < 0 ? 80 + 20 * this.wanted(who) : 35);
     }
-    return n * (f === 'lulin' ? (p.hero === 'chaijin' ? 30 : 45) : 40);
+    const d = Math.max(REP_MIN, Math.min(REP_MAX, p.rep[f] + n)) - p.rep[f];
+    return d * (f === 'lulin' ? (p.hero === 'chaijin' ? 30 : 45) : 40);
   }
 
   /** 电脑做选择：银子 + 关系折成银子比一比，再加一点随机（各家脾气不一样）；返回选项序号 */
@@ -1641,6 +1691,19 @@ export class Fuweng {
     const i = (p.pos + s.dice.reduce((a, b) => a + b, 0)) % N;
     const o = s.owner[i];
     return (o !== null && o !== s.turn && this.rent(i) >= 100) || BOARD[i].kind === 'gojail';
+  }
+
+  /** 绿林 +4：挑一个点数，比照常掷骰的期望好出关系值（1 点绿林）再多 40 两才用；返回 0 = 不用 */
+  private aiFixRoll(): number {
+    if (!this.canFixRoll()) return 0;
+    const p = this.cur, val = (sum: number) => this.tileValue((p.pos + sum) % N) + 6 * sum;
+    let normal = 0;
+    sumDist(2).forEach((pr, sum) => {
+      if (pr) normal += pr * val(sum);
+    });
+    let best = 0, bestV = -Infinity;
+    for (let t = 2; t <= 12; t++) if (val(t) > bestV) (bestV = val(t)), (best = t);
+    return bestV - normal + this.repValue(this.s.turn, 'lulin', -1) > 40 ? best : 0;
   }
 
   /** 戴宗：按每种颗数的落点期望挑一个 */

@@ -7,6 +7,7 @@ import {
   GROUP_COLORS,
   HEROES,
   LEVEL_NAMES,
+  MAX_LEVEL,
   heroOf,
   type Beat,
   type FightSide,
@@ -90,6 +91,8 @@ export class FuwengUI {
   private epoch = 0;
   private info: number | null = null;
   /** 当中那张结果卡：只放自己碰上的（或牵扯到自己的）事和节令；who = 碰上的好汉（节令没有） */
+  /** 绿林 +4 定点数：正在挑点数 */
+  private fixOpen = false;
   private lastCard: { deck: string; title: string; text: string; who: number | null } | null = null;
   private logLines: { text: string; who?: number }[] = [];
   private board: FuwengBoard;
@@ -933,12 +936,29 @@ export class FuwengUI {
       if (s.phase === 'start') {
         if (p.jail) {
           if (p.pardons) acts.append(this.btn('拿出柴大官人的书信出狱', () => g.bail()));
-          else acts.append(this.btn('打点差拨出狱（50 两）', () => g.bail(), false, p.cash < 50));
-          acts.append(this.btn(p.jail >= 3 ? '交 50 两出狱、掷骰' : '掷骰（对子出狱）', () => g.roll(2), true));
+          else acts.append(this.btn(`打点差拨出狱（${g.bailCost()} 两）`, () => g.bail(), false, p.cash < g.bailCost()));
+          acts.append(this.btn(p.jail >= 3 ? `交 ${g.bailCost()} 两出狱、掷骰` : '掷骰（对子出狱）', () => g.roll(2), true));
         } else {
           const ch = g.diceChoices();
-          if (ch.length === 1) acts.append(this.btn('掷骰', () => g.roll(2), true));
-          else for (const n of ch) acts.append(this.btn(`掷 ${n} 颗`, () => g.roll(n), n === 2));
+          if (this.fixOpen && g.canFixRoll()) {
+            // 绿林 +4：自己定这一步走几点
+            acts.classList.add('fw-choices');
+            acts.append(el('span', 'fw-wait', '托绿林眼线探路（绿林 -1），这一步走几点：'));
+            for (let n = 2; n <= 12; n++) acts.append(this.btn(`${n}`, () => ((this.fixOpen = false), g.fixRoll(n))));
+            const back = el('button', undefined, '算了');
+            back.type = 'button';
+            back.onclick = () => ((this.fixOpen = false), this.render());
+            acts.append(back);
+          } else {
+            if (ch.length === 1) acts.append(this.btn('掷骰', () => g.roll(2), true));
+            else for (const n of ch) acts.append(this.btn(`掷 ${n} 颗`, () => g.roll(n), n === 2));
+            if (g.canFixRoll()) {
+              const fx = el('button', undefined, '托眼线定点数（绿林 -1）');
+              fx.type = 'button';
+              fx.onclick = () => ((this.fixOpen = true), this.render());
+              acts.append(fx);
+            }
+          }
         }
       } else if (s.phase === 'rolled') {
         acts.append(this.btn(`走 ${s.dice.reduce((a, b) => a + b, 0)} 步`, () => g.go(), true), this.btn(`重掷（还剩 ${p.rerolls} 次）`, () => g.reroll()));
@@ -1001,7 +1021,7 @@ export class FuwengUI {
         const owner = o ?? s.turn;
         const save = s.level[i];
         const lines: string[] = [];
-        for (let lv = 0; lv <= 3; lv++) {
+        for (let lv = 0; lv <= MAX_LEVEL; lv++) {
           s.level[i] = lv;
           const so = s.owner[i];
           s.owner[i] = owner;
@@ -1009,7 +1029,7 @@ export class FuwengUI {
           s.owner[i] = so;
         }
         s.level[i] = save;
-        box.append(el('div', 'fw-rent', `过路银：${lines.join(' · ')}${g.ownsGroup(owner, t.group!) ? '' : '（同色两处凑齐翻倍）'}`), el('div', 'fw-rent', `每级加盖 ${BUILD_COST[t.group!]} 两，停在自己的地上才能盖`));
+        box.append(el('div', 'fw-rent', `过路银：${lines.join(' · ')}${g.ownsGroup(owner, t.group!) ? '' : '（空地同色两处凑齐翻倍）'}`), el('div', 'fw-rent', `每级加盖 ${BUILD_COST[t.group!]} 两，停在自己的地上才能盖`));
       }
     }
     if (t.kind === 'card') box.append(el('div', 'fw-rent', `共 ${CARDS[t.deck!].length} 张，抽完重洗`));

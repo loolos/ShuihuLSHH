@@ -103,7 +103,7 @@ function stampFor(i: number, s: GameState): StampId | null {
       return t.name === '浔阳楼' ? 'inn-xunyang' : 'inn-shizipo';
     case 'town': {
       if (s.owner[i] === null) return null;
-      return (['fence', 'teahouse', 'tavern', 'manor'] as const)[s.level[i]];
+      return (['fence', 'teahouse', 'shop', 'tavern', 'lodge', 'manor'] as const)[s.level[i]];
     }
   }
 }
