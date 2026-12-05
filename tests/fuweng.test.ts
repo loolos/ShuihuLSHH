@@ -252,7 +252,7 @@ describe('水浒大富翁 · 江湖关系', () => {
         expect(me.cash).toBeGreaterThan(a); // 抢到钱、没交过路银
       } else {
         expect(a - me.cash).toBeGreaterThanOrEqual(100);
-        if (!me.jail) expect(a - me.cash).toBeGreaterThanOrEqual(rent + 100);
+        expect(a - me.cash).toBeGreaterThanOrEqual(rent + 100); // 送官也照交过路银
       }
     }
   });

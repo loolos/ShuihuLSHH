@@ -1139,10 +1139,13 @@ export class Fuweng {
     } else {
       const fee = this.inf(RAID_FEE) * (2 - diff);
       const caught = -diff >= RAID_JAIL_DIFF;
-      this.event(f.def, `${t.name}守住了`, `${score}。${D.name}的庄客打退了${A.name}，${A.name}赔汤药钱 ${fee} 两${caught ? '，还被庄客拿住送了官' : '，过路银照交'}。`);
+      this.event(f.def, `${t.name}守住了`, `${score}。${D.name}的庄客打退了${A.name}，${A.name}赔汤药钱 ${fee} 两，过路银照交${caught ? '，还被庄客拿住送了官' : ''}。`);
       this.charge(f.atk, fee, f.def);
       this.repFx(f.atk, 'gov', -1);
       if (caught && !A.out) {
+        // 负责人 2026-12-05：送牢城营之前过路银也照交
+        this.payRent(f.atk, i);
+        if (A.out) return;
         this.sendToJail(f.atk);
         if (f.atk === s.turn) s.again = false;
       }
