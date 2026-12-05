@@ -6,7 +6,8 @@ import type { HeroId } from './fuweng.ts';
 /** 三方势力：官府（负数 = 通缉星级）、绿林（各山头）、商帮（负责人 2026-12-05 换掉了柴家庄：买地、盐引、年租） */
 export type Faction = 'gov' | 'lulin' | 'shang';
 export const FACTION_NAMES: Record<Faction, string> = { gov: '官府', lulin: '绿林', shang: '商帮' };
-export const REP_MIN = -3, REP_MAX = 3;
+/** 关系上下限（负责人 2026-12-05：±3 改成 ±5）；到 ±REP_TOP 有额外效果 */
+export const REP_MIN = -5, REP_MAX = 5, REP_TOP = 4;
 
 export type Fx =
   | { t: 'gain'; n: number }

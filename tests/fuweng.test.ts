@@ -66,7 +66,7 @@ describe('水浒大富翁', () => {
     }
   });
 
-  it('过路银：凑齐一组翻倍，盖楼按倍数', () => {
+  it('过路银：空地凑齐一组翻倍，盖了楼按倍数、不再翻倍，最多五级', () => {
     const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
     const [a, b] = [5, 6]; // 阳谷县 100、景阳冈 120
     g.s.owner[a] = 0;
@@ -82,7 +82,11 @@ describe('水浒大富翁', () => {
     expect(g.offer).toBe('build');
     g.buy(true);
     expect(g.s.level[a]).toBe(1);
-    expect(g.rent(a)).toBe(170);
+    expect(g.rent(a)).toBe(17 * 4);
+    g.s.level[a] = 5;
+    expect(g.rent(a)).toBe(17 * 40);
+    g.s.turn = 0;
+    expect(g.canBuild(a)).toBe(false);
   });
 
   it('付不起就变卖，再不够出局，债主拿到能凑出的银子', () => {
@@ -138,12 +142,17 @@ describe('水浒大富翁 · 江湖关系', () => {
     expect(g.wanted(0)).toBe(1);
   });
 
-  it('商帮 +3 能强买别人的地，用掉 3 点', () => {
+  it('商帮 +4 能强买别人的地，用掉 4 点', () => {
     const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 1 });
     g.s.round = 2;
     const me = g.s.players[0], at = tile('大名府');
     me.rep.shang = 3;
     g.s.owner[at] = 1;
+    g.s.level[at] = 1;
+    walk(g, 0, at - 4, 4);
+    expect(g.s.prompt?.kind).not.toBe('takeover');
+    declineAll(g);
+    me.rep.shang = 5;
     g.s.level[at] = 1;
     const cost = g.takeoverCost(at), a = me.cash, b = g.s.players[1].cash;
     walk(g, 0, at - 4, 4);
@@ -151,9 +160,48 @@ describe('水浒大富翁 · 江湖关系', () => {
     g.choose(0);
     expect(g.s.owner[at]).toBe(0);
     expect(g.s.level[at]).toBe(1);
-    expect(me.rep.shang).toBe(0);
+    expect(me.rep.shang).toBe(1);
     expect(g.s.players[1].cash).toBe(b + cost);
     expect(me.cash).toBeLessThanOrEqual(a - cost);
+  });
+
+  it('关系 ±5；±4 的额外效果（负责人 2026-12-05）', () => {
+    const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 1 });
+    const me = g.s.players[0];
+    // 绿林 +4：用掉 1 点自己定点数，不算对子
+    me.rep.lulin = 4;
+    g.s.turn = 0;
+    g.s.phase = 'start';
+    expect(g.fixRoll(8)).toBe(true);
+    expect(g.s.dice.reduce((a, b) => a + b, 0)).toBe(8);
+    expect(g.s.dice[0]).not.toBe(g.s.dice[1]);
+    expect(g.s.again).toBe(false);
+    expect(me.rep.lulin).toBe(3);
+    g.s.phase = 'start';
+    expect(g.fixRoll(8)).toBe(false);
+    // 官府 +4：不用坐牢
+    me.rep.gov = 4;
+    me.pos = tile('吃官司') - 2;
+    g.s.phase = 'rolled';
+    g.s.dice = [1, 1];
+    g.go(false);
+    expect(me.jail).toBe(0);
+    // 官府 -4：打点出狱翻倍
+    me.rep.gov = -5;
+    expect(g.bailCost(0)).toBe(100);
+    // 绿林 -4：停在别人的山寨被喽啰抢 100 两
+    me.rep.lulin = -4;
+    const camp = tile('二龙山');
+    g.s.owner[camp] = 1;
+    const a = me.cash, b = g.s.players[1].cash;
+    g.s.turn = 0;
+    me.pos = camp - 2;
+    g.s.phase = 'rolled';
+    g.s.dice = [1, 1];
+    g.go(false);
+    declineAll(g);
+    expect(g.s.players[1].cash - b).toBeGreaterThanOrEqual(100);
+    expect(a - me.cash).toBeGreaterThanOrEqual(100);
   });
 
   it('商埠：头一回买下商埠商帮 +1，再买别的商埠不再加', () => {
