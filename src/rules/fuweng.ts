@@ -3,7 +3,7 @@
 import { EVENTS, FACTION_NAMES, REP_MAX, REP_MIN, type Faction, type Fx, type PlaceEvent } from './fuweng-events.ts';
 import {
   BOUNTY_FAIL, BOUNTY_PER_STAR, ARREST_P, REPORT_REWARD, GUARD_COST, GUARD_POWER, HELP_FEE, HERO_POWER, LOOT_SHARE, MISSION_FINE, MISSIONS, NPC_ROB_P, NPC_ROB_POWER,
-  ROB_FINE, SALT_BUY_AT, SALT_MAX, SALT_MIN, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE, SALT_START, WATER_TILES, YIN_MAX,
+  ROB_FINE, SALT_BUY_AT, SALT_BUY_NOTE, SALT_MAX, SALT_MIN, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE, SALT_START, WATER_TILES, YIN_MAX,
   JINGKANG_ROUND, dateOf, festivalOf, winChance,
 } from './fuweng-song.ts';
 
@@ -127,6 +127,7 @@ export const CARDS: Record<Deck, Card[]> = {
     { title: '七星聚义', text: '晁盖、吴用聚齐好汉。每位好汉送你 50 两。', fx: { t: 'collectEach', n: 50 } },
     { title: '梁山招兵', text: '投奔山寨入伙。前往前方最近的山寨。', fx: { t: 'nearestCamp' } },
     { title: '东京献艺', text: '御街卖艺得了赏钱。前往东京。', fx: { t: 'to', tile: at('东京') } },
+    { title: '入中粮草', text: '替朝廷往边地运了一批粮草，官府拿盐引抵价。得盐引 2 张。', fx: { t: 'yin', n: 2 } },
   ],
   chuanwen: [
     { title: '景阳冈打虎', text: '阳谷县悬赏捕虎，你也分得赏银 150 两。', fx: { t: 'gain', n: 150 } },
@@ -854,8 +855,8 @@ export class Fuweng {
       if (p.yin + 3 <= YIN_MAX && p.cash >= s.salt * 3) options.push({ key: '3', label: `买 3 张（${s.salt * 3} 两）` });
       options.push({ key: '0', label: '不买' });
       return this.ask({
-        kind: 'buySalt', who, title: '榷货务卖盐引',
-        text: `宋朝盐归官卖，商人在京城榷货务买盐引，凭引到盐场支盐。行价每张 ${s.salt} 两，每月涨落；到${SALT_SELL_AT.join('、')}的盐场兑出，每张多卖 ${SALT_PROFIT} 两。你手里 ${p.yin} 张（最多 ${YIN_MAX} 张）。`,
+        kind: 'buySalt', who, title: `${SALT_BUY_NOTE[name] ?? name}卖盐引`,
+        text: `宋朝盐归官卖，商人在京城榷货务（各地交引铺也倒卖）买盐引，凭引到盐场支盐。行价每张 ${s.salt} 两，每月涨落；到${SALT_SELL_AT.join('、')}的盐场兑出，每张多卖 ${SALT_PROFIT} 两。你手里 ${p.yin} 张（最多 ${YIN_MAX} 张）。`,
         options,
       });
     }
@@ -1300,7 +1301,14 @@ export class Fuweng {
         break;
       case 'saltCut':
         for (const q of s.players) q.yin = Math.floor(q.yin / 2);
+        this.log('各家的盐引都作废了一半。', who);
         break;
+      case 'yin': {
+        const n = Math.min(fx.n, YIN_MAX - p.yin);
+        p.yin += n;
+        this.log(n ? `${p.name}得了 ${n} 张盐引（现有 ${p.yin} 张）。` : `${p.name}的盐引已经攥满 ${YIN_MAX} 张，没再多拿。`, who);
+        break;
+      }
       case 'nearestCamp': {
         let k = p.pos;
         do k = (k + 1) % N;

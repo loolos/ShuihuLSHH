@@ -82,10 +82,11 @@ export const SALT_MIN = 50, SALT_MAX = 200;
 export const YIN_MAX = 6;
 /** 在盐场兑出的利（盐引行价上加） */
 export const SALT_PROFIT = 40;
-/** 京城榷货务卖盐引；盐场兑盐 */
-export const SALT_BUY_AT = ['东京'];
+/** 京城榷货务卖盐引，大名府、江州有交引铺倒卖（负责人 2026-12-05 嫌盐引少见，多开两处）；盐场兑盐 */
+export const SALT_BUY_AT = ['东京', '大名府', '江州'];
 export const SALT_SELL_AT = ['沧州', '无为军'];
 export const SALT_SELL_NOTE: Record<string, string> = { 沧州: '长芦盐场', 无为军: '淮南盐场' };
+export const SALT_BUY_NOTE: Record<string, string> = { 东京: '榷货务', 大名府: '交引铺', 江州: '交引铺' };
 
 // ---------------------------------------------------------------- 节令
 

@@ -15,7 +15,7 @@ import {
   type HeroId,
 } from '../rules/fuweng.ts';
 import { FACTION_NAMES, type Faction } from '../rules/fuweng-events.ts';
-import { FESTIVALS, MISSIONS, SALT_BUY_AT, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE, dateOf } from '../rules/fuweng-song.ts';
+import { FESTIVALS, MISSIONS, SALT_BUY_AT, SALT_BUY_NOTE, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE, dateOf } from '../rules/fuweng-song.ts';
 import { music } from './music.ts';
 import type { Assets } from './assets.ts';
 import { FuwengBoard, SPOTS, facingBetween, tileCell, type RouteView, type TokenView } from './fuweng-board.ts';
@@ -1015,7 +1015,7 @@ export class FuwengUI {
     for (const m of MISSIONS) {
       if (m.from === t.name) box.append(el('div', 'fw-rent', `接镖：${m.name}，送到${m.to}${m.via ? `（取道${m.via}）` : ''}，限 ${m.turns} 回合，赏银 ${m.reward} 两${m.yin ? `、盐引 ${m.yin} 张` : ''}`));
     }
-    if (SALT_BUY_AT.includes(t.name)) box.append(el('div', 'fw-rent', `榷货务：买盐引，每张 ${s.salt} 两`));
+    if (SALT_BUY_AT.includes(t.name)) box.append(el('div', 'fw-rent', `${SALT_BUY_NOTE[t.name]}：买盐引，每张 ${s.salt} 两`));
     if (SALT_SELL_AT.includes(t.name)) box.append(el('div', 'fw-rent', `${SALT_SELL_NOTE[t.name]}：盐引兑出每张 ${s.salt + SALT_PROFIT} 两`));
     if (!compact) {
       const close = el('button', undefined, '收起');
