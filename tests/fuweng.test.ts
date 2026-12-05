@@ -192,14 +192,17 @@ describe('水浒大富翁 · 江湖关系', () => {
     me.rep.gov = 0;
     expect(g.bailCost(0)).toBe(50);
     me.rep.gov = 3;
-    me.rep.lulin = 2;
-    expect(g.bailCost(0)).toBe(30);
+    me.rep.lulin = 2; // 绿林正数不算
+    expect(g.bailCost(0)).toBe(35);
+    me.rep.gov = -2;
+    me.rep.lulin = 0;
+    expect(g.bailCost(0)).toBe(150);
     me.rep.gov = -3;
     me.rep.lulin = -2;
-    expect(g.bailCost(0)).toBe(170);
+    expect(g.bailCost(0)).toBe(360);
     me.rep.gov = -5;
     me.rep.lulin = 0;
-    expect(g.bailCost(0)).toBe(400);
+    expect(g.bailCost(0)).toBe(1500);
     // 绿林 -4：停在别人的山寨被喽啰抢 100 两
     me.rep.lulin = -4;
     const camp = tile('二龙山');
@@ -483,6 +486,53 @@ describe('水浒大富翁 · 宋代玩法', () => {
     expect(g.s.prompt?.kind).not.toBe('bounty');
   });
 
+  it('牢城营：被通缉的对子点数要不小于星数；出狱降一星，坐满两回合降一星（负责人 2026-12-05）', () => {
+    const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 1 });
+    const me = g.s.players[0];
+    const jailed = (gov: number) => {
+      me.rep.gov = gov;
+      me.jail = 1;
+      me.pos = JAIL;
+      g.s.turn = 0;
+      g.s.phase = 'start';
+    };
+    // 对子 2-2，通缉 3 星：出不去，第二回合起罪减一等
+    jailed(-3);
+    let tries = 0;
+    for (let seed = 1; tries === 0 && seed < 500; seed++) {
+      const h = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed });
+      const p = h.s.players[0];
+      p.rep.gov = -3;
+      p.jail = 1;
+      p.pos = JAIL;
+      h.s.turn = 0;
+      h.s.phase = 'start';
+      h.roll(2);
+      const [a, b] = h.s.dice;
+      if (a !== b) continue;
+      tries++;
+      if (a >= 3) expect(p.jail).toBe(0), expect(p.rep.gov).toBe(-2);
+      else expect(p.jail).toBe(2), expect(p.rep.gov).toBe(-3);
+    }
+    // 打点出狱降一星
+    jailed(-2);
+    me.cash = 9000;
+    expect(g.bail()).toBe(true);
+    expect(me.rep.gov).toBe(-1);
+    // 坐满两回合降一星，最多降到一星
+    jailed(-2);
+    me.jail = 2;
+    g.s.dice = [1, 2];
+    (g as unknown as { die: () => number }).die = (() => { let k = 0; return () => (k++ % 2) + 1; })();
+    g.roll(2);
+    expect(me.jail).toBe(3);
+    expect(me.rep.gov).toBe(-1);
+    jailed(-1);
+    me.jail = 2;
+    g.roll(2);
+    expect(me.rep.gov).toBe(-1);
+  });
+
   it('碰上被通缉的人能拿人领赏', () => {
     const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 6 });
     const target = g.s.players[1];
@@ -493,7 +543,7 @@ describe('水浒大富翁 · 宋代玩法', () => {
     const cash = g.s.players[0].cash;
     g.choose(0);
     if (target.jail) {
-      expect(target.rep.gov).toBe(-1);
+      expect(target.rep.gov).toBe(-2); // 进牢不降星（负责人 2026-12-05）
       expect(g.s.players[0].rep.gov).toBe(1);
     } else expect(g.s.players[0].cash).toBeLessThan(cash + 1);
   });

@@ -72,7 +72,7 @@ export const BOARD: Tile[] = [
   camp('少华山', '史进、朱武落草的山寨。'),
   town('阳谷县', 100, 1, '武松做都头的县城。'),
   town('景阳冈', 120, 1, '武松打虎的山冈。'),
-  { kind: 'jail', name: '牢城营', note: '路过只是探监。被发配到这里的要坐牢：打点差拨 50 两，或掷出对子出狱，三回合后必须交银子出来。' },
+  { kind: 'jail', name: '牢城营', note: '路过只是探监。被发配到这里的要坐牢：打点差拨，或掷出对子出狱（被通缉的对子点数要不小于星数），三回合后必须交银子出来。' },
   town('孟州', 140, 2, '武松醉打蒋门神、血溅鸳鸯楼的地方。'),
   inn('十字坡酒店', '孙二娘、张青开的酒店。过路银 = 骰点 × 5（两家都有 × 12）。'),
   town('快活林', 160, 2, '施恩的酒肉买卖商埠：买下商帮 +1。'),
@@ -329,7 +329,9 @@ export const SEAL_REP = 3, SEAL_COST = 2;
 export const FRAME_REP = 4, FRAME_COST = 3, FRAME_HIT = 2;
 export const TROOP_REP = 2, TROOP_COST = 1, TROOP_POWER = 2;
 const PASS_GO = 150;
-const BAIL = 50, BAIL_STAR = 30;
+const BAIL = 50;
+/** 打点出狱按通缉星数的倍数：0–5 星（负责人 2026-12-05） */
+export const BAIL_STAR_K = [1, 1, 3, 6, 10, 15];
 /** 物价：每 PRICE_YEARS 轮涨 PRICE_STEP */
 export const PRICE_YEARS = 24, PRICE_STEP = 0.1;
 /** 强买另付几次过路银 */
@@ -487,13 +489,13 @@ export class Fuweng {
   }
   /** 打点出狱要多少（官府 -4 以下翻倍） */
   /** 打点出狱的价钱（负责人 2026-12-05：随通缉星数、官府、绿林关系浮动）：
-   *  底价 50，每颗通缉星 +30；官府每 +1 少一成；绿林每 +1 少 8%（牢里有兄弟照应），每 -1 多一成（牢里的仇家使坏）；
+   *  底价 50 × 星数倍数（1–5 星 1/3/6/10/15 倍）；官府每 +1 少一成；绿林只在负数时算，每 -1 多一成（同伙出卖）；
    *  官府 -4 以下再翻倍；按 5 两取整，最少 20 两 */
   bailCost(who = this.s.turn): number {
     const r = this.s.players[who].rep;
-    let n = BAIL + BAIL_STAR * this.wanted(who);
+    let n = BAIL * BAIL_STAR_K[Math.min(5, this.wanted(who))];
     n *= 1 - 0.1 * Math.max(0, r.gov);
-    n *= r.lulin >= 0 ? 1 - 0.08 * r.lulin : 1 - 0.1 * r.lulin;
+    n *= 1 + 0.1 * Math.max(0, -r.lulin);
     if (r.gov <= -REP_TOP) n *= 2;
     return Math.max(20, Math.round(n / 5) * 5);
   }
@@ -601,6 +603,7 @@ export class Fuweng {
       this.log(`${p.name}使了 ${n} 两银子打点差拨，出了牢城营。`);
     }
     p.jail = 0;
+    this.leaveJail(this.s.turn);
     return true;
   }
 
@@ -613,16 +616,21 @@ export class Fuweng {
     this.beats.push({ t: 'dice', who: s.turn, dice: s.dice });
     const dbl = n === 2 && s.dice[0] === s.dice[1];
     if (p.jail) {
-      if (dbl) {
+      // 负责人 2026-12-05：被通缉的，对子的点数还得不小于通缉星数才出得去
+      const stars = this.wanted(s.turn);
+      if (dbl && s.dice[0] >= stars) {
         p.jail = 0;
         this.log(`${p.name}掷出对子，趁乱出了牢城营。`);
+        this.leaveJail(s.turn);
         s.phase = 'rolled';
         return this.go(false);
       }
       if (p.jail >= 3) {
         p.jail = 0;
-        this.log(`${p.name}坐满三回合，交了 ${this.bailCost()} 两出狱。`);
-        this.charge(s.turn, this.bailCost(), null);
+        const n = this.bailCost();
+        this.log(`${p.name}坐满三回合，交了 ${n} 两出狱。`);
+        this.charge(s.turn, n, null);
+        if (!p.out) this.leaveJail(s.turn);
         if (p.out) {
           s.phase = s.winner === null ? 'done' : 'over';
           return true;
@@ -631,7 +639,12 @@ export class Fuweng {
         return this.go(false);
       }
       p.jail++;
-      this.log(`${p.name}没掷出对子，在牢城营里又挨一回合。`);
+      this.log(dbl ? `${p.name}掷出 ${s.dice[0]} 点的对子，可通缉${'★'.repeat(stars)}看得紧，没出得去，又挨一回合。` : `${p.name}没掷出对子，在牢城营里又挨一回合。`);
+      // 负责人 2026-12-05：每坐满两回合牢，通缉降一星（最多降到一星）
+      if ((p.jail - 1) % 2 === 0 && stars > 1) {
+        this.log(`${p.name}在牢里吃了两回合官司，罪减一等。`);
+        this.repFx(s.turn, 'gov', 1);
+      }
       s.phase = 'done';
       s.again = false;
       return true;
@@ -798,6 +811,11 @@ export class Fuweng {
     this.cash(who, n);
     this.log(`${p.name}回到梁山泊，领 ${n} 两${this.isFest('zhongqiu') ? '（中秋分金多 100 两）' : ''}。`, who);
   }
+  /** 打点或掷对子出狱：通缉降一星（负责人 2026-12-05；进牢时不再降） */
+  private leaveJail(who: number) {
+    if (this.wanted(who)) this.repFx(who, 'gov', 1);
+  }
+
   private sendToJail(who: number) {
     const p = this.s.players[who];
     if (p.rep.gov >= REP_TOP) {
@@ -1187,7 +1205,6 @@ export class Fuweng {
         this.cash(f.atk, n);
         this.repFx(f.atk, 'gov', 1);
         this.repFx(f.atk, 'lulin', -1);
-        this.repFx(f.def, 'gov', 1); // 吃了官司，抵一桩罪
         // 负责人 2026-12-05：路上被拿住照样坐牢；和官差拿人一样，绿林 +2 以上一半机会被兄弟劫了囚车
         if (P[f.def].rep.lulin >= REP_TOP || (P[f.def].rep.lulin >= 2 && this.rand() < 0.5)) {
           this.log(`绿林兄弟半路劫了囚车，把${P[f.def].name}救走了！`, f.def);

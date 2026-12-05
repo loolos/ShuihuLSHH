@@ -951,7 +951,7 @@ export class FuwengUI {
         if (p.jail) {
           if (p.pardons) acts.append(this.btn('拿出柴大官人的书信出狱', () => g.bail()));
           else acts.append(this.btn(`打点差拨出狱（${g.bailCost()} 两）`, () => g.bail(), false, p.cash < g.bailCost()));
-          acts.append(this.btn(p.jail >= 3 ? `交 ${g.bailCost()} 两出狱、掷骰` : '掷骰（对子出狱）', () => g.roll(2), true));
+          acts.append(this.btn(p.jail >= 3 ? `交 ${g.bailCost()} 两出狱、掷骰` : `掷骰（${g.wanted(s.turn) > 1 ? `${g.wanted(s.turn)} 点以上的` : ''}对子出狱）`, () => g.roll(2), true));
         } else {
           const ch = g.diceChoices();
           if (this.fixOpen && g.canFixRoll()) {
