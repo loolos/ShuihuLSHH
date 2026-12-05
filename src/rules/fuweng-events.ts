@@ -106,7 +106,7 @@ export const EVENTS: PlaceEvent[] = [
     options: [
       { label: '入伙结义（付 50 两，绿林 +1，官府 -1）', fx: [{ t: 'pay', n: 50 }, rep('lulin', 1), rep('gov', -1)] },
       { label: '交买路钱（付 40 两给山寨主人）', fx: [{ t: 'payOwner', n: 40 }] },
-      { label: '跑去报官（官府 +1，绿林 -2）', fx: [rep('gov', 1), rep('lulin', -2)] },
+      { label: '跑去报官（官府 +1，绿林 -2，商帮 +1：客商盼着路上太平）', fx: [rep('gov', 1), rep('lulin', -2), rep('shang', 1)] },
     ],
   },
   {
@@ -133,7 +133,7 @@ export const EVENTS: PlaceEvent[] = [
   {
     at: ['快活林'], p: 0.45, title: '路见不平', text: '蒋门神仗着张团练的势，强占了施恩的酒肉店。',
     options: [
-      { label: '出手相助（官府 -1，绿林 +1，施恩谢 100 两）', fx: [rep('gov', -1), rep('lulin', 1), { t: 'gain', n: 100 }] },
+      { label: '出手相助（官府 -1，绿林 +1，商帮 +1，施恩谢 100 两）', fx: [rep('gov', -1), rep('lulin', 1), rep('shang', 1), { t: 'gain', n: 100 }] },
       { label: '少管闲事', fx: [] },
     ],
   },
@@ -168,6 +168,21 @@ export const EVENTS: PlaceEvent[] = [
     ],
   },
   {
+    at: ['青州'], p: 0.4, title: '慕容知府加派', text: '慕容知府仗着妹子是官家的贵妃，又给青州的铺户加派了一笔「助军钱」，客商们正在府前叫苦。',
+    options: [
+      { label: '替客商出头（官府 -1，商帮 +1）', fx: [rep('gov', -1), rep('shang', 1)] },
+      { label: '帮着府里催捐（得 80 两，官府 +1，商帮 -1）', fx: [{ t: 'gain', n: 80 }, rep('gov', 1), rep('shang', -1)] },
+      { label: '不管', fx: [] },
+    ],
+  },
+  {
+    at: ['阳谷县'], p: 0.4, title: '西门庆放债', text: '阳谷县开生药铺的西门庆，专在县里放刁钻债，问你入不入一股。',
+    options: [
+      { label: '入一股（付 100 两，得 200 两，商帮 -1）', fx: [{ t: 'pay', n: 100 }, { t: 'gain', n: 200 }, rep('shang', -1)] },
+      { label: '不沾这个', fx: [] },
+    ],
+  },
+  {
     at: ['清风寨'], p: 0.45, title: '刘知寨拿人', text: '刘知寨的夫人诬陷好人，囚车正要押往青州。',
     options: [
       { label: '半路劫了囚车（官府 -1，绿林 +1）', fx: [rep('gov', -1), rep('lulin', 1)] },
@@ -187,6 +202,7 @@ export const EVENTS: PlaceEvent[] = [
   { at: ['江州'], p: 0.3, title: '浔阳江上', text: '船火儿张横问你吃「板刀面」还是「馄饨」，只好掏出 80 两。', fx: [{ t: 'pay', n: 80 }] },
   { at: ['大名府'], p: 0.3, title: '卢员外施粥', text: '卢俊义开仓施粥，你也领了 80 两。', fx: [{ t: 'gain', n: 80 }] },
   { at: ['牢城营'], p: 0.35, title: '差拨要常例钱', text: '来探监也得给差拨常例钱，付 30 两。', fx: [{ t: 'pay', n: 30 }] },
+  { at: ['江州'], p: 0.25, title: '江州茶市', text: '江州是茶船汇聚的码头，你替几家茶商牵线做成了买卖，得 60 两牙钱。商帮 +1。', fx: [{ t: 'gain', n: 60 }, rep('shang', 1)] },
   { at: ['梁山泊'], p: 0.3, title: '聚义分金', text: '梁山泊大秤分金，众头领也分你一份。得 50 两，绿林 +1。', fx: [{ t: 'gain', n: 50 }, rep('lulin', 1)] },
   { at: ['孟州'], notHero: 'wusong', p: 0.2, title: '张都监设宴', text: '张都监请你吃酒，半夜却诬你做贼，追赃 100 两。', fx: [{ t: 'pay', n: 100 }] },
 ];

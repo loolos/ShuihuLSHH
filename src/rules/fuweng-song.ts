@@ -89,6 +89,8 @@ export const SHANG_INN_BONUS = 50;
 /** 商帮作保强买：要商帮几点、用掉几点；价钱是地价的几倍（另加建筑花费） */
 export const TAKEOVER_REP = 3;
 export const TAKEOVER_RATE = 1.5;
+/** 商埠：买下这几处在当地入了行，商帮 +1（负责人 2026-12-05 要地格也能影响商帮） */
+export const SHANG_PORTS = ['东京', '大名府', '江州', '快活林'];
 /** 京城榷货务卖盐引，大名府、江州有交引铺倒卖（负责人 2026-12-05 嫌盐引少见，多开两处）；盐场兑盐 */
 export const SALT_BUY_AT = ['东京', '大名府', '江州'];
 export const SALT_SELL_AT = ['沧州', '无为军'];
