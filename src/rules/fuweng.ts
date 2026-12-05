@@ -3,7 +3,7 @@
 import { EVENTS, FACTION_NAMES, REP_MAX, REP_MIN, type Faction, type Fx, type PlaceEvent } from './fuweng-events.ts';
 import {
   BOUNTY_FAIL, BOUNTY_PER_STAR, ARREST_P, REPORT_REWARD, GUARD_COST, GUARD_POWER, HELP_FEE, HERO_POWER, LOOT_SHARE, MISSION_FINE, MISSIONS, NPC_ROB_P, NPC_ROB_POWER,
-  ROB_FINE, SALT_BUY_AT, SALT_BUY_NOTE, SALT_MAX, SALT_MIN, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE, SALT_START, SHANG_SALT_BONUS, SHANG_INN_BONUS, TAKEOVER_RATE, TAKEOVER_REP, WATER_TILES, YIN_MAX,
+  ROB_FINE, SALT_BUY_AT, SALT_BUY_NOTE, SALT_MAX, SALT_MIN, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE, SALT_START, SHANG_SALT_BONUS, SHANG_INN_BONUS, SHANG_PORTS, TAKEOVER_RATE, TAKEOVER_REP, WATER_TILES, YIN_MAX,
   JINGKANG_ROUND, dateOf, festivalOf, winChance,
 } from './fuweng-song.ts';
 
@@ -53,14 +53,14 @@ export const BOARD: Tile[] = [
   { kind: 'jail', name: '牢城营', note: '路过只是探监。被发配到这里的要坐牢：打点差拨 50 两，或掷出对子出狱，三回合后必须交银子出来。' },
   town('孟州', 140, 2, '武松醉打蒋门神、血溅鸳鸯楼的地方。'),
   inn('十字坡酒店', '孙二娘、张青开的酒店。过路银 = 骰点 × 5（两家都有 × 12）。'),
-  town('快活林', 160, 2, '施恩的酒肉买卖。'),
+  town('快活林', 160, 2, '施恩的酒肉买卖商埠：买下商帮 +1。'),
   camp('二龙山', '鲁智深、杨志、武松占的山寨。'),
   card('jinnang'),
   town('清风寨', 180, 3, '花荣做知寨的寨子。'),
   { kind: 'pot', name: '黄泥冈', note: '智取生辰纲。罚银和课税都堆在这里，谁停下谁劫走。' },
   town('青州', 200, 3, '慕容知府的州城。'),
   card('chuanwen'),
-  town('江州', 220, 4, '宋江刺配的地方，戴宗做院长。'),
+  town('江州', 220, 4, '宋江刺配的地方，戴宗做院长商埠：买下商帮 +1。'),
   inn('浔阳楼', '宋江题反诗的酒楼。过路银 = 骰点 × 5（两家都有 × 12）。'),
   camp('桃花山', '李忠、周通的山寨。'),
   town('无为军', 240, 4, '黄文炳的老家。'),
@@ -68,9 +68,9 @@ export const BOARD: Tile[] = [
   town('沧州', 260, 5, '林冲刺配、柴进庄院所在。'),
   town('高唐州', 280, 5, '高廉的州城。'),
   card('jinnang'),
-  town('大名府', 320, 6, '卢俊义的家乡，北京大名府。'),
+  town('大名府', 320, 6, '卢俊义的家乡，北京大名府商埠：买下商帮 +1。'),
   { kind: 'tax', name: '官府课税', tax: 150, note: '交 150 两课税（银子堆到黄泥冈）。' },
-  town('东京', 400, 6, '天子脚下，高太尉的地盘。'),
+  town('东京', 400, 6, '天子脚下，高太尉的地盘商埠：买下商帮 +1。'),
 ];
 export const JAIL = BOARD.findIndex((t) => t.kind === 'jail');
 const N = BOARD.length;
@@ -109,6 +109,8 @@ export interface Card {
   title: string;
   text: string;
   fx: Fx;
+  /** 另外的效果（如商帮关系） */
+  also?: Fx[];
 }
 
 const at = (name: string) => BOARD.findIndex((t) => t.name === name);
@@ -127,6 +129,8 @@ export const CARDS: Record<Deck, Card[]> = {
     { title: '七星聚义', text: '晁盖、吴用聚齐好汉。每位好汉送你 50 两。', fx: { t: 'collectEach', n: 50 } },
     { title: '梁山招兵', text: '投奔山寨入伙。前往前方最近的山寨。', fx: { t: 'nearestCamp' } },
     { title: '东京献艺', text: '御街卖艺得了赏钱。前往东京。', fx: { t: 'to', tile: at('东京') } },
+    { title: '汴河纲船', text: '搭上汴河的纲船贩货进京，沿路客商都认得你了。前往东京，商帮 +1。', fx: { t: 'to', tile: at('东京') }, also: [{ t: 'rep', f: 'shang', n: 1 }] },
+    { title: '抢了行市', text: '压价抢了同行的大主顾，行会里都说你不讲规矩。商帮 -1。', fx: { t: 'rep', f: 'shang', n: -1 } },
     { title: '入中粮草', text: '替朝廷往边地运了一批粮草，官府拿盐引抵价。得盐引 2 张。', fx: { t: 'yin', n: 2 } },
   ],
   chuanwen: [
@@ -141,7 +145,8 @@ export const CARDS: Record<Deck, Card[]> = {
     { title: '柴进庄上做客', text: '大官人厚礼相送。得 100 两。', fx: { t: 'gain', n: 100 } },
     { title: '吃了官司', text: '打点衙门花了讼银 50 两（堆到黄泥冈）。', fx: { t: 'pay', n: 50 } },
     { title: '江湖救急', text: '路上救了一位好汉，他送你一张柴大官人的书信。', fx: { t: 'pardon' } },
-    { title: '卖枣贩子', text: '把枣子卖完了。得 60 两。', fx: { t: 'gain', n: 60 } },
+    { title: '卖枣贩子', text: '跟着枣贩子把一车枣子卖完了，同行都认了你。得 60 两，商帮 +1。', fx: { t: 'gain', n: 60 }, also: [{ t: 'rep', f: 'shang', n: 1 }] },
+    { title: '赊欠货款', text: '赊了客商的货迟迟没还，被告到了行会。商帮 -1。', fx: { t: 'rep', f: 'shang', n: -1 } },
     { title: '蔡京改钞法', text: '蔡太师又改了盐钞法，旧盐引只认一半。各家的盐引作废一半。', fx: { t: 'saltCut' } },
     { title: '西夏用兵', text: '西边打仗，边地缺粮，盐引行价涨 40 两。', fx: { t: 'saltPrice', n: 40 } },
   ],
@@ -1256,6 +1261,7 @@ export class Fuweng {
     if (!s.decks[deck].length) s.decks[deck] = this.shuffle(CARDS[deck].length);
     const c = CARDS[deck][s.decks[deck].shift()!];
     this.beats.push({ t: 'card', who, deck, card: c });
+    for (const f of c.also ?? []) this.applyFx(who, f);
     this.applyFx(who, c.fx);
   }
 
@@ -1391,7 +1397,10 @@ export class Fuweng {
     if (yes && p.cash >= price) {
       this.cash(s.turn, -price);
       s.owner[i] = s.turn;
-      this.log(`${p.name}花 ${price} 两买下${t.name}。`);
+      // 商埠：头一回在商埠置产才算入行，商帮 +1（只算一次，免得商帮涨得太容易）
+      const join = SHANG_PORTS.includes(t.name) && !SHANG_PORTS.some((n) => n !== t.name && s.owner[BOARD.findIndex((b) => b.name === n)] === s.turn);
+      this.log(`${p.name}花 ${price} 两买下${t.name}${join ? '，在商埠入了行' : ''}。`);
+      if (join) this.repFx(s.turn, 'shang', 1);
     } else this.log(`${p.name}没买${t.name}。`);
     s.phase = 'done';
     return true;

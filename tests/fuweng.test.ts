@@ -86,7 +86,7 @@ describe('水浒大富翁', () => {
   });
 
   it('付不起就变卖，再不够出局，债主拿到能凑出的银子', () => {
-    const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
+    const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 2 });
     const east = BOARD.findIndex((t) => t.name === '东京'), daming = BOARD.findIndex((t) => t.name === '大名府');
     g.s.owner[east] = 0;
     g.s.owner[daming] = 0;
@@ -154,6 +154,24 @@ describe('水浒大富翁 · 江湖关系', () => {
     expect(me.rep.shang).toBe(0);
     expect(g.s.players[1].cash).toBe(b + cost);
     expect(me.cash).toBeLessThanOrEqual(a - cost);
+  });
+
+  it('商埠：头一回买下商埠商帮 +1，再买别的商埠不再加', () => {
+    const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 1 });
+    const me = g.s.players[0];
+    me.cash = 5000;
+    const buyAt = (name: string) => {
+      g.s.turn = 0;
+      me.pos = tile(name);
+      g.s.phase = 'buy';
+      expect(g.buy(true)).toBe(true);
+    };
+    buyAt('阳谷县');
+    expect(me.rep.shang).toBe(0);
+    buyAt('快活林');
+    expect(me.rep.shang).toBe(1);
+    buyAt('江州');
+    expect(me.rep.shang).toBe(1);
   });
 
   it('商帮：+2 买地九五折、兑盐引多 20 两，-2 买地贵一成；旧存档的柴家庄去掉', () => {
