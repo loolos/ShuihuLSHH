@@ -327,7 +327,7 @@ export const RAID_REP = 3, RAID_COST = 2;
 /** 查封：官府 ≥3 用 2 点；封几回合掷一颗骰子（负责人 2026-12-05） */
 export const SEAL_REP = 3, SEAL_COST = 2;
 export const FRAME_REP = 4, FRAME_COST = 3, FRAME_HIT = 2;
-export const TROOP_REP = 1, TROOP_COST = 1, TROOP_POWER = 2;
+export const TROOP_REP = 2, TROOP_COST = 1, TROOP_POWER = 2;
 const PASS_GO = 150;
 const BAIL = 50;
 /** 物价：每 PRICE_YEARS 轮涨 PRICE_STEP */
@@ -1104,7 +1104,7 @@ export class Fuweng {
   /** 劫纲开打前问其他人帮哪边（排队，一人一问） */
   private queueJoin() {
     const s = this.s, f = s.fight!, m = MISSIONS[s.players[f.def].convoy!.m];
-    // 官府 +1 以上：押运的可以用掉 1 点官府人情调兵护纲（负责人 2026-12-05）
+    // 官府 +2 以上：押运的可以用掉 1 点官府人情调兵护纲（负责人 2026-12-05；先定 +1，嫌电脑次次都用改 +2）
     const D = s.players[f.def];
     if (D.rep.gov >= TROOP_REP && !D.out) {
       s.queue!.push({

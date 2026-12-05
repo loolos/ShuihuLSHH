@@ -302,12 +302,12 @@ describe('水浒大富翁 · 江湖关系', () => {
     expect(g.s.players[0].rep.gov).toBe(1);
     expect(g.s.players[1].rep.gov).toBe(-1);
     expect(g.s.phase).toBe('start');
-    // 调兵护纲：押运的官府 ≥1 先被问
+    // 调兵护纲：押运的官府 ≥2 先被问
     const h = new Fuweng({ seats: seats(['songjiang', 'wusong']), rounds: 0, seed: 4 });
     const carrier = h.s.players[0];
     carrier.convoy = { m: 3, left: 4, via: false, guard: false };
     carrier.pos = tile('快活林');
-    carrier.rep.gov = 1;
+    carrier.rep.gov = 2;
     walk(h, 1, tile('孟州') - 1, 3);
     expect(h.s.prompt!.kind).toBe('convoy');
     h.choose(0);
@@ -315,7 +315,7 @@ describe('水浒大富翁 · 江湖关系', () => {
     expect(h.s.prompt!.who).toBe(0);
     expect(h.s.prompt!.text).toContain('比武 +2');
     const beats = (h.choose(0), h.take());
-    expect(carrier.rep.gov).toBeLessThanOrEqual(0); // 用掉 1 点（纲被劫走再 -1）
+    expect(carrier.rep.gov).toBeLessThanOrEqual(1); // 用掉 1 点（纲被劫走再 -1）
     const fight = beats.find((b) => b.t === 'fight');
     expect(fight && 'def' in fight && fight.def.parts.join()).toContain('调兵护纲 +2');
   });

@@ -5,7 +5,7 @@ import { ARREST_P, REPORT_REWARD, BOUNTY_PER_STAR, FESTIVALS, MISSIONS } from '.
 export type TipId =
   | 'basics' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'
   | 'mission' | 'rob' | 'bounty' | 'raid' | 'festival'
-  | 'gov1' | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt';
+  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt';
 
 export interface Tip {
   id: TipId;
@@ -67,8 +67,7 @@ export const TIPS: Tip[] = [
       '商帮怎么涨：头一回在商埠（东京、大名府、江州、快活林）买地、州县盖到酒楼、庄园、在盐场卖盐引、帮着护送纲运打赢，还有不少地方的事（樊楼会馆、卢员外的商队、慕容知府加派、江州茶市、快活林路见不平、山寨拦路报官）和锦囊传闻；怎么掉：缺银子拆房典当、劫纲得手、劫商队、贩私盐、跟西门庆放债、帮知府催捐、赊欠货款、抢了行市。',
     ],
   },
-  { id: 'gov1', title: '官府 +1：调兵护纲', rep: ['gov', 1], lines: ['你押的纲有人来劫，开打前可以用掉 1 点官府人情调兵接应，比武 +2。'] },
-  { id: 'gov2', title: '官府 +2', rep: ['gov', 2], lines: ['课税全免；押运时官府派兵接应、守寨时官府派兵，比武 +1；拿人领赏时官府派人 +1。'] },
+  { id: 'gov2', title: '官府 +2', rep: ['gov', 2], lines: ['课税全免；押运时官府派兵接应、守寨时官府派兵，比武 +1；拿人领赏时官府派人 +1。', '调兵护纲：你押的纲有人来劫，开打前可以用掉 1 点官府人情调兵，比武再 +2。'] },
   {
     id: 'gov3', title: '官府 +3：查封', rep: ['gov', 3],
     lines: ['停在别家的州县、山寨、酒店时，可以用掉 2 点官府人情告官查封：这回不交过路银，再掷一颗骰子，掷几点就封几回合，封着的时候谁来都不收过路银；楼不拆。'],
