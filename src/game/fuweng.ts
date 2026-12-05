@@ -451,6 +451,7 @@ export class FuwengUI {
     if (ask?.kind === 'convoy' || ask?.kind === 'join') due.add('rob');
     if (ask?.kind === 'bounty') due.add('bounty');
     if (ask?.kind === 'buySalt' || ask?.kind === 'sellSalt' || p.yin) due.add('salt');
+    if (ask?.kind === 'takeover') due.add('rep');
     const off = tipsOff();
     for (const t of TIPS) {
       if (!due.has(t.id) || this.tipsSeen.has(t.id)) continue;

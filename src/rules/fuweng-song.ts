@@ -84,6 +84,11 @@ export const YIN_MAX = 6;
 export const SALT_PROFIT = 40;
 /** 商帮 +2 以上兑盐引每张再多给的 */
 export const SHANG_SALT_BONUS = 20;
+/** 商帮 +2 以上停在自己的酒店多收的 */
+export const SHANG_INN_BONUS = 50;
+/** 商帮作保强买：要商帮几点、用掉几点；价钱是地价的几倍（另加建筑花费） */
+export const TAKEOVER_REP = 3;
+export const TAKEOVER_RATE = 1.5;
 /** 京城榷货务卖盐引，大名府、江州有交引铺倒卖（负责人 2026-12-05 嫌盐引少见，多开两处）；盐场兑盐 */
 export const SALT_BUY_AT = ['东京', '大名府', '江州'];
 export const SALT_SELL_AT = ['沧州', '无为军'];

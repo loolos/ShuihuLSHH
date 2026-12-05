@@ -3,7 +3,7 @@
 import { EVENTS, FACTION_NAMES, REP_MAX, REP_MIN, type Faction, type Fx, type PlaceEvent } from './fuweng-events.ts';
 import {
   BOUNTY_FAIL, BOUNTY_PER_STAR, ARREST_P, REPORT_REWARD, GUARD_COST, GUARD_POWER, HELP_FEE, HERO_POWER, LOOT_SHARE, MISSION_FINE, MISSIONS, NPC_ROB_P, NPC_ROB_POWER,
-  ROB_FINE, SALT_BUY_AT, SALT_BUY_NOTE, SALT_MAX, SALT_MIN, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE, SALT_START, SHANG_SALT_BONUS, WATER_TILES, YIN_MAX,
+  ROB_FINE, SALT_BUY_AT, SALT_BUY_NOTE, SALT_MAX, SALT_MIN, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE, SALT_START, SHANG_SALT_BONUS, SHANG_INN_BONUS, TAKEOVER_RATE, TAKEOVER_REP, WATER_TILES, YIN_MAX,
   JINGKANG_ROUND, dateOf, festivalOf, winChance,
 } from './fuweng-song.ts';
 
@@ -182,7 +182,7 @@ export interface Convoy {
   guard: boolean;
 }
 
-export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt';
+export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover';
 
 /** 等人做的选择；who 不一定是当前回合的人（路过的押运队、被拿的人、帮哪一边） */
 export interface Prompt {
@@ -303,7 +303,7 @@ export class Fuweng {
       // 2026-12-05 柴家庄换成商帮
       const old = p.rep as typeof p.rep & { chai?: number };
       if (old.chai !== undefined) delete old.chai;
-      p.rep.shang ??= p.hero === 'chaijin' ? 1 : 0;
+      p.rep.shang ??= 0;
       p.convoy ??= null;
       p.yin ??= 0;
     }
@@ -333,7 +333,7 @@ export class Fuweng {
         pardons: 0,
         skip: false,
         doubles: 0,
-        rep: { gov: 0, lulin: 0, shang: x.hero === 'chaijin' ? 1 : 0 },
+        rep: { gov: 0, lulin: 0, shang: 0 },
         convoy: null,
         yin: 0,
       })),
@@ -438,7 +438,8 @@ export class Fuweng {
       const r = 40 * 2 ** (this.countKind(o, 'camp') - 1) * (this.isFest('chongyang') ? 2 : 1);
       return this.s.players[o].hero === 'luzhishen' ? r * 2 : r;
     }
-    if (t.kind === 'inn') return roll * (this.countKind(o, 'inn') >= 2 ? 12 : 5) * (this.isFest('yuanxiao') ? 2 : 1);
+    // 商帮 -2 以下：客商绕着走，酒店过路银减半（负责人 2026-12-05）
+    if (t.kind === 'inn') return Math.round(roll * (this.countKind(o, 'inn') >= 2 ? 12 : 5) * (this.isFest('yuanxiao') ? 2 : 1) * (this.s.players[o].rep.shang <= -2 ? 0.5 : 1));
     return 0;
   }
   /** 身家 = 现银 + 地价 + 建筑花费 + 盐引行价 */
@@ -497,6 +498,8 @@ export class Fuweng {
     this.cash(this.s.turn, -cost);
     this.s.level[i]++;
     this.log(`${this.cur.name}在${BOARD[i].name}盖起${LEVEL_NAMES[this.s.level[i]]}（花 ${cost} 两）。`);
+    // 盖到酒楼、庄园，买卖做大了，商帮 +1（负责人 2026-12-05）
+    if (this.s.level[i] >= 2) this.repFx(this.s.turn, 'shang', 1);
     return true;
   }
 
@@ -778,8 +781,8 @@ export class Fuweng {
         return 'stop';
       }
       case 2:
-        // 原先柴家庄到沧州领钱、藏身；2026-12-05 柴家庄换成商帮，这一步空着（保留编号，旧存档的选择接着走）
-        return 'go';
+        // 商帮 +3：用光人情，强买别人的地（负责人 2026-12-05）；原先这一步是柴家庄
+        return this.offerTakeover(who);
       case 3:
         if (this.isFest('duanwu') && WATER_TILES.has(t.name)) {
           this.log(`端午在${t.name}看龙舟争标，押中了头标，得 100 两。`, who);
@@ -843,6 +846,23 @@ export class Fuweng {
       }
     }
     return 'go';
+  }
+
+  /** 强买别人的地要花多少：地价 1.5 倍 + 建筑花费 */
+  takeoverCost(i: number): number {
+    const t = BOARD[i];
+    return Math.round((t.price ?? 0) * TAKEOVER_RATE) + (t.group !== undefined ? this.s.level[i] * BUILD_COST[t.group] : 0);
+  }
+  private offerTakeover(who: number): 'go' | 'ask' {
+    const s = this.s, p = s.players[who], i = p.pos, t = BOARD[i], o = s.owner[i];
+    if (p.rep.shang < TAKEOVER_REP || o === null || o === who || !['town', 'camp', 'inn'].includes(t.kind)) return 'go';
+    const cost = this.takeoverCost(i);
+    if (p.cash < cost) return 'go';
+    return this.ask({
+      kind: 'takeover', who, other: o, ref: i, title: '商帮作保',
+      text: `商帮的行老都认得你，愿意作保替你出面，把${s.players[o].name}的${t.name}${s.level[i] ? `（连${LEVEL_NAMES[s.level[i]]}）` : ''}盘下来，对方不能不卖。要付 ${cost} 两（地价一倍半${s.level[i] ? ' + 建筑花费' : ''}），用光商帮的人情（商帮 -${TAKEOVER_REP}）。盘下来这回就不用交过路银。`,
+      options: [{ key: 'buy', label: `盘下来（${cost} 两，商帮 -${TAKEOVER_REP}）` }, { key: 'no', label: '算了' }],
+    });
   }
 
   /** 在接镖的地方：没押着纲、没被通缉，七成机会有人托你押运 */
@@ -960,6 +980,7 @@ export class Fuweng {
           this.cash(k, share);
           this.repFx(k, 'gov', -1);
           this.repFx(k, 'lulin', 1);
+          this.repFx(k, 'shang', -1); // 纲里也有商货
         }
         this.log(`${P[f.def].name}失陷官物，和误期一样罚银 ${MISSION_FINE} 两。`, f.def);
         this.charge(f.def, MISSION_FINE, null);
@@ -973,6 +994,7 @@ export class Fuweng {
         for (const k of f.defs) {
           this.charge(f.def, HELP_FEE, k);
           this.repFx(k, 'gov', 1);
+          this.repFx(k, 'shang', 1);
         }
       }
     } else {
@@ -1029,6 +1051,16 @@ export class Fuweng {
       case 'mission':
         if (key !== 'no') this.takeMission(mover, pr.ref!, key === 'guard');
         break;
+      case 'takeover':
+        if (key === 'buy') {
+          const i = pr.ref!, o = s.owner[i]!, cost = this.takeoverCost(i);
+          this.log(`${P[mover].name}请商帮作保，花 ${cost} 两把${P[o].name}的${BOARD[i].name}盘了下来。`, mover);
+          this.cash(mover, -cost);
+          this.cash(o, cost);
+          s.owner[i] = mover;
+          this.repFx(mover, 'shang', -TAKEOVER_REP);
+        }
+        break;
       case 'buySalt': {
         const each = this.saltBuy(mover);
         const n = Math.min(Number(key), YIN_MAX - P[mover].yin, Math.floor(P[mover].cash / each));
@@ -1045,8 +1077,8 @@ export class Fuweng {
           P[mover].yin = 0;
           this.cash(mover, n * each);
           this.log(`${P[mover].name}兑出 ${n} 张盐引，得 ${n * each} 两。`, mover);
-          // 大宗买卖做多了，商帮认你
-          if (n >= 3) this.repFx(mover, 'shang', 1);
+          // 卖盐引，商帮认你（负责人 2026-12-05：卖了就 +1）
+          this.repFx(mover, 'shang', 1);
         }
         break;
       case 'convoy':
@@ -1111,7 +1143,14 @@ export class Fuweng {
           if (p.cash >= this.priceFor(i, who)) s.phase = 'buy';
           else this.log(`${p.name}来到${t.name}，可惜银子不够 ${this.priceFor(i, who)} 两，买不下。`, who);
         } else if (o !== who) this.payRent(who, i);
-        else if (this.canBuild(i)) s.phase = 'buy';
+        else {
+          // 商帮 +2 以上：停在自己的酒店，过往客商住店（负责人 2026-12-05）
+          if (t.kind === 'inn' && p.rep.shang >= 2) {
+            this.log(`商帮的客商都住进${p.name}的${t.name}，进账 ${SHANG_INN_BONUS} 两。`, who);
+            this.cash(who, SHANG_INN_BONUS);
+          }
+          if (this.canBuild(i)) s.phase = 'buy';
+        }
         break;
       }
       case 'card':
@@ -1181,6 +1220,8 @@ export class Fuweng {
     const s = this.s, p = s.players[who];
     if (p.cash >= 0) return 0;
     const mine = () => BOARD.map((_, i) => i).filter((i) => s.owner[i] === who);
+    // 欠债变卖，生意人不信欠债的：商帮 -1（负责人 2026-12-05）
+    if (!p.out && mine().length) this.repFx(who, 'shang', -1);
     // 拆建筑：从最高的楼、最贵的组开始
     while (p.cash < 0) {
       const b = mine().filter((i) => s.level[i] > 0).sort((a, b) => s.level[b] - s.level[a] || BOARD[b].price! - BOARD[a].price!)[0];
@@ -1570,6 +1611,17 @@ export class Fuweng {
       }
       case 'sellSalt':
         return key === 'sell' ? (p.cash < 200 ? 500 : s.salt - 80) : 0;
+      case 'takeover': {
+        // 盘下来以后：别家停这里交给我、我自己停这里不再交；按剩下的轮数折算（每家每回合约 1/28 停在这一格）
+        if (key !== 'buy') return 0;
+        const i = pr.ref!, cost = this.takeoverCost(i);
+        if (p.cash - cost < 300) return -1000;
+        const left = Math.max(0, (s.rounds || JINGKANG_ROUND) - s.round);
+        const others = P.filter((q, k) => k !== who && !q.out).length;
+        const flow = (left * (others + 1) * this.rent(i)) / 28;
+        const group = this.completesGroup(who, i) ? 250 : 0;
+        return flow + group - (cost - (BOARD[i].price ?? 0)) + this.repValue(who, 'shang', -TAKEOVER_REP);
+      }
     }
     return 0;
   }
