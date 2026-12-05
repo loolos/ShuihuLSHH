@@ -950,7 +950,7 @@ export class Fuweng {
         this.charge(f.def, MISSION_FINE, null);
         this.repFx(f.def, 'gov', -1);
       } else {
-        this.event(f.def, `${m.name}保住了`, `${score}。${side(f.def, f.defs)}打退了劫纲的，劫匪每人赔 ${ROB_FINE} 两。`);
+        this.event(f.def, `${m.name}保住了`, `${score}。${side(f.def, f.defs)}打退了劫纲的，劫匪每人赔 ${ROB_FINE} 两${f.defs.length ? `；${P[f.def].name}谢帮手${f.defs.map((k) => P[k].name).join('、')}每人 ${HELP_FEE} 两` : ''}。`);
         for (const k of [f.atk, ...f.atks]) {
           this.charge(k, ROB_FINE, f.def);
           this.repFx(k, 'gov', -1);
@@ -977,7 +977,7 @@ export class Fuweng {
           if (f.def === s.turn) s.again = false;
         }
       } else {
-        this.event(f.def, '拿人不成', `${score}。${P[f.def].name}打翻了来拿人的${P[f.atk].name}，扬长而去。`);
+        this.event(f.def, '拿人不成', `${score}。${P[f.def].name}打翻了来拿人的${P[f.atk].name}，扬长而去；${P[f.atk].name}赔 ${BOUNTY_FAIL} 两汤药钱。`);
         this.charge(f.atk, BOUNTY_FAIL, f.def);
       }
     }
