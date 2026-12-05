@@ -633,7 +633,8 @@ export class Fuweng {
     this.event(who, '七星聚义', `晁盖、吴用七条好汉扮作贩枣客人，在${m.via}上拿蒙汗药酒等着${p.name}的${m.name}。比武：好汉们 ${x}+${NPC_ROB_POWER}，${p.name} ${y}+${d}。`);
     if (x + NPC_ROB_POWER > y + d) {
       p.convoy = null;
-      this.log(`${m.name}被劫走了！${p.name}失陷官物。`, who);
+      this.log(`${m.name}被劫走了！${p.name}失陷官物，和误期一样罚银 ${MISSION_FINE} 两。`, who);
+      this.charge(who, MISSION_FINE, null);
       this.repFx(who, 'gov', -1);
     } else this.log(`${p.name}识破了蒙汗药，${m.name}保住了。`, who);
   }
@@ -832,7 +833,7 @@ export class Fuweng {
     if (p.cash >= GUARD_COST) options.unshift({ key: 'guard', label: `雇镖师押运（${GUARD_COST} 两，比武 +${GUARD_POWER}）` });
     return this.ask({
       kind: 'mission', who, ref, title: `押运${m.name}`,
-      text: `${m.text}从${m.from}送到${m.to}${m.via ? `（要先取道${m.via}）` : ''}，限 ${m.turns} 回合，赏银 ${m.reward} 两${m.yin ? `、盐引 ${m.yin} 张` : ''}，官府 +1。路上别家可能劫纲；误了期限罚 ${MISSION_FINE} 两、官府 -1。`,
+      text: `${m.text}从${m.from}送到${m.to}${m.via ? `（要先取道${m.via}）` : ''}，限 ${m.turns} 回合，赏银 ${m.reward} 两${m.yin ? `、盐引 ${m.yin} 张` : ''}，官府 +1。路上别家可能劫纲；纲被劫走或误了期限，都罚 ${MISSION_FINE} 两、官府 -1。`,
       options,
     });
   }
@@ -922,7 +923,8 @@ export class Fuweng {
           this.repFx(k, 'gov', -1);
           this.repFx(k, 'lulin', 1);
         }
-        this.log(`${P[f.def].name}失陷官物。`, f.def);
+        this.log(`${P[f.def].name}失陷官物，和误期一样罚银 ${MISSION_FINE} 两。`, f.def);
+        this.charge(f.def, MISSION_FINE, null);
         this.repFx(f.def, 'gov', -1);
       } else {
         this.event(f.def, `${m.name}保住了`, `${score}。${side(f.def, f.defs)}打退了劫纲的，劫匪每人赔 ${ROB_FINE} 两。`);
