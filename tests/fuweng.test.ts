@@ -153,6 +153,7 @@ describe('水浒大富翁 · 江湖关系', () => {
     expect(g.s.prompt?.kind).not.toBe('takeover');
     declineAll(g);
     me.rep.shang = 5;
+    me.cash = 5000;
     g.s.level[at] = 1;
     const cost = g.takeoverCost(at), a = me.cash, b = g.s.players[1].cash;
     walk(g, 0, at - 4, 4);
@@ -202,6 +203,29 @@ describe('水浒大富翁 · 江湖关系', () => {
     declineAll(g);
     expect(g.s.players[1].cash - b).toBeGreaterThanOrEqual(100);
     expect(a - me.cash).toBeGreaterThanOrEqual(100);
+  });
+
+  it('物价两年涨一成；地主坐牢过路银减半；强买另付三次过路银（负责人 2026-12-05）', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
+    expect(g.inf(100)).toBe(100);
+    g.s.round = 25;
+    expect(g.inf(100)).toBe(110);
+    expect(g.infText('得 200 两')).toBe('得 220 两');
+    g.s.round = 49;
+    expect(g.inf(100)).toBe(120);
+    const i = tile('阳谷县');
+    g.s.owner[i] = 0;
+    g.s.level[i] = 2;
+    expect(g.takeoverCost(i)).toBe(150 + 2 * 50 + 3 * g.rent(i));
+    g.s.players[0].jail = 1;
+    const p = g.s.players[1], a = p.cash, rent = g.rent(i);
+    g.s.turn = 1;
+    p.pos = i - 2;
+    g.s.phase = 'rolled';
+    g.s.dice = [1, 1];
+    g.go(false);
+    declineAll(g);
+    expect(a - p.cash).toBe(Math.ceil(rent / 2));
   });
 
   it('商埠：头一回买下商埠商帮 +1，再买别的商埠不再加', () => {

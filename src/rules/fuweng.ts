@@ -295,6 +295,10 @@ const START_CASH = 1500;
 const ARRIVE_STEPS = 7;
 const PASS_GO = 150;
 const BAIL = 50;
+/** 物价：每 PRICE_YEARS 轮涨 PRICE_STEP */
+export const PRICE_YEARS = 24, PRICE_STEP = 0.1;
+/** 强买另付几次过路银 */
+export const TAKEOVER_RENTS = 3;
 /** 停在自己的州县上一次最多连盖几级 */
 export const BUILD_PER_STOP = 2;
 /** 绿林 -4 以下停在别人的山寨被抢多少 */
@@ -418,6 +422,18 @@ export class Fuweng {
     return BOARD.filter((t, i) => t.kind === kind && this.s.owner[i] === who).length;
   }
   /** 这一轮的节令（没有就是平常月份） */
+  /** 物价：每过两年（24 轮）涨一成（负责人 2026-12-05：后期地块太强，别的银两跟着涨）；过路银、地价、梁山泊、课税、盐引不跟着涨 */
+  get priceK(): number {
+    return 1 + PRICE_STEP * Math.floor(Math.max(0, this.s.round - 1) / PRICE_YEARS);
+  }
+  /** 按物价折算的银两（事件、卡、押运、悬赏、罚银……） */
+  inf(n: number): number {
+    return Math.round(n * this.priceK);
+  }
+  /** 把说明里的「N 两」按物价改写 */
+  infText(text: string): string {
+    return this.priceK === 1 ? text : text.replace(/(\d+) 两/g, (_, n) => `${this.inf(Number(n))} 两`);
+  }
   get festival() {
     return festivalOf(this.s.round);
   }
@@ -698,8 +714,8 @@ export class Fuweng {
     this.event(who, '七星聚义', `晁盖、吴用七条好汉扮作贩枣客人，在${m.via}上拿蒙汗药酒等着${p.name}的${m.name}。比武：好汉们掷 ${x}，七条好汉 +${NPC_ROB_POWER}，共 ${x + NPC_ROB_POWER}；${p.name}掷 ${y}${parts.map((t) => `，${t}`).join('')}，共 ${y + d}。`);
     if (x + NPC_ROB_POWER > y + d) {
       p.convoy = null;
-      this.log(`${m.name}被劫走了！${p.name}失陷官物，和误期一样罚银 ${MISSION_FINE} 两。`, who);
-      this.charge(who, MISSION_FINE, null);
+      this.log(`${m.name}被劫走了！${p.name}失陷官物，和误期一样罚银 ${this.inf(MISSION_FINE)} 两。`, who);
+      this.charge(who, this.inf(MISSION_FINE), null);
       this.repFx(who, 'gov', -1);
     } else this.log(`${p.name}识破了蒙汗药，${m.name}保住了。`, who);
   }
@@ -707,8 +723,8 @@ export class Fuweng {
   private deliver(who: number) {
     const p = this.s.players[who], m = MISSIONS[p.convoy!.m];
     p.convoy = null;
-    const reward = Math.round(m.reward * (p.rep.gov >= REP_TOP ? 1.5 : 1));
-    this.event(who, `${m.name}送到`, `${p.name}把${m.name}平安送到${m.to}，领赏银 ${reward} 两${reward > m.reward ? '（朝中有人，多给五成）' : ''}${m.yin ? `，另给盐引 ${m.yin} 张` : ''}。`);
+    const reward = Math.round(this.inf(m.reward) * (p.rep.gov >= REP_TOP ? 1.5 : 1));
+    this.event(who, `${m.name}送到`, `${p.name}把${m.name}平安送到${m.to}，领赏银 ${reward} 两${reward > this.inf(m.reward) ? '（朝中有人，多给五成）' : ''}${m.yin ? `，另给盐引 ${m.yin} 张` : ''}。`);
     this.cash(who, reward);
     if (m.yin) p.yin = Math.min(YIN_MAX, p.yin + m.yin);
     this.repFx(who, 'gov', 1);
@@ -816,8 +832,8 @@ export class Fuweng {
           return 'go';
         }
         // 地主领举报赏（官府出钱）
-        this.log(`${s.players[owner].name}举报有功，官府赏 ${REPORT_REWARD * stars} 两。`, owner);
-        this.cash(owner, REPORT_REWARD * stars);
+        this.log(`${s.players[owner].name}举报有功，官府赏 ${this.inf(REPORT_REWARD) * stars} 两。`, owner);
+        this.cash(owner, this.inf(REPORT_REWARD) * stars);
         this.log(`${p.name}被拿下，押入牢城营。`, who);
         this.sendToJail(who);
         s.again = false;
@@ -828,8 +844,8 @@ export class Fuweng {
         return this.offerTakeover(who);
       case 3:
         if (this.isFest('duanwu') && WATER_TILES.has(t.name)) {
-          this.log(`端午在${t.name}看龙舟争标，押中了头标，得 100 两。`, who);
-          this.cash(who, 100);
+          this.log(`端午在${t.name}看龙舟争标，押中了头标，得 ${this.inf(100)} 两。`, who);
+          this.cash(who, this.inf(100));
         }
         return 'go';
       case 4:
@@ -842,10 +858,11 @@ export class Fuweng {
           if (!this.eventOk(e, who) || this.rand() >= e.p) continue;
           const ref = EVENTS.indexOf(e);
           if (e.options) {
-            this.event(who, e.title, e.text);
-            return this.ask({ kind: 'event', who, title: e.title, text: e.text, options: e.options.map((o, j) => ({ key: String(j), label: o.label })), ref });
+            const text = this.infText(e.text);
+            this.event(who, e.title, text);
+            return this.ask({ kind: 'event', who, title: e.title, text, options: e.options.map((o, j) => ({ key: String(j), label: this.infText(o.label) })), ref });
           }
-          this.event(who, e.title, e.text);
+          this.event(who, e.title, this.infText(e.text));
           return this.applyAll(who, e.fx ?? []) ? 'stop' : 'go';
         }
         return 'go';
@@ -870,7 +887,7 @@ export class Fuweng {
         return this.ask({
           kind: 'convoy', who: robber, other: carrier,
           title: `撞上${m.name}`,
-          text: `${s.players[carrier].name}押着${m.name}（赏银 ${m.reward} 两${c.guard ? '，雇了镖师' : ''}）从这里过。劫下来能分走 ${Math.round(m.reward * LOOT_SHARE)} 两，但官府 -1；别家会选边站，帮着劫或帮着护送（每个帮手 +2）。比武各掷一颗骰子再加：${this.powerText(fc)}。眼下胜算约 ${pc}%。`,
+          text: `${s.players[carrier].name}押着${m.name}（赏银 ${this.inf(m.reward)} 两${c.guard ? '，雇了镖师' : ''}）从这里过。劫下来能分走 ${Math.round(this.inf(m.reward) * LOOT_SHARE)} 两，但官府 -1；别家会选边站，帮着劫或帮着护送（每个帮手 +2）。比武各掷一颗骰子再加：${this.powerText(fc)}。眼下胜算约 ${pc}%。`,
           options: [{ key: 'rob', label: '劫纲（官府 -1，绿林 +1）' }, { key: 'no', label: '不理，走自己的路' }],
         });
       }
@@ -883,8 +900,8 @@ export class Fuweng {
         return this.ask({
           kind: 'bounty', who: hunter, other: target,
           title: '悬赏拿人',
-          text: `${s.players[target].name}是通缉${'★'.repeat(stars)}的要犯，官府悬赏 ${BOUNTY_PER_STAR * stars} 两。拿住送官：官府 +1、绿林 -1；拿不住要赔 ${BOUNTY_FAIL} 两汤药钱。比武各掷一颗骰子再加：${this.powerText(fb)}。胜算约 ${pc}%。`,
-          options: [{ key: 'hunt', label: `拿人领赏（${BOUNTY_PER_STAR * stars} 两）` }, { key: 'no', label: '放他一马' }],
+          text: `${s.players[target].name}是通缉${'★'.repeat(stars)}的要犯，官府悬赏 ${this.inf(BOUNTY_PER_STAR) * stars} 两。拿住送官：官府 +1、绿林 -1；拿不住要赔 ${this.inf(BOUNTY_FAIL)} 两汤药钱。比武各掷一颗骰子再加：${this.powerText(fb)}。胜算约 ${pc}%。`,
+          options: [{ key: 'hunt', label: `拿人领赏（${this.inf(BOUNTY_PER_STAR) * stars} 两）` }, { key: 'no', label: '放他一马' }],
         });
       }
     }
@@ -894,7 +911,8 @@ export class Fuweng {
   /** 强买别人的地要花多少：地价 1.5 倍 + 建筑花费 */
   takeoverCost(i: number): number {
     const t = BOARD[i];
-    return Math.round((t.price ?? 0) * TAKEOVER_RATE) + (t.group !== undefined ? this.s.level[i] * BUILD_COST[t.group] : 0);
+    // 负责人 2026-12-05：再加三次过路银，后期盘下高楼不再便宜
+    return Math.round((t.price ?? 0) * TAKEOVER_RATE) + (t.group !== undefined ? this.s.level[i] * BUILD_COST[t.group] : 0) + TAKEOVER_RENTS * this.rent(i);
   }
   private offerTakeover(who: number): 'go' | 'ask' {
     const s = this.s, p = s.players[who], i = p.pos, t = BOARD[i], o = s.owner[i];
@@ -903,7 +921,7 @@ export class Fuweng {
     if (p.cash < cost) return 'go';
     return this.ask({
       kind: 'takeover', who, other: o, ref: i, title: '商帮作保',
-      text: `商帮的行老都认得你，愿意作保替你出面，把${s.players[o].name}的${t.name}${s.level[i] ? `（连${LEVEL_NAMES[s.level[i]]}）` : ''}盘下来，对方不能不卖。要付 ${cost} 两（地价一倍半${s.level[i] ? ' + 建筑花费' : ''}），用掉商帮的人情（商帮 -${TAKEOVER_REP}）。盘下来这回就不用交过路银。`,
+      text: `商帮的行老都认得你，愿意作保替你出面，把${s.players[o].name}的${t.name}${s.level[i] ? `（连${LEVEL_NAMES[s.level[i]]}）` : ''}盘下来，对方不能不卖。要付 ${cost} 两（地价一倍半${s.level[i] ? ' + 建筑花费' : ''} + ${TAKEOVER_RENTS} 次过路银），用掉商帮的人情（商帮 -${TAKEOVER_REP}）。盘下来这回就不用交过路银。`,
       options: [{ key: 'buy', label: `盘下来（${cost} 两，商帮 -${TAKEOVER_REP}）` }, { key: 'no', label: '算了' }],
     });
   }
@@ -915,10 +933,10 @@ export class Fuweng {
     if (ref < 0 || p.convoy || this.wanted(who) || this.rand() >= 0.5) return 'go';
     const m = MISSIONS[ref];
     const options = [{ key: 'self', label: '自己押运' }, { key: 'no', label: '不接' }];
-    if (p.cash >= GUARD_COST) options.unshift({ key: 'guard', label: `雇镖师押运（${GUARD_COST} 两，比武 +${GUARD_POWER}）` });
+    if (p.cash >= this.inf(GUARD_COST)) options.unshift({ key: 'guard', label: `雇镖师押运（${this.inf(GUARD_COST)} 两，比武 +${GUARD_POWER}）` });
     return this.ask({
       kind: 'mission', who, ref, title: `押运${m.name}`,
-      text: `${m.text}从${m.from}送到${m.to}${m.via ? `（要先取道${m.via}）` : ''}，限 ${m.turns} 回合，赏银 ${m.reward} 两${m.yin ? `、盐引 ${m.yin} 张` : ''}，官府 +1。路上别家可能劫纲；纲被劫走或误了期限，都罚 ${MISSION_FINE} 两、官府 -1。`,
+      text: `${m.text}从${m.from}送到${m.to}${m.via ? `（要先取道${m.via}）` : ''}，限 ${m.turns} 回合，赏银 ${this.inf(m.reward)} 两${m.yin ? `、盐引 ${m.yin} 张` : ''}，官府 +1。路上别家可能劫纲；纲被劫走或误了期限，都罚 ${this.inf(MISSION_FINE)} 两、官府 -1。`,
       options,
     });
   }
@@ -992,7 +1010,7 @@ export class Fuweng {
       s.queue!.push({
         kind: 'join', who: j, resume: ARRIVE_STEPS, at: -1,
         title: `${s.players[f.atk].name}劫${s.players[f.def].name}的${m.name}`,
-        text: `江湖上传开了：${s.players[f.atk].name}要劫${s.players[f.def].name}押的${m.name}（赏银 ${m.reward} 两）。帮劫纲的一起分赃、官府 -1、绿林 +1；帮护送的赢了得 ${HELP_FEE} 两谢银、官府 +1。每个帮手比武 +2。`,
+        text: `江湖上传开了：${s.players[f.atk].name}要劫${s.players[f.def].name}押的${m.name}（赏银 ${this.inf(m.reward)} 两）。帮劫纲的一起分赃、官府 -1、绿林 +1；帮护送的赢了得 ${this.inf(HELP_FEE)} 两谢银、官府 +1。每个帮手比武 +2。`,
         options: [{ key: 'atk', label: '帮着劫纲' }, { key: 'def', label: '帮着护送' }, { key: 'no', label: '袖手旁观' }],
       });
     });
@@ -1018,7 +1036,7 @@ export class Fuweng {
     if (f.kind === 'convoy') {
       const c = P[f.def].convoy!, m = MISSIONS[c.m];
       if (atkWin) {
-        const robbers = [f.atk, ...f.atks], loot = Math.round(m.reward * LOOT_SHARE), share = Math.floor(loot / robbers.length);
+        const robbers = [f.atk, ...f.atks], loot = Math.round(this.inf(m.reward) * LOOT_SHARE), share = Math.floor(loot / robbers.length);
         this.event(f.atk, `${m.name}被劫`, `${score}。${side(f.atk, f.atks)}劫走了${P[f.def].name}的${m.name}，${robbers.length > 1 ? `每人分得 ${share} 两` : `得 ${share} 两`}。`);
         P[f.def].convoy = null;
         for (const k of robbers) {
@@ -1027,17 +1045,17 @@ export class Fuweng {
           this.repFx(k, 'lulin', 1);
           this.repFx(k, 'shang', -1); // 纲里也有商货
         }
-        this.log(`${P[f.def].name}失陷官物，和误期一样罚银 ${MISSION_FINE} 两。`, f.def);
-        this.charge(f.def, MISSION_FINE, null);
+        this.log(`${P[f.def].name}失陷官物，和误期一样罚银 ${this.inf(MISSION_FINE)} 两。`, f.def);
+        this.charge(f.def, this.inf(MISSION_FINE), null);
         this.repFx(f.def, 'gov', -1);
       } else {
-        this.event(f.def, `${m.name}保住了`, `${score}。${side(f.def, f.defs)}打退了劫纲的，劫匪每人赔 ${ROB_FINE} 两${f.defs.length ? `；${P[f.def].name}谢帮手${f.defs.map((k) => P[k].name).join('、')}每人 ${HELP_FEE} 两` : ''}。`);
+        this.event(f.def, `${m.name}保住了`, `${score}。${side(f.def, f.defs)}打退了劫纲的，劫匪每人赔 ${this.inf(ROB_FINE)} 两${f.defs.length ? `；${P[f.def].name}谢帮手${f.defs.map((k) => P[k].name).join('、')}每人 ${this.inf(HELP_FEE)} 两` : ''}。`);
         for (const k of [f.atk, ...f.atks]) {
-          this.charge(k, ROB_FINE, f.def);
+          this.charge(k, this.inf(ROB_FINE), f.def);
           this.repFx(k, 'gov', -1);
         }
         for (const k of f.defs) {
-          this.charge(f.def, HELP_FEE, k);
+          this.charge(f.def, this.inf(HELP_FEE), k);
           this.repFx(k, 'gov', 1);
           this.repFx(k, 'shang', 1);
         }
@@ -1045,7 +1063,7 @@ export class Fuweng {
     } else {
       const stars = this.wanted(f.def);
       if (atkWin) {
-        const n = BOUNTY_PER_STAR * stars;
+        const n = this.inf(BOUNTY_PER_STAR) * stars;
         this.event(f.atk, '拿人领赏', `${score}。${P[f.atk].name}拿住了${P[f.def].name}，押送官府，领赏 ${n} 两。`);
         this.cash(f.atk, n);
         this.repFx(f.atk, 'gov', 1);
@@ -1059,8 +1077,8 @@ export class Fuweng {
           if (f.def === s.turn) s.again = false;
         }
       } else {
-        this.event(f.def, '拿人不成', `${score}。${P[f.def].name}打翻了来拿人的${P[f.atk].name}，扬长而去；${P[f.atk].name}赔 ${BOUNTY_FAIL} 两汤药钱。`);
-        this.charge(f.atk, BOUNTY_FAIL, f.def);
+        this.event(f.def, '拿人不成', `${score}。${P[f.def].name}打翻了来拿人的${P[f.atk].name}，扬长而去；${P[f.atk].name}赔 ${this.inf(BOUNTY_FAIL)} 两汤药钱。`);
+        this.charge(f.atk, this.inf(BOUNTY_FAIL), f.def);
       }
     }
   }
@@ -1163,10 +1181,10 @@ export class Fuweng {
 
   private takeMission(who: number, ref: number, guard: boolean) {
     const p = this.s.players[who], m = MISSIONS[ref];
-    if (guard && p.cash >= GUARD_COST) this.cash(who, -GUARD_COST);
+    if (guard && p.cash >= this.inf(GUARD_COST)) this.cash(who, -this.inf(GUARD_COST));
     else guard = false;
     p.convoy = { m: ref, left: m.turns + 1, via: false, guard };
-    this.log(`${p.name}接下${m.name}${guard ? `，花 ${GUARD_COST} 两雇了镖师` : ''}，限 ${m.turns} 回合送到${m.to}。`, who);
+    this.log(`${p.name}接下${m.name}${guard ? `，花 ${this.inf(GUARD_COST)} 两雇了镖师` : ''}，限 ${m.turns} 回合送到${m.to}。`, who);
   }
 
   /** 押运还剩几回合（显示用） */
@@ -1185,8 +1203,8 @@ export class Fuweng {
       case 'inn': {
         const o = s.owner[i];
         if (t.kind === 'camp' && o !== who && p.rep.lulin <= -REP_TOP) {
-          this.log(`${p.name}是绿林的仇家，${t.name}的喽啰一拥而上，抢走 ${LULIN_FOE_ROB} 两。`, who);
-          this.charge(who, LULIN_FOE_ROB, o);
+          this.log(`${p.name}是绿林的仇家，${t.name}的喽啰一拥而上，抢走 ${this.inf(LULIN_FOE_ROB)} 两。`, who);
+          this.charge(who, this.inf(LULIN_FOE_ROB), o);
           if (p.out) break;
         }
         if (o === null) {
@@ -1196,8 +1214,8 @@ export class Fuweng {
         else {
           // 商帮 +2 以上：停在自己的酒店，过往客商住店（负责人 2026-12-05）
           if (t.kind === 'inn' && p.rep.shang >= 2) {
-            this.log(`商帮的客商都住进${p.name}的${t.name}，进账 ${SHANG_INN_BONUS} 两。`, who);
-            this.cash(who, SHANG_INN_BONUS);
+            this.log(`商帮的客商都住进${p.name}的${t.name}，进账 ${this.inf(SHANG_INN_BONUS)} 两。`, who);
+            this.cash(who, this.inf(SHANG_INN_BONUS));
           }
           if (this.canBuild(i)) s.phase = 'buy';
         }
@@ -1246,6 +1264,11 @@ export class Fuweng {
     if (t.kind === 'camp' && p.rep.lulin >= 2) {
       n = Math.ceil(n / 2);
       this.log(`山上认得${p.name}是绿林兄弟，过路银减半。`, who);
+    }
+    if (owner.jail) {
+      // 负责人 2026-12-05：地主坐牢，没人张罗，过路银减半
+      n = Math.ceil(n / 2);
+      this.log(`${owner.name}还在牢城营里，${t.name}没人张罗，过路银减半。`, who);
     }
     if (p.hero === 'shiqian' && this.rand() < 1 / 4) {
       this.log(`${p.name}飞檐走壁，没交${owner.name} ${n} 两过路银就溜了。`, who);
@@ -1305,7 +1328,7 @@ export class Fuweng {
     const s = this.s, p = s.players[who];
     if (!s.decks[deck].length) s.decks[deck] = this.shuffle(CARDS[deck].length);
     const c = CARDS[deck][s.decks[deck].shift()!];
-    this.beats.push({ t: 'card', who, deck, card: c });
+    this.beats.push({ t: 'card', who, deck, card: { ...c, text: this.infText(c.text) } });
     for (const f of c.also ?? []) this.applyFx(who, f);
     this.applyFx(who, c.fx);
   }
@@ -1315,10 +1338,10 @@ export class Fuweng {
     const others = s.players.map((_, k) => k).filter((k) => k !== who && !s.players[k].out);
     switch (fx.t) {
       case 'gain':
-        this.cash(who, fx.n);
+        this.cash(who, this.inf(fx.n));
         break;
       case 'pay':
-        this.charge(who, fx.n, null);
+        this.charge(who, this.inf(fx.n), null);
         break;
       case 'to':
         this.moveTo(who, fx.tile);
@@ -1334,7 +1357,7 @@ export class Fuweng {
         break;
       case 'payOwner': {
         const o = s.owner[p.pos];
-        this.charge(who, fx.n, o === null || o === who ? null : o);
+        this.charge(who, this.inf(fx.n), o === null || o === who ? null : o);
         break;
       }
       case 'rep': {
@@ -1357,8 +1380,8 @@ export class Fuweng {
           s.owner[i] = who;
           this.log(`${BOARD[i].name}归了${p.name}。`, who);
         } else {
-          this.log(`${BOARD[i].name}已经有主，${p.name}改得 ${fx.n} 两。`, who);
-          this.cash(who, fx.n);
+          this.log(`${BOARD[i].name}已经有主，${p.name}改得 ${this.inf(fx.n)} 两。`, who);
+          this.cash(who, this.inf(fx.n));
         }
         break;
       }
@@ -1372,21 +1395,21 @@ export class Fuweng {
       case 'payEach':
         for (const k of others) {
           if (p.out) break;
-          this.log(`${p.name}付给${s.players[k].name} ${fx.n} 两。`, who);
-          this.charge(who, fx.n, k);
+          this.log(`${p.name}付给${s.players[k].name} ${this.inf(fx.n)} 两。`, who);
+          this.charge(who, this.inf(fx.n), k);
         }
         break;
       case 'collectEach':
         for (const k of others) {
-          this.log(`${s.players[k].name}付给${p.name} ${fx.n} 两。`, k);
-          this.charge(k, fx.n, who);
+          this.log(`${s.players[k].name}付给${p.name} ${this.inf(fx.n)} 两。`, k);
+          this.charge(k, this.inf(fx.n), who);
         }
         break;
       case 'repair': {
         const lv = BOARD.reduce((a, _, i) => a + (s.owner[i] === who ? s.level[i] : 0), 0);
         if (lv) {
-          this.log(`${p.name}有 ${lv} 级建筑，赔 ${lv * fx.n} 两。`, who);
-          this.charge(who, lv * fx.n, null);
+          this.log(`${p.name}有 ${lv} 级建筑，赔 ${lv * this.inf(fx.n)} 两。`, who);
+          this.charge(who, lv * this.inf(fx.n), null);
         }
         else this.log(`${p.name}没有建筑，不用赔。`, who);
         break;
@@ -1398,7 +1421,7 @@ export class Fuweng {
       case 'steal': {
         const rich = others.sort((a, b) => s.players[b].cash - s.players[a].cash)[0];
         if (rich === undefined) break;
-        const n = Math.min(fx.n, s.players[rich].cash);
+        const n = Math.min(this.inf(fx.n), s.players[rich].cash);
         this.cash(rich, -n);
         this.cash(who, n);
         this.log(`从${s.players[rich].name}那里偷来 ${n} 两。`, who);
@@ -1479,9 +1502,9 @@ export class Fuweng {
     if (c && !this.cur.out && --c.left <= 0) {
       const m = MISSIONS[c.m];
       this.cur.convoy = null;
-      this.event(s.turn, '误了期限', `${this.cur.name}没能按期把${m.name}送到${m.to}，罚银 ${MISSION_FINE} 两，官府 -1。`);
+      this.event(s.turn, '误了期限', `${this.cur.name}没能按期把${m.name}送到${m.to}，罚银 ${this.inf(MISSION_FINE)} 两，官府 -1。`);
       this.repFx(s.turn, 'gov', -1);
-      this.charge(s.turn, MISSION_FINE, null);
+      this.charge(s.turn, this.inf(MISSION_FINE), null);
       if (s.winner !== null) {
         s.phase = 'over';
         return true;
@@ -1492,6 +1515,7 @@ export class Fuweng {
       if (s.turn === 0) {
         s.round++;
         if (s.round > (s.rounds || JINGKANG_ROUND)) return this.endByWorth();
+        if (s.round > 1 && (s.round - 1) % PRICE_YEARS === 0) this.log(`又过了两年，物价涨了一成：事件、锦囊、押运、悬赏、罚银的银两现在是当初的 ${Math.round(this.priceK * 100)}%。`);
         this.newMonth();
       }
       const p = this.cur;
@@ -1618,8 +1642,8 @@ export class Fuweng {
       case 'event': {
         let v = 0, gov = p.rep.gov;
         for (const fx of EVENTS[pr.ref!].options![Number(key)].fx) {
-          if (fx.t === 'gain') v += fx.n;
-          else if (fx.t === 'pay' || fx.t === 'payOwner') v -= fx.n * (p.cash < fx.n + 100 ? 3 : 1);
+          if (fx.t === 'gain') v += this.inf(fx.n);
+          else if (fx.t === 'pay' || fx.t === 'payOwner') v -= this.inf(fx.n) * (p.cash < this.inf(fx.n) + 100 ? 3 : 1);
           else if (fx.t === 'pot') v += s.pot;
           else if (fx.t === 'jail') v -= 200;
           else if (fx.t === 'skip') v -= 100;
@@ -1637,29 +1661,29 @@ export class Fuweng {
         if (key === 'no') return 0;
         const m = MISSIONS[pr.ref!];
         const odds = 1 - (m.via ? 0.25 : 0.1);
-        const v = odds * (m.reward + (m.yin ?? 0) * s.salt + 35) - (1 - odds) * (MISSION_FINE + 60) - 80;
-        return key === 'guard' ? v + 60 - GUARD_COST * (p.cash < 400 ? 2 : 1) : v;
+        const v = odds * (this.inf(m.reward) + (m.yin ?? 0) * s.salt + 35) - (1 - odds) * (this.inf(MISSION_FINE) + 60) - 80;
+        return key === 'guard' ? v + 60 - this.inf(GUARD_COST) * (p.cash < 400 ? 2 : 1) : v;
       }
       case 'convoy': {
         if (key === 'no') return 0;
         const m = MISSIONS[P[pr.other!].convoy!.m];
         const w = this.fightOdds({ kind: 'convoy', def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0 });
-        return w * m.reward * LOOT_SHARE - (1 - w) * ROB_FINE + this.repValue(who, 'gov', -1) + (w > 0.4 ? this.repValue(who, 'lulin', 1) : 0);
+        return w * this.inf(m.reward) * LOOT_SHARE - (1 - w) * this.inf(ROB_FINE) + this.repValue(who, 'gov', -1) + (w > 0.4 ? this.repValue(who, 'lulin', 1) : 0);
       }
       case 'join': {
         if (key === 'no') return 0;
         const f = s.fight!, m = MISSIONS[P[f.def].convoy!.m];
         if (key === 'atk') {
           const w = this.fightOdds({ ...f, atks: [...f.atks, who] });
-          return (w * m.reward * LOOT_SHARE) / (f.atks.length + 2) - (1 - w) * ROB_FINE + this.repValue(who, 'gov', -1) + this.repValue(who, 'lulin', 1);
+          return (w * this.inf(m.reward) * LOOT_SHARE) / (f.atks.length + 2) - (1 - w) * this.inf(ROB_FINE) + this.repValue(who, 'gov', -1) + this.repValue(who, 'lulin', 1);
         }
         const w = 1 - this.fightOdds({ ...f, defs: [...f.defs, who] });
-        return w * (HELP_FEE + this.repValue(who, 'gov', 1));
+        return w * (this.inf(HELP_FEE) + this.repValue(who, 'gov', 1));
       }
       case 'bounty': {
         if (key === 'no') return 0;
         const w = this.fightOdds({ kind: 'bounty', def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0 });
-        return w * (BOUNTY_PER_STAR * this.wanted(pr.other!) + this.repValue(who, 'gov', 1) + this.repValue(who, 'lulin', -1)) - (1 - w) * BOUNTY_FAIL;
+        return w * (this.inf(BOUNTY_PER_STAR) * this.wanted(pr.other!) + this.repValue(who, 'gov', 1) + this.repValue(who, 'lulin', -1)) - (1 - w) * this.inf(BOUNTY_FAIL);
       }
       case 'buySalt': {
         // 便宜就多买；留够银子
