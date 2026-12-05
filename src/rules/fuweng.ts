@@ -34,6 +34,26 @@ export const LEVEL_NAMES = ['', '茶坊', '酒肆', '酒楼', '客栈', '庄园'
 export const MAX_LEVEL = LEVEL_NAMES.length - 1;
 /** 州县过路银倍数：空地（凑齐一组 ×2）、1–5 级（盖了楼凑齐一组不再翻倍，和原版大富翁一样） */
 export const LEVEL_MULT = [1, 4, 10, 20, 30, 40];
+/** 山寨、酒店能扩建一次（负责人 2026-12-05）：山寨扩成水寨、酒店加盖客房，过路银翻倍 */
+export const EXPAND_NAMES: Partial<Record<TileKind, string>> = { camp: '水寨', inn: '客房' };
+export const EXPAND_COST = 150;
+/** 别人停在有主的十字坡、浔阳楼，碰上酒店绝活的机会 */
+export const INN_TRICK_P = 0.25;
+/** 这块地的第 lv 级叫什么（州县：茶坊……庄园；山寨、酒店：水寨、客房） */
+export function levelName(i: number, lv: number): string {
+  const t = BOARD[i];
+  return t.kind === 'town' ? LEVEL_NAMES[lv] : lv ? EXPAND_NAMES[t.kind] ?? '' : '';
+}
+/** 这块地最多几级 */
+export function maxLevelOf(i: number): number {
+  const k = BOARD[i].kind;
+  return k === 'town' ? MAX_LEVEL : k === 'camp' || k === 'inn' ? 1 : 0;
+}
+/** 这块地盖一级的原价 */
+export function levelCost(i: number): number {
+  const t = BOARD[i];
+  return t.group !== undefined ? BUILD_COST[t.group] : EXPAND_COST;
+}
 
 const town = (name: string, price: number, group: number, note: string): Tile => ({ kind: 'town', name, price, group, note });
 const camp = (name: string, note: string): Tile => ({ kind: 'camp', name, price: 200, note });
@@ -472,12 +492,14 @@ export class Fuweng {
       const lv = this.s.level[i];
       return base * LEVEL_MULT[lv] * (!lv && this.ownsGroup(o, t.group!) ? 2 : 1);
     }
+    // 山寨、酒店：扩建过翻倍，跟着物价涨（负责人 2026-12-05）
+    const ex = (this.s.level[i] ? 2 : 1) * this.priceK;
     if (t.kind === 'camp') {
-      const r = 40 * 2 ** (this.countKind(o, 'camp') - 1) * (this.isFest('chongyang') ? 2 : 1);
+      const r = Math.round(40 * 2 ** (this.countKind(o, 'camp') - 1) * (this.isFest('chongyang') ? 2 : 1) * ex);
       return this.s.players[o].hero === 'luzhishen' ? r * 2 : r;
     }
     // 商帮 -2 以下：客商绕着走，酒店过路银减半（负责人 2026-12-05）
-    if (t.kind === 'inn') return Math.round(roll * (this.countKind(o, 'inn') >= 2 ? 12 : 5) * (this.isFest('yuanxiao') ? 2 : 1) * (this.s.players[o].rep.shang <= -REP_TOP ? 0 : this.s.players[o].rep.shang <= -2 ? 0.5 : 1));
+    if (t.kind === 'inn') return Math.round(roll * (this.countKind(o, 'inn') >= 2 ? 12 : 5) * (this.isFest('yuanxiao') ? 2 : 1) * ex * (this.s.players[o].rep.shang <= -REP_TOP ? 0 : this.s.players[o].rep.shang <= -2 ? 0.5 : 1));
     return 0;
   }
   /** 身家 = 现银 + 地价 + 建筑花费 + 盐引行价 */
@@ -486,19 +508,19 @@ export class Fuweng {
     BOARD.forEach((t, i) => {
       if (this.s.owner[i] !== who) return;
       w += t.price ?? 0;
-      if (t.group !== undefined) w += this.s.level[i] * BUILD_COST[t.group];
+      w += this.s.level[i] * levelCost(i);
     });
     return w;
   }
-  /** 停在自己的州县上能不能加盖一级（像大富翁：走到自己的地上才能盖） */
+  /** 停在自己的州县（山寨、酒店）上能不能加盖一级（像大富翁：走到自己的地上才能盖） */
   canBuild(i: number): boolean {
-    const t = BOARD[i], s = this.s;
-    if (t.kind !== 'town' || s.owner[i] !== s.turn || s.level[i] >= MAX_LEVEL) return false;
+    const s = this.s;
+    if (s.owner[i] !== s.turn || s.level[i] >= maxLevelOf(i)) return false;
     return this.cur.cash >= this.buildCost(i);
   }
   /** 这一家在 i 加盖一级要花多少（柴进八折） */
   buildCost(i: number, who = this.s.turn): number {
-    return Math.round(BUILD_COST[BOARD[i].group!] * (this.s.players[who].hero === 'chaijin' ? 0.8 : 1) * (this.s.players[who].rep.shang >= REP_TOP ? 0.9 : 1));
+    return Math.round(levelCost(i) * (this.s.players[who].hero === 'chaijin' ? 0.8 : 1) * (this.s.players[who].rep.shang >= REP_TOP ? 0.9 : 1));
   }
   /** 商帮关系折扣：+4 以上九折，+2 以上九五折，-2 以下贵一成 */
   shangRate(who: number): number {
@@ -535,9 +557,9 @@ export class Fuweng {
     const cost = this.buildCost(i);
     this.cash(this.s.turn, -cost);
     this.s.level[i]++;
-    this.log(`${this.cur.name}在${BOARD[i].name}盖起${LEVEL_NAMES[this.s.level[i]]}（花 ${cost} 两）。`);
+    this.log(`${this.cur.name}在${BOARD[i].name}${BOARD[i].kind === 'town' ? '盖起' : '扩建'}${levelName(i, this.s.level[i])}（花 ${cost} 两）。`);
     // 盖到酒楼、庄园，买卖做大了，商帮 +1（负责人 2026-12-05）
-    if (this.s.level[i] === 3 || this.s.level[i] === 5) this.repFx(this.s.turn, 'shang', 1);
+    if (BOARD[i].kind === 'town' && (this.s.level[i] === 3 || this.s.level[i] === 5)) this.repFx(this.s.turn, 'shang', 1);
     return true;
   }
 
@@ -924,7 +946,7 @@ export class Fuweng {
   takeoverCost(i: number): number {
     const t = BOARD[i];
     // 负责人 2026-12-05：再加三次过路银，后期盘下高楼不再便宜
-    return Math.round((t.price ?? 0) * TAKEOVER_RATE) + (t.group !== undefined ? this.s.level[i] * BUILD_COST[t.group] : 0) + TAKEOVER_RENTS * this.rent(i);
+    return Math.round((t.price ?? 0) * TAKEOVER_RATE) + this.s.level[i] * levelCost(i) + TAKEOVER_RENTS * this.rent(i);
   }
   /** 劫寨：停在别家盖到酒楼（3 级）以上的州县，可以不交过路银去劫（负责人 2026-12-05） */
   private offerRaid(who: number): 'go' | 'ask' {
@@ -946,7 +968,7 @@ export class Fuweng {
     if (p.cash < cost) return 'go';
     return this.ask({
       kind: 'takeover', who, other: o, ref: i, title: '商帮作保',
-      text: `商帮的行老都认得你，愿意作保替你出面，把${s.players[o].name}的${t.name}${s.level[i] ? `（连${LEVEL_NAMES[s.level[i]]}）` : ''}盘下来，对方不能不卖。要付 ${cost} 两（地价一倍半${s.level[i] ? ' + 建筑花费' : ''} + ${TAKEOVER_RENTS} 次过路银），用掉商帮的人情（商帮 -${TAKEOVER_REP}）。盘下来这回就不用交过路银。`,
+      text: `商帮的行老都认得你，愿意作保替你出面，把${s.players[o].name}的${t.name}${s.level[i] ? `（连${levelName(i, s.level[i])}）` : ''}盘下来，对方不能不卖。要付 ${cost} 两（地价一倍半${s.level[i] ? ' + 建筑花费' : ''} + ${TAKEOVER_RENTS} 次过路银），用掉商帮的人情（商帮 -${TAKEOVER_REP}）。盘下来这回就不用交过路银。`,
       options: [{ key: 'buy', label: `盘下来（${cost} 两，商帮 -${TAKEOVER_REP}）` }, { key: 'no', label: '算了' }],
     });
   }
@@ -1007,12 +1029,15 @@ export class Fuweng {
     if (f.kind === 'raid') {
       const lu = this.raidLulin ?? P[f.atk].rep.lulin;
       add(aParts, '山寨兄弟助阵', lu >= REP_MAX ? 2 : lu >= 2 ? 1 : 0);
+      add(aParts, `自家山寨 ${this.countKind(f.atk, 'camp')} 座出人`, this.countKind(f.atk, 'camp'));
       if (P[f.def].rep.gov >= 2) add(dParts, '官府派兵', 1);
       if (this.s.level[f.tile!] >= MAX_LEVEL) add(dParts, '庄客护院', 1);
     } else if (f.kind === 'convoy') {
       if (P[f.def].convoy?.guard) add(dParts, '镖师', GUARD_POWER);
       if (P[f.def].rep.gov >= 2) add(dParts, '官府派兵接应', 1);
-      if (P[f.atk].rep.lulin >= 2) add(aParts, '山寨出人', 1);
+      if (P[f.atk].rep.lulin >= 2) add(aParts, '绿林兄弟助阵', 1);
+      // 负责人 2026-12-05：自己每有一座山寨，劫纲、劫寨时 +1
+      add(aParts, `自家山寨 ${this.countKind(f.atk, 'camp')} 座出人`, this.countKind(f.atk, 'camp'));
     } else {
       if (P[f.def].rep.lulin >= 2) add(dParts, '绿林兄弟相助', 1);
       if (P[f.atk].rep.gov >= 2) add(aParts, '官府派人', 1);
@@ -1293,6 +1318,9 @@ export class Fuweng {
         }
         else {
           // 商帮 +2 以上：停在自己的酒店，过往客商住店（负责人 2026-12-05）
+          // 停在自家山寨、酒店：照应兄弟、招呼客商，对应势力 +1（负责人 2026-12-05）
+          if (t.kind === 'camp') this.repFx(who, 'lulin', 1);
+          if (t.kind === 'inn') this.repFx(who, 'shang', 1);
           if (t.kind === 'inn' && p.rep.shang >= 2) {
             this.log(`商帮的客商都住进${p.name}的${t.name}，进账 ${this.inf(SHANG_INN_BONUS)} 两。`, who);
             this.cash(who, this.inf(SHANG_INN_BONUS));
@@ -1356,6 +1384,16 @@ export class Fuweng {
     }
     this.log(`${p.name}在${owner.name}的${t.name}交过路银 ${n} 两。`, who);
     this.charge(who, n, o);
+    if (p.out) return;
+    // 酒店各有绝活（负责人 2026-12-05）：十字坡下蒙汗药，浔阳楼酒后题诗
+    if (t.name === '十字坡酒店' && p.hero !== 'wusong' && this.rand() < INN_TRICK_P) {
+      this.log(`${owner.name}的十字坡酒店里，孙二娘在酒里下了蒙汗药，${p.name}歇一回合。`, who);
+      p.skip = true;
+    }
+    if (t.name === '浔阳楼' && this.rand() < INN_TRICK_P) {
+      this.log(`${p.name}在${owner.name}的浔阳楼上喝多了，在粉壁上题了几句歪诗，被人告到官府。`, who);
+      this.repFx(who, 'gov', -1);
+    }
   }
 
   /** who 付 n 两给 to（null = 堆到黄泥冈）；不够就变卖，还不够就出局（能凑出多少给多少） */
@@ -1379,7 +1417,7 @@ export class Fuweng {
     while (p.cash < 0) {
       const b = mine().filter((i) => s.level[i] > 0).sort((a, b) => s.level[b] - s.level[a] || BOARD[b].price! - BOARD[a].price!)[0];
       if (b === undefined) break;
-      const back = BUILD_COST[BOARD[b].group!] / 2;
+      const back = levelCost(b) / 2;
       s.level[b]--;
       this.cash(who, back);
       this.log(`${p.name}缺银子，拆了${BOARD[b].name}的一级建筑，换回 ${back} 两。`, who);
@@ -1551,6 +1589,9 @@ export class Fuweng {
       const join = SHANG_PORTS.includes(t.name) && !SHANG_PORTS.some((n) => n !== t.name && s.owner[BOARD.findIndex((b) => b.name === n)] === s.turn);
       this.log(`${p.name}花 ${price} 两买下${t.name}${join ? '，在商埠入了行' : ''}。`);
       if (join) this.repFx(s.turn, 'shang', 1);
+      // 买下山寨算入伙（绿林 +1），买下酒店算入行（商帮 +1）（负责人 2026-12-05）
+      if (t.kind === 'camp') this.repFx(s.turn, 'lulin', 1);
+      if (t.kind === 'inn') this.repFx(s.turn, 'shang', 1);
     } else this.log(`${p.name}没买${t.name}。`);
     s.phase = 'done';
     return true;

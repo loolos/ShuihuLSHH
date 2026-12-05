@@ -8,6 +8,9 @@ import {
   HEROES,
   LEVEL_NAMES,
   MAX_LEVEL,
+  EXPAND_COST,
+  EXPAND_NAMES,
+  levelName,
   heroOf,
   type Beat,
   type FightSide,
@@ -840,7 +843,7 @@ export class FuwengUI {
         cell.classList.add('route');
         cell.style.boxShadow = rings.join(', '); // 先写的在上面：细的压在粗的上
       }
-      if (s.level[i]) cell.append(el('span', 'fw-lv', LEVEL_NAMES[s.level[i]]));
+      if (s.level[i]) cell.append(el('span', 'fw-lv', levelName(i, s.level[i])));
       else if (t.price && o === null) cell.append(el('span', 'fw-price', `${t.price}`));
       else if (t.kind === 'pot' && s.pot) cell.append(el('span', 'fw-price', `${s.pot}`));
       const toks = el('span', 'fw-tokens');
@@ -969,7 +972,7 @@ export class FuwengUI {
         if (g.offer === 'buy') {
           acts.append(this.btn(`买下${t.name}（${g.priceFor(i)} 两）`, () => g.buy(true), true), this.btn('不买', () => g.buy(false)));
         } else {
-          acts.append(this.btn(`盖${LEVEL_NAMES[s.level[i] + 1]}（${g.buildCost(i)} 两）`, () => g.buy(true), true), this.btn('不盖', () => g.buy(false)));
+          acts.append(this.btn(`${t.kind === 'town' ? '盖' : '扩建'}${levelName(i, s.level[i] + 1)}（${g.buildCost(i)} 两）`, () => g.buy(true), true), this.btn('不盖', () => g.buy(false)));
         }
       }
     } else if (s.phase === 'choice' && s.prompt) {
@@ -1018,7 +1021,8 @@ export class FuwengUI {
     box.append(el('div', 'fw-note', t.note));
     const o = s.owner[i];
     if (t.price) {
-      box.append(el('div', undefined, o === null ? `地价 ${t.price} 两，无主` : `主人：${s.players[o].name}${s.level[i] ? ` · ${LEVEL_NAMES[s.level[i]]}` : ''}`));
+      box.append(el('div', undefined, o === null ? `地价 ${t.price} 两，无主` : `主人：${s.players[o].name}${s.level[i] ? ` · ${levelName(i, s.level[i])}` : ''}`));
+      if (t.kind === 'camp' || t.kind === 'inn') box.append(el('div', 'fw-rent', `可以扩建一次（${EXPAND_NAMES[t.kind]}，${EXPAND_COST} 两），过路银翻倍；停在自己的地上才能扩建`));
       if (t.kind === 'town') {
         const owner = o ?? s.turn;
         const save = s.level[i];

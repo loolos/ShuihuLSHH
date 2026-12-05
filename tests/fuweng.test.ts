@@ -257,6 +257,36 @@ describe('水浒大富翁 · 江湖关系', () => {
     }
   });
 
+  it('山寨、酒店：买下入伙 / 入行，能扩建一次过路银翻倍（负责人 2026-12-05）', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
+    const me = g.s.players[0];
+    me.cash = 5000;
+    const buyAt = (name: string) => {
+      g.s.turn = 0;
+      me.pos = tile(name);
+      g.s.phase = 'buy';
+      expect(g.buy(true)).toBe(true);
+    };
+    buyAt('少华山');
+    expect(me.rep.lulin).toBe(1);
+    buyAt('浔阳楼');
+    expect(me.rep.shang).toBe(1);
+    const camp = tile('少华山'), base = g.rent(camp);
+    // 停在自己的山寨上：绿林 +1，可以扩建
+    g.s.turn = 0;
+    me.pos = camp - 2;
+    g.s.phase = 'rolled';
+    g.s.dice = [1, 1];
+    g.go(false);
+    declineAll(g);
+    expect(me.rep.lulin).toBe(2);
+    expect(g.offer).toBe('build');
+    g.buy(true);
+    expect(g.s.level[camp]).toBe(1);
+    expect(g.rent(camp)).toBe(base * 2);
+    expect(g.canBuild(camp)).toBe(false);
+  });
+
   it('商埠：头一回买下商埠商帮 +1，再买别的商埠不再加', () => {
     const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 1 });
     const me = g.s.players[0];
