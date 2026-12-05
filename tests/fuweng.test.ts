@@ -138,10 +138,22 @@ describe('水浒大富翁 · 江湖关系', () => {
     expect(g.wanted(0)).toBe(1);
   });
 
-  it('柴进开局和商帮关系 +1', () => {
-    const g = new Fuweng({ seats: seats(['chaijin', 'wusong']), rounds: 0, seed: 1 });
-    expect(g.s.players[0].rep.shang).toBe(1);
-    expect(g.s.players[1].rep.shang).toBe(0);
+  it('商帮 +3 能强买别人的地，用掉 3 点', () => {
+    const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 1 });
+    g.s.round = 2;
+    const me = g.s.players[0], at = tile('大名府');
+    me.rep.shang = 3;
+    g.s.owner[at] = 1;
+    g.s.level[at] = 1;
+    const cost = g.takeoverCost(at), a = me.cash, b = g.s.players[1].cash;
+    walk(g, 0, at - 4, 4);
+    expect(g.s.prompt?.kind).toBe('takeover');
+    g.choose(0);
+    expect(g.s.owner[at]).toBe(0);
+    expect(g.s.level[at]).toBe(1);
+    expect(me.rep.shang).toBe(0);
+    expect(g.s.players[1].cash).toBe(b + cost);
+    expect(me.cash).toBeLessThanOrEqual(a - cost);
   });
 
   it('商帮：+2 买地九五折、兑盐引多 20 两，-2 买地贵一成；旧存档的柴家庄去掉', () => {
