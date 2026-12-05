@@ -453,6 +453,7 @@ export class FuwengUI {
     if (ask?.kind === 'mission' || p.convoy) due.add('mission');
     if (ask?.kind === 'convoy' || ask?.kind === 'join') due.add('rob');
     if (ask?.kind === 'bounty') due.add('bounty');
+    if (ask?.kind === 'raid') due.add('raid');
     if (ask?.kind === 'buySalt' || ask?.kind === 'sellSalt' || p.yin) due.add('salt');
     if (ask?.kind === 'takeover') due.add('rep');
     const off = tipsOff();
@@ -732,6 +733,7 @@ export class FuwengUI {
             if (mine && b.title === '官差拿人') this.tipsDue.add('arrest');
             if (mine && /被劫$|保住了$|^七星聚义$/.test(b.title)) this.tipsDue.add('rob');
             if (mine && b.title.startsWith('拿人')) this.tipsDue.add('bounty');
+            if (mine && /^劫了|守住了$/.test(b.title)) this.tipsDue.add('raid');
             if (fest) this.tipsDue.add('festival'); // 到了节令的月份
             // 电脑碰上、又没牵扯到自己的事只记在日志里（负责人 2026-12-04）
             if (!mine && !fest) {

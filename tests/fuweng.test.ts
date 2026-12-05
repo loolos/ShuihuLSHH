@@ -228,6 +228,35 @@ describe('水浒大富翁 · 江湖关系', () => {
     expect(a - p.cash).toBe(Math.ceil(rent / 2));
   });
 
+  it('劫寨：绿林 +4 才能劫 3 级以上的州县，用掉 2 点；赢了拆楼抢钱不交过路银，输了赔汤药钱（负责人 2026-12-05）', () => {
+    for (let seed = 1; seed <= 30; seed++) {
+      const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed });
+      const me = g.s.players[0], i = tile('青州');
+      g.s.owner[i] = 1;
+      g.s.level[i] = 5;
+      me.rep.lulin = 3;
+      walk(g, 0, i - 4, 4);
+      expect(g.s.prompt?.kind === 'raid').toBe(false);
+      declineAll(g);
+      me.rep.lulin = 5;
+      me.cash = 9000;
+      walk(g, 0, i - 4, 4);
+      while ((g.s.phase as string) === 'choice' && g.s.prompt!.kind !== 'raid') g.choose(g.s.prompt!.options.length - 1);
+      expect(g.s.prompt?.kind).toBe('raid');
+      const a = me.cash, rent = g.rent(i);
+      g.choose(0);
+      declineAll(g);
+      expect(me.rep.lulin).toBe(3);
+      if (g.s.level[i] < 5) {
+        expect(5 - g.s.level[i]).toBeLessThanOrEqual(3);
+        expect(me.cash).toBeGreaterThan(a); // 抢到钱、没交过路银
+      } else {
+        expect(a - me.cash).toBeGreaterThanOrEqual(100);
+        if (!me.jail) expect(a - me.cash).toBeGreaterThanOrEqual(rent + 100);
+      }
+    }
+  });
+
   it('商埠：头一回买下商埠商帮 +1，再买别的商埠不再加', () => {
     const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 1 });
     const me = g.s.players[0];
