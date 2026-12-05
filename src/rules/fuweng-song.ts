@@ -67,6 +67,10 @@ export function winChance(a: number, d: number): number {
 
 /** 每颗通缉星的赏银 */
 export const BOUNTY_PER_STAR = 80;
+/** 被拿住的每颗星交的赎罪银（堆到黄泥冈；负责人 2026-12-05 起不再下狱） */
+export const BOUNTY_FINE = 50;
+/** 被通缉的停在别人州县上，每颗星被官差认出来押进牢城营的机会（原 12%，负责人 2026-12-05 嫌坐牢太多） */
+export const ARREST_P = 0.06;
 /** 拿人失手赔给对方的汤药钱 */
 export const BOUNTY_FAIL = 60;
 
