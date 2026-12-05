@@ -2,7 +2,7 @@
 // 纯规则，不依赖界面；界面在 src/game/fuweng.ts。设计见 docs/design/15.42.md。
 import { EVENTS, FACTION_NAMES, REP_MAX, REP_MIN, type Faction, type Fx, type PlaceEvent } from './fuweng-events.ts';
 import {
-  BOUNTY_FAIL, BOUNTY_PER_STAR, BOUNTY_FINE, ARREST_P, GUARD_COST, GUARD_POWER, HELP_FEE, HERO_POWER, LOOT_SHARE, MISSION_FINE, MISSIONS, NPC_ROB_P, NPC_ROB_POWER,
+  BOUNTY_FAIL, BOUNTY_PER_STAR, ARREST_P, REPORT_REWARD, GUARD_COST, GUARD_POWER, HELP_FEE, HERO_POWER, LOOT_SHARE, MISSION_FINE, MISSIONS, NPC_ROB_P, NPC_ROB_POWER,
   ROB_FINE, SALT_BUY_AT, SALT_MAX, SALT_MIN, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE, SALT_START, WATER_TILES, YIN_MAX,
   JINGKANG_ROUND, dateOf, festivalOf, winChance,
 } from './fuweng-song.ts';
@@ -92,15 +92,15 @@ export interface HeroDef {
 
 export const HEROES: HeroDef[] = [
   { id: 'songjiang', name: '宋江', nick: '及时雨', skill: '仗义疏财', text: '经过或停在梁山泊领 300 两（别人 150 两）。', face: 6 },
-  { id: 'wuyong', name: '吴用', nick: '智多星', skill: '运筹帷幄', text: '每局可重掷骰子 3 次（掷完、走之前用）。', face: 10 },
+  { id: 'wuyong', name: '吴用', nick: '智多星', skill: '运筹帷幄', text: '每局可重掷骰子 2 次（掷完、走之前用）。', face: 10 },
   { id: 'linchong', name: '林冲', nick: '豹子头', skill: '禁军教头', text: '别人停在他的地上，过路银多收四分之一；发配牢城营后下回合直接出狱。', face: 11 },
   { id: 'luzhishen', name: '鲁智深', nick: '花和尚', skill: '占山为王', text: '自己山寨的过路银翻倍。', face: 16 },
-  { id: 'chaijin', name: '柴进', nick: '小旋风', skill: '大官人', text: '开局多带 500 两，买地八折。', face: 26 },
-  { id: 'wusong', name: '武松', nick: '行者', skill: '打虎英雄', text: '在阳谷县、景阳冈、孟州、快活林不交过路银。', face: 'faces/wusong.png' },
+  { id: 'chaijin', name: '柴进', nick: '小旋风', skill: '大官人', text: '开局多带 300 两，买地、盖楼八折。', face: 26 },
+  { id: 'wusong', name: '武松', nick: '行者', skill: '打虎英雄', text: '在阳谷县、景阳冈、孟州不交过路银。', face: 'faces/wusong.png' },
   { id: 'daizong', name: '戴宗', nick: '神行太保', skill: '神行法', text: '每次可选掷 1、2 或 3 颗骰子（只有掷 2 颗算对子）。', face: 'faces/daizong.png' },
   { id: 'shiqian', name: '时迁', nick: '鼓上蚤', skill: '飞檐走壁', text: '交过路银时有四分之一的机会溜走不交。', face: 'faces/shiqian.png' },
 ];
-const WUSONG_FREE = new Set(['阳谷县', '景阳冈', '孟州', '快活林']);
+const WUSONG_FREE = new Set(['阳谷县', '景阳冈', '孟州']);
 export const heroOf = (id: HeroId) => HEROES.find((h) => h.id === id)!;
 
 // ---------------------------------------------------------------- 卡
@@ -318,11 +318,11 @@ export class Fuweng {
         hero: x.hero,
         name: heroOf(x.hero).name,
         human: x.human,
-        cash: START_CASH + (x.hero === 'chaijin' ? 500 : 0),
+        cash: START_CASH + (x.hero === 'chaijin' ? 300 : 0),
         pos: 0,
         jail: 0,
         out: false,
-        rerolls: x.hero === 'wuyong' ? 3 : 0,
+        rerolls: x.hero === 'wuyong' ? 2 : 0,
         pardons: 0,
         skip: false,
         doubles: 0,
@@ -448,7 +448,11 @@ export class Fuweng {
   canBuild(i: number): boolean {
     const t = BOARD[i], s = this.s;
     if (t.kind !== 'town' || s.owner[i] !== s.turn || s.level[i] >= 3) return false;
-    return this.cur.cash >= BUILD_COST[t.group!];
+    return this.cur.cash >= this.buildCost(i);
+  }
+  /** 这一家在 i 加盖一级要花多少（柴进八折） */
+  buildCost(i: number, who = this.s.turn): number {
+    return Math.round(BUILD_COST[BOARD[i].group!] * (this.s.players[who].hero === 'chaijin' ? 0.8 : 1));
   }
   /** 这一家买 i 要花多少（柴进八折，清明九折） */
   priceFor(i: number, who = this.s.turn): number {
@@ -469,10 +473,10 @@ export class Fuweng {
 
   private build(i: number): boolean {
     if (!this.canBuild(i)) return false;
-    const g = BOARD[i].group!;
-    this.cash(this.s.turn, -BUILD_COST[g]);
+    const cost = this.buildCost(i);
+    this.cash(this.s.turn, -cost);
     this.s.level[i]++;
-    this.log(`${this.cur.name}在${BOARD[i].name}盖起${LEVEL_NAMES[this.s.level[i]]}（花 ${BUILD_COST[g]} 两）。`);
+    this.log(`${this.cur.name}在${BOARD[i].name}盖起${LEVEL_NAMES[this.s.level[i]]}（花 ${cost} 两）。`);
     return true;
   }
 
@@ -732,14 +736,17 @@ export class Fuweng {
       case 0:
         return this.encounter(who);
       case 1: {
-        // 通缉：停在别人的州县上，每颗星 ARREST_P 的机会被官差认出来；元宵金吾不禁
-        const stars = this.wanted(who);
-        if (!stars || this.isFest('yuanxiao') || t.kind !== 'town' || s.owner[p.pos] === who || this.rand() >= ARREST_P * stars) return 'go';
-        this.event(who, '官差拿人', `${t.name}的做公的认出了${p.name}的海捕文书（通缉${'★'.repeat(stars)}）。`);
+        // 通缉：停在别人买下的州县上（没主的不拿，负责人 2026-12-05），每颗星 ARREST_P 的机会被地主举报、官差拿人；元宵金吾不禁
+        const stars = this.wanted(who), owner = s.owner[p.pos];
+        if (!stars || this.isFest('yuanxiao') || t.kind !== 'town' || owner === null || owner === who || this.rand() >= ARREST_P * stars) return 'go';
+        this.event(who, '官差拿人', `${s.players[owner].name}在${t.name}认出了${p.name}的海捕文书（通缉${'★'.repeat(stars)}），报了官。`);
         if (p.rep.lulin >= 2 && this.rand() < 0.5) {
           this.log(`绿林兄弟半路劫了囚车，把${p.name}救走了！`, who);
           return 'go';
         }
+        // 地主领举报赏（官府出钱）
+        this.log(`${s.players[owner].name}举报有功，官府赏 ${REPORT_REWARD * stars} 两。`, owner);
+        this.cash(owner, REPORT_REWARD * stars);
         this.log(`${p.name}被拿下，押入牢城营。`, who);
         this.sendToJail(who);
         s.again = false;
@@ -931,14 +938,19 @@ export class Fuweng {
     } else {
       const stars = this.wanted(f.def);
       if (atkWin) {
-        // 负责人 2026-12-05：坐牢太多，拿住了不再下狱，改成交赎罪银（堆到黄泥冈）、通缉降一级
-        const n = BOUNTY_PER_STAR * stars, fine = BOUNTY_FINE * stars;
-        this.event(f.atk, '拿人领赏', `${score}。${P[f.atk].name}拿住了${P[f.def].name}，押送官府，领赏 ${n} 两；${P[f.def].name}交了 ${fine} 两赎罪银才放出来（通缉降一级）。`);
+        const n = BOUNTY_PER_STAR * stars;
+        this.event(f.atk, '拿人领赏', `${score}。${P[f.atk].name}拿住了${P[f.def].name}，押送官府，领赏 ${n} 两。`);
         this.cash(f.atk, n);
         this.repFx(f.atk, 'gov', 1);
         this.repFx(f.atk, 'lulin', -1);
-        this.charge(f.def, fine, null);
         this.repFx(f.def, 'gov', 1); // 吃了官司，抵一桩罪
+        // 负责人 2026-12-05：路上被拿住照样坐牢；和官差拿人一样，绿林 +2 以上一半机会被兄弟劫了囚车
+        if (P[f.def].rep.lulin >= 2 && this.rand() < 0.5) {
+          this.log(`绿林兄弟半路劫了囚车，把${P[f.def].name}救走了！`, f.def);
+        } else {
+          this.sendToJail(f.def);
+          if (f.def === s.turn) s.again = false;
+        }
       } else {
         this.event(f.def, '拿人不成', `${score}。${P[f.def].name}打翻了来拿人的${P[f.atk].name}，扬长而去。`);
         this.charge(f.atk, BOUNTY_FAIL, f.def);
@@ -1405,7 +1417,7 @@ export class Fuweng {
         return this.go();
       case 'buy': {
         const t = BOARD[p.pos];
-        if (this.offer === 'build') return this.buy(p.cash - BUILD_COST[t.group!] >= 150);
+        if (this.offer === 'build') return this.buy(p.cash - this.buildCost(p.pos) >= 150);
         const reserve = 120 + s.round * 8;
         return this.buy(p.cash - this.priceFor(p.pos) >= reserve || this.completesGroup(s.turn, p.pos));
       }
@@ -1518,7 +1530,7 @@ export class Fuweng {
       const dist = sumDist(n);
       let v = 0;
       dist.forEach((pr, sum) => {
-        if (pr) v += pr * this.tileValue((p.pos + sum) % N);
+        if (pr) v += pr * (this.tileValue((p.pos + sum) % N) + 6 * sum);
       });
       if (v > bestV) (bestV = v), (best = n);
     }

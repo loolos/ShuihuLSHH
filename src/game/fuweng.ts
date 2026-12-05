@@ -944,7 +944,7 @@ export class FuwengUI {
         if (g.offer === 'buy') {
           acts.append(this.btn(`买下${t.name}（${g.priceFor(i)} 两）`, () => g.buy(true), true), this.btn('不买', () => g.buy(false)));
         } else {
-          acts.append(this.btn(`盖${LEVEL_NAMES[s.level[i] + 1]}（${BUILD_COST[t.group!]} 两）`, () => g.buy(true), true), this.btn('不盖', () => g.buy(false)));
+          acts.append(this.btn(`盖${LEVEL_NAMES[s.level[i] + 1]}（${g.buildCost(i)} 两）`, () => g.buy(true), true), this.btn('不盖', () => g.buy(false)));
         }
       }
     } else if (s.phase === 'choice' && s.prompt) {
