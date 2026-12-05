@@ -9,6 +9,8 @@ import {
   LEVEL_NAMES,
   MAX_LEVEL,
   EXPAND_COST,
+  FRAME_COST,
+  FRAME_HIT,
   EXPAND_NAMES,
   levelName,
   heroOf,
@@ -96,6 +98,7 @@ export class FuwengUI {
   /** 当中那张结果卡：只放自己碰上的（或牵扯到自己的）事和节令；who = 碰上的好汉（节令没有） */
   /** 绿林 +4 定点数：正在挑点数 */
   private fixOpen = false;
+  private frameOpen = false;
   private lastCard: { deck: string; title: string; text: string; who: number | null } | null = null;
   private logLines: { text: string; who?: number }[] = [];
   private board: FuwengBoard;
@@ -450,15 +453,20 @@ export class FuwengUI {
     if (p.jail) due.add('jail');
     if (ask?.kind === 'event') due.add('choice');
     const rep = JSON.stringify(p.rep);
-    if (this.repShown !== null && rep !== this.repShown) due.add('rep');
+    if (this.repShown !== null && rep !== this.repShown) {
+      due.add('rep');
+      // 关系升（降）到哪一级才弹那一级的说明（负责人 2026-12-05：不一下全给）；开局就有的等关系头一回变动时再说
+      for (const t of TIPS) if (t.rep && (t.rep[1] > 0 ? p.rep[t.rep[0]] >= t.rep[1] : p.rep[t.rep[0]] <= t.rep[1])) due.add(t.id);
+    }
     this.repShown = rep;
     if (g.wanted(me)) due.add('wanted');
     if (ask?.kind === 'mission' || p.convoy) due.add('mission');
     if (ask?.kind === 'convoy' || ask?.kind === 'join') due.add('rob');
     if (ask?.kind === 'bounty') due.add('bounty');
-    if (ask?.kind === 'raid') due.add('raid');
     if (ask?.kind === 'buySalt' || ask?.kind === 'sellSalt' || p.yin) due.add('salt');
-    if (ask?.kind === 'takeover') due.add('rep');
+    if (ask?.kind === 'takeover') due.add('shang4');
+    if (ask?.kind === 'raid') due.add(ask.options.some((o) => o.key === 'raid') ? 'raid' : 'gov3');
+    if (ask?.kind === 'troops') due.add('gov1');
     const off = tipsOff();
     for (const t of TIPS) {
       if (!due.has(t.id) || this.tipsSeen.has(t.id)) continue;
@@ -843,6 +851,7 @@ export class FuwengUI {
         cell.classList.add('route');
         cell.style.boxShadow = rings.join(', '); // 先写的在上面：细的压在粗的上
       }
+      if ((s.sealed?.[i] ?? 0) >= s.round) cell.append(el('span', 'fw-lv', '封'));
       if (s.level[i]) cell.append(el('span', 'fw-lv', levelName(i, s.level[i])));
       else if (t.price && o === null) cell.append(el('span', 'fw-price', `${t.price}`));
       else if (t.kind === 'pot' && s.pot) cell.append(el('span', 'fw-price', `${s.pot}`));
@@ -954,6 +963,17 @@ export class FuwengUI {
             back.type = 'button';
             back.onclick = () => ((this.fixOpen = false), this.render());
             acts.append(back);
+          } else if (this.frameOpen && g.canFrame()) {
+            // 官府 +4：陷害一家
+            acts.classList.add('fw-choices');
+            acts.append(el('span', 'fw-wait', `买通衙门陷害谁（官府 -${FRAME_COST}，对方官府 -${FRAME_HIT}）：`));
+            s.players.forEach((q, k) => {
+              if (k !== s.turn && !q.out) acts.append(this.btn(q.name, () => ((this.frameOpen = false), g.frame(k))));
+            });
+            const back = el('button', undefined, '算了');
+            back.type = 'button';
+            back.onclick = () => ((this.frameOpen = false), this.render());
+            acts.append(back);
           } else {
             if (ch.length === 1) acts.append(this.btn('掷骰', () => g.roll(2), true));
             else for (const n of ch) acts.append(this.btn(`掷 ${n} 颗`, () => g.roll(n), n === 2));
@@ -962,6 +982,12 @@ export class FuwengUI {
               fx.type = 'button';
               fx.onclick = () => ((this.fixOpen = true), this.render());
               acts.append(fx);
+            }
+            if (g.canFrame()) {
+              const fr = el('button', undefined, `陷害（官府 -${FRAME_COST}）`);
+              fr.type = 'button';
+              fr.onclick = () => ((this.frameOpen = true), this.render());
+              acts.append(fr);
             }
           }
         }
@@ -1022,6 +1048,7 @@ export class FuwengUI {
     const o = s.owner[i];
     if (t.price) {
       box.append(el('div', undefined, o === null ? `地价 ${t.price} 两，无主` : `主人：${s.players[o].name}${s.level[i] ? ` · ${levelName(i, s.level[i])}` : ''}`));
+      if (g.isSealed(i)) box.append(el('div', 'fw-rent', `贴着官府的封条，到第 ${s.sealed[i]} 回合为止不收过路银`));
       if (t.kind === 'camp' || t.kind === 'inn') box.append(el('div', 'fw-rent', `可以扩建一次（${EXPAND_NAMES[t.kind]}，${EXPAND_COST} 两），过路银翻倍；停在自己的地上才能扩建`));
       if (t.kind === 'town') {
         const owner = o ?? s.turn;

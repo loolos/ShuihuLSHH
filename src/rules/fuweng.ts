@@ -209,7 +209,7 @@ export interface Convoy {
   guard: boolean;
 }
 
-export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid';
+export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops';
 
 /** 等人做的选择；who 不一定是当前回合的人（路过的押运队、被拿的人、帮哪一边） */
 export interface Prompt {
@@ -232,6 +232,8 @@ export interface Prompt {
 /** 正在凑人的一场架：押运（护送 / 劫纲两派）或拿人 */
 export interface Fight {
   kind: 'convoy' | 'bounty' | 'raid';
+  /** 押运的调了官兵护纲 */
+  troops?: boolean;
   /** 劫寨：哪一块地 */
   tile?: number;
   /** 防守方（押运的、被通缉的）和进攻方（劫纲的、拿人的）带头的 */
@@ -310,6 +312,8 @@ export interface GameState {
   fight?: Fight | null;
   /** 盐引行价（每引几两） */
   salt: number;
+  /** 被官府查封的地：地块序号 → 封到第几轮（含） */
+  sealed: Record<number, number>;
 }
 
 const START_CASH = 1500;
@@ -319,6 +323,11 @@ const ARRIVE_STEPS = 8;
 export const RAID_LEVEL = 3, RAID_MAX_DOWN = 3, RAID_LOOT = 0.2, RAID_FEE = 50, RAID_JAIL_DIFF = 3;
 /** 劫寨要绿林几点、每劫一回用掉几点人情（负责人 2026-12-05：绿林 4 以上才能劫，要用掉人情；同日改成 +3） */
 export const RAID_REP = 3, RAID_COST = 2;
+/** 官府用掉人情（负责人 2026-12-05）：查封（要几点、用几点、封几轮）、陷害（要几点、用几点、对方官府降几）、调兵护纲（要几点、用几点、比武加几） */
+/** 查封：官府 ≥3 用 2 点；封几回合掷一颗骰子（负责人 2026-12-05） */
+export const SEAL_REP = 3, SEAL_COST = 2;
+export const FRAME_REP = 4, FRAME_COST = 3, FRAME_HIT = 2;
+export const TROOP_REP = 1, TROOP_COST = 1, TROOP_POWER = 2;
 const PASS_GO = 150;
 const BAIL = 50;
 /** 物价：每 PRICE_YEARS 轮涨 PRICE_STEP */
@@ -349,6 +358,7 @@ export class Fuweng {
       p.yin ??= 0;
     }
     g.s.salt ??= SALT_START;
+    g.s.sealed ??= {};
     g.s.queue ??= [];
     g.s.fight ??= null;
     if (g.s.phase === 'choice' && !g.s.prompt && g.s.choice != null) {
@@ -394,6 +404,7 @@ export class Fuweng {
       queue: [],
       fight: null,
       salt: SALT_START,
+      sealed: {},
     };
     this.s.decks.jinnang = this.shuffle(CARDS.jinnang.length);
     this.s.decks.chuanwen = this.shuffle(CARDS.chuanwen.length);
@@ -478,10 +489,14 @@ export class Fuweng {
   bailCost(who = this.s.turn): number {
     return BAIL * (this.s.players[who].rep.gov <= -REP_TOP ? 2 : 1);
   }
+  /** 这块地正被官府查封（不收过路银） */
+  isSealed(i: number): boolean {
+    return (this.s.sealed?.[i] ?? 0) >= this.s.round;
+  }
   /** 停在 i 要交的过路银（inn 要骰点） */
   rent(i: number, roll = 7): number {
     const o = this.s.owner[i];
-    if (o === null) return 0;
+    if (o === null || this.isSealed(i)) return 0;
     const r = this.baseRent(i, o, roll);
     return this.s.players[o].hero === 'linchong' ? Math.round(r * 1.25) : r;
   }
@@ -948,17 +963,45 @@ export class Fuweng {
     // 负责人 2026-12-05：再加三次过路银，后期盘下高楼不再便宜
     return Math.round((t.price ?? 0) * TAKEOVER_RATE) + this.s.level[i] * levelCost(i) + TAKEOVER_RENTS * this.rent(i);
   }
-  /** 劫寨：停在别家盖到酒楼（3 级）以上的州县，可以不交过路银去劫（负责人 2026-12-05） */
+  /** 劫寨：停在别家盖到酒楼（3 级）以上的州县，可以不交过路银去劫（负责人 2026-12-05）；
+   *  查封：官府 +3 以上，停在别家的州县、山寨、酒店，用掉 2 点官府人情告官查封（负责人 2026-12-05） */
   private offerRaid(who: number): 'go' | 'ask' {
     const s = this.s, p = s.players[who], i = p.pos, t = BOARD[i], o = s.owner[i];
-    if (t.kind !== 'town' || o === null || o === who || s.level[i] < RAID_LEVEL || s.players[o].out || p.rep.lulin < RAID_REP) return 'go';
-    const f: Fight = { kind: 'raid', tile: i, def: o, atk: who, defs: [], atks: [], resume: 0, at: 0 };
-    const pc = Math.round(this.fightOdds(f) * 100), rent = this.rent(i);
+    if (o === null || o === who || s.players[o].out || this.isSealed(i)) return 'go';
+    const canRaid = t.kind === 'town' && s.level[i] >= RAID_LEVEL && p.rep.lulin >= RAID_REP;
+    const canSeal = ['town', 'camp', 'inn'].includes(t.kind) && p.rep.gov >= SEAL_REP && this.rent(i) > 0;
+    if (!canRaid && !canSeal) return 'go';
+    const rent = this.rent(i), O = s.players[o];
+    const options = [{ key: 'pay', label: `照常交过路银（${rent} 两）` }];
+    const text: string[] = [`${O.name}的${t.name}${s.level[i] ? `盖到了${levelName(i, s.level[i])}` : ''}，要交过路银 ${rent} 两。`];
+    if (canSeal) {
+      options.unshift({ key: 'seal', label: `告官查封（官府 -${SEAL_COST}）` });
+      text.push(`你在官府里有人，可以用掉 ${SEAL_COST} 点官府人情告官查封：这回不交过路银，再掷一颗骰子，掷几点${t.name}就贴几回合封条，谁来都不收过路银；楼不拆。`);
+    }
+    if (canRaid) {
+      const f: Fight = { kind: 'raid', tile: i, def: o, atk: who, defs: [], atks: [], resume: 0, at: 0 };
+      const pc = Math.round(this.fightOdds(f) * 100);
+      options.unshift({ key: 'raid', label: `劫寨（绿林 -${RAID_COST}）` });
+      text.push(`你在绿林里叫得响，可以用掉 ${RAID_COST} 点绿林人情，带山寨兄弟劫寨：两边各掷一颗骰子再加：${this.powerText(f)}。赢了这回不交过路银，每赢一点抢走过路银的两成（赢 1 点 ${Math.round(rent * RAID_LOOT)} 两），每赢两点拆掉一级（最多 ${RAID_MAX_DOWN} 级），官府 -1。输了照交过路银，另赔汤药钱（平手 ${this.inf(RAID_FEE) * 2} 两，每多输一点加 ${this.inf(RAID_FEE)} 两）、官府 -1；输 ${RAID_JAIL_DIFF} 点以上被庄客拿住送官。眼下胜算约 ${pc}%。`);
+    }
     return this.ask({
-      kind: 'raid', who, other: o, ref: i, title: `劫${s.players[o].name}的${t.name}`,
-      text: `${s.players[o].name}的${t.name}盖到了${LEVEL_NAMES[s.level[i]]}，要交过路银 ${rent} 两。你在绿林里叫得响，可以用掉 ${RAID_COST} 点绿林人情，带山寨兄弟劫寨：两边各掷一颗骰子再加：${this.powerText(f)}。赢了这回不交过路银，每赢一点抢走过路银的两成（赢 1 点 ${Math.round(rent * RAID_LOOT)} 两），每赢两点拆掉一级（最多 ${RAID_MAX_DOWN} 级），官府 -1。输了照交过路银，另赔汤药钱（平手 ${this.inf(RAID_FEE) * 2} 两，每多输一点加 ${this.inf(RAID_FEE)} 两）、官府 -1；输 ${RAID_JAIL_DIFF} 点以上被庄客拿住送官。眼下胜算约 ${pc}%。`,
-      options: [{ key: 'raid', label: `劫寨（绿林 -${RAID_COST}）` }, { key: 'pay', label: `照常交过路银（${rent} 两）` }],
+      kind: 'raid', who, other: o, ref: i, title: canRaid && canSeal ? `对付${O.name}的${t.name}` : canRaid ? `劫${O.name}的${t.name}` : `查封${O.name}的${t.name}`,
+      text: text.join(''), options,
     });
+  }
+
+  /** 官府 +4 以上：用掉 3 点官府人情，买通衙门陷害一家，对方官府 -2（负责人 2026-12-05） */
+  canFrame(): boolean {
+    const s = this.s, p = this.cur;
+    return s.phase === 'start' && !p.jail && p.rep.gov >= FRAME_REP && s.players.some((q, k) => k !== s.turn && !q.out);
+  }
+  frame(target: number): boolean {
+    const s = this.s, p = this.cur, q = s.players[target];
+    if (!this.canFrame() || target === s.turn || !q || q.out) return false;
+    this.event(s.turn, '陷害', `${p.name}买通衙门，在${q.name}名下栽了一桩官司。`);
+    this.repFx(s.turn, 'gov', -FRAME_COST);
+    this.repFx(target, 'gov', -FRAME_HIT);
+    return true;
   }
 
   private offerTakeover(who: number): 'go' | 'ask' {
@@ -1034,6 +1077,7 @@ export class Fuweng {
       if (this.s.level[f.tile!] >= MAX_LEVEL) add(dParts, '庄客护院', 1);
     } else if (f.kind === 'convoy') {
       if (P[f.def].convoy?.guard) add(dParts, '镖师', GUARD_POWER);
+      if (f.troops) add(dParts, '调兵护纲', TROOP_POWER);
       if (P[f.def].rep.gov >= 2) add(dParts, '官府派兵接应', 1);
       if (P[f.atk].rep.lulin >= 2) add(aParts, '绿林兄弟助阵', 1);
       // 负责人 2026-12-05：自己每有一座山寨，劫纲、劫寨时 +1
@@ -1060,6 +1104,16 @@ export class Fuweng {
   /** 劫纲开打前问其他人帮哪边（排队，一人一问） */
   private queueJoin() {
     const s = this.s, f = s.fight!, m = MISSIONS[s.players[f.def].convoy!.m];
+    // 官府 +1 以上：押运的可以用掉 1 点官府人情调兵护纲（负责人 2026-12-05）
+    const D = s.players[f.def];
+    if (D.rep.gov >= TROOP_REP && !D.out) {
+      s.queue!.push({
+        kind: 'troops', who: f.def, other: f.atk, resume: ARRIVE_STEPS, at: -1,
+        title: `${s.players[f.atk].name}要劫你的${m.name}`,
+        text: `${s.players[f.atk].name}要劫你押的${m.name}。你在官府里说得上话，可以用掉 ${TROOP_COST} 点官府人情调兵护纲，比武 +${TROOP_POWER}。眼下：${this.powerText(f)}。`,
+        options: [{ key: 'troops', label: `调兵护纲（官府 -${TROOP_COST}）` }, { key: 'no', label: '不调兵' }],
+      });
+    }
     s.players.forEach((q, j) => {
       if (j === f.atk || j === f.def || q.out || q.jail) return;
       s.queue!.push({
@@ -1250,6 +1304,21 @@ export class Fuweng {
           s.fight = { kind: 'raid', tile: pr.ref!, def: pr.other!, atk: who, defs: [], atks: [], resume: pr.resume, at: pr.at };
           this.raidLulin = P[who].rep.lulin;
           this.repFx(who, 'lulin', -RAID_COST);
+        } else if (key === 'seal') {
+          const i = pr.ref!, o = pr.other!;
+          const n = this.die();
+          s.sealed[i] = s.round + n;
+          this.raided = i;
+          this.beats.push({ t: 'dice', who, dice: [n] });
+          this.event(who, `查封${BOARD[i].name}`, `${P[who].name}告到官府，掷了 ${n} 点：${P[o].name}的${BOARD[i].name}贴上封条，${n} 回合里不收过路银。`);
+          this.repFx(who, 'gov', -SEAL_COST);
+        }
+        break;
+      case 'troops':
+        if (key === 'troops' && s.fight) {
+          s.fight.troops = true;
+          this.log(`${P[who].name}托官府调兵接应押运。`, who);
+          this.repFx(who, 'gov', -TROOP_COST);
         }
         break;
       case 'bounty':
@@ -1363,6 +1432,10 @@ export class Fuweng {
   private payRent(who: number, i: number) {
     const s = this.s, p = s.players[who], o = s.owner[i]!, t = BOARD[i];
     const owner = s.players[o];
+    if (this.isSealed(i)) {
+      this.log(`${owner.name}的${t.name}贴着官府的封条，${p.name}不用交过路银。`, who);
+      return;
+    }
     if (p.hero === 'wusong' && WUSONG_FREE.has(t.name)) {
       this.log(`${p.name}是打虎英雄，${owner.name}的${t.name}不收他的过路银。`, who);
       return;
@@ -1714,6 +1787,8 @@ export class Fuweng {
     switch (s.phase) {
       case 'start': {
         if (p.jail && (p.pardons || (p.cash > 300 && s.round < 12))) this.bail();
+        const tgt = this.aiFrameTarget();
+        if (tgt >= 0) this.frame(tgt);
         const fix = this.aiFixRoll();
         if (fix) return this.fixRoll(fix);
         return this.roll(this.aiDice());
@@ -1817,11 +1892,23 @@ export class Fuweng {
         return key === 'sell' ? (p.cash < 200 ? 500 : s.salt - 80) : 0;
       case 'raid': {
         // 赢了：省下过路银 + 抢的 + 对手拆楼（按一份过路银算）；输了：汤药钱（还可能坐牢）
-        if (key !== 'raid') return 0;
+        if (key === 'pay') return 0;
         const i = pr.ref!, rent = this.rent(i);
+        if (key === 'seal') {
+          // 省下这回的过路银 + 地主几回合收不到（对手越富越值）
+          const others = P.filter((q, k) => k !== pr.other && !q.out).length;
+          const lead = this.worth(pr.other!) > this.worth(who) ? 1 : 0.5;
+          return rent + lead * (rent * others * 3.5) / 28 * 4 + this.repValue(who, 'gov', -SEAL_COST) - 40;
+        }
         const f: Fight = { kind: 'raid', tile: i, def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0 };
         const w = this.fightOdds(f);
         return w * rent * 1.6 - (1 - w) * (this.inf(RAID_FEE) * 3 + 60) + this.repValue(who, 'gov', -1) + this.repValue(who, 'lulin', -RAID_COST) - (p.cash < rent + 200 ? 0 : 50);
+      }
+      case 'troops': {
+        if (key !== 'troops') return 0;
+        const f = s.fight!, m = MISSIONS[p.convoy!.m];
+        const dw = this.fightOdds(f) - this.fightOdds({ ...f, troops: true });
+        return dw * (this.inf(m.reward) + this.inf(MISSION_FINE) + 70) + this.repValue(who, 'gov', -TROOP_COST);
       }
       case 'takeover': {
         // 盘下来以后：别家停这里交给我、我自己停这里不再交；按剩下的轮数折算（每家每回合约 1/28 停在这一格）
@@ -1836,6 +1923,16 @@ export class Fuweng {
       }
     }
     return 0;
+  }
+
+  /** 官府 +4：陷害身家最高、比自己富两成以上、官府还没跌到底的对手；返回 -1 = 不用 */
+  private aiFrameTarget(): number {
+    if (!this.canFrame()) return -1;
+    const s = this.s, me = s.turn;
+    const rivals = s.players.map((q, k) => k).filter((k) => k !== me && !s.players[k].out && s.players[k].rep.gov > REP_MIN + 1);
+    if (!rivals.length) return -1;
+    const best = rivals.sort((a, b) => this.worth(b) - this.worth(a))[0];
+    return this.worth(best) > this.worth(me) * 1.2 ? best : -1;
   }
 
   /** 吴用：照现在的骰点会停在别人很贵的地上就重掷 */
