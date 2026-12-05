@@ -2,7 +2,7 @@
 // 纯规则，不依赖界面；界面在 src/game/fuweng.ts。设计见 docs/design/15.42.md。
 import { EVENTS, FACTION_NAMES, REP_MAX, REP_MIN, type Faction, type Fx, type PlaceEvent } from './fuweng-events.ts';
 import {
-  BOUNTY_FAIL, BOUNTY_PER_STAR, GUARD_COST, GUARD_POWER, HELP_FEE, HERO_POWER, LOOT_SHARE, MISSION_FINE, MISSIONS, NPC_ROB_P, NPC_ROB_POWER,
+  BOUNTY_FAIL, BOUNTY_PER_STAR, BOUNTY_FINE, ARREST_P, GUARD_COST, GUARD_POWER, HELP_FEE, HERO_POWER, LOOT_SHARE, MISSION_FINE, MISSIONS, NPC_ROB_P, NPC_ROB_POWER,
   ROB_FINE, SALT_BUY_AT, SALT_MAX, SALT_MIN, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE, SALT_START, WATER_TILES, YIN_MAX,
   JINGKANG_ROUND, dateOf, festivalOf, winChance,
 } from './fuweng-song.ts';
@@ -732,9 +732,9 @@ export class Fuweng {
       case 0:
         return this.encounter(who);
       case 1: {
-        // 通缉：停在别人的州县上，每颗星 12% 的机会被官差认出来；元宵金吾不禁
+        // 通缉：停在别人的州县上，每颗星 ARREST_P 的机会被官差认出来；元宵金吾不禁
         const stars = this.wanted(who);
-        if (!stars || this.isFest('yuanxiao') || t.kind !== 'town' || s.owner[p.pos] === who || this.rand() >= 0.12 * stars) return 'go';
+        if (!stars || this.isFest('yuanxiao') || t.kind !== 'town' || s.owner[p.pos] === who || this.rand() >= ARREST_P * stars) return 'go';
         this.event(who, '官差拿人', `${t.name}的做公的认出了${p.name}的海捕文书（通缉${'★'.repeat(stars)}）。`);
         if (p.rep.lulin >= 2 && this.rand() < 0.5) {
           this.log(`绿林兄弟半路劫了囚车，把${p.name}救走了！`, who);
@@ -931,14 +931,14 @@ export class Fuweng {
     } else {
       const stars = this.wanted(f.def);
       if (atkWin) {
-        const n = BOUNTY_PER_STAR * stars;
-        this.event(f.atk, '拿人领赏', `${score}。${P[f.atk].name}拿住了${P[f.def].name}，押送官府，领赏 ${n} 两。`);
+        // 负责人 2026-12-05：坐牢太多，拿住了不再下狱，改成交赎罪银（堆到黄泥冈）、通缉降一级
+        const n = BOUNTY_PER_STAR * stars, fine = BOUNTY_FINE * stars;
+        this.event(f.atk, '拿人领赏', `${score}。${P[f.atk].name}拿住了${P[f.def].name}，押送官府，领赏 ${n} 两；${P[f.def].name}交了 ${fine} 两赎罪银才放出来（通缉降一级）。`);
         this.cash(f.atk, n);
         this.repFx(f.atk, 'gov', 1);
         this.repFx(f.atk, 'lulin', -1);
+        this.charge(f.def, fine, null);
         this.repFx(f.def, 'gov', 1); // 吃了官司，抵一桩罪
-        this.sendToJail(f.def);
-        if (f.def === s.turn) s.again = false;
       } else {
         this.event(f.def, '拿人不成', `${score}。${P[f.def].name}打翻了来拿人的${P[f.atk].name}，扬长而去。`);
         this.charge(f.atk, BOUNTY_FAIL, f.def);
