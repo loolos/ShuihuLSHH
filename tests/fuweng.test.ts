@@ -193,6 +193,26 @@ describe('水浒大富翁 · 宋代玩法', () => {
     expect(robber.rep.gov).toBe(-1);
   });
 
+  it('官差只在别人买下的州县拿人，地主领举报赏', () => {
+    for (const owned of [false, true]) {
+      const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 3 });
+      g.s.round = 2; // 不是元宵
+      const me = g.s.players[0], owner = g.s.players[1];
+      me.rep.gov = -2;
+      owner.pos = tile('梁山泊');
+      const at = tile('阳谷县');
+      if (owned) g.s.owner[at] = 1;
+      (g as any).rand = () => 0; // 一定被认出来
+      const cash = owner.cash;
+      walk(g, 0, at - 4, 4);
+      declineAll(g);
+      if (owned) {
+        expect(me.jail).toBeGreaterThan(0);
+        expect(owner.cash).toBe(cash + 100); // 两颗星的举报赏，不收过路银
+      } else expect(me.jail).toBe(0);
+    }
+  });
+
   it('碰上被通缉的人能拿人领赏', () => {
     const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 6 });
     const target = g.s.players[1];

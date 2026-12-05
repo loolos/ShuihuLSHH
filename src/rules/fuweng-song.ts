@@ -71,6 +71,8 @@ export const BOUNTY_PER_STAR = 80;
 export const BOUNTY_FINE = 50;
 /** 被通缉的停在别人州县上，每颗星被官差认出来押进牢城营的机会（原 12%，负责人 2026-12-05 嫌坐牢太多） */
 export const ARREST_P = 0.06;
+/** 官差在谁的州县上拿住人，地主每颗星领的举报赏（官府出钱；负责人 2026-12-05） */
+export const REPORT_REWARD = 50;
 /** 拿人失手赔给对方的汤药钱 */
 export const BOUNTY_FAIL = 60;
 

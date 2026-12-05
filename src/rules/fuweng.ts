@@ -2,7 +2,7 @@
 // 纯规则，不依赖界面；界面在 src/game/fuweng.ts。设计见 docs/design/15.42.md。
 import { EVENTS, FACTION_NAMES, REP_MAX, REP_MIN, type Faction, type Fx, type PlaceEvent } from './fuweng-events.ts';
 import {
-  BOUNTY_FAIL, BOUNTY_PER_STAR, BOUNTY_FINE, ARREST_P, GUARD_COST, GUARD_POWER, HELP_FEE, HERO_POWER, LOOT_SHARE, MISSION_FINE, MISSIONS, NPC_ROB_P, NPC_ROB_POWER,
+  BOUNTY_FAIL, BOUNTY_PER_STAR, BOUNTY_FINE, ARREST_P, REPORT_REWARD, GUARD_COST, GUARD_POWER, HELP_FEE, HERO_POWER, LOOT_SHARE, MISSION_FINE, MISSIONS, NPC_ROB_P, NPC_ROB_POWER,
   ROB_FINE, SALT_BUY_AT, SALT_MAX, SALT_MIN, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE, SALT_START, WATER_TILES, YIN_MAX,
   JINGKANG_ROUND, dateOf, festivalOf, winChance,
 } from './fuweng-song.ts';
@@ -732,14 +732,17 @@ export class Fuweng {
       case 0:
         return this.encounter(who);
       case 1: {
-        // 通缉：停在别人的州县上，每颗星 ARREST_P 的机会被官差认出来；元宵金吾不禁
-        const stars = this.wanted(who);
-        if (!stars || this.isFest('yuanxiao') || t.kind !== 'town' || s.owner[p.pos] === who || this.rand() >= ARREST_P * stars) return 'go';
-        this.event(who, '官差拿人', `${t.name}的做公的认出了${p.name}的海捕文书（通缉${'★'.repeat(stars)}）。`);
+        // 通缉：停在别人买下的州县上（没主的不拿，负责人 2026-12-05），每颗星 ARREST_P 的机会被地主举报、官差拿人；元宵金吾不禁
+        const stars = this.wanted(who), owner = s.owner[p.pos];
+        if (!stars || this.isFest('yuanxiao') || t.kind !== 'town' || owner === null || owner === who || this.rand() >= ARREST_P * stars) return 'go';
+        this.event(who, '官差拿人', `${s.players[owner].name}在${t.name}认出了${p.name}的海捕文书（通缉${'★'.repeat(stars)}），报了官。`);
         if (p.rep.lulin >= 2 && this.rand() < 0.5) {
           this.log(`绿林兄弟半路劫了囚车，把${p.name}救走了！`, who);
           return 'go';
         }
+        // 地主领举报赏（官府出钱）
+        this.log(`${s.players[owner].name}举报有功，官府赏 ${REPORT_REWARD * stars} 两。`, owner);
+        this.cash(owner, REPORT_REWARD * stars);
         this.log(`${p.name}被拿下，押入牢城营。`, who);
         this.sendToJail(who);
         s.again = false;

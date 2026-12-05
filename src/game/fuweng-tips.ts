@@ -1,6 +1,6 @@
 // 水浒大富翁的玩法说明【新：负责人 2026-12-04：通缉、押运这些后加的机制第一次碰上时弹窗说明，带「不再显示这条提示」；别的机制也是】。
 // 每局里每条说明第一次碰上时弹一次；勾了「不再显示」就永远不弹（存在 localStorage）。顶上「玩法」按钮随时看全部。
-import { ARREST_P, BOUNTY_FINE, BOUNTY_PER_STAR, FESTIVALS, MISSIONS } from '../rules/fuweng-song.ts';
+import { ARREST_P, REPORT_REWARD, BOUNTY_FINE, BOUNTY_PER_STAR, FESTIVALS, MISSIONS } from '../rules/fuweng-song.ts';
 
 export type TipId =
   | 'basics' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'
@@ -66,7 +66,7 @@ export const TIPS: Tip[] = [
     id: 'wanted', title: '通缉',
     lines: [
       '官府关系是负几，就是通缉几颗星，头顶画红星。',
-      `被通缉的停在别人的州县上，每颗星有 ${Math.round(ARREST_P * 100)}% 的机会被官差认出来押进牢城营（元宵节不拿人）。`,
+      `被通缉的停在别人买下的州县上，每颗星有 ${Math.round(ARREST_P * 100)}% 的机会被地主报官、押进牢城营（没主的地不拿人，元宵节也不拿）。地主每颗星领 ${REPORT_REWARD} 两举报赏，被拿的这回不交过路银。`,
       '路上碰到没被通缉的好汉，对方可以拿你去领赏（见「悬赏拿人」）。被通缉时也接不到押运。',
       '降通缉：官府课税格多使 100 两打点、东京给太尉府送礼、柴家庄 +2 以上到沧州藏身；被别家拿住交了赎罪银也抵一桩罪（+1）。',
     ],
@@ -74,7 +74,7 @@ export const TIPS: Tip[] = [
   {
     id: 'arrest', title: '官差拿人',
     lines: [
-      '被通缉的停在别人的州县上，可能被官差认出来，直接押进牢城营。',
+      `被通缉的停在别人买下的州县上，可能被地主报官，直接押进牢城营；地主每颗星领 ${REPORT_REWARD} 两举报赏（这回不再收过路银）。`,
       '和绿林关系 +2 以上的，一半机会被兄弟劫了囚车救走。',
     ],
   },
