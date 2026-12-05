@@ -195,7 +195,6 @@ export const EVENTS: PlaceEvent[] = [
   { at: ['石碣村'], p: 0.3, title: '阮家请吃鱼', text: '阮小七捞了几尾金色鲤鱼请你吃酒，临走送你 50 两。', fx: [{ t: 'gain', n: 50 }] },
   { at: ['东溪村'], p: 0.3, title: '晁保正资助', text: '托塔天王晁盖仗义疏财，送你 80 两盘缠。', fx: [{ t: 'gain', n: 80 }] },
   { at: ['景阳冈'], notHero: 'wusong', p: 0.3, title: '冈上有大虫', text: '天色已晚，林子里跳出一只吊睛白额大虫！吓得往回跑 3 步。', fx: [{ t: 'back', n: 3 }] },
-  { at: ['十字坡酒店'], notHero: 'wusong', p: 0.3, when: ['others'], title: '人肉包子', text: '孙二娘的酒里下了蒙汗药，歇一回合。', fx: [{ t: 'skip' }] },
   { at: ['少华山', '桃花山'], p: 0.3, when: ['others', 'notFriend'], title: '喽啰剪径', text: '山上喽啰不认得你，剪径抢去 60 两。', fx: [{ t: 'pay', n: 60 }] },
   { at: ['青州'], p: 0.5, when: ['wanted'], title: '霹雳火巡城', text: '青州兵马总管秦明正在城中巡查，认出了你的海捕文书。使了 100 两才脱身。', fx: [{ t: 'pay', n: 100 }] },
   { at: ['高唐州'], p: 0.3, title: '高廉妖法', text: '知府高廉作起妖法，飞沙走石，迷了路。歇一回合。', fx: [{ t: 'skip' }] },

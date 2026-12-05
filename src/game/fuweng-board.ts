@@ -3,7 +3,7 @@
 import { mapFromJson, cropMap, type MapJson } from '../formats/map.ts';
 import type { Frame } from '../formats/image.ts';
 import { recolorLut, type RecolorGroup } from '../packs/recolor.ts';
-import { BOARD, GROUP_COLORS, LEVEL_NAMES, type GameState, type HeroId } from '../rules/fuweng.ts';
+import { BOARD, GROUP_COLORS, levelName, type GameState, type HeroId } from '../rules/fuweng.ts';
 import { frameToCanvas, manClassOf, type Assets } from './assets.ts';
 import { cellToWorld, worldToCell, HALF_H, HALF_W } from './iso.ts';
 import { packFaceUrl } from './packs.ts';
@@ -326,7 +326,7 @@ export class FuwengBoard {
       const sp = SPOTS[i];
       const w = this.world(sp.lot.x + 0.5, sp.lot.y + 0.5);
       const y = w.y + HALF_H * 1.45;
-      const sub = t.price ? (s.level[i] ? LEVEL_NAMES[s.level[i]] : s.owner[i] === null ? `${t.price}` : '') : t.kind === 'pot' && s.pot ? `${s.pot} 两` : '';
+      const sub = t.price ? (s.level[i] ? levelName(i, s.level[i]) : s.owner[i] === null ? `${t.price}` : '') : t.kind === 'pot' && s.pot ? `${s.pot} 两` : '';
       ctx.font = 'bold 26px "Noto Serif SC", "Songti SC", serif';
       const tw = Math.max(ctx.measureText(t.name).width, sub ? ctx.measureText(sub).width * 0.8 : 0) + 14;
       const h = sub ? 52 : 32;
