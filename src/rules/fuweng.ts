@@ -495,7 +495,8 @@ export class Fuweng {
    *  官府 -4 以下再翻倍；按 5 两取整，最少 20 两 */
   bailCost(who = this.s.turn): number {
     const r = this.s.players[who].rep;
-    let n = BAIL * BAIL_STAR_K[Math.min(5, this.wanted(who))];
+    // 负责人 2026-12-05：打点钱也跟着物价两年涨一成
+    let n = BAIL * BAIL_STAR_K[Math.min(5, this.wanted(who))] * this.priceK;
     n *= 1 - 0.1 * Math.max(0, r.gov);
     n *= 1 + 0.1 * Math.max(0, -r.lulin);
     if (r.gov <= -REP_TOP) n *= 2;
