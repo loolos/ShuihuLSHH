@@ -3,7 +3,7 @@
 import { EVENTS, FACTION_NAMES, REP_MAX, REP_MIN, REP_TOP, type Faction, type Fx, type PlaceEvent } from './fuweng-events.ts';
 import {
   BOUNTY_FAIL, BOUNTY_PER_STAR, BOUNTY_STAR_K, SMUGGLE_SALT_DROP, ARREST_P, REPORT_REWARD, GUARD_COST, GUARD_POWER, HELP_FEE, HERO_POWER, LEADER_SHARE, LOOT_SHARE, MISSION_FINE, MISSIONS, NPC_ROB_P, NPC_ROB_POWER,
-  ROB_FINE, SALT_BUY_AT, SALT_BUY_NOTE, SALT_MAX, SALT_MIN, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE, SALT_START, SHANG_SALT_BONUS, SHANG_INN_BONUS, SHANG_PORTS, TAKEOVER_RATE, TAKEOVER_REP, WATER_TILES, YIN_MAX,
+  ROB_FINE, SALT_BUY_AT, SALT_BUY_NOTE, SALT_MAX, SALT_MIN, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE, SALT_START, SHANG_SALT_BONUS, SHANG_INN_BONUS, SHANG_PORTS, YIN_DIVIDEND, TAKEOVER_RATE, TAKEOVER_REP, WATER_TILES, YIN_MAX,
   JINGKANG_ROUND, dateOf, festivalOf, winChance,
 } from './fuweng-song.ts';
 
@@ -1999,6 +1999,14 @@ export class Fuweng {
           this.cash(k, n);
           this.log(`${p.name}收来年租 ${n} 两。`, k);
         }
+      });
+    }
+    if (f.id === 'yanli') {
+      const each = Math.round(s.salt * YIN_DIVIDEND);
+      s.players.forEach((p, k) => {
+        if (p.out || !p.yin) return;
+        this.cash(k, each * p.yin);
+        this.log(`${p.name}手里 ${p.yin} 张盐引，每张分得 ${each} 两，共 ${each * p.yin} 两。`, k);
       });
     }
   }
