@@ -74,6 +74,8 @@ export const ROB_JAIL_DIFF = 3;
 export const ROB_FINE = 80;
 /** 帮着护送赢了，押运的谢每位帮手 */
 export const HELP_FEE = 50;
+/** 五家以上（八人局）劫纲时只问离押运队最近的几家帮哪边（负责人 2026-12-06：八人局只让最近的三家选） */
+export const JOIN_NEAR = 3, JOIN_NEAR_FROM = 5;
 /** 黄泥冈上七星聚义劫生辰纲的机会和力气 */
 export const NPC_ROB_P = 0.5;
 export const NPC_ROB_POWER = 3;

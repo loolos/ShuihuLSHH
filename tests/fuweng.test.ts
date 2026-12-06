@@ -1205,6 +1205,27 @@ describe('水浒大富翁 · 李逵劫法场（负责人 2026-12-06）', () => {
   });
 });
 
+describe('水浒大富翁 · 八人局劫纲只问最近的三家（负责人 2026-12-06）', () => {
+  it('五家以上只问离押运的最近三家；四家全问', () => {
+    const heroes = ['songjiang', 'wuyong', 'linchong', 'luzhishen', 'chaijin', 'wusong', 'daizong', 'shiqian'] as const;
+    const g = new Fuweng({ seats: seats([...heroes]), rounds: 0, seed: 1, board: 'big' });
+    const P = g.s.players;
+    P[0].pos = 10; P[0].convoy = { m: 0, left: 5, via: true, guard: false };
+    P[1].pos = 9; // 劫的
+    [2, 3, 4, 5, 6, 7].forEach((k, n) => (P[k].pos = [30, 12, 8, 20, 11, 39][n]));
+    g.s.fight = { kind: 'convoy', def: 0, atk: 1, defs: [], atks: [], resume: 0, at: 0 } as any;
+    g.s.queue = [];
+    (g as any).queueJoin();
+    expect(g.s.queue!.filter((q: any) => q.kind === 'join').map((q: any) => q.who)).toEqual([3, 4, 6]);
+    const g4 = new Fuweng({ seats: seats(['songjiang', 'wuyong', 'linchong', 'luzhishen']), rounds: 0, seed: 1 });
+    g4.s.players[0].convoy = { m: 0, left: 5, via: true, guard: false };
+    g4.s.fight = { kind: 'convoy', def: 0, atk: 1, defs: [], atks: [], resume: 0, at: 0 } as any;
+    g4.s.queue = [];
+    (g4 as any).queueJoin();
+    expect(g4.s.queue!.filter((q: any) => q.kind === 'join').map((q: any) => q.who)).toEqual([2, 3]);
+  });
+});
+
 describe('水浒大富翁 · 李逵只劫纲（负责人 2026-12-06）', () => {
   it('李逵不接押运，别人劫纲时不能帮护送', () => {
     const g = new Fuweng({ seats: seats(['likui', 'songjiang', 'wuyong']), rounds: 0, seed: 1 });
