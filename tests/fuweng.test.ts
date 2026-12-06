@@ -1095,11 +1095,12 @@ describe('水浒大富翁 · 花荣、李逵（负责人 2026-12-06）', () => {
     expect((g2 as any).encounter(0)).toBe('go');
   });
 
-  it('花荣百发百中：比武掷出 1、2 重掷一次，胜算也算进去', () => {
+  it('花荣百发百中：比武掷两颗骰子取大的，胜算也算进去', () => {
     const g = new Fuweng({ seats: seats(['huarong', 'songjiang']), rounds: 0, seed: 1 });
-    const seq = [1, 5, 3];
+    const seq = [2, 5, 6, 3];
     (g as any).die = () => seq.shift();
     expect((g as any).sureShot(0, (g as any).die())).toBe(5);
+    expect((g as any).sureShot(0, (g as any).die())).toBe(6);
     expect((g as any).sureShot(1, 1)).toBe(1);
     const f = { kind: 'axe', def: 1, atk: 0, defs: [], atks: [], resume: 0, at: 0 };
     const g2 = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 1 });
