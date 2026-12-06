@@ -176,7 +176,7 @@ export const HEROES: HeroDef[] = [
   { id: 'daizong', name: '戴宗', nick: '神行太保', skill: '神行法', text: '每次可选掷 1、2 或 3 颗骰子（只有掷 2 颗算对子）。', face: 'faces/daizong.png' },
   { id: 'shiqian', name: '时迁', nick: '鼓上蚤', skill: '飞檐走壁', text: '交过路银时有四成机会溜走不交；停在有别家好汉的格子上可以偷钱，掷骰定偷多少。', face: 'faces/shiqian.png' },
   { id: 'huarong', name: '花荣', nick: '小李广', skill: '神箭', text: '百步穿杨：劫纲、拿人不用走过对方，停下的地方往前 5 格内的也射得着，隔空放箭比武 +2。百发百中：比武时掷两颗骰子取大的。', face: 'faces/huarong.png' },
-  { id: 'likui', name: '李逵', nick: '黑旋风', skill: '双斧开路', text: '走过别家好汉身边可以抡斧子打一架，赢了抢对方 5% 的现银，输了赔汤药钱，打不打得赢都官府 -1。掷出对子斧劲上来，下一场比武 +1。劫法场：走过牢城营可以劫出坐牢的一家，收谢银。', face: 'faces/likui.png' },
+  { id: 'likui', name: '李逵', nick: '黑旋风', skill: '双斧开路', text: '走过别家好汉身边可以抡斧子打一架，赢了抢对方 5% 的现银，输了赔汤药钱，打不打得赢都官府 -1。掷出对子斧劲上来，下一场比武 +1。劫法场：走过牢城营可以掷骰劫出坐牢的一家收谢银，失手自己下狱。', face: 'faces/likui.png' },
 ];
 export const heroOf = (id: HeroId) => HEROES.find((h) => h.id === id)!;
 
@@ -417,6 +417,8 @@ export const STEAL_PCT = 0.02;
 export const AXE_PCT = 0.05, AXE_FAIL = 60;
 /** 李逵劫法场：走过或停在牢城营时劫出坐牢的人，被救的给的谢银（随物价）（负责人 2026-12-06） */
 export const RESCUE_FEE = 50;
+/** 劫法场掷骰（负责人 2026-12-06）：一颗骰子 + 本事 + 斧劲 + 绿林 +2 以上兄弟接应 +1，到 RESCUE_NEED 才劫得成；不成李逵自己下狱、官府 -1 */
+export const RESCUE_NEED = 6;
 /** 花荣百步穿杨：停下的地方往前几格内都射得着、隔空放箭比武加几 */
 export const ARROW_RANGE = 5, ARROW_POWER = 2;
 /** 时迁交过路银时溜走的机会（负责人 2026-12-06：本事改成 0 后增强技能，1/4 → 0.4） */
@@ -1324,12 +1326,26 @@ export class Fuweng {
     if (p.hero !== 'likui' || p.jail || p.out || !passed) return 'go';
     const targets = s.players.map((_, k) => k).filter((k) => k !== who && !s.players[k].out && s.players[k].jail > 0);
     if (!targets.length) return 'go';
-    const fee = this.inf(RESCUE_FEE);
+    const fee = this.inf(RESCUE_FEE), { add, parts } = this.rescueBonus(who);
+    const pc = Math.round(this.rescueOdds(who) * 100);
     return this.ask({
       kind: 'rescue', who, title: '劫法场',
-      text: `牢城营里关着${targets.map((k) => s.players[k].name).join('、')}。黑旋风抡起板斧杀进去，能劫出一家：被救的马上出狱，给你 ${fee} 两谢银（不够就有多少给多少）；你绿林 +1、官府 -1。`,
+      text: `牢城营里关着${targets.map((k) => s.players[k].name).join('、')}。黑旋风抡起板斧杀进去：掷一颗骰子${parts.length ? `（${parts.join('、')}，共 +${add}）` : ''}，到 ${RESCUE_NEED} 点就劫得成，被救的马上出狱，给你 ${fee} 两谢银（不够就有多少给多少），你绿林 +1、官府 -1；不到就被官兵拿住，自己下狱、官府 -1。胜算约 ${pc}%。`,
       options: [...targets.map((k) => ({ key: String(k), label: `劫出${s.players[k].name}（谢银 ${Math.min(fee, s.players[k].cash)} 两）` })), { key: 'no', label: '不管' }],
     });
+  }
+
+  /** 劫法场掷骰的加值：本事、斧劲、绿林兄弟接应 */
+  private rescueBonus(who: number): { add: number; parts: string[] } {
+    const p = this.s.players[who], parts: string[] = [];
+    if (HERO_POWER[p.hero]) parts.push(`本事 +${HERO_POWER[p.hero]}`);
+    if (p.fury) parts.push('斧劲 +1');
+    if (p.rep.lulin >= 2) parts.push('绿林兄弟接应 +1');
+    return { add: parts.reduce((t, x) => t + Number(x.split('+').pop()), 0), parts };
+  }
+  rescueOdds(who: number): number {
+    const need = RESCUE_NEED - this.rescueBonus(who).add;
+    return Math.max(0, Math.min(6, 7 - Math.max(1, need))) / 6;
   }
 
   /** 强买别人的地要花多少：地价 1.5 倍 + 建筑花费 */
@@ -1786,10 +1802,19 @@ export class Fuweng {
       case 'rescue':
         if (key !== 'no') {
           const k = Number(key), fee = Math.min(this.inf(RESCUE_FEE), P[k].cash);
-          P[k].jail = 0;
-          this.event(who, '劫法场', `${P[who].name}抡着两把板斧杀进牢城营，劫出了${P[k].name}。${P[k].name}谢他 ${fee} 两。`);
-          if (fee > 0) this.charge(k, fee, who);
-          this.repFx(who, 'lulin', 1);
+          const { add, parts } = this.rescueBonus(who), x = this.die();
+          P[who].fury = undefined;
+          const how = `掷 ${x}${parts.map((t) => `，${t}`).join('')}，共 ${x + add}（要 ${RESCUE_NEED}）`;
+          if (x + add >= RESCUE_NEED) {
+            P[k].jail = 0;
+            this.event(who, '劫法场', `${P[who].name}抡着两把板斧杀进牢城营（${how}），劫出了${P[k].name}。${P[k].name}谢他 ${fee} 两。`);
+            if (fee > 0) this.charge(k, fee, who);
+            this.repFx(who, 'lulin', 1);
+          } else {
+            this.event(who, '劫法场失手', `${P[who].name}杀进牢城营（${how}），寡不敌众，被官兵拿住，自己也关了进去。`);
+            this.sendToJail(who);
+            if (who === s.turn) s.again = false;
+          }
           this.repFx(who, 'gov', -1);
         }
         break;
@@ -2471,8 +2496,8 @@ export class Fuweng {
       case 'rescue': {
         // 谢银 + 绿林 − 官府；放出比自己富的人要掂量
         if (key === 'no') return 0;
-        const k = Number(key), lead = this.worth(k) - this.worth(who);
-        return Math.min(this.inf(RESCUE_FEE), P[k].cash) + this.repValue(who, 'lulin', 1) + this.repValue(who, 'gov', -1) - Math.max(0, Math.min(200, lead / 8));
+        const k = Number(key), lead = this.worth(k) - this.worth(who), w = this.rescueOdds(who);
+        return w * (Math.min(this.inf(RESCUE_FEE), P[k].cash) + this.repValue(who, 'lulin', 1) - Math.max(0, Math.min(200, lead / 8))) - (1 - w) * 150 + this.repValue(who, 'gov', -1);
       }
       case 'bribe': {
         // 只给身家比自己高的加罪：对方多坐几回合、出狱多花钱
