@@ -1191,11 +1191,16 @@ describe('水浒大富翁 · 李逵只劫纲（负责人 2026-12-06）', () => {
     k.pos = i;
     g.s.owner[i] = 1; g.s.level[i] = 3;
     (g as any).rand = () => 0;
+    const cash = [k.cash, g.s.players[1].cash];
     (g as any).likuiRaze(0);
     expect(g.s.level[i]).toBe(2);
+    expect(g.s.players[1].cash - cash[1]).toBe(k.cash === cash[0] ? -1 : cash[0] - k.cash); // 赔给楼主
+    expect(k.cash).toBeLessThan(cash[0]);
     g.s.owner[i] = 0;
+    const c2 = k.cash;
     (g as any).likuiRaze(0);
     expect(g.s.level[i]).toBe(1);
+    expect(k.cash).toBe(c2); // 自己的不赔
     (g as any).rand = () => 0.9;
     (g as any).likuiRaze(0);
     expect(g.s.level[i]).toBe(1);
