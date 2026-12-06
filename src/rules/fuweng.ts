@@ -1118,6 +1118,8 @@ export class Fuweng {
       if (P[f.def].convoy?.guard) add(dParts, '镖师', GUARD_POWER);
       if (f.troops) add(dParts, '调兵护纲', TROOP_POWER);
       if (P[f.def].rep.gov >= 2) add(dParts, '官府派兵接应', 1);
+      // 负责人 2026-12-06：押运的商帮 +4 以上也 +1（纲里也有商货，客商盼世道太平）
+      if (P[f.def].rep.shang >= REP_TOP) add(dParts, '商帮雇人护纲', 1);
       if (P[f.atk].rep.lulin >= 2) add(aParts, '绿林兄弟助阵', 1);
       // 负责人 2026-12-05：自己每有一座山寨，劫纲、劫寨时 +1
       add(aParts, `自家山寨 ${this.countKind(f.atk, 'camp')} 座出人`, this.countKind(f.atk, 'camp'));
