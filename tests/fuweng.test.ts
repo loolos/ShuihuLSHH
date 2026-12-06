@@ -1073,13 +1073,16 @@ describe('水浒大富翁 · 八人大棋盘（负责人 2026-12-06）', () => {
 });
 
 describe('水浒大富翁 · 花荣、李逵（负责人 2026-12-06）', () => {
-  it('李逵双斧开路：走过别家可以打一架，赢了抢 5% 现银、官府 -1；别人走过李逵不问', () => {
+  it('李逵双斧开路：停在别家那一格才能打一架（走过不算），赢了抢 5% 现银、官府 -1；别人走过李逵不问', () => {
     const g = new Fuweng({ seats: seats(['likui', 'songjiang']), rounds: 0, seed: 1 });
     const [k, q] = g.s.players;
     k.pos = 5; q.pos = 6; q.cash = 2000;
     (g as any).lastPath = [4, 5, 6];
     expect((g as any).encounter(1)).toBe('go');
     (g as any).lastPath = [6, 5];
+    expect((g as any).encounter(0)).toBe('go'); // 只是走过（负责人 2026-12-06）
+    k.pos = 6;
+    (g as any).lastPath = [5, 6];
     expect((g as any).encounter(0)).toBe('ask');
     expect(g.s.prompt?.kind).toBe('axe');
     g.s.prompt!.at = -1;
@@ -1241,20 +1244,20 @@ describe('水浒大富翁 · 李逵只劫纲（负责人 2026-12-06）', () => {
 });
 
 describe('水浒大富翁 · 李逵越狱（负责人 2026-12-06）', () => {
-  it('李逵坐牢时可以掷一颗骰子砍出去：到 8 点出狱、官府 -1、绿林 +1、接着照常掷骰；不到再挨一回合', () => {
+  it('李逵坐牢时可以掷一颗骰子砍出去：到 6 点出狱、官府 -1、绿林 +1、接着照常掷骰；不到再挨一回合', () => {
     const g = new Fuweng({ seats: seats(['likui', 'songjiang']), rounds: 0, seed: 1 });
     const k = g.s.players[0];
     k.pos = JAIL; k.jail = 1; k.rep.lulin = 0;
     g.s.phase = 'start';
     expect(g.canBreakOut()).toBe(true);
-    (g as any).die = () => 5; // 5 + 本事 2 = 7，不够
+    (g as any).die = () => 3; // 3 + 本事 2 = 5，不够
     const gov = k.rep.gov;
     expect(g.breakOut()).toBe(true);
     expect(k.jail).toBe(2);
     expect(g.s.phase).toBe('done');
     expect(k.rep.gov).toBe(gov);
     g.s.phase = 'start';
-    (g as any).die = () => 6; // 6 + 2 = 8
+    (g as any).die = () => 4; // 4 + 2 = 6
     expect(g.breakOut()).toBe(true);
     expect(k.jail).toBe(0);
     expect(g.s.phase).toBe('start');
