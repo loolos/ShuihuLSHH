@@ -474,6 +474,25 @@ describe('水浒大富翁 · 宋代玩法', () => {
     expect((g as any).fightPower({ ...f, kind: 'convoy', def: 1, atk: 0 }).dParts).toContain('商帮雇人护纲 +1');
   });
 
+  it('停在牢城营探监：使钱给牢里的别家罪加一等（负责人 2026-12-06）', () => {
+    for (let seed = 1; seed <= 6; seed++) {
+      const g = new Fuweng({ seats: seats(['songjiang', 'wusong', 'chaijin']), rounds: 0, seed });
+      const me = g.s.players[0], q = g.s.players[2];
+      q.jail = 2;
+      q.pos = JAIL;
+      q.rep.gov = 0;
+      walk(g, 0, JAIL - 4, 4);
+      while ((g.s.phase as string) === 'choice' && g.s.prompt!.kind !== 'bribe') g.choose(g.s.prompt!.options.length - 1);
+      expect(g.s.prompt?.kind).toBe('bribe');
+      expect(g.s.prompt!.options.map((o) => o.key)).toEqual(['2', 'no']);
+      const cash = me.cash;
+      g.choose(0);
+      expect(q.rep.gov).toBe(-1);
+      expect(g.wanted(2)).toBe(1);
+      expect(me.cash).toBe(cash - 100);
+    }
+  });
+
   it('劫囚车：掷骰不大于绿林才劫成，劫一次绿林 -1（负责人 2026-12-06）', () => {
     const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 1 });
     const me = g.s.players[0];

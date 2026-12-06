@@ -462,7 +462,7 @@ export class FuwengUI {
     const due = this.tipsDue;
     // 只看自己碰上的事（负责人 2026-12-04：碰到这件事才弹，不要一开局全弹）；「怎么玩」只在「玩法」里看
     if (g.cur.human && s.phase === 'buy' && g.offer === 'build') due.add('build');
-    if (p.jail) due.add('jail');
+    if (p.jail || ask?.kind === 'bribe') due.add('jail');
     if (ask?.kind === 'event') due.add('choice');
     const rep = JSON.stringify(p.rep);
     if (this.repShown !== null && rep !== this.repShown) {

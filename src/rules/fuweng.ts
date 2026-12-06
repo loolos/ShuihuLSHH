@@ -211,7 +211,7 @@ export interface Convoy {
   guard: boolean;
 }
 
-export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops';
+export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe';
 
 /** 等人做的选择；who 不一定是当前回合的人（路过的押运队、被拿的人、帮哪一边） */
 export interface Prompt {
@@ -321,6 +321,8 @@ export interface GameState {
 const START_CASH = 1500;
 /** arrive() 的步数（选完事以后从哪一步接着走；走完就照常结算） */
 const ARRIVE_STEPS = 8;
+/** 停在牢城营探监：使钱买通差拨，给牢里的一家罪加一等（官府 -1、通缉多一星；负责人 2026-12-06），跟着物价涨 */
+export const BRIBE_COST = 100;
 /** 劫寨（负责人 2026-12-05）：盖到第几级起别家能劫；最多拆几级；每点赢面抢走几成过路银；输了的汤药钱（每差一点再加一份）；输几点以上被庄客拿住送官 */
 export const RAID_LEVEL = 3, RAID_MAX_DOWN = 3, RAID_LOOT = 0.2, RAID_FEE = 50, RAID_JAIL_DIFF = 3;
 /** 劫寨要绿林几点、每劫一回用掉几点人情（负责人 2026-12-05：绿林 4 以上才能劫，要用掉人情；同日改成 +3） */
@@ -939,7 +941,7 @@ export class Fuweng {
       case 5:
         return this.offerSalt(who);
       case 7:
-        return this.offerRaid(who);
+        return t.kind === 'jail' ? this.offerBribe(who) : this.offerRaid(who);
       case 6:
         // 依次：好汉专属、要选择的、随机的；碰上一件就停
         for (const e of EVENTS) {
@@ -994,6 +996,19 @@ export class Fuweng {
       }
     }
     return 'go';
+  }
+
+  /** 停在牢城营（探监，自己没坐牢）：牢里有别家，可以使钱买通差拨给他罪加一等 */
+  private offerBribe(who: number): 'go' | 'ask' {
+    const s = this.s, p = s.players[who], cost = this.inf(BRIBE_COST);
+    if (p.jail || p.cash < cost) return 'go';
+    const targets = s.players.map((q, k) => k).filter((k) => k !== who && !s.players[k].out && s.players[k].jail > 0 && s.players[k].rep.gov > REP_MIN);
+    if (!targets.length) return 'go';
+    return this.ask({
+      kind: 'bribe', who, title: '买通差拨',
+      text: `牢里关着${targets.map((k) => s.players[k].name).join('、')}。使 ${cost} 两银子买通差拨，在案卷上给他添一桩罪：官府 -1，通缉多一颗星，打点出狱更贵，掷对子出狱也更难。`,
+      options: [...targets.map((k) => ({ key: String(k), label: `给${s.players[k].name}罪加一等（${cost} 两）` })), { key: 'no', label: '不了' }],
+    });
   }
 
   /** 强买别人的地要花多少：地价 1.5 倍 + 建筑花费 */
@@ -1353,6 +1368,14 @@ export class Fuweng {
           this.beats.push({ t: 'dice', who, dice: [n] });
           this.event(who, `查封${BOARD[i].name}`, `${P[who].name}告到官府，掷了 ${n} 点：${P[o].name}的${BOARD[i].name}贴上封条，${n} 回合里不收过路银；这回免了 ${saved} 两。`);
           this.repFx(who, 'gov', -SEAL_COST);
+        }
+        break;
+      case 'bribe':
+        if (key !== 'no') {
+          const k = Number(key), cost = this.inf(BRIBE_COST);
+          this.event(who, '罪加一等', `${P[who].name}使了 ${cost} 两银子买通差拨，给${P[k].name}的案卷上添了一桩罪。`);
+          this.charge(who, cost, null);
+          this.repFx(k, 'gov', -1);
         }
         break;
       case 'troops':
@@ -1946,6 +1969,13 @@ export class Fuweng {
       }
       case 'sellSalt':
         return key === 'sell' ? (p.cash < 200 ? 500 : s.salt - 80) : 0;
+      case 'bribe': {
+        // 只给身家比自己高的加罪：对方多坐几回合、出狱多花钱
+        if (key === 'no') return 0;
+        const k = Number(key), lead = this.worth(k) - this.worth(who);
+        if (lead <= 0 || p.cash < this.inf(BRIBE_COST) * 3) return -100;
+        return Math.min(150, lead / 10) - this.inf(BRIBE_COST) * 0.6;
+      }
       case 'raid': {
         // 赢了：省下过路银 + 抢的 + 对手拆楼（按一份过路银算）；输了：汤药钱（还可能坐牢）
         if (key === 'pay') return 0;
