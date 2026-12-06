@@ -1,10 +1,10 @@
 // 水浒大富翁的玩法说明【新：负责人 2026-12-04：通缉、押运这些后加的机制第一次碰上时弹窗说明，带「不再显示这条提示」；别的机制也是】。
 // 每局里每条说明第一次碰上时弹一次；勾了「不再显示」就永远不弹（存在 localStorage）。顶上「更多」→「玩法」随时看全部。
 import type { UnlockId } from '../../rules/fuweng/index.ts';
-import { ARREST_P, REPORT_REWARD, BOUNTY_PER_STAR, BOUNTY_STAR_K, FESTIVALS, MISSIONS, missionTurns } from '../../rules/fuweng/index.ts';
+import { ARREST_P, HERO_POWER, HEROES, REPORT_REWARD, BOUNTY_PER_STAR, BOUNTY_STAR_K, FESTIVALS, MISSIONS, missionTurns } from '../../rules/fuweng/index.ts';
 
 export type TipId =
-  | 'basics' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'
+  | 'basics' | 'heroes' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'
   | 'mission' | 'rob' | 'bounty' | 'raid' | 'festival'
   | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'breakout';
 
@@ -18,6 +18,13 @@ export interface Tip {
   open?: UnlockId;
 }
 
+/** 比武本事一览：「鲁智深、林冲 +2；武松 +1」（按 HERO_POWER 现算） */
+function powerList(): string {
+  const by = new Map<number, string[]>();
+  for (const h of HEROES) if (HERO_POWER[h.id]) by.set(HERO_POWER[h.id], [...(by.get(HERO_POWER[h.id]) ?? []), h.name]);
+  return [...by].sort((a, b) => b[0] - a[0]).map(([n, ns]) => `${ns.join('、')} +${n}`).join('；') + '；其余 0';
+}
+
 export const TIPS: Tip[] = [
   {
     id: 'basics', title: '怎么玩',
@@ -29,6 +36,13 @@ export const TIPS: Tip[] = [
       '有些玩法开局没有，按月份陆续开放（到时会弹一张「新玩法」）：四月起押运、劫纲、官差拿人、悬赏拿人；七月起盐引、节令，还有官府、绿林、商帮的本事（查封、陷害、调兵护纲、劫寨、劫牢、托眼线、强买）、花钱结交、买通差拨；第二年起贩私盐、仗义疏财。',
       '点棋盘上的地能看说明；右上「更多」里：「玩法」随时能看全部规则，「棋盘」能在地图和格子两种画面之间切换，还有电脑快进和音乐开关。',
     ],
+  },
+  {
+    // 负责人 2026-12-06：各家状态只写一句简要说明，详细的在「玩法」里看
+    id: 'heroes', title: '好汉本事',
+    get lines() {
+      return HEROES.map((h) => `${h.name}【${h.skill}】${HERO_POWER[h.id] ? `比武本事 +${HERO_POWER[h.id]}。` : ''}${h.detail}`);
+    },
   },
   {
     id: 'build', title: '盖楼',
@@ -134,7 +148,7 @@ export const TIPS: Tip[] = [
     lines: [
       '你掷骰走动时，路上（走过的或停下的格子）碰上插着镖旗的人，可以选劫纲。只有要劫的人走过去才算，押运的自己走过别人身边不会被劫。',
       '一开劫，其他每家各自选：帮着劫纲、帮着护送或者袖手旁观。',
-      '比武：两边带头的各掷一颗骰子，加本事（鲁智深、林冲 +2；武松、吴用、时迁、戴宗 +1）、每个帮手 +2（按人头算，帮手自己的本事不算）、镖师 +2，再看关系加成；平手算押运方赢。',
+      `比武：两边带头的各掷一颗骰子，加本事（${powerList()}）、每个帮手 +2（按人头算，帮手自己的本事不算）、镖师 +2，再看关系加成；平手算押运方赢。`,
       '劫成：劫的一方平分六成赏银，主犯另拿两成；官府只追主犯：主犯官府 -1、商帮 -1、绿林 +2（劫生辰纲这样的大纲 +3、花石纲 +4），帮手只绿林 +1、不扣声望；押运的丢了纲，罚 150 两、官府 -1；帮着护送的不受罚。',
       '没劫成：劫的一方每人赔押运的 80 两、官府 -1；输 3 点以上主犯当场被拿住送牢城营（帮手不坐牢）；帮着护送的每人得 50 两谢银（不加声望）。',
     ],
