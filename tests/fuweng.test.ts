@@ -597,7 +597,7 @@ describe('水浒大富翁 · 宋代玩法', () => {
 
   it('贩私盐：停在这格的人一起卖（盐引跌 20）或者告官举报（盐引涨 20），不问别家（负责人 2026-12-06）', () => {
     const ev = EVENTS.findIndex((e) => e.title === '贩私盐');
-    for (const [k, d, gov, lulin] of [[0, -20, -1, 1], [1, 20, 1, -2]]) {
+    for (const [k, d, gov, lulin, shang] of [[0, -20, -1, 1, -1], [1, 20, 1, -2, 1]]) {
       const g = new Fuweng({ seats: [{ hero: 'songjiang', human: true }, { hero: 'wusong', human: true }], rounds: 0, seed: 1 });
       const me = g.s.players[0];
       g.s.salt = 120;
@@ -607,6 +607,7 @@ describe('水浒大富翁 · 宋代玩法', () => {
       expect(g.s.salt).toBe(120 + d);
       expect(me.rep.gov).toBe(gov);
       expect(me.rep.lulin).toBe(lulin);
+      expect(me.rep.shang).toBe(shang);
       expect(g.s.prompt).toBeNull();
     }
   });
