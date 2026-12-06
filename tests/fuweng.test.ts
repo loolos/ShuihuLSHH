@@ -1168,3 +1168,36 @@ describe('水浒大富翁 · 李逵劫法场（负责人 2026-12-06）', () => {
     expect((g2 as any).offerRescue(0)).toBe('go');
   });
 });
+
+describe('水浒大富翁 · 李逵只劫纲（负责人 2026-12-06）', () => {
+  it('李逵不接押运，别人劫纲时不能帮护送', () => {
+    const g = new Fuweng({ seats: seats(['likui', 'songjiang', 'wuyong']), rounds: 0, seed: 1 });
+    const [k] = g.s.players;
+    k.pos = BOARD.findIndex((t) => t.name === MISSIONS[0].from);
+    (g as any).rand = () => 0;
+    expect((g as any).offerMission(0)).toBe('go');
+    // 吴用劫宋江的纲，李逵只能帮劫或旁观
+    g.s.players[1].convoy = { m: 0, left: 5, via: true, guard: false };
+    g.s.fight = { kind: 'convoy', def: 1, atk: 2, defs: [], atks: [], resume: 0, at: 0 } as any;
+    g.s.queue = [];
+    (g as any).queueJoin();
+    const ask = g.s.queue!.find((q: any) => q.kind === 'join' && q.who === 0)!;
+    expect(ask.options.map((o: any) => o.key)).toEqual(['atk', 'no']);
+  });
+
+  it('李逵天杀星：停在盖了楼的州县上有机会砍掉一级，自己的也砍', () => {
+    const g = new Fuweng({ seats: seats(['likui', 'songjiang']), rounds: 0, seed: 1 });
+    const k = g.s.players[0], i = BOARD.findIndex((t) => t.kind === 'town');
+    k.pos = i;
+    g.s.owner[i] = 1; g.s.level[i] = 3;
+    (g as any).rand = () => 0;
+    (g as any).likuiRaze(0);
+    expect(g.s.level[i]).toBe(2);
+    g.s.owner[i] = 0;
+    (g as any).likuiRaze(0);
+    expect(g.s.level[i]).toBe(1);
+    (g as any).rand = () => 0.9;
+    (g as any).likuiRaze(0);
+    expect(g.s.level[i]).toBe(1);
+  });
+});
