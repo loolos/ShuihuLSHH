@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { BOARD, Fuweng, HEROES, JAIL, UNLOCK, type HeroId } from '../src/rules/fuweng.ts';
-import { MISSIONS, SALT_PROFIT, dateOf } from '../src/rules/fuweng-song.ts';
+import { MISSIONS, leaderLulin, SALT_PROFIT, dateOf } from '../src/rules/fuweng-song.ts';
 import { EVENTS } from '../src/rules/fuweng-events.ts';
 
 const tile = (name: string) => BOARD.findIndex((t) => t.name === name);
@@ -714,14 +714,57 @@ describe('水浒大富翁 · 宋代玩法', () => {
       if (robbed) {
         expect(P[1].cash).toBe(cash[1] + 150 + 100); // 六成 300 两两人平分，主犯另拿 100
         expect(P[2].cash).toBe(cash[2] + 150);
-        expect(P[1].rep.lulin).toBe(rep[1].lulin + 2);
+        expect(P[1].rep.lulin).toBe(rep[1].lulin + 3); // 生辰纲是大纲，主犯绿林 +3
         expect(P[2].rep.lulin).toBe(rep[2].lulin + 1);
         expect(P[2].rep.gov).toBe(rep[2].gov);
         expect(P[2].rep.shang).toBe(rep[2].shang);
       } else {
         expect(P[3].cash).toBe(cash[3] + 50);
         expect(P[3].rep).toEqual(rep[3]);
+        expect(P[1].jail).toBeGreaterThan(0); // 输了 3 点以上，主犯当场坐牢
       }
+    }
+  });
+
+  it('花石纲是超大纲，第四年起才有人托；劫成主犯绿林 +4（负责人 2026-12-06）', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
+    const p = g.s.players[0];
+    p.pos = tile('无为军');
+    (g as any).rand = () => 0;
+    g.s.round = 36;
+    expect((g as any).offerMission(0)).toBe('go');
+    g.s.round = 37;
+    expect((g as any).offerMission(0)).toBe('ask');
+    expect(g.s.prompt?.title).toBe('押运花石纲');
+    expect(leaderLulin(800)).toBe(4);
+  });
+
+  it('劫纲要劫的人走过押运的才算，反过来不问（负责人 2026-12-06）', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
+    const [a, b] = g.s.players;
+    a.convoy = { m: 1, left: 2, via: false, guard: false };
+    a.pos = 5; b.pos = 3;
+    (g as any).lastPath = [3, 4, 5];
+    expect((g as any).encounter(0)).toBe('go');
+    (g as any).lastPath = [4, 5];
+    expect((g as any).encounter(1)).toBe('ask');
+    expect(g.s.prompt?.kind).toBe('convoy');
+  });
+
+  it('劫小纲主犯绿林 +2；劫纲输得不多主犯不坐牢（负责人 2026-12-06）', () => {
+    for (const robbed of [true, false]) {
+      const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
+      const P = g.s.players;
+      P[0].convoy = { m: 1, left: 2, via: false, guard: false }; // 茶纲 250
+      const rep = P.map((p) => ({ ...p.rep }));
+      g.s.fight = { kind: 'convoy', def: 0, atk: 1, atks: [], defs: [], resume: 0, at: 0 };
+      // 劫成：6 比 1；没劫成：只输 2 点
+      const { a, d } = (g as any).fightPower(g.s.fight);
+      const [x, y] = robbed ? [6, 1] : [3, 3 + a - d + 2];
+      (g as any).die = (() => { let n = 0; return () => (n++ ? y : x); })();
+      (g as any).resolveFight();
+      if (robbed) expect(P[1].rep.lulin).toBe(rep[1].lulin + 2);
+      else expect(P[1].jail).toBe(0);
     }
   });
 

@@ -15,13 +15,18 @@ export interface Mission {
   yin?: number;
   /** 接下以后还能走几回合 */
   turns: number;
+  /** 第几轮起才有人托（负责人 2026-12-06：超大纲花石纲第四年起才出） */
+  fromRound?: number;
   text: string;
 }
 
+/** 超大纲花石纲第几轮起有（第四年正月） */
+export const HUASHI_ROUND = 37;
+
 export const MISSIONS: Mission[] = [
   {
-    name: '花石纲', from: '无为军', to: '东京', reward: 250, turns: 2,
-    text: '朱勔在苏杭设应奉局，搜罗太湖石、奇花异木，用纲船运往东京给官家修艮岳。',
+    name: '花石纲', from: '无为军', to: '东京', reward: 800, turns: 2, fromRound: HUASHI_ROUND,
+    text: '朱勔在苏杭设应奉局，搜罗太湖石、奇花异木，用纲船运往东京给官家修艮岳；这几年越运越多，是天下第一等的大纲。',
   },
   {
     name: '茶纲', from: '江州', to: '大名府', reward: 250, turns: 2,
@@ -46,6 +51,11 @@ export const MISSION_FINE = 150;
 export const LOOT_SHARE = 0.6;
 /** 劫纲得手，主犯在平分之外另拿赏银的几成（负责人 2026-12-06） */
 export const LEADER_SHARE = 0.2;
+/** 劫纲得手主犯加的绿林：超大纲（花石纲，赏银 ≥ HUGE_CONVOY）+4，大纲（生辰纲，≥ BIG_CONVOY）+3，别的 +2（负责人 2026-12-06：大纲主犯声望加成更多） */
+export const BIG_CONVOY = 400, HUGE_CONVOY = 700;
+export const leaderLulin = (reward: number) => (reward >= HUGE_CONVOY ? 4 : reward >= BIG_CONVOY ? 3 : 2);
+/** 劫纲输了这么多点以上，主犯当场被拿住送牢城营（负责人 2026-12-06） */
+export const ROB_JAIL_DIFF = 3;
 /** 劫纲失手，每个劫匪赔给押运的 */
 export const ROB_FINE = 80;
 /** 帮着护送赢了，押运的谢每位帮手 */
