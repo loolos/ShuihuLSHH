@@ -485,6 +485,9 @@ export class FuwengUI {
     const off = tipsOff();
     for (const t of TIPS) {
       if (!due.has(t.id) || this.tipsSeen.has(t.id)) continue;
+      // 还没开放的机制先不讲，留到开放以后（负责人 2026-12-06）
+      if (t.open && !g.open(t.open)) continue;
+      due.delete(t.id);
       this.tipsSeen.add(t.id);
       if (off.has(t.id)) continue;
       // 押运、劫纲连着来时，先讲押运
@@ -497,7 +500,8 @@ export class FuwengUI {
       await this.showTips([t.id]);
       if (epoch !== this.epoch) return;
     }
-    due.clear();
+    // 没开放的留着，开放以后再弹；别的清掉
+    for (const id of [...due]) if (!TIPS.some((t) => t.id === id && t.open && !g.open(t.open))) due.delete(id);
   }
 
   /** 对决动画：两边带头的好汉对面站，点一下掷骰，骰子转一会儿停下、亮出点数和胜负，再点一下收起 */
