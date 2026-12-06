@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { BOARD, Fuweng, HEROES, JAIL, type HeroId } from '../src/rules/fuweng.ts';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { BOARD, Fuweng, HEROES, JAIL, UNLOCK, type HeroId } from '../src/rules/fuweng.ts';
 import { MISSIONS, SALT_PROFIT, dateOf } from '../src/rules/fuweng-song.ts';
 import { EVENTS } from '../src/rules/fuweng-events.ts';
 
@@ -18,6 +18,48 @@ const walk = (g: Fuweng, who: number, from: number, n: number) => {
 };
 
 const seats = (ids: HeroId[]) => ids.map((hero) => ({ hero, human: false }));
+
+// 各机制的测试不管第几轮：先全部开放，分批开放另有一条测试用真的轮数
+const REAL_UNLOCK = { ...UNLOCK };
+const openAll = () => Object.assign(UNLOCK, Object.fromEntries(Object.keys(UNLOCK).map((k) => [k, 1])));
+const realUnlock = () => Object.assign(UNLOCK, REAL_UNLOCK);
+beforeAll(openAll);
+afterAll(realUnlock);
+
+describe('水浒大富翁 · 分批开放（负责人 2026-12-06）', () => {
+  it('押运、拿人第 4 轮起，盐引、节令第 7 轮起，各势力本事、花钱结交、买通差拨第二年起', () => {
+    realUnlock();
+    try {
+      const g = new Fuweng({ seats: seats(['songjiang', 'wusong']), rounds: 0, seed: 1 });
+      const me = g.s.players[0];
+      me.rep.gov = 5; me.rep.lulin = 5;
+      g.s.round = 1;
+      expect(g.open('convoy')).toBe(false);
+      expect(g.festival).toBeUndefined();
+      expect(g.canFrame()).toBe(false);
+      expect(g.canFixRoll()).toBe(false);
+      g.s.round = 4;
+      expect(g.open('convoy') && g.open('law')).toBe(true);
+      expect(g.open('salt')).toBe(false);
+      g.s.round = 7;
+      expect(g.open('salt') && g.open('fest')).toBe(true);
+      g.s.round = 8;
+      expect(g.festival?.id).toBe('zhongqiu');
+      expect(g.canFrame()).toBe(false);
+      g.s.round = 13;
+      expect(g.canFrame()).toBe(true);
+      expect(g.canFixRoll()).toBe(true);
+      // 盐引没开放时：东京不问买盐引
+      g.s.round = 1;
+      me.rep.gov = 0; me.rep.lulin = 0;
+      const at = tile('东京');
+      walk(g, 0, at - 4, 4);
+      expect(g.s.prompt?.kind).not.toBe('buySalt');
+    } finally {
+      openAll();
+    }
+  });
+});
 
 describe('水浒大富翁', () => {
   it('棋盘 28 格，四角是梁山泊、牢城营、黄泥冈、吃官司', () => {
