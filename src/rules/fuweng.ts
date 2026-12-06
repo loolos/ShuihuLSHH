@@ -1294,7 +1294,7 @@ export class Fuweng {
       s.queue!.push({
         kind: 'join', who: j, resume: ARRIVE_STEPS, at: -1,
         title: `${s.players[f.atk].name}劫${s.players[f.def].name}的${m.name}`,
-        text: `江湖上传开了：${s.players[f.atk].name}要劫${s.players[f.def].name}押的${m.name}（赏银 ${this.inf(m.reward)} 两）。帮劫纲的：劫成了一起平分六成赏银（主犯另拿两成、绿林 +2），每人官府 -1、绿林 +1、商帮 -1；没劫成每人赔押运的 ${this.inf(ROB_FINE)} 两、官府 -1。帮护送的：护住了得 ${this.inf(HELP_FEE)} 两谢银（不加声望）；被劫走也不受罚。每个帮手比武 +2。`,
+        text: `江湖上传开了：${s.players[f.atk].name}要劫${s.players[f.def].name}押的${m.name}（赏银 ${this.inf(m.reward)} 两）。帮劫纲的：劫成了一起平分六成赏银、绿林 +1，官府只追主犯，帮手不扣官府和商帮（主犯另拿两成、绿林 +2、官府 -1、商帮 -1）；没劫成每人赔押运的 ${this.inf(ROB_FINE)} 两、官府 -1。帮护送的：护住了得 ${this.inf(HELP_FEE)} 两谢银（不加声望）；被劫走也不受罚。每个帮手比武 +2。`,
         options: [{ key: 'atk', label: '帮着劫纲' }, { key: 'def', label: '帮着护送' }, { key: 'no', label: '袖手旁观' }],
       });
     });
@@ -1328,9 +1328,12 @@ export class Fuweng {
         P[f.def].convoy = null;
         for (const k of robbers) {
           this.cash(k, k === f.atk ? share + extra : share);
-          this.repFx(k, 'gov', -1);
+          // 负责人 2026-12-06：劫成了官府只追主犯，帮手不扣官府、商帮
+          if (k === f.atk) {
+            this.repFx(k, 'gov', -1);
+            this.repFx(k, 'shang', -1); // 纲里也有商货
+          }
           this.repFx(k, 'lulin', k === f.atk ? 2 : 1); // 主犯在绿林里出了名
-          this.repFx(k, 'shang', -1); // 纲里也有商货
         }
         this.log(`${P[f.def].name}失陷官物，和误期一样罚银 ${this.inf(MISSION_FINE)} 两。`, f.def);
         this.charge(f.def, this.inf(MISSION_FINE), null);
@@ -2124,7 +2127,7 @@ export class Fuweng {
         const f = s.fight!, m = MISSIONS[P[f.def].convoy!.m];
         if (key === 'atk') {
           const w = this.fightOdds({ ...f, atks: [...f.atks, who] });
-          return (w * this.inf(m.reward) * LOOT_SHARE) / (f.atks.length + 2) - (1 - w) * this.inf(ROB_FINE) + this.repValue(who, 'gov', -1) + this.repValue(who, 'lulin', 1);
+          return (w * this.inf(m.reward) * LOOT_SHARE) / (f.atks.length + 2) - (1 - w) * (this.inf(ROB_FINE) - this.repValue(who, 'gov', -1)) + w * this.repValue(who, 'lulin', 1);
         }
         const w = 1 - this.fightOdds({ ...f, defs: [...f.defs, who] });
         return w * this.inf(HELP_FEE);
