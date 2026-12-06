@@ -90,7 +90,8 @@ export const modalMethods = {
         const power = el('div', 'fw-duel-power');
         for (const t of side.parts.length ? side.parts : ['没有加成']) power.append(el('div', undefined, t));
         col.append(power);
-        const d = el('div', 'fw-duel-die', '🎲');
+        const d = el('div', 'fw-duel-die', side.dice ? '🎲🎲' : '🎲');
+        if (side.dice) col.append(el('div', 'fw-duel-help', '百发百中：掷两颗取大的'));
         dice.push(d);
         col.append(d);
         sides.push(col);
@@ -110,11 +111,24 @@ export const modalMethods = {
           result.textContent = '……';
           // 骰子乱转 0.9 秒再停
           timer = window.setInterval(() => {
-            for (const d of dice) d.textContent = DICE[1 + Math.floor(Math.random() * 6)];
+            const spin = () => DICE[1 + Math.floor(Math.random() * 6)];
+            [atk, def].forEach((side, k) => (dice[k].textContent = side.dice ? `${spin()} ${spin()}` : spin()));
           }, 70);
           window.setTimeout(() => {
             clearInterval(timer);
-            [atk, def].forEach((side, k) => (dice[k].textContent = `${DICE[side.roll]} ${side.roll}${side.power ? ` + ${side.power} = ${side.roll + side.power}` : ''}`));
+            [atk, def].forEach((side, k) => {
+              const sum = `${side.power ? ` + ${side.power} = ${side.roll + side.power}` : ''}`;
+              if (!side.dice) {
+                dice[k].textContent = `${DICE[side.roll]} ${side.roll}${sum}`;
+                return;
+              }
+              // 花荣百发百中：两颗都摆出来，取的那颗亮、另一颗划掉（负责人 2026-12-06）
+              const keep = side.dice.indexOf(side.roll);
+              dice[k].replaceChildren(
+                ...side.dice.map((v, j) => el('span', j === keep ? 'fw-die-keep' : 'fw-die-drop', DICE[v])),
+                el('span', 'fw-die-note', `掷 ${side.dice.join('、')}，取 ${side.roll}${sum}`),
+              );
+            });
             sides[atkWin ? 0 : 1].classList.add('win');
             sides[atkWin ? 1 : 0].classList.add('lose');
             const winner = atkWin ? atk : def;

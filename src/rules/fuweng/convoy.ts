@@ -145,11 +145,12 @@ export const convoyMethods = {
       p.fury = undefined;
     }
     const d = parts.reduce((t, x) => t + Number(x.split('+').pop()), 0);
+    this.shots.clear();
     const x = this.die(), y = this.sureShot(who, this.die());
     this.beats.push({
       t: 'fight', who, title: `七星聚义 · 劫${m.name}`, atkWin: x + NPC_ROB_POWER > y + d,
       atk: { ids: [], npc: '晁盖等七星', label: '劫纲', roll: x, power: NPC_ROB_POWER, parts: [`七条好汉 +${NPC_ROB_POWER}`] },
-      def: { ids: [who], label: '押运', roll: y, power: d, parts },
+      def: { ids: [who], label: '押运', roll: y, power: d, parts, ...this.shotOf(who) },
     });
     this.event(who, '七星聚义', `晁盖、吴用七条好汉扮作贩枣客人，在${m.via}上拿蒙汗药酒等着${p.name}的${m.name}。比武：好汉们掷 ${x}，七条好汉 +${NPC_ROB_POWER}，共 ${x + NPC_ROB_POWER}；${p.name}掷 ${y}${parts.map((t) => `，${t}`).join('')}，共 ${y + d}。`);
     if (x + NPC_ROB_POWER > y + d) {

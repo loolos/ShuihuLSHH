@@ -143,8 +143,8 @@ export const factionMethods = {
     const atkWin = diff > 0;
     this.beats.push({
       t: 'fight', who: f.atk, atkWin, title: `劫寨 · ${t.name}`,
-      atk: { ids: [f.atk], label: '劫寨', roll: x, power: a, parts: aParts },
-      def: { ids: [f.def], label: '守寨', roll: y, power: d, parts: dParts },
+      atk: { ids: [f.atk], label: '劫寨', roll: x, power: a, parts: aParts, ...this.shotOf(f.atk) },
+      def: { ids: [f.def], label: '守寨', roll: y, power: d, parts: dParts, ...this.shotOf(f.def) },
     });
     const how = (roll: number, parts: string[], tot: number) => `掷 ${roll}${parts.map((q) => `，${q}`).join('')}，共 ${tot}`;
     const score = `${A.name}${how(x, aParts, x + a)}；${D.name}${how(y, dParts, y + d)}`;
