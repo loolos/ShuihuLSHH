@@ -118,7 +118,7 @@ export const HEROES: HeroDef[] = [
   { id: 'linchong', name: '林冲', nick: '豹子头', skill: '禁军教头', text: '别人停在他的地上，过路银多收四分之一；发配牢城营后下回合直接出狱。', face: 11 },
   { id: 'luzhishen', name: '鲁智深', nick: '花和尚', skill: '占山为王', text: '自己山寨的过路银翻倍。', face: 16 },
   { id: 'chaijin', name: '柴进', nick: '小旋风', skill: '大官人', text: '开局多带 300 两，买地、盖楼、扩建九折；停在自己的地上一次能连盖两级（别人一次一级）。', face: 26 },
-  { id: 'wusong', name: '武松', nick: '行者', skill: '打虎英雄', text: '有仇必报：谁收了他过路银、偷他劫他拿他害他，三回合内两人碰上（谁走到谁都算）可以寻仇比武，赢了加倍讨回。三碗不过冈：停在酒店或酒肆以上的州县能喝酒，每碗比武 +1，醉意管 3 回合，喝多了可能醉倒歇一回合。', face: 'faces/wusong.png' },
+  { id: 'wusong', name: '武松', nick: '行者', skill: '打虎英雄', text: '有仇必报：谁收了他过路银、偷他劫他拿他害他，三回合内武松走过仇家可以寻仇比武，赢了加倍讨回。三碗不过冈：停在酒店或酒肆以上的州县能喝酒，每碗下一场比武 +1，打完就醒，喝多了可能醉倒歇一回合。', face: 'faces/wusong.png' },
   { id: 'daizong', name: '戴宗', nick: '神行太保', skill: '神行法', text: '每次可选掷 1、2 或 3 颗骰子（只有掷 2 颗算对子）。', face: 'faces/daizong.png' },
   { id: 'shiqian', name: '时迁', nick: '鼓上蚤', skill: '飞檐走壁', text: '交过路银时有四分之一的机会溜走不交；停在有别家好汉的格子上可以偷钱，掷骰定偷多少。', face: 'faces/shiqian.png' },
 ];
@@ -203,8 +203,8 @@ export interface Player {
   shield?: number;
   /** 武松记的仇（负责人 2026-12-06：有仇必报）：仇家、那笔账、到第几轮为止、怎么结的仇 */
   grudge?: { who: number; amt: number; until: number; why: string };
-  /** 武松的醉意（三碗不过冈）：几碗（每碗比武 +1）、还剩几回合 */
-  drunk?: { n: number; left: number };
+  /** 武松的醉意（三碗不过冈）：几碗（每碗比武 +1），打一架就用完（负责人 2026-12-06） */
+  drunk?: { n: number };
 }
 
 export interface Convoy {
@@ -343,9 +343,9 @@ export const DONATE_PLACES: Record<string, { f: Faction; base: number; title: st
 export const BRIBE_COST = 100;
 /** 时迁停在有别家好汉的格子上可以偷钱：掷一颗骰子，每点偷对方现银的 STEAL_PCT（负责人 2026-12-06：按对方银两的比例） */
 /** 武松有仇必报：记仇管几轮、寻仇赢了讨回几倍、输了赔多少（负责人 2026-12-06） */
-export const GRUDGE_ROUNDS = 3, REVENGE_MUL = 2, REVENGE_FAIL = 60, GRUDGE_CAP = 200;
+export const GRUDGE_ROUNDS = 3, REVENGE_MUL = 2, REVENGE_FAIL = 60;
 /** 武松三碗不过冈：最多几碗、醉意管几回合、每碗酒钱 */
-export const DRUNK_MAX = 3, DRUNK_TURNS = 3, DRINK_COST = 10;
+export const DRUNK_MAX = 3, DRINK_COST = 10;
 export const STEAL_PCT = 0.015;
 /** 劫寨（负责人 2026-12-05）：盖到第几级起别家能劫；最多拆几级；每点赢面抢走几成过路银；输了的汤药钱（每差一点再加一份）；输几点以上被庄客拿住送官 */
 export const RAID_LEVEL = 3, RAID_MAX_DOWN = 3, RAID_LOOT = 0.2, RAID_FEE = 50, RAID_JAIL_DIFF = 3;
@@ -862,6 +862,10 @@ export class Fuweng {
     if (HERO_POWER[p.hero]) parts.push(`本事 +${HERO_POWER[p.hero]}`);
     if (c.guard) parts.push(`镖师 +${GUARD_POWER}`);
     if (p.rep.gov >= 2) parts.push('官府派兵接应 +1');
+    if (p.drunk) {
+      parts.push(`醉意 +${p.drunk.n}`);
+      p.drunk = undefined;
+    }
     const d = parts.reduce((t, x) => t + Number(x.split('+').pop()), 0);
     const x = this.die(), y = this.die();
     this.beats.push({
@@ -1082,8 +1086,8 @@ export class Fuweng {
     for (let d = 1; d < s.players.length; d++) {
       const j = (who + d) % s.players.length, q = s.players[j];
       if (q.out || q.jail || !path.has(q.pos)) continue;
-      // 负责人 2026-12-06：武松有仇必报，三回合内两人碰上，谁走到谁都算
-      const avenger = this.grudgeOn(who, j) ? who : this.grudgeOn(j, who) ? j : -1;
+      // 负责人 2026-12-06：武松有仇必报，三回合内武松走过仇家（原先谁走到谁都算）
+      const avenger = this.grudgeOn(who, j) ? who : -1; // 负责人 2026-12-06 改：必须武松自己走过仇家
       if (avenger >= 0) {
         const foe = avenger === who ? j : who, g = s.players[avenger].grudge!;
         const fr: Fight = { kind: 'revenge', def: foe, atk: avenger, defs: [], atks: [], resume: 0, at: 0 };
@@ -1152,7 +1156,6 @@ export class Fuweng {
   private grudge(victim: number, foe: number | null, amt: number, why: string) {
     const s = this.s, p = s.players[victim];
     if (p.hero !== 'wusong' || foe === null || foe === victim || p.out || s.players[foe].out || amt <= 0) return;
-    amt = Math.min(amt, this.inf(GRUDGE_CAP)); // 记的账有上限（随物价），后期过路银太大
     p.grudge = { who: foe, amt, until: s.round + GRUDGE_ROUNDS, why };
     this.log(`${p.name}记下了${s.players[foe].name}的仇（${amt} 两），${GRUDGE_ROUNDS} 回合内碰上可以寻仇。`, victim);
   }
@@ -1167,7 +1170,7 @@ export class Fuweng {
     const opts = [1, 2, 3].filter((b) => b <= room).map((b) => ({ key: String(b), label: `喝 ${b} 碗（${cost * b} 两${b > 1 ? `，${b - 1}/6 醉倒` : ''}）` }));
     return this.ask({
       kind: 'drink', who, title: '三碗不过冈',
-      text: `${t.name}有好酒。武松每喝一碗，比武（劫纲、护纲、拿人、寻仇、劫寨）+1，最多 ${DRUNK_MAX} 碗，醉意管 ${DRUNK_TURNS} 回合（再喝重新算）。一次喝两碗以上，掷骰不大于碗数减一就醉倒，下回合歇一回合。${have ? `现在已经有 ${have} 碗的醉意。` : ''}`,
+      text: `${t.name}有好酒。武松每喝一碗，比武（劫纲、护纲、拿人、寻仇、劫寨）+1，最多 ${DRUNK_MAX} 碗，醉意留到下一场比武，打完就用完。一次喝两碗以上，掷骰不大于碗数减一就醉倒，下回合歇一回合。${have ? `现在已经有 ${have} 碗的醉意。` : ''}`,
       options: [...opts, { key: 'no', label: '不喝' }],
     });
   }
@@ -1380,6 +1383,11 @@ export class Fuweng {
     const s = this.s, f = s.fight!, P = s.players;
     s.fight = null;
     const { a, d, aParts, dParts } = this.fightPower(f);
+    // 负责人 2026-12-06：醉意打一架就用完
+    for (const k of [f.atk, f.def]) if (P[k].drunk) {
+      P[k].drunk = undefined;
+      this.log(`${P[k].name}这一架打完，酒劲也过了。`, k);
+    }
     const x = this.die(), y = this.die();
     const side = (lead: number, help: number[]) => [lead, ...help].map((k) => P[k].name).join('、');
     const atkWin = x + a > y + d;
@@ -1607,8 +1615,8 @@ export class Fuweng {
         if (key !== 'no') {
           const b = Number(key), cost = this.inf(DRINK_COST) * b, o = s.owner[P[who].pos];
           const n = Math.min(DRUNK_MAX, (P[who].drunk?.n ?? 0) + b);
-          P[who].drunk = { n, left: DRUNK_TURNS };
-          this.log(`${P[who].name}连喝 ${b} 碗，付酒钱 ${cost} 两${o !== null && o !== who ? `给${P[o].name}` : ''}，醉意 ${n} 碗（比武 +${n}，管 ${DRUNK_TURNS} 回合）。`, who);
+          P[who].drunk = { n };
+          this.log(`${P[who].name}连喝 ${b} 碗，付酒钱 ${cost} 两${o !== null && o !== who ? `给${P[o].name}` : ''}，醉意 ${n} 碗（下一场比武 +${n}）。`, who);
           this.charge(who, cost, o !== null && o !== who ? o : null);
           if (b > 1) {
             const d = this.die();
@@ -2083,10 +2091,6 @@ export class Fuweng {
       }
       const p = this.cur;
       if (p.out) continue;
-      if (p.drunk && --p.drunk.left <= 0) {
-        p.drunk = undefined;
-        this.log(`${p.name}酒醒了。`);
-      }
       if (p.skip) {
         p.skip = false;
         this.log(`${p.name}还没醒过来，歇这一回合。`);
