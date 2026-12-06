@@ -173,7 +173,7 @@ export const fightMethods = {
       s.queue!.push({
         kind: 'join', who: j, resume: ARRIVE_STEPS, at: -1,
         title: `${s.players[f.atk].name}劫${s.players[f.def].name}的${m.name}`,
-        text: `江湖上传开了：${s.players[f.atk].name}要劫${s.players[f.def].name}押的${m.name}（赏银 ${this.inf(m.reward)} 两）。帮劫纲的：劫成了一起平分六成赏银、绿林 +1，官府只追主犯，帮手不扣官府和商帮（主犯另拿两成、绿林 +${leaderLulin(m.reward)}、官府 -1、商帮 -1）；没劫成每人赔押运的 ${this.inf(ROB_FINE)} 两、官府 -1（输 ${ROB_JAIL_DIFF} 点以上主犯坐牢，帮手不坐）。帮护送的：护住了得 ${this.inf(HELP_FEE)} 两谢银，官府或商帮随机 +1；被劫走也不受罚。每个帮手比武 +2。`,
+        text: `江湖上传开了：${s.players[f.atk].name}要劫${s.players[f.def].name}押的${m.name}（赏银 ${this.inf(m.reward)} 两）。帮劫纲的：劫成了一起平分六成赏银、绿林 +1，官府只追主犯，帮手不扣官府和商帮（主犯另拿两成、绿林 +${leaderLulin(m.reward)}、官府 -1、商帮 -1）；没劫成每人赔押运的 ${this.inf(ROB_FINE)} 两、官府 -1（输 ${ROB_JAIL_DIFF} 点以上主犯坐牢，帮手不坐；主犯身上有通缉，护纲的几家平分悬赏，押运的官府 +1）。帮护送的：护住了得 ${this.inf(HELP_FEE)} 两谢银，官府或商帮随机 +1；被劫走也不受罚。每个帮手比武 +2。`,
         // 李逵只帮劫、不帮护送（负责人 2026-12-06）
         options: [{ key: 'atk', label: '帮着劫纲' }, ...(q.hero === 'likui' ? [] : [{ key: 'def', label: '帮着护送' }]), { key: 'no', label: '袖手旁观' }],
       });
@@ -238,6 +238,7 @@ export const fightMethods = {
         }
         // 负责人 2026-12-06：骰子输得多，主犯直接坐牢（帮手不坐）
         if (caught && !P[f.atk].out) {
+          this.caughtBounty([f.def, ...f.defs], f.atk);
           this.sendToJail(f.atk);
           if (f.atk === s.turn) s.again = false;
         }

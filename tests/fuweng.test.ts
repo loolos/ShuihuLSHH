@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { BIG_BOARD_V1, BIG_BOARD_V2, BOARD, BRIBE_COST, BUILD_COST, CARDS, dateOf, EVENTS, Fuweng, HEROES, JAIL, leaderLulin, MISSIONS, missionTurns, SALT_PROFIT, UNLOCK, useBoard, type HeroId } from '../src/rules/fuweng/index.ts';
+import { BIG_BOARD_V1, BIG_BOARD_V2, BOARD, BOUNTY_PER_STAR, BRIBE_COST, BUILD_COST, CARDS, dateOf, EVENTS, Fuweng, HEROES, JAIL, leaderLulin, MISSIONS, missionTurns, SALT_PROFIT, UNLOCK, useBoard, type HeroId } from '../src/rules/fuweng/index.ts';
 
 const tile = (name: string) => BOARD.findIndex((t) => t.name === name);
 /** 有选择就选最后一项（多半是「不」） */
@@ -415,8 +415,10 @@ describe('水浒大富翁 · 江湖关系', () => {
     expect(h.s.prompt!.who).toBe(0);
     expect(h.s.prompt!.text).toContain('比武 +2');
     const beats = (h.choose(0), h.take());
-    expect(carrier.rep.gov).toBeLessThanOrEqual(1); // 用掉 1 点（纲被劫走再 -1）
     const fight = beats.find((b) => b.t === 'fight');
+    // 用掉 1 点；纲被劫走再 -1；劫匪输 3 点以上被拿住、身上有通缉，押运的送官有功 +1（负责人 2026-12-06）
+    const caughtWanted = beats.some((b) => b.t === 'log' && b.text.includes('拿他送官'));
+    expect(carrier.rep.gov).toBe(fight && 'atkWin' in fight && fight.atkWin ? 0 : caughtWanted ? 2 : 1);
     expect(fight && 'def' in fight && fight.def.parts.join()).toContain('调兵护纲 +2');
   });
 
@@ -717,12 +719,34 @@ describe('水浒大富翁 · 宋代玩法', () => {
         expect(P[2].rep.gov).toBe(rep[2].gov);
         expect(P[2].rep.shang).toBe(rep[2].shang);
       } else {
-        expect(P[3].cash).toBe(cash[3] + 50);
+        // 主犯失手官府 0 → -1 成了 1 星通缉，被拿住送官：押运的和帮手平分 1 星悬赏，只有押运的加官府 +1
+        const each = Math.round((g as any).starPay(BOUNTY_PER_STAR, 1) / 2);
+        expect(P[3].cash).toBe(cash[3] + 50 + each);
         const d = P[3].rep.gov - rep[3].gov + P[3].rep.shang - rep[3].shang;
-        expect(d).toBe(1);
+        expect(d).toBe(1); // 帮手只有谢银的随机 +1，送官的官府 +1 只给押运的
         expect(P[3].rep.lulin).toBe(rep[3].lulin);
         expect(P[1].jail).toBeGreaterThan(0); // 输了 3 点以上，主犯当场坐牢
       }
+    }
+  });
+
+  it('劫纲输 3 点以上被拿住送官：主犯有通缉，押运的和帮手平分悬赏（负责人 2026-12-06）', () => {
+    for (const gov of [1, -1]) {
+      const g = new Fuweng({ seats: seats(['songjiang', 'wusong', 'linchong', 'wuyong']), rounds: 0, seed: 1 });
+      const P = g.s.players;
+      P[0].convoy = { m: 2, left: 4, via: false, guard: false };
+      P[1].rep.gov = gov;
+      const cash = P.map((p) => p.cash);
+      g.s.fight = { kind: 'convoy', def: 0, atk: 1, atks: [], defs: [3], resume: 0, at: 0 };
+      (g as any).die = (() => { let n = 0; return () => (n++ ? 6 : 1); })();
+      (g as any).resolveFight();
+      expect(P[1].jail).toBeGreaterThan(0);
+      const stars = g.wanted(1); // 劫纲失手官府 -1 之后
+      const each = gov < 0 ? Math.round((g as any).starPay(BOUNTY_PER_STAR, stars) / 2) : 0;
+      if (gov < 0) expect(stars).toBeGreaterThan(0);
+      expect(P[3].cash).toBe(cash[3] + 50 + each);
+      expect(P[0].cash).toBe(cash[0] + 80 - 50 + each);
+      expect(P[0].rep.gov).toBe(gov < 0 ? 1 : 0);
     }
   });
 
