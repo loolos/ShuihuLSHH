@@ -277,7 +277,9 @@ export class FuwengBoard {
 
   /** 建筑、地主颜色、地名：地产或建筑变了才重画 */
   private renderLayer(s: GameState, colors: string[]): HTMLCanvasElement {
-    const key = `${s.owner.join(',')}|${s.level.join(',')}|${s.pot}|${this.selected}`;
+    // 查封也要进缓存键：封上、到期都得重画（原先漏了，封了看不出来）
+    const sealedNow = BOARD.map((_, i) => ((s.sealed?.[i] ?? 0) >= s.round ? 1 : 0)).join('');
+    const key = `${s.owner.join(',')}|${s.level.join(',')}|${s.pot}|${this.selected}|${sealedNow}`;
     if (this.layer && key === this.layerKey) return this.layer;
     const c = this.layer ?? document.createElement('canvas');
     c.width = WORLD_W;
@@ -321,6 +323,44 @@ export class FuwengBoard {
       const lot = SPOTS[i].lot;
       drawStamp(this.stamps.get(id)!, lot.x + 0.5, lot.y + 0.5, 190, 165);
     }
+    // 查封的地：整块压暗，交叉贴两道封条，当中盖红「封」字（负责人 2026-12-06：地图上要看得出来）
+    BOARD.forEach((_, i) => {
+      if ((s.sealed?.[i] ?? 0) < s.round) return;
+      const sp = SPOTS[i];
+      this.diamond(ctx, sp.lot.x, sp.lot.y, 2, 2, 0.08);
+      ctx.fillStyle = 'rgba(15,12,10,0.5)';
+      ctx.fill();
+      const c = this.world(sp.lot.x + 0.5, sp.lot.y + 0.5);
+      const cy = c.y - 40;
+      for (const ang of [-0.5, 0.5]) {
+        ctx.save();
+        ctx.translate(c.x, cy);
+        ctx.rotate(ang);
+        ctx.fillStyle = '#f3ead2';
+        ctx.strokeStyle = '#8a6d3b';
+        ctx.lineWidth = 2;
+        ctx.fillRect(-70, -11, 140, 22);
+        ctx.strokeRect(-70, -11, 140, 22);
+        ctx.fillStyle = '#1b1610';
+        ctx.font = 'bold 14px "Noto Serif SC", "Songti SC", serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(ang < 0 ? '官府封条' : '不得擅启', 0, 1);
+        ctx.restore();
+      }
+      ctx.beginPath();
+      ctx.arc(c.x, cy, 20, 0, Math.PI * 2);
+      ctx.fillStyle = '#b3261e';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#f3ead2';
+      ctx.stroke();
+      ctx.fillStyle = '#f3ead2';
+      ctx.font = 'bold 28px "Noto Serif SC", "Songti SC", serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('封', c.x, cy + 1);
+    });
     // 地名牌：地块前面（靠路一侧）
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -330,7 +370,7 @@ export class FuwengBoard {
       const y = w.y + HALF_H * 1.45;
       const sealed = (s.sealed?.[i] ?? 0) >= s.round;
       let sub = t.price ? (s.level[i] ? levelName(i, s.level[i]) : s.owner[i] === null ? `${t.price}` : '') : t.kind === 'pot' && s.pot ? `${s.pot} 两` : '';
-      if (sealed) sub = `封·${sub || '查封'}`;
+      if (sealed) sub = `封到第 ${s.sealed[i]} 轮${sub ? ` · ${sub}` : ''}`;
       ctx.font = 'bold 26px "Noto Serif SC", "Songti SC", serif';
       const tw = Math.max(ctx.measureText(t.name).width, sub ? ctx.measureText(sub).width * 0.8 : 0) + 14;
       const h = sub ? 52 : 32;
