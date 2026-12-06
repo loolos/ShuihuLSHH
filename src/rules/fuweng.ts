@@ -346,6 +346,8 @@ export const SEAL_REP = 3, SEAL_COST = 1;
 export const FRAME_REP = 4, FRAME_COST = 2, FRAME_HIT = 2;
 export const TROOP_REP = 2, TROOP_COST = 1, TROOP_POWER = 2;
 const PASS_GO = 150;
+/** 物价 = (总身家 ÷ 开局总身家) 的几次方（负责人 2026-12-06：原先平方根，略调低） */
+export const PRICE_POW = 0.4;
 /** 吴用重掷：开局几次、经过梁山泊补几次、最多存几次（负责人 2026-12-06：整局 2 次太少）：开局 1 次，用掉后每经过两回梁山泊补回一次，最多存一次 */
 export const WUYONG_REROLLS = 1, WUYONG_REFILL_LAPS = 2, WUYONG_MAX = 1;
 /** 柴进买地、盖楼、扩建的折扣（负责人 2026-12-05：八折 → 六五折；2026-12-06 连盖两级成了柴进专属，回调到九折） */
@@ -522,7 +524,7 @@ export class Fuweng {
     return BOARD.filter((t, i) => t.kind === kind && this.s.owner[i] === who).length;
   }
   /** 这一轮的节令（没有就是平常月份） */
-  /** 物价：每过两年（24 轮）按场上总身家重算（负责人 2026-12-05 两年涨一成；2026-12-06 改成看身家）；过路银、地价、梁山泊、课税、盐引不跟着涨 */
+  /** 物价：每过两年（24 轮）按场上总身家重算（负责人 2026-12-05 两年涨一成；2026-12-06 改成看身家，同日改成 0.4 次方、除地价和过路银外都跟着涨）；地价、过路银、盐引不跟着涨 */
   get priceK(): number {
     return this.s.price ?? 1 + PRICE_STEP * Math.floor(Math.max(0, this.s.round - 1) / PRICE_YEARS);
   }
@@ -530,7 +532,7 @@ export class Fuweng {
   private repriceByWorth(): number {
     const s = this.s, w0 = s.worth0 ?? s.players.length * 1500;
     const total = s.players.reduce((a, p, k) => a + (p.out ? 0 : this.worth(k)), 0);
-    return Math.max(1, Math.round(Math.sqrt(total / w0) * 10) / 10);
+    return Math.max(1, Math.round(Math.pow(total / w0, PRICE_POW) * 10) / 10);
   }
   /** 按物价折算的银两（事件、卡、押运、悬赏、罚银……） */
   inf(n: number): number {
@@ -556,7 +558,7 @@ export class Fuweng {
   }
   /** 课税多少（秋税翻倍；官府 -4 以下画影图形，再翻倍） */
   taxOf(i: number, who = this.s.turn): number {
-    return (BOARD[i].tax ?? 0) * (this.isFest('qiushui') ? 2 : 1) * (this.s.players[who].rep.gov <= -REP_TOP ? 2 : 1);
+    return this.inf((BOARD[i].tax ?? 0) * (this.isFest('qiushui') ? 2 : 1) * (this.s.players[who].rep.gov <= -REP_TOP ? 2 : 1));
   }
   /** 打点出狱要多少（负责人 2026-12-06：官府 -4 不再另外翻倍，星数倍数已经够了） */
   /** 打点出狱的价钱（负责人 2026-12-05：随通缉星数、官府、绿林关系浮动）：
@@ -634,7 +636,7 @@ export class Fuweng {
   }
   /** 这一家在 i 加盖一级要花多少（柴进九折） */
   buildCost(i: number, who = this.s.turn): number {
-    return Math.round(levelCost(i) * (this.s.players[who].hero === 'chaijin' ? CHAIJIN_RATE : 1) * (this.s.players[who].rep.shang >= REP_TOP ? 0.9 : 1));
+    return Math.round(this.inf(levelCost(i)) * (this.s.players[who].hero === 'chaijin' ? CHAIJIN_RATE : 1) * (this.s.players[who].rep.shang >= REP_TOP ? 0.9 : 1));
   }
   /** 商帮关系折扣：+4 以上九折，+2 以上九五折，-2 以下贵一成 */
   shangRate(who: number): number {
@@ -884,7 +886,8 @@ export class Fuweng {
   }
   private passGo(who: number) {
     const p = this.s.players[who];
-    const base = (p.hero === 'songjiang' ? PASS_GO + SONGJIANG_BONUS + SONGJIANG_PER_ROUND * this.s.round : PASS_GO) + (this.isFest('zhongqiu') ? 100 : 0);
+    // 负责人 2026-12-06：梁山泊领钱也跟着物价涨（宋江每轮多的那份本来就随轮数涨，不再乘物价）
+    const base = this.inf((p.hero === 'songjiang' ? PASS_GO + SONGJIANG_BONUS : PASS_GO) + (this.isFest('zhongqiu') ? 100 : 0)) + (p.hero === 'songjiang' ? SONGJIANG_PER_ROUND * this.s.round : 0);
     // 仗义疏财：第二年起，身家第一的少领、最后一名多领
     let n = base, aid = '';
     if (this.s.round >= AID_ROUND) {
@@ -1126,7 +1129,7 @@ export class Fuweng {
   takeoverCost(i: number): number {
     const t = BOARD[i];
     // 负责人 2026-12-05：再加三次过路银，后期盘下高楼不再便宜
-    return Math.round((t.price ?? 0) * TAKEOVER_RATE) + this.s.level[i] * levelCost(i) + TAKEOVER_RENTS * this.rent(i);
+    return Math.round((t.price ?? 0) * TAKEOVER_RATE) + this.s.level[i] * this.inf(levelCost(i)) + TAKEOVER_RENTS * this.rent(i);
   }
   /** 劫寨：停在别家盖到酒楼（3 级）以上的州县，可以不交过路银去劫（负责人 2026-12-05）；
    *  查封：官府 +3 以上，停在别家的州县、山寨、酒店，用掉 1 点官府人情告官查封（负责人 2026-12-05） */
@@ -1987,7 +1990,7 @@ export class Fuweng {
     this.event(s.turn, `${this.date} · ${f.name}`, `${f.text}本月：${f.rule}。`);
     if (f.id === 'nianguan') {
       s.players.forEach((p, k) => {
-        const n = p.out ? 0 : (p.rep.shang >= REP_TOP ? 40 : p.rep.shang >= 2 ? 30 : 20) * s.owner.filter((o) => o === k).length;
+        const n = p.out ? 0 : this.inf(p.rep.shang >= REP_TOP ? 40 : p.rep.shang >= 2 ? 30 : 20) * s.owner.filter((o) => o === k).length;
         if (n) {
           this.cash(k, n);
           this.log(`${p.name}收来年租 ${n} 两。`, k);
