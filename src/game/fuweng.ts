@@ -99,6 +99,8 @@ export class FuwengUI {
   /** 绿林 +4 定点数：正在挑点数 */
   private fixOpen = false;
   private frameOpen = false;
+  /** 顶上「更多」菜单（玩法、棋盘、电脑快进、音乐）展开着没有 */
+  private moreOpen = false;
   private lastCard: { deck: string; title: string; text: string; who: number | null } | null = null;
   private logLines: { text: string; who?: number }[] = [];
   private board: FuwengBoard;
@@ -914,10 +916,27 @@ export class FuwengUI {
     const help = el('button', undefined, '玩法');
     help.type = 'button';
     help.onclick = () => void this.showTips(TIPS.map((t) => t.id), true);
-    top.append(quit, el('span', 'fw-round', s.rounds ? `第 ${Math.min(s.round, s.rounds)} / ${s.rounds} 轮` : `第 ${s.round} / 96 轮`));
-    const tools = el('div', 'fw-tools');
-    tools.append(help, view, skip);
-    box.append(top, tools);
+    const tune = el('button', music.on ? 'on' : undefined, music.on ? '音乐：开' : '音乐：关');
+    tune.type = 'button';
+    tune.title = '背景音乐开关（和主游戏的「音乐」按钮是同一个）';
+    tune.onclick = () => {
+      music.toggle();
+      this.render();
+    };
+    // 这几个不常用的按钮收进「更多」菜单，给界面省地方（负责人 2026-12-06）
+    const more = el('button', this.moreOpen ? 'on' : undefined, this.moreOpen ? '收起 ▴' : '更多 ▾');
+    more.type = 'button';
+    more.onclick = () => {
+      this.moreOpen = !this.moreOpen;
+      this.render();
+    };
+    top.append(quit, el('span', 'fw-round', s.rounds ? `第 ${Math.min(s.round, s.rounds)} / ${s.rounds} 轮` : `第 ${s.round} / 96 轮`), more);
+    box.append(top);
+    if (this.moreOpen) {
+      const tools = el('div', 'fw-tools');
+      tools.append(help, view, skip, tune);
+      box.append(tools);
+    }
     // 年月、节令、盐引行价
     const cal = el('div', 'fw-cal');
     const fest = g.festival;
