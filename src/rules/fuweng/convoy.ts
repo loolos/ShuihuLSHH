@@ -221,7 +221,7 @@ export const convoyPrompts: PromptRules = {
         return (w * this.inf(m.reward) * LOOT_SHARE) / (f.atks.length + 2) - (1 - w) * (this.inf(ROB_FINE) - this.repValue(who, 'gov', -1)) + w * this.repValue(who, 'lulin', 1);
       }
       const w = 1 - this.fightOdds({ ...f, defs: [...f.defs, who] });
-      return w * this.inf(HELP_FEE);
+      return w * (this.inf(HELP_FEE) + (this.repValue(who, 'gov', 1) + this.repValue(who, 'shang', 1)) / 2);
     },
     target(this: Fuweng, pr: Prompt, key: string) {
       if (key === 'atk') return { who: this.s.fight!.def };

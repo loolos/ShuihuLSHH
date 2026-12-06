@@ -700,7 +700,7 @@ describe('水浒大富翁 · 宋代玩法', () => {
     expect(rate(3)).toBeGreaterThan(rate(1));
   });
 
-  it('劫纲分赃：主犯另拿两成、绿林 +2；帮护送守住只拿谢银不加声望（负责人 2026-12-06）', () => {
+  it('劫纲分赃：主犯另拿两成、绿林 +2；帮护送守住拿谢银、官府或商帮随机 +1（负责人 2026-12-06）', () => {
     for (const robbed of [true, false]) {
       const g = new Fuweng({ seats: seats(['songjiang', 'wusong', 'linchong', 'wuyong']), rounds: 0, seed: 1 });
       const P = g.s.players;
@@ -718,7 +718,9 @@ describe('水浒大富翁 · 宋代玩法', () => {
         expect(P[2].rep.shang).toBe(rep[2].shang);
       } else {
         expect(P[3].cash).toBe(cash[3] + 50);
-        expect(P[3].rep).toEqual(rep[3]);
+        const d = P[3].rep.gov - rep[3].gov + P[3].rep.shang - rep[3].shang;
+        expect(d).toBe(1);
+        expect(P[3].rep.lulin).toBe(rep[3].lulin);
         expect(P[1].jail).toBeGreaterThan(0); // 输了 3 点以上，主犯当场坐牢
       }
     }
