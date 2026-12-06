@@ -114,7 +114,7 @@ export interface HeroDef {
 
 export const HEROES: HeroDef[] = [
   { id: 'songjiang', name: '宋江', nick: '及时雨', skill: '仗义疏财', text: '经过或停在梁山泊领 300 两（别人 150 两），名声越传越远，每过一轮再多 2 两。', face: 6 },
-  { id: 'wuyong', name: '吴用', nick: '智多星', skill: '运筹帷幄', text: '每局可重掷骰子 2 次（掷完、走之前用）。', face: 10 },
+  { id: 'wuyong', name: '吴用', nick: '智多星', skill: '运筹帷幄', text: '掷完、走之前可以重掷一次（会先标出落点）；用掉后每经过两回梁山泊补回一次，最多存一次。', face: 10 },
   { id: 'linchong', name: '林冲', nick: '豹子头', skill: '禁军教头', text: '别人停在他的地上，过路银多收四分之一；发配牢城营后下回合直接出狱。', face: 11 },
   { id: 'luzhishen', name: '鲁智深', nick: '花和尚', skill: '占山为王', text: '自己山寨的过路银翻倍。', face: 16 },
   { id: 'chaijin', name: '柴进', nick: '小旋风', skill: '大官人', text: '开局多带 300 两，买地、盖楼、扩建六五折。', face: 26 },
@@ -187,6 +187,8 @@ export interface Player {
   out: boolean;
   /** 吴用剩下的重掷次数 */
   rerolls: number;
+  /** 吴用：重掷用掉以后经过梁山泊的次数（满两回补一次） */
+  wit?: number;
   pardons: number;
   skip: boolean;
   /** 本回合掷出对子的次数 */
@@ -329,6 +331,8 @@ export const SEAL_REP = 3, SEAL_COST = 2;
 export const FRAME_REP = 4, FRAME_COST = 3, FRAME_HIT = 2;
 export const TROOP_REP = 2, TROOP_COST = 1, TROOP_POWER = 2;
 const PASS_GO = 150;
+/** 吴用重掷：开局几次、经过梁山泊补几次、最多存几次（负责人 2026-12-06：整局 2 次太少）：开局 1 次，用掉后每经过两回梁山泊补回一次，最多存一次 */
+export const WUYONG_REROLLS = 1, WUYONG_REFILL_LAPS = 2, WUYONG_MAX = 1;
 /** 柴进买地、盖楼、扩建的折扣（负责人 2026-12-05：八折 → 六五折） */
 export const CHAIJIN_RATE = 0.65;
 /** 宋江在梁山泊多领：150 + 每轮 2 两（及时雨名声越传越远；负责人 2026-12-05 嫌宋江长局弱） */
@@ -388,7 +392,7 @@ export class Fuweng {
         pos: 0,
         jail: 0,
         out: false,
-        rerolls: x.hero === 'wuyong' ? 2 : 0,
+        rerolls: x.hero === 'wuyong' ? WUYONG_REROLLS : 0,
         pardons: 0,
         skip: false,
         doubles: 0,
@@ -804,6 +808,11 @@ export class Fuweng {
     const n = (p.hero === 'songjiang' ? PASS_GO + SONGJIANG_BONUS + SONGJIANG_PER_ROUND * this.s.round : PASS_GO) + (this.isFest('zhongqiu') ? 100 : 0);
     this.cash(who, n);
     this.log(`${p.name}回到梁山泊，领 ${n} 两${this.isFest('zhongqiu') ? '（中秋分金多 100 两）' : ''}。`, who);
+    if (p.hero === 'wuyong' && p.rerolls < WUYONG_MAX && (p.wit = (p.wit ?? 0) + 1) >= WUYONG_REFILL_LAPS) {
+      p.wit = 0;
+      p.rerolls++;
+      this.log(`${p.name}回山和众头领商议，又想出一条计策（重掷还有 ${p.rerolls} 次）。`, who);
+    }
   }
   /** 打点或掷对子出狱：通缉降一星（负责人 2026-12-05；进牢时不再降；坐满三回合也不再强制交钱） */
   private leaveJail(who: number) {

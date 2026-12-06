@@ -488,6 +488,8 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 }
 #fuweng .fw-tile.owned { background: color-mix(in srgb, var(--own) 55%, #2a2219); border: 2px solid var(--own); }
 #fuweng .fw-tile.sel { outline: 2px solid #fff; }
+#fuweng .fw-tile.target { outline: 3px dashed #ffe88c; outline-offset: -3px; animation: fw-target 0.9s ease-in-out infinite alternate; }
+@keyframes fw-target { from { outline-color: #ffe88c; } to { outline-color: #fff6; } }
 .fw-k-town::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 14%; background: var(--grp); }
 .fw-tile .fw-name { margin-top: 12%; text-align: center; word-break: break-all; }
 .fw-corner .fw-name, .fw-k-card .fw-name { color: var(--accent); font-weight: bold; }
