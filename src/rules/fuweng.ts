@@ -65,7 +65,7 @@ const card = (deck: Deck): Tile =>
 
 /** 棋盘：28 格绕一圈（8 × 8 的外圈），从梁山泊出发顺时针走 */
 export const BOARD: Tile[] = [
-  { kind: 'start', name: '梁山泊', note: '起点。每次经过或停下领 150 两（宋江 220 两起，每过一轮多 5 两）。' },
+  { kind: 'start', name: '梁山泊', note: '起点。每次经过或停下领 150 两（宋江 230 两起，每过一轮多 5 两）。' },
   town('石碣村', 60, 0, '阮氏三雄打鱼的地方。'),
   card('chuanwen'),
   town('东溪村', 60, 0, '晁盖做保正的村子。'),
@@ -113,14 +113,14 @@ export interface HeroDef {
 }
 
 export const HEROES: HeroDef[] = [
-  { id: 'songjiang', name: '宋江', nick: '及时雨', skill: '仗义疏财', text: '经过或停在梁山泊领 220 两（别人 150 两），名声越传越远，每过一轮再多 5 两。', face: 6 },
-  { id: 'wuyong', name: '吴用', nick: '智多星', skill: '运筹帷幄', text: '掷完、走之前可以重掷一次（会先标出落点）；用掉后每经过两回梁山泊补回一次，最多存一次。', face: 10 },
+  { id: 'songjiang', name: '宋江', nick: '及时雨', skill: '仗义疏财', text: '经过或停在梁山泊领 230 两（别人 150 两），名声越传越远，每过一轮再多 5 两。', face: 6 },
+  { id: 'wuyong', name: '吴用', nick: '智多星', skill: '运筹帷幄', text: '掷完、走之前可以重掷（会先标出落点）；开局 2 次，每经过梁山泊补 1 次，最多存 3 次。', face: 10 },
   { id: 'linchong', name: '林冲', nick: '豹子头', skill: '禁军教头', text: '别人停在他的地上，过路银多收四分之一；发配牢城营后下回合直接出狱。', face: 11 },
   { id: 'luzhishen', name: '鲁智深', nick: '花和尚', skill: '占山为王', text: '自己山寨的过路银翻倍。', face: 16 },
   { id: 'chaijin', name: '柴进', nick: '小旋风', skill: '大官人', text: '开局多带 300 两，买地、盖楼、扩建九折；停在自己的地上一次能连盖两级（别人一次一级）。', face: 26 },
   { id: 'wusong', name: '武松', nick: '行者', skill: '打虎英雄', text: '有仇必报：谁收了他过路银、偷他劫他拿他害他，三回合内武松走过仇家可以寻仇比武，赢了加倍讨回。三碗不过冈：停在酒店或酒肆以上的州县能喝酒，每碗下一场比武 +1，打完就醒，喝多了可能醉倒歇一回合。', face: 'faces/wusong.png' },
   { id: 'daizong', name: '戴宗', nick: '神行太保', skill: '神行法', text: '每次可选掷 1、2 或 3 颗骰子（只有掷 2 颗算对子）。', face: 'faces/daizong.png' },
-  { id: 'shiqian', name: '时迁', nick: '鼓上蚤', skill: '飞檐走壁', text: '交过路银时有四分之一的机会溜走不交；停在有别家好汉的格子上可以偷钱，掷骰定偷多少。', face: 'faces/shiqian.png' },
+  { id: 'shiqian', name: '时迁', nick: '鼓上蚤', skill: '飞檐走壁', text: '交过路银时有四成机会溜走不交；停在有别家好汉的格子上可以偷钱，掷骰定偷多少。', face: 'faces/shiqian.png' },
 ];
 export const heroOf = (id: HeroId) => HEROES.find((h) => h.id === id)!;
 
@@ -346,7 +346,9 @@ export const BRIBE_COST = 100;
 export const GRUDGE_ROUNDS = 3, REVENGE_MUL = 2, REVENGE_FAIL = 60;
 /** 武松三碗不过冈：最多几碗、醉意管几回合、每碗酒钱 */
 export const DRUNK_MAX = 3, DRINK_COST = 10;
-export const STEAL_PCT = 0.015;
+export const STEAL_PCT = 0.02;
+/** 时迁交过路银时溜走的机会（负责人 2026-12-06：本事改成 0 后增强技能，1/4 → 0.4） */
+export const SHIQIAN_DODGE = 0.4;
 /** 劫寨（负责人 2026-12-05）：盖到第几级起别家能劫；最多拆几级；每点赢面抢走几成过路银；输了的汤药钱（每差一点再加一份）；输几点以上被庄客拿住送官 */
 export const RAID_LEVEL = 3, RAID_MAX_DOWN = 3, RAID_LOOT = 0.2, RAID_FEE = 50, RAID_JAIL_DIFF = 3;
 /** 劫寨要绿林几点、每劫一回用掉几点人情（负责人 2026-12-05：绿林 4 以上才能劫，要用掉人情；同日改成 +3） */
@@ -359,12 +361,12 @@ export const TROOP_REP = 2, TROOP_COST = 1, TROOP_POWER = 2;
 const PASS_GO = 150;
 /** 物价 = (总身家 ÷ 开局总身家) 的几次方（负责人 2026-12-06：原先平方根，略调低） */
 export const PRICE_POW = 0.4;
-/** 吴用重掷：开局几次、经过梁山泊补几次、最多存几次（负责人 2026-12-06：整局 2 次太少）：开局 1 次，用掉后每经过两回梁山泊补回一次，最多存一次 */
-export const WUYONG_REROLLS = 1, WUYONG_REFILL_LAPS = 2, WUYONG_MAX = 1;
+/** 吴用重掷：开局几次、经过梁山泊补几次、最多存几次（负责人 2026-12-06：整局 2 次太少）：原先开局 1 次、每两回梁山泊补 1 次、最多 1 次；本事改成 0 后（同日）开局 2 次、每回梁山泊补 1 次、最多 3 次 */
+export const WUYONG_REROLLS = 2, WUYONG_REFILL_LAPS = 1, WUYONG_MAX = 3;
 /** 柴进买地、盖楼、扩建的折扣（负责人 2026-12-05：八折 → 六五折；2026-12-06 连盖两级成了柴进专属，回调到九折） */
 export const CHAIJIN_RATE = 0.9;
 /** 宋江在梁山泊多领：70 + 每轮 5 两（负责人 2026-12-06 要宋江再强一点，原 100 + 每轮 2；及时雨名声越传越远，长局更值钱） */
-export const SONGJIANG_BONUS = 70, SONGJIANG_PER_ROUND = 5;
+export const SONGJIANG_BONUS = 80, SONGJIANG_PER_ROUND = 5;
 /** 仗义疏财（负责人 2026-12-06：第二年起，身家第一的领梁山泊银子少、最后一名多）：从这一轮起，第一名 ×LEAD、最后一名 ×LAST */
 export const AID_ROUND = 13, AID_LEAD = 0.8, AID_LAST = 1.5;
 /** 分批开放（负责人 2026-12-06：开局信息太多，新手看不过来）：这些机制从第几轮（月）起才有 */
@@ -1788,7 +1790,7 @@ export class Fuweng {
       n = Math.ceil(n / 2);
       this.log(`${owner.name}还在牢城营里，${t.name}没人张罗，过路银减半。`, who);
     }
-    if (p.hero === 'shiqian' && this.rand() < 1 / 4) {
+    if (p.hero === 'shiqian' && this.rand() < SHIQIAN_DODGE) {
       this.log(`${p.name}飞檐走壁，没交${owner.name} ${n} 两过路银就溜了。`, who);
       return;
     }

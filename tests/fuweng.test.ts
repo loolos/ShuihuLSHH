@@ -751,7 +751,7 @@ describe('水浒大富翁 · 宋代玩法', () => {
     expect(g.s.prompt?.kind).toBe('convoy');
   });
 
-  it('时迁停在有别家好汉的格子上可以偷钱，每点偷对方现银的 1.5%（负责人 2026-12-06）', () => {
+  it('时迁停在有别家好汉的格子上可以偷钱，每点偷对方现银的 2%（负责人 2026-12-06）', () => {
     const g = new Fuweng({ seats: seats(['shiqian', 'songjiang']), rounds: 0, seed: 1 });
     const [a, b] = g.s.players;
     a.pos = b.pos = 5;
@@ -762,7 +762,7 @@ describe('水浒大富翁 · 宋代玩法', () => {
     (g as any).offerSteal(0);
     g.s.phase = 'choice';
     g.choose(0); // 偷宋江的
-    const n = Math.round(cash[1] * 0.06);
+    const n = Math.round(cash[1] * 0.08);
     expect(a.cash).toBe(cash[0] + n);
     expect(b.cash).toBe(cash[1] - n);
     b.pos = 6;
@@ -946,20 +946,18 @@ describe('水浒大富翁 · 宋代玩法', () => {
     }
   });
 
-  it('吴用重掷：开局 1 次，用掉后每经过两回梁山泊补 1 次，最多 1 次（负责人 2026-12-06）', () => {
+  it('吴用重掷：开局 2 次，每经过梁山泊补 1 次，最多 3 次（负责人 2026-12-06）', () => {
     const g = new Fuweng({ seats: seats(['wuyong', 'songjiang']), rounds: 0, seed: 1 });
     const me = g.s.players[0];
-    expect(me.rerolls).toBe(1);
+    expect(me.rerolls).toBe(2);
     me.rerolls = 0;
     walk(g, 0, BOARD.length - 2, 4);
     declineAll(g);
-    expect(me.rerolls).toBe(0);
+    expect(me.rerolls).toBe(1);
+    me.rerolls = 3;
     walk(g, 0, BOARD.length - 2, 4);
     declineAll(g);
-    expect(me.rerolls).toBe(1);
-    walk(g, 0, BOARD.length - 2, 4);
-    declineAll(g);
-    expect(me.rerolls).toBe(1);
+    expect(me.rerolls).toBe(3);
   });
 
   it('碰上被通缉的人能拿人领赏', () => {
