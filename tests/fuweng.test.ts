@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BOARD, Fuweng, HEROES, JAIL, type HeroId } from '../src/rules/fuweng.ts';
 import { MISSIONS, SALT_PROFIT, dateOf } from '../src/rules/fuweng-song.ts';
+import { EVENTS } from '../src/rules/fuweng-events.ts';
 
 const tile = (name: string) => BOARD.findIndex((t) => t.name === name);
 /** 有选择就选最后一项（多半是「不」） */
@@ -544,6 +545,28 @@ describe('水浒大富翁 · 宋代玩法', () => {
     expect(P[2].cash).toBe(c[2] + take / 2);
   });
 
+  it('贩私盐：盐引行价跌 20，别家可以举报，掷 3 点以上查获，一家举报就停（负责人 2026-12-06）', () => {
+    const g = new Fuweng({ seats: [{ hero: 'songjiang', human: true }, { hero: 'wusong', human: true }, { hero: 'linchong', human: true }], rounds: 0, seed: 1 });
+    const P = g.s.players, ev = EVENTS.findIndex((e) => e.title === '贩私盐');
+    g.s.salt = 120;
+    g.s.phase = 'choice';
+    g.s.prompt = { kind: 'event', who: 0, ref: ev, title: '', text: '', options: [{ key: '0', label: '搭' }, { key: '1', label: '不' }], resume: 9, at: -1 };
+    const gov = P[0].rep.gov;
+    g.choose(0);
+    expect(g.s.salt).toBe(100);
+    expect(g.s.prompt?.kind).toBe('report');
+    expect(g.s.prompt?.who).toBe(1);
+    const c0 = P[0].cash, c1 = P[1].cash;
+    (g as any).die = () => 3; // 官差搜着了
+    g.choose(0);
+    expect(P[0].cash).toBe(c0 - 150);
+    expect(P[0].rep.gov).toBe(gov - 2);
+    expect(P[1].cash).toBe(c1 + 60);
+    expect(P[1].rep.gov).toBe(1);
+    expect(P[1].rep.lulin).toBe(-1);
+    expect(g.s.prompt?.kind).not.toBe('report'); // 林冲不再被问
+  });
+
   it('花钱结交：高唐州官府、十字坡绿林（钱归店主）、江州商帮，关系越高越贵（负责人 2026-12-06）', () => {
     const run = (place: string, f: 'gov' | 'lulin' | 'shang', rep: number, owner: number | null = null) => {
       const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 2 });
@@ -558,12 +581,12 @@ describe('水浒大富翁 · 宋代玩法', () => {
     const { g, me } = run('江州', 'shang', 0);
     expect(g.s.prompt?.kind).toBe('donate');
     const cost = g.donateCost(0, '江州');
-    expect(cost).toBe(120);
+    expect(cost).toBe(180);
     g.take();
     g.choose(0);
     expect(me.rep.shang).toBe(1);
-    expect(g.take().some((b) => b.t === 'log' && b.text.includes('花了 120 两'))).toBe(true);
-    expect(run('江州', 'shang', 4).g.donateCost(0, '江州')).toBe(360);
+    expect(g.take().some((b) => b.t === 'log' && b.text.includes('花了 180 两'))).toBe(true);
+    expect(run('江州', 'shang', 4).g.donateCost(0, '江州')).toBe(540);
     expect(run('江州', 'shang', 5).g.s.prompt?.kind === 'donate').toBe(false);
     // 十字坡有主：钱归店主
     const r = run('十字坡酒店', 'lulin', 0, 1);

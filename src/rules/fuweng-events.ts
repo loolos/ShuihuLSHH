@@ -39,7 +39,9 @@ export type Fx =
   /** 赌一把：押 n 两本钱，掷一颗骰子，掷 d 点拿回 (d - 1) × step 两（1 点输光） */
   | { t: 'gamble'; n: number; step: number }
   /** 劫富济贫：身家第一那家的现银取一成，平分给身家最低的两家 */
-  | { t: 'robin' };
+  | { t: 'robin' }
+  /** 贩私盐：盐引行价跌，其他人可以举报 */
+  | { t: 'smuggle' };
 
 export interface EventOption {
   label: string;
@@ -154,9 +156,9 @@ export const EVENTS: PlaceEvent[] = [
     ],
   },
   {
-    at: ['江州', '石碣村'], p: 0.35, title: '贩私盐', text: '混江龙李俊和童威、童猛在江上贩私盐，问你搭不搭一船。宋朝盐归官卖，贩私盐是重罪。',
+    at: ['江州', '石碣村'], p: 0.35, title: '贩私盐', text: '混江龙李俊和童威、童猛在江上贩私盐，问你搭不搭一船。宋朝盐归官卖，贩私盐是重罪；私盐一多，官盐的盐引就不值钱了。',
     options: [
-      { label: '搭一船私盐（付 100 两，得 260 两，官府 -1，绿林 +1，商帮 -1）', fx: [{ t: 'pay', n: 100 }, { t: 'gain', n: 260 }, rep('gov', -1), rep('lulin', 1), rep('shang', -1)] },
+      { label: '搭一船私盐（付 100 两，得 300 两，官府 -1，绿林 +1，商帮 -1；盐引行价跌 20，别家可能举报）', fx: [{ t: 'pay', n: 100 }, { t: 'gain', n: 300 }, rep('gov', -1), rep('lulin', 1), rep('shang', -1), { t: 'smuggle' }] },
       { label: '不沾这个', fx: [] },
     ],
   },
@@ -164,7 +166,7 @@ export const EVENTS: PlaceEvent[] = [
   {
     at: ['东京'], p: 0.35, title: '樊楼会馆', text: '东京樊楼底下是各路客商的会馆，行老请你入会，往后买卖好商量。',
     options: [
-      { label: '交会钱入会（付 100 两，商帮 +1）', fx: [{ t: 'pay', n: 100 }, rep('shang', 1)] },
+      { label: '交会钱入会（付 150 两，商帮 +1）', fx: [{ t: 'pay', n: 150 }, rep('shang', 1)] },
       { label: '不入', fx: [] },
     ],
   },
@@ -172,7 +174,7 @@ export const EVENTS: PlaceEvent[] = [
     at: ['大名府'], p: 0.35, title: '卢员外的商队', text: '玉麒麟卢俊义的商队要往泰安州去，路过梁山泊地界，管家李固托你照应。',
     options: [
       { label: '护送一程（得 60 两，商帮 +1）', fx: [{ t: 'gain', n: 60 }, rep('shang', 1)] },
-      { label: '半路劫了（得 160 两，商帮 -2，绿林 +1，官府 -1）', fx: [{ t: 'gain', n: 160 }, rep('shang', -2), rep('lulin', 1), rep('gov', -1)] },
+      { label: '半路劫了（得 220 两，商帮 -2，绿林 +1，官府 -1）', fx: [{ t: 'gain', n: 220 }, rep('shang', -2), rep('lulin', 1), rep('gov', -1)] },
       { label: '不管', fx: [] },
     ],
   },
@@ -180,7 +182,7 @@ export const EVENTS: PlaceEvent[] = [
     at: ['青州'], p: 0.4, title: '慕容知府加派', text: '慕容知府仗着妹子是官家的贵妃，又给青州的铺户加派了一笔「助军钱」，客商们正在府前叫苦。',
     options: [
       { label: '替客商出头（官府 -1，商帮 +1）', fx: [rep('gov', -1), rep('shang', 1)] },
-      { label: '帮着府里催捐（得 80 两，官府 +1，商帮 -1）', fx: [{ t: 'gain', n: 80 }, rep('gov', 1), rep('shang', -1)] },
+      { label: '帮着府里催捐（得 120 两，官府 +1，商帮 -1）', fx: [{ t: 'gain', n: 120 }, rep('gov', 1), rep('shang', -1)] },
       { label: '不管', fx: [] },
     ],
   },
