@@ -43,6 +43,8 @@ export const cameraMethods = {
   },
 
   drawBoard(this: FuwengUI, now: number) {
+    // 读档换了棋盘（小 → 大）时先重排格子：不然 SPOTS 还是上一张棋盘的，站在第 28 格以后的人会让这一帧出错、地图再也画不出来
+    this.board.relayout();
     const g = this.g!, s = g.s, focus = this.focusSeat();
     const tokens: TokenView[] = s.players.map((p, k) => {
       let pos = SPOTS[this.shownPos[k]].stand, walking = false;
