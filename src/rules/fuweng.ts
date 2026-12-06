@@ -176,7 +176,7 @@ export const HEROES: HeroDef[] = [
   { id: 'daizong', name: '戴宗', nick: '神行太保', skill: '神行法', text: '每次可选掷 1、2 或 3 颗骰子（只有掷 2 颗算对子）。', face: 'faces/daizong.png' },
   { id: 'shiqian', name: '时迁', nick: '鼓上蚤', skill: '飞檐走壁', text: '交过路银时有四成机会溜走不交；停在有别家好汉的格子上可以偷钱，掷骰定偷多少。', face: 'faces/shiqian.png' },
   { id: 'huarong', name: '花荣', nick: '小李广', skill: '神箭', text: '百步穿杨：劫纲、拿人不用走过对方，停下的地方往前 5 格内的也射得着，隔空放箭比武 +2。百发百中：比武时掷两颗骰子取大的。', face: 'faces/huarong.png' },
-  { id: 'likui', name: '李逵', nick: '黑旋风', skill: '双斧开路', text: '走过别家好汉身边可以抡斧子打一架，赢了抢对方 5% 的现银，输了赔汤药钱，打不打得赢都官府 -1。掷出对子斧劲上来，下一场比武 +1。劫法场：走过牢城营可以掷骰把坐牢的人劫出来收谢银，失手自己下狱。', face: 'faces/likui.png' },
+  { id: 'likui', name: '李逵', nick: '黑旋风', skill: '双斧开路', text: '走过别家好汉身边可以抡斧子打一架，赢了抢对方 5% 的现银，输了赔汤药钱，打不打得赢都官府 -1。掷出对子斧劲上来，下一场比武 +1。劫法场：走过牢城营可以掷骰把坐牢的人劫出来收谢银，失手自己下狱。只劫纲、不押运，也不帮人护送。天杀星：停在盖了楼的州县上（自己的也算）有五分之一的机会性起砍掉一级。', face: 'faces/likui.png' },
 ];
 export const heroOf = (id: HeroId) => HEROES.find((h) => h.id === id)!;
 
@@ -398,7 +398,7 @@ export interface GameState {
 
 const START_CASH = 1500;
 /** arrive() 的步数（选完事以后从哪一步接着走；走完就照常结算） */
-const ARRIVE_STEPS = 12;
+const ARRIVE_STEPS = 13;
 /** 停下拿钱换声望的地方（负责人 2026-12-06 挑的三处）：底价跟着物价涨，关系越高越贵（底价 × max(1, 1 + 关系/2)），一次停留换 1 点 */
 export const DONATE_PLACES: Record<string, { f: Faction; base: number; title: string; text: string; label: string }> = {
   高唐州: { f: 'gov', base: 120, title: '高知府府上进奉', text: '高唐州知府高廉是高太尉的兄弟，府上收礼从不推辞。', label: '进奉' },
@@ -419,6 +419,8 @@ export const AXE_PCT = 0.05, AXE_FAIL = 60;
 export const RESCUE_FEE = 100;
 /** 劫法场掷骰（负责人 2026-12-06）：一颗骰子 + 本事 + 斧劲 + 绿林 +2 以上兄弟接应 +1，到 RESCUE_NEED 才劫得成；不成李逵自己下狱、官府 -1 */
 export const RESCUE_NEED = 6;
+/** 李逵性起拆房（负责人 2026-12-06：不分敌我）：停在盖了楼的州县上，有这个机会砍掉一级（自己的也砍） */
+export const RAZE_P = 0.2;
 /** 牢里每多关一家，劫法场要的点数多几（负责人 2026-12-06：必须都劫出来，人多要的点数多一点） */
 export const RESCUE_NEED_EACH = 1;
 /** 花荣百步穿杨：停下的地方往前几格内都射得着、隔空放箭比武加几 */
@@ -1163,6 +1165,9 @@ export class Fuweng {
         return this.offerDrink(who);
       case 11:
         return this.offerRescue(who);
+      case 12:
+        this.likuiRaze(who);
+        return p.out ? 'stop' : 'go';
       case 6:
         // 依次：好汉专属、要选择的、随机的；碰上一件就停
         for (const e of EVENTS) {
@@ -1341,6 +1346,17 @@ export class Fuweng {
     });
   }
 
+  /** 李逵性起拆房：不分敌我，停在盖了楼的州县上有 RAZE_P 的机会砍掉一级，不退钱 */
+  private likuiRaze(who: number) {
+    const s = this.s, p = s.players[who], i = p.pos, t = BOARD[i], o = s.owner[i];
+    if (p.hero !== 'likui' || p.jail || p.out || t.kind !== 'town' || o === null || !s.level[i] || this.rand() >= RAZE_P) return;
+    const from = levelName(i, s.level[i]);
+    s.level[i]--;
+    const mine = o === who;
+    this.event(who, '黑旋风性起', `${p.name}在${t.name}吃醉了酒，不分青红皂白抡起板斧，把${mine ? '自家' : `${s.players[o].name}家`}的${from}砍塌了一层${s.level[i] ? `，只剩${levelName(i, s.level[i])}` : '，成了空地'}。`);
+    if (!mine) this.grudge(o, who, this.inf(levelCost(i)), '砍了他家的楼');
+  }
+
   /** 劫法场掷骰的加值：本事、斧劲、绿林兄弟接应 */
   private rescueBonus(who: number): { add: number; parts: string[] } {
     const p = this.s.players[who], parts: string[] = [];
@@ -1428,7 +1444,8 @@ export class Fuweng {
   private offerMission(who: number): 'go' | 'ask' {
     const p = this.s.players[who], name = BOARD[p.pos].name;
     const ref = MISSIONS.findIndex((m) => m.from === name);
-    if (!this.open('convoy') || ref < 0 || p.convoy || this.wanted(who) || this.rand() >= 0.5) return 'go';
+    // 负责人 2026-12-06：李逵不押运，只劫纲
+    if (!this.open('convoy') || ref < 0 || p.convoy || p.hero === 'likui' || this.wanted(who) || this.rand() >= 0.5) return 'go';
     const m = MISSIONS[ref];
     if (m.fromRound && this.s.round < m.fromRound) return 'go';
     const options = [{ key: 'self', label: '自己押运' }, { key: 'no', label: '不接' }];
@@ -1537,7 +1554,8 @@ export class Fuweng {
         kind: 'join', who: j, resume: ARRIVE_STEPS, at: -1,
         title: `${s.players[f.atk].name}劫${s.players[f.def].name}的${m.name}`,
         text: `江湖上传开了：${s.players[f.atk].name}要劫${s.players[f.def].name}押的${m.name}（赏银 ${this.inf(m.reward)} 两）。帮劫纲的：劫成了一起平分六成赏银、绿林 +1，官府只追主犯，帮手不扣官府和商帮（主犯另拿两成、绿林 +${leaderLulin(m.reward)}、官府 -1、商帮 -1）；没劫成每人赔押运的 ${this.inf(ROB_FINE)} 两、官府 -1（输 ${ROB_JAIL_DIFF} 点以上主犯坐牢，帮手不坐）。帮护送的：护住了得 ${this.inf(HELP_FEE)} 两谢银（不加声望）；被劫走也不受罚。每个帮手比武 +2。`,
-        options: [{ key: 'atk', label: '帮着劫纲' }, { key: 'def', label: '帮着护送' }, { key: 'no', label: '袖手旁观' }],
+        // 李逵只帮劫、不帮护送（负责人 2026-12-06）
+        options: [{ key: 'atk', label: '帮着劫纲' }, ...(q.hero === 'likui' ? [] : [{ key: 'def', label: '帮着护送' }]), { key: 'no', label: '袖手旁观' }],
       });
     });
   }
