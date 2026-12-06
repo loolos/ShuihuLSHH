@@ -111,6 +111,14 @@ export class FuwengUI {
   private board: FuwengBoard;
   private side: HTMLElement | null = null;
   private boardBox: HTMLElement | null = null;
+  /** 地图视角（负责人 2026-12-06：能缩放，焦点默认在自己身上，可以拖动）：缩放倍数、拖动 / 双指缩放中的手指 */
+  private zoom = 1;
+  private pointers = new Map<number, { x: number; y: number }>();
+  private pinch: { d: number; z: number } | null = null;
+  /** 这次按下拖动过（松开时不算点击） */
+  private dragged = false;
+  /** 玩家自己拖过视角：自己走动时不再自动跟着，等下回合掷骰或按「◎」 */
+  private camLock = false;
   /** 棋子的朝向、正在走的那一步 */
   private facing: number[] = [];
   private walk: { who: number; from: number; to: number; t0: number; ms: number } | null = null;
@@ -329,17 +337,42 @@ export class FuwengUI {
     this.quitArmed = false;
     // 左边（手机上面）棋盘画布，右边（手机下面）操作、各家、记录
     const wrap = el('div', 'fw-game');
+    const boardWrap = el('div', 'fw-boardwrap');
     this.boardBox = el('div', 'fw-boardbox');
     this.boardBox.append(this.board.canvas);
     this.board.canvas.onclick = (e) => {
+      if (this.dragged) {
+        this.dragged = false;
+        return;
+      }
       const r = this.board.canvas.getBoundingClientRect();
       const i = this.board.tileAt(e.clientX - r.left, e.clientY - r.top, r.width);
       this.select(i === this.info ? null : i);
     };
+    this.bindCamera();
+    const cam = el('div', 'fw-cam');
+    const camBtn = (label: string, title: string, fn: () => void) => {
+      const b = el('button', undefined, label);
+      b.type = 'button';
+      b.title = title;
+      b.onclick = fn;
+      cam.append(b);
+    };
+    camBtn('＋', '放大', () => this.setZoom(this.zoom * 1.25));
+    camBtn('－', '缩小', () => this.setZoom(this.zoom / 1.25));
+    camBtn('◎', '回到自己身上', () => {
+      this.camLock = false;
+      this.focusSelf(true);
+    });
+    boardWrap.append(this.boardBox, cam);
     this.side = el('div', 'fw-side');
-    wrap.append(this.boardBox, this.side);
+    wrap.append(boardWrap, this.side);
     this.root.replaceChildren(wrap);
+    this.zoom = 1;
+    this.camLock = false;
     this.render();
+    // 开局先把视角对准自己
+    requestAnimationFrame(() => requestAnimationFrame(() => this.focusSelf(false)));
     const frame = (now: number) => {
       if (!this.g || !this.boardBox) return;
       if (this.view === 'map') this.drawBoard(now);
@@ -355,8 +388,12 @@ export class FuwengUI {
     this.render();
   }
 
-  /** 画布在页面上的宽度：电脑上占满左边但不超过窗口高度，手机上至少 560 像素宽（左右卷动看） */
+  /** 画布在页面上的宽度 = 底宽 × 缩放 */
   private boardWidth(): number {
+    return this.baseWidth() * this.zoom;
+  }
+  /** 不缩放时的宽度：电脑上占满左边但不超过窗口高度，手机上至少 560 像素宽（左右卷动看） */
+  private baseWidth(): number {
     const box = this.boardBox!;
     const ratio = this.board.canvas.height && this.board.canvas.width ? this.board.canvas.height / this.board.canvas.width : 0.61;
     const narrow = window.innerWidth <= 760 || window.innerWidth / window.innerHeight < 1.25;
@@ -390,6 +427,9 @@ export class FuwengUI {
     });
     const cssW = this.boardWidth();
     this.board.canvas.style.width = `${cssW}px`;
+    // 视角框的高度按不缩放时的棋盘定，放大了在框里拖着看
+    const boxH = `${Math.round(this.baseWidth() * this.board.aspect())}px`;
+    if (this.boardBox!.style.height !== boxH) this.boardBox!.style.height = boxH;
     this.board.target = this.landing();
     this.board.draw(s, tokens, SEAT_COLORS, cssW, now, this.routes());
   }
@@ -424,13 +464,102 @@ export class FuwengUI {
     return out;
   }
 
-  /** 手机上棋盘左右卷动：跟着正在走的棋子 */
-  private follow(i: number) {
+  /** 缩放范围：最小能看到整张棋盘，最大 3 倍 */
+  private zoomRange(): [number, number] {
+    const box = this.boardBox!;
+    return [Math.min(1, box.clientWidth / this.baseWidth()), 3];
+  }
+  /** 缩放；(cx, cy) 是视角框里不动的那一点（默认正中） */
+  private setZoom(z: number, cx?: number, cy?: number) {
     const box = this.boardBox;
-    if (!box || this.view !== 'map' || box.scrollWidth <= box.clientWidth + 4) return;
-    const x = this.board.standX(i, this.board.canvas.getBoundingClientRect().width);
-    const want = x - box.clientWidth / 2;
-    if (Math.abs(box.scrollLeft - want) > box.clientWidth * 0.3) box.scrollTo({ left: want, behavior: 'smooth' });
+    if (!box || this.view !== 'map') return;
+    const [lo, hi] = this.zoomRange();
+    z = Math.max(lo, Math.min(hi, z));
+    if (Math.abs(z - this.zoom) < 1e-3) return;
+    const r = this.board.canvas.getBoundingClientRect(), b = box.getBoundingClientRect();
+    const px = cx ?? box.clientWidth / 2, py = cy ?? box.clientHeight / 2;
+    // 那一点在棋盘上的比例位置
+    const fx = (px + b.left - r.left) / r.width, fy = (py + b.top - r.top) / r.height;
+    this.zoom = z;
+    const w = this.boardWidth(), h = w * this.board.aspect();
+    this.board.canvas.style.width = `${w}px`;
+    this.board.canvas.style.height = `${h}px`;
+    box.scrollLeft = fx * w - px;
+    box.scrollTop = fy * h - py;
+  }
+  /** 把视角对准第 i 块地上站的人 */
+  private focusTile(i: number, smooth: boolean) {
+    const box = this.boardBox;
+    if (!box || this.view !== 'map') return;
+    const w = this.board.canvas.getBoundingClientRect().width;
+    const { x, y } = this.board.standAt(i, w);
+    const left = x - box.clientWidth / 2, top = y - box.clientHeight * 0.55;
+    box.scrollTo({ left, top, behavior: smooth ? 'smooth' : 'auto' });
+  }
+  /** 焦点默认在自己身上（负责人 2026-12-06） */
+  private focusSelf(smooth: boolean) {
+    const g = this.g;
+    if (!g) return;
+    const me = g.s.players.findIndex((p) => p.human);
+    if (me >= 0) this.focusTile(this.shownPos[me], smooth);
+  }
+  /** 走动时：自己的棋子在视角外就跟过去（自己拖过视角就不跟） */
+  private follow(who: number, i: number) {
+    const box = this.boardBox, g = this.g;
+    if (!box || !g || this.view !== 'map' || this.camLock || !g.s.players[who].human) return;
+    if (box.scrollWidth <= box.clientWidth + 4 && box.scrollHeight <= box.clientHeight + 4) return;
+    const w = this.board.canvas.getBoundingClientRect().width;
+    const { x, y } = this.board.standAt(i, w);
+    const dx = x - box.scrollLeft - box.clientWidth / 2, dy = y - box.scrollTop - box.clientHeight / 2;
+    if (Math.abs(dx) > box.clientWidth * 0.3 || Math.abs(dy) > box.clientHeight * 0.3) this.focusTile(i, true);
+  }
+  /** 拖动看棋盘、滚轮 / 双指缩放 */
+  private bindCamera() {
+    const cv = this.board.canvas;
+    cv.addEventListener('wheel', (e) => {
+      if (this.view !== 'map' || !this.boardBox) return;
+      e.preventDefault();
+      const b = this.boardBox.getBoundingClientRect();
+      this.setZoom(this.zoom * Math.exp(-e.deltaY * 0.0015), e.clientX - b.left, e.clientY - b.top);
+    }, { passive: false });
+    cv.onpointerdown = (e) => {
+      this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (this.pointers.size === 1) this.dragged = false;
+      if (this.pointers.size === 2) {
+        const [a, b] = [...this.pointers.values()];
+        this.pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: this.zoom };
+      }
+    };
+    cv.onpointermove = (e) => {
+      const last = this.pointers.get(e.pointerId), box = this.boardBox;
+      if (!last || !box) return;
+      const now = { x: e.clientX, y: e.clientY };
+      this.pointers.set(e.pointerId, now);
+      if (this.pinch && this.pointers.size >= 2) {
+        const [a, b] = [...this.pointers.values()], r = box.getBoundingClientRect();
+        this.setZoom((this.pinch.z * Math.hypot(a.x - b.x, a.y - b.y)) / Math.max(1, this.pinch.d), (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top);
+        this.dragged = this.camLock = true;
+        return;
+      }
+      const dx = now.x - last.x, dy = now.y - last.y;
+      if (!this.dragged && Math.abs(dx) + Math.abs(dy) < 2) return;
+      if (!this.dragged) {
+        try {
+          cv.setPointerCapture(e.pointerId);
+        } catch {
+          /* 有的浏览器拿不到就算了 */
+        }
+      }
+      this.dragged = this.camLock = true;
+      box.scrollLeft -= dx;
+      box.scrollTop -= dy;
+    };
+    const up = (e: PointerEvent) => {
+      this.pointers.delete(e.pointerId);
+      if (this.pointers.size < 2) this.pinch = null;
+    };
+    cv.onpointerup = up;
+    cv.onpointercancel = up;
   }
 
   // ------------------------------------------------------------ 流程
@@ -758,7 +887,7 @@ export class FuwengUI {
             if (!far && pace.step) {
               this.facing[b.who] = facingBetween(from, i);
               this.walk = { who: b.who, from, to: i, t0: performance.now(), ms: pace.step };
-              this.follow(i);
+              this.follow(b.who, i);
               await sleep(pace.step);
             }
             this.walk = null;
@@ -1024,7 +1153,7 @@ export class FuwengUI {
         if (p.jail) {
           if (p.pardons) acts.append(this.btn('拿出柴大官人的书信出狱', () => g.bail()));
           else acts.append(this.btn(`打点差拨出狱（${g.bailCost()} 两）`, () => g.bail(), false, p.cash < g.bailCost()));
-          acts.append(this.btn(`掷骰（${g.wanted(s.turn) > 1 ? `${g.wanted(s.turn)} 点以上的` : ''}对子出狱）`, () => g.roll(2), true));
+          acts.append(this.btn(`掷骰（${g.wanted(s.turn) > 1 ? `${g.wanted(s.turn)} 点以上的` : ''}对子出狱）`, () => this.rollNow(2), true));
         } else {
           const ch = g.diceChoices();
           if (this.fixOpen && g.canFixRoll()) {
@@ -1053,8 +1182,8 @@ export class FuwengUI {
             back.onclick = () => ((this.frameOpen = false), this.render());
             acts.append(back);
           } else {
-            if (ch.length === 1) acts.append(this.btn('掷骰', () => g.roll(2), true));
-            else for (const n of ch) acts.append(this.btn(`掷 ${n} 颗`, () => g.roll(n), n === 2));
+            if (ch.length === 1) acts.append(this.btn('掷骰', () => this.rollNow(2), true));
+            else for (const n of ch) acts.append(this.btn(`掷 ${n} 颗`, () => this.rollNow(n), n === 2));
             if (g.canFixRoll()) {
               const fx = el('button', undefined, '托眼线定点数（绿林 -1）');
               fx.type = 'button';
@@ -1110,6 +1239,12 @@ export class FuwengUI {
       box.append(c);
     }
     return box;
+  }
+
+  /** 自己掷骰：视角回到自己身上，走动时跟着 */
+  private rollNow(n: number): boolean {
+    this.camLock = false;
+    return this.g!.roll(n);
   }
 
   private btn(label: string, run: (() => boolean) | (() => void), primary = false, disabled = false) {

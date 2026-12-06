@@ -462,8 +462,13 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 
 /* 棋盘（画布，src/game/fuweng-board.ts） */
 .fw-game { display: flex; gap: 10px; align-items: flex-start; }
-.fw-boardbox { flex: 1 1 auto; min-width: 0; overflow-x: auto; overflow-y: hidden; display: flex; justify-content: center; }
-.fw-canvas { display: block; flex: none; cursor: pointer; }
+.fw-boardwrap { position: relative; flex: 1 1 auto; min-width: 0; }
+/* 视角框：放大以后在框里拖着看（负责人 2026-12-06）；画布 margin: auto 居中，放大后不会切掉左边 */
+.fw-boardbox { width: 100%; overflow: auto; display: flex; overscroll-behavior: contain; scrollbar-width: thin; }
+.fw-canvas { display: block; flex: none; margin: auto; cursor: pointer; touch-action: none; }
+.fw-cam { position: absolute; top: 6px; left: 6px; display: flex; flex-direction: column; gap: 4px; z-index: 2; }
+#fuweng .fw-cam button { width: 32px; height: 32px; min-height: 0; padding: 0; font-size: 18px; line-height: 1; opacity: 0.85; }
+.fw-boardbox.grid + .fw-cam { display: none; }
 .fw-loading { text-align: center; color: var(--muted); margin-top: 30vh; }
 .fw-center {
   display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: flex-start;
@@ -476,7 +481,7 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 #fuweng .fw-tools button { padding: 3px 10px; font-size: 13px; }
 
 /* 格子棋盘（原来的界面，能和地图切换） */
-.fw-boardbox.grid { overflow: visible; }
+.fw-boardbox.grid { overflow: visible; height: auto !important; justify-content: center; }
 .fw-board {
   display: grid; grid-template-columns: repeat(var(--n), var(--cell)); grid-template-rows: repeat(var(--n), var(--cell));
   gap: 2px; flex: none; position: relative;
@@ -627,7 +632,7 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 @media (max-aspect-ratio: 5/4), (max-width: 760px) {
   #fuweng { --cell: min(calc((100vw - 16px - 14px) / var(--n)), calc((100vh - 220px) / var(--n))); }
   .fw-game { flex-direction: column; align-items: stretch; }
-  .fw-boardbox { justify-content: flex-start; }
+  .fw-boardbox.grid { justify-content: flex-start; }
   .fw-side { width: 100%; max-height: none; }
   .fw-players { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .fw-player:not(.open) .fw-skill { display: none; }
