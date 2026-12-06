@@ -27,7 +27,7 @@ beforeAll(openAll);
 afterAll(realUnlock);
 
 describe('水浒大富翁 · 分批开放（负责人 2026-12-06）', () => {
-  it('押运、拿人第 4 轮起，盐引、节令第 7 轮起，各势力本事、花钱结交、买通差拨第二年起', () => {
+  it('押运、拿人第 4 轮起，盐引、节令、各势力本事、花钱结交、买通差拨第 7 轮起，贩私盐第二年起', () => {
     realUnlock();
     try {
       const g = new Fuweng({ seats: seats(['songjiang', 'wusong']), rounds: 0, seed: 1 });
@@ -43,12 +43,13 @@ describe('水浒大富翁 · 分批开放（负责人 2026-12-06）', () => {
       expect(g.open('salt')).toBe(false);
       g.s.round = 7;
       expect(g.open('salt') && g.open('fest')).toBe(true);
+      expect(g.open('smuggle')).toBe(false);
       g.s.round = 8;
       expect(g.festival?.id).toBe('zhongqiu');
-      expect(g.canFrame()).toBe(false);
-      g.s.round = 13;
       expect(g.canFrame()).toBe(true);
       expect(g.canFixRoll()).toBe(true);
+      g.s.round = 13;
+      expect(g.open('smuggle')).toBe(true);
       // 盐引没开放时：东京不问买盐引
       g.s.round = 1;
       me.rep.gov = 0; me.rep.lulin = 0;
@@ -230,7 +231,7 @@ describe('水浒大富翁 · 江湖关系', () => {
     g.s.dice = [1, 1];
     g.go(false);
     expect(me.jail).toBe(0);
-    // 打点出狱随通缉星数、官府、绿林浮动；官府 -4 以下翻倍（负责人 2026-12-05）
+    // 打点出狱随通缉星数、官府、绿林浮动（负责人 2026-12-05）；官府 -4 不再另外翻倍（2026-12-06）
     me.rep.lulin = 0;
     me.rep.gov = 0;
     expect(g.bailCost(0)).toBe(50);
@@ -245,7 +246,7 @@ describe('水浒大富翁 · 江湖关系', () => {
     expect(g.bailCost(0)).toBe(360);
     me.rep.gov = -5;
     me.rep.lulin = 0;
-    expect(g.bailCost(0)).toBe(1500);
+    expect(g.bailCost(0)).toBe(750);
     // 绿林 -4：停在别人的山寨被喽啰抢 100 两
     me.rep.lulin = -4;
     const camp = tile('二龙山');

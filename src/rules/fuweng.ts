@@ -353,23 +353,25 @@ export const CHAIJIN_RATE = 0.9;
 /** 宋江在梁山泊多领：70 + 每轮 5 两（负责人 2026-12-06 要宋江再强一点，原 100 + 每轮 2；及时雨名声越传越远，长局更值钱） */
 export const SONGJIANG_BONUS = 70, SONGJIANG_PER_ROUND = 5;
 /** 仗义疏财（负责人 2026-12-06：第二年起，身家第一的领梁山泊银子少、最后一名多）：从这一轮起，第一名 ×LEAD、最后一名 ×LAST */
-export const AID_ROUND = 13 /* = UNLOCK.power */, AID_LEAD = 0.8, AID_LAST = 1.5;
+export const AID_ROUND = 13, AID_LEAD = 0.8, AID_LAST = 1.5;
 /** 分批开放（负责人 2026-12-06：开局信息太多，新手看不过来）：这些机制从第几轮（月）起才有 */
 export const UNLOCK = {
   /** 押运、劫纲；官差拿人、悬赏拿人 */
   convoy: 4,
   law: 4,
-  /** 盐引买卖、贩私盐、节令 */
+  /** 盐引买卖、节令 */
   salt: 7,
   fest: 7,
-  /** 各势力的本事（查封、劫寨、陷害、调兵护纲、托眼线、强买、劫牢）、花钱结交、买通差拨 */
-  power: 13,
+  /** 各势力的本事（查封、劫寨、陷害、调兵护纲、托眼线、强买、劫牢）、花钱结交、买通差拨（负责人 2026-12-06 由第二年提前到七月） */
+  power: 7,
+  /** 贩私盐（负责人 2026-12-06：放到第二年） */
+  smuggle: 13,
 } as const;
 export type UnlockId = keyof typeof UNLOCK;
 export const UNLOCK_NOTES: { round: number; text: string }[] = [
   { round: UNLOCK.convoy, text: '各地开始托人押运纲运（路上会有人劫纲），官府也开始按海捕文书拿人、悬赏捉拿被通缉的。' },
-  { round: UNLOCK.salt, text: '京城榷货务开卖盐引，盐场能兑盐；江上有了私盐；各月的节令也开始了。' },
-  { round: UNLOCK.power, text: '到了第二年：官府、绿林、商帮的关系够了能使本事（查封、陷害、劫寨、托眼线、强买……），几处地方能花钱结交，牢城营能买通差拨。' },
+  { round: UNLOCK.salt, text: '京城榷货务开卖盐引，盐场能兑盐；各月的节令也开始了。官府、绿林、商帮的关系够了能使本事（查封、陷害、劫寨、托眼线、强买……），几处地方能花钱结交，牢城营能买通差拨。' },
+  { round: UNLOCK.smuggle, text: '到了第二年：江上有了李俊的私盐船，停在江州、石碣村可能碰上，能一起卖也能告官。' },
 ];
 /** 劫富济贫（传闻）：取身家第一那家现银的一成，平分给身家最低的两家 */
 export const ROBIN_SHARE = 0.1;
@@ -556,7 +558,7 @@ export class Fuweng {
   taxOf(i: number, who = this.s.turn): number {
     return (BOARD[i].tax ?? 0) * (this.isFest('qiushui') ? 2 : 1) * (this.s.players[who].rep.gov <= -REP_TOP ? 2 : 1);
   }
-  /** 打点出狱要多少（官府 -4 以下翻倍） */
+  /** 打点出狱要多少（负责人 2026-12-06：官府 -4 不再另外翻倍，星数倍数已经够了） */
   /** 打点出狱的价钱（负责人 2026-12-05：随通缉星数、官府、绿林关系浮动）：
    *  底价 50 × 星数倍数（1–5 星 1/3/6/10/15 倍）；官府每 +1 少一成；绿林只在负数时算，每 -1 多一成（同伙出卖）；
    *  官府 -4 以下再翻倍；按 5 两取整，最少 20 两 */
@@ -566,7 +568,6 @@ export class Fuweng {
     let n = BAIL * BAIL_STAR_K[Math.min(5, this.wanted(who))] * this.priceK;
     n *= 1 - 0.1 * Math.max(0, r.gov);
     n *= 1 + 0.1 * Math.max(0, -r.lulin);
-    if (r.gov <= -REP_TOP) n *= 2;
     return Math.max(20, Math.round(n / 5) * 5);
   }
   /** 这块地正被官府查封（不收过路银） */
@@ -945,6 +946,7 @@ export class Fuweng {
     if (e.notHero && e.notHero === p.hero) return false;
     // 盐引还没开放：碰不上跟盐有关的事
     if (!this.open('salt') && (e.options ?? []).some((o) => o.fx.some(isSaltFx))) return false;
+    if (!this.open('smuggle') && (e.options ?? []).some((o) => o.fx.some((f) => f.t === 'smuggle'))) return false;
     for (const w of e.when ?? []) {
       if (w === 'unowned' && s.owner[i] !== null) return false;
       if (w === 'others' && s.owner[i] === who) return false;
