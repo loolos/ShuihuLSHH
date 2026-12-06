@@ -1,5 +1,5 @@
 // 水浒大富翁（§15.42）：锦囊、江湖传闻两副牌（效果在 fx.ts 的 applyFx）。
-import { BOARD, type Deck } from './board.ts';
+import type { Deck } from './board.ts';
 import type { Fx } from './events.ts';
 
 export interface Card {
@@ -10,23 +10,21 @@ export interface Card {
   also?: Fx[];
 }
 
-const at = (name: string) => BOARD.findIndex((t) => t.name === name);
-
 export const CARDS: Record<Deck, Card[]> = {
   jinnang: [
     { title: '雪夜上梁山', text: '林冲风雪夜投梁山。前往梁山泊，领过路银。', fx: { t: 'to', tile: 0 } },
-    { title: '神行千里', text: '戴宗作起神行法，一日八百里。前往江州。', fx: { t: 'to', tile: at('江州') } },
+    { title: '神行千里', text: '戴宗作起神行法，一日八百里。前往江州。', fx: { t: 'goto', name: '江州' } },
     { title: '浔阳楼题反诗', text: '醉后题了反诗，被黄文炳告发。押入牢城营。', fx: { t: 'jail' } },
     { title: '柴大官人的书信', text: '柴进修书给牢城管营，留着可免一次牢狱。', fx: { t: 'pardon' } },
     { title: '风雪山神庙', text: '草料场起火，连夜往回奔。后退 3 步。', fx: { t: 'back', n: 3 } },
-    { title: '清风寨赏灯', text: '元宵节到清风寨看灯。前往清风寨。', fx: { t: 'to', tile: at('清风寨') } },
+    { title: '清风寨赏灯', text: '元宵节到清风寨看灯。前往清风寨。', fx: { t: 'goto', name: '清风寨' } },
     { title: '高太尉陷害', text: '误入白虎节堂。罚银 150 两（堆到黄泥冈）。', fx: { t: 'pay', n: 150 } },
     { title: '大闹五台山', text: '醉打山门，要赔修缮钱。每一级建筑付 25 两。', fx: { t: 'repair', n: 25 } },
-    { title: '浪里白条', text: '张顺在浔阳江上等你。前往浔阳楼。', fx: { t: 'to', tile: at('浔阳楼') } },
+    { title: '浪里白条', text: '张顺在浔阳江上等你。前往浔阳楼。', fx: { t: 'goto', name: '浔阳楼' } },
     { title: '七星聚义', text: '晁盖、吴用聚齐好汉。每位好汉送你 50 两。', fx: { t: 'collectEach', n: 50 } },
     { title: '梁山招兵', text: '投奔山寨入伙。前往前方最近的山寨。', fx: { t: 'nearestCamp' } },
-    { title: '东京献艺', text: '御街卖艺得了赏钱。前往东京。', fx: { t: 'to', tile: at('东京') } },
-    { title: '汴河纲船', text: '搭上汴河的纲船贩货进京，沿路客商都认得你了。前往东京，商帮 +1。', fx: { t: 'to', tile: at('东京') }, also: [{ t: 'rep', f: 'shang', n: 1 }] },
+    { title: '东京献艺', text: '御街卖艺得了赏钱。前往东京。', fx: { t: 'goto', name: '东京' } },
+    { title: '汴河纲船', text: '搭上汴河的纲船贩货进京，沿路客商都认得你了。前往东京，商帮 +1。', fx: { t: 'goto', name: '东京' }, also: [{ t: 'rep', f: 'shang', n: 1 }] },
     { title: '抢了行市', text: '压价抢了同行的大主顾，行会里都说你不讲规矩。商帮 -1。', fx: { t: 'rep', f: 'shang', n: -1 } },
     { title: '入中粮草', text: '替朝廷往边地运了一批粮草，官府拿盐引抵价。得盐引 2 张。', fx: { t: 'yin', n: 2 } },
   ],

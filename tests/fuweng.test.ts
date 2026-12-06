@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { BOARD, dateOf, EVENTS, Fuweng, HEROES, JAIL, leaderLulin, MISSIONS, SALT_PROFIT, UNLOCK, useBoard, type HeroId } from '../src/rules/fuweng/index.ts';
+import { BOARD, CARDS, dateOf, EVENTS, Fuweng, HEROES, JAIL, leaderLulin, MISSIONS, SALT_PROFIT, UNLOCK, useBoard, type HeroId } from '../src/rules/fuweng/index.ts';
 
 const tile = (name: string) => BOARD.findIndex((t) => t.name === name);
 /** 有选择就选最后一项（多半是「不」） */
@@ -1230,5 +1230,19 @@ describe('水浒大富翁 · 李逵越狱（负责人 2026-12-06）', () => {
     g2.s.players[0].jail = 1;
     g2.s.phase = 'start';
     expect(g2.canBreakOut()).toBe(false);
+  });
+});
+
+describe('水浒大富翁 · 锦囊按地名去（大棋盘也落对格子）', () => {
+  it('大棋盘上「神行千里」「东京献艺」去的是那个地名的格子', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wuyong', 'linchong', 'likui', 'wusong']), rounds: 0, seed: 1, board: 'big' });
+    for (const name of ['江州', '东京', '清风寨', '浔阳楼']) {
+      const card = CARDS.jinnang.find((c) => c.fx.t === 'goto' && c.fx.name === name)!;
+      g.s.players[0].pos = 1;
+      g.s.phase = 'done';
+      (g as any).applyFx(0, card.fx);
+      expect(BOARD[g.s.players[0].pos].name).toBe(name);
+    }
+    useBoard('small');
   });
 });
