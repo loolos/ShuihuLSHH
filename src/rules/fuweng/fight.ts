@@ -32,13 +32,13 @@ export const fightMethods = {
     // 花荣百步穿杨（负责人 2026-12-06）：停下的地方往前 ARROW_RANGE 格内的也射得着（只算劫纲、拿人）
     const ahead = new Set<number>();
     if (me.hero === 'huarong') for (let k = 1; k <= ARROW_RANGE; k++) ahead.add((me.pos + k) % BOARD.length);
-    // 负责人 2026-12-06：路上走过一个要犯、停下后射程里也有一个，优先射远的那个（有放箭的加成）
-    const arrowTarget = s.players.some((q, j) => j !== who && !q.out && !q.jail && !path.has(q.pos) && ahead.has(q.pos) && this.wanted(j));
     for (let d = 1; d < s.players.length; d++) {
       const j = (who + d) % s.players.length, q = s.players[j];
       if (q.out || q.jail) continue;
       const near = path.has(q.pos), ranged = !near && ahead.has(q.pos);
       if (!near && !ranged) continue;
+      // 负责人 2026-12-06：花荣劫纲、拿人只能对落脚的那格和往前 ARROW_RANGE 格里的人下手，路上走过的不算
+      const arrowOnly = me.hero === 'huarong' && near && q.pos !== me.pos;
       // 负责人 2026-12-06：武松有仇必报，三回合内武松走过仇家（原先谁走到谁都算）
       const avenger = near && this.grudgeOn(who, j) ? who : -1; // 负责人 2026-12-06 改：必须武松自己走过仇家
       if (avenger >= 0) {
@@ -52,7 +52,7 @@ export const fightMethods = {
         });
       }
       // 负责人 2026-12-06：和拿人一样，要劫的人自己走过押运的才算；押运的走过别人身边不问
-      if (!me.convoy && q.convoy) {
+      if (!me.convoy && q.convoy && !arrowOnly) {
         const carrier = j, robber = who;
         const c = s.players[carrier].convoy!, m = MISSIONS[c.m];
         const fc: Fight = { kind: 'convoy', def: carrier, atk: robber, defs: [], atks: [], resume: 0, at: 0, ranged };
@@ -66,7 +66,7 @@ export const fightMethods = {
       }
       // 负责人 2026-12-05：只有拿人的一方走动、路过被通缉的人时才能拿；被通缉的自己走过别人身边不算
       const wm = this.wanted(who), wj = this.wanted(j);
-      if (!wm && wj && this.open('law') && !(near && arrowTarget)) {
+      if (!wm && wj && this.open('law') && !arrowOnly) {
         const hunter = who, target = j, stars = wj;
         const fb: Fight = { kind: 'bounty', def: target, atk: hunter, defs: [], atks: [], resume: 0, at: 0, ranged };
         const pc = Math.round(this.fightOdds(fb) * 100);
