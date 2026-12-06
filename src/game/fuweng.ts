@@ -11,6 +11,7 @@ import {
   EXPAND_COST,
   FRAME_COST,
   FRAME_HIT,
+  BREAK_NEED,
   EXPAND_NAMES,
   levelName,
   heroOf,
@@ -620,6 +621,7 @@ export class FuwengUI {
     if (ask?.kind === 'drink') due.add('drink');
     if (ask?.kind === 'axe') due.add('axe');
     if (ask?.kind === 'rescue') due.add('rescue');
+    if (p.human && p.jail && g.canBreakOut()) due.add('breakout');
     if (ask?.ranged) due.add('arrow');
     const rep = JSON.stringify(p.rep);
     if (this.repShown !== null && rep !== this.repShown) {
@@ -1155,6 +1157,7 @@ export class FuwengUI {
           if (p.pardons) acts.append(this.btn('拿出柴大官人的书信出狱', () => g.bail()));
           else acts.append(this.btn(`打点差拨出狱（${g.bailCost()} 两）`, () => g.bail(), false, p.cash < g.bailCost()));
           acts.append(this.btn(`掷骰（${g.wanted(s.turn) > 1 ? `${g.wanted(s.turn)} 点以上的` : ''}对子出狱）`, () => this.rollNow(2), true));
+          if (g.canBreakOut()) acts.append(this.btn(`砍出去（掷一颗骰子到 ${BREAK_NEED} 点，约 ${Math.round(g.breakOdds() * 100)}%，官府 -1）`, () => g.breakOut()));
         } else {
           const ch = g.diceChoices();
           if (this.fixOpen && g.canFixRoll()) {

@@ -6,7 +6,7 @@ import { ARREST_P, REPORT_REWARD, BOUNTY_PER_STAR, BOUNTY_STAR_K, FESTIVALS, MIS
 export type TipId =
   | 'basics' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'
   | 'mission' | 'rob' | 'bounty' | 'raid' | 'festival'
-  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue';
+  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'breakout';
 
 export interface Tip {
   id: TipId;
@@ -165,6 +165,10 @@ export const TIPS: Tip[] = [
   {
     id: 'rescue', title: '李逵：劫法场',
     lines: ['李逵走过或停在牢城营，牢里关着别家时，可以杀进去劫法场，要劫就把牢里的都劫出来（掷一次骰）：掷一颗骰子加本事（+2）、斧劲、绿林 +2 以上兄弟接应 +1，到 6 点就劫成（牢里每多一家多要 1 点），被救的马上出狱（通缉不变），每家给李逵 100 两谢银（随物价，不够就有多少给多少），李逵绿林 +1；不到 6 点李逵自己被拿下狱。成不成都官府 -1。'],
+  },
+  {
+    id: 'breakout', title: '李逵：越狱',
+    lines: ['李逵坐牢时，除了打点差拨、掷对子，还可以抡斧子砍出去：掷一颗骰子加本事（+2）、斧劲、绿林 +2 以上兄弟接应 +1，到 6 点就杀出牢城营，官府 -1，接着照常掷骰走路；不到就再挨一回合。'],
   },
   {
     id: 'arrow', open: 'law', title: '花荣：百步穿杨',
