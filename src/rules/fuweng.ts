@@ -199,6 +199,8 @@ export interface Player {
   convoy: Convoy | null;
   /** 手里的盐引 */
   yin: number;
+  /** 高唐州进奉换来的人情：下回被官差认出时放过一次（负责人 2026-12-06） */
+  shield?: number;
 }
 
 export interface Convoy {
@@ -211,7 +213,7 @@ export interface Convoy {
   guard: boolean;
 }
 
-export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe';
+export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate';
 
 /** 等人做的选择；who 不一定是当前回合的人（路过的押运队、被拿的人、帮哪一边） */
 export interface Prompt {
@@ -320,7 +322,13 @@ export interface GameState {
 
 const START_CASH = 1500;
 /** arrive() 的步数（选完事以后从哪一步接着走；走完就照常结算） */
-const ARRIVE_STEPS = 8;
+const ARRIVE_STEPS = 9;
+/** 停下拿钱换声望的地方（负责人 2026-12-06 挑的三处）：底价跟着物价涨，关系越高越贵（底价 × max(1, 1 + 关系/2)），一次停留换 1 点 */
+export const DONATE_PLACES: Record<string, { f: Faction; base: number; title: string; text: string; label: string }> = {
+  高唐州: { f: 'gov', base: 120, title: '高知府府上进奉', text: '高唐州知府高廉是高太尉的兄弟，府上收礼从不推辞。', label: '进奉' },
+  十字坡酒店: { f: 'lulin', base: 100, title: '包下孙二娘的酒店', text: '十字坡孙二娘的酒店南来北往的好汉都认得，包下来请一回，江湖上传开你的名头。', label: '包店请客' },
+  江州: { f: 'shang', base: 120, title: '浔阳楼宴请客商', text: '江州是江南的大码头，在浔阳楼摆一桌请各路客商，商帮记你一份情。', label: '摆酒' },
+};
 /** 停在牢城营探监：使钱买通差拨，给牢里的一家罪加一等（官府 -1、通缉多一星；负责人 2026-12-06），跟着物价涨 */
 export const BRIBE_COST = 100;
 /** 劫寨（负责人 2026-12-05）：盖到第几级起别家能劫；最多拆几级；每点赢面抢走几成过路银；输了的汤药钱（每差一点再加一份）；输几点以上被庄客拿住送官 */
@@ -915,6 +923,11 @@ export class Fuweng {
         const stars = this.wanted(who), owner = s.owner[p.pos];
         if (!stars || this.isFest('yuanxiao') || t.kind !== 'town' || owner === null || owner === who || this.rand() >= ARREST_P * Math.min(3, stars)) return 'go';
         this.event(who, '官差拿人', `${s.players[owner].name}在${t.name}认出了${p.name}的海捕文书（通缉${'★'.repeat(stars)}），报了官。`);
+        if (p.shield) {
+          p.shield = 0;
+          this.log(`高知府打过招呼，官差收了文书没拿${p.name}。`, who);
+          return 'go';
+        }
         if (this.rescued(who)) {
           this.log(`绿林兄弟半路劫了囚车，把${p.name}救走了！（绿林 -1）`, who);
           return 'go';
@@ -942,6 +955,8 @@ export class Fuweng {
         return this.offerSalt(who);
       case 7:
         return t.kind === 'jail' ? this.offerBribe(who) : this.offerRaid(who);
+      case 8:
+        return this.offerDonate(who);
       case 6:
         // 依次：好汉专属、要选择的、随机的；碰上一件就停
         for (const e of EVENTS) {
@@ -996,6 +1011,25 @@ export class Fuweng {
       }
     }
     return 'go';
+  }
+
+  /** 拿钱换声望要花多少 */
+  donateCost(who: number, name: string): number {
+    const d = DONATE_PLACES[name], r = this.s.players[who].rep[d.f];
+    return Math.round((this.inf(d.base) * Math.max(1, 1 + r / 2)) / 5) * 5;
+  }
+  private offerDonate(who: number): 'go' | 'ask' {
+    const s = this.s, p = s.players[who], t = BOARD[p.pos], d = DONATE_PLACES[t.name];
+    if (!d || p.rep[d.f] >= REP_MAX) return 'go';
+    const cost = this.donateCost(who, t.name);
+    if (p.cash < cost) return 'go';
+    const o = s.owner[p.pos], toOwner = d.f === 'lulin' && o !== null && o !== who;
+    const extra = d.f === 'gov' && this.wanted(who) ? '被通缉的送了礼，下回被官差认出时高知府打个招呼放过一次。' : '';
+    return this.ask({
+      kind: 'donate', who, ref: p.pos, title: d.title,
+      text: `${d.text}花 ${cost} 两${toOwner ? `（给店主${s.players[o!].name}）` : ''}，${FACTION_NAMES[d.f]} +1。关系越高，要花的越多。${extra}`,
+      options: [{ key: 'pay', label: `${d.label}（${cost} 两，${FACTION_NAMES[d.f]} +1）` }, { key: 'no', label: '不了' }],
+    });
   }
 
   /** 停在牢城营（探监，自己没坐牢）：牢里有别家，可以使钱买通差拨给他罪加一等 */
@@ -1368,6 +1402,19 @@ export class Fuweng {
           this.beats.push({ t: 'dice', who, dice: [n] });
           this.event(who, `查封${BOARD[i].name}`, `${P[who].name}告到官府，掷了 ${n} 点：${P[o].name}的${BOARD[i].name}贴上封条，${n} 回合里不收过路银；这回免了 ${saved} 两。`);
           this.repFx(who, 'gov', -SEAL_COST);
+        }
+        break;
+      case 'donate':
+        if (key === 'pay') {
+          const i = pr.ref!, name = BOARD[i].name, d = DONATE_PLACES[name], cost = this.donateCost(who, name);
+          const o = s.owner[i], to = d.f === 'lulin' && o !== null && o !== who ? o : null;
+          this.log(`${P[who].name}在${name}${d.label}，花了 ${cost} 两${to !== null ? `（进了${P[to].name}的腰包）` : ''}。`, who);
+          this.charge(who, cost, to);
+          if (d.f === 'gov' && this.wanted(who)) {
+            P[who].shield = 1;
+            this.log(`高知府收了礼，${P[who].name}下回被官差认出可以放过一次。`, who);
+          }
+          this.repFx(who, d.f, 1);
         }
         break;
       case 'bribe':
@@ -1978,6 +2025,12 @@ export class Fuweng {
       }
       case 'sellSalt':
         return key === 'sell' ? (p.cash < 200 ? 500 : s.salt - 80) : 0;
+      case 'donate': {
+        if (key === 'no') return 0;
+        const name = BOARD[pr.ref!].name, d = DONATE_PLACES[name], cost = this.donateCost(who, name);
+        if (p.cash < cost * 3) return -100;
+        return this.repValue(who, d.f, 1) + (d.f === 'gov' && this.wanted(who) ? 60 : 0) - cost * 0.8;
+      }
       case 'bribe': {
         // 只给身家比自己高的加罪：对方多坐几回合、出狱多花钱
         if (key === 'no') return 0;
