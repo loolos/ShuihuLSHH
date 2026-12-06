@@ -751,6 +751,23 @@ describe('水浒大富翁 · 宋代玩法', () => {
     expect(g.s.prompt?.kind).toBe('convoy');
   });
 
+  it('时迁停在有别家好汉的格子上可以偷钱，掷几点偷几个 30 两（负责人 2026-12-06）', () => {
+    const g = new Fuweng({ seats: seats(['shiqian', 'songjiang']), rounds: 0, seed: 1 });
+    const [a, b] = g.s.players;
+    a.pos = b.pos = 5;
+    expect((g as any).offerSteal(0)).toBe('ask');
+    expect((g as any).offerSteal(1)).toBe('go'); // 只有时迁会
+    (g as any).die = () => 4;
+    const cash = [a.cash, b.cash];
+    (g as any).offerSteal(0);
+    g.s.phase = 'choice';
+    g.choose(0); // 偷宋江的
+    expect(a.cash).toBe(cash[0] + 120);
+    expect(b.cash).toBe(cash[1] - 120);
+    b.pos = 6;
+    expect((g as any).offerSteal(0)).toBe('go');
+  });
+
   it('劫小纲主犯绿林 +2；劫纲输得不多主犯不坐牢（负责人 2026-12-06）', () => {
     for (const robbed of [true, false]) {
       const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });

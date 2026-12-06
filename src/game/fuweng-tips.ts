@@ -6,7 +6,7 @@ import { ARREST_P, REPORT_REWARD, BOUNTY_PER_STAR, BOUNTY_STAR_K, FESTIVALS, MIS
 export type TipId =
   | 'basics' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'
   | 'mission' | 'rob' | 'bounty' | 'raid' | 'festival'
-  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup';
+  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal';
 
 export interface Tip {
   id: TipId;
@@ -142,6 +142,10 @@ export const TIPS: Tip[] = [
       `你走动时路上（走过或停下的格子）碰上被通缉的人（你自己没被通缉），可以拿他领赏：1–5 颗星分别是 ${BOUNTY_STAR_K.slice(1).map((k) => Math.round((BOUNTY_PER_STAR * k) / 5) * 5).join(' / ')} 两（跟着物价涨）。只有拿人的一方走过去才算，被通缉的自己走过别人身边不会被拿。`,
       '比武：两边各掷一颗骰子加本事，没有帮手；你官府 +2 以上 +1、商帮 +4 以上 +1（客商盼世道太平），对方绿林 +2 以上 +1；平手算被拿的赢。拿住了：你官府 +1、绿林 -1；对方押进牢城营，对方绿林越高越可能被兄弟劫了囚车（掷骰不大于对方绿林就劫成，劫一次绿林 -1）。拿不住：赔对方 60 两汤药钱。',
     ],
+  },
+  {
+    id: 'steal', title: '时迁偷钱',
+    lines: ['时迁停在有别家好汉的格子上，可以趁夜偷其中一家的钱：掷一颗骰子，掷几点偷几个 30 两（随物价涨），偷不过对方身上的现银。偷一次官府 -1。'],
   },
   {
     id: 'raid', open: 'power', title: '绿林 +3：劫寨、劫牢', rep: ['lulin', 3],
