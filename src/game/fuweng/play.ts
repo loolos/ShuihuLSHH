@@ -4,6 +4,7 @@ import { type Beat, BOARD, Fuweng } from '../../rules/fuweng/index.ts';
 import { sound } from '../sound.ts';
 import { facingBetween } from './board.ts';
 import { PACE, SAVE_KEY, saveJson, sleep } from './common.ts';
+import { logShown } from './panels.ts';
 import type { FuwengUI } from './ui.ts';
 
 export const playMethods = {
@@ -173,7 +174,8 @@ export const playMethods = {
     this.shownCash = g.s.players.map((p) => p.cash);
     // 电脑走完轮到自己：镜头回到自己身上
     if (g.s.phase !== 'over' && g.s.players[g.s.turn].human) this.focusTurn(g.s.turn);
-    if (this.logLines.length > 80) this.logLines.splice(0, this.logLines.length - 80);
+    const keep = 2 * logShown(g.s.players.length);
+    if (this.logLines.length > keep) this.logLines.splice(0, this.logLines.length - keep);
   },
 
   act(this: FuwengUI, f: (g: Fuweng) => boolean) {

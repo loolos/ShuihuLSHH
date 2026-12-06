@@ -462,7 +462,7 @@ export const panelMethods = {
     // 负责人 2026-12-05：日志里的好汉名字用本家颜色、加框
     const names = s.players.map((p, i) => ({ name: p.name, i })).sort((a, b) => b.name.length - a.name.length);
     const re = names.length ? new RegExp(`(${names.map((n) => n.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`) : null;
-    for (const l of this.logLines.slice(-40)) {
+    for (const l of this.logLines.slice(-logShown(s.players.length))) {
       const line = el('div');
       for (const part of re ? l.text.split(re) : [l.text]) {
         const hit = names.find((n) => n.name === part);
@@ -518,4 +518,9 @@ function routeSvg(routes: RouteView[]): SVGSVGElement {
     svg.append(dot);
   });
   return svg;
+}
+
+/** 日志区显示几条：四人局 40 条；人多一轮的事多，八人局（五家以上）120 条（负责人 2026-12-06：八人局最老的内容留长一些）。手里多存一倍 */
+export function logShown(n: number): number {
+  return n > 4 ? 120 : 40;
 }
