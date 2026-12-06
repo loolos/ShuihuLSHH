@@ -421,6 +421,8 @@ export const RESCUE_FEE = 100;
 export const RESCUE_NEED = 6;
 /** 李逵性起拆房（负责人 2026-12-06：不分敌我）：停在盖了楼的州县上，有这个机会砍掉一级（自己的也砍） */
 export const RAZE_P = 0.2;
+/** 砍了别人的楼赔多少：那一级盖楼钱的几成（负责人 2026-12-06：砍别人的楼才赔，但不多；自己的不赔） */
+export const RAZE_PAY = 0.5;
 /** 牢里每多关一家，劫法场要的点数多几（负责人 2026-12-06：必须都劫出来，人多要的点数多一点） */
 export const RESCUE_NEED_EACH = 1;
 /** 花荣百步穿杨：停下的地方往前几格内都射得着、隔空放箭比武加几 */
@@ -1352,8 +1354,9 @@ export class Fuweng {
     if (p.hero !== 'likui' || p.jail || p.out || t.kind !== 'town' || o === null || !s.level[i] || this.rand() >= RAZE_P) return;
     const from = levelName(i, s.level[i]);
     s.level[i]--;
-    const mine = o === who;
-    this.event(who, '黑旋风性起', `${p.name}在${t.name}吃醉了酒，不分青红皂白抡起板斧，把${mine ? '自家' : `${s.players[o].name}家`}的${from}砍塌了一层${s.level[i] ? `，只剩${levelName(i, s.level[i])}` : '，成了空地'}。`);
+    const mine = o === who, pay = mine ? 0 : Math.round(this.inf(levelCost(i)) * RAZE_PAY);
+    this.event(who, '黑旋风性起', `${p.name}在${t.name}吃醉了酒，不分青红皂白抡起板斧，把${mine ? '自家' : `${s.players[o].name}家`}的${from}砍塌了一层${s.level[i] ? `，只剩${levelName(i, s.level[i])}` : '，成了空地'}。${pay ? `赔给${s.players[o].name} ${pay} 两。` : ''}`);
+    if (pay) this.charge(who, pay, o);
     if (!mine) this.grudge(o, who, this.inf(levelCost(i)), '砍了他家的楼');
   }
 
