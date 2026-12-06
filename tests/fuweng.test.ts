@@ -314,7 +314,7 @@ describe('水浒大富翁 · 江湖关系', () => {
     g.s.players[0].rep.gov = 4;
     g.s.players[1].rep.gov = 1;
     expect(g.frame(1)).toBe(true);
-    expect(g.s.players[0].rep.gov).toBe(1);
+    expect(g.s.players[0].rep.gov).toBe(2); // 陷害用 2 点（负责人 2026-12-06）;
     expect(g.s.players[1].rep.gov).toBe(-1);
     expect(g.s.phase).toBe('start');
     // 调兵护纲：押运的官府 ≥2 先被问
