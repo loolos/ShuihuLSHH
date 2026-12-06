@@ -425,6 +425,7 @@ describe('水浒大富翁 · 宋代玩法', () => {
     walk(g, 0, tile('无为军'), 7);
     expect(p.convoy).toBeNull();
     expect(p.rep.gov).toBe(1);
+    expect(p.rep.shang).toBeGreaterThanOrEqual(1); // 送到了商帮也 +1（负责人 2026-12-06）
     expect(p.cash).toBeGreaterThanOrEqual(cash + MISSIONS[0].reward - 400); // 落在东京可能还有别的事
     // 误期
     const q = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 2 });
@@ -454,8 +455,29 @@ describe('水浒大富翁 · 宋代玩法', () => {
     expect(g.aiStep()).toBe(false); // 等真人
     g.choose(2); // 袖手旁观
     if (carrier.convoy) expect(robber.cash).toBeLessThan(before[1]); // 没劫成要赔
-    else expect(robber.rep.lulin).toBe(1);
+    else expect(robber.rep.lulin).toBe(2); // 主犯绿林 +2
     expect(robber.rep.gov).toBe(-1);
+  });
+
+  it('劫纲分赃：主犯另拿两成、绿林 +2；帮护送守住只拿谢银不加声望（负责人 2026-12-06）', () => {
+    for (const robbed of [true, false]) {
+      const g = new Fuweng({ seats: seats(['songjiang', 'wusong', 'linchong', 'wuyong']), rounds: 0, seed: 1 });
+      const P = g.s.players;
+      P[0].convoy = { m: 2, left: 4, via: false, guard: false }; // 生辰纲 500
+      const cash = P.map((p) => p.cash), rep = P.map((p) => ({ ...p.rep }));
+      g.s.fight = { kind: 'convoy', def: 0, atk: 1, atks: robbed ? [2] : [], defs: robbed ? [] : [3], resume: 0, at: 0 };
+      (g as any).die = robbed ? (() => { let n = 0; return () => (n++ ? 1 : 6); })() : (() => { let n = 0; return () => (n++ ? 6 : 1); })();
+      (g as any).resolveFight();
+      if (robbed) {
+        expect(P[1].cash).toBe(cash[1] + 150 + 100); // 六成 300 两两人平分，主犯另拿 100
+        expect(P[2].cash).toBe(cash[2] + 150);
+        expect(P[1].rep.lulin).toBe(rep[1].lulin + 2);
+        expect(P[2].rep.lulin).toBe(rep[2].lulin + 1);
+      } else {
+        expect(P[3].cash).toBe(cash[3] + 50);
+        expect(P[3].rep).toEqual(rep[3]);
+      }
+    }
   });
 
   it('官差只在别人买下的州县拿人，地主领举报赏', () => {
