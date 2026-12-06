@@ -698,6 +698,8 @@ describe('水浒大富翁 · 宋代玩法', () => {
         expect(P[2].cash).toBe(cash[2] + 150);
         expect(P[1].rep.lulin).toBe(rep[1].lulin + 2);
         expect(P[2].rep.lulin).toBe(rep[2].lulin + 1);
+        expect(P[2].rep.gov).toBe(rep[2].gov);
+        expect(P[2].rep.shang).toBe(rep[2].shang);
       } else {
         expect(P[3].cash).toBe(cash[3] + 50);
         expect(P[3].rep).toEqual(rep[3]);
