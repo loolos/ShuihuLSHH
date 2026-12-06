@@ -75,13 +75,13 @@ export const fightMethods = {
           options: [{ key: 'hunt', label: `拿人领赏（${this.starPay(BOUNTY_PER_STAR, stars)} 两）` }, { key: 'no', label: '放他一马' }],
         });
       }
-      // 李逵双斧开路（负责人 2026-12-06）：走过别家好汉身边，抡斧子打一架
-      if (near && me.hero === 'likui') {
+      // 李逵双斧开路（负责人 2026-12-06）：停在别家好汉那一格才能抡斧子（原先走过就算；越狱保留 6 点后改的）
+      if (near && q.pos === me.pos && me.hero === 'likui') {
         const fa: Fight = { kind: 'axe', def: j, atk: who, defs: [], atks: [], resume: 0, at: 0 };
         const pc = Math.round(this.fightOdds(fa) * 100), amt = Math.round(q.cash * AXE_PCT);
         return this.ask({
           kind: 'axe', who, other: j, title: '双斧开路',
-          text: `${q.name}就在路边，黑旋风手痒。抡斧子打一架：赢了抢走他 ${Math.round(AXE_PCT * 100)}% 的现银（${amt} 两），输了赔 ${this.inf(AXE_FAIL)} 两汤药钱；打不打得赢都官府 -1。比武各掷一颗骰子再加：${this.powerText(fa)}。胜算约 ${pc}%。`,
+          text: `${q.name}就在同一格，黑旋风手痒。抡斧子打一架：赢了抢走他 ${Math.round(AXE_PCT * 100)}% 的现银（${amt} 两），输了赔 ${this.inf(AXE_FAIL)} 两汤药钱；打不打得赢都官府 -1。比武各掷一颗骰子再加：${this.powerText(fa)}。胜算约 ${pc}%。`,
           options: [{ key: 'go', label: `抡斧子（抢 ${amt} 两）` }, { key: 'no', label: '忍了' }],
         });
       }
