@@ -425,6 +425,8 @@ export const RAZE_P = 0.2;
 export const RAZE_PAY = 0.5;
 /** 牢里每多关一家，劫法场要的点数多几（负责人 2026-12-06：必须都劫出来，人多要的点数多一点） */
 export const RESCUE_NEED_EACH = 1;
+/** 李逵越狱：坐牢时不掷对子，改掷一颗骰子加本事、斧劲、绿林接应，到这个点数就砍出牢城营（负责人 2026-12-06） */
+export const BREAK_NEED = 6;
 /** 花荣百步穿杨：停下的地方往前几格内都射得着、隔空放箭比武加几 */
 export const ARROW_RANGE = 5, ARROW_POWER = 2;
 /** 时迁交过路银时溜走的机会（负责人 2026-12-06：本事改成 0 后增强技能，1/4 → 0.4） */
@@ -793,6 +795,41 @@ export class Fuweng {
     }
     p.jail = 0;
     this.leaveJail(this.s.turn);
+    return true;
+  }
+
+  /** 李逵坐牢时可以不掷对子，抡斧子砍出去 */
+  canBreakOut(): boolean {
+    const s = this.s, p = this.cur;
+    return s.phase === 'start' && p.jail > 0 && p.hero === 'likui';
+  }
+  breakOdds(who = this.s.turn): number {
+    const need = BREAK_NEED - this.rescueBonus(who).add;
+    return Math.max(0, Math.min(6, 7 - Math.max(1, need))) / 6;
+  }
+  /** 越狱：掷一颗骰子加本事、斧劲、绿林接应，到 BREAK_NEED 点砍出去（官府 -1，接着照常掷骰）；不到就再挨一回合 */
+  breakOut(): boolean {
+    if (!this.canBreakOut()) return false;
+    const s = this.s, p = this.cur, x = this.die();
+    const { add, parts } = this.rescueBonus(s.turn);
+    p.fury = undefined;
+    this.beats.push({ t: 'dice', who: s.turn, dice: [x] });
+    const how = `掷 ${x}${parts.map((t) => `，${t}`).join('')}，共 ${x + add}（要 ${BREAK_NEED}）`;
+    if (x + add >= BREAK_NEED) {
+      p.jail = 0;
+      this.event(s.turn, '越狱', `${p.name}在牢里发起性来，扭断枷锁，抡起板斧砍翻牢子，杀出了牢城营（${how}）。官府又记下一桩罪。`);
+      this.repFx(s.turn, 'gov', -1);
+      s.dice = [];
+      return true;
+    }
+    p.jail++;
+    this.log(`${p.name}想砍出牢城营（${how}），被众牢子死死按住，又挨一回合。`);
+    if ((p.jail - 1) % 2 === 0 && this.wanted(s.turn) > 1) {
+      this.log(`${p.name}在牢里吃了两回合官司，罪减一等。`);
+      this.repFx(s.turn, 'gov', 1);
+    }
+    s.phase = 'done';
+    s.again = false;
     return true;
   }
 
@@ -2404,6 +2441,7 @@ export class Fuweng {
     switch (s.phase) {
       case 'start': {
         if (p.jail && (p.pardons || (p.cash > 250 + this.bailCost() && (s.round < 12 || p.jail >= 3)))) this.bail();
+        if (p.jail && this.canBreakOut() && this.breakOdds() > 1 / 6) return this.breakOut();
         const tgt = this.aiFrameTarget();
         if (tgt >= 0) this.frame(tgt);
         const fix = this.aiFixRoll();
