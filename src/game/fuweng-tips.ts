@@ -5,7 +5,7 @@ import { ARREST_P, REPORT_REWARD, BOUNTY_PER_STAR, FESTIVALS, MISSIONS } from '.
 export type TipId =
   | 'basics' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'
   | 'mission' | 'rob' | 'bounty' | 'raid' | 'festival'
-  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate';
+  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup';
 
 export interface Tip {
   id: TipId;
@@ -171,6 +171,14 @@ export const TIPS: Tip[] = [
     lines: [
       '停在这几处可以花钱换关系，一次停留换 1 点：高唐州给高知府进奉（官府 +1，底价 120 两；被通缉的送了礼，下回被官差认出放过一次）、十字坡包下孙二娘的酒店请客（绿林 +1，底价 100 两，酒店有主钱归店主）、江州在浔阳楼宴请客商（商帮 +1，底价 120 两）。',
       '价钱跟着物价涨；关系越高越贵：底价 × (1 + 关系 ÷ 2)，关系 0 以下按底价。到 +5 就不再问。',
+    ],
+  },
+  {
+    id: 'catchup', title: '仗义疏财、劫富济贫',
+    lines: [
+      '从第二年（宣和二年正月）起，经过梁山泊时身家第一的少领两成，身家最后一名多领五成（并列的不算）。',
+      '江湖传闻里有一张「劫富济贫」：梁山好汉从身家最多的那家取走一成现银，平分给身家最少的两家。',
+      '电脑也专找身家第一的麻烦：劫纲、劫寨、查封、悬赏拿人、买通差拨都更愿意冲着第一名去，帮第一名守纲不起劲，落后的几家之间不太互相下手。',
     ],
   },
   {

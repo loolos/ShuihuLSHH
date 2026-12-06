@@ -37,7 +37,9 @@ export type Fx =
   /** 得 n 张盐引（不超过上限） */
   | { t: 'yin'; n: number }
   /** 赌一把：押 n 两本钱，掷一颗骰子，掷 d 点拿回 (d - 1) × step 两（1 点输光） */
-  | { t: 'gamble'; n: number; step: number };
+  | { t: 'gamble'; n: number; step: number }
+  /** 劫富济贫：身家第一那家的现银取一成，平分给身家最低的两家 */
+  | { t: 'robin' };
 
 export interface EventOption {
   label: string;

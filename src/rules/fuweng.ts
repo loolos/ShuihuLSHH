@@ -170,6 +170,7 @@ export const CARDS: Record<Deck, Card[]> = {
     { title: '卖枣贩子', text: '跟着枣贩子把一车枣子卖完了，同行都认了你。得 60 两，商帮 +1。', fx: { t: 'gain', n: 60 }, also: [{ t: 'rep', f: 'shang', n: 1 }] },
     { title: '赊欠货款', text: '赊了客商的货迟迟没还，被告到了行会。商帮 -1。', fx: { t: 'rep', f: 'shang', n: -1 } },
     { title: '蔡京改钞法', text: '蔡太师又改了盐钞法，旧盐引只认一半。各家的盐引作废一半。', fx: { t: 'saltCut' } },
+    { title: '劫富济贫', text: '梁山好汉替天行道，从身家最多的那家取走一成现银，平分给身家最少的两家。', fx: { t: 'robin' } },
     { title: '西夏用兵', text: '西边打仗，边地缺粮，盐引行价涨 40 两。', fx: { t: 'saltPrice', n: 40 } },
   ],
 };
@@ -351,6 +352,12 @@ export const WUYONG_REROLLS = 1, WUYONG_REFILL_LAPS = 2, WUYONG_MAX = 1;
 export const CHAIJIN_RATE = 0.9;
 /** 宋江在梁山泊多领：70 + 每轮 5 两（负责人 2026-12-06 要宋江再强一点，原 100 + 每轮 2；及时雨名声越传越远，长局更值钱） */
 export const SONGJIANG_BONUS = 70, SONGJIANG_PER_ROUND = 5;
+/** 仗义疏财（负责人 2026-12-06：第二年起，身家第一的领梁山泊银子少、最后一名多）：从这一轮起，第一名 ×LEAD、最后一名 ×LAST */
+export const AID_ROUND = 13, AID_LEAD = 0.8, AID_LAST = 1.5;
+/** 劫富济贫（传闻）：取身家第一那家现银的一成，平分给身家最低的两家 */
+export const ROBIN_SHARE = 0.1;
+/** 电脑找第一名的麻烦（负责人 2026-12-06）：对第一名下手估值 ×1.3 再加一点，第二名以下互相下手减一点 */
+const AI_LEAD_MUL = 1.3, AI_LEAD_ADD = 40, AI_PEER_SUB = 30;
 const BAIL = 50;
 /** 打点出狱按通缉星数的倍数：0–5 星（负责人 2026-12-05） */
 export const BAIL_STAR_K = [1, 1, 3, 6, 10, 15];
@@ -568,6 +575,20 @@ export class Fuweng {
     // 商帮 -2 以下：客商绕着走，酒店过路银减半（负责人 2026-12-05）
     if (t.kind === 'inn') return Math.round(roll * (this.countKind(o, 'inn') >= 2 ? 12 : 5) * (this.isFest('yuanxiao') ? 2 : 1) * ex * (this.s.players[o].rep.shang <= -REP_TOP ? 0 : this.s.players[o].rep.shang <= -2 ? 0.5 : 1));
     return 0;
+  }
+  /** 身家排名：活着的人按身家从高到低 */
+  ranking(): number[] {
+    return this.s.players.map((_, k) => k).filter((k) => !this.s.players[k].out).sort((a, b) => this.worth(b) - this.worth(a));
+  }
+  /** 身家第一（并列不算，返回 -1） */
+  leader(): number {
+    const r = this.ranking();
+    return r.length > 1 && this.worth(r[0]) > this.worth(r[1]) ? r[0] : -1;
+  }
+  /** 身家最后一名（并列不算，返回 -1） */
+  laggard(): number {
+    const r = this.ranking(), n = r.length;
+    return n > 1 && this.worth(r[n - 1]) < this.worth(r[n - 2]) ? r[n - 1] : -1;
   }
   /** 身家 = 现银 + 地价 + 建筑花费 + 盐引行价 */
   worth(who: number): number {
@@ -837,9 +858,20 @@ export class Fuweng {
   }
   private passGo(who: number) {
     const p = this.s.players[who];
-    const n = (p.hero === 'songjiang' ? PASS_GO + SONGJIANG_BONUS + SONGJIANG_PER_ROUND * this.s.round : PASS_GO) + (this.isFest('zhongqiu') ? 100 : 0);
+    const base = (p.hero === 'songjiang' ? PASS_GO + SONGJIANG_BONUS + SONGJIANG_PER_ROUND * this.s.round : PASS_GO) + (this.isFest('zhongqiu') ? 100 : 0);
+    // 仗义疏财：第二年起，身家第一的少领、最后一名多领
+    let n = base, aid = '';
+    if (this.s.round >= AID_ROUND) {
+      if (who === this.leader()) {
+        n = Math.round((base * AID_LEAD) / 5) * 5;
+        aid = `（树大招风，山寨仗义疏财，身家第一少领 ${base - n} 两）`;
+      } else if (who === this.laggard()) {
+        n = Math.round((base * AID_LAST) / 5) * 5;
+        aid = `（山寨仗义疏财，周济身家最少的，多领 ${n - base} 两）`;
+      }
+    }
     this.cash(who, n);
-    this.log(`${p.name}回到梁山泊，领 ${n} 两${this.isFest('zhongqiu') ? '（中秋分金多 100 两）' : ''}。`, who);
+    this.log(`${p.name}回到梁山泊，领 ${n} 两${this.isFest('zhongqiu') ? '（中秋分金多 100 两）' : ''}${aid}。`, who);
     if (p.hero === 'wuyong' && p.rerolls < WUYONG_MAX && (p.wit = (p.wit ?? 0) + 1) >= WUYONG_REFILL_LAPS) {
       p.wit = 0;
       p.rerolls++;
@@ -1763,6 +1795,20 @@ export class Fuweng {
         if (back) this.cash(who, back);
         break;
       }
+      case 'robin': {
+        const r = this.ranking();
+        if (r.length < 2) break;
+        const rich = r[0], poor = r.slice(-2).filter((k) => k !== rich);
+        const take = Math.round((s.players[rich].cash * ROBIN_SHARE) / poor.length / 5) * 5 * poor.length;
+        if (!take) {
+          this.log(`${s.players[rich].name}手头没现银，好汉们空手而回。`, rich);
+          break;
+        }
+        this.cash(rich, -take);
+        this.log(`梁山好汉劫富济贫：从${s.players[rich].name}手里取走 ${take} 两，${poor.map((k) => `${s.players[k].name}得 ${take / poor.length} 两`).join('，')}。`, rich);
+        for (const k of poor) this.cash(k, take / poor.length);
+        break;
+      }
       case 'saltCut':
         for (const q of s.players) q.yin = Math.floor(q.yin / 2);
         this.log('各家的盐引都作废了一半。', who);
@@ -1979,7 +2025,7 @@ export class Fuweng {
   /** 电脑做选择：银子 + 关系折成银子比一比，再加一点随机（各家脾气不一样）；返回选项序号 */
   aiPrompt(): number {
     const s = this.s, pr = s.prompt!, who = pr.who, p = s.players[who];
-    const vals = pr.options.map(({ key }) => this.aiOptionValue(pr, key, who, p) + (this.rand() - 0.5) * 60);
+    const vals = pr.options.map(({ key }) => this.aiOptionValue(pr, key, who, p) + this.aiLeadBias(pr, key, who) + (this.rand() - 0.5) * 60);
     return vals.indexOf(Math.max(...vals));
   }
 
@@ -2088,6 +2134,35 @@ export class Fuweng {
       }
     }
     return 0;
+  }
+
+  /** 电脑都找第一名的麻烦（负责人 2026-12-06）：劫纲、帮劫、劫寨、查封、拿人、买通差拨对第一名更起劲，帮第一名守纲不起劲；第二名以下互相下手没那么起劲 */
+  private aiLeadBias(pr: Prompt, key: string, who: number): number {
+    const lead = this.leader();
+    if (lead < 0 || lead === who) return 0;
+    let target = -1, help = false;
+    switch (pr.kind) {
+      case 'convoy':
+      case 'bounty':
+        if (key !== 'no') target = pr.other!;
+        break;
+      case 'raid':
+        if (key === 'raid' || key === 'seal') target = pr.other!;
+        break;
+      case 'bribe':
+        if (key !== 'no') target = Number(key);
+        break;
+      case 'join':
+        if (key === 'atk') target = this.s.fight!.def;
+        else if (key !== 'no') (target = this.s.fight!.def), (help = true);
+        break;
+      default:
+        return 0;
+    }
+    if (target < 0) return 0;
+    const v = this.aiOptionValue(pr, key, who, this.s.players[who]);
+    if (help) return target === lead ? -AI_LEAD_ADD : 0;
+    return target === lead ? Math.max(0, v) * (AI_LEAD_MUL - 1) + AI_LEAD_ADD : -AI_PEER_SUB;
   }
 
   /** 官府 +4：陷害身家最高、比自己富两成以上、官府还没跌到底的对手；返回 -1 = 不用 */
