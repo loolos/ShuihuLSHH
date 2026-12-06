@@ -459,6 +459,29 @@ describe('水浒大富翁 · 宋代玩法', () => {
     expect(robber.rep.gov).toBe(-1);
   });
 
+  it('劫囚车：掷骰不大于绿林才劫成，劫一次绿林 -1（负责人 2026-12-06）', () => {
+    const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 1 });
+    const me = g.s.players[0];
+    const rate = (lulin: number) => {
+      me.rep.lulin = lulin;
+      let n = 0;
+      for (let i = 0; i < 2000; i++) {
+        me.rep.lulin = lulin;
+        if ((g as any).rescued(0)) {
+          n++;
+          expect(me.rep.lulin).toBe(lulin - 1); // 劫一次用掉 1 点
+        }
+      }
+      return n / 2000;
+    };
+    expect(rate(0)).toBe(0);
+    expect(rate(-3)).toBe(0);
+    expect(rate(2)).toBeGreaterThan(0.28);
+    expect(rate(2)).toBeLessThan(0.39);
+    expect(rate(5)).toBeGreaterThan(0.78);
+    expect(rate(3)).toBeGreaterThan(rate(1));
+  });
+
   it('劫纲分赃：主犯另拿两成、绿林 +2；帮护送守住只拿谢银不加声望（负责人 2026-12-06）', () => {
     for (const robbed of [true, false]) {
       const g = new Fuweng({ seats: seats(['songjiang', 'wusong', 'linchong', 'wuyong']), rounds: 0, seed: 1 });
