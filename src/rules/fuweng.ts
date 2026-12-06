@@ -65,7 +65,7 @@ const card = (deck: Deck): Tile =>
 
 /** 棋盘：28 格绕一圈（8 × 8 的外圈），从梁山泊出发顺时针走 */
 export const BOARD: Tile[] = [
-  { kind: 'start', name: '梁山泊', note: '起点。每次经过或停下领 150 两（宋江 250 两起，每过一轮多 2 两）。' },
+  { kind: 'start', name: '梁山泊', note: '起点。每次经过或停下领 150 两（宋江 220 两起，每过一轮多 5 两）。' },
   town('石碣村', 60, 0, '阮氏三雄打鱼的地方。'),
   card('chuanwen'),
   town('东溪村', 60, 0, '晁盖做保正的村子。'),
@@ -113,7 +113,7 @@ export interface HeroDef {
 }
 
 export const HEROES: HeroDef[] = [
-  { id: 'songjiang', name: '宋江', nick: '及时雨', skill: '仗义疏财', text: '经过或停在梁山泊领 250 两（别人 150 两），名声越传越远，每过一轮再多 2 两。', face: 6 },
+  { id: 'songjiang', name: '宋江', nick: '及时雨', skill: '仗义疏财', text: '经过或停在梁山泊领 220 两（别人 150 两），名声越传越远，每过一轮再多 5 两。', face: 6 },
   { id: 'wuyong', name: '吴用', nick: '智多星', skill: '运筹帷幄', text: '掷完、走之前可以重掷一次（会先标出落点）；用掉后每经过两回梁山泊补回一次，最多存一次。', face: 10 },
   { id: 'linchong', name: '林冲', nick: '豹子头', skill: '禁军教头', text: '别人停在他的地上，过路银多收四分之一；发配牢城营后下回合直接出狱。', face: 11 },
   { id: 'luzhishen', name: '鲁智深', nick: '花和尚', skill: '占山为王', text: '自己山寨的过路银翻倍。', face: 16 },
@@ -337,8 +337,8 @@ const PASS_GO = 150;
 export const WUYONG_REROLLS = 1, WUYONG_REFILL_LAPS = 2, WUYONG_MAX = 1;
 /** 柴进买地、盖楼、扩建的折扣（负责人 2026-12-05：八折 → 六五折；2026-12-06 连盖两级成了柴进专属，回调到九折） */
 export const CHAIJIN_RATE = 0.9;
-/** 宋江在梁山泊多领：100 + 每轮 2 两（2026-12-06 一次只盖一级后宋江太强，150 → 100）（及时雨名声越传越远；负责人 2026-12-05 嫌宋江长局弱） */
-export const SONGJIANG_BONUS = 100, SONGJIANG_PER_ROUND = 2;
+/** 宋江在梁山泊多领：70 + 每轮 5 两（负责人 2026-12-06 要宋江再强一点，原 100 + 每轮 2；及时雨名声越传越远，长局更值钱） */
+export const SONGJIANG_BONUS = 70, SONGJIANG_PER_ROUND = 5;
 const BAIL = 50;
 /** 打点出狱按通缉星数的倍数：0–5 星（负责人 2026-12-05） */
 export const BAIL_STAR_K = [1, 1, 3, 6, 10, 15];
