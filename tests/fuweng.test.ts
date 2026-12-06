@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { BIG_BOARD_V1, BIG_BOARD_V2, BOARD, BUILD_COST, CARDS, dateOf, EVENTS, Fuweng, HEROES, JAIL, leaderLulin, MISSIONS, missionTurns, SALT_PROFIT, UNLOCK, useBoard, type HeroId } from '../src/rules/fuweng/index.ts';
+import { BIG_BOARD_V1, BIG_BOARD_V2, BOARD, BRIBE_COST, BUILD_COST, CARDS, dateOf, EVENTS, Fuweng, HEROES, JAIL, leaderLulin, MISSIONS, missionTurns, SALT_PROFIT, UNLOCK, useBoard, type HeroId } from '../src/rules/fuweng/index.ts';
 
 const tile = (name: string) => BOARD.findIndex((t) => t.name === name);
 /** 有选择就选最后一项（多半是「不」） */
@@ -574,7 +574,7 @@ describe('水浒大富翁 · 宋代玩法', () => {
       g.choose(0);
       expect(q.rep.gov).toBe(-1);
       expect(g.wanted(2)).toBe(1);
-      expect(me.cash).toBe(cash - 100);
+      expect(me.cash).toBe(cash - BRIBE_COST);
     }
   });
 
