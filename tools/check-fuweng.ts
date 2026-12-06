@@ -14,7 +14,7 @@ for (let seed = 1; seed <= games; seed++) {
     const before = g.s.players.map((p) => p.cash);
     const potBefore = g.s.pot;
     const ok = g.aiStep();
-    if (!ok && g.s.phase !== 'over') bad('aiStep false', `${seed} phase ${g.s.phase}`);
+    if (!ok && (g.s.phase as string) !== 'over') bad('aiStep false', `${seed} phase ${g.s.phase}`);
     const beats = g.take();
     const s = g.s;
     // cash deltas logged
