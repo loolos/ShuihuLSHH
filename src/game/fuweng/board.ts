@@ -1,16 +1,16 @@
 // 水浒大富翁的棋盘【新：负责人 2026-12-03】：用原版地图图块画成一张等距小地图，州县、酒店、山寨摆原版地图上截下来缩小的建筑，
 // 棋子是好汉的人物小人（走路动画）。纯 Canvas 2D，不经过 Phaser。设计见 docs/design/15.42.md。
-import { mapFromJson, cropMap, type MapJson } from '../formats/map.ts';
-import type { Frame } from '../formats/image.ts';
-import { recolorLut, type RecolorGroup } from '../packs/recolor.ts';
-import { BOARD, GROUP_COLORS, levelName, type GameState, type HeroId } from '../rules/fuweng.ts';
-import { frameToCanvas, manClassOf, type Assets } from './assets.ts';
-import { cellToWorld, worldToCell, HALF_H, HALF_W } from './iso.ts';
-import { packFaceUrl } from './packs.ts';
-import { idleAction } from './sprites.ts';
-import { STAMPS, type StampId } from './fuweng-stamps.ts';
-import shiqianClass from '../../packs/mainline/classes/shiqian.json';
-import huarongClass from '../../packs/mainline/classes/huarong.json';
+import { mapFromJson, cropMap, type MapJson } from '../../formats/map.ts';
+import type { Frame } from '../../formats/image.ts';
+import { recolorLut, type RecolorGroup } from '../../packs/recolor.ts';
+import { BOARD, GROUP_COLORS, levelName, type GameState, type HeroId } from '../../rules/fuweng/index.ts';
+import { frameToCanvas, manClassOf, type Assets } from '../assets.ts';
+import { cellToWorld, worldToCell, HALF_H, HALF_W } from '../iso.ts';
+import { packFaceUrl } from '../packs.ts';
+import { idleAction } from '../sprites.ts';
+import { STAMPS, type StampId } from './stamps.ts';
+import shiqianClass from '../../../packs/mainline/classes/shiqian.json';
+import huarongClass from '../../../packs/mainline/classes/huarong.json';
 
 const ROAD = 29, GRASS = 81, WATER = 314, STONE = 278;
 /** 每边几步（小棋盘 7、大棋盘 10）；棋盘边长（格）N：角 3 格，每边 SIDE - 1 块地各 2 格宽，3 格深（外面一格是路，里面 2 × 2 是地块） */

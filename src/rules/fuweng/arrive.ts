@@ -1,0 +1,26 @@
+// 水浒大富翁（§15.42）：停下以后依次问的事（Fuweng.arrive 一步步走）。
+import { BOARD } from './board.ts';
+import type { Fuweng } from './game.ts';
+import type { StepResult } from './types.ts';
+
+/**
+ * 停下以后依次问的事（arrive）。下标就是 Prompt.resume 的步号，存档里有：别改顺序，新的一步加在末尾。
+ * 每一步返回 go（接着下一步）、stop（人挪走、下狱，不再结算）、ask（等人选，选完从下一步接着）。
+ */
+export const ARRIVE: ((this: Fuweng, who: number) => StepResult)[] = [
+  /* 0 路上碰上别家：寻仇、劫纲、拿人、抡斧子 */ function (who) { return this.encounter(who); },
+  /* 1 官差拿人 */ function (who) { return this.arrestStep(who); },
+  /* 2 商帮强买 */ function (who) { return this.offerTakeover(who); },
+  /* 3 端午龙舟 */ function (who) { return this.duanwuStep(who); },
+  /* 4 接镖 */ function (who) { return this.offerMission(who); },
+  /* 5 盐引 */ function (who) { return this.offerSalt(who); },
+  /* 6 地点事件 */ function (who) { return this.placeEvent(who); },
+  /* 7 牢城营买通差拨 / 别处劫寨、查封 */ function (who) { return BOARD[this.s.players[who].pos].kind === 'jail' ? this.offerBribe(who) : this.offerRaid(who); },
+  /* 8 结交 */ function (who) { return this.offerDonate(who); },
+  /* 9 时迁偷钱 */ function (who) { return this.offerSteal(who); },
+  /* 10 武松喝酒 */ function (who) { return this.offerDrink(who); },
+  /* 11 李逵劫法场 */ function (who) { return this.offerRescue(who); },
+  /* 12 李逵天杀星 */ function (who) { this.likuiRaze(who); return this.s.players[who].out ? 'stop' : 'go'; },
+];
+/** 走完所有步骤（选完事以后不用再接着问了） */
+export const ARRIVE_STEPS = ARRIVE.length;

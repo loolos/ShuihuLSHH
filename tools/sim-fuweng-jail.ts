@@ -1,5 +1,5 @@
 // 水浒大富翁：电脑对打，统计每局进牢城营的次数和原因
-import { Fuweng, HEROES } from '../src/rules/fuweng.ts';
+import { Fuweng, HEROES } from '../src/rules/fuweng/index.ts';
 // 用法：node --experimental-transform-types tools/sim-fuweng-jail.ts [局数] [轮数]
 const games = Number(process.argv[2] ?? 300), rounds = Number(process.argv[3] ?? 30);
 const cause: Record<string, number> = {};

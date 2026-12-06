@@ -1,0 +1,264 @@
+// 水浒大富翁（§15.42）：好汉本事里自成一套的：武松有仇必报、三碗不过冈，时迁偷钱，李逵劫法场、越狱、天杀星。
+// 只改几个数的本事（宋江分金、林冲过路银、柴进折扣……）在用到它的地方，搜 p.hero ===。
+// 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
+import { BOARD, levelCost, levelName } from './board.ts';
+import type { Fuweng } from './game.ts';
+import { AXE_FAIL, AXE_PCT, BREAK_NEED, DRINK_COST, DRUNK_MAX, GRUDGE_ROUNDS, HERO_POWER, RAZE_P, RAZE_PAY, RESCUE_FEE, RESCUE_NEED, RESCUE_NEED_EACH, REVENGE_FAIL, REVENGE_MUL, STEAL_PCT } from './heroes.ts';
+import type { Player, Prompt, PromptRules } from './types.ts';
+
+export const skillMethods = {
+  /** 武松（avenger）这会儿记着 foe 的仇 */
+  grudgeOn(this: Fuweng, avenger: number, foe: number): boolean {
+    const g = this.s.players[avenger].grudge;
+    return !!g && g.who === foe && g.until >= this.s.round && !this.s.players[avenger].jail;
+  },
+
+  /** 武松吃了亏就记仇（只记最近一笔） */
+  grudge(this: Fuweng, victim: number, foe: number | null, amt: number, why: string): void {
+    const s = this.s, p = s.players[victim];
+    if (p.hero !== 'wusong' || foe === null || foe === victim || p.out || s.players[foe].out || amt <= 0) return;
+    p.grudge = { who: foe, amt, until: s.round + GRUDGE_ROUNDS, why };
+    this.log(`${p.name}记下了${s.players[foe].name}的仇（${amt} 两），${GRUDGE_ROUNDS} 回合内碰上可以寻仇。`, victim);
+  },
+
+  /** 武松停在酒店或酒肆以上的州县：三碗不过冈（负责人 2026-12-06） */
+  offerDrink(this: Fuweng, who: number): 'go' | 'ask' {
+    const s = this.s, p = s.players[who], i = p.pos, t = BOARD[i];
+    if (p.hero !== 'wusong' || p.jail || p.out) return 'go';
+    if (!(t.kind === 'inn' || (t.kind === 'town' && s.level[i] >= 2))) return 'go';
+    const have = p.drunk?.n ?? 0, room = DRUNK_MAX - have, cost = this.inf(DRINK_COST);
+    if (room <= 0 || p.cash < cost * 3) return 'go';
+    const opts = [1, 2, 3].filter((b) => b <= room).map((b) => ({ key: String(b), label: `喝 ${b} 碗（${cost * b} 两${b > 1 ? `，${b - 1}/6 醉倒` : ''}）` }));
+    return this.ask({
+      kind: 'drink', who, title: '三碗不过冈',
+      text: `${t.name}有好酒。武松每喝一碗，比武（劫纲、护纲、拿人、寻仇、劫寨）+1，最多 ${DRUNK_MAX} 碗，醉意留到下一场比武，打完就用完。一次喝两碗以上，掷骰不大于碗数减一就醉倒，下回合歇一回合。${have ? `现在已经有 ${have} 碗的醉意。` : ''}`,
+      options: [...opts, { key: 'no', label: '不喝' }],
+    });
+  },
+
+  /** 时迁停在有别家好汉的格子上：可以偷钱，掷骰定偷多少（负责人 2026-12-06） */
+  offerSteal(this: Fuweng, who: number): 'go' | 'ask' {
+    const s = this.s, p = s.players[who];
+    if (p.hero !== 'shiqian' || p.jail) return 'go';
+    const targets = s.players.map((_, k) => k).filter((k) => k !== who && !s.players[k].out && !s.players[k].jail && s.players[k].pos === p.pos && s.players[k].cash > 0);
+    if (!targets.length) return 'go';
+    const pct = STEAL_PCT * 100;
+    return this.ask({
+      kind: 'steal', who, title: '鼓上蚤',
+      text: `${targets.map((k) => s.players[k].name).join('、')}也在${BOARD[p.pos].name}。时迁可以趁夜摸进他的住处偷钱：掷一颗骰子，每点偷走他现银的 ${pct}%（掷 6 偷 ${+(pct * 6).toFixed(1)}%），官府 -1。`,
+      options: [...targets.map((k) => ({ key: String(k), label: `偷${s.players[k].name}的（现银 ${s.players[k].cash} 两，官府 -1）` })), { key: 'no', label: '不偷' }],
+    });
+  },
+
+  /** 李逵劫法场（负责人 2026-12-06）：走过或停在牢城营，可以杀进去劫出一家坐牢的 */
+  offerRescue(this: Fuweng, who: number): 'go' | 'ask' {
+    const s = this.s, p = s.players[who], passed = this.passedJail;
+    this.passedJail = false;
+    if (p.hero !== 'likui' || p.jail || p.out || !passed) return 'go';
+    const targets = s.players.map((_, k) => k).filter((k) => k !== who && !s.players[k].out && s.players[k].jail > 0);
+    if (!targets.length) return 'go';
+    const fee = this.inf(RESCUE_FEE), { add, parts } = this.rescueBonus(who), need = this.rescueNeed(who);
+    const pc = Math.round(this.rescueOdds(who) * 100), names = targets.map((k) => s.players[k].name).join('、');
+    return this.ask({
+      kind: 'rescue', who, title: '劫法场',
+      text: `牢城营里关着${names}。黑旋风抡起板斧杀进去，要劫就全劫出来：掷一颗骰子${parts.length ? `（${parts.join('、')}，共 +${add}）` : ''}，到 ${need} 点就劫得成（${RESCUE_NEED} 点起，牢里每多一家多要 ${RESCUE_NEED_EACH} 点），被救的马上出狱，每家给你 ${fee} 两谢银（不够就有多少给多少），你绿林 +1、官府 -1；不到就被官兵拿住，自己下狱、官府 -1。胜算约 ${pc}%。`,
+      // 负责人 2026-12-06：必须都劫出来，不能挑
+      options: [
+        { key: 'all', label: `劫法场（${names}，谢银共 ${targets.reduce((t, k) => t + Math.min(fee, s.players[k].cash), 0)} 两）` },
+        { key: 'no', label: '不管' },
+      ],
+    });
+  },
+
+  /** 李逵性起拆房：不分敌我，停在盖了楼的州县上有 RAZE_P 的机会砍掉一级，不退钱 */
+  likuiRaze(this: Fuweng, who: number): void {
+    const s = this.s, p = s.players[who], i = p.pos, t = BOARD[i], o = s.owner[i];
+    if (p.hero !== 'likui' || p.jail || p.out || t.kind !== 'town' || o === null || !s.level[i] || this.rand() >= RAZE_P) return;
+    const from = levelName(i, s.level[i]);
+    s.level[i]--;
+    const mine = o === who, pay = mine ? 0 : Math.round(this.inf(levelCost(i)) * RAZE_PAY);
+    this.event(who, '黑旋风性起', `${p.name}在${t.name}吃醉了酒，不分青红皂白抡起板斧，把${mine ? '自家' : `${s.players[o].name}家`}的${from}砍塌了一层${s.level[i] ? `，只剩${levelName(i, s.level[i])}` : '，成了空地'}。${pay ? `赔给${s.players[o].name} ${pay} 两。` : ''}`);
+    if (pay) this.charge(who, pay, o);
+    if (!mine) this.grudge(o, who, this.inf(levelCost(i)), '砍了他家的楼');
+  },
+
+  /** 劫法场掷骰的加值：本事、斧劲、绿林兄弟接应 */
+  rescueBonus(this: Fuweng, who: number): { add: number; parts: string[] } {
+    const p = this.s.players[who], parts: string[] = [];
+    if (HERO_POWER[p.hero]) parts.push(`本事 +${HERO_POWER[p.hero]}`);
+    if (p.fury) parts.push('斧劲 +1');
+    if (p.rep.lulin >= 2) parts.push('绿林兄弟接应 +1');
+    return { add: parts.reduce((t, x) => t + Number(x.split('+').pop()), 0), parts };
+  },
+
+  /** 牢里关着的别家 */
+  jailedOthers(this: Fuweng, who: number): number[] {
+    const P = this.s.players;
+    return P.map((_, j) => j).filter((j) => j !== who && !P[j].out && P[j].jail > 0);
+  },
+
+  /** 劫法场要掷到几点：牢里每多一家多要 RESCUE_NEED_EACH */
+  rescueNeed(this: Fuweng, who: number): number {
+    return RESCUE_NEED + RESCUE_NEED_EACH * Math.max(0, this.jailedOthers(who).length - 1);
+  },
+
+  rescueOdds(this: Fuweng, who: number): number {
+    const need = this.rescueNeed(who) - this.rescueBonus(who).add;
+    return Math.max(0, Math.min(6, 7 - Math.max(1, need))) / 6;
+  },
+
+  /** 李逵坐牢时可以不掷对子，抡斧子砍出去 */
+  canBreakOut(this: Fuweng): boolean {
+    const s = this.s, p = this.cur;
+    return s.phase === 'start' && p.jail > 0 && p.hero === 'likui';
+  },
+
+  breakOdds(this: Fuweng, who?: number): number {
+    who ??= this.s.turn;
+    const need = BREAK_NEED - this.rescueBonus(who).add;
+    return Math.max(0, Math.min(6, 7 - Math.max(1, need))) / 6;
+  },
+
+  /** 越狱：掷一颗骰子加本事、斧劲、绿林接应，到 BREAK_NEED 点砍出去（官府 -1，接着照常掷骰）；不到就再挨一回合 */
+  breakOut(this: Fuweng): boolean {
+    if (!this.canBreakOut()) return false;
+    const s = this.s, p = this.cur, x = this.die();
+    const { add, parts } = this.rescueBonus(s.turn);
+    p.fury = undefined;
+    this.beats.push({ t: 'dice', who: s.turn, dice: [x] });
+    const how = `掷 ${x}${parts.map((t) => `，${t}`).join('')}，共 ${x + add}（要 ${BREAK_NEED}）`;
+    if (x + add >= BREAK_NEED) {
+      p.jail = 0;
+      this.event(s.turn, '越狱', `${p.name}在牢里发起性来，扭断枷锁，抡起板斧砍翻牢子，杀出了牢城营（${how}）。官府又记下一桩罪。`);
+      this.repFx(s.turn, 'gov', -1);
+      s.dice = [];
+      return true;
+    }
+    p.jail++;
+    this.log(`${p.name}想砍出牢城营（${how}），被众牢子死死按住，又挨一回合。`);
+    if ((p.jail - 1) % 2 === 0 && this.wanted(s.turn) > 1) {
+      this.log(`${p.name}在牢里吃了两回合官司，罪减一等。`);
+      this.repFx(s.turn, 'gov', 1);
+    }
+    s.phase = 'done';
+    s.again = false;
+    return true;
+  },
+};
+
+/** 寻仇、抡斧子、喝酒、偷钱、劫法场 */
+export const skillPrompts: PromptRules = {
+  revenge: {
+    choose(this: Fuweng, key: string, pr: Prompt, who: number, mover: number) {
+      const s = this.s, P = s.players;
+      const amt = P[who].grudge?.amt ?? 0;
+      P[who].grudge = undefined;
+      if (key === 'go') s.fight = { kind: 'revenge', def: pr.other!, atk: who, defs: [], atks: [], resume: pr.resume, at: pr.at, amt };
+    },
+    ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
+      if (key === 'no') return 0;
+      const g = p.grudge!, w = this.fightOdds({ kind: 'revenge', def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0 });
+      return w * (Math.round(g.amt * REVENGE_MUL) + this.repValue(who, 'gov', -1)) - (1 - w) * this.inf(REVENGE_FAIL);
+    },
+    target(this: Fuweng, pr: Prompt, key: string) {
+      if (key === 'go') return { who: pr.other! };
+      return null;
+    },
+  },
+  axe: {
+    choose(this: Fuweng, key: string, pr: Prompt, who: number, mover: number) {
+      const s = this.s;
+      if (key === 'go') s.fight = { kind: 'axe', def: pr.other!, atk: who, defs: [], atks: [], resume: pr.resume, at: pr.at };
+    },
+    ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
+      const P = this.s.players;
+      if (key === 'no') return 0;
+      const w = this.fightOdds({ kind: 'axe', def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0 });
+      return w * P[pr.other!].cash * AXE_PCT - (1 - w) * this.inf(AXE_FAIL) + this.repValue(who, 'gov', -1);
+    },
+    target(this: Fuweng, pr: Prompt, key: string) {
+      if (key === 'go') return { who: pr.other! };
+      return null;
+    },
+  },
+  drink: {
+    choose(this: Fuweng, key: string, pr: Prompt, who: number, mover: number) {
+      const s = this.s, P = s.players;
+      if (key !== 'no') {
+        const b = Number(key), cost = this.inf(DRINK_COST) * b, o = s.owner[P[who].pos];
+        const n = Math.min(DRUNK_MAX, (P[who].drunk?.n ?? 0) + b);
+        P[who].drunk = { n };
+        this.log(`${P[who].name}连喝 ${b} 碗，付酒钱 ${cost} 两${o !== null && o !== who ? `给${P[o].name}` : ''}，醉意 ${n} 碗（下一场比武 +${n}）。`, who);
+        this.charge(who, cost, o !== null && o !== who ? o : null);
+        if (b > 1) {
+          const d = this.die();
+          if (d <= b - 1) {
+            P[who].skip = true;
+            this.log(`掷 ${d} 点，${P[who].name}醉倒了，下回合歇一回合。`, who);
+          } else this.log(`掷 ${d} 点，${P[who].name}酒量好，没醉倒。`, who);
+        }
+      }
+    },
+    ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
+      const P = this.s.players;
+      if (key === 'no') return 0;
+      const b = Number(key), want = p.grudge || P.some((q) => q.convoy && !q.out) ? 40 : 12;
+      return want * b - this.inf(DRINK_COST) * b - ((b - 1) / 6) * 80;
+    },
+  },
+  steal: {
+    choose(this: Fuweng, key: string, pr: Prompt, who: number, mover: number) {
+      const P = this.s.players;
+      if (key !== 'no') {
+        const k = Number(key), d = this.die(), n = Math.max(0, Math.round(P[k].cash * STEAL_PCT * d));
+        this.event(who, '鼓上蚤', `${P[who].name}夜里摸进${P[k].name}的住处，掷 ${d} 点，偷走他现银的 ${+(STEAL_PCT * 100 * d).toFixed(1)}%，共 ${n} 两。官府 -1。`);
+        if (n > 0) this.charge(k, n, who);
+        this.grudge(k, who, n, '偷了他的钱');
+        this.repFx(who, 'gov', -1); // 负责人 2026-12-06：偷钱扣官府
+      }
+    },
+    ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
+      const P = this.s.players;
+      return key === 'no' ? 0 : P[Number(key)].cash * STEAL_PCT * 3.5 + this.repValue(who, 'gov', -1);
+    },
+    target(this: Fuweng, pr: Prompt, key: string) {
+      if (key !== 'no') return { who: Number(key) };
+      return null;
+    },
+  },
+  rescue: {
+    choose(this: Fuweng, key: string, pr: Prompt, who: number, mover: number) {
+      const s = this.s, P = s.players;
+      if (key !== 'no') {
+        const ks = this.jailedOthers(who), need = this.rescueNeed(who);
+        const names = ks.map((j) => P[j].name).join('、');
+        const { add, parts } = this.rescueBonus(who), x = this.die();
+        P[who].fury = undefined;
+        const how = `掷 ${x}${parts.map((t) => `，${t}`).join('')}，共 ${x + add}（要 ${need}）`;
+        if (x + add >= need) {
+          const fees = ks.map((j) => Math.min(this.inf(RESCUE_FEE), P[j].cash));
+          this.event(who, '劫法场', `${P[who].name}抡着两把板斧杀进牢城营（${how}），劫出了${names}。${ks.map((j, n) => `${P[j].name}谢他 ${fees[n]} 两`).join('，')}。`);
+          ks.forEach((j, n) => {
+            P[j].jail = 0;
+            if (fees[n] > 0) this.charge(j, fees[n], who);
+          });
+          this.repFx(who, 'lulin', 1);
+        } else {
+          this.event(who, '劫法场失手', `${P[who].name}杀进牢城营（${how}），寡不敌众，被官兵拿住，自己也关了进去。`);
+          this.sendToJail(who);
+          if (who === s.turn) s.again = false;
+        }
+        this.repFx(who, 'gov', -1);
+      }
+    },
+    ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
+      const P = this.s.players;
+      // 谢银 + 绿林 − 官府；放出比自己富的人要掂量
+      if (key === 'no') return 0;
+      const ks = this.jailedOthers(who);
+      const w = this.rescueOdds(who);
+      const gain = ks.reduce((t, k) => t + Math.min(this.inf(RESCUE_FEE), P[k].cash) - Math.max(0, Math.min(200, (this.worth(k) - this.worth(who)) / 8)), 0);
+      return w * (gain + this.repValue(who, 'lulin', 1)) - (1 - w) * 150 + this.repValue(who, 'gov', -1);
+    },
+  },
+};

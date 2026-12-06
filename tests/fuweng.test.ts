@@ -1,7 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { BOARD, Fuweng, HEROES, JAIL, UNLOCK, useBoard, type HeroId } from '../src/rules/fuweng.ts';
-import { MISSIONS, leaderLulin, SALT_PROFIT, dateOf } from '../src/rules/fuweng-song.ts';
-import { EVENTS } from '../src/rules/fuweng-events.ts';
+import { BOARD, dateOf, EVENTS, Fuweng, HEROES, JAIL, leaderLulin, MISSIONS, SALT_PROFIT, UNLOCK, useBoard, type HeroId } from '../src/rules/fuweng/index.ts';
 
 const tile = (name: string) => BOARD.findIndex((t) => t.name === name);
 /** 有选择就选最后一项（多半是「不」） */

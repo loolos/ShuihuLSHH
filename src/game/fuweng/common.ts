@@ -1,0 +1,58 @@
+// 水浒大富翁界面（§15.42）：几处共用的常数和小工具。
+import type { BoardId, Faction, HeroId } from '../../rules/fuweng/index.ts';
+export const SAVE_KEY = 'shuihu.fuweng';
+export const PREFS_KEY = 'shuihu.fuweng.prefs';
+/** 状态栏上的关系缩成一个字（负责人 2026-12-04） */
+export const FACTION_SHORT: Record<Faction, string> = { gov: '官', lulin: '绿', shang: '商' };
+/** 各家的颜色：地产的底色、棋子的边框（大棋盘最多八家） */
+export const SEAT_COLORS = ['#e0b04a', '#d0503e', '#4f9fd0', '#7cc06a', '#b07ad8', '#e08a3c', '#4fc4b8', '#d8d0c0'];
+export const DICE = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+/** 动画快慢（毫秒）：真人看得清，电脑快一些（负责人 2026-12-03：电脑行动快一点，不用一直等）；电脑「快进」时不放动画 */
+export const PACE = {
+  human: { think: 0, dice: 380, step: 200, card: 1100, log: 140 },
+  ai: { think: 160, dice: 220, step: 95, card: 650, log: 60 },
+  skip: { think: 0, dice: 0, step: 0, card: 0, log: 0 },
+};
+
+export const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+};
+export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+export function loadJson<T>(key: string): T | null {
+  try {
+    const v = localStorage.getItem(key);
+    return v ? (JSON.parse(v) as T) : null;
+  } catch {
+    return null;
+  }
+}
+export function saveJson(key: string, v: unknown) {
+  try {
+    if (v === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, JSON.stringify(v));
+  } catch {
+    /* 存不下就算了 */
+  }
+}
+
+export interface Prefs {
+  hero: HeroId;
+  rivals: number;
+  rounds: number;
+  /** 电脑回合快进（不放动画） */
+  skipAi?: boolean;
+  /** 棋盘画面：等距地图（默认）或原来的格子 */
+  view?: 'map' | 'grid';
+  /** 小棋盘（28 格，四家）或大棋盘（40 格，八家） */
+  board?: BoardId;
+}
+
+export interface FuwengShowOptions {
+  /** 从哪里进来的（显示在退出按钮上） */
+  from: string;
+  onExit: () => void;
+}

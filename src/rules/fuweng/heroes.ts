@@ -1,0 +1,71 @@
+// 水浒大富翁（§15.42）：好汉——名字、头像、本事说明，以及各人本事用到的数。
+// 本事的规则在 skills.ts（武松、时迁、李逵……）和用到它的玩法文件里（搜 p.hero ===）。
+
+export type HeroId = 'songjiang' | 'wuyong' | 'linchong' | 'luzhishen' | 'chaijin' | 'wusong' | 'daizong' | 'shiqian' | 'huarong' | 'likui';
+
+export interface HeroDef {
+  id: HeroId;
+  name: string;
+  nick: string;
+  /** 本事的名字和说明 */
+  skill: string;
+  text: string;
+  /** 头像：原版职业号，或扩展包 mainline 的头像文件 */
+  face: number | string;
+}
+
+export const HEROES: HeroDef[] = [
+  { id: 'songjiang', name: '宋江', nick: '及时雨', skill: '仗义疏财', text: '经过或停在梁山泊领 230 两（别人 150 两），名声越传越远，每过一轮再多 5 两。', face: 6 },
+  { id: 'wuyong', name: '吴用', nick: '智多星', skill: '运筹帷幄', text: '掷完、走之前可以重掷（会先标出落点）；开局 2 次，每经过梁山泊补 1 次，最多存 3 次。', face: 10 },
+  { id: 'linchong', name: '林冲', nick: '豹子头', skill: '禁军教头', text: '别人停在他的地上，过路银多收四分之一；发配牢城营后下回合直接出狱。', face: 11 },
+  { id: 'luzhishen', name: '鲁智深', nick: '花和尚', skill: '占山为王', text: '自己山寨的过路银翻倍。', face: 16 },
+  { id: 'chaijin', name: '柴进', nick: '小旋风', skill: '大官人', text: '开局多带 300 两，买地、盖楼、扩建九折；停在自己的地上一次能连盖两级（别人一次一级）；家有丹书铁券，通缉最多 2 星。', face: 26 },
+  { id: 'wusong', name: '武松', nick: '行者', skill: '打虎英雄', text: '有仇必报：谁收了他过路银、偷他劫他拿他害他，三回合内武松走过仇家可以寻仇比武，赢了讨回一倍半。三碗不过冈：停在酒店或酒肆以上的州县能喝酒，每碗下一场比武 +1，打完就醒，喝多了可能醉倒歇一回合。', face: 'faces/wusong.png' },
+  { id: 'daizong', name: '戴宗', nick: '神行太保', skill: '神行法', text: '每次可选掷 1、2 或 3 颗骰子（只有掷 2 颗算对子）。', face: 'faces/daizong.png' },
+  { id: 'shiqian', name: '时迁', nick: '鼓上蚤', skill: '飞檐走壁', text: '交过路银时有四成机会溜走不交；停在有别家好汉的格子上可以偷钱，掷骰定偷多少。', face: 'faces/shiqian.png' },
+  { id: 'huarong', name: '花荣', nick: '小李广', skill: '神箭', text: '百步穿杨：劫纲、拿人不用走过对方，停下的地方往前 5 格内的也射得着，隔空放箭比武 +2。百发百中：比武时掷两颗骰子取大的。', face: 'faces/huarong.png' },
+  { id: 'likui', name: '李逵', nick: '黑旋风', skill: '双斧开路', text: '走过别家好汉身边可以抡斧子打一架，赢了抢对方 5% 的现银，输了赔汤药钱，打不打得赢都官府 -1。掷出对子斧劲上来，下一场比武 +1。劫法场：走过牢城营可以掷骰把坐牢的人劫出来收谢银，失手自己下狱。只劫纲、不押运，也不帮人护送。天杀星：停在盖了楼的州县上（自己的也算）有五分之一的机会性起砍掉一级。', face: 'faces/likui.png' },
+];
+
+export const heroOf = (id: HeroId) => HEROES.find((h) => h.id === id)!;
+
+// ---------------------------------------------------------------- 本事用到的数
+
+/** 比武的本事（加在一颗骰子上） */
+export const HERO_POWER: Record<string, number> = {
+  wusong: 1, luzhishen: 2, linchong: 2, wuyong: 0, shiqian: 0, daizong: 1, songjiang: 0, chaijin: 0, huarong: 0, likui: 2,
+};
+/** 吴用重掷：开局几次、经过梁山泊补几次、最多存几次（负责人 2026-12-06：整局 2 次太少）：原先开局 1 次、每两回梁山泊补 1 次、最多 1 次；本事改成 0 后（同日）开局 2 次、每回梁山泊补 1 次、最多 3 次 */
+export const WUYONG_REROLLS = 2, WUYONG_REFILL_LAPS = 1, WUYONG_MAX = 3;
+/** 柴进买地、盖楼、扩建的折扣（负责人 2026-12-05：八折 → 六五折；2026-12-06 连盖两级成了柴进专属，回调到九折） */
+export const CHAIJIN_RATE = 0.9;
+/** 柴进家大业大，停一次能连盖两级（负责人 2026-12-06：连盖两级改成柴进专属，别人一次一级） */
+export const CHAIJIN_BUILD_PER_STOP = 2;
+/** 柴进丹书铁券：官府关系最低 -2（通缉最多 2 星） */
+export const CHAIJIN_GOV_MIN = -2;
+/** 宋江在梁山泊多领：70 + 每轮 5 两（负责人 2026-12-06 要宋江再强一点，原 100 + 每轮 2；及时雨名声越传越远，长局更值钱） */
+export const SONGJIANG_BONUS = 80, SONGJIANG_PER_ROUND = 5;
+/** 时迁交过路银时溜走的机会（负责人 2026-12-06：本事改成 0 后增强技能，1/4 → 0.4） */
+export const SHIQIAN_DODGE = 0.4;
+/** 时迁停在有别家好汉的格子上可以偷钱：掷一颗骰子，每点偷对方现银的 STEAL_PCT（负责人 2026-12-06：按对方银两的比例） */
+export const STEAL_PCT = 0.02;
+/** 武松有仇必报：记仇管几轮、寻仇赢了讨回几倍、输了赔多少（负责人 2026-12-06） */
+export const GRUDGE_ROUNDS = 3, REVENGE_MUL = 1.5, REVENGE_FAIL = 60;
+/** 武松三碗不过冈：最多几碗、醉意管几回合、每碗酒钱 */
+export const DRUNK_MAX = 3, DRINK_COST = 10;
+/** 花荣百步穿杨：停下的地方往前几格内都射得着、隔空放箭比武加几 */
+export const ARROW_RANGE = 5, ARROW_POWER = 2;
+/** 李逵双斧开路：赢了抢对方现银的几成、输了赔多少汤药钱（负责人 2026-12-06） */
+export const AXE_PCT = 0.05, AXE_FAIL = 60;
+/** 李逵劫法场：走过或停在牢城营时劫出坐牢的人，被救的给的谢银（随物价）（负责人 2026-12-06） */
+export const RESCUE_FEE = 100;
+/** 劫法场掷骰（负责人 2026-12-06）：一颗骰子 + 本事 + 斧劲 + 绿林 +2 以上兄弟接应 +1，到 RESCUE_NEED 才劫得成；不成李逵自己下狱、官府 -1 */
+export const RESCUE_NEED = 6;
+/** 牢里每多关一家，劫法场要的点数多几（负责人 2026-12-06：必须都劫出来，人多要的点数多一点） */
+export const RESCUE_NEED_EACH = 1;
+/** 李逵越狱：坐牢时不掷对子，改掷一颗骰子加本事、斧劲、绿林接应，到这个点数就砍出牢城营（负责人 2026-12-06） */
+export const BREAK_NEED = 6;
+/** 李逵性起拆房（负责人 2026-12-06：不分敌我）：停在盖了楼的州县上，有这个机会砍掉一级（自己的也砍） */
+export const RAZE_P = 0.2;
+/** 砍了别人的楼赔多少：那一级盖楼钱的几成（负责人 2026-12-06：砍别人的楼才赔，但不多；自己的不赔） */
+export const RAZE_PAY = 0.5;
