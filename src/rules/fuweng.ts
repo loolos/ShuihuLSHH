@@ -979,6 +979,9 @@ export class Fuweng {
         // 地主领举报赏（官府出钱）
         this.log(`${s.players[owner].name}举报有功，官府赏 ${this.inf(REPORT_REWARD) * stars} 两。`, owner);
         this.cash(owner, this.inf(REPORT_REWARD) * stars);
+        // 负责人 2026-12-06：被拿也得先交过路银（原先这回不交）
+        this.payRent(who, p.pos);
+        if (p.out) return 'stop';
         this.log(`${p.name}被拿下，押入牢城营。`, who);
         this.sendToJail(who);
         s.again = false;

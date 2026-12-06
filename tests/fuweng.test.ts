@@ -625,9 +625,9 @@ describe('水浒大富翁 · 宋代玩法', () => {
     }
   });
 
-  it('官差只在别人买下的州县拿人，地主领举报赏', () => {
+  it('官差只在别人买下的州县拿人，地主领举报赏，被拿的照交过路银（负责人 2026-12-06）', () => {
     for (const owned of [false, true]) {
-      const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 3 });
+      const g = new Fuweng({ seats: seats(['songjiang', 'wusong']), rounds: 0, seed: 3 });
       g.s.round = 2; // 不是元宵
       const me = g.s.players[0], owner = g.s.players[1];
       me.rep.gov = -2;
@@ -640,7 +640,7 @@ describe('水浒大富翁 · 宋代玩法', () => {
       declineAll(g);
       if (owned) {
         expect(me.jail).toBeGreaterThan(0);
-        expect(owner.cash).toBe(cash + 100); // 两颗星的举报赏，不收过路银
+        expect(owner.cash).toBe(cash + 100 + g.rent(at)); // 两颗星的举报赏 + 过路银
       } else expect(me.jail).toBe(0);
     }
   });
