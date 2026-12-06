@@ -611,6 +611,18 @@ describe('水浒大富翁 · 宋代玩法', () => {
     }
   });
 
+  it('好汉特殊事件可以限定轮数：柴进第四年起「庄上养客」，之前是「回到自家庄院」（负责人 2026-12-06）', () => {
+    const g = new Fuweng({ seats: seats(['chaijin', 'wusong']), rounds: 0, seed: 1 });
+    const ok = (title: string) => (g as any).eventOk(EVENTS.find((e) => e.title === title)!, 0);
+    g.s.players[0].pos = tile('沧州');
+    g.s.round = 36;
+    expect(ok('回到自家庄院')).toBe(true);
+    expect(ok('庄上养客')).toBe(false);
+    g.s.round = 37;
+    expect(ok('回到自家庄院')).toBe(false);
+    expect(ok('庄上养客')).toBe(true);
+  });
+
   it('花钱结交：高唐州官府、十字坡绿林（钱归店主）、江州商帮，关系越高越贵（负责人 2026-12-06）', () => {
     const run = (place: string, f: 'gov' | 'lulin' | 'shang', rep: number, owner: number | null = null) => {
       const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 2 });

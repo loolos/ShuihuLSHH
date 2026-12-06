@@ -62,6 +62,9 @@ export interface PlaceEvent {
    * notFriend = 和绿林关系不到 +1；govLow = 和官府关系不到 +2
    */
   when?: ('unowned' | 'others' | 'pot' | 'wanted' | 'notFriend' | 'govLow')[];
+  /** 从第几轮起才会碰上 / 到第几轮为止（负责人 2026-12-06：用好汉的特殊事件调长短局的强弱） */
+  from?: number;
+  until?: number;
   title: string;
   text: string;
   /** 随机事：直接生效 */
@@ -88,6 +91,8 @@ export const EVENTS: PlaceEvent[] = [
   { at: ['东京'], hero: 'linchong', p: 0.5, title: '误入白虎节堂', text: '高太尉设计赚林冲带刀进了白虎节堂，拿下刺配。官府 -1，押入牢城营。', fx: [rep('gov', -1), { t: 'jail' }] },
   { at: ['浔阳楼'], hero: 'songjiang', p: 0.5, title: '浔阳楼题反诗', text: '宋江酒后在粉壁上题了反诗，被黄文炳告发。官府 -1，押入牢城营。', fx: [rep('gov', -1), { t: 'jail' }] },
   { at: ['江州'], hero: 'songjiang', p: 0.6, title: '梁山好汉劫法场', text: '众好汉大闹江州劫了法场，众人感念及时雨的义气。绿林 +2，得 100 两。', fx: [rep('lulin', 2), { t: 'gain', n: 100 }] },
+  // 宋江长局偏弱（负责人 2026-12-06 要用特殊事件调）：第四年起及时雨的名声传遍江湖
+  { at: ['清风寨', '青州', '江州', '无为军'], hero: 'songjiang', p: 0.5, from: 37, title: '四方好汉来投', text: '及时雨的名声传遍江湖，各路好汉带着银两人马来投奔，得 200 两。绿林 +1。', fx: [{ t: 'gain', n: 200 }, rep('lulin', 1)] },
   { at: ['清风寨'], hero: 'songjiang', p: 0.5, title: '元宵看灯被擒', text: '宋江看灯被刘高认出拿下，花荣带人抢了回来。歇一回合，绿林 +1。', fx: [{ t: 'skip' }, rep('lulin', 1)] },
   { at: ['黄泥冈'], hero: 'wuyong', p: 0.7, when: ['pot'], title: '智取生辰纲', text: '吴用扮作贩枣客人，酒里下了蒙汗药，生辰纲手到擒来，另得 100 两。', fx: [{ t: 'pot' }, { t: 'gain', n: 100 }, rep('gov', -1), rep('lulin', 1)] },
   { at: ['石碣村'], hero: 'wuyong', p: 0.6, title: '说三阮撞筹', text: '吴用到石碣村说动阮氏三雄入伙。绿林 +1，得 100 两。', fx: [rep('lulin', 1), { t: 'gain', n: 100 }] },
@@ -97,11 +102,19 @@ export const EVENTS: PlaceEvent[] = [
   { at: ['桃花山'], hero: 'luzhishen', p: 0.5, when: ['others'], title: '卷了酒器下山', text: '鲁智深嫌李忠、周通小气，卷了山寨的金银酒器滚下山去。得 60 两，李忠、周通记恨，绿林 -1。', fx: [{ t: 'gain', n: 60 }, rep('lulin', -1)] },
   { at: ['东京'], hero: 'luzhishen', p: 0.35, title: '高太尉记恨', text: '鲁智深在野猪林救了林冲，坏了高太尉的事。高俅记恨在心，行文捉拿。官府 -1。', fx: [rep('gov', -1)] },
   { at: ['东京'], hero: 'luzhishen', p: 0.6, title: '倒拔垂杨柳', text: '大相国寺菜园的泼皮看鲁智深倒拔垂杨柳，个个拜服，凑钱孝敬 120 两。', fx: [{ t: 'gain', n: 120 }] },
-  { at: ['沧州'], hero: 'chaijin', p: 0.7, title: '回到自家庄院', text: '柴大官人回到庄上，庄客奉上租银 200 两，沧州的商户都来走动。商帮 +1。', fx: [{ t: 'gain', n: 200 }, rep('shang', 1)] },
+  { at: ['沧州'], hero: 'chaijin', p: 0.7, until: 36, title: '回到自家庄院', text: '柴大官人回到庄上，庄客奉上租银 200 两，沧州的商户都来走动。商帮 +1。', fx: [{ t: 'gain', n: 200 }, rep('shang', 1)] },
+  // 柴进长局太强（负责人 2026-12-06 要用特殊事件调）：第四年起庄上开销大、丹书铁券也不灵了
+  { at: ['沧州'], hero: 'chaijin', p: 0.7, from: 37, title: '庄上养客', text: '柴大官人仗义疏财，庄上收留的江湖好汉越来越多，一年的酒饭盘缠花了 250 两。', fx: [{ t: 'pay', n: 250 }] },
+  { at: ['东京', '高唐州'], hero: 'chaijin', p: 0.5, from: 37, title: '丹书铁券不灵', text: '高太尉一党当道，殷天锡之流根本不认柴家的丹书铁券，柴进上下打点花了 150 两。官府 -1。', fx: [{ t: 'pay', n: 150 }, rep('gov', -1)] },
+  { at: ['少华山', '二龙山', '桃花山'], hero: 'chaijin', p: 0.4, from: 37, title: '资助山寨', text: '山寨的好汉都受过柴大官人的恩惠，如今缺粮，派人来求。柴进出了 120 两，绿林 +1。', fx: [{ t: 'pay', n: 120 }, rep('lulin', 1)] },
   { at: ['高唐州'], hero: 'chaijin', p: 0.5, title: '陷落枯井', text: '柴进替叔叔争庄子，被高廉打入死牢、推下枯井。官府 -1，押入牢城营。', fx: [rep('gov', -1), { t: 'jail' }] },
   { at: ['江州'], hero: 'daizong', p: 0.6, title: '神行送书', text: '戴宗拴上甲马作起神行法，一日八百里，直到梁山泊。', fx: [{ t: 'goto', name: '梁山泊' }] },
   { at: ['浔阳楼'], hero: 'daizong', p: 0.6, title: '结识黑旋风', text: '戴宗在浔阳楼请李逵吃酒，铁牛从此认他做哥哥。绿林 +1，得 50 两。', fx: [rep('lulin', 1), { t: 'gain', n: 50 }] },
   { at: ['东京'], hero: 'shiqian', p: 0.6, title: '盗取雁翎甲', text: '时迁夜入徐宁家，从梁上盗走雁翎锁子甲，顺手牵走最富那家的 200 两。官府 -1。', fx: [{ t: 'steal', n: 200 }, rep('gov', -1)] },
+  // 时迁短局偏弱（负责人 2026-12-06 要用特殊事件调）
+  { at: ['东溪村', '石碣村'], hero: 'shiqian', p: 0.4, title: '偷吃报晓鸡', text: '时迁在村店里偷了店家报晓的公鸡煮了吃，临走顺手摸走一包碎银，得 80 两。', fx: [{ t: 'gain', n: 80 }] },
+  { at: ['清风寨', '青州'], hero: 'shiqian', p: 0.4, title: '飞檐探路', text: '时迁飞檐走壁，替山寨探明了城里的路径和库房，众好汉分他 120 两。绿林 +1。', fx: [{ t: 'gain', n: 120 }, rep('lulin', 1)] },
+  { at: ['孟州', '快活林'], hero: 'shiqian', p: 0.4, title: '夜入都监府', text: '时迁夜里溜进张都监府，从梁上摸走一匣金银，得 120 两。', fx: [{ t: 'gain', n: 120 }] },
   { at: ['大名府'], hero: 'shiqian', p: 0.6, title: '翠云楼放火', text: '元宵夜时迁在翠云楼上放火为号，城里大乱，趁乱得了 150 两。官府 -1。', fx: [{ t: 'gain', n: 150 }, rep('gov', -1)] },
 
   // ------------------------------------------------ 选择事（影响三方关系）
