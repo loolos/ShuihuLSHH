@@ -118,7 +118,7 @@ export const HEROES: HeroDef[] = [
   { id: 'linchong', name: '林冲', nick: '豹子头', skill: '禁军教头', text: '别人停在他的地上，过路银多收四分之一；发配牢城营后下回合直接出狱。', face: 11 },
   { id: 'luzhishen', name: '鲁智深', nick: '花和尚', skill: '占山为王', text: '自己山寨的过路银翻倍。', face: 16 },
   { id: 'chaijin', name: '柴进', nick: '小旋风', skill: '大官人', text: '开局多带 300 两，买地、盖楼、扩建九折；停在自己的地上一次能连盖两级（别人一次一级）。', face: 26 },
-  { id: 'wusong', name: '武松', nick: '行者', skill: '打虎英雄', text: '有仇必报：谁收了他过路银、偷他劫他拿他害他，三回合内武松走过仇家可以寻仇比武，赢了加倍讨回。三碗不过冈：停在酒店或酒肆以上的州县能喝酒，每碗下一场比武 +1，打完就醒，喝多了可能醉倒歇一回合。', face: 'faces/wusong.png' },
+  { id: 'wusong', name: '武松', nick: '行者', skill: '打虎英雄', text: '有仇必报：谁收了他过路银、偷他劫他拿他害他，三回合内武松走过仇家可以寻仇比武，赢了讨回一倍半。三碗不过冈：停在酒店或酒肆以上的州县能喝酒，每碗下一场比武 +1，打完就醒，喝多了可能醉倒歇一回合。', face: 'faces/wusong.png' },
   { id: 'daizong', name: '戴宗', nick: '神行太保', skill: '神行法', text: '每次可选掷 1、2 或 3 颗骰子（只有掷 2 颗算对子）。', face: 'faces/daizong.png' },
   { id: 'shiqian', name: '时迁', nick: '鼓上蚤', skill: '飞檐走壁', text: '交过路银时有四成机会溜走不交；停在有别家好汉的格子上可以偷钱，掷骰定偷多少。', face: 'faces/shiqian.png' },
 ];
@@ -343,7 +343,7 @@ export const DONATE_PLACES: Record<string, { f: Faction; base: number; title: st
 export const BRIBE_COST = 100;
 /** 时迁停在有别家好汉的格子上可以偷钱：掷一颗骰子，每点偷对方现银的 STEAL_PCT（负责人 2026-12-06：按对方银两的比例） */
 /** 武松有仇必报：记仇管几轮、寻仇赢了讨回几倍、输了赔多少（负责人 2026-12-06） */
-export const GRUDGE_ROUNDS = 3, REVENGE_MUL = 2, REVENGE_FAIL = 60;
+export const GRUDGE_ROUNDS = 3, REVENGE_MUL = 1.5, REVENGE_FAIL = 60;
 /** 武松三碗不过冈：最多几碗、醉意管几回合、每碗酒钱 */
 export const DRUNK_MAX = 3, DRINK_COST = 10;
 export const STEAL_PCT = 0.02;
@@ -1096,8 +1096,8 @@ export class Fuweng {
         const pc = Math.round(this.fightOdds(fr) * 100);
         return this.ask({
           kind: 'revenge', who: avenger, other: foe, title: '有仇必报',
-          text: `${s.players[foe].name}${g.why}，这笔账武松还记着（${g.amt} 两）。寻仇比武各掷一颗骰子再加：${this.powerText(fr)}。赢了讨回 ${g.amt * REVENGE_MUL} 两、官府 -1；输了赔 ${this.inf(REVENGE_FAIL)} 两汤药钱。不管寻不寻，这笔仇都算了结。胜算约 ${pc}%。`,
-          options: [{ key: 'go', label: `寻仇（讨回 ${g.amt * REVENGE_MUL} 两）` }, { key: 'no', label: '算了' }],
+          text: `${s.players[foe].name}${g.why}，这笔账武松还记着（${g.amt} 两）。寻仇比武各掷一颗骰子再加：${this.powerText(fr)}。赢了讨回 ${Math.round(g.amt * REVENGE_MUL)} 两、官府 -1；输了赔 ${this.inf(REVENGE_FAIL)} 两汤药钱。不管寻不寻，这笔仇都算了结。胜算约 ${pc}%。`,
+          options: [{ key: 'go', label: `寻仇（讨回 ${Math.round(g.amt * REVENGE_MUL)} 两）` }, { key: 'no', label: '算了' }],
         });
       }
       // 负责人 2026-12-06：和拿人一样，要劫的人自己走过押运的才算；押运的走过别人身边不问
@@ -1444,8 +1444,8 @@ export class Fuweng {
     } else if (f.kind === 'revenge') {
       const amt = f.amt ?? 0;
       if (atkWin) {
-        this.event(f.atk, '有仇必报', `${score}。${P[f.atk].name}打翻了${P[f.def].name}，加倍讨回 ${amt * REVENGE_MUL} 两。官府 -1。`);
-        this.charge(f.def, amt * REVENGE_MUL, f.atk);
+        this.event(f.atk, '有仇必报', `${score}。${P[f.atk].name}打翻了${P[f.def].name}，讨回 ${Math.round(amt * REVENGE_MUL)} 两。官府 -1。`);
+        this.charge(f.def, Math.round(amt * REVENGE_MUL), f.atk);
         this.repFx(f.atk, 'gov', -1);
       } else {
         this.event(f.def, '寻仇不成', `${score}。${P[f.def].name}挡住了${P[f.atk].name}，${P[f.atk].name}赔 ${this.inf(REVENGE_FAIL)} 两汤药钱。`);
@@ -2296,7 +2296,7 @@ export class Fuweng {
       case 'revenge': {
         if (key === 'no') return 0;
         const g = p.grudge!, w = this.fightOdds({ kind: 'revenge', def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0 });
-        return w * (g.amt * REVENGE_MUL + this.repValue(who, 'gov', -1)) - (1 - w) * this.inf(REVENGE_FAIL);
+        return w * (Math.round(g.amt * REVENGE_MUL) + this.repValue(who, 'gov', -1)) - (1 - w) * this.inf(REVENGE_FAIL);
       }
       case 'drink': {
         if (key === 'no') return 0;

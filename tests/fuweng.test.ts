@@ -769,7 +769,7 @@ describe('水浒大富翁 · 宋代玩法', () => {
     expect((g as any).offerSteal(0)).toBe('go');
   });
 
-  it('武松有仇必报：交了过路银记仇，三回合内武松走过仇家能寻仇，赢了加倍讨回（负责人 2026-12-06）', () => {
+  it('武松有仇必报：交了过路银记仇，三回合内武松走过仇家能寻仇，赢了讨回一倍半（负责人 2026-12-06）', () => {
     const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 1 });
     const [w, q] = g.s.players;
     (g as any).grudge(0, 1, 100, '收了他的过路银');
@@ -788,8 +788,8 @@ describe('水浒大富翁 · 宋代玩法', () => {
     const cash = [w.cash, q.cash], gov = w.rep.gov;
     pr.at = -1;
     g.choose(0);
-    expect(w.cash).toBe(cash[0] + 200);
-    expect(q.cash).toBe(cash[1] - 200);
+    expect(w.cash).toBe(cash[0] + 150);
+    expect(q.cash).toBe(cash[1] - 150);
     expect(w.rep.gov).toBe(gov - 1);
     expect(w.grudge).toBeUndefined();
     // 过了三回合就不算了
