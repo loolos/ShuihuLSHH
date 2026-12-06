@@ -66,13 +66,20 @@ export const NPC_ROB_POWER = 3;
 
 /** 比武的本事（加在一颗骰子上） */
 export const HERO_POWER: Record<string, number> = {
-  wusong: 1, luzhishen: 2, linchong: 2, wuyong: 0, shiqian: 0, daizong: 1, songjiang: 0, chaijin: 0, huarong: 2, likui: 2,
+  wusong: 1, luzhishen: 2, linchong: 2, wuyong: 0, shiqian: 0, daizong: 1, songjiang: 0, chaijin: 0, huarong: 1, likui: 2,
 };
 /** 掷一颗骰子比武：进攻方 a 点本事、防守方 d 点本事，平手算防守方赢；返回进攻方赢的机会 */
-export function winChance(a: number, d: number): number {
+/** 花荣百发百中（负责人 2026-12-06）：比武时自己掷出 SURE_SHOT_MAX 以下可以重掷一次 */
+export const SURE_SHOT_MAX = 2;
+/** 一颗骰子各点的机会（重掷一次掷出 SURE_SHOT_MAX 以下的） */
+export function dieOdds(reroll = false): number[] {
+  return [1, 2, 3, 4, 5, 6].map((v) => (reroll ? (v <= SURE_SHOT_MAX ? SURE_SHOT_MAX / 36 : (6 + SURE_SHOT_MAX) / 36) : 1 / 6));
+}
+export function winChance(a: number, d: number, aReroll = false, dReroll = false): number {
+  const pa = dieOdds(aReroll), pd = dieOdds(dReroll);
   let w = 0;
-  for (let x = 1; x <= 6; x++) for (let y = 1; y <= 6; y++) if (x + a > y + d) w++;
-  return w / 36;
+  for (let x = 1; x <= 6; x++) for (let y = 1; y <= 6; y++) if (x + a > y + d) w += pa[x - 1] * pd[y - 1];
+  return w;
 }
 
 // ---------------------------------------------------------------- 悬赏
