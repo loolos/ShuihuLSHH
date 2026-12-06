@@ -173,6 +173,7 @@ export const estateMethods = {
       if (m === undefined) break;
       const back = BOARD[m].price! / 2;
       s.owner[m] = null;
+      delete s.sealed[m]; // 封条是封原主的，地易了主就揭掉
       this.cash(who, back);
       this.log(`${p.name}缺银子，把${BOARD[m].name}典当了，换回 ${back} 两。`, who);
     }

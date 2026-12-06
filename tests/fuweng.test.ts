@@ -1246,3 +1246,18 @@ describe('水浒大富翁 · 锦囊按地名去（大棋盘也落对格子）', 
     useBoard('small');
   });
 });
+
+describe('水浒大富翁 · 封条跟着原主走', () => {
+  it('被查封的地典当以后，封条揭掉，下一个买主照收过路银', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
+    const i = BOARD.findIndex((t) => t.kind === 'town');
+    g.s.owner[i] = 0;
+    g.s.sealed[i] = g.s.round + 5;
+    expect(g.isSealed(i)).toBe(true);
+    g.s.players[0].cash = -10;
+    (g as any).settleDebt(0);
+    expect(g.s.owner[i]).toBe(null);
+    g.s.owner[i] = 1;
+    expect(g.isSealed(i)).toBe(false);
+  });
+});

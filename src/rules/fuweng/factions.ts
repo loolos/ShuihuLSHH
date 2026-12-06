@@ -202,6 +202,7 @@ export const factionPrompts: PromptRules = {
         this.cash(mover, -cost);
         this.cash(o, cost);
         s.owner[i] = mover;
+        delete s.sealed[i]; // 封条是封原主的，地易了主就揭掉
         this.repFx(mover, 'shang', -TAKEOVER_REP);
       }
     },
