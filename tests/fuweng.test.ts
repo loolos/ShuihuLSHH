@@ -493,6 +493,17 @@ describe('水浒大富翁 · 宋代玩法', () => {
     }
   });
 
+  it('西门庆开赌：本钱 100，掷 1 输光，每多一点多拿 100（负责人 2026-12-06）', () => {
+    for (let d = 1; d <= 6; d++) {
+      const g = new Fuweng({ seats: seats(['songjiang', 'wusong']), rounds: 0, seed: 1 });
+      const me = g.s.players[0], cash = me.cash, shang = me.rep.shang;
+      (g as any).die = () => d;
+      (g as any).applyFx(0, { t: 'gamble', n: 100, step: 100 });
+      expect(me.cash).toBe(cash - 100 + 100 * (d - 1));
+      expect(me.rep.shang).toBe(shang);
+    }
+  });
+
   it('劫囚车：掷骰不大于绿林才劫成，劫一次绿林 -1（负责人 2026-12-06）', () => {
     const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 1 });
     const me = g.s.players[0];

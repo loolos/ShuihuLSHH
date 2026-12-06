@@ -1696,6 +1696,14 @@ export class Fuweng {
         s.salt = Math.max(SALT_MIN, Math.min(SALT_MAX, s.salt + fx.n));
         this.log(`盐引行价变成每张 ${s.salt} 两。`, who);
         break;
+      case 'gamble': {
+        const stake = this.inf(fx.n), d = this.die(), back = this.inf(fx.step) * (d - 1);
+        this.charge(who, stake, null);
+        this.beats.push({ t: 'dice', who, dice: [d] });
+        this.log(`${p.name}押了 ${stake} 两，掷出 ${d} 点，${back ? `拿回 ${back} 两` : '本钱输光了'}。`, who);
+        if (back) this.cash(who, back);
+        break;
+      }
       case 'saltCut':
         for (const q of s.players) q.yin = Math.floor(q.yin / 2);
         this.log('各家的盐引都作废了一半。', who);
@@ -1920,6 +1928,7 @@ export class Fuweng {
           if (fx.t === 'gain') v += this.inf(fx.n);
           else if (fx.t === 'pay' || fx.t === 'payOwner') v -= this.inf(fx.n) * (p.cash < this.inf(fx.n) + 100 ? 3 : 1);
           else if (fx.t === 'pot') v += s.pot;
+          else if (fx.t === 'gamble') v += this.inf(fx.step) * 2.5 - this.inf(fx.n) * (p.cash < this.inf(fx.n) + 100 ? 3 : 1);
           else if (fx.t === 'jail') v -= 200;
           else if (fx.t === 'skip') v -= 100;
           else if (fx.t === 'rep') {

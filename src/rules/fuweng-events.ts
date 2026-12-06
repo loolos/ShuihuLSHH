@@ -35,7 +35,9 @@ export type Fx =
   /** 朝廷改盐法：各家的盐引作废一半 */
   | { t: 'saltCut' }
   /** 得 n 张盐引（不超过上限） */
-  | { t: 'yin'; n: number };
+  | { t: 'yin'; n: number }
+  /** 赌一把：押 n 两本钱，掷一颗骰子，掷 d 点拿回 (d - 1) × step 两（1 点输光） */
+  | { t: 'gamble'; n: number; step: number };
 
 export interface EventOption {
   label: string;
@@ -177,10 +179,11 @@ export const EVENTS: PlaceEvent[] = [
     ],
   },
   {
-    at: ['阳谷县'], p: 0.4, title: '西门庆放债', text: '阳谷县开生药铺的西门庆，专在县里放刁钻债，问你入不入一股。',
+    // 负责人 2026-12-06：原来的「西门庆放债」（付 100 得 200、商帮 -1）改成掷骰赌钱，不扣商帮
+    at: ['阳谷县'], p: 0.4, title: '西门庆开赌', text: '阳谷县开生药铺的西门庆，在狮子楼后头摆了赌局，拉你押一注：本钱 100 两，掷一颗骰子，1 点输光，2 点拿回 100 两，每多一点多拿 100 两（6 点拿回 500 两）。',
     options: [
-      { label: '入一股（付 100 两，得 200 两，商帮 -1）', fx: [{ t: 'pay', n: 100 }, { t: 'gain', n: 200 }, rep('shang', -1)] },
-      { label: '不沾这个', fx: [] },
+      { label: '押一注（本钱 100 两，掷骰拿回 0–500 两）', fx: [{ t: 'gamble', n: 100, step: 100 }] },
+      { label: '不赌', fx: [] },
     ],
   },
   {
