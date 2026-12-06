@@ -16,7 +16,7 @@ import { BattleUI } from './game/ui.ts';
 import { initI18n } from './game/i18n-dom.ts';
 import { setHero } from './i18n/index.ts';
 import { TownUI } from './game/town.ts';
-import { FuwengUI } from './game/fuweng.ts';
+import { FuwengUI } from './game/fuweng/ui.ts';
 import { TitleScreen, type TitleOptions, type TitleStageItem } from './game/title.ts';
 import { stageLabel, townName } from './game/stage-names.ts';
 import { CHAPTERS, PROLOGUE, chapterLabel, insertPlaces, isInsertKey, validateChapters } from './rules/chapters.ts';
@@ -366,7 +366,7 @@ function startGame(assets: Assets) {
       ui.endSkip();
     },
   });
-  // 水浒大富翁（src/game/fuweng.ts）：标题画面和城镇酒店都能进
+  // 水浒大富翁（src/game/fuweng/）：标题画面和城镇酒店都能进
   const fuweng = new FuwengUI((h) => (typeof h.face === 'number' ? headUrl(h.face) : (packFaceUrl('mainline', h.face) ?? null)), assets);
   town.onFuweng = () => fuweng.show({ from: '酒店', onExit: () => town.backToInn() });
   /** 酒店请客（src/rules/feast.ts）：这一城能不能请、请了管哪几关（分路的两关都算） */

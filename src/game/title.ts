@@ -27,7 +27,7 @@ export interface TitleOptions {
   /** 清空存档（主线存档和外传进度），之后回到标题画面 */
   onClear: () => void;
   onJump: (value: string) => void;
-  /** 水浒大富翁（src/game/fuweng.ts） */
+  /** 水浒大富翁（src/game/fuweng/） */
   onFuweng?: () => void;
   /** 从游戏顶栏直接打开选关页时：「返回」/ Esc 回到游戏，不经过标题主菜单 */
   onBack?: () => void;

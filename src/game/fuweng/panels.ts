@@ -1,0 +1,414 @@
+// 水浒大富翁界面（§15.42）：画面各块：格子棋盘、中间的操作区、格子说明、各家面板、记录。
+// 这些方法装到 FuwengUI.prototype 上（ui.ts 末尾），this 就是界面；拆文件只是为了好找。
+import { BOARD, BREAK_NEED, BUILD_COST, CARDS, EXPAND_COST, EXPAND_NAMES, type Faction, FACTION_NAMES, FRAME_COST, FRAME_HIT, GROUP_COLORS, heroOf, LEVEL_NAMES, levelName, MAX_LEVEL, MISSIONS, SALT_BUY_AT, SALT_BUY_NOTE, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE } from '../../rules/fuweng/index.ts';
+import { music } from '../music.ts';
+import { boardSide, tileCell } from './board.ts';
+import { DICE, el, FACTION_SHORT, loadJson, type Prefs, PREFS_KEY, saveJson, SEAT_COLORS } from './common.ts';
+import { TIPS } from './tips.ts';
+import type { FuwengUI } from './ui.ts';
+
+export const panelMethods = {
+  render(this: FuwengUI, dice?: number[]) {
+    const g = this.g;
+    if (!g || !this.side || !this.boardBox) return;
+    this.root.style.setProperty('--n', String(boardSide() + 1));
+    this.boardBox.classList.toggle('grid', this.view === 'grid');
+    if (this.view === 'grid') {
+      // 原来的格子棋盘：外圈一圈格子（小棋盘 8 × 8，大棋盘 11 × 11），操作区在当中
+      this.boardBox.replaceChildren(this.gridBoard(dice));
+      this.side.replaceChildren(this.playersPanel(), this.logPanel());
+    } else {
+      if (this.board.canvas.parentElement !== this.boardBox) this.boardBox.replaceChildren(this.board.canvas);
+      this.side.replaceChildren(this.center(dice), this.playersPanel(), this.logPanel());
+    }
+    const log = this.side.querySelector('.fw-log');
+    if (log) log.scrollTop = log.scrollHeight;
+  },
+
+  /** 格子棋盘（负责人 2026-12-04：保留原来的格子界面，能和地图切换） */
+  gridBoard(this: FuwengUI, dice?: number[]) {
+    const g = this.g!, s = g.s;
+    const board = el('div', `fw-board${s.players.length > 4 ? ' many' : ''}`);
+    const routes = this.routes();
+    BOARD.forEach((t, i) => {
+      const [r, c] = tileCell(i);
+      const e = boardSide();
+      const corner = (r === 0 || r === e) && (c === 0 || c === e);
+      const cell = el('button', `fw-tile fw-k-${t.kind}${corner ? ' fw-corner' : ''}`);
+      cell.type = 'button';
+      cell.style.gridArea = `${r + 1} / ${c + 1}`;
+      const o = s.owner[i];
+      if (o !== null) {
+        cell.style.setProperty('--own', SEAT_COLORS[o]);
+        cell.classList.add('owned');
+      }
+      if (t.group !== undefined) cell.style.setProperty('--grp', GROUP_COLORS[t.group]);
+      cell.append(el('span', 'fw-name', t.name));
+      // 押运路线：路过的格子描一圈押运那家的虚线，目的地挂牌
+      const rings: string[] = [];
+      for (const r of routes) {
+        if (r.path.includes(i)) rings.push(`inset 0 0 0 ${3 * (rings.length + 1)}px ${r.color}`);
+        if (r.dest === i || r.via === i) {
+          const tag = el('span', 'fw-route-tag', r.dest === i ? r.label.replace('·', ' ') : '先过此地');
+          tag.style.background = r.color;
+          cell.append(tag);
+        }
+      }
+      if (rings.length) {
+        // 几家的路线叠在同一格：一圈套一圈
+        cell.classList.add('route');
+        cell.style.boxShadow = rings.join(', '); // 先写的在上面：细的压在粗的上
+      }
+      if ((s.sealed?.[i] ?? 0) >= s.round) cell.append(el('span', 'fw-lv', '封'));
+      if (s.level[i]) cell.append(el('span', 'fw-lv', levelName(i, s.level[i])));
+      else if (t.price && o === null) cell.append(el('span', 'fw-price', `${t.price}`));
+      else if (t.kind === 'pot' && s.pot) cell.append(el('span', 'fw-price', `${s.pot}`));
+      const toks = el('span', 'fw-tokens');
+      s.players.forEach((p, k) => {
+        if (p.out || this.shownPos[k] !== i) return;
+        const tok = el('span', `fw-token${k === s.turn && s.phase !== 'over' ? ' cur' : ''}`);
+        tok.style.borderColor = SEAT_COLORS[k];
+        tok.append(this.faceImg(heroOf(p.hero), 'fw-token-face'));
+        const stars = g.wanted(k);
+        if (stars) tok.append(el('span', 'fw-token-star', '★'.repeat(stars)));
+        if (p.convoy) tok.append(el('span', 'fw-token-flag', MISSIONS[p.convoy.m].name[0]));
+        toks.append(tok);
+      });
+      cell.append(toks);
+      cell.onclick = () => this.select(this.info === i ? null : i);
+      if (this.info === i) cell.classList.add('sel');
+      if (this.landing() === i) cell.classList.add('target');
+      board.append(cell);
+    });
+    board.append(this.center(dice));
+    return board;
+  },
+
+  center(this: FuwengUI, dice?: number[]) {
+    const g = this.g!, s = g.s, p = g.cur;
+    const box = el('div', 'fw-center');
+    const top = el('div', 'fw-top');
+    const quit = el('button', this.quitArmed ? 'danger' : undefined, this.quitArmed ? '再点一下退出（这局会保存）' : `‹ ${this.o.from}`);
+    quit.type = 'button';
+    quit.onclick = () => this.quit();
+    const skip = el('button', this.skipAi ? 'on' : undefined, this.skipAi ? '电脑快进：开' : '电脑快进：关');
+    skip.type = 'button';
+    skip.title = '开了以后电脑的回合不放动画，一下走完';
+    skip.onclick = () => {
+      this.skipAi = !this.skipAi;
+      saveJson(PREFS_KEY, { ...loadJson<Prefs>(PREFS_KEY), skipAi: this.skipAi });
+      this.render();
+    };
+    const view = el('button', undefined, this.view === 'map' ? '棋盘：地图' : '棋盘：格子');
+    view.type = 'button';
+    view.title = '在等距地图和原来的格子棋盘之间切换';
+    view.onclick = () => {
+      this.view = this.view === 'map' ? 'grid' : 'map';
+      saveJson(PREFS_KEY, { ...loadJson<Prefs>(PREFS_KEY), view: this.view });
+      this.render();
+      // 切换后正在问你的事（劫不劫纲、帮哪边……）可能跑到屏幕外（手机上地图模式在棋盘下面），滚过去
+      this.root?.querySelector('.fw-ask')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    };
+    const help = el('button', undefined, '玩法');
+    help.type = 'button';
+    help.onclick = () => void this.showTips(TIPS.map((t) => t.id), true);
+    const tune = el('button', music.on ? 'on' : undefined, music.on ? '音乐：开' : '音乐：关');
+    tune.type = 'button';
+    tune.title = '背景音乐开关（和主游戏的「音乐」按钮是同一个）';
+    tune.onclick = () => {
+      music.toggle();
+      this.render();
+    };
+    // 这几个不常用的按钮收进「更多」菜单，给界面省地方（负责人 2026-12-06）
+    const more = el('button', this.moreOpen ? 'on' : undefined, this.moreOpen ? '收起 ▴' : '更多 ▾');
+    more.type = 'button';
+    more.onclick = () => {
+      this.moreOpen = !this.moreOpen;
+      this.render();
+    };
+    top.append(quit, el('span', 'fw-round', s.rounds ? `第 ${Math.min(s.round, s.rounds)} / ${s.rounds} 轮` : `第 ${s.round} / 96 轮`), more);
+    box.append(top);
+    if (this.moreOpen) {
+      const tools = el('div', 'fw-tools');
+      tools.append(help, view, skip, tune);
+      box.append(tools);
+    }
+    // 年月、节令、盐引行价
+    const cal = el('div', 'fw-cal');
+    const fest = g.festival;
+    cal.append(el('b', undefined, g.date));
+    if (fest) cal.append(el('span', 'fw-fest', `${fest.name}：${fest.rule}`));
+    cal.append(el('span', 'fw-salt', `盐引 ${s.salt} 两${g.priceK > 1 ? ` · 物价 ${Math.round(g.priceK * 100)}%` : ''}`));
+    box.append(cal);
+    // 谁在押运、送到哪
+    s.players.forEach((q, k) => {
+      if (!q.convoy || q.out) return;
+      const m = MISSIONS[q.convoy.m];
+      const line = el('div', 'fw-convoy', `🚩 ${q.name}押${m.name}：${m.via && !q.convoy.via ? `先过${m.via}，` : ''}送到${m.to}，剩 ${g.convoyLeft(k)} 回合${q.convoy.guard ? '，有镖师' : ''}`);
+      line.style.borderLeftColor = SEAT_COLORS[k];
+      box.append(line);
+    });
+
+    if (this.info !== null) {
+      box.append(this.tileInfo(this.info));
+      return box;
+    }
+    const d = dice ?? s.dice;
+    if (s.phase === 'over') {
+      const w = s.players[s.winner!];
+      box.append(el('div', 'fw-turn', `${w.name}${w.human ? '（你）' : ''}赢了！`));
+      const rank = s.players.map((_, k) => k).sort((a, b) => Number(s.players[a].out) - Number(s.players[b].out) || g.worth(b) - g.worth(a));
+      const ol = el('ol', 'fw-rank');
+      for (const k of rank) ol.append(el('li', undefined, `${s.players[k].name} ${s.players[k].out ? '出局' : `身家 ${g.worth(k)} 两`}`));
+      box.append(ol);
+      const acts = el('div', 'fw-actions');
+      acts.append(this.btn('再来一局', () => this.setup(), true), this.btn(`回${this.o.from}`, () => this.close()));
+      box.append(acts);
+      return box;
+    }
+    box.append(el('div', 'fw-turn', `轮到 ${p.name}${p.human ? '（你）' : ''}${p.jail ? ' · 在牢城营' : ''}`));
+    const ask = this.busy ? null : this.myPrompt();
+    if (d.length) box.append(el('div', 'fw-dice', d.map((x) => DICE[x]).join(' ') + `  ${d.reduce((a, b) => a + b, 0)} 点`));
+    const acts = el('div', 'fw-actions');
+    box.append(acts);
+    if (ask) {
+      acts.classList.add('fw-choices');
+      ask.options.forEach((o, k) => acts.append(this.btn(o.label, () => g.choose(k), k === 0)));
+    } else if (p.human && !this.busy) {
+      if (s.phase === 'start') {
+        if (p.jail) {
+          if (p.pardons) acts.append(this.btn('拿出柴大官人的书信出狱', () => g.bail()));
+          else acts.append(this.btn(`打点差拨出狱（${g.bailCost()} 两）`, () => g.bail(), false, p.cash < g.bailCost()));
+          acts.append(this.btn(`掷骰（${g.wanted(s.turn) > 1 ? `${g.wanted(s.turn)} 点以上的` : ''}对子出狱）`, () => this.rollNow(2), true));
+          if (g.canBreakOut()) acts.append(this.btn(`砍出去（掷一颗骰子到 ${BREAK_NEED} 点，约 ${Math.round(g.breakOdds() * 100)}%，官府 -1）`, () => g.breakOut()));
+        } else {
+          const ch = g.diceChoices();
+          if (this.fixOpen && g.canFixRoll()) {
+            // 绿林 +4：自己定这一步走几点
+            acts.classList.add('fw-choices');
+            acts.append(el('span', 'fw-wait', '托绿林眼线探路（绿林 -1），这一步走几点：'));
+            // 负责人 2026-12-06：每个点数写明走到哪一格
+            for (let n = 2; n <= 12; n++) {
+              const to = (p.pos + n) % BOARD.length, o = s.owner[to];
+              const tag = o === null ? '' : o === s.turn ? '（自家）' : `（${s.players[o].name}的）`;
+              acts.append(this.btn(`${n} 点 → ${BOARD[to].name}${tag}`, () => ((this.fixOpen = false), g.fixRoll(n))));
+            }
+            const back = el('button', undefined, '算了');
+            back.type = 'button';
+            back.onclick = () => ((this.fixOpen = false), this.render());
+            acts.append(back);
+          } else if (this.frameOpen && g.canFrame()) {
+            // 官府 +4：陷害一家
+            acts.classList.add('fw-choices');
+            acts.append(el('span', 'fw-wait', `买通衙门陷害谁（官府 -${FRAME_COST}，对方官府 -${FRAME_HIT}）：`));
+            s.players.forEach((q, k) => {
+              if (k !== s.turn && !q.out) acts.append(this.btn(q.name, () => ((this.frameOpen = false), g.frame(k))));
+            });
+            const back = el('button', undefined, '算了');
+            back.type = 'button';
+            back.onclick = () => ((this.frameOpen = false), this.render());
+            acts.append(back);
+          } else {
+            if (ch.length === 1) acts.append(this.btn('掷骰', () => this.rollNow(2), true));
+            else for (const n of ch) acts.append(this.btn(`掷 ${n} 颗`, () => this.rollNow(n), n === 2));
+            if (g.canFixRoll()) {
+              const fx = el('button', undefined, '托眼线定点数（绿林 -1）');
+              fx.type = 'button';
+              fx.onclick = () => ((this.fixOpen = true), this.render());
+              acts.append(fx);
+            }
+            if (g.canFrame()) {
+              const fr = el('button', undefined, `陷害（官府 -${FRAME_COST}）`);
+              fr.type = 'button';
+              fr.onclick = () => ((this.frameOpen = true), this.render());
+              acts.append(fr);
+            }
+          }
+        }
+      } else if (s.phase === 'rolled') {
+        acts.append(this.btn(`走 ${s.dice.reduce((a, b) => a + b, 0)} 步到${BOARD[(p.pos + s.dice.reduce((a, b) => a + b, 0)) % BOARD.length].name}`, () => g.go(), true), this.btn(`重掷（还剩 ${p.rerolls} 次）`, () => g.reroll()));
+      } else if (s.phase === 'buy') {
+        const i = p.pos, t = BOARD[i];
+        if (g.offer === 'buy') {
+          acts.append(this.btn(`买下${t.name}（${g.priceFor(i)} 两）`, () => g.buy(true), true), this.btn('不买', () => g.buy(false)));
+        } else {
+          acts.append(this.btn(`${t.kind === 'town' ? '盖' : '扩建'}${levelName(i, s.level[i] + 1)}（${g.buildCost(i)} 两）`, () => g.buy(true), true), this.btn('不盖', () => g.buy(false)));
+        }
+      }
+    } else if (s.phase === 'choice' && s.prompt) {
+      acts.append(el('span', 'fw-wait', `${s.players[s.prompt.who].name}正在盘算…`));
+    } else if (!p.human) {
+      acts.append(el('span', 'fw-wait', `${p.name}正在盘算…`));
+    }
+    // 要你选：附上这件事的来由；买地 / 盖楼时附上这块地的说明；否则显示刚抽到的卡
+    if (ask) {
+      const c = el('div', 'fw-drawn fw-ask');
+      c.append(el('b', undefined, ask.who === s.turn ? ask.title : `${ask.title}（问你）`), el('div', undefined, ask.text));
+      box.insertBefore(c, acts);
+    } else if (p.human && !this.busy && s.phase === 'buy') box.append(this.tileInfo(p.pos, true));
+    else if (this.landing() !== null) {
+      // 吴用看落点：带上那一格的说明（不要「收起」）
+      const inf = this.tileInfo(this.landing()!, false);
+      inf.querySelector(':scope > button')?.remove();
+      box.append(inf);
+    }
+    else if (this.lastCard) {
+      // 前面带上碰上这件事的好汉名字和本家颜色
+      const lc = this.lastCard, c = el('div', 'fw-drawn');
+      if (lc.who !== null) c.style.borderLeft = `6px solid ${SEAT_COLORS[lc.who]}`;
+      const head = el('b', undefined, `${lc.deck} · ${lc.title}`);
+      if (lc.who !== null) {
+        const tag = el('span', 'fw-drawn-who', s.players[lc.who].name);
+        tag.style.background = SEAT_COLORS[lc.who];
+        head.prepend(tag);
+      }
+      c.append(head, el('div', undefined, lc.text));
+      box.append(c);
+    }
+    return box;
+  },
+
+  /** 自己掷骰：视角回到自己身上，走动时跟着 */
+  rollNow(this: FuwengUI, n: number): boolean {
+    this.camLock = false;
+    return this.g!.roll(n);
+  },
+
+  btn(this: FuwengUI, label: string, run: (() => boolean) | (() => void), primary = false, disabled = false) {
+    const b = el('button', primary ? 'primary' : undefined, label);
+    b.type = 'button';
+    b.disabled = disabled;
+    b.onclick = () => {
+      if (this.g && this.g.s.phase !== 'over') this.act(() => run() !== false);
+      else run();
+    };
+    return b;
+  },
+
+  /** 点格子看说明；compact = 买地 / 盖楼时附在按钮上面 */
+  tileInfo(this: FuwengUI, i: number, compact = false) {
+    const g = this.g!, s = g.s, t = BOARD[i];
+    const box = el('div', 'fw-info');
+    if (!compact) box.append(el('b', undefined, t.name));
+    box.append(el('div', 'fw-note', t.note));
+    const o = s.owner[i];
+    if (t.price) {
+      box.append(el('div', undefined, o === null ? `地价 ${t.price} 两，无主` : `主人：${s.players[o].name}${s.level[i] ? ` · ${levelName(i, s.level[i])}` : ''}`));
+      if (g.isSealed(i)) box.append(el('div', 'fw-rent', `贴着官府的封条，到第 ${s.sealed[i]} 回合为止不收过路银`));
+      if (t.kind === 'camp' || t.kind === 'inn') box.append(el('div', 'fw-rent', `可以扩建一次（${EXPAND_NAMES[t.kind]}，${g.inf(EXPAND_COST)} 两），过路银翻倍；停在自己的地上才能扩建`));
+      if (t.kind === 'town') {
+        const owner = o ?? s.turn;
+        const save = s.level[i];
+        const lines: string[] = [];
+        for (let lv = 0; lv <= MAX_LEVEL; lv++) {
+          s.level[i] = lv;
+          const so = s.owner[i];
+          s.owner[i] = owner;
+          lines.push(`${lv ? LEVEL_NAMES[lv] : '空地'} ${g.rent(i)}`);
+          s.owner[i] = so;
+        }
+        s.level[i] = save;
+        box.append(el('div', 'fw-rent', `过路银：${lines.join(' · ')}${g.ownsGroup(owner, t.group!) ? '' : '（同色的地凑齐了，空地过路银翻倍）'}`), el('div', 'fw-rent', `每级加盖 ${BUILD_COST[t.group!]} 两，停在自己的地上才能盖`));
+      }
+    }
+    if (t.kind === 'card') box.append(el('div', 'fw-rent', `共 ${CARDS[t.deck!].length} 张，抽完重洗`));
+    for (const m of MISSIONS) {
+      if (m.from === t.name) box.append(el('div', 'fw-rent', `接镖：${m.name}，送到${m.to}${m.via ? `（取道${m.via}）` : ''}，限 ${m.turns} 回合，赏银 ${g.inf(m.reward)} 两${m.yin ? `、盐引 ${m.yin} 张` : ''}`));
+    }
+    if (SALT_BUY_AT.includes(t.name)) box.append(el('div', 'fw-rent', `${SALT_BUY_NOTE[t.name]}：买盐引，每张 ${s.salt} 两`));
+    if (SALT_SELL_AT.includes(t.name)) box.append(el('div', 'fw-rent', `${SALT_SELL_NOTE[t.name]}：盐引兑出每张 ${s.salt + SALT_PROFIT} 两（商帮 +2 以上再多 20 两）`));
+    if (!compact) {
+      const close = el('button', undefined, '收起');
+      close.type = 'button';
+      close.onclick = () => this.select(null);
+      const acts = el('div', 'fw-actions');
+      acts.append(close);
+      box.append(acts);
+    }
+    return box;
+  },
+
+  playersPanel(this: FuwengUI) {
+    const g = this.g!, s = g.s;
+    const box = el('div', `fw-players${s.players.length > 4 ? ' many' : ''}`);
+    s.players.forEach((p, k) => {
+      const h = heroOf(p.hero);
+      const open = this.expanded.has(k);
+      const row = el('div', `fw-player${k === s.turn && s.phase !== 'over' ? ' cur' : ''}${p.out ? ' out' : ''}${open ? ' open' : ''}`);
+      row.style.borderLeftColor = SEAT_COLORS[k];
+      row.title = open ? '点一下收起' : '点一下看详细状态';
+      row.onclick = () => {
+        if (open) this.expanded.delete(k);
+        else this.expanded.add(k);
+        this.render();
+      };
+      const img = this.faceImg(h);
+      const txt = el('div', 'fw-ptext');
+      const cv = p.convoy ? MISSIONS[p.convoy.m] : null;
+      const tags = [
+        p.human ? '你' : '电脑',
+        p.jail ? '坐牢' : '',
+        cv ? `押${cv.name}→${cv.via && !p.convoy!.via ? `${cv.via}→` : ''}${cv.to}（剩 ${g.convoyLeft(k)} 回合${p.convoy!.guard ? '，有镖师' : ''}）` : '',
+        p.out ? '' : `盐引 ${p.yin} 张`,
+        p.pardons ? `书信 ×${p.pardons}` : '',
+        p.rerolls ? `重掷 ×${p.rerolls}` : '',
+        p.skip ? '昏睡' : '',
+      ]
+        .filter(Boolean)
+        .join(' · ');
+      const news = el('div', 'fw-news', this.news[k] || (p.out ? '' : '—'));
+      news.title = this.news[k] ?? '';
+      txt.append(el('div', undefined, `${h.name} `), el('div', 'fw-cash', p.out ? '出局' : `${this.shownCash[k]} 两`), news);
+      // 详细状态点开才显示
+      if (open) {
+        txt.append(
+          el('div', 'fw-tags', `${tags}${p.out ? '' : ` · 身家 ${g.worth(k)}`}`),
+          this.repLine(p.rep, g.wanted(k)),
+          el('div', 'fw-skill', `【${h.skill}】${h.text}`),
+        );
+      }
+      txt.firstChild!.appendChild(el('span', 'fw-nick', `${h.nick}${p.human ? ' · 你' : ''}`));
+      txt.firstChild!.appendChild(el('span', 'fw-more', open ? '▴' : '▾'));
+      row.append(img, txt);
+      box.append(row);
+    });
+    return box;
+  },
+
+  /** 三方关系：官府为负显示成通缉星 */
+  repLine(this: FuwengUI, r: Record<Faction, number>, stars: number) {
+    const line = el('div', 'fw-rep');
+    const fmt = (n: number) => (n > 0 ? `+${n}` : `${n}`);
+    for (const f of ['gov', 'lulin', 'shang'] as Faction[]) {
+      const sp = el('span', r[f] > 0 ? 'good' : r[f] < 0 ? 'bad' : undefined, `${FACTION_SHORT[f]}${fmt(r[f])}`);
+      sp.title = FACTION_NAMES[f];
+      line.append(sp);
+    }
+    if (stars) line.append(el('span', 'wanted', `通缉${'★'.repeat(stars)}`));
+    return line;
+  },
+
+  logPanel(this: FuwengUI) {
+    const s = this.g!.s;
+    const box = el('div', 'fw-log');
+    // 负责人 2026-12-05：日志里的好汉名字用本家颜色、加框
+    const names = s.players.map((p, i) => ({ name: p.name, i })).sort((a, b) => b.name.length - a.name.length);
+    const re = names.length ? new RegExp(`(${names.map((n) => n.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`) : null;
+    for (const l of this.logLines.slice(-40)) {
+      const line = el('div');
+      for (const part of re ? l.text.split(re) : [l.text]) {
+        const hit = names.find((n) => n.name === part);
+        if (!hit) {
+          if (part) line.append(part);
+          continue;
+        }
+        const tag = el('span', 'fw-logname', part);
+        tag.style.color = tag.style.borderColor = SEAT_COLORS[hit.i];
+        line.append(tag);
+      }
+      if (l.who !== undefined && s.players[l.who]) line.style.borderLeftColor = SEAT_COLORS[l.who];
+      box.append(line);
+    }
+    return box;
+  },
+};

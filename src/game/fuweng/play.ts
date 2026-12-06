@@ -1,0 +1,191 @@
+// 水浒大富翁界面（§15.42）：播放：一步步放规则吐出来的事件（掷骰、走路、比武、抽卡……），电脑回合自动走。
+// 这些方法装到 FuwengUI.prototype 上（ui.ts 末尾），this 就是界面；拆文件只是为了好找。
+import { type Beat, BOARD, Fuweng } from '../../rules/fuweng/index.ts';
+import { sound } from '../sound.ts';
+import { facingBetween } from './board.ts';
+import { PACE, SAVE_KEY, saveJson, sleep } from './common.ts';
+import type { FuwengUI } from './ui.ts';
+
+export const playMethods = {
+  /** 电脑连着走；轮到真人就停下等按钮 */
+  async loop(this: FuwengUI) {
+    const g = this.g!, epoch = this.epoch;
+    if (this.busy) return;
+    this.busy = true;
+    try {
+      await this.tips(epoch);
+      for (;;) {
+        if (epoch !== this.epoch || g.s.phase === 'over') break;
+        // 等谁：做选择时是被问的那家（可能不是当前回合的人）
+        const who = g.s.phase === 'choice' && g.s.prompt ? g.s.prompt.who : g.s.turn;
+        const p = g.s.players[who];
+        if (p.human) {
+          // 真人：掷完骰子没有可选的（不是吴用）就直接走；这一步做完了就自动下一步
+          if (g.s.phase === 'rolled' && p.rerolls <= 0) g.go();
+          else if (g.s.phase === 'done') g.next();
+          else break;
+          await this.play(g.take(), epoch);
+          await this.tips(epoch);
+          continue;
+        }
+        await sleep(this.pace(who).think * (g.s.phase === 'start' ? 2 : 1));
+        if (epoch !== this.epoch) break;
+        g.aiStep();
+        await this.play(g.take(), epoch);
+        await this.tips(epoch);
+      }
+    } finally {
+      if (epoch === this.epoch) {
+        this.busy = false;
+        this.persist();
+        this.render();
+        if (g.s.phase === 'over') {
+          sound.play(g.s.players[g.s.winner!]?.human ? 'win' : 'lose');
+        } else if ((g.cur.human && g.s.phase === 'start') || this.myPrompt()) sound.play('turn');
+      }
+    }
+  },
+
+  /** 正在等真人做的选择 */
+  myPrompt(this: FuwengUI) {
+    const s = this.g?.s;
+    return s && s.phase === 'choice' && s.prompt && s.players[s.prompt.who].human ? s.prompt : null;
+  },
+
+  persist(this: FuwengUI) {
+    const g = this.g;
+    if (!g) return;
+    saveJson(SAVE_KEY, g.s.phase === 'over' ? null : g.s);
+  },
+
+  pace(this: FuwengUI, who: number) {
+    const p = this.g!.s.players[who];
+    return p.human ? PACE.human : this.skipAi ? PACE.skip : PACE.ai;
+  },
+
+  /** 播放一串事件：骰子、走棋、抽卡、记录 */
+  async play(this: FuwengUI, beats: Beat[], epoch: number) {
+    const g = this.g!;
+    for (const b of beats) {
+      if (epoch !== this.epoch) return;
+      // 记下各家的遭遇：轮到谁第一次掷骰时清掉他上一回合的
+      if (b.t === 'dice' && b.who !== this.newsOwner) {
+        this.newsOwner = b.who;
+        this.news[b.who] = '';
+        this.newsBig.delete(b.who);
+      }
+      // 抽卡、奇遇比流水记录要紧：这一回合碰上过就留着，不让后面的「关系 +1」「领 150 两」盖掉
+      if (b.t === 'card' || b.t === 'event') {
+        this.news[b.who] = b.t === 'card' ? `${b.deck === 'jinnang' ? '锦囊' : '江湖传闻'}：${b.card.title}` : b.title;
+        this.newsBig.add(b.who);
+      } else if (b.t === 'log' && b.who !== undefined && !b.text.startsWith('【') && !this.newsBig.has(b.who)) this.news[b.who] = b.text;
+      const pace = this.pace(b.t === 'log' || b.t === 'cash' ? g.s.turn : b.who);
+      switch (b.t) {
+        case 'dice':
+          if (g.s.players[b.who].human) this.lastCard = null; // 自己新掷一次，上一张结果收起
+          if (pace.dice) sound.play('click');
+          this.render(b.dice);
+          await sleep(pace.dice);
+          break;
+        case 'move': {
+          // 一步一步走；直接押去牢城营这种（只有一格且不相邻）就瞬移
+          const d = (b.path[0] - this.shownPos[b.who] + BOARD.length) % BOARD.length;
+          const far = b.path.length === 1 && d !== 1 && d !== BOARD.length - 1;
+          for (const i of b.path) {
+            const from = this.shownPos[b.who];
+            if (!far && pace.step) {
+              this.facing[b.who] = facingBetween(from, i);
+              this.walk = { who: b.who, from, to: i, t0: performance.now(), ms: pace.step };
+              this.follow(b.who, i);
+              await sleep(pace.step);
+            }
+            this.walk = null;
+            this.shownPos[b.who] = i;
+            if (this.view === 'grid' && pace.step) this.render();
+          }
+          if (far) await sleep(pace.step * 2);
+          break;
+        }
+        case 'card':
+        {
+          const deck = b.deck === 'jinnang' ? '锦囊' : '江湖传闻';
+          this.logLines.push({ text: `【${deck}·${b.card.title}】${b.card.text}`, who: b.who });
+          // 电脑抽的卡只记在日志里（负责人 2026-12-04）
+          if (!g.s.players[b.who].human) {
+            if (pace.log) this.render();
+            await sleep(pace.log);
+            break;
+          }
+          this.lastCard = { deck, title: b.card.title, text: b.card.text, who: b.who };
+          this.tipsDue.add('cards');
+          // 自己抽卡：先亮出一张合着的锦囊 / 传闻，点一下翻开（负责人 2026-12-04）
+          await this.cardReveal(b.deck, deck, b.card.title, b.card.text);
+          if (epoch !== this.epoch) return;
+          this.render();
+          break;
+        }
+        case 'event':
+        {
+            // 只在跟自己有关时弹：自己碰上的，或说的是自己
+            const me = g.s.players.find((q) => q.human);
+            const mine = g.s.players[b.who]?.human || (!!me && b.text.includes(me.name));
+            const fest = b.title.includes(' · ');
+            if (mine && b.title === '官差拿人') this.tipsDue.add('arrest');
+            if (mine && /被劫$|保住了$|^七星聚义$/.test(b.title)) this.tipsDue.add('rob');
+            if (mine && b.title.startsWith('拿人')) this.tipsDue.add('bounty');
+            if (mine && /^劫了|守住了$/.test(b.title)) this.tipsDue.add('raid');
+            if (fest && !b.title.endsWith('新玩法')) this.tipsDue.add('festival'); // 到了节令的月份
+            // 电脑碰上、又没牵扯到自己的事只记在日志里（负责人 2026-12-04）
+            if (!mine && !fest) {
+              if (pace.log) this.render();
+              await sleep(pace.log);
+              break;
+            }
+            this.lastCard = { deck: fest ? '节令' : '江湖奇遇', title: b.title, text: b.text, who: fest ? null : b.who };
+          }
+          if (pace.card) sound.play('status');
+          this.render();
+          await sleep(pace.card);
+          break;
+        case 'fight':
+          // 卷进去的是自己才放对决动画（负责人 2026-12-04）；电脑之间的直接过
+          if ([...b.atk.ids, ...b.def.ids].some((k) => g.s.players[k].human)) {
+            await this.duel(b.title, b.atk, b.def, b.atkWin);
+            if (epoch !== this.epoch) return;
+          }
+          break;
+        case 'cash':
+          this.shownCash[b.who] += b.delta;
+          if (b.delta < 0 && g.s.players[b.who].human) sound.play('hit');
+          break;
+        case 'log':
+          this.logLines.push({ text: b.text, who: b.who });
+          if (b.who !== undefined && g.s.players[b.who]?.human && b.text.includes('缺银子')) this.tipsDue.add('debt');
+          if (pace.log) this.render();
+          await sleep(pace.log);
+          break;
+      }
+    }
+    // 动画放完，显示和规则对齐
+    this.walk = null;
+    this.shownPos = g.s.players.map((p) => p.pos);
+    this.shownCash = g.s.players.map((p) => p.cash);
+    if (this.logLines.length > 80) this.logLines.splice(0, this.logLines.length - 80);
+  },
+
+  act(this: FuwengUI, f: (g: Fuweng) => boolean) {
+    const g = this.g;
+    if (!g || this.busy) return;
+    sound.play('click');
+    if (!f(g)) return;
+    this.busy = true;
+    const epoch = this.epoch;
+    void this.play(g.take(), epoch).then(async () => {
+      await this.tips(epoch);
+      if (epoch !== this.epoch) return;
+      this.busy = false;
+      this.render();
+      void this.loop();
+    });
+  },
+};

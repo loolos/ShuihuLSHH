@@ -1,0 +1,252 @@
+// 水浒大富翁（§15.42）：地点事件和锦囊、传闻的效果。事件数据在 events.ts，牌在 cards.ts。
+// 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
+import { BOARD, type Deck } from './board.ts';
+import { CARDS } from './cards.ts';
+import { ROBIN_SHARE } from './economy.ts';
+import { EVENTS, type Fx, type PlaceEvent } from './events.ts';
+import { FACTION_NAMES, REP_MAX, REP_MIN } from './factions.ts';
+import type { Fuweng } from './game.ts';
+import { CHAIJIN_GOV_MIN } from './heroes.ts';
+import { SALT_MAX, SALT_MIN, SMUGGLE_SALT_DROP, YIN_MAX } from './salt.ts';
+import type { Player, Prompt, PromptRules, StepResult } from './types.ts';
+
+/** 跟盐引有关的效果（盐引没开放前不出） */
+function isSaltFx(fx: Fx): boolean {
+  return fx.t === 'yin' || fx.t === 'saltCut' || fx.t === 'saltPrice' || fx.t === 'smuggle';
+}
+
+export const fxMethods = {
+  /** 事件的条件 */
+  eventOk(this: Fuweng, e: PlaceEvent, who: number): boolean {
+    const s = this.s, p = s.players[who], i = p.pos;
+    if (!e.at.includes(BOARD[i].name)) return false;
+    if (e.hero && e.hero !== p.hero) return false;
+    if (e.notHero && e.notHero === p.hero) return false;
+    if ((e.from && s.round < e.from) || (e.until && s.round > e.until)) return false;
+    // 盐引还没开放：碰不上跟盐有关的事
+    if (!this.open('salt') && (e.options ?? []).some((o) => o.fx.some(isSaltFx))) return false;
+    if (!this.open('smuggle') && (e.options ?? []).some((o) => o.fx.some((f) => f.t === 'smuggle'))) return false;
+    for (const w of e.when ?? []) {
+      if (w === 'unowned' && s.owner[i] !== null) return false;
+      if (w === 'others' && s.owner[i] === who) return false;
+      if (w === 'pot' && !s.pot) return false;
+      if (w === 'wanted' && !this.wanted(who)) return false;
+      if (w === 'notFriend' && p.rep.lulin >= 1) return false;
+      if (w === 'govLow' && p.rep.gov >= 2) return false;
+    }
+    return true;
+  },
+
+  drawCard(this: Fuweng, who: number, deck: Deck): void {
+    const s = this.s;
+    if (!s.decks[deck].length) s.decks[deck] = this.shuffle(CARDS[deck].length);
+    // 盐引还没开放：跟盐有关的卡放回牌底，换下一张
+    for (let k = 0; k < s.decks[deck].length && !this.open('salt'); k++) {
+      const c = CARDS[deck][s.decks[deck][0]];
+      if (![c.fx, ...(c.also ?? [])].some(isSaltFx)) break;
+      s.decks[deck].push(s.decks[deck].shift()!);
+    }
+    const c = CARDS[deck][s.decks[deck].shift()!];
+    this.beats.push({ t: 'card', who, deck, card: { ...c, text: this.infText(c.text) } });
+    for (const f of c.also ?? []) this.applyFx(who, f);
+    this.applyFx(who, c.fx);
+  },
+
+  applyFx(this: Fuweng, who: number, fx: Fx): void {
+    const s = this.s, p = s.players[who];
+    const others = s.players.map((_, k) => k).filter((k) => k !== who && !s.players[k].out);
+    switch (fx.t) {
+      case 'gain':
+        this.cash(who, this.inf(fx.n));
+        break;
+      case 'pay':
+        this.charge(who, this.inf(fx.n), null);
+        break;
+      case 'to':
+        this.moveTo(who, fx.tile);
+        this.land(who, false);
+        break;
+      case 'goto':
+        this.moveTo(who, BOARD.findIndex((t) => t.name === fx.name));
+        this.land(who, false);
+        break;
+      case 'back':
+        this.advance(who, -fx.n);
+        this.land(who, false);
+        break;
+      case 'payOwner': {
+        const o = s.owner[p.pos];
+        this.charge(who, this.inf(fx.n), o === null || o === who ? null : o);
+        break;
+      }
+      case 'rep': {
+        const old = p.rep[fx.f];
+        // 负责人 2026-12-06：柴进有丹书铁券，通缉不超过 2 星
+        const min = fx.f === 'gov' && p.hero === 'chaijin' ? CHAIJIN_GOV_MIN : REP_MIN;
+        p.rep[fx.f] = Math.max(Math.min(min, old), Math.min(REP_MAX, old + fx.n));
+        if (min !== REP_MIN && old + fx.n < min && old >= min) this.log(`${p.name}家有太祖御赐的丹书铁券，官府不敢再往上加罪（通缉最多 ${-min} 星）。`, who);
+        const d = p.rep[fx.f] - old;
+        if (d) this.log(`${p.name}和${FACTION_NAMES[fx.f]}的关系 ${d > 0 ? '+' : ''}${d}（现在 ${p.rep[fx.f] > 0 ? '+' : ''}${p.rep[fx.f]}）${fx.f === 'gov' && p.rep.gov < 0 ? `，通缉${'★'.repeat(-p.rep.gov)}` : ''}。`, who);
+        break;
+      }
+      case 'pot':
+        if (s.pot) {
+          this.log(`${p.name}劫走生辰纲 ${s.pot} 两！`, who);
+          this.cash(who, s.pot);
+          s.pot = 0;
+        }
+        break;
+      case 'claim': {
+        const i = fx.name ? BOARD.findIndex((t) => t.name === fx.name) : p.pos;
+        if (s.owner[i] === null && BOARD[i].price) {
+          s.owner[i] = who;
+          this.log(`${BOARD[i].name}归了${p.name}。`, who);
+        } else {
+          this.log(`${BOARD[i].name}已经有主，${p.name}改得 ${this.inf(fx.n)} 两。`, who);
+          this.cash(who, this.inf(fx.n));
+        }
+        break;
+      }
+      case 'jail':
+        this.sendToJail(who);
+        s.again = false;
+        break;
+      case 'pardon':
+        p.pardons++;
+        break;
+      case 'payEach':
+        for (const k of others) {
+          if (p.out) break;
+          this.log(`${p.name}付给${s.players[k].name} ${this.inf(fx.n)} 两。`, who);
+          this.charge(who, this.inf(fx.n), k);
+        }
+        break;
+      case 'collectEach':
+        for (const k of others) {
+          this.log(`${s.players[k].name}付给${p.name} ${this.inf(fx.n)} 两。`, k);
+          this.charge(k, this.inf(fx.n), who);
+        }
+        break;
+      case 'repair': {
+        const lv = BOARD.reduce((a, _, i) => a + (s.owner[i] === who ? s.level[i] : 0), 0);
+        if (lv) {
+          this.log(`${p.name}有 ${lv} 级建筑，赔 ${lv * this.inf(fx.n)} 两。`, who);
+          this.charge(who, lv * this.inf(fx.n), null);
+        }
+        else this.log(`${p.name}没有建筑，不用赔。`, who);
+        break;
+      }
+      case 'skip':
+        p.skip = true;
+        s.again = false;
+        break;
+      case 'steal': {
+        const rich = others.sort((a, b) => s.players[b].cash - s.players[a].cash)[0];
+        if (rich === undefined) break;
+        const n = Math.min(this.inf(fx.n), s.players[rich].cash);
+        this.cash(rich, -n);
+        this.cash(who, n);
+        this.log(`从${s.players[rich].name}那里偷来 ${n} 两。`, who);
+        break;
+      }
+      case 'saltPrice':
+        s.salt = Math.max(SALT_MIN, Math.min(SALT_MAX, s.salt + fx.n));
+        this.log(`盐引行价变成每张 ${s.salt} 两。`, who);
+        break;
+      case 'gamble': {
+        const stake = this.inf(fx.n), d = this.die(), back = this.inf(fx.step) * (d - 1);
+        this.charge(who, stake, null);
+        this.beats.push({ t: 'dice', who, dice: [d] });
+        this.log(`${p.name}押了 ${stake} 两，掷出 ${d} 点，${back ? `拿回 ${back} 两` : '本钱输光了'}。`, who);
+        if (back) this.cash(who, back);
+        break;
+      }
+      case 'robin': {
+        const r = this.ranking();
+        if (r.length < 2) break;
+        const rich = r[0], poor = r.slice(-2).filter((k) => k !== rich);
+        const take = Math.round((s.players[rich].cash * ROBIN_SHARE) / poor.length / 5) * 5 * poor.length;
+        if (!take) {
+          this.log(`${s.players[rich].name}手头没现银，好汉们空手而回。`, rich);
+          break;
+        }
+        this.cash(rich, -take);
+        this.log(`梁山好汉劫富济贫：从${s.players[rich].name}手里取走 ${take} 两，${poor.map((k) => `${s.players[k].name}得 ${take / poor.length} 两`).join('，')}。`, rich);
+        for (const k of poor) this.cash(k, take / poor.length);
+        break;
+      }
+      case 'smuggle': {
+        const old = s.salt;
+        s.salt = Math.max(SALT_MIN, s.salt - SMUGGLE_SALT_DROP);
+        this.log(`私盐冲了官盐的行市，盐引行价 ${old} → ${s.salt} 两。`, who);
+        break;
+      }
+      case 'saltCut':
+        for (const q of s.players) q.yin = Math.floor(q.yin / 2);
+        this.log('各家的盐引都作废了一半。', who);
+        break;
+      case 'yin': {
+        const n = Math.min(fx.n, YIN_MAX - p.yin);
+        p.yin += n;
+        this.log(n ? `${p.name}得了 ${n} 张盐引（现有 ${p.yin} 张）。` : `${p.name}的盐引已经攥满 ${YIN_MAX} 张，没再多拿。`, who);
+        break;
+      }
+      case 'nearestCamp': {
+        let k = p.pos;
+        do k = (k + 1) % BOARD.length;
+        while (BOARD[k].kind !== 'camp');
+        this.moveTo(who, k);
+        this.land(who, false);
+        break;
+      }
+    }
+  },
+
+  /** 停下第 6 步：地点事件——依次好汉专属、要选择的、随机的；碰上一件就停 */
+  placeEvent(this: Fuweng, who: number): StepResult {
+    // 依次：好汉专属、要选择的、随机的；碰上一件就停
+    for (const e of EVENTS) {
+      if (!this.eventOk(e, who) || this.rand() >= e.p) continue;
+      const ref = EVENTS.indexOf(e);
+      if (e.options) {
+        const text = this.infText(e.text);
+        this.event(who, e.title, text);
+        return this.ask({ kind: 'event', who, title: e.title, text, options: e.options.map((o, j) => ({ key: String(j), label: this.infText(o.label) })), ref });
+      }
+      this.event(who, e.title, this.infText(e.text));
+      return this.applyAll(who, e.fx ?? []) ? 'stop' : 'go';
+    }
+    return 'go';
+  },
+};
+
+/** 选择事 */
+export const fxPrompts: PromptRules = {
+  event: {
+    choose(this: Fuweng, key: string, pr: Prompt, who: number, mover: number) {
+      this.applyAll(mover, EVENTS[pr.ref!].options![Number(key)].fx);
+    },
+    ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
+      const s = this.s;
+      let v = 0, gov = p.rep.gov;
+      for (const fx of EVENTS[pr.ref!].options![Number(key)].fx) {
+        if (fx.t === 'gain') v += this.inf(fx.n);
+        else if (fx.t === 'pay' || fx.t === 'payOwner') v -= this.inf(fx.n) * (p.cash < this.inf(fx.n) + 100 ? 3 : 1);
+        else if (fx.t === 'pot') v += s.pot;
+        else if (fx.t === 'gamble') v += this.inf(fx.step) * 2.5 - this.inf(fx.n) * (p.cash < this.inf(fx.n) + 100 ? 3 : 1);
+        else if (fx.t === 'jail') v -= 200;
+        else if (fx.t === 'saltPrice') v += p.yin * fx.n;
+        else if (fx.t === 'smuggle') v -= p.yin * SMUGGLE_SALT_DROP;
+        else if (fx.t === 'skip') v -= 100;
+        else if (fx.t === 'rep') {
+          if (fx.f === 'gov') {
+            const after = Math.max(REP_MIN, Math.min(REP_MAX, gov + fx.n));
+            v += (after - gov) * (Math.min(gov, after) < 0 ? 80 + 20 * Math.max(0, -gov) : 35);
+            gov = after;
+          } else v += this.repValue(who, fx.f, fx.n);
+        }
+      }
+      return v;
+    },
+  },
+};

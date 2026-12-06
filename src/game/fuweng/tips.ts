@@ -1,7 +1,7 @@
 // 水浒大富翁的玩法说明【新：负责人 2026-12-04：通缉、押运这些后加的机制第一次碰上时弹窗说明，带「不再显示这条提示」；别的机制也是】。
 // 每局里每条说明第一次碰上时弹一次；勾了「不再显示」就永远不弹（存在 localStorage）。顶上「更多」→「玩法」随时看全部。
-import type { UnlockId } from '../rules/fuweng.ts';
-import { ARREST_P, REPORT_REWARD, BOUNTY_PER_STAR, BOUNTY_STAR_K, FESTIVALS, MISSIONS } from '../rules/fuweng-song.ts';
+import type { UnlockId } from '../../rules/fuweng/index.ts';
+import { ARREST_P, REPORT_REWARD, BOUNTY_PER_STAR, BOUNTY_STAR_K, FESTIVALS, MISSIONS } from '../../rules/fuweng/index.ts';
 
 export type TipId =
   | 'basics' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'

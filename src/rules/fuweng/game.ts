@@ -1,0 +1,683 @@
+// 水浒大富翁（§15.42）：一局的规则核心——开局 / 读档、掷骰走路、停下结算、轮转、做选择。
+// 纯规则，不依赖界面（界面在 src/game/fuweng/）；设计见 docs/design/15.42.md。
+// 各玩法拆在同目录的文件里（law / convoy / salt / factions / fight / skills / estate / fx / ai），方法装回 Fuweng.prototype。
+import { aiMethods } from './ai.ts';
+import { ARRIVE, ARRIVE_STEPS } from './arrive.ts';
+import { BOARD, JAIL, levelCost, useBoard } from './board.ts';
+import { dateOf, festivalOf, JINGKANG_ROUND, UNLOCK, UNLOCK_NOTES, type UnlockId, WATER_TILES } from './calendar.ts';
+import { CARDS } from './cards.ts';
+import { convoyMethods, MISSION_FINE, MISSIONS } from './convoy.ts';
+import { AID_LAST, AID_LEAD, AID_ROUND, BUILD_PER_STOP, PASS_GO, PRICE_POW, PRICE_STEP, PRICE_YEARS, START_CASH } from './economy.ts';
+import { estateMethods } from './estate.ts';
+import { EVENTS, type Fx } from './events.ts';
+import { type Faction, factionMethods, LULIN_FOE_ROB, REP_TOP } from './factions.ts';
+import { fightMethods } from './fight.ts';
+import { fxMethods } from './fx.ts';
+import { CHAIJIN_BUILD_PER_STOP, heroOf, SONGJIANG_BONUS, SONGJIANG_PER_ROUND, WUYONG_MAX, WUYONG_REFILL_LAPS, WUYONG_REROLLS } from './heroes.ts';
+import { JAILBREAK_P, lawMethods } from './law.ts';
+import { PROMPTS } from './prompts.ts';
+import { SALT_MAX, SALT_MIN, SALT_START, saltMethods, SHANG_INN_BONUS, SHANG_PORTS, YIN_DIVIDEND } from './salt.ts';
+import { skillMethods } from './skills.ts';
+import type { Beat, GameOptions, GameState, Player, Prompt, StepResult } from './types.ts';
+
+export class Fuweng {
+  s: GameState;
+
+  beats: Beat[] = [];
+
+  // 一回合里的临时记号（不进存档）
+  /** 这回合走过或停在牢城营（李逵劫法场用） */
+  passedJail = false;
+  /** 这回合掷骰走过的格子（含停下的），路上碰见别家用 */
+  lastPath: number[] = [];
+  /** 这一停已经连盖了几级 */
+  builtHere = 0;
+  /** 刚劫寨得手的地块：这回不交过路银 */
+  raided = -1;
+  /** 劫寨出手前的绿林（加值按这个算） */
+  raidLulin: number | null = null;
+
+  /** 接着打存下来的一局 */
+  static load(state: GameState): Fuweng {
+    const g = new Fuweng({ seats: state.players.map((p) => ({ hero: p.hero, human: p.human })), rounds: state.rounds, seed: 1, board: state.board });
+    g.s = structuredClone(state);
+    // 旧存档没有的字段
+    for (const p of g.s.players) {
+      p.rep ??= { gov: 0, lulin: 0, shang: 0 };
+      // 2026-12-05 柴家庄换成商帮
+      const old = p.rep as typeof p.rep & { chai?: number };
+      if (old.chai !== undefined) delete old.chai;
+      p.rep.shang ??= 0;
+      p.convoy ??= null;
+      p.yin ??= 0;
+    }
+    g.s.salt ??= SALT_START;
+    g.s.sealed ??= {};
+    g.s.queue ??= [];
+    g.s.fight ??= null;
+    if (g.s.phase === 'choice' && !g.s.prompt && g.s.choice != null) {
+      const e = EVENTS[g.s.choice];
+      g.s.prompt = { kind: 'event', who: g.s.turn, title: e.title, text: e.text, options: e.options!.map((o, j) => ({ key: String(j), label: o.label })), ref: g.s.choice, resume: ARRIVE_STEPS, at: g.s.players[g.s.turn].pos };
+    }
+    delete g.s.choice;
+    return g;
+  }
+
+  constructor(o: GameOptions) {
+    const seed = (o.seed ?? Math.floor(Math.random() * 2 ** 31)) >>> 0;
+    useBoard(o.board ?? 'small');
+    this.s = {
+      players: o.seats.map((x) => ({
+        hero: x.hero,
+        name: heroOf(x.hero).name,
+        human: x.human,
+        cash: START_CASH + (x.hero === 'chaijin' ? 300 : 0),
+        pos: 0,
+        jail: 0,
+        out: false,
+        rerolls: x.hero === 'wuyong' ? WUYONG_REROLLS : 0,
+        pardons: 0,
+        skip: false,
+        doubles: 0,
+        rep: { gov: 0, lulin: 0, shang: 0 },
+        convoy: null,
+        yin: 0,
+      })),
+      owner: BOARD.map(() => null),
+      level: BOARD.map(() => 0),
+      turn: 0,
+      round: 1,
+      rounds: o.rounds,
+      pot: 0,
+      phase: 'start',
+      dice: [],
+      again: false,
+      decks: { jinnang: [], chuanwen: [] },
+      winner: null,
+      seed,
+      prompt: null,
+      queue: [],
+      fight: null,
+      salt: SALT_START,
+      sealed: {},
+      board: o.board ?? 'small',
+      price: 1,
+    };
+    this.s.worth0 = this.s.players.reduce((a, _p, k) => a + this.worth(k), 0);
+    this.s.decks.jinnang = this.shuffle(CARDS.jinnang.length);
+    this.s.decks.chuanwen = this.shuffle(CARDS.chuanwen.length);
+  }
+
+  rand(): number {
+    let t = (this.s.seed = (this.s.seed + 0x6d2b79f5) >>> 0);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  die = () => 1 + Math.floor(this.rand() * 6);
+
+  shuffle(n: number): number[] {
+    const a = Array.from({ length: n }, (_, i) => i);
+    for (let i = n - 1; i > 0; i--) {
+      const j = Math.floor(this.rand() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  get cur(): Player {
+    return this.s.players[this.s.turn];
+  }
+
+  /** 取走并清空待播放的事件 */
+  take(): Beat[] {
+    const b = this.beats;
+    this.beats = [];
+    return b;
+  }
+
+  log(text: string, who = this.s.turn) {
+    this.beats.push({ t: 'log', text, who });
+  }
+
+  cash(who: number, delta: number) {
+    if (!delta) return;
+    this.s.players[who].cash += delta;
+    this.beats.push({ t: 'cash', who, delta });
+  }
+
+  /** 这一轮的节令（没有就是平常月份） */
+  /** 物价：每过两年（24 轮）按场上总身家重算（负责人 2026-12-05 两年涨一成；2026-12-06 改成看身家，同日改成 0.4 次方、除地价和过路银外都跟着涨）；地价、过路银、盐引不跟着涨 */
+  get priceK(): number {
+    return this.s.price ?? 1 + PRICE_STEP * Math.floor(Math.max(0, this.s.round - 1) / PRICE_YEARS);
+  }
+
+  /** 两年一次：按场上总身家重算物价 */
+  repriceByWorth(): number {
+    const s = this.s, w0 = s.worth0 ?? s.players.length * 1500;
+    const total = s.players.reduce((a, p, k) => a + (p.out ? 0 : this.worth(k)), 0);
+    return Math.max(1, Math.round(Math.pow(total / w0, PRICE_POW) * 10) / 10);
+  }
+
+  /** 按物价折算的银两（事件、卡、押运、悬赏、罚银……） */
+  inf(n: number): number {
+    return Math.round(n * this.priceK);
+  }
+
+  /** 把说明里的「N 两」按物价改写 */
+  infText(text: string): string {
+    return this.priceK === 1 ? text : text.replace(/(\d+) 两/g, (_, n) => `${this.inf(Number(n))} 两`);
+  }
+
+  get festival() {
+    return this.open('fest') ? festivalOf(this.s.round) : undefined;
+  }
+
+  /** 这个机制开放了没有（UNLOCK） */
+  open(id: UnlockId): boolean {
+    return this.s.round >= UNLOCK[id];
+  }
+
+  /** 这一轮的年月 */
+  get date(): string {
+    return dateOf(this.s.round);
+  }
+
+  isFest(id: string): boolean {
+    return this.festival?.id === id;
+  }
+
+  /** 身家排名：活着的人按身家从高到低 */
+  ranking(): number[] {
+    return this.s.players.map((_, k) => k).filter((k) => !this.s.players[k].out).sort((a, b) => this.worth(b) - this.worth(a));
+  }
+
+  /** 身家第一（并列不算，返回 -1） */
+  leader(): number {
+    const r = this.ranking();
+    return r.length > 1 && this.worth(r[0]) > this.worth(r[1]) ? r[0] : -1;
+  }
+
+  /** 身家最后一名（并列不算，返回 -1） */
+  laggard(): number {
+    const r = this.ranking(), n = r.length;
+    return n > 1 && this.worth(r[n - 1]) < this.worth(r[n - 2]) ? r[n - 1] : -1;
+  }
+
+  /** 身家 = 现银 + 地价 + 建筑花费 + 盐引行价 */
+  worth(who: number): number {
+    let w = this.s.players[who].cash + this.s.players[who].yin * this.s.salt;
+    BOARD.forEach((t, i) => {
+      if (this.s.owner[i] !== who) return;
+      w += t.price ?? 0;
+      w += this.s.level[i] * levelCost(i);
+    });
+    return w;
+  }
+
+  /** 现在问的是买地还是盖楼 */
+  get offer(): 'buy' | 'build' | null {
+    if (this.s.phase !== 'buy') return null;
+    return this.s.owner[this.cur.pos] === null ? 'buy' : 'build';
+  }
+
+  /** 这回合能掷几颗骰子 */
+  diceChoices(): number[] {
+    return this.cur.hero === 'daizong' && !this.cur.jail ? [1, 2, 3] : [2];
+  }
+
+  /** 掷骰；n = 颗数（只有戴宗能选 1 或 3） */
+  roll(n = 2): boolean {
+    const s = this.s, p = this.cur;
+    if (s.phase !== 'start') return false;
+    if (!this.diceChoices().includes(n)) n = 2;
+    s.dice = Array.from({ length: n }, this.die);
+    this.beats.push({ t: 'dice', who: s.turn, dice: s.dice });
+    const dbl = n === 2 && s.dice[0] === s.dice[1];
+    if (p.jail) {
+      // 负责人 2026-12-05：被通缉的，对子的点数还得不小于通缉星数才出得去
+      const stars = this.wanted(s.turn);
+      if (dbl && s.dice[0] >= stars) {
+        p.jail = 0;
+        this.log(`${p.name}掷出对子，趁乱出了牢城营。`);
+        this.leaveJail(s.turn);
+        s.phase = 'rolled';
+        return this.go(false);
+      }
+      p.jail++;
+      this.log(dbl ? `${p.name}掷出 ${s.dice[0]} 点的对子，可通缉${'★'.repeat(stars)}看得紧，没出得去，又挨一回合。` : `${p.name}没掷出对子，在牢城营里又挨一回合。`);
+      // 负责人 2026-12-05：每坐满两回合牢，通缉降一星（最多降到一星）
+      if ((p.jail - 1) % 2 === 0 && stars > 1) {
+        this.log(`${p.name}在牢里吃了两回合官司，罪减一等。`);
+        this.repFx(s.turn, 'gov', 1);
+      }
+      s.phase = 'done';
+      s.again = false;
+      return true;
+    }
+    if (dbl) {
+      p.doubles++;
+      if (p.hero === 'likui' && !p.fury && p.doubles < 3) {
+        p.fury = true;
+        this.log(`${p.name}掷出对子，斧劲上来了（下一场比武 +1）。`);
+      }
+      if (p.doubles >= 3) {
+        this.log(`${p.name}连掷三次对子，惹人起疑，被拿下发配牢城营。`);
+        this.sendToJail(s.turn);
+        s.phase = 'done';
+        s.again = false;
+        return true;
+      }
+    }
+    s.again = dbl;
+    s.phase = 'rolled';
+    return true;
+  }
+
+  /** 吴用重掷 */
+  reroll(): boolean {
+    const s = this.s, p = this.cur;
+    if (s.phase !== 'rolled' || p.rerolls <= 0) return false;
+    p.rerolls--;
+    if (s.again) p.doubles--;
+    s.dice = s.dice.map(this.die);
+    this.beats.push({ t: 'dice', who: s.turn, dice: s.dice });
+    this.log(`${p.name}略施小计，重掷一次（还剩 ${p.rerolls} 次）。`);
+    const dbl = s.dice.length === 2 && s.dice[0] === s.dice[1];
+    if (dbl) p.doubles++;
+    s.again = dbl;
+    if (dbl && p.doubles >= 3) {
+      this.log(`${p.name}连掷三次对子，惹人起疑，被拿下发配牢城营。`);
+      this.sendToJail(s.turn);
+      s.phase = 'done';
+      s.again = false;
+    }
+    return true;
+  }
+
+  /** 按骰点走（掷完之后） */
+  go(keepAgain = true): boolean {
+    const s = this.s;
+    if (s.phase !== 'rolled') return false;
+    if (!keepAgain) s.again = false;
+    const steps = s.dice.reduce((a, b) => a + b, 0);
+    this.lastPath = this.advance(s.turn, steps);
+    this.passedJail = this.lastPath.includes(JAIL);
+    this.land(s.turn);
+    return true;
+  }
+
+  /** 一步步走；路上领梁山泊的钱、押运过关卡时先把走过的这段放出去 */
+  advance(who: number, steps: number): number[] {
+    const p = this.s.players[who];
+    const all: number[] = [];
+    let seg: number[] = [];
+    const flush = () => {
+      if (seg.length) this.beats.push({ t: 'move', who, path: seg });
+      seg = [];
+    };
+    const dir = steps < 0 ? -1 : 1;
+    for (let k = 0; k < Math.abs(steps); k++) {
+      p.pos = (p.pos + dir + BOARD.length) % BOARD.length;
+      seg.push(p.pos);
+      all.push(p.pos);
+      if (dir > 0 && p.pos === 0) {
+        flush();
+        this.passGo(who);
+      }
+      if (dir > 0 && p.convoy) this.convoyStep(who, flush);
+      if (p.out) break;
+    }
+    flush();
+    return all;
+  }
+
+  repFx(who: number, f: Faction, n: number) {
+    this.applyFx(who, { t: 'rep', f, n });
+  }
+
+  moveTo(who: number, tile: number) {
+    const p = this.s.players[who];
+    this.advance(who, (tile - p.pos + BOARD.length) % BOARD.length || BOARD.length);
+  }
+
+  passGo(who: number) {
+    const p = this.s.players[who];
+    // 负责人 2026-12-06：梁山泊领钱也跟着物价涨（宋江每轮多的那份本来就随轮数涨，不再乘物价）
+    const base = this.inf((p.hero === 'songjiang' ? PASS_GO + SONGJIANG_BONUS : PASS_GO) + (this.isFest('zhongqiu') ? 100 : 0)) + (p.hero === 'songjiang' ? SONGJIANG_PER_ROUND * this.s.round : 0);
+    // 仗义疏财：第二年起，身家第一的少领、最后一名多领
+    let n = base, aid = '';
+    if (this.s.round >= AID_ROUND) {
+      if (who === this.leader()) {
+        n = Math.round((base * AID_LEAD) / 5) * 5;
+        aid = `（树大招风，山寨仗义疏财，身家第一少领 ${base - n} 两）`;
+      } else if (who === this.laggard()) {
+        n = Math.round((base * AID_LAST) / 5) * 5;
+        aid = `（山寨仗义疏财，周济身家最少的，多领 ${n - base} 两）`;
+      }
+    }
+    this.cash(who, n);
+    this.log(`${p.name}回到梁山泊，领 ${n} 两${this.isFest('zhongqiu') ? '（中秋分金多 100 两）' : ''}${aid}。`, who);
+    if (p.hero === 'wuyong' && p.rerolls < WUYONG_MAX && (p.wit = (p.wit ?? 0) + 1) >= WUYONG_REFILL_LAPS) {
+      p.wit = 0;
+      p.rerolls++;
+      this.log(`${p.name}回山和众头领商议，又想出一条计策（重掷还有 ${p.rerolls} 次）。`, who);
+    }
+  }
+
+  /** 停下以后：先看地点事件（通缉、奇遇、选择），再照常结算；events = false 时（卡、事件把人挪过来）不再触发事件 */
+  land(who: number, events = true) {
+    const s = this.s;
+    s.phase = 'done';
+    if (events && this.arrive(who)) {
+      if (s.winner !== null) s.phase = 'over';
+      return;
+    }
+    this.settle(who, !events);
+  }
+
+  /**
+   * 到了一个地方，按顺序：0 路上碰见别家（劫纲、拿人）、1 被官差拿下、2 柴家庄收留、3 节令（端午水边）、4 接押运、5 盐引买卖、6 奇遇或选择事。
+   * 从第 from 步开始（做完选择接着走）。返回 true = 这一步到此为止（被抓、被挪走或要做选择）
+   */
+  arrive(who: number, from = 0): boolean {
+    const s = this.s;
+    for (let k = from; k < ARRIVE_STEPS; k++) {
+      const r = ARRIVE[k].call(this, who);
+      if (r === 'go') continue;
+      if (r === 'ask') {
+        s.prompt!.resume = k + 1;
+        s.prompt!.at = s.players[who].pos;
+        s.phase = 'choice';
+      }
+      return true;
+    }
+    return false;
+  }
+
+  ask(pr: Omit<Prompt, 'resume' | 'at'>): 'ask' {
+    this.s.prompt = { ...pr, resume: ARRIVE_STEPS, at: -1 };
+    return 'ask';
+  }
+
+  event(who: number, title: string, text: string) {
+    this.beats.push({ t: 'event', who, title, text });
+    this.log(`【${title}】${text}`, who);
+  }
+
+  /** 依次生效；人被挪走、下狱或出局就返回 true */
+  applyAll(who: number, fxs: Fx[]): boolean {
+    const p = this.s.players[who], pos = p.pos;
+    for (const fx of fxs) {
+      if (p.out) return true;
+      this.applyFx(who, fx);
+    }
+    return p.out || p.jail > 0 || p.pos !== pos;
+  }
+
+  /** 做选择：选第 k 项（谁选看 s.prompt.who） */
+  choose(k: number): boolean {
+    const s = this.s, pr = s.prompt;
+    if (s.phase !== 'choice' || !pr?.options[k]) return false;
+    const { key, label } = pr.options[k];
+    const who = pr.who, mover = s.turn, P = s.players;
+    s.prompt = null;
+    s.phase = 'done';
+    this.log(`${P[who].name}：${label}`, who);
+    PROMPTS[pr.kind].choose.call(this, key, pr, who, mover);
+    if (s.winner === null && s.queue!.length) {
+      s.prompt = s.queue!.shift()!;
+      s.phase = 'choice';
+      return true;
+    }
+    let resume = pr.resume, at = pr.at;
+    if (s.fight && s.winner === null) {
+      ({ resume, at } = s.fight);
+      this.resolveFight();
+    }
+    s.fight = null;
+    s.queue = [];
+    if (s.winner === null) {
+      const p = P[mover];
+      s.phase = 'done';
+      if (!p.out && !p.jail && p.pos === at && !this.arrive(mover, resume)) this.settle(mover, false);
+    }
+    if (s.winner !== null) s.phase = 'over';
+    return true;
+  }
+
+  /** 照常结算：买地、交过路银、抽卡、课税……；autoPot = 黄泥冈直接劫（没经过选择事时） */
+  settle(who: number, autoPot: boolean) {
+    const s = this.s, p = s.players[who], i = p.pos, t = BOARD[i];
+    s.phase = 'done';
+    switch (t.kind) {
+      case 'town':
+      case 'camp':
+      case 'inn': {
+        const o = s.owner[i];
+        if (t.kind === 'camp' && o !== who && p.rep.lulin <= -REP_TOP) {
+          this.log(`${p.name}是绿林的仇家，${t.name}的喽啰一拥而上，抢走 ${this.inf(LULIN_FOE_ROB)} 两。`, who);
+          this.charge(who, this.inf(LULIN_FOE_ROB), o);
+          if (p.out) break;
+        }
+        if (o === null) {
+          if (p.cash >= this.priceFor(i, who)) s.phase = 'buy';
+          else this.log(`${p.name}来到${t.name}，可惜银子不够 ${this.priceFor(i, who)} 两，买不下。`, who);
+        } else if (o !== who) {
+          if (this.raided === i) this.raided = -1;
+          else this.payRent(who, i);
+        }
+        else {
+          // 商帮 +2 以上：停在自己的酒店，过往客商住店（负责人 2026-12-05）
+          // 停在自家山寨、酒店：照应兄弟、招呼客商，对应势力 +1（负责人 2026-12-05）
+          if (t.kind === 'camp') this.repFx(who, 'lulin', 1);
+          if (t.kind === 'inn') this.repFx(who, 'shang', 1);
+          if (t.kind === 'inn' && p.rep.shang >= 2) {
+            this.log(`商帮的客商都住进${p.name}的${t.name}，进账 ${this.inf(SHANG_INN_BONUS)} 两。`, who);
+            this.cash(who, this.inf(SHANG_INN_BONUS));
+          }
+          if (this.canBuild(i)) s.phase = 'buy';
+        }
+        break;
+      }
+      case 'card':
+        this.drawCard(who, t.deck!);
+        break;
+      case 'tax':
+        if (p.rep.gov >= 2) {
+          this.log(`官府上下都认得${p.name}，课税免了。`, who);
+          break;
+        }
+        this.log(`${p.name}被官府课税 ${this.taxOf(i, who)} 两${this.isFest('qiushui') ? '（秋税翻倍）' : ''}${p.rep.gov <= -REP_TOP ? '（画影图形的要犯，加倍）' : ''}。`, who);
+        this.charge(who, this.taxOf(i, who), null);
+        break;
+      case 'pot':
+        if (!autoPot) {
+          if (!s.pot) this.log(`${p.name}在黄泥冈歇脚，这回没有生辰纲可劫。`, who);
+        } else if (s.pot) {
+          this.log(`${p.name}在黄泥冈智取生辰纲，劫得 ${s.pot} 两！`, who);
+          this.cash(who, s.pot);
+          s.pot = 0;
+        } else this.log(`${p.name}在黄泥冈歇脚，这回没有生辰纲可劫。`, who);
+        break;
+      case 'gojail':
+        this.log(`${p.name}吃了官司，发配牢城营。`, who);
+        this.sendToJail(who);
+        s.again = false;
+        break;
+      default:
+        break;
+    }
+    if (s.winner !== null) s.phase = 'over';
+  }
+
+  /** 停在无主地产上买或不买；停在自己的州县上盖或不盖 */
+  buy(yes: boolean): boolean {
+    const s = this.s, p = this.cur, i = p.pos, t = BOARD[i];
+    if (s.phase !== 'buy') return false;
+    if (s.owner[i] === s.turn) {
+      // 停一次盖一级；柴进能连盖两级（负责人 2026-12-06；12-05 曾经人人两级）
+      if (yes && this.build(i) && ++this.builtHere < (p.hero === 'chaijin' ? CHAIJIN_BUILD_PER_STOP : BUILD_PER_STOP) && this.canBuild(i)) return true;
+      this.builtHere = 0;
+      s.phase = 'done';
+      return true;
+    }
+    const price = this.priceFor(i);
+    if (yes && p.cash >= price) {
+      this.cash(s.turn, -price);
+      s.owner[i] = s.turn;
+      // 商埠：头一回在商埠置产才算入行，商帮 +1（只算一次，免得商帮涨得太容易）
+      const join = SHANG_PORTS.includes(t.name) && !SHANG_PORTS.some((n) => n !== t.name && s.owner[BOARD.findIndex((b) => b.name === n)] === s.turn);
+      this.log(`${p.name}花 ${price} 两买下${t.name}${join ? '，在商埠入了行' : ''}。`);
+      if (join) this.repFx(s.turn, 'shang', 1);
+      // 买下山寨算入伙（绿林 +1），买下酒店算入行（商帮 +1）（负责人 2026-12-05）
+      if (t.kind === 'camp') this.repFx(s.turn, 'lulin', 1);
+      if (t.kind === 'inn') this.repFx(s.turn, 'shang', 1);
+    } else this.log(`${p.name}没买${t.name}。`);
+    s.phase = 'done';
+    return true;
+  }
+
+  /** 这一步做完：对子就再掷，否则轮到下一家 */
+  next(): boolean {
+    const s = this.s;
+    if (s.phase !== 'done') return false;
+    if (s.winner !== null) {
+      s.phase = 'over';
+      return true;
+    }
+    if (s.again && !this.cur.out && !this.cur.jail) {
+      s.again = false;
+      s.phase = 'start';
+      this.log(`${this.cur.name}掷出对子，再掷一次。`);
+      return true;
+    }
+    return this.finishTurn();
+  }
+
+  finishTurn(): boolean {
+    const s = this.s;
+    s.again = false;
+    this.cur.doubles = 0;
+    // 押运误了期限
+    const c = this.cur.convoy;
+    if (c && !this.cur.out && --c.left <= 0) {
+      const m = MISSIONS[c.m];
+      this.cur.convoy = null;
+      this.event(s.turn, '误了期限', `${this.cur.name}没能按期把${m.name}送到${m.to}，罚银 ${this.inf(MISSION_FINE)} 两，官府 -1。`);
+      this.repFx(s.turn, 'gov', -1);
+      this.charge(s.turn, this.inf(MISSION_FINE), null);
+      if (s.winner !== null) {
+        s.phase = 'over';
+        return true;
+      }
+    }
+    for (let k = 0; k < s.players.length; k++) {
+      s.turn = (s.turn + 1) % s.players.length;
+      if (s.turn === 0) {
+        s.round++;
+        if (s.round > (s.rounds || JINGKANG_ROUND)) return this.endByWorth();
+        if (s.round > 1 && (s.round - 1) % PRICE_YEARS === 0) {
+          const old = this.priceK;
+          s.price = this.repriceByWorth();
+          const d = s.price > old ? '涨了' : s.price < old ? '落了' : '没变';
+          this.log(`又过了两年，按各家身家重算物价，${d}：事件、锦囊、押运、悬赏、罚银的银两现在是当初的 ${Math.round(s.price * 100)}%（${Math.round(old * 100)}% → ${Math.round(s.price * 100)}%）。`);
+        }
+        this.newMonth();
+      }
+      const p = this.cur;
+      if (p.out) continue;
+      if (p.skip) {
+        p.skip = false;
+        this.log(`${p.name}还没醒过来，歇这一回合。`);
+        continue;
+      }
+      break;
+    }
+    const p = this.cur;
+    if (p.jail && p.hero === 'linchong') {
+      p.jail = 0;
+      this.log(`${p.name}刺配惯了，管营不为难，直接出了牢城营。`);
+    } else if (p.jail && this.open('power') && this.rand() < (JAILBREAK_P[p.rep.lulin] ?? 0)) {
+      // 绿林 +3 以上：山寨兄弟劫牢，出狱照常掷骰，通缉加一星（负责人 2026-12-05）
+      p.jail = 0;
+      this.event(s.turn, '劫牢', `${p.name}的山寨兄弟夜里打进牢城营，把他劫了出来。官府又记下一桩罪。`);
+      this.repFx(s.turn, 'gov', -1);
+    }
+    s.phase = 'start';
+    s.dice = [];
+    return true;
+  }
+
+  /** 新的一个月：盐引行价涨落，报节令，年关收租 */
+  newMonth() {
+    const s = this.s;
+    const drift = Math.round((this.rand() - 0.5) * 40) + Math.round((SALT_START - s.salt) * 0.15);
+    s.salt = Math.max(SALT_MIN, Math.min(SALT_MAX, s.salt + drift));
+    // 分批开放：到了那个月弹一张「新玩法」卡
+    for (const u of UNLOCK_NOTES) if (u.round === s.round) this.event(s.turn, `${this.date} · 新玩法`, u.text);
+    const f = this.festival;
+    if (!f) return;
+    this.event(s.turn, `${this.date} · ${f.name}`, `${f.text}本月：${f.rule}。`);
+    if (f.id === 'nianguan') {
+      s.players.forEach((p, k) => {
+        const n = p.out ? 0 : this.inf(p.rep.shang >= REP_TOP ? 40 : p.rep.shang >= 2 ? 30 : 20) * s.owner.filter((o) => o === k).length;
+        if (n) {
+          this.cash(k, n);
+          this.log(`${p.name}收来年租 ${n} 两。`, k);
+        }
+      });
+    }
+    if (f.id === 'yanli') {
+      const each = Math.round(s.salt * YIN_DIVIDEND);
+      s.players.forEach((p, k) => {
+        if (p.out || !p.yin) return;
+        this.cash(k, each * p.yin);
+        this.log(`${p.name}手里 ${p.yin} 张盐引，每张分得 ${each} 两，共 ${each * p.yin} 两。`, k);
+      });
+    }
+  }
+
+  checkWinner() {
+    const alive = this.s.players.map((_, k) => k).filter((k) => !this.s.players[k].out);
+    if (alive.length === 1) {
+      this.s.winner = alive[0];
+      this.s.phase = 'over';
+      this.log(`江湖上只剩${this.s.players[alive[0]].name}一家，大获全胜！`, alive[0]);
+    }
+  }
+
+  endByWorth(): boolean {
+    const s = this.s;
+    const alive = s.players.map((_, k) => k).filter((k) => !s.players[k].out);
+    const best = alive.sort((a, b) => this.worth(b) - this.worth(a))[0];
+    s.winner = best;
+    s.phase = 'over';
+    if (s.rounds) {
+      s.round = s.rounds;
+      this.log(`${s.rounds} 轮打满，${s.players[best].name}身家 ${this.worth(best)} 两，富甲江湖！`, best);
+    } else {
+      s.round = JINGKANG_ROUND;
+      this.event(best, '靖康之变', '靖康二年，金兵攻破东京，掳走徽、钦二帝，江湖从此散了。');
+      this.log(`${s.players[best].name}身家 ${this.worth(best)} 两，富甲江湖！`, best);
+    }
+    return true;
+  }
+
+  /** 停下第 3 步：端午停在水边看龙舟 */
+  duanwuStep(who: number): StepResult {
+    const t = BOARD[this.s.players[who].pos];
+    if (this.isFest('duanwu') && WATER_TILES.has(t.name)) {
+      this.log(`端午在${t.name}看龙舟争标，押中了头标，得 ${this.inf(100)} 两。`, who);
+      this.cash(who, this.inf(100));
+    }
+    return 'go';
+  }
+}
+
+// 按玩法拆出去的方法装回 Fuweng 上
+type Mixins = typeof lawMethods & typeof convoyMethods & typeof saltMethods & typeof factionMethods & typeof fightMethods & typeof skillMethods & typeof estateMethods & typeof fxMethods & typeof aiMethods;
+export interface Fuweng extends Mixins {}
+Object.assign(Fuweng.prototype, lawMethods, convoyMethods, saltMethods, factionMethods, fightMethods, skillMethods, estateMethods, fxMethods, aiMethods);
+

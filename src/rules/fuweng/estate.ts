@@ -1,0 +1,189 @@
+// 水浒大富翁（§15.42）：地产——买地、盖楼、过路银、课税、欠债变卖。
+// 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
+import { BOARD, INN_TRICK_P, LEVEL_MULT, levelCost, levelName, maxLevelOf, type TileKind } from './board.ts';
+import { REP_TOP } from './factions.ts';
+import type { Fuweng } from './game.ts';
+import { CHAIJIN_RATE, SHIQIAN_DODGE } from './heroes.ts';
+
+export const estateMethods = {
+  /** 某组的格子 */
+  groupTiles(this: Fuweng, g: number): number[] {
+    return BOARD.flatMap((t, i) => (t.kind === 'town' && t.group === g ? [i] : []));
+  },
+
+  /** 一组州县全归一家 */
+  ownsGroup(this: Fuweng, who: number, g: number): boolean {
+    return this.groupTiles(g).every((i) => this.s.owner[i] === who);
+  },
+
+  countKind(this: Fuweng, who: number, kind: TileKind): number {
+    return BOARD.filter((t, i) => t.kind === kind && this.s.owner[i] === who).length;
+  },
+
+  /** 课税多少（秋税翻倍；官府 -4 以下画影图形，再翻倍） */
+  taxOf(this: Fuweng, i: number, who?: number): number {
+    who ??= this.s.turn;
+    return this.inf((BOARD[i].tax ?? 0) * (this.isFest('qiushui') ? 2 : 1) * (this.s.players[who].rep.gov <= -REP_TOP ? 2 : 1));
+  },
+
+  /** 这块地正被官府查封（不收过路银） */
+  isSealed(this: Fuweng, i: number): boolean {
+    return (this.s.sealed?.[i] ?? 0) >= this.s.round;
+  },
+
+  /** 停在 i 要交的过路银（inn 要骰点） */
+  rent(this: Fuweng, i: number, roll: number = 7): number {
+    const o = this.s.owner[i];
+    if (o === null || this.isSealed(i)) return 0;
+    const r = this.baseRent(i, o, roll);
+    return this.s.players[o].hero === 'linchong' ? Math.round(r * 1.25) : r;
+  },
+
+  baseRent(this: Fuweng, i: number, o: number, roll: number): number {
+    const t = BOARD[i];
+    if (t.kind === 'town') {
+      const base = Math.round(t.price! / 6);
+      const lv = this.s.level[i];
+      return base * LEVEL_MULT[lv] * (!lv && this.ownsGroup(o, t.group!) ? 2 : 1);
+    }
+    // 山寨、酒店：扩建过翻倍，跟着物价涨（负责人 2026-12-05）
+    const ex = (this.s.level[i] ? 2 : 1) * this.priceK;
+    if (t.kind === 'camp') {
+      const r = Math.round(40 * 2 ** (this.countKind(o, 'camp') - 1) * (this.isFest('chongyang') ? 2 : 1) * ex);
+      return this.s.players[o].hero === 'luzhishen' ? r * 2 : r;
+    }
+    // 商帮 -2 以下：客商绕着走，酒店过路银减半（负责人 2026-12-05）
+    if (t.kind === 'inn') return Math.round(roll * (this.countKind(o, 'inn') >= 2 ? 12 : 5) * (this.isFest('yuanxiao') ? 2 : 1) * ex * (this.s.players[o].rep.shang <= -REP_TOP ? 0 : this.s.players[o].rep.shang <= -2 ? 0.5 : 1));
+    return 0;
+  },
+
+  /** 这回停下要交多少过路银（不算时迁溜单这种碰运气的）：给查封、强买、劫寨的询问写「能免多少」用 */
+  rentDue(this: Fuweng, who: number, i: number): number {
+    const s = this.s, p = s.players[who], o = s.owner[i], t = BOARD[i];
+    if (o === null || o === who || this.isSealed(i)) return 0;
+    let n = this.rent(i, s.dice.reduce((a, b) => a + b, 0) || 7);
+    if (t.kind === 'camp' && p.rep.lulin >= 2) n = Math.ceil(n / 2);
+    if (s.players[o].jail) n = Math.ceil(n / 2);
+    return n;
+  },
+
+  payRent(this: Fuweng, who: number, i: number): void {
+    const s = this.s, p = s.players[who], o = s.owner[i]!, t = BOARD[i];
+    const owner = s.players[o];
+    if (this.isSealed(i)) {
+      this.log(`${owner.name}的${t.name}贴着官府的封条，${p.name}不用交过路银。`, who);
+      return;
+    }
+    const roll = s.dice.reduce((a, b) => a + b, 0);
+    let n = this.rent(i, roll);
+    if (t.kind === 'camp' && p.rep.lulin >= 2) {
+      n = Math.ceil(n / 2);
+      this.log(`山上认得${p.name}是绿林兄弟，过路银减半。`, who);
+    }
+    if (owner.jail) {
+      // 负责人 2026-12-05：地主坐牢，没人张罗，过路银减半
+      n = Math.ceil(n / 2);
+      this.log(`${owner.name}还在牢城营里，${t.name}没人张罗，过路银减半。`, who);
+    }
+    if (p.hero === 'shiqian' && this.rand() < SHIQIAN_DODGE) {
+      this.log(`${p.name}飞檐走壁，没交${owner.name} ${n} 两过路银就溜了。`, who);
+      return;
+    }
+    this.log(`${p.name}在${owner.name}的${t.name}交过路银 ${n} 两。`, who);
+    this.charge(who, n, o);
+    this.grudge(who, o, n, `在${t.name}收了他的过路银`);
+    if (p.out) return;
+    // 酒店各有绝活（负责人 2026-12-05）：十字坡下蒙汗药，浔阳楼酒后题诗
+    if (t.name === '十字坡酒店' && p.hero !== 'wusong' && this.rand() < INN_TRICK_P) {
+      this.log(`${owner.name}的十字坡酒店里，孙二娘在酒里下了蒙汗药，${p.name}歇一回合。`, who);
+      p.skip = true;
+    }
+    if (t.name === '浔阳楼' && this.rand() < INN_TRICK_P) {
+      this.log(`${p.name}在${owner.name}的浔阳楼上喝多了，在粉壁上题了几句歪诗，被人告到官府。`, who);
+      this.repFx(who, 'gov', -1);
+    }
+  },
+
+  /** 停在自己的州县（山寨、酒店）上能不能加盖一级（像大富翁：走到自己的地上才能盖） */
+  canBuild(this: Fuweng, i: number): boolean {
+    const s = this.s;
+    if (s.owner[i] !== s.turn || s.level[i] >= maxLevelOf(i)) return false;
+    return this.cur.cash >= this.buildCost(i);
+  },
+
+  /** 这一家在 i 加盖一级要花多少（柴进九折） */
+  buildCost(this: Fuweng, i: number, who?: number): number {
+    who ??= this.s.turn;
+    return Math.round(this.inf(levelCost(i)) * (this.s.players[who].hero === 'chaijin' ? CHAIJIN_RATE : 1) * (this.s.players[who].rep.shang >= REP_TOP ? 0.9 : 1));
+  },
+
+  /** 商帮关系折扣：+4 以上九折，+2 以上九五折，-2 以下贵一成 */
+  shangRate(this: Fuweng, who: number): number {
+    const r = this.s.players[who].rep.shang;
+    return r >= REP_TOP ? 0.9 : r >= 2 ? 0.95 : r <= -2 ? 1.1 : 1;
+  },
+
+  /** 这一家买 i 要花多少（柴进九折，清明九折，商帮 +2 九五折、-2 贵一成） */
+  priceFor(this: Fuweng, i: number, who?: number): number {
+    who ??= this.s.turn;
+    const p = (BOARD[i].price ?? 0) * (this.s.players[who].hero === 'chaijin' ? CHAIJIN_RATE : 1) * (this.isFest('qingming') ? 0.9 : 1) * this.shangRate(who);
+    return Math.round(p);
+  },
+
+  build(this: Fuweng, i: number): boolean {
+    if (!this.canBuild(i)) return false;
+    const cost = this.buildCost(i);
+    this.cash(this.s.turn, -cost);
+    this.s.level[i]++;
+    this.log(`${this.cur.name}在${BOARD[i].name}${BOARD[i].kind === 'town' ? '盖起' : '扩建'}${levelName(i, this.s.level[i])}（花 ${cost} 两）。`);
+    // 盖到酒楼、庄园，买卖做大了，商帮 +1（负责人 2026-12-05）
+    if (BOARD[i].kind === 'town' && (this.s.level[i] === 3 || this.s.level[i] === 5)) this.repFx(this.s.turn, 'shang', 1);
+    return true;
+  },
+
+  /** who 付 n 两给 to（null = 堆到黄泥冈）；不够就变卖，还不够就出局（能凑出多少给多少） */
+  charge(this: Fuweng, who: number, n: number, to: number | null): void {
+    this.cash(who, -n);
+    const got = n - this.settleDebt(who);
+    // 负责人 2026-12-05：所有银两变动都要进日志；凑不齐的写明实际给了多少
+    if (got < n) this.log(`${this.s.players[who].name}只凑出 ${got} 两${to === null ? '' : `给${this.s.players[to].name}`}。`, who);
+    if (to === null) this.s.pot += got;
+    else this.cash(to, got);
+  },
+
+  /** 现银为负：先拆建筑（退一半），再典当地产（退一半、地归公），还不够就出局；返回最后还欠多少 */
+  settleDebt(this: Fuweng, who: number): number {
+    const s = this.s, p = s.players[who];
+    if (p.cash >= 0) return 0;
+    const mine = () => BOARD.map((_, i) => i).filter((i) => s.owner[i] === who);
+    // 欠债变卖，生意人不信欠债的：商帮 -1（负责人 2026-12-05）
+    if (!p.out && mine().length) this.repFx(who, 'shang', -1);
+    // 拆建筑：从最高的楼、最贵的组开始
+    while (p.cash < 0) {
+      const b = mine().filter((i) => s.level[i] > 0).sort((a, b) => s.level[b] - s.level[a] || BOARD[b].price! - BOARD[a].price!)[0];
+      if (b === undefined) break;
+      const back = levelCost(b) / 2;
+      s.level[b]--;
+      this.cash(who, back);
+      this.log(`${p.name}缺银子，拆了${BOARD[b].name}的一级建筑，换回 ${back} 两。`, who);
+    }
+    // 典当：从便宜的开始
+    while (p.cash < 0) {
+      const m = mine().sort((a, b) => BOARD[a].price! - BOARD[b].price!)[0];
+      if (m === undefined) break;
+      const back = BOARD[m].price! / 2;
+      s.owner[m] = null;
+      this.cash(who, back);
+      this.log(`${p.name}缺银子，把${BOARD[m].name}典当了，换回 ${back} 两。`, who);
+    }
+    if (p.cash >= 0) return 0;
+    const short = -p.cash;
+    p.out = true;
+    p.cash = 0;
+    p.jail = 0;
+    this.log(`${p.name}倾家荡产，退出江湖！`, who);
+    if (who === s.turn) s.again = false;
+    this.checkWinner();
+    return short;
+  },
+};

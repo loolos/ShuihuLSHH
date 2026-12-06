@@ -1,6 +1,6 @@
 // 水浒大富翁好汉平衡：电脑四家对打（从 8 位里随机挑），打印每位好汉的胜率、平均身家、破产率
 // 用法：node --experimental-transform-types tools/sim-fuweng.ts [局数] [轮数（0 = 打到靖康之变）] [big（40 格大棋盘、八家）]
-import { Fuweng, HEROES } from '../src/rules/fuweng.ts';
+import { Fuweng, HEROES } from '../src/rules/fuweng/index.ts';
 const games = Number(process.argv[2] ?? 800), rounds = Number(process.argv[3] ?? 30);
 const board = process.argv[4] === 'big' ? 'big' : 'small', seats = board === 'big' ? 8 : 4;
 const ids = HEROES.map((h) => h.id);

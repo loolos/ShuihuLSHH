@@ -82,7 +82,7 @@ export class TownUI {
     return !this.root.hidden;
   }
 
-  /** 酒店里和好汉们玩水浒大富翁（src/game/fuweng.ts）；main.ts 设 */
+  /** 酒店里和好汉们玩水浒大富翁（src/game/fuweng/）；main.ts 设 */
   onFuweng?: () => void;
   /** 玩完大富翁回到酒店 */
   backToInn() {

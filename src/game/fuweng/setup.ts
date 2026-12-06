@@ -1,0 +1,175 @@
+// 水浒大富翁界面（§15.42）：开局页：挑好汉、对手、棋盘、轮数；开打 / 接着打。
+// 这些方法装到 FuwengUI.prototype 上（ui.ts 末尾），this 就是界面；拆文件只是为了好找。
+import { dateOf, FESTIVALS, Fuweng, type GameState, HEROES, type HeroId, MAX_SEATS, MISSIONS } from '../../rules/fuweng/index.ts';
+import { el, loadJson, type Prefs, PREFS_KEY, SAVE_KEY, saveJson } from './common.ts';
+import type { FuwengUI } from './ui.ts';
+
+export const setupMethods = {
+  setup(this: FuwengUI) {
+    cancelAnimationFrame(this.raf);
+    this.side = this.boardBox = null;
+    this.g = null;
+    const prefs: Prefs = { hero: 'songjiang', rivals: 3, rounds: 30, ...loadJson<Prefs>(PREFS_KEY) };
+    const saved = loadJson<GameState>(SAVE_KEY);
+    const page = el('div', 'fw-setup');
+    const head = el('div', 'fw-setup-head');
+    const back = el('button', undefined, `‹ ${this.o.from}`);
+    back.type = 'button';
+    back.onclick = () => this.close();
+    head.append(back, el('h2', undefined, '水浒大富翁'));
+    page.append(head, el('p', 'fw-hint', '掷骰子绕着江湖走一圈：买下州县、山寨、酒店收过路银，走到自己的州县上加盖茶坊、酒楼、庄园。别人倾家荡产就出局；打满轮数时身家（现银 + 地产 + 建筑）最多的赢。路上会碰到原著里的事，有的要你选择：劫不劫生辰纲、入不入伙……和官府、绿林、商帮的关系会变，得罪官府就被通缉，被官差撞见要下狱。'),
+      el('p', 'fw-hint', `从宣和元年正月起，一轮一个月，逢${FESTIVALS.map((f) => f.name).join('、')}各有讲究。在${MISSIONS.map((m) => m.from).join('、')}能接押运（${MISSIONS.map((m) => m.name).join('、')}），路上别家可以劫纲，其他人选边帮劫或帮护送；碰上被通缉的人可以拿人领赏；京城买盐引，到盐场兑出赚差价。`));
+
+    if (saved && saved.phase !== 'over') {
+      const cont = el('button', 'primary fw-continue');
+      cont.type = 'button';
+      const me = saved.players.find((p) => p.human);
+      cont.append(el('span', undefined, '继续上一局'), el('small', undefined, `${me?.name ?? ''} · 第 ${saved.round} 轮${saved.rounds ? ` / ${saved.rounds}` : ''} · ${dateOf(saved.round)}`));
+      cont.onclick = () => this.start(Fuweng.load(saved));
+      page.append(cont);
+    }
+
+    page.append(el('h3', undefined, '选一位好汉'));
+    const grid = el('div', 'fw-heroes');
+    const pick = (id: HeroId) => {
+      prefs.hero = id;
+      for (const b of grid.querySelectorAll<HTMLElement>('button')) b.classList.toggle('on', b.dataset.hero === id);
+    };
+    for (const h of HEROES) {
+      const b = el('button', 'fw-hero');
+      b.type = 'button';
+      b.dataset.hero = h.id;
+      const txt = el('div');
+      txt.append(el('b', undefined, h.name), el('span', 'fw-nick', h.nick), el('div', 'fw-skill', `【${h.skill}】${h.text}`));
+      b.append(this.faceImg(h), txt);
+      b.onclick = () => pick(h.id);
+      grid.append(b);
+    }
+    page.append(grid);
+
+    const row = (label: string, opts: [string, number][], get: () => number, set: (v: number) => void) => {
+      const r = el('div', 'fw-opt');
+      r.append(el('span', undefined, label));
+      for (const [t, v] of opts) {
+        const b = el('button', get() === v ? 'on' : undefined, t);
+        b.type = 'button';
+        b.onclick = () => {
+          set(v);
+          for (const x of r.querySelectorAll('button')) x.classList.toggle('on', x === b);
+        };
+        r.append(b);
+      }
+      return r;
+    };
+    // 大棋盘 40 格，最多八家（负责人 2026-12-06）；对手超过三家就得用大棋盘
+    const boardRow = row('棋盘', [['小（28 格，最多 4 家）', 0], ['大（40 格，最多 8 家）', 1]], () => (prefs.board === 'big' ? 1 : 0), (v) => {
+      prefs.board = v ? 'big' : 'small';
+      if (!v && prefs.rivals > MAX_SEATS.small - 1) prefs.rivals = MAX_SEATS.small - 1;
+      sync();
+    });
+    const rivalRow = row('对手', [1, 2, 3, 4, 5, 6, 7].map((n) => [`${n} 家`, n] as [string, number]), () => prefs.rivals, (v) => {
+      prefs.rivals = v;
+      if (v > MAX_SEATS.small - 1) prefs.board = 'big';
+      sync();
+    });
+    const sync = () => {
+      const on = (r: HTMLElement, v: number) => r.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === v));
+      on(boardRow, prefs.board === 'big' ? 1 : 0);
+      on(rivalRow, prefs.rivals - 1);
+    };
+    page.append(
+      boardRow,
+      rivalRow,
+      row('轮数', [['20 轮', 20], ['30 轮', 30], ['打到靖康之变（96 轮）', 0]], () => prefs.rounds, (v) => (prefs.rounds = v)),
+    );
+    const go = el('button', 'primary fw-go', saved && saved.phase !== 'over' ? '开新局（覆盖上一局）' : '开局');
+    go.type = 'button';
+    go.onclick = () => {
+      saveJson(PREFS_KEY, prefs);
+      const others = HEROES.filter((h) => h.id !== prefs.hero).sort(() => Math.random() - 0.5).slice(0, prefs.rivals);
+      const seats = [{ hero: prefs.hero, human: true }, ...others.map((h) => ({ hero: h.id, human: false }))];
+      this.start(new Fuweng({ seats, rounds: prefs.rounds, board: prefs.board ?? 'small' }));
+    };
+    page.append(go);
+    this.root.replaceChildren(page);
+    pick(prefs.hero);
+    go.focus({ preventScroll: true });
+  },
+
+  async start(this: FuwengUI, g: Fuweng) {
+    const epoch = ++this.epoch;
+    const msg = el('p', 'fw-loading', '正在准备棋盘…');
+    this.root.replaceChildren(msg);
+    try {
+      await this.board.load((m) => (msg.textContent = m));
+    } catch (e) {
+      msg.textContent = `棋盘素材下载失败：${(e as Error).message}。请检查网络后重试。`;
+      return;
+    }
+    if (epoch !== this.epoch) return;
+    this.g = g;
+    this.skipAi = !!loadJson<Prefs>(PREFS_KEY)?.skipAi;
+    this.view = loadJson<Prefs>(PREFS_KEY)?.view === 'grid' ? 'grid' : 'map';
+    this.tipsSeen = new Set();
+    this.tipsDue = new Set();
+    this.repShown = null;
+    this.news = g.s.players.map(() => '');
+    this.newsOwner = -1;
+    this.newsBig = new Set();
+    this.expanded = new Set();
+    this.shownPos = g.s.players.map((p) => p.pos);
+    this.shownCash = g.s.players.map((p) => p.cash);
+    this.facing = g.s.players.map(() => 1);
+    this.walk = null;
+    this.info = null;
+    this.board.selected = null;
+    this.lastCard = null;
+    this.logLines = [{ text: g.s.round === 1 && g.s.turn === 0 && g.s.phase === 'start' ? '各路好汉齐聚梁山泊，开局！' : '接着上一局。' }];
+    this.quitArmed = false;
+    // 左边（手机上面）棋盘画布，右边（手机下面）操作、各家、记录
+    const wrap = el('div', 'fw-game');
+    const boardWrap = el('div', 'fw-boardwrap');
+    this.boardBox = el('div', 'fw-boardbox');
+    this.boardBox.append(this.board.canvas);
+    this.board.canvas.onclick = (e) => {
+      if (this.dragged) {
+        this.dragged = false;
+        return;
+      }
+      const r = this.board.canvas.getBoundingClientRect();
+      const i = this.board.tileAt(e.clientX - r.left, e.clientY - r.top, r.width);
+      this.select(i === this.info ? null : i);
+    };
+    this.bindCamera();
+    const cam = el('div', 'fw-cam');
+    const camBtn = (label: string, title: string, fn: () => void) => {
+      const b = el('button', undefined, label);
+      b.type = 'button';
+      b.title = title;
+      b.onclick = fn;
+      cam.append(b);
+    };
+    camBtn('＋', '放大', () => this.setZoom(this.zoom * 1.25));
+    camBtn('－', '缩小', () => this.setZoom(this.zoom / 1.25));
+    camBtn('◎', '回到自己身上', () => {
+      this.camLock = false;
+      this.focusSelf(true);
+    });
+    boardWrap.append(this.boardBox, cam);
+    this.side = el('div', 'fw-side');
+    wrap.append(boardWrap, this.side);
+    this.root.replaceChildren(wrap);
+    this.zoom = 1;
+    this.camLock = false;
+    this.render();
+    // 开局先把视角对准自己
+    requestAnimationFrame(() => requestAnimationFrame(() => this.focusSelf(false)));
+    const frame = (now: number) => {
+      if (!this.g || !this.boardBox) return;
+      if (this.view === 'map') this.drawBoard(now);
+      this.raf = requestAnimationFrame(frame);
+    };
+    this.raf = requestAnimationFrame(frame);
+    void this.loop();
+  },
+};

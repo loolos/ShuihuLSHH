@@ -1,0 +1,237 @@
+// 水浒大富翁（§15.42）：押运纲运——接镖、限期、七星劫生辰纲、劫纲和帮哪一边。
+// 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
+import { BOARD } from './board.ts';
+import { REP_TOP, TROOP_COST } from './factions.ts';
+import type { Fuweng } from './game.ts';
+import { HERO_POWER } from './heroes.ts';
+import { YIN_MAX } from './salt.ts';
+import type { Player, Prompt, PromptRules } from './types.ts';
+
+export interface Mission {
+  name: string;
+  /** 接镖的地方、送到的地方（地名） */
+  from: string;
+  to: string;
+  /** 要先经过这里才算送到（生辰纲取道黄泥冈） */
+  via?: string;
+  /** 赏银；军饷另给盐引 */
+  reward: number;
+  yin?: number;
+  /** 接下以后还能走几回合 */
+  turns: number;
+  /** 第几轮起才有人托（负责人 2026-12-06：超大纲花石纲第四年起才出） */
+  fromRound?: number;
+  text: string;
+}
+
+/** 超大纲花石纲第几轮起有（第四年正月） */
+export const HUASHI_ROUND = 37;
+
+export const MISSIONS: Mission[] = [
+  {
+    name: '花石纲', from: '无为军', to: '东京', reward: 800, turns: 2, fromRound: HUASHI_ROUND,
+    text: '朱勔在苏杭设应奉局，搜罗太湖石、奇花异木，用纲船运往东京给官家修艮岳；这几年越运越多，是天下第一等的大纲。',
+  },
+  {
+    name: '茶纲', from: '江州', to: '大名府', reward: 250, turns: 2,
+    text: '江南的茶凭茶引运往河北，宋朝拿茶和边地换战马（茶马互市）。',
+  },
+  {
+    name: '生辰纲', from: '大名府', to: '东京', via: '黄泥冈', reward: 500, turns: 5,
+    text: '梁中书给岳父蔡太师贺寿的十万贯金珠宝贝，要取道黄泥冈送到东京。',
+  },
+  {
+    name: '军饷', from: '东京', to: '沧州', reward: 200, yin: 2, turns: 4,
+    text: '「入中」：替朝廷把粮草运到边地，除了脚钱，还拿盐引抵价。',
+  },
+];
+
+/** 雇镖师的银子和加的力气 */
+export const GUARD_COST = 100;
+export const GUARD_POWER = 2;
+/** 押运限期过了：罚银、官府 -1 */
+export const MISSION_FINE = 150;
+/** 劫纲得手分走赏银的几成 */
+export const LOOT_SHARE = 0.6;
+/** 劫纲得手，主犯在平分之外另拿赏银的几成（负责人 2026-12-06） */
+export const LEADER_SHARE = 0.2;
+/** 劫纲得手主犯加的绿林：超大纲（花石纲，赏银 ≥ HUGE_CONVOY）+4，大纲（生辰纲，≥ BIG_CONVOY）+3，别的 +2（负责人 2026-12-06：大纲主犯声望加成更多） */
+export const BIG_CONVOY = 400, HUGE_CONVOY = 700;
+export const leaderLulin = (reward: number) => (reward >= HUGE_CONVOY ? 4 : reward >= BIG_CONVOY ? 3 : 2);
+/** 劫纲输了这么多点以上，主犯当场被拿住送牢城营（负责人 2026-12-06） */
+export const ROB_JAIL_DIFF = 3;
+/** 劫纲失手，每个劫匪赔给押运的 */
+export const ROB_FINE = 80;
+/** 帮着护送赢了，押运的谢每位帮手 */
+export const HELP_FEE = 50;
+/** 黄泥冈上七星聚义劫生辰纲的机会和力气 */
+export const NPC_ROB_P = 0.5;
+export const NPC_ROB_POWER = 3;
+
+export const convoyMethods = {
+  /** 在接镖的地方：没押着纲、没被通缉，七成机会有人托你押运 */
+  offerMission(this: Fuweng, who: number): 'go' | 'ask' {
+    const p = this.s.players[who], name = BOARD[p.pos].name;
+    const ref = MISSIONS.findIndex((m) => m.from === name);
+    // 负责人 2026-12-06：李逵不押运，只劫纲
+    if (!this.open('convoy') || ref < 0 || p.convoy || p.hero === 'likui' || this.wanted(who) || this.rand() >= 0.5) return 'go';
+    const m = MISSIONS[ref];
+    if (m.fromRound && this.s.round < m.fromRound) return 'go';
+    const options = [{ key: 'self', label: '自己押运' }, { key: 'no', label: '不接' }];
+    if (p.cash >= this.inf(GUARD_COST)) options.unshift({ key: 'guard', label: `雇镖师押运（${this.inf(GUARD_COST)} 两，比武 +${GUARD_POWER}）` });
+    return this.ask({
+      kind: 'mission', who, ref, title: `押运${m.name}`,
+      text: `${m.text}从${m.from}送到${m.to}${m.via ? `（要先取道${m.via}）` : ''}，限 ${m.turns} 回合，赏银 ${this.inf(m.reward)} 两${m.yin ? `、盐引 ${m.yin} 张` : ''}，官府 +1、商帮 +1。路上别家可能劫纲；纲被劫走或误了期限，都罚 ${this.inf(MISSION_FINE)} 两、官府 -1。`,
+      options,
+    });
+  },
+
+  takeMission(this: Fuweng, who: number, ref: number, guard: boolean): void {
+    const p = this.s.players[who], m = MISSIONS[ref];
+    if (guard && p.cash >= this.inf(GUARD_COST)) this.cash(who, -this.inf(GUARD_COST));
+    else guard = false;
+    p.convoy = { m: ref, left: m.turns + 1, via: false, guard };
+    this.log(`${p.name}接下${m.name}${guard ? `，花 ${this.inf(GUARD_COST)} 两雇了镖师` : ''}，限 ${m.turns} 回合送到${m.to}。`, who);
+  },
+
+  /** 押运还剩几回合（显示用） */
+  convoyLeft(this: Fuweng, who: number): number {
+    const c = this.s.players[who].convoy;
+    return c ? Math.min(c.left, MISSIONS[c.m].turns) : 0;
+  },
+
+  /** 押运的走到一格：过了生辰纲的黄泥冈（七星聚义可能来劫）、到了地方就交差 */
+  convoyStep(this: Fuweng, who: number, flush: () => void): void {
+    const p = this.s.players[who], c = p.convoy!, m = MISSIONS[c.m], name = BOARD[p.pos].name;
+    if (m.via && !c.via && name === m.via) {
+      c.via = true;
+      if (this.rand() < NPC_ROB_P) {
+        flush();
+        this.npcRob(who);
+        return;
+      }
+    }
+    if (name === m.to && (!m.via || c.via)) {
+      flush();
+      this.deliver(who);
+    }
+  },
+
+  npcRob(this: Fuweng, who: number): void {
+    const p = this.s.players[who], c = p.convoy!, m = MISSIONS[c.m];
+    const parts: string[] = [];
+    if (HERO_POWER[p.hero]) parts.push(`本事 +${HERO_POWER[p.hero]}`);
+    if (c.guard) parts.push(`镖师 +${GUARD_POWER}`);
+    if (p.rep.gov >= 2) parts.push('官府派兵接应 +1');
+    if (p.drunk) {
+      parts.push(`醉意 +${p.drunk.n}`);
+      p.drunk = undefined;
+    }
+    if (p.fury) {
+      parts.push('斧劲 +1');
+      p.fury = undefined;
+    }
+    const d = parts.reduce((t, x) => t + Number(x.split('+').pop()), 0);
+    const x = this.die(), y = this.sureShot(who, this.die());
+    this.beats.push({
+      t: 'fight', who, title: `七星聚义 · 劫${m.name}`, atkWin: x + NPC_ROB_POWER > y + d,
+      atk: { ids: [], npc: '晁盖等七星', label: '劫纲', roll: x, power: NPC_ROB_POWER, parts: [`七条好汉 +${NPC_ROB_POWER}`] },
+      def: { ids: [who], label: '押运', roll: y, power: d, parts },
+    });
+    this.event(who, '七星聚义', `晁盖、吴用七条好汉扮作贩枣客人，在${m.via}上拿蒙汗药酒等着${p.name}的${m.name}。比武：好汉们掷 ${x}，七条好汉 +${NPC_ROB_POWER}，共 ${x + NPC_ROB_POWER}；${p.name}掷 ${y}${parts.map((t) => `，${t}`).join('')}，共 ${y + d}。`);
+    if (x + NPC_ROB_POWER > y + d) {
+      p.convoy = null;
+      this.log(`${m.name}被劫走了！${p.name}失陷官物，和误期一样罚银 ${this.inf(MISSION_FINE)} 两。`, who);
+      this.charge(who, this.inf(MISSION_FINE), null);
+      this.repFx(who, 'gov', -1);
+    } else this.log(`${p.name}识破了蒙汗药，${m.name}保住了。`, who);
+  },
+
+  deliver(this: Fuweng, who: number): void {
+    const p = this.s.players[who], m = MISSIONS[p.convoy!.m];
+    p.convoy = null;
+    const reward = Math.round(this.inf(m.reward) * (p.rep.gov >= REP_TOP ? 1.5 : 1));
+    this.event(who, `${m.name}送到`, `${p.name}把${m.name}平安送到${m.to}，领赏银 ${reward} 两${reward > this.inf(m.reward) ? '（朝中有人，多给五成）' : ''}${m.yin ? `，另给盐引 ${m.yin} 张` : ''}。`);
+    this.cash(who, reward);
+    if (m.yin && this.open('salt')) p.yin = Math.min(YIN_MAX, p.yin + m.yin);
+    this.repFx(who, 'gov', 1);
+    this.repFx(who, 'shang', 1); // 纲里也有商货，送到了商帮也认
+  },
+};
+
+/** 接镖、劫纲、帮哪边、调兵护纲 */
+export const convoyPrompts: PromptRules = {
+  mission: {
+    choose(this: Fuweng, key: string, pr: Prompt, who: number, mover: number) {
+      if (key !== 'no') this.takeMission(mover, pr.ref!, key === 'guard');
+    },
+    ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
+      const s = this.s;
+      if (key === 'no') return 0;
+      const m = MISSIONS[pr.ref!];
+      const odds = 1 - (m.via ? 0.25 : 0.1);
+      const v = odds * (this.inf(m.reward) + (m.yin ?? 0) * s.salt + 35) - (1 - odds) * (this.inf(MISSION_FINE) + 60) - 80;
+      return key === 'guard' ? v + 60 - this.inf(GUARD_COST) * (p.cash < 400 ? 2 : 1) : v;
+    },
+  },
+  convoy: {
+    choose(this: Fuweng, key: string, pr: Prompt, who: number, mover: number) {
+      const s = this.s;
+      if (key === 'rob') {
+        s.fight = { kind: 'convoy', def: pr.other!, atk: who, defs: [], atks: [], resume: pr.resume, at: pr.at, ranged: pr.ranged };
+        this.queueJoin();
+      }
+    },
+    ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
+      const P = this.s.players;
+      if (key === 'no') return 0;
+      const m = MISSIONS[P[pr.other!].convoy!.m];
+      const w = this.fightOdds({ kind: 'convoy', def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0, ranged: pr.ranged });
+      return w * this.inf(m.reward) * (LOOT_SHARE + LEADER_SHARE) - (1 - w) * this.inf(ROB_FINE) + this.repValue(who, 'gov', -1) + (w > 0.4 ? this.repValue(who, 'lulin', leaderLulin(m.reward)) : 0) - (1 - w) * 0.3 * 120;
+    },
+    target(this: Fuweng, pr: Prompt, key: string) {
+      if (key !== 'no') return { who: pr.other! };
+      return null;
+    },
+  },
+  join: {
+    choose(this: Fuweng, key: string, pr: Prompt, who: number, mover: number) {
+      const s = this.s;
+      if (key === 'atk') s.fight?.atks.push(who);
+      else if (key === 'def') s.fight?.defs.push(who);
+    },
+    ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
+      const s = this.s, P = s.players;
+      if (key === 'no') return 0;
+      const f = s.fight!, m = MISSIONS[P[f.def].convoy!.m];
+      if (key === 'atk') {
+        const w = this.fightOdds({ ...f, atks: [...f.atks, who] });
+        return (w * this.inf(m.reward) * LOOT_SHARE) / (f.atks.length + 2) - (1 - w) * (this.inf(ROB_FINE) - this.repValue(who, 'gov', -1)) + w * this.repValue(who, 'lulin', 1);
+      }
+      const w = 1 - this.fightOdds({ ...f, defs: [...f.defs, who] });
+      return w * this.inf(HELP_FEE);
+    },
+    target(this: Fuweng, pr: Prompt, key: string) {
+      if (key === 'atk') return { who: this.s.fight!.def };
+      if (key !== 'no') return { who: this.s.fight!.def, help: true };
+      return null;
+    },
+  },
+  troops: {
+    choose(this: Fuweng, key: string, pr: Prompt, who: number, mover: number) {
+      const s = this.s, P = s.players;
+      if (key === 'troops' && s.fight) {
+        s.fight.troops = true;
+        this.log(`${P[who].name}托官府调兵接应押运。`, who);
+        this.repFx(who, 'gov', -TROOP_COST);
+      }
+    },
+    ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
+      const s = this.s;
+      if (key !== 'troops') return 0;
+      const f = s.fight!, m = MISSIONS[p.convoy!.m];
+      const dw = this.fightOdds(f) - this.fightOdds({ ...f, troops: true });
+      return dw * (this.inf(m.reward) + this.inf(MISSION_FINE) + 70) + this.repValue(who, 'gov', -TROOP_COST);
+    },
+  },
+};

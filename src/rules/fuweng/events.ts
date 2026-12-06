@@ -1,13 +1,8 @@
 // 水浒大富翁的地点事件【新：负责人 2026-12-03】：停在某个地方时有机会碰上原著里的事。
 // 三种：好汉专属的奇遇（只有选了那位好汉才会碰上）、要你做选择的事（影响和官府、绿林、商帮的关系）、谁都可能碰上的随机事。
-// 规则在 src/rules/fuweng.ts 的 arrive()，设计见 docs/design/15.42.md。
-import type { HeroId } from './fuweng.ts';
-
-/** 三方势力：官府（负数 = 通缉星级）、绿林（各山头）、商帮（负责人 2026-12-05 换掉了柴家庄：买地、盐引、年租） */
-export type Faction = 'gov' | 'lulin' | 'shang';
-export const FACTION_NAMES: Record<Faction, string> = { gov: '官府', lulin: '绿林', shang: '商帮' };
-/** 关系上下限（负责人 2026-12-05：±3 改成 ±5）；到 ±REP_TOP 有额外效果 */
-export const REP_MIN = -5, REP_MAX = 5, REP_TOP = 4;
+// 规则在 fx.ts 的 placeEvent（停下第 6 步），设计见 docs/design/15.42.md。
+import type { Faction } from './factions.ts';
+import type { HeroId } from './heroes.ts';
 
 export type Fx =
   | { t: 'gain'; n: number }
@@ -255,3 +250,4 @@ export const EVENTS: PlaceEvent[] = [
   { at: ['梁山泊'], p: 0.3, title: '聚义分金', text: '梁山泊大秤分金，众头领也分你一份。得 50 两，绿林 +1。', fx: [{ t: 'gain', n: 50 }, rep('lulin', 1)] },
   { at: ['孟州'], notHero: 'wusong', p: 0.2, title: '张都监设宴', text: '张都监请你吃酒，半夜却诬你做贼，追赃 100 两。', fx: [{ t: 'pay', n: 100 }] },
 ];
+
