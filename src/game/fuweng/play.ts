@@ -83,6 +83,7 @@ export const playMethods = {
       switch (b.t) {
         case 'dice':
           if (g.s.players[b.who].human) this.lastCard = null; // 自己新掷一次，上一张结果收起
+          this.focusTurn(b.who);
           if (pace.dice) sound.play('click');
           this.render(b.dice);
           await sleep(pace.dice);
@@ -170,6 +171,8 @@ export const playMethods = {
     this.walk = null;
     this.shownPos = g.s.players.map((p) => p.pos);
     this.shownCash = g.s.players.map((p) => p.cash);
+    // 电脑走完轮到自己：镜头回到自己身上
+    if (g.s.phase !== 'over' && g.s.players[g.s.turn].human) this.focusTurn(g.s.turn);
     if (this.logLines.length > 80) this.logLines.splice(0, this.logLines.length - 80);
   },
 

@@ -51,6 +51,8 @@ export class FuwengUI {
 
   /** 玩家自己拖过视角：自己走动时不再自动跟着，等下回合掷骰或按「◎」 */
   camLock = false;
+  /** 镜头现在对着谁（轮到别人时转过去） */
+  camOn = -1;
 
   /** 棋子的朝向、正在走的那一步 */
   facing: number[] = [];

@@ -397,6 +397,9 @@ export const panelMethods = {
   playersPanel(this: FuwengUI) {
     const g = this.g!, s = g.s;
     const box = el('div', `fw-players${s.players.length > 4 ? ' many' : ''}`);
+    // 身家排名（负责人 2026-12-06：名字右边显示总资产第几；一样多的并列，出局的不排）
+    const worth = s.players.map((p, k) => (p.out ? -1 : g.worth(k)));
+    const rank = (k: number) => 1 + worth.filter((w) => w > worth[k]).length;
     s.players.forEach((p, k) => {
       const h = heroOf(p.hero);
       const open = this.expanded.has(k);
@@ -432,6 +435,11 @@ export const panelMethods = {
           this.repLine(p.rep, g.wanted(k)),
           el('div', 'fw-skill', `【${h.skill}】${h.text}`),
         );
+      }
+      if (!p.out) {
+        const r = el('span', `fw-rank${rank(k) === 1 ? ' top' : ''}`, `第${rank(k)}`);
+        r.title = `身家 ${worth[k]} 两，排第 ${rank(k)}`;
+        txt.firstChild!.appendChild(r);
       }
       txt.firstChild!.appendChild(el('span', 'fw-nick', `${h.nick}${p.human ? ' · 你' : ''}`));
       txt.firstChild!.appendChild(el('span', 'fw-more', open ? '▴' : '▾'));
