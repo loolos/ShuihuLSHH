@@ -50,6 +50,8 @@ describe('水浒大富翁 · 分批开放（负责人 2026-12-06）', () => {
       expect(g.canFixRoll()).toBe(true);
       g.s.round = 13;
       expect(g.open('smuggle')).toBe(true);
+      // 悬赏、举报赏随星数非线性涨（负责人 2026-12-06）
+      expect([1, 2, 3, 4, 5].map((n) => g.starPay(80, n))).toEqual([80, 200, 360, 560, 800]);
       // 盐引没开放时：东京不问买盐引
       g.s.round = 1;
       me.rep.gov = 0; me.rep.lulin = 0;
@@ -700,7 +702,7 @@ describe('水浒大富翁 · 宋代玩法', () => {
       declineAll(g);
       if (owned) {
         expect(me.jail).toBeGreaterThan(0);
-        expect(owner.cash).toBe(cash + 100 + g.rent(at)); // 两颗星的举报赏 + 过路银
+        expect(owner.cash).toBe(cash + 125 + g.rent(at)); // 两颗星的举报赏（50 × 2.5）+ 过路银
       } else expect(me.jail).toBe(0);
     }
   });

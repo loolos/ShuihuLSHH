@@ -2,7 +2,7 @@
 // 纯规则，不依赖界面；界面在 src/game/fuweng.ts。设计见 docs/design/15.42.md。
 import { EVENTS, FACTION_NAMES, REP_MAX, REP_MIN, REP_TOP, type Faction, type Fx, type PlaceEvent } from './fuweng-events.ts';
 import {
-  BOUNTY_FAIL, BOUNTY_PER_STAR, SMUGGLE_SALT_DROP, ARREST_P, REPORT_REWARD, GUARD_COST, GUARD_POWER, HELP_FEE, HERO_POWER, LEADER_SHARE, LOOT_SHARE, MISSION_FINE, MISSIONS, NPC_ROB_P, NPC_ROB_POWER,
+  BOUNTY_FAIL, BOUNTY_PER_STAR, BOUNTY_STAR_K, SMUGGLE_SALT_DROP, ARREST_P, REPORT_REWARD, GUARD_COST, GUARD_POWER, HELP_FEE, HERO_POWER, LEADER_SHARE, LOOT_SHARE, MISSION_FINE, MISSIONS, NPC_ROB_P, NPC_ROB_POWER,
   ROB_FINE, SALT_BUY_AT, SALT_BUY_NOTE, SALT_MAX, SALT_MIN, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE, SALT_START, SHANG_SALT_BONUS, SHANG_INN_BONUS, SHANG_PORTS, TAKEOVER_RATE, TAKEOVER_REP, WATER_TILES, YIN_MAX,
   JINGKANG_ROUND, dateOf, festivalOf, winChance,
 } from './fuweng-song.ts';
@@ -570,6 +570,10 @@ export class Fuweng {
     n *= 1 + 0.1 * Math.max(0, -r.lulin);
     return Math.max(20, Math.round(n / 5) * 5);
   }
+  /** 悬赏、举报赏：每星底价 × 星数倍数（BOUNTY_STAR_K，非线性）× 物价，凑到 5 的倍数 */
+  starPay(base: number, stars: number): number {
+    return Math.round((this.inf(base) * BOUNTY_STAR_K[Math.min(5, stars)]) / 5) * 5;
+  }
   /** 这块地正被官府查封（不收过路银） */
   isSealed(i: number): boolean {
     return (this.s.sealed?.[i] ?? 0) >= this.s.round;
@@ -1002,8 +1006,9 @@ export class Fuweng {
           return 'go';
         }
         // 地主领举报赏（官府出钱）
-        this.log(`${s.players[owner].name}举报有功，官府赏 ${this.inf(REPORT_REWARD) * stars} 两。`, owner);
-        this.cash(owner, this.inf(REPORT_REWARD) * stars);
+        const reward = this.starPay(REPORT_REWARD, stars);
+        this.log(`${s.players[owner].name}举报有功，官府赏 ${reward} 两。`, owner);
+        this.cash(owner, reward);
         // 负责人 2026-12-06：被拿也得先交过路银（原先这回不交）
         this.payRent(who, p.pos);
         if (p.out) return 'stop';
@@ -1077,8 +1082,8 @@ export class Fuweng {
         return this.ask({
           kind: 'bounty', who: hunter, other: target,
           title: '悬赏拿人',
-          text: `${s.players[target].name}是通缉${'★'.repeat(stars)}的要犯，官府悬赏 ${this.inf(BOUNTY_PER_STAR) * stars} 两。拿住送官：官府 +1、绿林 -1；拿不住要赔 ${this.inf(BOUNTY_FAIL)} 两汤药钱。比武各掷一颗骰子再加：${this.powerText(fb)}。胜算约 ${pc}%。`,
-          options: [{ key: 'hunt', label: `拿人领赏（${this.inf(BOUNTY_PER_STAR) * stars} 两）` }, { key: 'no', label: '放他一马' }],
+          text: `${s.players[target].name}是通缉${'★'.repeat(stars)}的要犯，官府悬赏 ${this.starPay(BOUNTY_PER_STAR, stars)} 两。拿住送官：官府 +1、绿林 -1；拿不住要赔 ${this.inf(BOUNTY_FAIL)} 两汤药钱。比武各掷一颗骰子再加：${this.powerText(fb)}。胜算约 ${pc}%。`,
+          options: [{ key: 'hunt', label: `拿人领赏（${this.starPay(BOUNTY_PER_STAR, stars)} 两）` }, { key: 'no', label: '放他一马' }],
         });
       }
     }
@@ -1339,7 +1344,7 @@ export class Fuweng {
     } else {
       const stars = this.wanted(f.def);
       if (atkWin) {
-        const n = this.inf(BOUNTY_PER_STAR) * stars;
+        const n = this.starPay(BOUNTY_PER_STAR, stars);
         this.event(f.atk, '拿人领赏', `${score}。${P[f.atk].name}拿住了${P[f.def].name}，押送官府，领赏 ${n} 两。`);
         this.cash(f.atk, n);
         this.repFx(f.atk, 'gov', 1);
@@ -2123,7 +2128,7 @@ export class Fuweng {
       case 'bounty': {
         if (key === 'no') return 0;
         const w = this.fightOdds({ kind: 'bounty', def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0 });
-        return w * (this.inf(BOUNTY_PER_STAR) * this.wanted(pr.other!) + this.repValue(who, 'gov', 1) + this.repValue(who, 'lulin', -1)) - (1 - w) * this.inf(BOUNTY_FAIL);
+        return w * (this.starPay(BOUNTY_PER_STAR, this.wanted(pr.other!)) + this.repValue(who, 'gov', 1) + this.repValue(who, 'lulin', -1)) - (1 - w) * this.inf(BOUNTY_FAIL);
       }
       case 'buySalt': {
         // 便宜就多买；留够银子
