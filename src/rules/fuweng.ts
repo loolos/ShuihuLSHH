@@ -431,6 +431,13 @@ export class Fuweng {
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   }
+  /** 押往牢城营路上，绿林兄弟劫不劫囚车：掷一颗骰子，点数不大于绿林关系才劫成（负责人 2026-12-06：跟声望走，不是总一半）；通缉星数不变 */
+  private rescued(who: number) {
+    const lulin = this.s.players[who].rep.lulin;
+    if (lulin <= 0 || this.die() > lulin) return false;
+    this.repFx(who, 'lulin', -1); // 劫一次囚车欠兄弟一份人情，用掉 1 点绿林（负责人 2026-12-06）
+    return true;
+  }
   private die = () => 1 + Math.floor(this.rand() * 6);
   private shuffle(n: number): number[] {
     const a = Array.from({ length: n }, (_, i) => i);
@@ -906,8 +913,8 @@ export class Fuweng {
         const stars = this.wanted(who), owner = s.owner[p.pos];
         if (!stars || this.isFest('yuanxiao') || t.kind !== 'town' || owner === null || owner === who || this.rand() >= ARREST_P * Math.min(3, stars)) return 'go';
         this.event(who, '官差拿人', `${s.players[owner].name}在${t.name}认出了${p.name}的海捕文书（通缉${'★'.repeat(stars)}），报了官。`);
-        if (p.rep.lulin >= REP_TOP || (p.rep.lulin >= 2 && this.rand() < 0.5)) {
-          this.log(`绿林兄弟半路劫了囚车，把${p.name}救走了！`, who);
+        if (this.rescued(who)) {
+          this.log(`绿林兄弟半路劫了囚车，把${p.name}救走了！（绿林 -1）`, who);
           return 'go';
         }
         // 地主领举报赏（官府出钱）
@@ -1210,9 +1217,9 @@ export class Fuweng {
         this.cash(f.atk, n);
         this.repFx(f.atk, 'gov', 1);
         this.repFx(f.atk, 'lulin', -1);
-        // 负责人 2026-12-05：路上被拿住照样坐牢；和官差拿人一样，绿林 +2 以上一半机会被兄弟劫了囚车
-        if (P[f.def].rep.lulin >= REP_TOP || (P[f.def].rep.lulin >= 2 && this.rand() < 0.5)) {
-          this.log(`绿林兄弟半路劫了囚车，把${P[f.def].name}救走了！`, f.def);
+        // 负责人 2026-12-05：路上被拿住照样坐牢；和官差拿人一样，可能被绿林兄弟劫了囚车（rescued）
+        if (this.rescued(f.def)) {
+          this.log(`绿林兄弟半路劫了囚车，把${P[f.def].name}救走了！（绿林 -1）`, f.def);
         } else {
           this.sendToJail(f.def);
           if (f.def === s.turn) s.again = false;
