@@ -10,6 +10,7 @@ import { packFaceUrl } from './packs.ts';
 import { idleAction } from './sprites.ts';
 import { STAMPS, type StampId } from './fuweng-stamps.ts';
 import shiqianClass from '../../packs/mainline/classes/shiqian.json';
+import huarongClass from '../../packs/mainline/classes/huarong.json';
 
 const ROAD = 29, GRASS = 81, WATER = 314, STONE = 278;
 /** 每边几步（小棋盘 7、大棋盘 10）；棋盘边长（格）N：角 3 格，每边 SIDE - 1 块地各 2 格宽，3 格深（外面一格是路，里面 2 × 2 是地块） */
@@ -29,6 +30,9 @@ const LOOKS: Record<HeroId, Look> = {
   shiqian: { kind: 'man', cls: 4, recolor: (shiqianClass as unknown as { sprite: { recolor: RecolorGroup[] } }).sprite.recolor },
   wusong: { kind: 'sheet', sheet: 'wusong' },
   daizong: { kind: 'sheet', sheet: 'daizong' },
+  // 花荣同扩展包 mainline：借弓箭手（34 号）的动画换色；李逵用扩展包的 3D 渲染图条
+  huarong: { kind: 'man', cls: 34, recolor: (huarongClass as unknown as { sprite: { recolor: RecolorGroup[] } }).sprite.recolor },
+  likui: { kind: 'sheet', sheet: 'likui' },
 };
 /** 扩展包图条：每帧 160 × 160，脚底锚点 (80, 120)，正面 / 背面两条，另两个朝向水平镜像 */
 const SHEET = { w: 160, h: 160, ax: 80, ay: 120, frames: 8, walkMs: 167, idleMs: 150 };

@@ -118,9 +118,10 @@ describe('水浒大富翁', () => {
     }
   });
 
-  it('八位好汉都能上场', () => {
-    for (let seed = 1; seed <= 20; seed++) {
-      const g = new Fuweng({ seats: seats(HEROES.slice(4).map((h) => h.id)), rounds: 0, seed });
+  it('十位好汉都能上场', () => {
+    for (let seed = 1; seed <= 30; seed++) {
+      const from = [0, 4, 6][seed % 3];
+      const g = new Fuweng({ seats: seats(HEROES.slice(from, from + 4).map((h) => h.id)), rounds: 0, seed });
       let steps = 0;
       while (g.s.phase !== 'over' && steps < 50000) {
         g.aiStep();
@@ -1004,7 +1005,7 @@ describe('水浒大富翁 · 八人大棋盘（负责人 2026-12-06）', () => {
   afterAll(() => useBoard('small'));
 
   it('大棋盘 40 格，四角在 0/10/20/30，八组州县各有颜色和盖楼价', () => {
-    const g = new Fuweng({ seats: seats(HEROES.map((h) => h.id)), rounds: 30, seed: 1, board: 'big' });
+    const g = new Fuweng({ seats: seats(HEROES.slice(0, 8).map((h) => h.id)), rounds: 30, seed: 1, board: 'big' });
     expect(BOARD.length).toBe(40);
     expect([0, 10, 20, 30].map((i) => BOARD[i].kind)).toEqual(['start', 'jail', 'pot', 'gojail']);
     expect(JAIL).toBe(10);
@@ -1019,7 +1020,7 @@ describe('水浒大富翁 · 八人大棋盘（负责人 2026-12-06）', () => {
 
   it('八家电脑在大棋盘上能打完；存档读回来还是大棋盘', () => {
     for (let seed = 1; seed <= 12; seed++) {
-      const g = new Fuweng({ seats: seats(HEROES.map((h) => h.id)), rounds: 30, seed, board: 'big' });
+      const g = new Fuweng({ seats: seats(HEROES.slice(0, 8).map((h) => h.id)), rounds: 30, seed, board: 'big' });
       let steps = 0;
       while (g.s.phase !== 'over' && steps < 60000) {
         expect(g.aiStep()).toBe(true);
@@ -1035,5 +1036,62 @@ describe('水浒大富翁 · 八人大棋盘（负责人 2026-12-06）', () => {
       }
       expect(g.s.phase).toBe('over');
     }
+  });
+});
+
+describe('水浒大富翁 · 花荣、李逵（负责人 2026-12-06）', () => {
+  it('李逵双斧开路：走过别家可以打一架，赢了抢 5% 现银、官府 -1；别人走过李逵不问', () => {
+    const g = new Fuweng({ seats: seats(['likui', 'songjiang']), rounds: 0, seed: 1 });
+    const [k, q] = g.s.players;
+    k.pos = 5; q.pos = 6; q.cash = 2000;
+    (g as any).lastPath = [4, 5, 6];
+    expect((g as any).encounter(1)).toBe('go');
+    (g as any).lastPath = [6, 5];
+    expect((g as any).encounter(0)).toBe('ask');
+    expect(g.s.prompt?.kind).toBe('axe');
+    g.s.prompt!.at = -1;
+    g.s.phase = 'choice';
+    (g as any).die = (() => { let n = 0; return () => (n++ ? 1 : 6); })();
+    const cash = k.cash, gov = k.rep.gov;
+    g.choose(0);
+    expect(k.cash).toBe(cash + 100);
+    expect(q.cash).toBe(1900);
+    expect(k.rep.gov).toBe(gov - 1);
+  });
+
+  it('李逵掷出对子斧劲上来，下一场比武 +1，打完就用完', () => {
+    const g = new Fuweng({ seats: seats(['likui', 'songjiang']), rounds: 0, seed: 1 });
+    const k = g.s.players[0];
+    (g as any).die = () => 3;
+    g.roll();
+    expect(k.fury).toBe(true);
+    const f = { kind: 'axe', def: 1, atk: 0, defs: [], atks: [], resume: 0, at: 0 };
+    expect((g as any).fightPower(f).a).toBe(2 + 1);
+    g.s.fight = f as any;
+    (g as any).resolveFight();
+    expect(k.fury).toBeUndefined();
+  });
+
+  it('花荣百步穿杨：停下的地方往前 3 格内的押运队也能劫，隔空放箭 +1；4 格就射不着', () => {
+    const g = new Fuweng({ seats: seats(['huarong', 'songjiang']), rounds: 0, seed: 1 });
+    const [h, q] = g.s.players;
+    h.pos = 5;
+    q.convoy = { m: 0, left: 5, via: true, guard: false };
+    q.pos = 8;
+    (g as any).lastPath = [4, 5];
+    expect((g as any).encounter(0)).toBe('ask');
+    expect(g.s.prompt).toMatchObject({ kind: 'convoy', ranged: true });
+    const f = { kind: 'convoy', def: 1, atk: 0, defs: [], atks: [], resume: 0, at: 0, ranged: true };
+    expect((g as any).fightPower(f).aParts).toContain('百步穿杨 +1');
+    q.pos = 9;
+    (g as any).lastPath = [4, 5];
+    expect((g as any).encounter(0)).toBe('go');
+    // 别的好汉没有这本事
+    const g2 = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
+    g2.s.players[0].pos = 5;
+    g2.s.players[1].convoy = { m: 0, left: 5, via: true, guard: false };
+    g2.s.players[1].pos = 7;
+    (g2 as any).lastPath = [4, 5];
+    expect((g2 as any).encounter(0)).toBe('go');
   });
 });

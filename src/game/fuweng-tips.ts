@@ -6,7 +6,7 @@ import { ARREST_P, REPORT_REWARD, BOUNTY_PER_STAR, BOUNTY_STAR_K, FESTIVALS, MIS
 export type TipId =
   | 'basics' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'
   | 'mission' | 'rob' | 'bounty' | 'raid' | 'festival'
-  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink';
+  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow';
 
 export interface Tip {
   id: TipId;
@@ -153,6 +153,17 @@ export const TIPS: Tip[] = [
   {
     id: 'drink', title: '武松：三碗不过冈',
     lines: ['武松停在酒店或盖到酒肆以上的州县，可以喝酒：每碗 10 两（随物价，有主的给店主），每碗下一场比武 +1，最多 3 碗，打一架醉意就用完。一次喝两碗以上掷一颗骰子，不大于碗数减一就醉倒，下回合歇一回合。'],
+  },
+  {
+    id: 'axe', title: '李逵：双斧开路',
+    lines: [
+      '李逵走动时路上（走过或停下的格子）碰上别家好汉，可以抡斧子打一架：两边各掷一颗骰子加本事，平手算挨打的赢。赢了抢走对方 5% 的现银，输了赔 60 两汤药钱（随物价）；打不打得赢都官府 -1。',
+      '李逵掷出对子，斧劲上来，下一场比武（劫纲、拿人、抡斧子……）+1，打一架就用完。',
+    ],
+  },
+  {
+    id: 'arrow', open: 'law', title: '花荣：百步穿杨',
+    lines: ['花荣停下的地方往前 3 格内有押运队或被通缉的人，不用走过去也能劫纲、拿人，隔空放箭比武 +1。走过的格子照常算，不加这 1。'],
   },
   {
     id: 'steal', title: '时迁偷钱',
