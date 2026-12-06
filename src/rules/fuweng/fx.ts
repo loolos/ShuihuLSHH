@@ -23,6 +23,7 @@ export const fxMethods = {
     if (e.hero && e.hero !== p.hero) return false;
     if (e.notHero && e.notHero === p.hero) return false;
     if ((e.from && s.round < e.from) || (e.until && s.round > e.until)) return false;
+    if (e.board && !(s.board ?? 'small').startsWith(e.board)) return false;
     // 盐引还没开放：碰不上跟盐有关的事
     if (!this.open('salt') && (e.options ?? []).some((o) => o.fx.some(isSaltFx))) return false;
     if (!this.open('smuggle') && (e.options ?? []).some((o) => o.fx.some((f) => f.t === 'smuggle'))) return false;
