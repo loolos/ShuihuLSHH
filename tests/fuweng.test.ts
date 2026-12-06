@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { BIG_BOARD_V1, BOARD, CARDS, dateOf, EVENTS, Fuweng, HEROES, JAIL, leaderLulin, MISSIONS, missionTurns, SALT_PROFIT, UNLOCK, useBoard, type HeroId } from '../src/rules/fuweng/index.ts';
+import { BIG_BOARD_V1, BIG_BOARD_V2, BOARD, BUILD_COST, CARDS, dateOf, EVENTS, Fuweng, HEROES, JAIL, leaderLulin, MISSIONS, missionTurns, SALT_PROFIT, UNLOCK, useBoard, type HeroId } from '../src/rules/fuweng/index.ts';
 
 const tile = (name: string) => BOARD.findIndex((t) => t.name === name);
 /** 有选择就选最后一项（多半是「不」） */
@@ -81,10 +81,14 @@ describe('水浒大富翁 · 分批开放（负责人 2026-12-06）', () => {
 });
 
 describe('水浒大富翁', () => {
-  it('棋盘 28 格，四角是梁山泊、牢城营、黄泥冈、吃官司', () => {
+  it('棋盘 28 格，按真实方位排：四角是梁山泊、课税、牢城营（沧州）、吃官司，黄泥冈在梁山泊前一格', () => {
     expect(BOARD.length).toBe(28);
-    expect([0, 7, 14, 21].map((i) => BOARD[i].kind)).toEqual(['start', 'jail', 'pot', 'gojail']);
-    expect(JAIL).toBe(7);
+    expect([0, 7, 14, 21].map((i) => BOARD[i].kind)).toEqual(['start', 'tax', 'jail', 'gojail']);
+    expect(JAIL).toBe(14);
+    expect(BOARD[27].kind).toBe('pot');
+    // 从梁山泊往东绕：江州一带 → 青州 → 河北 → 大名府 → 孟州 → 东京
+    const route = ['江州', '青州', '沧州', '阳谷县', '大名府', '孟州', '东京'].map(tile);
+    for (let i = 1; i < route.length; i++) expect(route[i]).toBeGreaterThan(route[i - 1]);
   });
 
   it('电脑对打能打完，银子守恒（只在梁山泊、卡、典当时进出）', () => {
@@ -131,7 +135,7 @@ describe('水浒大富翁', () => {
 
   it('过路银：空地凑齐一组翻倍，盖了楼按倍数、不再翻倍，最多五级', () => {
     const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
-    const [a, b] = [5, 6]; // 阳谷县 100、景阳冈 120
+    const [a, b] = [tile('石碣村'), tile('东溪村')]; // 100、120，同一组
     g.s.owner[a] = 0;
     expect(g.rent(a)).toBe(17);
     g.s.owner[b] = 0;
@@ -141,7 +145,7 @@ describe('水浒大富翁', () => {
     g.s.phase = 'rolled';
     g.s.dice = [1, 1];
     g.go();
-    if ((g.s.phase as string) === 'choice') g.choose(1); // 阳谷县的选择事
+    if ((g.s.phase as string) === 'choice') g.choose(1); // 停下碰上的选择事
     expect(g.offer).toBe('build');
     g.buy(true);
     expect(g.s.level[a]).toBe(1);
@@ -192,7 +196,7 @@ describe('水浒大富翁 · 江湖关系', () => {
     const g = new Fuweng({ seats: seats(['linchong', 'chaijin']), rounds: 0, seed: 5 });
     g.s.pot = 300;
     const p = g.s.players[0];
-    p.pos = 12;
+    p.pos = tile('黄泥冈') - 2;
     g.s.phase = 'rolled';
     g.s.dice = [1, 1];
     g.go();
@@ -299,7 +303,7 @@ describe('水浒大富翁 · 江湖关系', () => {
     const tx = BOARD.findIndex((t) => t.kind === 'tax');
     g.s.players[0].rep.gov = 0;
     expect(g.taxOf(tx, 0)).toBe(Math.round(BOARD[tx].tax! * 1.7));
-    expect(g.buildCost(tile('阳谷县'), 1)).toBe(85);
+    expect(g.buildCost(tile('石碣村'), 1)).toBe(85);
     // 身家缩回来，物价也会落，但不低于 1
     g.s.players[0].cash = 100;
     g.s.players[1].cash = 100;
@@ -312,19 +316,14 @@ describe('水浒大富翁 · 江湖关系', () => {
     g.s.price = undefined;
     g.s.round = 49;
     expect(g.inf(100)).toBe(120);
-    const i = tile('阳谷县');
+    const i = tile('景阳冈');
     g.s.owner[i] = 0;
     g.s.level[i] = 2;
-    expect(g.takeoverCost(i)).toBe(150 + 2 * g.inf(50) + 3 * g.rent(i)); // 建筑花费跟着物价涨
+    expect(g.takeoverCost(i)).toBe(BOARD[i].price! * 1.5 + 2 * g.inf(BUILD_COST[BOARD[i].group!]) + 3 * g.rent(i)); // 建筑花费跟着物价涨
+    // 地主坐牢：该交的过路银减半（停下来还会碰上各地的事件，直接看该交多少）
+    const full = g.rentDue(1, i);
     g.s.players[0].jail = 1;
-    const p = g.s.players[1], a = p.cash, rent = g.rent(i);
-    g.s.turn = 1;
-    p.pos = i - 2;
-    g.s.phase = 'rolled';
-    g.s.dice = [1, 1];
-    g.go(false);
-    declineAll(g);
-    expect(a - p.cash).toBe(Math.ceil(rent / 2));
+    expect(g.rentDue(1, i)).toBe(Math.ceil(full / 2));
   });
 
   it('劫寨：绿林 +3 才能劫 3 级以上的州县，用掉 2 点；赢了拆楼抢钱不交过路银，输了赔汤药钱（负责人 2026-12-05）', () => {
@@ -510,7 +509,7 @@ describe('水浒大富翁 · 宋代玩法', () => {
     const p = g.s.players[0];
     p.convoy = { m: 0, left: 3, via: false, guard: false }; // 花石纲 无为军 → 东京
     const cash = p.cash;
-    walk(g, 0, tile('无为军'), 7);
+    walk(g, 0, tile('东京') - 7, 7);
     expect(p.convoy).toBeNull();
     expect(p.rep.gov).toBe(1);
     expect(p.rep.shang).toBeGreaterThanOrEqual(1); // 送到了商帮也 +1（负责人 2026-12-06）
@@ -1002,41 +1001,44 @@ describe('水浒大富翁 · 宋代玩法', () => {
 describe('水浒大富翁 · 八人大棋盘（负责人 2026-12-06）', () => {
   afterAll(() => useBoard('small'));
 
-  it('大棋盘 40 格，四角在 0/10/20/30，八组州县各有颜色和盖楼价', () => {
+  it('大棋盘 40 格，牢城营、黄泥冈、吃官司、课税各一格，八组州县各有颜色和盖楼价', () => {
     const g = new Fuweng({ seats: seats(HEROES.slice(0, 8).map((h) => h.id)), rounds: 30, seed: 1, board: 'big' });
     expect(BOARD.length).toBe(40);
-    expect([0, 10, 20, 30].map((i) => BOARD[i].kind)).toEqual(['start', 'jail', 'pot', 'gojail']);
-    expect(JAIL).toBe(10);
+    expect(BOARD[0].kind).toBe('start');
+    for (const k of ['jail', 'pot', 'gojail', 'tax'] as const) expect(BOARD.filter((t) => t.kind === k).length).toBe(1);
+    expect(BOARD[JAIL].name).toBe('牢城营');
     expect(g.s.board).toBe('big');
     const groups = new Set(BOARD.filter((t) => t.group !== undefined).map((t) => t.group));
     expect(groups.size).toBe(8);
     // 小棋盘再开一局就换回来
     new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 30, seed: 1 });
     expect(BOARD.length).toBe(28);
-    expect(JAIL).toBe(7);
+    expect(JAIL).toBe(14);
   });
 
-  it('大棋盘按真实方位排：南边江州一带、东边青州、北边河北、西边华州孟州；同组州县挨着，买价越走越贵', () => {
+  it('大棋盘照真实地理走一圈：梁山→青州→登州→蓟州→河北→大名府→华州→孟州→东京→江州→黄泥冈→梁山；每组 2–3 处同一片地方', () => {
     new Fuweng({ seats: seats(HEROES.slice(0, 8).map((h) => h.id)), rounds: 30, seed: 1, board: 'big' });
-    const side = (name: string) => Math.floor(tile(name) / 10);
-    expect(['江州', '揭阳镇', '无为军', '东溪村', '石碣村'].map(side)).toEqual([0, 0, 0, 0, 0]);
-    expect(['清风寨', '青州', '登州', '蓟州'].map(side)).toEqual([1, 1, 1, 1]);
-    expect(['沧州', '曾头市', '高唐州', '阳谷县', '大名府'].map(side)).toEqual([2, 2, 2, 2, 2]);
-    expect(['华州', '孟州', '快活林', '东京'].map(side)).toEqual([3, 3, 3, 3]);
+    const route = ['梁山泊', '青州', '登州', '蓟州', '沧州', '高唐州', '大名府', '华州', '孟州', '东京', '江州', '无为军', '黄泥冈', '东溪村'].map(tile);
+    for (let i = 1; i < route.length; i++) expect(route[i]).toBeGreaterThan(route[i - 1]);
     const towns = BOARD.filter((t) => t.kind === 'town');
     expect(towns.length).toBe(21);
-    for (let i = 1; i < towns.length; i++) {
-      expect(towns[i].price!).toBeGreaterThanOrEqual(towns[i - 1].price!);
-      expect(towns[i].group!).toBeGreaterThanOrEqual(towns[i - 1].group!);
-    }
-    // 押运限期按路程算；小棋盘照旧
+    for (let g = 0; g < 8; g++) expect([2, 3]).toContain(towns.filter((t) => t.group === g).length);
+    // 押运限期按路程算（每 7 格 1 回合再宽限 1 回合）；旧小棋盘这样算正好是原来的限期
     expect(MISSIONS.map(missionTurns)).toEqual([6, 5, 8, 4]);
     useBoard('small');
+    expect(MISSIONS.map(missionTurns)).toEqual([4, 4, 6, 3]);
+    useBoard('small1');
     expect(MISSIONS.map(missionTurns)).toEqual(MISSIONS.map((m) => m.turns));
   });
 
   it('重排以前的大棋盘存档照旧排法读回来', () => {
     const g = new Fuweng({ seats: seats(HEROES.slice(0, 8).map((h) => h.id)), rounds: 30, seed: 1, board: 'big' });
+    expect(g.s.geo).toBe(2);
+    const v2 = JSON.parse(JSON.stringify(g.s));
+    v2.geo = true;
+    expect(Fuweng.load(v2).s.board).toBe('big2');
+    expect(BOARD).toBe(BIG_BOARD_V2);
+    expect(BOARD[4].name).toBe('江州');
     const old = JSON.parse(JSON.stringify(g.s));
     delete old.geo;
     const back = Fuweng.load(old);
@@ -1046,7 +1048,7 @@ describe('水浒大富翁 · 八人大棋盘（负责人 2026-12-06）', () => {
     expect(BOARD).toBe(BIG_BOARD_V1);
     const fresh = Fuweng.load(JSON.parse(JSON.stringify(g.s)));
     expect(fresh.s.board).toBe('big');
-    expect(BOARD[4].name).toBe('江州');
+    expect(BOARD[1].name).toBe('石碣村');
   });
 
   it('八家电脑在大棋盘上能打完；存档读回来还是大棋盘', () => {

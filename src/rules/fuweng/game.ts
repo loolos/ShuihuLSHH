@@ -39,8 +39,9 @@ export class Fuweng {
 
   /** 接着打存下来的一局 */
   static load(state: GameState): Fuweng {
-    // 2026-12-06 大棋盘按方位重排：以前的大棋盘存档没有 geo，照旧的排法接着打
-    const board = state.board === 'big' && !state.geo ? 'big1' : state.board;
+    // 2026-12-06 按真实地理重排：没有 geo 的旧档照旧排法（小棋盘 small1、大棋盘 big1），大棋盘第二版 geo = true（big2）
+    const id = state.board ?? 'small';
+    const board = state.geo === 2 || (id !== 'small' && id !== 'big') ? id : id === 'small' ? 'small1' : state.geo ? 'big2' : 'big1';
     const g = new Fuweng({ seats: state.players.map((p) => ({ hero: p.hero, human: p.human })), rounds: state.rounds, seed: 1, board });
     g.s = structuredClone(state);
     g.s.board = board;
@@ -104,7 +105,7 @@ export class Fuweng {
       salt: SALT_START,
       sealed: {},
       board: o.board ?? 'small',
-      ...(o.board === 'big' ? { geo: true } : {}),
+      geo: 2,
       price: 1,
     };
     this.s.worth0 = this.s.players.reduce((a, _p, k) => a + this.worth(k), 0);
