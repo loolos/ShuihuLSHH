@@ -1124,8 +1124,8 @@ describe('水浒大富翁 · 李逵劫法场（负责人 2026-12-06）', () => {
     (g as any).die = () => 4; // 4 + 本事 2 = 6，刚好劫成
     g.choose(0);
     expect(q.jail).toBe(0);
-    expect(q.cash).toBe(450);
-    expect(k.cash).toBe(cash + 50);
+    expect(q.cash).toBe(400);
+    expect(k.cash).toBe(cash + 100);
     expect(k.rep.lulin).toBe(lu + 1);
     expect(k.rep.gov).toBe(gov - 1);
     // 掷不够：李逵自己下狱、官府 -1
@@ -1143,20 +1143,21 @@ describe('水浒大富翁 · 李逵劫法场（负责人 2026-12-06）', () => {
     expect(k.pos).toBe(JAIL);
     expect(k.rep.gov).toBe(gov2 - 1);
     k.jail = 0; k.pos = JAIL + 2;
-    // 牢里两家：一次全劫出来，各给谢银
+    // 牢里两家：必须一起劫，要 7 点，各给谢银
     const g3 = new Fuweng({ seats: seats(['likui', 'songjiang', 'wuyong']), rounds: 0, seed: 1 });
     const [k3, a3, b3] = g3.s.players;
     a3.jail = 1; b3.jail = 2; a3.pos = b3.pos = JAIL; k3.pos = JAIL + 1;
     (g3 as any).passedJail = true;
     expect((g3 as any).offerRescue(0)).toBe('ask');
-    expect(g3.s.prompt!.options[0].key).toBe('all');
+    expect(g3.s.prompt!.options.map((o) => o.key)).toEqual(['all', 'no']);
+    expect(g3.rescueNeed(0)).toBe(7);
     g3.s.prompt!.at = -1;
     g3.s.phase = 'choice';
-    (g3 as any).die = () => 6;
+    (g3 as any).die = () => 5; // 5 + 本事 2 = 7
     const c3 = k3.cash;
     g3.choose(0);
     expect([a3.jail, b3.jail]).toEqual([0, 0]);
-    expect(k3.cash).toBe(c3 + 100);
+    expect(k3.cash).toBe(c3 + 200);
     // 没走过牢城营不问；别的好汉也不问
     (g as any).passedJail = false;
     q.jail = 1;
