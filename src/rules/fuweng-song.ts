@@ -44,6 +44,8 @@ export const GUARD_POWER = 2;
 export const MISSION_FINE = 150;
 /** 劫纲得手分走赏银的几成 */
 export const LOOT_SHARE = 0.6;
+/** 劫纲得手，主犯在平分之外另拿赏银的几成（负责人 2026-12-06） */
+export const LEADER_SHARE = 0.2;
 /** 劫纲失手，每个劫匪赔给押运的 */
 export const ROB_FINE = 80;
 /** 帮着护送赢了，押运的谢每位帮手 */
