@@ -820,6 +820,18 @@ describe('水浒大富翁 · 宋代玩法', () => {
     expect(w.drunk).toBeUndefined();
   });
 
+  it('柴进有丹书铁券，通缉最多 2 星（负责人 2026-12-06）', () => {
+    const g = new Fuweng({ seats: seats(['chaijin', 'songjiang']), rounds: 0, seed: 1 });
+    const [c, q] = g.s.players;
+    c.rep.gov = 0; q.rep.gov = 0;
+    (g as any).repFx(0, 'gov', -5);
+    (g as any).repFx(1, 'gov', -5);
+    expect(c.rep.gov).toBe(-2);
+    expect(q.rep.gov).toBe(-5);
+    (g as any).repFx(0, 'gov', 1);
+    expect(c.rep.gov).toBe(-1);
+  });
+
   it('劫小纲主犯绿林 +2；劫纲输得不多主犯不坐牢（负责人 2026-12-06）', () => {
     for (const robbed of [true, false]) {
       const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
