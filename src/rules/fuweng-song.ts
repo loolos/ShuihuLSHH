@@ -69,11 +69,10 @@ export const HERO_POWER: Record<string, number> = {
   wusong: 1, luzhishen: 2, linchong: 2, wuyong: 0, shiqian: 0, daizong: 1, songjiang: 0, chaijin: 0, huarong: 1, likui: 2,
 };
 /** 掷一颗骰子比武：进攻方 a 点本事、防守方 d 点本事，平手算防守方赢；返回进攻方赢的机会 */
-/** 花荣百发百中（负责人 2026-12-06）：比武时自己掷出 SURE_SHOT_MAX 以下可以重掷一次 */
-export const SURE_SHOT_MAX = 2;
-/** 一颗骰子各点的机会（重掷一次掷出 SURE_SHOT_MAX 以下的） */
-export function dieOdds(reroll = false): number[] {
-  return [1, 2, 3, 4, 5, 6].map((v) => (reroll ? (v <= SURE_SHOT_MAX ? SURE_SHOT_MAX / 36 : (6 + SURE_SHOT_MAX) / 36) : 1 / 6));
+/** 花荣百发百中（负责人 2026-12-06 改：比武掷两颗骰子取大的；原先掷出 1、2 重掷一次） */
+/** 一颗骰子各点的机会（best = 掷两颗取大的：点数 v 的机会 (2v - 1) / 36） */
+export function dieOdds(best = false): number[] {
+  return [1, 2, 3, 4, 5, 6].map((v) => (best ? (2 * v - 1) / 36 : 1 / 6));
 }
 export function winChance(a: number, d: number, aReroll = false, dReroll = false): number {
   const pa = dieOdds(aReroll), pd = dieOdds(dReroll);

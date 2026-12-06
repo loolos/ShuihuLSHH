@@ -4,7 +4,7 @@ import { EVENTS, FACTION_NAMES, REP_MAX, REP_MIN, REP_TOP, type Faction, type Fx
 import {
   BOUNTY_FAIL, BOUNTY_PER_STAR, BOUNTY_STAR_K, SMUGGLE_SALT_DROP, ARREST_P, REPORT_REWARD, GUARD_COST, GUARD_POWER, HELP_FEE, HERO_POWER, HUASHI_ROUND, LEADER_SHARE, leaderLulin, ROB_JAIL_DIFF, LOOT_SHARE, MISSION_FINE, MISSIONS, NPC_ROB_P, NPC_ROB_POWER,
   ROB_FINE, SALT_BUY_AT, SALT_BUY_NOTE, SALT_MAX, SALT_MIN, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE, SALT_START, SHANG_SALT_BONUS, SHANG_INN_BONUS, SHANG_PORTS, YIN_DIVIDEND, TAKEOVER_RATE, TAKEOVER_REP, WATER_TILES, YIN_MAX,
-  JINGKANG_ROUND, dateOf, festivalOf, winChance, SURE_SHOT_MAX,
+  JINGKANG_ROUND, dateOf, festivalOf, winChance,
 } from './fuweng-song.ts';
 
 export type TileKind = 'start' | 'town' | 'camp' | 'inn' | 'card' | 'tax' | 'jail' | 'pot' | 'gojail';
@@ -175,7 +175,7 @@ export const HEROES: HeroDef[] = [
   { id: 'wusong', name: '武松', nick: '行者', skill: '打虎英雄', text: '有仇必报：谁收了他过路银、偷他劫他拿他害他，三回合内武松走过仇家可以寻仇比武，赢了讨回一倍半。三碗不过冈：停在酒店或酒肆以上的州县能喝酒，每碗下一场比武 +1，打完就醒，喝多了可能醉倒歇一回合。', face: 'faces/wusong.png' },
   { id: 'daizong', name: '戴宗', nick: '神行太保', skill: '神行法', text: '每次可选掷 1、2 或 3 颗骰子（只有掷 2 颗算对子）。', face: 'faces/daizong.png' },
   { id: 'shiqian', name: '时迁', nick: '鼓上蚤', skill: '飞檐走壁', text: '交过路银时有四成机会溜走不交；停在有别家好汉的格子上可以偷钱，掷骰定偷多少。', face: 'faces/shiqian.png' },
-  { id: 'huarong', name: '花荣', nick: '小李广', skill: '神箭', text: '百步穿杨：劫纲、拿人不用走过对方，停下的地方往前 3 格内的也射得着，隔空放箭比武 +1。百发百中：比武时自己掷出 1 或 2 可以重掷一次。', face: 'faces/huarong.png' },
+  { id: 'huarong', name: '花荣', nick: '小李广', skill: '神箭', text: '百步穿杨：劫纲、拿人不用走过对方，停下的地方往前 3 格内的也射得着，隔空放箭比武 +1。百发百中：比武时掷两颗骰子取大的。', face: 'faces/huarong.png' },
   { id: 'likui', name: '李逵', nick: '黑旋风', skill: '双斧开路', text: '走过别家好汉身边可以抡斧子打一架，赢了抢对方 5% 的现银，输了赔汤药钱，打不打得赢都官府 -1。掷出对子斧劲上来，下一场比武 +1。', face: 'faces/likui.png' },
 ];
 export const heroOf = (id: HeroId) => HEROES.find((h) => h.id === id)!;
@@ -936,13 +936,13 @@ export class Fuweng {
     }
   }
 
-  /** 花荣百发百中：比武掷出 SURE_SHOT_MAX 以下重掷一次（负责人 2026-12-06） */
+  /** 花荣百发百中：比武掷两颗骰子取大的（负责人 2026-12-06） */
   private sureShot(who: number, v: number): number {
     const p = this.s.players[who];
-    if (p.hero !== 'huarong' || v > SURE_SHOT_MAX) return v;
-    const n = this.die();
-    this.log(`${p.name}百发百中：掷了 ${v}，重掷一次得 ${n}。`, who);
-    return n;
+    if (p.hero !== 'huarong') return v;
+    const n = this.die(), best = Math.max(v, n);
+    this.log(`${p.name}百发百中：掷了 ${v} 和 ${n}，取 ${best}。`, who);
+    return best;
   }
 
   private npcRob(who: number) {
