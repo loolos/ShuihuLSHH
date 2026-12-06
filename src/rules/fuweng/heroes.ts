@@ -61,7 +61,7 @@ export const HEROES: HeroDef[] = [
   {
     id: 'huarong', name: '花荣', nick: '小李广', skill: '神箭', face: 'faces/huarong.png',
     text: '隔空劫纲拿人；比武掷两颗取大。',
-    detail: '百步穿杨：劫纲、拿人不用走过对方，停下的地方往前 5 格内的也射得着，隔空放箭比武 +2。百发百中：比武时掷两颗骰子取大的。',
+    detail: '百步穿杨：劫纲、拿人不用走过对方，停下的地方往前 6 格内的也射得着，隔空放箭比武 +2。百发百中：比武时掷两颗骰子取大的。',
   },
   {
     id: 'likui', name: '李逵', nick: '黑旋风', skill: '双斧开路', face: 'faces/likui.png',
@@ -97,7 +97,7 @@ export const GRUDGE_ROUNDS = 3, REVENGE_MUL = 1.5, REVENGE_FAIL = 60;
 /** 武松三碗不过冈：最多几碗、醉意管几回合、每碗酒钱 */
 export const DRUNK_MAX = 3, DRINK_COST = 10;
 /** 花荣百步穿杨：停下的地方往前几格内都射得着、隔空放箭比武加几 */
-export const ARROW_RANGE = 5, ARROW_POWER = 2;
+export const ARROW_RANGE = 6, ARROW_POWER = 2; // 负责人 2026-12-06：射程 5 → 6
 /** 李逵双斧开路：赢了抢对方现银的几成、输了赔多少汤药钱（负责人 2026-12-06） */
 export const AXE_PCT = 0.05, AXE_FAIL = 60;
 /** 李逵劫法场：走过或停在牢城营时劫出坐牢的人，被救的给的谢银（随物价）（负责人 2026-12-06） */
