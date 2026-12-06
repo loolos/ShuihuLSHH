@@ -567,6 +567,22 @@ describe('水浒大富翁 · 宋代玩法', () => {
     }
   });
 
+  it('吴用重掷：开局 1 次，用掉后每经过两回梁山泊补 1 次，最多 1 次（负责人 2026-12-06）', () => {
+    const g = new Fuweng({ seats: seats(['wuyong', 'songjiang']), rounds: 0, seed: 1 });
+    const me = g.s.players[0];
+    expect(me.rerolls).toBe(1);
+    me.rerolls = 0;
+    walk(g, 0, BOARD.length - 2, 4);
+    declineAll(g);
+    expect(me.rerolls).toBe(0);
+    walk(g, 0, BOARD.length - 2, 4);
+    declineAll(g);
+    expect(me.rerolls).toBe(1);
+    walk(g, 0, BOARD.length - 2, 4);
+    declineAll(g);
+    expect(me.rerolls).toBe(1);
+  });
+
   it('碰上被通缉的人能拿人领赏', () => {
     const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 6 });
     const target = g.s.players[1];

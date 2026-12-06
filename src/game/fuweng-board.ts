@@ -152,6 +152,8 @@ export class FuwengBoard {
   private images = new Map<string, HTMLImageElement>();
   private ready = false;
   selected: number | null = null;
+  /** 吴用掷完还没走：这一步会落到哪一格（负责人 2026-12-06：先标出来再决定走不走） */
+  target: number | null = null;
 
   constructor(private assets: Assets) {
     this.canvas.className = 'fw-canvas';
@@ -419,6 +421,32 @@ export class FuwengBoard {
     ctx.drawImage(this.bg, 0, 0, W, H);
     ctx.drawImage(this.renderLayer(s, colors), 0, 0, W, H);
     ctx.setTransform(k, 0, 0, k, 0, 0);
+    if (this.target !== null) {
+      // 落点：地块描一圈闪动的金色虚线（垫一圈深色好认），上方浮着「▼ 落点」
+      const sp = SPOTS[this.target], a = 0.7 + 0.3 * Math.sin(now / 200);
+      ctx.save();
+      this.diamond(ctx, sp.lot.x, sp.lot.y, 2, 2, 0.12);
+      ctx.fillStyle = `rgba(255,230,110,${0.22 * a})`;
+      ctx.fill();
+      ctx.lineWidth = 14;
+      ctx.strokeStyle = 'rgba(20,17,13,0.6)';
+      ctx.stroke();
+      ctx.setLineDash([22, 12]);
+      ctx.lineDashOffset = -now / 30;
+      ctx.lineWidth = 8;
+      ctx.strokeStyle = `rgba(255,224,102,${a})`;
+      ctx.stroke();
+      ctx.restore();
+      const w = this.world(sp.lot.x + 0.5, sp.lot.y + 0.5), bob = 6 * Math.sin(now / 200);
+      ctx.font = 'bold 34px "Noto Serif SC", "Songti SC", serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 7;
+      ctx.strokeStyle = 'rgba(20,17,13,0.9)';
+      ctx.strokeText('▼ 落点', w.x, w.y - 70 - bob);
+      ctx.fillStyle = '#ffe066';
+      ctx.fillText('▼ 落点', w.x, w.y - 70 - bob);
+    }
     // 同一块地上站几个人时错开
     this.drawRoutes(ctx, routes, now);
     const crowd = new Map<string, number>();

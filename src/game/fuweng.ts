@@ -366,7 +366,17 @@ export class FuwengUI {
     });
     const cssW = this.boardWidth();
     this.board.canvas.style.width = `${cssW}px`;
+    this.board.target = this.landing();
     this.board.draw(s, tokens, SEAT_COLORS, cssW, now, this.routes());
+  }
+
+  /** 自己掷完、还能重掷（吴用）时，这一步会落到哪一格；否则 null */
+  private landing(): number | null {
+    const g = this.g;
+    if (!g || this.busy) return null;
+    const s = g.s, p = g.cur;
+    if (s.phase !== 'rolled' || !p.human || p.rerolls <= 0) return null;
+    return (p.pos + s.dice.reduce((a, b) => a + b, 0)) % BOARD.length;
   }
 
   /** 各家押运的路线：从棋子现在的格子往前走到目的地（生辰纲先到黄泥冈） */
@@ -869,6 +879,7 @@ export class FuwengUI {
       cell.append(toks);
       cell.onclick = () => this.select(this.info === i ? null : i);
       if (this.info === i) cell.classList.add('sel');
+      if (this.landing() === i) cell.classList.add('target');
       board.append(cell);
     });
     board.append(this.center(dice));
@@ -992,7 +1003,7 @@ export class FuwengUI {
           }
         }
       } else if (s.phase === 'rolled') {
-        acts.append(this.btn(`走 ${s.dice.reduce((a, b) => a + b, 0)} 步`, () => g.go(), true), this.btn(`重掷（还剩 ${p.rerolls} 次）`, () => g.reroll()));
+        acts.append(this.btn(`走 ${s.dice.reduce((a, b) => a + b, 0)} 步到${BOARD[(p.pos + s.dice.reduce((a, b) => a + b, 0)) % BOARD.length].name}`, () => g.go(), true), this.btn(`重掷（还剩 ${p.rerolls} 次）`, () => g.reroll()));
       } else if (s.phase === 'buy') {
         const i = p.pos, t = BOARD[i];
         if (g.offer === 'buy') {
@@ -1012,6 +1023,12 @@ export class FuwengUI {
       c.append(el('b', undefined, ask.who === s.turn ? ask.title : `${ask.title}（问你）`), el('div', undefined, ask.text));
       box.insertBefore(c, acts);
     } else if (p.human && !this.busy && s.phase === 'buy') box.append(this.tileInfo(p.pos, true));
+    else if (this.landing() !== null) {
+      // 吴用看落点：带上那一格的说明（不要「收起」）
+      const inf = this.tileInfo(this.landing()!, false);
+      inf.querySelector(':scope > button')?.remove();
+      box.append(inf);
+    }
     else if (this.lastCard) {
       // 前面带上碰上这件事的好汉名字和本家颜色
       const lc = this.lastCard, c = el('div', 'fw-drawn');
