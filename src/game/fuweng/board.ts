@@ -3,7 +3,7 @@
 import { mapFromJson, cropMap, type MapJson } from '../../formats/map.ts';
 import type { Frame } from '../../formats/image.ts';
 import { recolorLut, type RecolorGroup } from '../../packs/recolor.ts';
-import { BOARD, GROUP_COLORS, levelName, type GameState, type HeroId } from '../../rules/fuweng/index.ts';
+import { BIG_BOARD, BOARD, GROUP_COLORS, levelName, type GameState, type HeroId } from '../../rules/fuweng/index.ts';
 import { frameToCanvas, manClassOf, type Assets } from '../assets.ts';
 import { cellToWorld, worldToCell, HALF_H, HALF_W } from '../iso.ts';
 import { packFaceUrl } from '../packs.ts';
@@ -43,13 +43,14 @@ const TOKEN_K = 1.3;
 /** 一块地在 SIDE + 1 段里的格子起点和长度：两头的角 3 格，当中 2 格 */
 const span = (s: number): [number, number] => (s === 0 ? [0, 3] : s === SIDE ? [N - 3, 3] : [3 + 2 * (s - 1), 2]);
 
-/** 第 i 块地在 (SIDE + 1) × (SIDE + 1) 外圈上的行列（梁山泊在右下角，沿底边往左走） */
+/**
+ * 第 i 块地在 (SIDE + 1) × (SIDE + 1) 外圈上的行列（梁山泊在右下角，沿底边往左走）。
+ * 大棋盘按真实方位排，要从南角往东（屏幕右边）走，行列对调（镜像）。
+ */
 export function tileCell(i: number): [row: number, col: number] {
   const S = BOARD.length / 4;
-  if (i < S) return [S, S - i];
-  if (i < 2 * S) return [S - (i - S), 0];
-  if (i < 3 * S) return [0, i - 2 * S];
-  return [i - 3 * S, S];
+  const rc: [number, number] = i < S ? [S, S - i] : i < 2 * S ? [S - (i - S), 0] : i < 3 * S ? [0, i - 2 * S] : [i - 3 * S, S];
+  return BOARD === BIG_BOARD ? [rc[1], rc[0]] : rc;
 }
 /** 现在的棋盘每边几步（格子棋盘排版用） */
 export const boardSide = () => BOARD.length / 4;
@@ -77,11 +78,14 @@ function spotOf(i: number): Spot {
   return { x0, y0, w, h, stand, lot };
 }
 export let SPOTS: Spot[] = [];
+/** SPOTS 是按哪一张棋盘排的 */
+let laidOut: readonly unknown[] | null = null;
 /** 格子 → 哪一块地（不在棋盘外圈上的是 -1） */
 let CELL_TILE = new Int8Array(0);
 /** 按现在用的棋盘（小 28 格 / 大 40 格）重算格子排布；棋盘没换就不动 */
-export function layoutBoard() {
-  if (SPOTS.length === BOARD.length) return;
+export function layoutBoard(): boolean {
+  if (laidOut === BOARD) return false;
+  laidOut = BOARD;
   SIDE = BOARD.length / 4;
   N = 2 * SIDE + 4;
   WX0 = -N * HALF_W - 10;
@@ -92,6 +96,7 @@ export function layoutBoard() {
   SPOTS.forEach((s, i) => {
     for (let y = s.y0; y < s.y0 + s.h; y++) for (let x = s.x0; x < s.x0 + s.w; x++) CELL_TILE[y * N + x] = i;
   });
+  return true;
 }
 layoutBoard();
 
@@ -256,7 +261,10 @@ export class FuwengBoard {
 
   /** 换了棋盘（大 / 小）：重排格子、重画地面和建筑层 */
   relayout() {
-    layoutBoard();
+    if (layoutBoard()) {
+      this.layer = null;
+      this.layerKey = '';
+    }
     if (this.bgN === N && this.bg) return;
     this.bgN = N;
     this.bg = this.renderGround();

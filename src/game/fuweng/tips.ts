@@ -1,7 +1,7 @@
 // 水浒大富翁的玩法说明【新：负责人 2026-12-04：通缉、押运这些后加的机制第一次碰上时弹窗说明，带「不再显示这条提示」；别的机制也是】。
 // 每局里每条说明第一次碰上时弹一次；勾了「不再显示」就永远不弹（存在 localStorage）。顶上「更多」→「玩法」随时看全部。
 import type { UnlockId } from '../../rules/fuweng/index.ts';
-import { ARREST_P, REPORT_REWARD, BOUNTY_PER_STAR, BOUNTY_STAR_K, FESTIVALS, MISSIONS } from '../../rules/fuweng/index.ts';
+import { ARREST_P, REPORT_REWARD, BOUNTY_PER_STAR, BOUNTY_STAR_K, FESTIVALS, MISSIONS, missionTurns } from '../../rules/fuweng/index.ts';
 
 export type TipId =
   | 'basics' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'
@@ -119,12 +119,15 @@ export const TIPS: Tip[] = [
   },
   {
     id: 'mission', open: 'convoy', title: '押运（纲运）',
-    lines: [
-      `在${MISSIONS.map((m) => m.from).join('、')}有时会有人托你押运一批官物（宋朝叫「纲」）：${MISSIONS.map((m) => `${m.name}（${m.from}→${m.via ? `${m.via}→` : ''}${m.to}，${m.turns} 回合，${m.reward} 两${m.yin ? ` + 盐引 ${m.yin} 张` : ''}${m.fromRound ? `，第 ${m.fromRound} 轮起才有` : ''}）`).join('；')}。`,
-      '接下后你背上插一面镖旗。限期内走到或经过目的地就交差：领赏银，官府 +1、商帮 +1。生辰纲要先经过黄泥冈，那里一半机会碰上晁盖他们来劫。',
-      '纲被劫走或过了期限，都罚 150 两、官府 -1。花 100 两雇镖师，被劫时比武 +2。一次只能押一趟，被通缉时接不到。',
-      '路上别家可能来劫，见「劫纲」。',
-    ],
+    // 限期跟棋盘走（大棋盘按路程算），每次显示时现算
+    get lines() {
+      return [
+        `在${MISSIONS.map((m) => m.from).join('、')}有时会有人托你押运一批官物（宋朝叫「纲」）：${MISSIONS.map((m) => `${m.name}（${m.from}→${m.via ? `${m.via}→` : ''}${m.to}，${missionTurns(m)} 回合，${m.reward} 两${m.yin ? ` + 盐引 ${m.yin} 张` : ''}${m.fromRound ? `，第 ${m.fromRound} 轮起才有` : ''}）`).join('；')}。`,
+        '接下后你背上插一面镖旗。限期内走到或经过目的地就交差：领赏银，官府 +1、商帮 +1。生辰纲要先经过黄泥冈，那里一半机会碰上晁盖他们来劫。',
+        '纲被劫走或过了期限，都罚 150 两、官府 -1。花 100 两雇镖师，被劫时比武 +2。一次只能押一趟，被通缉时接不到。',
+        '路上别家可能来劫，见「劫纲」。',
+      ];
+    },
   },
   {
     id: 'rob', open: 'convoy', title: '劫纲（护送 / 抢劫两派）',

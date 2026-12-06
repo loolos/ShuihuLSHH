@@ -1,6 +1,6 @@
 // 水浒大富翁（§15.42）：押运纲运——接镖、限期、七星劫生辰纲、劫纲和帮哪一边。
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
-import { BOARD } from './board.ts';
+import { BOARD, SMALL_BOARD } from './board.ts';
 import { REP_TOP, TROOP_COST } from './factions.ts';
 import type { Fuweng } from './game.ts';
 import { HERO_POWER } from './heroes.ts';
@@ -46,6 +46,16 @@ export const MISSIONS: Mission[] = [
   },
 ];
 
+/**
+ * 押运限几回合：小棋盘照 Mission.turns；大棋盘按路程算（每 7 格 1 回合再宽限 1 回合，小棋盘这样算正好就是 turns）。
+ */
+export function missionTurns(m: Mission): number {
+  if (BOARD === SMALL_BOARD) return m.turns;
+  const at = (x: string) => BOARD.findIndex((t) => t.name === x);
+  const d = (a: string, b: string) => (at(b) - at(a) + BOARD.length) % BOARD.length;
+  return Math.round((m.via ? d(m.from, m.via) + d(m.via, m.to) : d(m.from, m.to)) / 7) + 1;
+}
+
 /** 雇镖师的银子和加的力气 */
 export const GUARD_COST = 100;
 export const GUARD_POWER = 2;
@@ -81,7 +91,7 @@ export const convoyMethods = {
     if (p.cash >= this.inf(GUARD_COST)) options.unshift({ key: 'guard', label: `雇镖师押运（${this.inf(GUARD_COST)} 两，比武 +${GUARD_POWER}）` });
     return this.ask({
       kind: 'mission', who, ref, title: `押运${m.name}`,
-      text: `${m.text}从${m.from}送到${m.to}${m.via ? `（要先取道${m.via}）` : ''}，限 ${m.turns} 回合，赏银 ${this.inf(m.reward)} 两${m.yin && this.open('salt') ? `、盐引 ${m.yin} 张` : ''}，官府 +1、商帮 +1。路上别家可能劫纲；纲被劫走或误了期限，都罚 ${this.inf(MISSION_FINE)} 两、官府 -1。`,
+      text: `${m.text}从${m.from}送到${m.to}${m.via ? `（要先取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${this.inf(m.reward)} 两${m.yin && this.open('salt') ? `、盐引 ${m.yin} 张` : ''}，官府 +1、商帮 +1。路上别家可能劫纲；纲被劫走或误了期限，都罚 ${this.inf(MISSION_FINE)} 两、官府 -1。`,
       options,
     });
   },
@@ -90,14 +100,14 @@ export const convoyMethods = {
     const p = this.s.players[who], m = MISSIONS[ref];
     if (guard && p.cash >= this.inf(GUARD_COST)) this.cash(who, -this.inf(GUARD_COST));
     else guard = false;
-    p.convoy = { m: ref, left: m.turns + 1, via: false, guard };
-    this.log(`${p.name}接下${m.name}${guard ? `，花 ${this.inf(GUARD_COST)} 两雇了镖师` : ''}，限 ${m.turns} 回合送到${m.to}。`, who);
+    p.convoy = { m: ref, left: missionTurns(m) + 1, via: false, guard };
+    this.log(`${p.name}接下${m.name}${guard ? `，花 ${this.inf(GUARD_COST)} 两雇了镖师` : ''}，限 ${missionTurns(m)} 回合送到${m.to}。`, who);
   },
 
   /** 押运还剩几回合（显示用） */
   convoyLeft(this: Fuweng, who: number): number {
     const c = this.s.players[who].convoy;
-    return c ? Math.min(c.left, MISSIONS[c.m].turns) : 0;
+    return c ? Math.min(c.left, missionTurns(MISSIONS[c.m])) : 0;
   },
 
   /** 押运的走到一格：过了生辰纲的黄泥冈（七星聚义可能来劫）、到了地方就交差 */

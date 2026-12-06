@@ -167,6 +167,8 @@ export interface GameState {
   worth0?: number;
   /** 棋盘大小（旧档没有 = 小棋盘） */
   board?: BoardId;
+  /** 大棋盘是按真实方位重排以后开的局（2026-12-06；没有 = 旧排法 big1） */
+  geo?: boolean;
 }
 
 /**
