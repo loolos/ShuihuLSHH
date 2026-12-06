@@ -504,6 +504,42 @@ describe('水浒大富翁 · 宋代玩法', () => {
     }
   });
 
+  it('花钱结交：高唐州官府、十字坡绿林（钱归店主）、江州商帮，关系越高越贵（负责人 2026-12-06）', () => {
+    const run = (place: string, f: 'gov' | 'lulin' | 'shang', rep: number, owner: number | null = null) => {
+      const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 2 });
+      const me = g.s.players[0], i = tile(place);
+      me.rep[f] = rep;
+      if (owner !== null) g.s.owner[i] = owner;
+      walk(g, 0, i - 4, 4);
+      while ((g.s.phase as string) === 'choice' && g.s.prompt!.kind !== 'donate') g.choose(g.s.prompt!.options.length - 1);
+      return { g, me };
+    };
+    const { g, me } = run('江州', 'shang', 0);
+    expect(g.s.prompt?.kind).toBe('donate');
+    const cost = g.donateCost(0, '江州');
+    expect(cost).toBe(120);
+    g.take();
+    g.choose(0);
+    expect(me.rep.shang).toBe(1);
+    expect(g.take().some((b) => b.t === 'log' && b.text.includes('花了 120 两'))).toBe(true);
+    expect(run('江州', 'shang', 4).g.donateCost(0, '江州')).toBe(360);
+    expect(run('江州', 'shang', 5).g.s.prompt?.kind === 'donate').toBe(false);
+    // 十字坡有主：钱归店主
+    const r = run('十字坡酒店', 'lulin', 0, 1);
+    if (r.g.s.prompt?.kind === 'donate') {
+      r.g.take();
+      r.g.choose(0);
+      expect(r.g.take().some((b) => b.t === 'log' && b.text.includes('花了 100 两（进了'))).toBe(true);
+      expect(r.me.rep.lulin).toBe(1);
+    }
+    // 高唐州：被通缉的送礼，下回官差放过一次
+    const h = run('高唐州', 'gov', -2);
+    expect(h.g.s.prompt?.kind).toBe('donate');
+    h.g.choose(0);
+    expect(h.me.rep.gov).toBe(-1);
+    expect(h.me.shield).toBe(1);
+  });
+
   it('劫囚车：掷骰不大于绿林才劫成，劫一次绿林 -1（负责人 2026-12-06）', () => {
     const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 1 });
     const me = g.s.players[0];

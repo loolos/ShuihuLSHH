@@ -5,7 +5,7 @@ import { ARREST_P, REPORT_REWARD, BOUNTY_PER_STAR, FESTIVALS, MISSIONS } from '.
 export type TipId =
   | 'basics' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'
   | 'mission' | 'rob' | 'bounty' | 'raid' | 'festival'
-  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt';
+  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate';
 
 export interface Tip {
   id: TipId;
@@ -164,6 +164,13 @@ export const TIPS: Tip[] = [
       '宋朝盐归官卖。停在东京（榷货务）、大名府或江州（交引铺）可以买盐引，行价显示在顶上，每月涨落。押运军饷、锦囊「入中粮草」也能得盐引。',
       '停在沧州或无为军的盐场能全部兑出，每张卖行价 + 40 两。手里的盐引按行价算进身家，最多攥 6 张。',
       '抽到「蔡京改钞法」各家盐引作废一半。江州、石碣村还可能碰上贩私盐：赚得多，但官府 -1。',
+    ],
+  },
+  {
+    id: 'donate', title: '花钱结交',
+    lines: [
+      '停在这几处可以花钱换关系，一次停留换 1 点：高唐州给高知府进奉（官府 +1，底价 120 两；被通缉的送了礼，下回被官差认出放过一次）、十字坡包下孙二娘的酒店请客（绿林 +1，底价 100 两，酒店有主钱归店主）、江州在浔阳楼宴请客商（商帮 +1，底价 120 两）。',
+      '价钱跟着物价涨；关系越高越贵：底价 × (1 + 关系 ÷ 2)，关系 0 以下按底价。到 +5 就不再问。',
     ],
   },
   {

@@ -479,6 +479,7 @@ export class FuwengUI {
     if (ask?.kind === 'takeover') due.add('shang4');
     if (ask?.kind === 'raid') due.add(ask.options.some((o) => o.key === 'raid') ? 'raid' : 'gov3');
     if (ask?.kind === 'troops') due.add('gov2');
+    if (ask?.kind === 'donate') due.add('donate');
     const off = tipsOff();
     for (const t of TIPS) {
       if (!due.has(t.id) || this.tipsSeen.has(t.id)) continue;
