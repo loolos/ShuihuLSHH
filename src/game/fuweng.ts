@@ -14,6 +14,7 @@ import {
   EXPAND_NAMES,
   levelName,
   heroOf,
+  AID_ROUND,
   type Beat,
   type FightSide,
   type GameState,
@@ -480,6 +481,7 @@ export class FuwengUI {
     if (ask?.kind === 'raid') due.add(ask.options.some((o) => o.key === 'raid') ? 'raid' : 'gov3');
     if (ask?.kind === 'troops') due.add('gov2');
     if (ask?.kind === 'donate') due.add('donate');
+    if (s.round >= AID_ROUND && (g.leader() === me || g.laggard() === me)) due.add('catchup');
     const off = tipsOff();
     for (const t of TIPS) {
       if (!due.has(t.id) || this.tipsSeen.has(t.id)) continue;

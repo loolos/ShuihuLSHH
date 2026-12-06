@@ -522,6 +522,28 @@ describe('水浒大富翁 · 宋代玩法', () => {
     }
   });
 
+  it('追赶：第二年起梁山泊第一名少领两成、最后一名多领五成；劫富济贫取第一名一成现银分给最少的两家（负责人 2026-12-06）', () => {
+    const g = new Fuweng({ seats: seats(['wusong', 'linchong', 'chaijin']), rounds: 0, seed: 1 });
+    const P = g.s.players;
+    P[0].cash = 3000; P[1].cash = 1000; P[2].cash = 500;
+    const before = P.map((p) => p.cash);
+    g.s.round = 12;
+    (g as any).passGo(0);
+    expect(P[0].cash).toBe(before[0] + 150);
+    g.s.round = 13;
+    (g as any).passGo(0);
+    (g as any).passGo(1);
+    (g as any).passGo(2);
+    expect(P[0].cash).toBe(before[0] + 150 + 120);
+    expect(P[1].cash).toBe(before[1] + 150);
+    expect(P[2].cash).toBe(before[2] + 225);
+    const c = P.map((p) => p.cash), take = Math.round((c[0] * 0.1) / 2 / 5) * 5 * 2;
+    (g as any).applyFx(1, { t: 'robin' });
+    expect(P[0].cash).toBe(c[0] - take);
+    expect(P[1].cash).toBe(c[1] + take / 2);
+    expect(P[2].cash).toBe(c[2] + take / 2);
+  });
+
   it('花钱结交：高唐州官府、十字坡绿林（钱归店主）、江州商帮，关系越高越贵（负责人 2026-12-06）', () => {
     const run = (place: string, f: 'gov' | 'lulin' | 'shang', rep: number, owner: number | null = null) => {
       const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 2 });
@@ -530,6 +552,7 @@ describe('水浒大富翁 · 宋代玩法', () => {
       if (owner !== null) g.s.owner[i] = owner;
       walk(g, 0, i - 4, 4);
       while ((g.s.phase as string) === 'choice' && g.s.prompt!.kind !== 'donate') g.choose(g.s.prompt!.options.length - 1);
+      me.rep[f] = rep; // 路上的卡可能改了关系
       return { g, me };
     };
     const { g, me } = run('江州', 'shang', 0);
