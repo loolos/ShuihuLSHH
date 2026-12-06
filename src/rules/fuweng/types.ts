@@ -111,6 +111,8 @@ export interface FightSide {
   power: number;
   /** 加值逐项列出（负责人 2026-12-05：写清楚每样加几），如「本事 +1」「帮手 1 人 +2」 */
   parts: string[];
+  /** 花荣百发百中掷的两颗骰子（roll 是大的那颗） */
+  dice?: number[];
 }
 
 export type Phase =

@@ -588,6 +588,9 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 .fw-modal-box li { margin: 2px 0; }
 .fw-modal-check { display: flex; align-items: center; gap: 4px; margin-top: 10px; color: var(--muted); font-size: 14px; cursor: pointer; }
 .fw-modal-acts { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.fw-die-keep { color: #ffe08a; text-shadow: 0 0 6px #ffcf4a; }
+.fw-die-drop { opacity: 0.35; text-decoration: line-through; margin-right: 2px; }
+.fw-die-note { display: block; font-size: 16px; white-space: normal; }
 .fw-route-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
 .fw-route-svg polyline { fill: none; stroke-linejoin: round; stroke-linecap: round; }
 .fw-route-svg .under { stroke-width: 8; }

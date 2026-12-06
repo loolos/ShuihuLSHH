@@ -34,6 +34,8 @@ export class Fuweng {
   builtHere = 0;
   /** 刚劫寨得手的地块：这回不交过路银 */
   raided = -1;
+  /** 花荣百发百中这一架掷的两颗骰子（比武动画里两颗都显示；负责人 2026-12-06） */
+  shots = new Map<number, number[]>();
   /** 劫寨出手前的绿林（加值按这个算） */
   raidLulin: number | null = null;
 

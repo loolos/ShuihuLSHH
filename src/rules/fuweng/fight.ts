@@ -32,6 +32,8 @@ export const fightMethods = {
     // 花荣百步穿杨（负责人 2026-12-06）：停下的地方往前 ARROW_RANGE 格内的也射得着（只算劫纲、拿人）
     const ahead = new Set<number>();
     if (me.hero === 'huarong') for (let k = 1; k <= ARROW_RANGE; k++) ahead.add((me.pos + k) % BOARD.length);
+    // 负责人 2026-12-06：路上走过一个要犯、停下后射程里也有一个，优先射远的那个（有放箭的加成）
+    const arrowTarget = s.players.some((q, j) => j !== who && !q.out && !q.jail && !path.has(q.pos) && ahead.has(q.pos) && this.wanted(j));
     for (let d = 1; d < s.players.length; d++) {
       const j = (who + d) % s.players.length, q = s.players[j];
       if (q.out || q.jail) continue;
@@ -64,7 +66,7 @@ export const fightMethods = {
       }
       // 负责人 2026-12-05：只有拿人的一方走动、路过被通缉的人时才能拿；被通缉的自己走过别人身边不算
       const wm = this.wanted(who), wj = this.wanted(j);
-      if (!wm && wj && this.open('law')) {
+      if (!wm && wj && this.open('law') && !(near && arrowTarget)) {
         const hunter = who, target = j, stars = wj;
         const fb: Fight = { kind: 'bounty', def: target, atk: hunter, defs: [], atks: [], resume: 0, at: 0, ranged };
         const pc = Math.round(this.fightOdds(fb) * 100);
@@ -89,11 +91,18 @@ export const fightMethods = {
     return 'go';
   },
 
+  /** 比武一方的骰子（花荣掷了两颗就带上两颗，动画里都画出来） */
+  shotOf(this: Fuweng, who: number): { dice?: number[] } {
+    const d = this.shots.get(who);
+    return d ? { dice: d } : {};
+  },
+
   /** 花荣百发百中：比武掷两颗骰子取大的（负责人 2026-12-06） */
   sureShot(this: Fuweng, who: number, v: number): number {
     const p = this.s.players[who];
     if (p.hero !== 'huarong') return v;
     const n = this.die(), best = Math.max(v, n);
+    this.shots.set(who, [v, n]);
     this.log(`${p.name}百发百中：掷了 ${v} 和 ${n}，取 ${best}。`, who);
     return best;
   },
@@ -190,6 +199,7 @@ export const fightMethods = {
       this.log(`${P[k].name}这一架打完，酒劲也过了。`, k);
     }
     for (const k of [f.atk, f.def]) P[k].fury = undefined;
+    this.shots.clear();
     const x = this.sureShot(f.atk, this.die()), y = this.sureShot(f.def, this.die());
     const side = (lead: number, help: number[]) => [lead, ...help].map((k) => P[k].name).join('、');
     const atkWin = x + a > y + d;
@@ -199,8 +209,8 @@ export const fightMethods = {
     this.beats.push({
       t: 'fight', who: f.atk, atkWin,
       title: convoy ? `劫${MISSIONS[P[f.def].convoy!.m].name}` : f.kind === 'revenge' ? '有仇必报' : f.kind === 'axe' ? '双斧开路' : `悬赏拿人（通缉${'★'.repeat(this.wanted(f.def))}）`,
-      atk: { ids: [f.atk, ...f.atks], label: convoy ? '劫纲' : f.kind === 'revenge' ? '寻仇' : f.kind === 'axe' ? '抡斧' : '拿人', roll: x, power: a, parts: aParts },
-      def: { ids: [f.def, ...f.defs], label: convoy ? '护送' : f.kind === 'revenge' ? '仇家' : f.kind === 'axe' ? '挨打' : '被通缉', roll: y, power: d, parts: dParts },
+      atk: { ids: [f.atk, ...f.atks], label: convoy ? '劫纲' : f.kind === 'revenge' ? '寻仇' : f.kind === 'axe' ? '抡斧' : '拿人', roll: x, power: a, parts: aParts, ...this.shotOf(f.atk) },
+      def: { ids: [f.def, ...f.defs], label: convoy ? '护送' : f.kind === 'revenge' ? '仇家' : f.kind === 'axe' ? '挨打' : '被通缉', roll: y, power: d, parts: dParts, ...this.shotOf(f.def) },
     });
     const how = (roll: number, parts: string[]) => `掷 ${roll}${parts.map((t) => `，${t}`).join('')}，共 ${roll + sum(parts)}`;
     const sum = (parts: string[]) => parts.reduce((t, x) => t + Number(x.split('+').pop()), 0);
