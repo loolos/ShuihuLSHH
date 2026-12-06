@@ -328,7 +328,7 @@ export const RAID_REP = 3, RAID_COST = 2;
 /** 官府用掉人情（负责人 2026-12-05）：查封（要几点、用几点、封几轮）、陷害（要几点、用几点、对方官府降几）、调兵护纲（要几点、用几点、比武加几） */
 /** 查封：官府 ≥3 用 1 点（负责人 2026-12-06：原 2 点太多）；封几回合掷一颗骰子（负责人 2026-12-05） */
 export const SEAL_REP = 3, SEAL_COST = 1;
-export const FRAME_REP = 4, FRAME_COST = 3, FRAME_HIT = 2;
+export const FRAME_REP = 4, FRAME_COST = 2, FRAME_HIT = 2;
 export const TROOP_REP = 2, TROOP_COST = 1, TROOP_POWER = 2;
 const PASS_GO = 150;
 /** 吴用重掷：开局几次、经过梁山泊补几次、最多存几次（负责人 2026-12-06：整局 2 次太少）：开局 1 次，用掉后每经过两回梁山泊补回一次，最多存一次 */
@@ -1029,7 +1029,7 @@ export class Fuweng {
     });
   }
 
-  /** 官府 +4 以上：用掉 3 点官府人情，买通衙门陷害一家，对方官府 -2（负责人 2026-12-05） */
+  /** 官府 +4 以上：用掉 2 点官府人情（负责人 2026-12-06 由 3 改 2），买通衙门陷害一家，对方官府 -2（负责人 2026-12-05） */
   canFrame(): boolean {
     const s = this.s, p = this.cur;
     return s.phase === 'start' && !p.jail && p.rep.gov >= FRAME_REP && s.players.some((q, k) => k !== s.turn && !q.out);
