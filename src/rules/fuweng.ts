@@ -2,7 +2,7 @@
 // 纯规则，不依赖界面；界面在 src/game/fuweng.ts。设计见 docs/design/15.42.md。
 import { EVENTS, FACTION_NAMES, REP_MAX, REP_MIN, REP_TOP, type Faction, type Fx, type PlaceEvent } from './fuweng-events.ts';
 import {
-  BOUNTY_FAIL, BOUNTY_PER_STAR, SMUGGLE_SALT_DROP, SMUGGLE_FINE, SMUGGLE_REPORT_REWARD, SMUGGLE_CATCH, ARREST_P, REPORT_REWARD, GUARD_COST, GUARD_POWER, HELP_FEE, HERO_POWER, LEADER_SHARE, LOOT_SHARE, MISSION_FINE, MISSIONS, NPC_ROB_P, NPC_ROB_POWER,
+  BOUNTY_FAIL, BOUNTY_PER_STAR, SMUGGLE_SALT_DROP, ARREST_P, REPORT_REWARD, GUARD_COST, GUARD_POWER, HELP_FEE, HERO_POWER, LEADER_SHARE, LOOT_SHARE, MISSION_FINE, MISSIONS, NPC_ROB_P, NPC_ROB_POWER,
   ROB_FINE, SALT_BUY_AT, SALT_BUY_NOTE, SALT_MAX, SALT_MIN, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE, SALT_START, SHANG_SALT_BONUS, SHANG_INN_BONUS, SHANG_PORTS, TAKEOVER_RATE, TAKEOVER_REP, WATER_TILES, YIN_MAX,
   JINGKANG_ROUND, dateOf, festivalOf, winChance,
 } from './fuweng-song.ts';
@@ -214,7 +214,7 @@ export interface Convoy {
   guard: boolean;
 }
 
-export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate' | 'report';
+export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate';
 
 /** 等人做的选择；who 不一定是当前回合的人（路过的押运队、被拿的人、帮哪一边） */
 export interface Prompt {
@@ -1240,20 +1240,6 @@ export class Fuweng {
     return winChance(a, d);
   }
 
-  /** 贩私盐以后问别家举不举报（排队，一人举报就停；负责人 2026-12-06） */
-  private queueReport(who: number, pr: Prompt) {
-    const s = this.s, P = s.players, fine = this.inf(SMUGGLE_FINE), reward = this.inf(SMUGGLE_REPORT_REWARD);
-    P.forEach((q, j) => {
-      if (j === who || q.out || q.jail) return;
-      s.queue!.push({
-        kind: 'report', who: j, other: who, resume: pr.resume, at: pr.at,
-        title: `${P[who].name}贩私盐`,
-        text: `${P[who].name}搭了李俊的船贩私盐，盐引行价跌到 ${s.salt} 两。告到衙门，官差去江上搜船，掷一颗骰子 ${SMUGGLE_CATCH} 点以上查获：${P[who].name}罚银 ${fine} 两、官府 -1，你领 ${reward} 两举报赏、官府 +1。不管查没查到，绿林都会骂你告密，绿林 -1。`,
-        options: [{ key: 'report', label: `举报（查获得 ${reward} 两、官府 +1；绿林 -1）` }, { key: 'no', label: '不管闲事' }],
-      });
-    });
-  }
-
   /** 劫纲开打前问其他人帮哪边（排队，一人一问） */
   private queueJoin() {
     const s = this.s, f = s.fight!, m = MISSIONS[s.players[f.def].convoy!.m];
@@ -1407,34 +1393,8 @@ export class Fuweng {
     s.phase = 'done';
     this.log(`${P[who].name}：${label}`, who);
     switch (pr.kind) {
-      case 'event': {
-        const fxs = EVENTS[pr.ref!].options![Number(key)].fx;
-        this.applyAll(mover, fxs);
-        if (fxs.some((f) => f.t === 'smuggle') && !P[mover].out) this.queueReport(mover, pr);
-        break;
-      }
-      case 'report':
-        if (key === 'report') {
-          const k = pr.other!, fine = this.inf(SMUGGLE_FINE), reward = this.inf(SMUGGLE_REPORT_REWARD);
-          // 一人举报就够了，后面的不再问
-          s.queue = s.queue!.filter((q) => q.kind !== 'report');
-          // 官差去江上搜船：掷一颗骰子 3 点以上查获（三分之二）；没搜着举报的也落了个告密的名声
-          const d = this.die();
-          this.beats.push({ t: 'dice', who, dice: [d] });
-          if (d < SMUGGLE_CATCH) {
-            this.event(k, '私盐被举报', `${P[who].name}到衙门告发${P[k].name}贩私盐，官差去江上搜船（掷出 ${d} 点），李俊早把船撑走了，没搜着。${P[who].name}白落了个告密的名声，绿林 -1。`);
-            this.repFx(who, 'lulin', -1);
-            break;
-          }
-          this.event(k, '私盐被举报', `${P[who].name}到衙门告发${P[k].name}贩私盐，官差去江上搜船（掷出 ${d} 点），查获了私盐：罚银 ${fine} 两、官府 -1；${P[who].name}领了 ${reward} 两举报赏，官府 +1，绿林里的人都骂他告密，绿林 -1。`);
-          this.log(`${P[k].name}贩私盐被查获，罚银 ${fine} 两。`, k);
-          this.charge(k, fine, null);
-          this.repFx(k, 'gov', -1);
-          this.log(`${P[who].name}领举报赏 ${reward} 两。`, who);
-          this.cash(who, reward);
-          this.repFx(who, 'gov', 1);
-          this.repFx(who, 'lulin', -1);
-        }
+      case 'event':
+        this.applyAll(mover, EVENTS[pr.ref!].options![Number(key)].fx);
         break;
       case 'mission':
         if (key !== 'no') this.takeMission(mover, pr.ref!, key === 'guard');
@@ -2089,7 +2049,8 @@ export class Fuweng {
           else if (fx.t === 'pot') v += s.pot;
           else if (fx.t === 'gamble') v += this.inf(fx.step) * 2.5 - this.inf(fx.n) * (p.cash < this.inf(fx.n) + 100 ? 3 : 1);
           else if (fx.t === 'jail') v -= 200;
-          else if (fx.t === 'smuggle') v -= 0.35 * (this.inf(SMUGGLE_FINE) + 80) + p.yin * SMUGGLE_SALT_DROP;
+          else if (fx.t === 'saltPrice') v += p.yin * fx.n;
+          else if (fx.t === 'smuggle') v -= p.yin * SMUGGLE_SALT_DROP;
           else if (fx.t === 'skip') v -= 100;
           else if (fx.t === 'rep') {
             if (fx.f === 'gov') {
@@ -2143,12 +2104,6 @@ export class Fuweng {
         const name = BOARD[pr.ref!].name, d = DONATE_PLACES[name], cost = this.donateCost(who, name);
         if (p.cash < cost * 3) return -100;
         return this.repValue(who, d.f, 1) + (d.f === 'gov' && this.wanted(who) ? 60 : 0) - cost * 0.8;
-      }
-      case 'report': {
-        // 举报赏 + 关系；手里有盐引的更恨私盐
-        if (key === 'no') return 0;
-        const odds = (7 - SMUGGLE_CATCH) / 6;
-        return odds * (this.inf(SMUGGLE_REPORT_REWARD) + this.repValue(who, 'gov', 1) + p.yin * 10) + this.repValue(who, 'lulin', -1) - 30;
       }
       case 'bribe': {
         // 只给身家比自己高的加罪：对方多坐几回合、出狱多花钱
@@ -2207,9 +2162,6 @@ export class Fuweng {
         break;
       case 'bribe':
         if (key !== 'no') target = Number(key);
-        break;
-      case 'report':
-        if (key === 'report') target = pr.other!;
         break;
       case 'join':
         if (key === 'atk') target = this.s.fight!.def;

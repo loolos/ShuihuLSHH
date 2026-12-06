@@ -96,12 +96,8 @@ export const SHANG_PORTS = ['东京', '大名府', '江州', '快活林'];
 /** 京城榷货务卖盐引，大名府、江州有交引铺倒卖（负责人 2026-12-05 嫌盐引少见，多开两处）；盐场兑盐 */
 export const SALT_BUY_AT = ['东京', '大名府', '江州'];
 export const SALT_SELL_AT = ['沧州', '无为军'];
-/** 贩私盐（负责人 2026-12-06：可以举报、影响盐引行价）：私盐冲了官盐的行市，行价跌多少 */
+/** 贩私盐（负责人 2026-12-06：停在这格的人可以一起卖或者举报，影响盐引行价）：一起卖，私盐冲了行市，行价跌多少；举报，私盐船被查，行价涨多少 */
 export const SMUGGLE_SALT_DROP = 20;
-/** 举报贩私盐：查获罚银（随物价）、举报赏（随物价） */
-export const SMUGGLE_FINE = 150, SMUGGLE_REPORT_REWARD = 60;
-/** 举报以后官差搜船：掷一颗骰子几点以上查获 */
-export const SMUGGLE_CATCH = 3;
 export const SALT_SELL_NOTE: Record<string, string> = { 沧州: '长芦盐场', 无为军: '淮南盐场' };
 export const SALT_BUY_NOTE: Record<string, string> = { 东京: '榷货务', 大名府: '交引铺', 江州: '交引铺' };
 
