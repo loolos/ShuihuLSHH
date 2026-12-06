@@ -1124,6 +1124,8 @@ export class Fuweng {
     } else {
       if (P[f.def].rep.lulin >= 2) add(dParts, '绿林兄弟相助', 1);
       if (P[f.atk].rep.gov >= 2) add(aParts, '官府派人', 1);
+      // 负责人 2026-12-06：商帮 +4 以上也 +1，客商盼着世道太平
+      if (P[f.atk].rep.shang >= REP_TOP) add(aParts, '商帮出资悬赏', 1);
     }
     const sum = (parts: string[]) => parts.reduce((t, x) => t + Number(x.split('+').pop()), 0);
     return { a: sum(aParts), d: sum(dParts), aParts, dParts };
