@@ -466,6 +466,8 @@ export class FuwengUI {
     if (p.jail || ask?.kind === 'bribe') due.add('jail');
     if (ask?.kind === 'event') due.add('choice');
     if (ask?.kind === 'steal') due.add('steal');
+    if (ask?.kind === 'revenge') due.add('revenge');
+    if (ask?.kind === 'drink') due.add('drink');
     const rep = JSON.stringify(p.rep);
     if (this.repShown !== null && rep !== this.repShown) {
       due.add('rep');

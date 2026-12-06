@@ -6,7 +6,7 @@ import { ARREST_P, REPORT_REWARD, BOUNTY_PER_STAR, BOUNTY_STAR_K, FESTIVALS, MIS
 export type TipId =
   | 'basics' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'
   | 'mission' | 'rob' | 'bounty' | 'raid' | 'festival'
-  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal';
+  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink';
 
 export interface Tip {
   id: TipId;
@@ -142,6 +142,17 @@ export const TIPS: Tip[] = [
       `你走动时路上（走过或停下的格子）碰上被通缉的人（你自己没被通缉），可以拿他领赏：1–5 颗星分别是 ${BOUNTY_STAR_K.slice(1).map((k) => Math.round((BOUNTY_PER_STAR * k) / 5) * 5).join(' / ')} 两（跟着物价涨）。只有拿人的一方走过去才算，被通缉的自己走过别人身边不会被拿。`,
       '比武：两边各掷一颗骰子加本事，没有帮手；你官府 +2 以上 +1、商帮 +4 以上 +1（客商盼世道太平），对方绿林 +2 以上 +1；平手算被拿的赢。拿住了：你官府 +1、绿林 -1；对方押进牢城营，对方绿林越高越可能被兄弟劫了囚车（掷骰不大于对方绿林就劫成，劫一次绿林 -1）。拿不住：赔对方 60 两汤药钱。',
     ],
+  },
+  {
+    id: 'revenge', title: '武松：有仇必报',
+    lines: [
+      '谁收了武松的过路银、劫了他的纲、拿他送官、举报他、陷害他、买通差拨害他、偷他的钱，武松就记下这笔仇（只记最近一笔，一笔最多记 200 两，随物价）。',
+      '三回合内两人碰上（谁走过谁都算），武松可以寻仇：两边各掷一颗骰子加本事和醉意，平手算仇家赢。赢了加倍讨回那笔钱、官府 -1；输了赔 60 两汤药钱（随物价）。寻不寻这笔仇都了结。',
+    ],
+  },
+  {
+    id: 'drink', title: '武松：三碗不过冈',
+    lines: ['武松停在酒店或盖到酒肆以上的州县，可以喝酒：每碗 10 两（随物价，有主的给店主），每碗比武 +1，最多 3 碗，醉意管 3 回合。一次喝两碗以上掷一颗骰子，不大于碗数减一就醉倒，下回合歇一回合。'],
   },
   {
     id: 'steal', title: '时迁偷钱',

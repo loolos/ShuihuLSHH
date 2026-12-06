@@ -118,11 +118,10 @@ export const HEROES: HeroDef[] = [
   { id: 'linchong', name: '林冲', nick: '豹子头', skill: '禁军教头', text: '别人停在他的地上，过路银多收四分之一；发配牢城营后下回合直接出狱。', face: 11 },
   { id: 'luzhishen', name: '鲁智深', nick: '花和尚', skill: '占山为王', text: '自己山寨的过路银翻倍。', face: 16 },
   { id: 'chaijin', name: '柴进', nick: '小旋风', skill: '大官人', text: '开局多带 300 两，买地、盖楼、扩建九折；停在自己的地上一次能连盖两级（别人一次一级）。', face: 26 },
-  { id: 'wusong', name: '武松', nick: '行者', skill: '打虎英雄', text: '在阳谷县、景阳冈、孟州不交过路银。', face: 'faces/wusong.png' },
+  { id: 'wusong', name: '武松', nick: '行者', skill: '打虎英雄', text: '有仇必报：谁收了他过路银、偷他劫他拿他害他，三回合内两人碰上（谁走到谁都算）可以寻仇比武，赢了加倍讨回。三碗不过冈：停在酒店或酒肆以上的州县能喝酒，每碗比武 +1，醉意管 3 回合，喝多了可能醉倒歇一回合。', face: 'faces/wusong.png' },
   { id: 'daizong', name: '戴宗', nick: '神行太保', skill: '神行法', text: '每次可选掷 1、2 或 3 颗骰子（只有掷 2 颗算对子）。', face: 'faces/daizong.png' },
   { id: 'shiqian', name: '时迁', nick: '鼓上蚤', skill: '飞檐走壁', text: '交过路银时有四分之一的机会溜走不交；停在有别家好汉的格子上可以偷钱，掷骰定偷多少。', face: 'faces/shiqian.png' },
 ];
-const WUSONG_FREE = new Set(['阳谷县', '景阳冈', '孟州']);
 export const heroOf = (id: HeroId) => HEROES.find((h) => h.id === id)!;
 
 // ---------------------------------------------------------------- 卡
@@ -202,6 +201,10 @@ export interface Player {
   yin: number;
   /** 高唐州进奉换来的人情：下回被官差认出时放过一次（负责人 2026-12-06） */
   shield?: number;
+  /** 武松记的仇（负责人 2026-12-06：有仇必报）：仇家、那笔账、到第几轮为止、怎么结的仇 */
+  grudge?: { who: number; amt: number; until: number; why: string };
+  /** 武松的醉意（三碗不过冈）：几碗（每碗比武 +1）、还剩几回合 */
+  drunk?: { n: number; left: number };
 }
 
 export interface Convoy {
@@ -214,7 +217,7 @@ export interface Convoy {
   guard: boolean;
 }
 
-export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate' | 'steal';
+export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate' | 'steal' | 'revenge' | 'drink';
 
 /** 等人做的选择；who 不一定是当前回合的人（路过的押运队、被拿的人、帮哪一边） */
 export interface Prompt {
@@ -236,11 +239,13 @@ export interface Prompt {
 
 /** 正在凑人的一场架：押运（护送 / 劫纲两派）或拿人 */
 export interface Fight {
-  kind: 'convoy' | 'bounty' | 'raid';
+  kind: 'convoy' | 'bounty' | 'raid' | 'revenge';
   /** 押运的调了官兵护纲 */
   troops?: boolean;
   /** 劫寨：哪一块地 */
   tile?: number;
+  /** 寻仇：那笔账 */
+  amt?: number;
   /** 防守方（押运的、被通缉的）和进攻方（劫纲的、拿人的）带头的 */
   def: number;
   atk: number;
@@ -327,7 +332,7 @@ export interface GameState {
 
 const START_CASH = 1500;
 /** arrive() 的步数（选完事以后从哪一步接着走；走完就照常结算） */
-const ARRIVE_STEPS = 10;
+const ARRIVE_STEPS = 11;
 /** 停下拿钱换声望的地方（负责人 2026-12-06 挑的三处）：底价跟着物价涨，关系越高越贵（底价 × max(1, 1 + 关系/2)），一次停留换 1 点 */
 export const DONATE_PLACES: Record<string, { f: Faction; base: number; title: string; text: string; label: string }> = {
   高唐州: { f: 'gov', base: 120, title: '高知府府上进奉', text: '高唐州知府高廉是高太尉的兄弟，府上收礼从不推辞。', label: '进奉' },
@@ -337,6 +342,10 @@ export const DONATE_PLACES: Record<string, { f: Faction; base: number; title: st
 /** 停在牢城营探监：使钱买通差拨，给牢里的一家罪加一等（官府 -1、通缉多一星；负责人 2026-12-06），跟着物价涨 */
 export const BRIBE_COST = 100;
 /** 时迁停在有别家好汉的格子上可以偷钱：掷一颗骰子，每点偷对方现银的 STEAL_PCT（负责人 2026-12-06：按对方银两的比例） */
+/** 武松有仇必报：记仇管几轮、寻仇赢了讨回几倍、输了赔多少（负责人 2026-12-06） */
+export const GRUDGE_ROUNDS = 3, REVENGE_MUL = 2, REVENGE_FAIL = 60, GRUDGE_CAP = 200;
+/** 武松三碗不过冈：最多几碗、醉意管几回合、每碗酒钱 */
+export const DRUNK_MAX = 3, DRUNK_TURNS = 3, DRINK_COST = 10;
 export const STEAL_PCT = 0.015;
 /** 劫寨（负责人 2026-12-05）：盖到第几级起别家能劫；最多拆几级；每点赢面抢走几成过路银；输了的汤药钱（每差一点再加一份）；输几点以上被庄客拿住送官 */
 export const RAID_LEVEL = 3, RAID_MAX_DOWN = 3, RAID_LOOT = 0.2, RAID_FEE = 50, RAID_JAIL_DIFF = 3;
@@ -1016,6 +1025,7 @@ export class Fuweng {
         const reward = this.starPay(REPORT_REWARD, stars);
         this.log(`${s.players[owner].name}举报有功，官府赏 ${reward} 两。`, owner);
         this.cash(owner, reward);
+        this.grudge(who, owner, reward, '举报他让官差拿人');
         // 负责人 2026-12-06：被拿也得先交过路银（原先这回不交）
         this.payRent(who, p.pos);
         if (p.out) return 'stop';
@@ -1043,6 +1053,8 @@ export class Fuweng {
         return this.offerDonate(who);
       case 9:
         return this.offerSteal(who);
+      case 10:
+        return this.offerDrink(who);
       case 6:
         // 依次：好汉专属、要选择的、随机的；碰上一件就停
         for (const e of EVENTS) {
@@ -1070,6 +1082,18 @@ export class Fuweng {
     for (let d = 1; d < s.players.length; d++) {
       const j = (who + d) % s.players.length, q = s.players[j];
       if (q.out || q.jail || !path.has(q.pos)) continue;
+      // 负责人 2026-12-06：武松有仇必报，三回合内两人碰上，谁走到谁都算
+      const avenger = this.grudgeOn(who, j) ? who : this.grudgeOn(j, who) ? j : -1;
+      if (avenger >= 0) {
+        const foe = avenger === who ? j : who, g = s.players[avenger].grudge!;
+        const fr: Fight = { kind: 'revenge', def: foe, atk: avenger, defs: [], atks: [], resume: 0, at: 0 };
+        const pc = Math.round(this.fightOdds(fr) * 100);
+        return this.ask({
+          kind: 'revenge', who: avenger, other: foe, title: '有仇必报',
+          text: `${s.players[foe].name}${g.why}，这笔账武松还记着（${g.amt} 两）。寻仇比武各掷一颗骰子再加：${this.powerText(fr)}。赢了讨回 ${g.amt * REVENGE_MUL} 两、官府 -1；输了赔 ${this.inf(REVENGE_FAIL)} 两汤药钱。不管寻不寻，这笔仇都算了结。胜算约 ${pc}%。`,
+          options: [{ key: 'go', label: `寻仇（讨回 ${g.amt * REVENGE_MUL} 两）` }, { key: 'no', label: '算了' }],
+        });
+      }
       // 负责人 2026-12-06：和拿人一样，要劫的人自己走过押运的才算；押运的走过别人身边不问
       if (!me.convoy && q.convoy) {
         const carrier = j, robber = who;
@@ -1116,6 +1140,35 @@ export class Fuweng {
       kind: 'donate', who, ref: p.pos, title: d.title,
       text: `${d.text}花 ${cost} 两${toOwner ? `（给店主${s.players[o!].name}）` : ''}，${FACTION_NAMES[d.f]} +1。关系越高，要花的越多。${extra}`,
       options: [{ key: 'pay', label: `${d.label}（${cost} 两，${FACTION_NAMES[d.f]} +1）` }, { key: 'no', label: '不了' }],
+    });
+  }
+
+  /** 武松（avenger）这会儿记着 foe 的仇 */
+  private grudgeOn(avenger: number, foe: number): boolean {
+    const g = this.s.players[avenger].grudge;
+    return !!g && g.who === foe && g.until >= this.s.round && !this.s.players[avenger].jail;
+  }
+  /** 武松吃了亏就记仇（只记最近一笔） */
+  private grudge(victim: number, foe: number | null, amt: number, why: string) {
+    const s = this.s, p = s.players[victim];
+    if (p.hero !== 'wusong' || foe === null || foe === victim || p.out || s.players[foe].out || amt <= 0) return;
+    amt = Math.min(amt, this.inf(GRUDGE_CAP)); // 记的账有上限（随物价），后期过路银太大
+    p.grudge = { who: foe, amt, until: s.round + GRUDGE_ROUNDS, why };
+    this.log(`${p.name}记下了${s.players[foe].name}的仇（${amt} 两），${GRUDGE_ROUNDS} 回合内碰上可以寻仇。`, victim);
+  }
+
+  /** 武松停在酒店或酒肆以上的州县：三碗不过冈（负责人 2026-12-06） */
+  private offerDrink(who: number): 'go' | 'ask' {
+    const s = this.s, p = s.players[who], i = p.pos, t = BOARD[i];
+    if (p.hero !== 'wusong' || p.jail || p.out) return 'go';
+    if (!(t.kind === 'inn' || (t.kind === 'town' && s.level[i] >= 2))) return 'go';
+    const have = p.drunk?.n ?? 0, room = DRUNK_MAX - have, cost = this.inf(DRINK_COST);
+    if (room <= 0 || p.cash < cost * 3) return 'go';
+    const opts = [1, 2, 3].filter((b) => b <= room).map((b) => ({ key: String(b), label: `喝 ${b} 碗（${cost * b} 两${b > 1 ? `，${b - 1}/6 醉倒` : ''}）` }));
+    return this.ask({
+      kind: 'drink', who, title: '三碗不过冈',
+      text: `${t.name}有好酒。武松每喝一碗，比武（劫纲、护纲、拿人、寻仇、劫寨）+1，最多 ${DRUNK_MAX} 碗，醉意管 ${DRUNK_TURNS} 回合（再喝重新算）。一次喝两碗以上，掷骰不大于碗数减一就醉倒，下回合歇一回合。${have ? `现在已经有 ${have} 碗的醉意。` : ''}`,
+      options: [...opts, { key: 'no', label: '不喝' }],
     });
   }
 
@@ -1191,6 +1244,7 @@ export class Fuweng {
     this.event(s.turn, '陷害', `${p.name}买通衙门，在${q.name}名下栽了一桩官司。`);
     this.repFx(s.turn, 'gov', -FRAME_COST);
     this.repFx(target, 'gov', -FRAME_HIT);
+    this.grudge(target, s.turn, this.inf(100), '买通衙门陷害他');
     return true;
   }
 
@@ -1257,6 +1311,7 @@ export class Fuweng {
     const add = (parts: string[], label: string, n: number) => n && parts.push(`${label} +${n}`);
     const base = (parts: string[], lead: number, help: number) => {
       add(parts, '本事', HERO_POWER[P[lead].hero] ?? 0);
+      add(parts, '醉意', P[lead].drunk?.n ?? 0);
       add(parts, `帮手 ${help} 人`, 2 * help);
     };
     base(aParts, f.atk, f.atks.length);
@@ -1276,7 +1331,7 @@ export class Fuweng {
       if (P[f.atk].rep.lulin >= 2) add(aParts, '绿林兄弟助阵', 1);
       // 负责人 2026-12-05：自己每有一座山寨，劫纲、劫寨时 +1
       add(aParts, `自家山寨 ${this.countKind(f.atk, 'camp')} 座出人`, this.countKind(f.atk, 'camp'));
-    } else {
+    } else if (f.kind === 'bounty') {
       if (P[f.def].rep.lulin >= 2) add(dParts, '绿林兄弟相助', 1);
       if (P[f.atk].rep.gov >= 2) add(aParts, '官府派人', 1);
       // 负责人 2026-12-06：商帮 +4 以上也 +1，客商盼着世道太平
@@ -1289,7 +1344,7 @@ export class Fuweng {
   private powerText(f: Fight): string {
     const { aParts, dParts } = this.fightPower(f), P = this.s.players;
     const one = (k: number, parts: string[]) => `${P[k].name}：${parts.length ? parts.join('、') : '不加'}`;
-    return `${one(f.atk, aParts)}；${one(f.def, dParts)}；平手算${f.kind === 'convoy' ? '押运' : f.kind === 'raid' ? '守寨' : '被拿'}的赢`;
+    return `${one(f.atk, aParts)}；${one(f.def, dParts)}；平手算${f.kind === 'convoy' ? '押运' : f.kind === 'raid' ? '守寨' : f.kind === 'revenge' ? '仇家' : '被拿'}的赢`;
   }
   /** 进攻方赢的机会 */
   fightOdds(f: Fight): number {
@@ -1333,9 +1388,9 @@ export class Fuweng {
     if (f.kind === 'raid') return this.resolveRaid(f, x + a - (y + d), x, y, a, d, aParts, dParts);
     this.beats.push({
       t: 'fight', who: f.atk, atkWin,
-      title: convoy ? `劫${MISSIONS[P[f.def].convoy!.m].name}` : `悬赏拿人（通缉${'★'.repeat(this.wanted(f.def))}）`,
-      atk: { ids: [f.atk, ...f.atks], label: convoy ? '劫纲' : '拿人', roll: x, power: a, parts: aParts },
-      def: { ids: [f.def, ...f.defs], label: convoy ? '护送' : '被通缉', roll: y, power: d, parts: dParts },
+      title: convoy ? `劫${MISSIONS[P[f.def].convoy!.m].name}` : f.kind === 'revenge' ? '有仇必报' : `悬赏拿人（通缉${'★'.repeat(this.wanted(f.def))}）`,
+      atk: { ids: [f.atk, ...f.atks], label: convoy ? '劫纲' : f.kind === 'revenge' ? '寻仇' : '拿人', roll: x, power: a, parts: aParts },
+      def: { ids: [f.def, ...f.defs], label: convoy ? '护送' : f.kind === 'revenge' ? '仇家' : '被通缉', roll: y, power: d, parts: dParts },
     });
     const how = (roll: number, parts: string[]) => `掷 ${roll}${parts.map((t) => `，${t}`).join('')}，共 ${roll + sum(parts)}`;
     const sum = (parts: string[]) => parts.reduce((t, x) => t + Number(x.split('+').pop()), 0);
@@ -1359,6 +1414,7 @@ export class Fuweng {
         this.log(`${P[f.def].name}失陷官物，和误期一样罚银 ${this.inf(MISSION_FINE)} 两。`, f.def);
         this.charge(f.def, this.inf(MISSION_FINE), null);
         this.repFx(f.def, 'gov', -1);
+        this.grudge(f.def, f.atk, this.inf(MISSION_FINE), `劫了他押的${m.name}`);
       } else {
         const caught = y + d - (x + a) >= ROB_JAIL_DIFF;
         this.event(f.def, `${m.name}保住了`, `${score}。${side(f.def, f.defs)}打退了劫纲的，劫匪每人赔 ${this.inf(ROB_FINE)} 两${caught ? `，主犯${P[f.atk].name}输了 ${ROB_JAIL_DIFF} 点以上，当场被拿住送了官` : ''}${f.defs.length ? `；${P[f.def].name}谢帮手${f.defs.map((k) => P[k].name).join('、')}每人 ${this.inf(HELP_FEE)} 两` : ''}。`);
@@ -1375,6 +1431,16 @@ export class Fuweng {
           if (f.atk === s.turn) s.again = false;
         }
       }
+    } else if (f.kind === 'revenge') {
+      const amt = f.amt ?? 0;
+      if (atkWin) {
+        this.event(f.atk, '有仇必报', `${score}。${P[f.atk].name}打翻了${P[f.def].name}，加倍讨回 ${amt * REVENGE_MUL} 两。官府 -1。`);
+        this.charge(f.def, amt * REVENGE_MUL, f.atk);
+        this.repFx(f.atk, 'gov', -1);
+      } else {
+        this.event(f.def, '寻仇不成', `${score}。${P[f.def].name}挡住了${P[f.atk].name}，${P[f.atk].name}赔 ${this.inf(REVENGE_FAIL)} 两汤药钱。`);
+        this.charge(f.atk, this.inf(REVENGE_FAIL), f.def);
+      }
     } else {
       const stars = this.wanted(f.def);
       if (atkWin) {
@@ -1383,6 +1449,7 @@ export class Fuweng {
         this.cash(f.atk, n);
         this.repFx(f.atk, 'gov', 1);
         this.repFx(f.atk, 'lulin', -1);
+        this.grudge(f.def, f.atk, n, '拿他送官领赏');
         // 负责人 2026-12-05：路上被拿住照样坐牢；和官差拿人一样，可能被绿林兄弟劫了囚车（rescued）
         if (this.rescued(f.def)) {
           this.log(`绿林兄弟半路劫了囚车，把${P[f.def].name}救走了！（绿林 -1）`, f.def);
@@ -1530,11 +1597,34 @@ export class Fuweng {
           this.repFx(who, d.f, 1);
         }
         break;
+      case 'revenge': {
+        const amt = P[who].grudge?.amt ?? 0;
+        P[who].grudge = undefined;
+        if (key === 'go') s.fight = { kind: 'revenge', def: pr.other!, atk: who, defs: [], atks: [], resume: pr.resume, at: pr.at, amt };
+        break;
+      }
+      case 'drink':
+        if (key !== 'no') {
+          const b = Number(key), cost = this.inf(DRINK_COST) * b, o = s.owner[P[who].pos];
+          const n = Math.min(DRUNK_MAX, (P[who].drunk?.n ?? 0) + b);
+          P[who].drunk = { n, left: DRUNK_TURNS };
+          this.log(`${P[who].name}连喝 ${b} 碗，付酒钱 ${cost} 两${o !== null && o !== who ? `给${P[o].name}` : ''}，醉意 ${n} 碗（比武 +${n}，管 ${DRUNK_TURNS} 回合）。`, who);
+          this.charge(who, cost, o !== null && o !== who ? o : null);
+          if (b > 1) {
+            const d = this.die();
+            if (d <= b - 1) {
+              P[who].skip = true;
+              this.log(`掷 ${d} 点，${P[who].name}醉倒了，下回合歇一回合。`, who);
+            } else this.log(`掷 ${d} 点，${P[who].name}酒量好，没醉倒。`, who);
+          }
+        }
+        break;
       case 'steal':
         if (key !== 'no') {
           const k = Number(key), d = this.die(), n = Math.max(0, Math.round(P[k].cash * STEAL_PCT * d));
           this.event(who, '鼓上蚤', `${P[who].name}夜里摸进${P[k].name}的住处，掷 ${d} 点，偷走他现银的 ${+(STEAL_PCT * 100 * d).toFixed(1)}%，共 ${n} 两。官府 -1。`);
           if (n > 0) this.charge(k, n, who);
+          this.grudge(k, who, n, '偷了他的钱');
           this.repFx(who, 'gov', -1); // 负责人 2026-12-06：偷钱扣官府
         }
         break;
@@ -1544,6 +1634,7 @@ export class Fuweng {
           this.event(who, '罪加一等', `${P[who].name}使了 ${cost} 两银子买通差拨，给${P[k].name}的案卷上添了一桩罪。`);
           this.charge(who, cost, null);
           this.repFx(k, 'gov', -1);
+          this.grudge(k, who, cost, '买通差拨给他罪加一等');
         }
         break;
       case 'troops':
@@ -1664,7 +1755,7 @@ export class Fuweng {
   /** 这回停下要交多少过路银（不算时迁溜单这种碰运气的）：给查封、强买、劫寨的询问写「能免多少」用 */
   rentDue(who: number, i: number): number {
     const s = this.s, p = s.players[who], o = s.owner[i], t = BOARD[i];
-    if (o === null || o === who || this.isSealed(i) || (p.hero === 'wusong' && WUSONG_FREE.has(t.name))) return 0;
+    if (o === null || o === who || this.isSealed(i)) return 0;
     let n = this.rent(i, s.dice.reduce((a, b) => a + b, 0) || 7);
     if (t.kind === 'camp' && p.rep.lulin >= 2) n = Math.ceil(n / 2);
     if (s.players[o].jail) n = Math.ceil(n / 2);
@@ -1676,10 +1767,6 @@ export class Fuweng {
     const owner = s.players[o];
     if (this.isSealed(i)) {
       this.log(`${owner.name}的${t.name}贴着官府的封条，${p.name}不用交过路银。`, who);
-      return;
-    }
-    if (p.hero === 'wusong' && WUSONG_FREE.has(t.name)) {
-      this.log(`${p.name}是打虎英雄，${owner.name}的${t.name}不收他的过路银。`, who);
       return;
     }
     const roll = s.dice.reduce((a, b) => a + b, 0);
@@ -1699,6 +1786,7 @@ export class Fuweng {
     }
     this.log(`${p.name}在${owner.name}的${t.name}交过路银 ${n} 两。`, who);
     this.charge(who, n, o);
+    this.grudge(who, o, n, `在${t.name}收了他的过路银`);
     if (p.out) return;
     // 酒店各有绝活（负责人 2026-12-05）：十字坡下蒙汗药，浔阳楼酒后题诗
     if (t.name === '十字坡酒店' && p.hero !== 'wusong' && this.rand() < INN_TRICK_P) {
@@ -1995,6 +2083,10 @@ export class Fuweng {
       }
       const p = this.cur;
       if (p.out) continue;
+      if (p.drunk && --p.drunk.left <= 0) {
+        p.drunk = undefined;
+        this.log(`${p.name}酒醒了。`);
+      }
       if (p.skip) {
         p.skip = false;
         this.log(`${p.name}还没醒过来，歇这一回合。`);
@@ -2195,6 +2287,16 @@ export class Fuweng {
         if (p.cash < cost * 3) return -100;
         return this.repValue(who, d.f, 1) + (d.f === 'gov' && this.wanted(who) ? 60 : 0) - cost * 0.8;
       }
+      case 'revenge': {
+        if (key === 'no') return 0;
+        const g = p.grudge!, w = this.fightOdds({ kind: 'revenge', def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0 });
+        return w * (g.amt * REVENGE_MUL + this.repValue(who, 'gov', -1)) - (1 - w) * this.inf(REVENGE_FAIL);
+      }
+      case 'drink': {
+        if (key === 'no') return 0;
+        const b = Number(key), want = p.grudge || P.some((q) => q.convoy && !q.out) ? 40 : 12;
+        return want * b - this.inf(DRINK_COST) * b - ((b - 1) / 6) * 80;
+      }
       case 'steal':
         return key === 'no' ? 0 : P[Number(key)].cash * STEAL_PCT * 3.5 + this.repValue(who, 'gov', -1);
       case 'bribe': {
@@ -2255,6 +2357,9 @@ export class Fuweng {
       case 'bribe':
       case 'steal':
         if (key !== 'no') target = Number(key);
+        break;
+      case 'revenge':
+        if (key === 'go') target = pr.other!;
         break;
       case 'join':
         if (key === 'atk') target = this.s.fight!.def;
