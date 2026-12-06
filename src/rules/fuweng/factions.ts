@@ -18,7 +18,7 @@ export const DONATE_PLACES: Record<string, { f: Faction; base: number; title: st
   江州: { f: 'shang', base: 180, title: '浔阳楼宴请客商', text: '江州是江南的大码头，在浔阳楼摆一桌请各路客商，商帮记你一份情。', label: '摆酒' },
 };
 /** 停在牢城营探监：使钱买通差拨，给牢里的一家罪加一等（官府 -1、通缉多一星；负责人 2026-12-06），跟着物价涨 */
-export const BRIBE_COST = 100;
+export const BRIBE_COST = 50; // 负责人 2026-12-06：100 → 50
 /** 劫寨（负责人 2026-12-05）：盖到第几级起别家能劫；最多拆几级；每点赢面抢走几成过路银；输了的汤药钱（每差一点再加一份）；输几点以上被庄客拿住送官 */
 export const RAID_LEVEL = 3, RAID_MAX_DOWN = 3, RAID_LOOT = 0.2, RAID_FEE = 50, RAID_JAIL_DIFF = 3;
 /** 劫寨要绿林几点、每劫一回用掉几点人情（负责人 2026-12-05：绿林 4 以上才能劫，要用掉人情；同日改成 +3） */
