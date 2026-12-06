@@ -3,7 +3,7 @@
 import { mapFromJson, cropMap, type MapJson } from '../../formats/map.ts';
 import type { Frame } from '../../formats/image.ts';
 import { recolorLut, type RecolorGroup } from '../../packs/recolor.ts';
-import { BIG_BOARD, BOARD, GROUP_COLORS, levelName, type GameState, type HeroId } from '../../rules/fuweng/index.ts';
+import { BIG_BOARD, BIG_BOARD_V1, BOARD, GROUP_COLORS, SMALL_BOARD_V1, levelName, type GameState, type HeroId } from '../../rules/fuweng/index.ts';
 import { frameToCanvas, manClassOf, type Assets } from '../assets.ts';
 import { cellToWorld, worldToCell, HALF_H, HALF_W } from '../iso.ts';
 import { packFaceUrl } from '../packs.ts';
@@ -11,10 +11,34 @@ import { idleAction } from '../sprites.ts';
 import { STAMPS, type StampId } from './stamps.ts';
 import shiqianClass from '../../../packs/mainline/classes/shiqian.json';
 import huarongClass from '../../../packs/mainline/classes/huarong.json';
+import geoMapJson from './geo-map.json';
+
+/**
+ * 大棋盘的地图照真实地理画（负责人 2026-12-06），由 tools/fuweng-geo-map.py 生成：
+ * rows = 每格地形（R 路、. 草地、L 湖、W 河海、空格 = 画面外），stand / lot = 每块地棋子站的格子和 2 × 2 地块左上格，
+ * deco = 景物 [x, y, 图块, 高度, …]，labels = 山河名字 [字, 像素 x, 像素 y, 种类]，view = 画面矩形 [x, y, 宽, 高]（像素，以 (0, 0) 格中心为原点）。
+ */
+interface GeoMap {
+  names: string[];
+  w: number;
+  h: number;
+  view: [number, number, number, number];
+  rows: string[];
+  stand: [number, number][];
+  lot: [number, number][];
+  hall: [number, number];
+  deco: number[][];
+  labels: [string, number, number, string][];
+}
+const GEO = geoMapJson as unknown as GeoMap;
+/** 现在用的是不是照地理画的大棋盘 */
+const isGeo = () => BOARD === BIG_BOARD;
 
 const ROAD = 29, GRASS = 81, WATER = 314, STONE = 278;
 /** 每边几步（小棋盘 7、大棋盘 10）；棋盘边长（格）N：角 3 格，每边 SIDE - 1 块地各 2 格宽，3 格深（外面一格是路，里面 2 × 2 是地块） */
 let SIDE = 7, N = 18;
+/** 格子范围（正方形棋盘 = N × N；地理地图 = GEO.w × GEO.h）和湖心岛的格子 */
+let GW = 18, GH = 18, HALL = { x: 8.5, y: 8.5 };
 /** 世界坐标范围（地图像素）：左右各 N 格半宽，上面给最上一排的楼留出高度 */
 let WX0 = 0, WY0 = -190, WORLD_W = 0, WORLD_H = 0;
 
@@ -45,12 +69,12 @@ const span = (s: number): [number, number] => (s === 0 ? [0, 3] : s === SIDE ? [
 
 /**
  * 第 i 块地在 (SIDE + 1) × (SIDE + 1) 外圈上的行列（梁山泊在右下角，沿底边往左走）。
- * 大棋盘按真实方位排，要从南角往东（屏幕右边）走，行列对调（镜像）。
+ * 按真实方位排的棋盘（2026-12-06 以后的小棋盘、大棋盘的格子图）要从南角往东（屏幕右边）走，行列对调（镜像）；旧存档的排法不对调。
  */
 export function tileCell(i: number): [row: number, col: number] {
   const S = BOARD.length / 4;
   const rc: [number, number] = i < S ? [S, S - i] : i < 2 * S ? [S - (i - S), 0] : i < 3 * S ? [0, i - 2 * S] : [i - 3 * S, S];
-  return BOARD === BIG_BOARD ? [rc[1], rc[0]] : rc;
+  return BOARD === SMALL_BOARD_V1 || BOARD === BIG_BOARD_V1 ? rc : [rc[1], rc[0]];
 }
 /** 现在的棋盘每边几步（格子棋盘排版用） */
 export const boardSide = () => BOARD.length / 4;
@@ -86,15 +110,35 @@ let CELL_TILE = new Int8Array(0);
 export function layoutBoard(): boolean {
   if (laidOut === BOARD) return false;
   laidOut = BOARD;
-  SIDE = BOARD.length / 4;
-  N = 2 * SIDE + 4;
-  WX0 = -N * HALF_W - 10;
-  WORLD_W = 2 * (N * HALF_W + 10);
-  WORLD_H = (2 * N - 1) * HALF_H + 20 - WY0;
-  SPOTS = BOARD.map((_, i) => spotOf(i));
-  CELL_TILE = new Int8Array(N * N).fill(-1);
+  if (isGeo()) {
+    BOARD.forEach((t, i) => {
+      if (GEO.names[i] !== t.name) throw new Error(`geo-map.json 第 ${i} 格是 ${GEO.names[i]}，棋盘上是 ${t.name}：改了棋盘要重跑 tools/fuweng-geo-map.py`);
+    });
+    SIDE = BOARD.length / 4;
+    N = Math.max(GEO.w, GEO.h);
+    GW = GEO.w;
+    GH = GEO.h;
+    [WX0, WY0, WORLD_W, WORLD_H] = GEO.view;
+    HALL = { x: GEO.hall[0], y: GEO.hall[1] };
+    SPOTS = BOARD.map((_, i) => {
+      const [sx, sy] = GEO.stand[i], [lx, ly] = GEO.lot[i];
+      return { x0: lx, y0: ly, w: 2, h: 2, stand: { x: sx, y: sy }, lot: { x: lx, y: ly } };
+    });
+  } else {
+    SIDE = BOARD.length / 4;
+    N = 2 * SIDE + 4;
+    GW = GH = N;
+    WX0 = -N * HALF_W - 10;
+    WY0 = -190;
+    WORLD_W = 2 * (N * HALF_W + 10);
+    WORLD_H = (2 * N - 1) * HALF_H + 20 - WY0;
+    HALL = { x: (N - 1) / 2, y: (N - 1) / 2 };
+    SPOTS = BOARD.map((_, i) => spotOf(i));
+  }
+  CELL_TILE = new Int8Array(GW * GH).fill(-1);
   SPOTS.forEach((s, i) => {
-    for (let y = s.y0; y < s.y0 + s.h; y++) for (let x = s.x0; x < s.x0 + s.w; x++) CELL_TILE[y * N + x] = i;
+    for (let y = s.y0; y < s.y0 + s.h; y++) for (let x = s.x0; x < s.x0 + s.w; x++) CELL_TILE[y * GW + x] = i;
+    CELL_TILE[s.stand.y * GW + s.stand.x] = i;
   });
   return true;
 }
@@ -186,7 +230,8 @@ export class FuwengBoard {
     const maps = new Map(parts.map((p) => [p.map, mapFromJson(a.files.json(`maps/${p.map}.json`) as MapJson)]));
     const upper = new Set<number>();
     for (const p of parts) for (const cell of cropMap(maps.get(p.map)!, ...p.rect).cells) for (const l of cell.slice(1)) upper.add(l.tile);
-    const paths = [...[ROAD, GRASS, WATER, STONE].map((t) => a.ground.sheetOf(t)), ...[...upper].map((t) => a.upper.sheetOf(t))];
+    for (const [, , ...layers] of GEO.deco) for (let k = 0; k < layers.length; k += 2) upper.add(layers[k]);
+    const paths = [...new Set([...[ROAD, GRASS, WATER, STONE].map((t) => a.ground.sheetOf(t)), ...[...upper].map((t) => a.upper.sheetOf(t))])];
     for (const look of Object.values(LOOKS)) {
       if (look.kind !== 'man') continue;
       const c = a.man.classes[manClassOf(a, look.cls)];
@@ -261,17 +306,11 @@ export class FuwengBoard {
 
   /** 换了棋盘（大 / 小）：重排格子、重画地面和建筑层 */
   relayout() {
-    if (layoutBoard()) {
-      this.layer = null;
-      this.layerKey = '';
-    }
-    if (this.bgN === N && this.bg) return;
-    this.bgN = N;
-    this.bg = this.renderGround();
+    if (!layoutBoard() && this.bg) return;
+    this.bg = isGeo() ? this.renderGeoGround() : this.renderGround();
     this.layer = null;
     this.layerKey = '';
   }
-  private bgN = 0;
 
   private world(x: number, y: number) {
     const p = cellToWorld(x, y);
@@ -293,6 +332,47 @@ export class FuwengBoard {
         const p = this.tileFrame('ground', t), w = this.world(x, y);
         ctx.drawImage(p.c, w.x - p.ax, w.y - p.ay);
       }
+    return c;
+  }
+
+  /** 照地理画的大棋盘：路、草地、湖、河海，再摆山石树木，写上山河的名字 */
+  private renderGeoGround(): HTMLCanvasElement {
+    const c = document.createElement('canvas');
+    c.width = WORLD_W;
+    c.height = WORLD_H;
+    const ctx = c.getContext('2d')!;
+    ctx.fillStyle = '#2c4a2a';
+    ctx.fillRect(0, 0, c.width, c.height);
+    const TILE: Record<string, number> = { R: ROAD, '.': GRASS, L: WATER, W: WATER };
+    GEO.rows.forEach((row, y) => {
+      for (let x = 0; x < row.length; x++) {
+        const t = TILE[row[x]];
+        if (t === undefined) continue;
+        const p = this.tileFrame('ground', t), w = this.world(x, y);
+        ctx.drawImage(p.c, w.x - p.ax, w.y - p.ay);
+      }
+    });
+    // 景物按远近排好了（x + y 从小到大）
+    for (const [x, y, ...layers] of GEO.deco) {
+      const w = this.world(x, y);
+      for (let k = 0; k < layers.length; k += 2) {
+        const p = this.tileFrame('upper', layers[k]);
+        ctx.drawImage(p.c, w.x - p.ax, w.y - p.ay - layers[k + 1]);
+      }
+    }
+    // 山河的名字：水是蓝字，山是赭石色
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (const [text, px, py, kind] of GEO.labels) {
+      const x = px - WX0, y = py - WY0;
+      const big = kind === 'sea' || kind === 'lake';
+      ctx.font = `bold ${big ? 46 : 36}px "Noto Serif SC", "Songti SC", serif`;
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = kind === 'mountain' || kind === 'forest' ? 'rgba(30,22,12,0.75)' : 'rgba(10,30,50,0.6)';
+      ctx.strokeText(text, x, y);
+      ctx.fillStyle = kind === 'mountain' ? '#e3c08a' : kind === 'forest' ? '#b9d98a' : '#cfe8ff';
+      ctx.fillText(text, x, y);
+    }
     return c;
   }
 
@@ -349,7 +429,7 @@ export class FuwengBoard {
       const w = this.world(cx, cy);
       ctx.drawImage(p.c, w.x - p.ax * k, w.y + HALF_H * 1.3 - p.ay * k, p.c.width * k, p.c.height * k);
     };
-    drawStamp(hall, (N - 1) / 2, (N - 1) / 2, 190, 170);
+    drawStamp(hall, HALL.x, HALL.y, 190, 170);
     for (const i of order) {
       const id = stampFor(i, s);
       if (!id) continue;
@@ -404,6 +484,10 @@ export class FuwengBoard {
       const sealed = (s.sealed?.[i] ?? 0) >= s.round;
       let sub = t.price ? (s.level[i] ? levelName(i, s.level[i]) : s.owner[i] === null ? `${t.price}` : '') : t.kind === 'pot' && s.pot ? `${s.pot} 两` : '';
       if (sealed) sub = `封到第 ${s.sealed[i]} 轮${sub ? ` · ${sub}` : ''}`;
+      // 地理大地图比正方形棋盘大得多，地名牌放大一些
+      ctx.save();
+      ctx.translate(w.x, y);
+      if (isGeo()) ctx.scale(1.3, 1.3);
       ctx.font = 'bold 26px "Noto Serif SC", "Songti SC", serif';
       const tw = Math.max(ctx.measureText(t.name).width, sub ? ctx.measureText(sub).width * 0.8 : 0) + 14;
       const h = sub ? 52 : 32;
@@ -413,16 +497,17 @@ export class FuwengBoard {
       ctx.strokeStyle = this.selected === i ? '#fff' : own !== null ? '#1b1610' : '#7a6446';
       ctx.lineWidth = this.selected === i ? 4 : 2;
       ctx.beginPath();
-      ctx.roundRect(w.x - tw / 2, y - 16, tw, h, 5);
+      ctx.roundRect(-tw / 2, -16, tw, h, 5);
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = own !== null ? '#1b1610' : t.kind === 'town' || t.kind === 'camp' || t.kind === 'inn' ? '#f1e6d0' : '#e7b85a';
-      ctx.fillText(t.name, w.x, y);
+      ctx.fillText(t.name, 0, 0);
       if (sub) {
         ctx.font = '21px "Noto Serif SC", "Songti SC", serif';
         ctx.fillStyle = own !== null ? '#1b1610' : '#f0c860';
-        ctx.fillText(sub, w.x, y + 23);
+        ctx.fillText(sub, 0, 23);
       }
+      ctx.restore();
     });
     this.layer = c;
     this.layerKey = key;
@@ -653,8 +738,8 @@ export class FuwengBoard {
   tileAt(cssX: number, cssY: number, cssW: number): number | null {
     const k = cssW / WORLD_W;
     const c = worldToCell(cssX / k + WX0, cssY / k + WY0);
-    if (c.x < 0 || c.y < 0 || c.x >= N || c.y >= N) return null;
-    const i = CELL_TILE[c.y * N + c.x];
+    if (c.x < 0 || c.y < 0 || c.x >= GW || c.y >= GH) return null;
+    const i = CELL_TILE[c.y * GW + c.x];
     return i < 0 ? null : i;
   }
 

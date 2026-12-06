@@ -1,6 +1,6 @@
 // 水浒大富翁（§15.42）：押运纲运——接镖、限期、七星劫生辰纲、劫纲和帮哪一边。
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
-import { BOARD, SMALL_BOARD } from './board.ts';
+import { BOARD, SMALL_BOARD_V1 } from './board.ts';
 import { REP_TOP, TROOP_COST } from './factions.ts';
 import type { Fuweng } from './game.ts';
 import { HERO_POWER } from './heroes.ts';
@@ -47,10 +47,10 @@ export const MISSIONS: Mission[] = [
 ];
 
 /**
- * 押运限几回合：小棋盘照 Mission.turns；大棋盘按路程算（每 7 格 1 回合再宽限 1 回合，小棋盘这样算正好就是 turns）。
+ * 押运限几回合：按路程算（每 7 格 1 回合再宽限 1 回合；旧的小棋盘这样算正好就是 Mission.turns），旧小棋盘的存档照 turns。
  */
 export function missionTurns(m: Mission): number {
-  if (BOARD === SMALL_BOARD) return m.turns;
+  if (BOARD === SMALL_BOARD_V1) return m.turns;
   const at = (x: string) => BOARD.findIndex((t) => t.name === x);
   const d = (a: string, b: string) => (at(b) - at(a) + BOARD.length) % BOARD.length;
   return Math.round((m.via ? d(m.from, m.via) + d(m.via, m.to) : d(m.from, m.to)) / 7) + 1;

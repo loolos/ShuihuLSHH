@@ -43,6 +43,7 @@
 | `node --experimental-transform-types tools/sim-cuju.ts [局数]` | 蹴鞠外传试打：双方都交给蹴鞠 AI，打印胜率、比分、出界 / 拦截次数（§15.25） |
 | `node --experimental-transform-types tools/sim-fuweng.ts [局数] [轮数]` | 水浒大富翁好汉平衡：电脑四家对打，打印每位好汉的胜率、平均身家、破产率（§15.42） |
 | `node --experimental-transform-types tools/check-fuweng.ts [局数]` | 水浒大富翁状态检查：电脑对打，每一步核对银子记录、地产、坐牢、关系、文字里没有 NaN、存档能读回，列出出错的种类（§15.42；找 bug 用） |
+| `python3 tools/fuweng-geo-map.py` | 水浒大富翁大棋盘的地理地图（每格位置、路、湖河海、山林景物）重新生成 `src/game/fuweng/geo-map.json`（§15.42；格子顺序要和 `BIG_BOARD` 一致） |
 | `node --experimental-transform-types tools/sim-fuweng-jail.ts [局数] [轮数]` | 水浒大富翁电脑对打，统计每家进牢城营的次数和原因（§15.42） |
 | `node --experimental-transform-types tools/sim-royale.ts [局数] [玩家职业号]` | 好汉聚义（吃鸡外传）试打：玩家也交给吃鸡 AI，打印吃鸡率、名次、回合数、毒死 / 开宝箱数（§15.31；`WATCH=1` 玩家倒下后打完整局） |
 | `node --experimental-transform-types tools/charge-anim.ts [--all]` | 列出所有职业（原版 + 扩展包）集气技的施放时长（默认只列被加快的） |
