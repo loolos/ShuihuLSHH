@@ -73,14 +73,15 @@ function getManifest(): Promise<Manifest | null> {
   return manifest;
 }
 
-/** 启动时调用：注册服务工作线程；清单里换了的文件从离线包和图像缓存里删掉 */
+/** 开始画面出来后调用：注册服务工作线程（安装时会下载全部脚本，所以不放在启动途中） */
+export async function registerOfflineWorker(): Promise<void> {
+  if (!supported()) return;
+  await navigator.serviceWorker.register(abs('sw.js')).catch((e) => console.error('服务工作线程注册失败', e));
+}
+
+/** 启动时调用：清单里换了的文件从离线包和图像缓存里删掉 */
 export async function initOffline(): Promise<void> {
   if (!supported()) return;
-  try {
-    await navigator.serviceWorker.register(abs('sw.js'));
-  } catch {
-    return;
-  }
   const m = await getManifest();
   if (!m) return;
   const meta = loadMeta();
