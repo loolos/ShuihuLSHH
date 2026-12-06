@@ -71,6 +71,23 @@ export const lawMethods = {
     if (this.wanted(who)) this.repFx(who, 'gov', 1);
   },
 
+  /**
+   * 劫寨、劫纲失手被对方当场拿住送官（负责人 2026-12-06）：送进牢城营之前，身上有通缉的，
+   * 拿人的一方领官府赏银，和「拿人领赏」一样多（starPay）；守方有帮手就几人平分；主防的另加官府 +1，帮手不加（负责人同日追加）。朝中有人当堂开释的不算。
+   */
+  caughtBounty(this: Fuweng, captors: number[], who: number): void {
+    const P = this.s.players, stars = this.wanted(who), got = captors.filter((k) => !P[k].out);
+    if (!stars || P[who].rep.gov >= REP_TOP || !got.length) return;
+    const n = this.starPay(BOUNTY_PER_STAR, stars), each = Math.round(n / got.length);
+    const names = got.map((k) => P[k].name).join('、');
+    this.log(`${P[who].name}身上有通缉${'★'.repeat(stars)}，${names}拿他送官，官府赏银 ${n} 两${got.length > 1 ? `，每人分 ${each} 两` : ''}。`, got[0]);
+    for (const k of got) {
+      this.cash(k, each);
+      this.grudge(who, k, each, '拿他送官领赏');
+    }
+    this.repFx(got[0], 'gov', 1); // 负责人同日追加：送官有功，只给主防的官府 +1（帮手只分钱）
+  },
+
   sendToJail(this: Fuweng, who: number): void {
     const p = this.s.players[who];
     if (p.rep.gov >= REP_TOP) {

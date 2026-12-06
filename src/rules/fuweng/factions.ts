@@ -129,7 +129,7 @@ export const factionMethods = {
       const f: Fight = { kind: 'raid', tile: i, def: o, atk: who, defs: [], atks: [], resume: 0, at: 0 };
       const pc = Math.round(this.fightOdds(f) * 100);
       options.unshift({ key: 'raid', label: `劫寨（绿林 -${RAID_COST}，赢了免 ${rent} 两）` });
-      text.push(`你在绿林里叫得响，可以用掉 ${RAID_COST} 点绿林人情，带山寨兄弟劫寨：两边各掷一颗骰子再加：${this.powerText(f)}。赢了这回不交过路银（免 ${rent} 两），每赢一点抢走过路银的两成（赢 1 点 ${Math.round(rent * RAID_LOOT)} 两），每赢两点拆掉一级（最多 ${RAID_MAX_DOWN} 级），官府 -1。输了照交过路银，另赔汤药钱（平手 ${this.inf(RAID_FEE) * 2} 两，每多输一点加 ${this.inf(RAID_FEE)} 两）、官府 -1；输 ${RAID_JAIL_DIFF} 点以上被庄客拿住送官。眼下胜算约 ${pc}%。`);
+      text.push(`你在绿林里叫得响，可以用掉 ${RAID_COST} 点绿林人情，带山寨兄弟劫寨：两边各掷一颗骰子再加：${this.powerText(f)}。赢了这回不交过路银（免 ${rent} 两），每赢一点抢走过路银的两成（赢 1 点 ${Math.round(rent * RAID_LOOT)} 两），每赢两点拆掉一级（最多 ${RAID_MAX_DOWN} 级），官府 -1。输了照交过路银，另赔汤药钱（平手 ${this.inf(RAID_FEE) * 2} 两，每多输一点加 ${this.inf(RAID_FEE)} 两）、官府 -1；输 ${RAID_JAIL_DIFF} 点以上被庄客拿住送官（身上有通缉，寨主还领悬赏、官府 +1）。眼下胜算约 ${pc}%。`);
     }
     return this.ask({
       kind: 'raid', who, other: o, ref: i, title: canRaid && canSeal ? `对付${O.name}的${t.name}` : canRaid ? `劫${O.name}的${t.name}` : `查封${O.name}的${t.name}`,
@@ -168,6 +168,7 @@ export const factionMethods = {
         // 负责人 2026-12-05：送牢城营之前过路银也照交
         this.payRent(f.atk, i);
         if (A.out) return;
+        this.caughtBounty([f.def], f.atk);
         this.sendToJail(f.atk);
         if (f.atk === s.turn) s.again = false;
       }
