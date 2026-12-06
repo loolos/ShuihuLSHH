@@ -67,10 +67,47 @@
       <div class="panel">
         <h1>水浒传之梁山好汉</h1>
         <p class="sub">网页重制版 · 首次打开会从 GitHub 下载图像（每关只下载本关用到的素材）</p>
-        <p id="setup-msg">正在检查本地缓存…</p>
+        <p id="setup-msg">正在载入游戏脚本…</p>
         <div class="bar"><div id="setup-bar"></div></div>
       </div>
     </div>
+    <script>
+      // 启动看门狗（不依赖游戏脚本）：游戏脚本约 1.2 MB，网速慢时要等一会；
+      // 迟迟没启动（网慢、脚本载入出错、旧缓存坏了）就说明原因，并给「清除缓存并重新载入」（只清页面缓存，离线包和存档不动）。
+      (function () {
+        var started = function () { return !!window.__shuihuBoot; };
+        var msg = document.getElementById('setup-msg');
+        var shown = false;
+        function fix(text) {
+          if (started() || shown) return;
+          shown = true;
+          msg.textContent = text;
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = '清除缓存并重新载入';
+          b.style.marginTop = '8px';
+          b.onclick = function () {
+            b.disabled = true;
+            var jobs = [];
+            if (navigator.serviceWorker) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }));
+            if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf('shell-') === 0; }).map(function (k) { return caches.delete(k); })); }));
+            Promise.all(jobs).catch(function () {}).then(function () { location.reload(); });
+          };
+          msg.parentNode.appendChild(b);
+        }
+        window.addEventListener('error', function (e) {
+          var t = e.target;
+          if (t && t.tagName === 'SCRIPT') fix('游戏脚本载入失败（网络中断或缓存过期）。请检查网络后刷新，或按下面的按钮。');
+          else if (e.message) fix('启动出错：' + e.message + '。请刷新重试，或按下面的按钮。');
+        }, true);
+        setTimeout(function () {
+          if (!started()) msg.textContent = '正在载入游戏脚本…网速慢时要多等一会（约 1.2 MB）';
+        }, 6000);
+        setTimeout(function () {
+          fix('游戏脚本 40 秒还没载入完，可能是网速太慢或缓存过期。可以再等等，或按下面的按钮重新载入。');
+        }, 40000);
+      })();
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -3,7 +3,7 @@ import Phaser from 'phaser';
 import { GameFiles, REPO_GAMEDATA, pruneOldCache, webLoader, type Progress } from './platform/gamefiles.ts';
 import { GAMEDATA_JSON } from './platform/gamedata-json.ts';
 import { idbClear } from './platform/idb.ts';
-import { deleteOffline, downloadOffline, initOffline, markOfflineComplete, mb, offlineStatus, wantsOfflineTopUp } from './platform/offline.ts';
+import { deleteOffline, downloadOffline, initOffline, markOfflineComplete, registerOfflineWorker, mb, offlineStatus, wantsOfflineTopUp } from './platform/offline.ts';
 import { BUILD, applyUpdate, checkForUpdate, versionLabel } from './platform/update.ts';
 import { frameToCanvas, loadAssets, preloadStage, releaseStageImages, startupImages, type Assets } from './game/assets.ts';
 import { releaseSprites, spriteBytes } from './game/sprites.ts';
@@ -891,7 +891,7 @@ function setupUpdateButton() {
 
 /** 离线包按钮（顶栏与标题画面共用）：下载全部图像、音效、配乐，断网也能玩（§12.3） */
 let offlineAbort: AbortController | null = null;
-/** 启动时注册服务工作线程，并把换了版本的离线文件删掉（要在载入图像之前，免得用旧图） */
+/** 启动时把换了版本的离线文件删掉（要在载入图像之前，免得用旧图）；服务工作线程等标题画面出来后再注册（boot） */
 const offlineInit = initOffline().catch((e) => console.error('离线包初始化失败', e));
 function setupOfflineButton() {
   const btn = $<HTMLButtonElement>('offline');
@@ -984,16 +984,25 @@ installTouchGuards();
 installSound($<HTMLButtonElement>('sound'));
 installMusic($<HTMLButtonElement>('music'));
 
+/** 最多等 ms 毫秒：启动时的缓存检查卡住（IndexedDB、Cache Storage 偶尔不回应）也不挡开始画面 */
+const atMost = (p: Promise<unknown>, ms: number) => Promise.race([p, new Promise((r) => setTimeout(r, ms))]);
+
 async function boot() {
+  // index.html 的启动看门狗看这个标记：脚本已经跑起来了
+  (window as { __shuihuBoot?: boolean }).__shuihuBoot = true;
   try {
-    pruneOldCache();
-    await Promise.race([offlineInit, new Promise((r) => setTimeout(r, 5000))]);
-    await initI18n().catch((e) => console.error('多语言载入失败', e));
+    progress('正在检查本地缓存…');
+    void pruneOldCache();
+    await atMost(offlineInit, 3000);
+    await atMost(initI18n().catch((e) => console.error('多语言载入失败', e)), 8000);
+    progress('正在准备游戏数据…');
     const assets = loadAssets(gameFiles());
     setHero(assets.data.heroName, assets.data.heroNickname ?? '');
     await assets.files.ensure(startupImages(assets), progress, '下载头像和图标');
     setupEl.hidden = true;
     startGame(assets);
+    // 服务工作线程安装时要下载全部脚本（约 7 MB），等开始画面出来再注册，不跟启动抢网速
+    void offlineInit.then(registerOfflineWorker);
   } catch (e) {
     console.error(e);
     progress(`出错了：${(e as Error).message}。请检查网络后刷新页面重试。`);
