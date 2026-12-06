@@ -472,7 +472,8 @@ export class FuwengBoard {
     if (!this.ready) return;
     this.relayout();
     if (!this.bg) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    // 放大以后画布别太大（最长 4096 像素）
+    const dpr = Math.min(2, window.devicePixelRatio || 1, 4096 / cssW);
     const cssH = (cssW * WORLD_H) / WORLD_W;
     const W = Math.round(cssW * dpr), H = Math.round(cssH * dpr);
     if (this.canvas.width !== W || this.canvas.height !== H) {
@@ -649,10 +650,14 @@ export class FuwengBoard {
     return i < 0 ? null : i;
   }
 
-  /** 第 i 块地棋子站的位置在画布上的横坐标（手机上横向卷动时跟着当前棋子） */
-  standX(i: number, cssW: number): number {
-    const st = SPOTS[i].stand;
-    return (this.world(st.x, st.y).x * cssW) / WORLD_W;
+  /** 第 i 块地棋子站的位置在画布上的坐标（视角跟着棋子） */
+  standAt(i: number, cssW: number): { x: number; y: number } {
+    const st = SPOTS[i].stand, w = this.world(st.x, st.y);
+    return { x: (w.x * cssW) / WORLD_W, y: (w.y * cssW) / WORLD_W };
+  }
+  /** 棋盘高宽比 */
+  aspect(): number {
+    return WORLD_H / WORLD_W;
   }
 }
 
