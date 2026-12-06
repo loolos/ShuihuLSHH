@@ -2,7 +2,7 @@
 // 纯规则，不依赖界面；界面在 src/game/fuweng.ts。设计见 docs/design/15.42.md。
 import { EVENTS, FACTION_NAMES, REP_MAX, REP_MIN, REP_TOP, type Faction, type Fx, type PlaceEvent } from './fuweng-events.ts';
 import {
-  BOUNTY_FAIL, BOUNTY_PER_STAR, BOUNTY_STAR_K, SMUGGLE_SALT_DROP, ARREST_P, REPORT_REWARD, GUARD_COST, GUARD_POWER, HELP_FEE, HERO_POWER, LEADER_SHARE, LOOT_SHARE, MISSION_FINE, MISSIONS, NPC_ROB_P, NPC_ROB_POWER,
+  BOUNTY_FAIL, BOUNTY_PER_STAR, BOUNTY_STAR_K, SMUGGLE_SALT_DROP, ARREST_P, REPORT_REWARD, GUARD_COST, GUARD_POWER, HELP_FEE, HERO_POWER, HUASHI_ROUND, LEADER_SHARE, leaderLulin, ROB_JAIL_DIFF, LOOT_SHARE, MISSION_FINE, MISSIONS, NPC_ROB_P, NPC_ROB_POWER,
   ROB_FINE, SALT_BUY_AT, SALT_BUY_NOTE, SALT_MAX, SALT_MIN, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE, SALT_START, SHANG_SALT_BONUS, SHANG_INN_BONUS, SHANG_PORTS, YIN_DIVIDEND, TAKEOVER_RATE, TAKEOVER_REP, WATER_TILES, YIN_MAX,
   JINGKANG_ROUND, dateOf, festivalOf, winChance,
 } from './fuweng-song.ts';
@@ -373,6 +373,7 @@ export type UnlockId = keyof typeof UNLOCK;
 export const UNLOCK_NOTES: { round: number; text: string }[] = [
   { round: UNLOCK.convoy, text: '各地开始托人押运纲运（路上会有人劫纲），官府也开始按海捕文书拿人、悬赏捉拿被通缉的。' },
   { round: UNLOCK.salt, text: '京城榷货务开卖盐引，盐场能兑盐；各月的节令也开始了。官府、绿林、商帮的关系够了能使本事（查封、陷害、劫寨、托眼线、强买……），几处地方能花钱结交，牢城营能买通差拨。' },
+  { round: HUASHI_ROUND, text: '到了第四年：官家修艮岳，花石纲越运越多，无为军开始有人托运花石纲（赏银 800 两，天下第一等的大纲；劫下来的主犯绿林 +4）。' },
   { round: UNLOCK.smuggle, text: '到了第二年：江上有了李俊的私盐船，停在江州、石碣村可能碰上，能一起卖也能告官。' },
 ];
 /** 劫富济贫（传闻）：取身家第一那家现银的一成，平分给身家最低的两家 */
@@ -1065,15 +1066,16 @@ export class Fuweng {
     for (let d = 1; d < s.players.length; d++) {
       const j = (who + d) % s.players.length, q = s.players[j];
       if (q.out || q.jail || !path.has(q.pos)) continue;
-      if (!!me.convoy !== !!q.convoy) {
-        const carrier = me.convoy ? who : j, robber = me.convoy ? j : who;
+      // 负责人 2026-12-06：和拿人一样，要劫的人自己走过押运的才算；押运的走过别人身边不问
+      if (!me.convoy && q.convoy) {
+        const carrier = j, robber = who;
         const c = s.players[carrier].convoy!, m = MISSIONS[c.m];
         const fc: Fight = { kind: 'convoy', def: carrier, atk: robber, defs: [], atks: [], resume: 0, at: 0 };
         const pc = Math.round(this.fightOdds(fc) * 100);
         return this.ask({
           kind: 'convoy', who: robber, other: carrier,
           title: `撞上${m.name}`,
-          text: `${s.players[carrier].name}押着${m.name}（赏银 ${this.inf(m.reward)} 两${c.guard ? '，雇了镖师' : ''}）从这里过。劫下来能分走 ${Math.round(this.inf(m.reward) * LOOT_SHARE)} 两，你是主犯再另拿 ${Math.round(this.inf(m.reward) * LEADER_SHARE)} 两、绿林 +2，但官府 -1；别家会选边站，帮着劫或帮着护送（每个帮手 +2）。比武各掷一颗骰子再加：${this.powerText(fc)}。眼下胜算约 ${pc}%。`,
+          text: `${s.players[carrier].name}押着${m.name}（赏银 ${this.inf(m.reward)} 两${c.guard ? '，雇了镖师' : ''}）从这里过。劫下来能分走 ${Math.round(this.inf(m.reward) * LOOT_SHARE)} 两，你是主犯再另拿 ${Math.round(this.inf(m.reward) * LEADER_SHARE)} 两、绿林 +${leaderLulin(m.reward)}，但官府 -1、商帮 -1；没劫成赔 ${this.inf(ROB_FINE)} 两、官府 -1，输 ${ROB_JAIL_DIFF} 点以上当场被拿住坐牢；别家会选边站，帮着劫或帮着护送（每个帮手 +2）。比武各掷一颗骰子再加：${this.powerText(fc)}。眼下胜算约 ${pc}%。`,
           options: [{ key: 'rob', label: '劫纲（官府 -1，绿林 +1）' }, { key: 'no', label: '不理，走自己的路' }],
         });
       }
@@ -1192,6 +1194,7 @@ export class Fuweng {
     const ref = MISSIONS.findIndex((m) => m.from === name);
     if (!this.open('convoy') || ref < 0 || p.convoy || this.wanted(who) || this.rand() >= 0.5) return 'go';
     const m = MISSIONS[ref];
+    if (m.fromRound && this.s.round < m.fromRound) return 'go';
     const options = [{ key: 'self', label: '自己押运' }, { key: 'no', label: '不接' }];
     if (p.cash >= this.inf(GUARD_COST)) options.unshift({ key: 'guard', label: `雇镖师押运（${this.inf(GUARD_COST)} 两，比武 +${GUARD_POWER}）` });
     return this.ask({
@@ -1294,7 +1297,7 @@ export class Fuweng {
       s.queue!.push({
         kind: 'join', who: j, resume: ARRIVE_STEPS, at: -1,
         title: `${s.players[f.atk].name}劫${s.players[f.def].name}的${m.name}`,
-        text: `江湖上传开了：${s.players[f.atk].name}要劫${s.players[f.def].name}押的${m.name}（赏银 ${this.inf(m.reward)} 两）。帮劫纲的：劫成了一起平分六成赏银、绿林 +1，官府只追主犯，帮手不扣官府和商帮（主犯另拿两成、绿林 +2、官府 -1、商帮 -1）；没劫成每人赔押运的 ${this.inf(ROB_FINE)} 两、官府 -1。帮护送的：护住了得 ${this.inf(HELP_FEE)} 两谢银（不加声望）；被劫走也不受罚。每个帮手比武 +2。`,
+        text: `江湖上传开了：${s.players[f.atk].name}要劫${s.players[f.def].name}押的${m.name}（赏银 ${this.inf(m.reward)} 两）。帮劫纲的：劫成了一起平分六成赏银、绿林 +1，官府只追主犯，帮手不扣官府和商帮（主犯另拿两成、绿林 +${leaderLulin(m.reward)}、官府 -1、商帮 -1）；没劫成每人赔押运的 ${this.inf(ROB_FINE)} 两、官府 -1（输 ${ROB_JAIL_DIFF} 点以上主犯坐牢，帮手不坐）。帮护送的：护住了得 ${this.inf(HELP_FEE)} 两谢银（不加声望）；被劫走也不受罚。每个帮手比武 +2。`,
         options: [{ key: 'atk', label: '帮着劫纲' }, { key: 'def', label: '帮着护送' }, { key: 'no', label: '袖手旁观' }],
       });
     });
@@ -1333,19 +1336,25 @@ export class Fuweng {
             this.repFx(k, 'gov', -1);
             this.repFx(k, 'shang', -1); // 纲里也有商货
           }
-          this.repFx(k, 'lulin', k === f.atk ? 2 : 1); // 主犯在绿林里出了名
+          this.repFx(k, 'lulin', k === f.atk ? leaderLulin(m.reward) : 1); // 主犯在绿林里出了名，劫大纲名气更大
         }
         this.log(`${P[f.def].name}失陷官物，和误期一样罚银 ${this.inf(MISSION_FINE)} 两。`, f.def);
         this.charge(f.def, this.inf(MISSION_FINE), null);
         this.repFx(f.def, 'gov', -1);
       } else {
-        this.event(f.def, `${m.name}保住了`, `${score}。${side(f.def, f.defs)}打退了劫纲的，劫匪每人赔 ${this.inf(ROB_FINE)} 两${f.defs.length ? `；${P[f.def].name}谢帮手${f.defs.map((k) => P[k].name).join('、')}每人 ${this.inf(HELP_FEE)} 两` : ''}。`);
+        const caught = y + d - (x + a) >= ROB_JAIL_DIFF;
+        this.event(f.def, `${m.name}保住了`, `${score}。${side(f.def, f.defs)}打退了劫纲的，劫匪每人赔 ${this.inf(ROB_FINE)} 两${caught ? `，主犯${P[f.atk].name}输了 ${ROB_JAIL_DIFF} 点以上，当场被拿住送了官` : ''}${f.defs.length ? `；${P[f.def].name}谢帮手${f.defs.map((k) => P[k].name).join('、')}每人 ${this.inf(HELP_FEE)} 两` : ''}。`);
         for (const k of [f.atk, ...f.atks]) {
           this.charge(k, this.inf(ROB_FINE), f.def);
           this.repFx(k, 'gov', -1);
         }
         for (const k of f.defs) {
           this.charge(f.def, this.inf(HELP_FEE), k); // 帮手只拿谢银，不加声望（负责人 2026-12-06）
+        }
+        // 负责人 2026-12-06：骰子输得多，主犯直接坐牢（帮手不坐）
+        if (caught && !P[f.atk].out) {
+          this.sendToJail(f.atk);
+          if (f.atk === s.turn) s.again = false;
         }
       }
     } else {
@@ -2128,7 +2137,7 @@ export class Fuweng {
         if (key === 'no') return 0;
         const m = MISSIONS[P[pr.other!].convoy!.m];
         const w = this.fightOdds({ kind: 'convoy', def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0 });
-        return w * this.inf(m.reward) * (LOOT_SHARE + LEADER_SHARE) - (1 - w) * this.inf(ROB_FINE) + this.repValue(who, 'gov', -1) + (w > 0.4 ? this.repValue(who, 'lulin', 2) : 0);
+        return w * this.inf(m.reward) * (LOOT_SHARE + LEADER_SHARE) - (1 - w) * this.inf(ROB_FINE) + this.repValue(who, 'gov', -1) + (w > 0.4 ? this.repValue(who, 'lulin', leaderLulin(m.reward)) : 0) - (1 - w) * 0.3 * 120;
       }
       case 'join': {
         if (key === 'no') return 0;
