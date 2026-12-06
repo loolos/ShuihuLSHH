@@ -175,7 +175,7 @@ export const HEROES: HeroDef[] = [
   { id: 'wusong', name: '武松', nick: '行者', skill: '打虎英雄', text: '有仇必报：谁收了他过路银、偷他劫他拿他害他，三回合内武松走过仇家可以寻仇比武，赢了讨回一倍半。三碗不过冈：停在酒店或酒肆以上的州县能喝酒，每碗下一场比武 +1，打完就醒，喝多了可能醉倒歇一回合。', face: 'faces/wusong.png' },
   { id: 'daizong', name: '戴宗', nick: '神行太保', skill: '神行法', text: '每次可选掷 1、2 或 3 颗骰子（只有掷 2 颗算对子）。', face: 'faces/daizong.png' },
   { id: 'shiqian', name: '时迁', nick: '鼓上蚤', skill: '飞檐走壁', text: '交过路银时有四成机会溜走不交；停在有别家好汉的格子上可以偷钱，掷骰定偷多少。', face: 'faces/shiqian.png' },
-  { id: 'huarong', name: '花荣', nick: '小李广', skill: '神箭', text: '百步穿杨：劫纲、拿人不用走过对方，停下的地方往前 3 格内的也射得着，隔空放箭比武 +1。百发百中：比武时掷两颗骰子取大的。', face: 'faces/huarong.png' },
+  { id: 'huarong', name: '花荣', nick: '小李广', skill: '神箭', text: '百步穿杨：劫纲、拿人不用走过对方，停下的地方往前 5 格内的也射得着，隔空放箭比武 +2。百发百中：比武时掷两颗骰子取大的。', face: 'faces/huarong.png' },
   { id: 'likui', name: '李逵', nick: '黑旋风', skill: '双斧开路', text: '走过别家好汉身边可以抡斧子打一架，赢了抢对方 5% 的现银，输了赔汤药钱，打不打得赢都官府 -1。掷出对子斧劲上来，下一场比武 +1。', face: 'faces/likui.png' },
 ];
 export const heroOf = (id: HeroId) => HEROES.find((h) => h.id === id)!;
@@ -416,7 +416,7 @@ export const STEAL_PCT = 0.02;
 /** 李逵双斧开路：赢了抢对方现银的几成、输了赔多少汤药钱（负责人 2026-12-06） */
 export const AXE_PCT = 0.05, AXE_FAIL = 60;
 /** 花荣百步穿杨：停下的地方往前几格内都射得着、隔空放箭比武加几 */
-export const ARROW_RANGE = 3, ARROW_POWER = 1;
+export const ARROW_RANGE = 5, ARROW_POWER = 2;
 /** 时迁交过路银时溜走的机会（负责人 2026-12-06：本事改成 0 后增强技能，1/4 → 0.4） */
 export const SHIQIAN_DODGE = 0.4;
 /** 劫寨（负责人 2026-12-05）：盖到第几级起别家能劫；最多拆几级；每点赢面抢走几成过路银；输了的汤药钱（每差一点再加一份）；输几点以上被庄客拿住送官 */

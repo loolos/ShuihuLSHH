@@ -1072,18 +1072,18 @@ describe('水浒大富翁 · 花荣、李逵（负责人 2026-12-06）', () => {
     expect(k.fury).toBeUndefined();
   });
 
-  it('花荣百步穿杨：停下的地方往前 3 格内的押运队也能劫，隔空放箭 +1；4 格就射不着', () => {
+  it('花荣百步穿杨：停下的地方往前 5 格内的押运队也能劫，隔空放箭 +2；6 格就射不着（负责人 2026-12-06）', () => {
     const g = new Fuweng({ seats: seats(['huarong', 'songjiang']), rounds: 0, seed: 1 });
     const [h, q] = g.s.players;
     h.pos = 5;
     q.convoy = { m: 0, left: 5, via: true, guard: false };
-    q.pos = 8;
+    q.pos = 10;
     (g as any).lastPath = [4, 5];
     expect((g as any).encounter(0)).toBe('ask');
     expect(g.s.prompt).toMatchObject({ kind: 'convoy', ranged: true });
     const f = { kind: 'convoy', def: 1, atk: 0, defs: [], atks: [], resume: 0, at: 0, ranged: true };
-    expect((g as any).fightPower(f).aParts).toContain('百步穿杨 +1');
-    q.pos = 9;
+    expect((g as any).fightPower(f).aParts).toContain('百步穿杨 +2');
+    q.pos = 11;
     (g as any).lastPath = [4, 5];
     expect((g as any).encounter(0)).toBe('go');
     // 别的好汉没有这本事
@@ -1103,8 +1103,8 @@ describe('水浒大富翁 · 花荣、李逵（负责人 2026-12-06）', () => {
     expect((g as any).sureShot(0, (g as any).die())).toBe(6);
     expect((g as any).sureShot(1, 1)).toBe(1);
     const f = { kind: 'axe', def: 1, atk: 0, defs: [], atks: [], resume: 0, at: 0 };
-    const g2 = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 1 });
-    // 本事都是 +1：花荣多重掷一次，赢面更高
+    const g2 = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
+    // 本事都是 0：花荣两颗取大的，赢面更高
     expect(g.fightOdds(f as any)).toBeGreaterThan(g2.fightOdds(f as any) + 0.05);
   });
 });
