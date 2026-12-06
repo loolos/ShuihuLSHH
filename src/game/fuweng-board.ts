@@ -11,12 +11,11 @@ import { idleAction } from './sprites.ts';
 import { STAMPS, type StampId } from './fuweng-stamps.ts';
 import shiqianClass from '../../packs/mainline/classes/shiqian.json';
 
-/** 棋盘边长（格）：角 3 格，每边 6 块地各 2 格宽，3 格深（外面一格是路，里面 2 × 2 是地块） */
-const N = 18;
 const ROAD = 29, GRASS = 81, WATER = 314, STONE = 278;
+/** 每边几步（小棋盘 7、大棋盘 10）；棋盘边长（格）N：角 3 格，每边 SIDE - 1 块地各 2 格宽，3 格深（外面一格是路，里面 2 × 2 是地块） */
+let SIDE = 7, N = 18;
 /** 世界坐标范围（地图像素）：左右各 N 格半宽，上面给最上一排的楼留出高度 */
-const WX0 = -N * HALF_W - 10, WX1 = N * HALF_W + 10, WY0 = -190, WY1 = (2 * N - 1) * HALF_H + 20;
-export const WORLD_W = WX1 - WX0, WORLD_H = WY1 - WY0;
+let WX0 = 0, WY0 = -190, WORLD_W = 0, WORLD_H = 0;
 
 /** 好汉的人物小人：原版职业的动画，或扩展包的 3D 渲染图条 */
 type Look = { kind: 'man'; cls: number; recolor?: RecolorGroup[] } | { kind: 'sheet'; sheet: string };
@@ -37,16 +36,19 @@ const WALK_MS = 120;
 /** 棋子比地图原比例放大一些（建筑缩小了，人要看得清） */
 const TOKEN_K = 1.3;
 
-/** 一块地在 8 段里的格子起点和长度：两头的角 3 格，当中 2 格 */
-const span = (s: number): [number, number] => (s === 0 ? [0, 3] : s === 7 ? [15, 3] : [3 + 2 * (s - 1), 2]);
+/** 一块地在 SIDE + 1 段里的格子起点和长度：两头的角 3 格，当中 2 格 */
+const span = (s: number): [number, number] => (s === 0 ? [0, 3] : s === SIDE ? [N - 3, 3] : [3 + 2 * (s - 1), 2]);
 
-/** 第 i 块地在 8 × 8 外圈上的行列（梁山泊在右下角，沿底边往左走） */
+/** 第 i 块地在 (SIDE + 1) × (SIDE + 1) 外圈上的行列（梁山泊在右下角，沿底边往左走） */
 export function tileCell(i: number): [row: number, col: number] {
-  if (i < 7) return [7, 7 - i];
-  if (i < 14) return [7 - (i - 7), 0];
-  if (i < 21) return [0, i - 14];
-  return [i - 21, 7];
+  const S = BOARD.length / 4;
+  if (i < S) return [S, S - i];
+  if (i < 2 * S) return [S - (i - S), 0];
+  if (i < 3 * S) return [0, i - 2 * S];
+  return [i - 3 * S, S];
 }
+/** 现在的棋盘每边几步（格子棋盘排版用） */
+export const boardSide = () => BOARD.length / 4;
 
 interface Spot {
   /** 地块占的格子范围 */
@@ -64,22 +66,30 @@ function spotOf(i: number): Spot {
   const [r, c] = tileCell(i);
   const [x0, w] = span(c), [y0, h] = span(r);
   // 路在外圈：x 或 y 贴着棋盘边
-  const outX = c === 0 ? 0 : c === 7 ? N - 1 : null;
-  const outY = r === 0 ? 0 : r === 7 ? N - 1 : null;
+  const outX = c === 0 ? 0 : c === SIDE ? N - 1 : null;
+  const outY = r === 0 ? 0 : r === SIDE ? N - 1 : null;
   const stand = { x: outX ?? x0 + (w - 1) / 2, y: outY ?? y0 + (h - 1) / 2 };
-  const lot = { x: c === 0 ? 1 : c === 7 ? 15 : x0, y: r === 0 ? 1 : r === 7 ? 15 : y0 };
+  const lot = { x: c === 0 ? 1 : c === SIDE ? N - 3 : x0, y: r === 0 ? 1 : r === SIDE ? N - 3 : y0 };
   return { x0, y0, w, h, stand, lot };
 }
-export const SPOTS: Spot[] = BOARD.map((_, i) => spotOf(i));
-
+export let SPOTS: Spot[] = [];
 /** 格子 → 哪一块地（不在棋盘外圈上的是 -1） */
-const CELL_TILE = (() => {
-  const g = new Int8Array(N * N).fill(-1);
+let CELL_TILE = new Int8Array(0);
+/** 按现在用的棋盘（小 28 格 / 大 40 格）重算格子排布；棋盘没换就不动 */
+export function layoutBoard() {
+  if (SPOTS.length === BOARD.length) return;
+  SIDE = BOARD.length / 4;
+  N = 2 * SIDE + 4;
+  WX0 = -N * HALF_W - 10;
+  WORLD_W = 2 * (N * HALF_W + 10);
+  WORLD_H = (2 * N - 1) * HALF_H + 20 - WY0;
+  SPOTS = BOARD.map((_, i) => spotOf(i));
+  CELL_TILE = new Int8Array(N * N).fill(-1);
   SPOTS.forEach((s, i) => {
-    for (let y = s.y0; y < s.y0 + s.h; y++) for (let x = s.x0; x < s.x0 + s.w; x++) g[y * N + x] = i;
+    for (let y = s.y0; y < s.y0 + s.h; y++) for (let x = s.x0; x < s.x0 + s.w; x++) CELL_TILE[y * N + x] = i;
   });
-  return g;
-})();
+}
+layoutBoard();
 
 /** 这块地上摆什么建筑 */
 function stampFor(i: number, s: GameState): StampId | null {
@@ -192,7 +202,6 @@ export class FuwengBoard {
       ),
     );
     for (const [id, ps] of Object.entries(STAMPS) as [StampId, typeof parts][]) this.stamps.set(id, this.renderStamp(ps, maps));
-    this.bg = this.renderGround();
     this.ready = true;
   }
 
@@ -241,6 +250,17 @@ export class FuwengBoard {
     return { c, ax: c.width / 2, ay: c.height - 14 };
   }
 
+  /** 换了棋盘（大 / 小）：重排格子、重画地面和建筑层 */
+  relayout() {
+    layoutBoard();
+    if (this.bgN === N && this.bg) return;
+    this.bgN = N;
+    this.bg = this.renderGround();
+    this.layer = null;
+    this.layerKey = '';
+  }
+  private bgN = 0;
+
   private world(x: number, y: number) {
     const p = cellToWorld(x, y);
     return { x: p.x - WX0, y: p.y - WY0 };
@@ -252,7 +272,8 @@ export class FuwengBoard {
     c.width = WORLD_W;
     c.height = WORLD_H;
     const ctx = c.getContext('2d')!;
-    const lake = (x: number, y: number) => x >= 6 && x <= 11 && y >= 6 && y <= 11 && !(x >= 8 && x <= 9 && y >= 8 && y <= 9);
+    // 当中一片湖、湖心一个 2 × 2 的岛（大棋盘的湖大一些）
+    const m = N / 2 - 1, lake = (x: number, y: number) => x >= 6 && x <= N - 7 && y >= 6 && y <= N - 7 && !(x >= m && x <= m + 1 && y >= m && y <= m + 1);
     for (let y = 0; y < N; y++)
       for (let x = 0; x < N; x++) {
         const road = x === 0 || y === 0 || x === N - 1 || y === N - 1;
@@ -316,7 +337,7 @@ export class FuwengBoard {
       const w = this.world(cx, cy);
       ctx.drawImage(p.c, w.x - p.ax * k, w.y + HALF_H * 1.3 - p.ay * k, p.c.width * k, p.c.height * k);
     };
-    drawStamp(hall, 8.5, 8.5, 190, 170);
+    drawStamp(hall, (N - 1) / 2, (N - 1) / 2, 190, 170);
     for (const i of order) {
       const id = stampFor(i, s);
       if (!id) continue;
@@ -444,7 +465,9 @@ export class FuwengBoard {
 
   /** 画一帧：cssW = 画布在页面上的宽度（像素） */
   draw(s: GameState, tokens: TokenView[], colors: string[], cssW: number, now: number, routes: RouteView[] = []) {
-    if (!this.ready || !this.bg) return;
+    if (!this.ready) return;
+    this.relayout();
+    if (!this.bg) return;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     const cssH = (cssW * WORLD_H) / WORLD_W;
     const W = Math.round(cssW * dpr), H = Math.round(cssH * dpr);

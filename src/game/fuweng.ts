@@ -17,6 +17,8 @@ import {
   AID_ROUND,
   type Beat,
   type FightSide,
+  type BoardId,
+  MAX_SEATS,
   type GameState,
   type HeroDef,
   type HeroId,
@@ -25,16 +27,16 @@ import { FACTION_NAMES, type Faction } from '../rules/fuweng-events.ts';
 import { FESTIVALS, MISSIONS, SALT_BUY_AT, SALT_BUY_NOTE, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE, dateOf } from '../rules/fuweng-song.ts';
 import { music } from './music.ts';
 import type { Assets } from './assets.ts';
-import { FuwengBoard, SPOTS, facingBetween, tileCell, type RouteView, type TokenView } from './fuweng-board.ts';
+import { FuwengBoard, SPOTS, boardSide, facingBetween, tileCell, type RouteView, type TokenView } from './fuweng-board.ts';
 import { TIPS, setTipsOff, tipOf, tipsOff, type TipId } from './fuweng-tips.ts';
 import { sound } from './sound.ts';
 
 const SAVE_KEY = 'shuihu.fuweng';
 const PREFS_KEY = 'shuihu.fuweng.prefs';
-/** 四家的颜色：地产的底色、棋子的边框 */
 /** 状态栏上的关系缩成一个字（负责人 2026-12-04） */
 const FACTION_SHORT: Record<Faction, string> = { gov: '官', lulin: '绿', shang: '商' };
-const SEAT_COLORS = ['#e0b04a', '#d0503e', '#4f9fd0', '#7cc06a'];
+/** 各家的颜色：地产的底色、棋子的边框（大棋盘最多八家） */
+const SEAT_COLORS = ['#e0b04a', '#d0503e', '#4f9fd0', '#7cc06a', '#b07ad8', '#e08a3c', '#4fc4b8', '#d8d0c0'];
 const DICE = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 /** 动画快慢（毫秒）：真人看得清，电脑快一些（负责人 2026-12-03：电脑行动快一点，不用一直等）；电脑「快进」时不放动画 */
 const PACE = {
@@ -76,6 +78,8 @@ interface Prefs {
   skipAi?: boolean;
   /** 棋盘画面：等距地图（默认）或原来的格子 */
   view?: 'map' | 'grid';
+  /** 小棋盘（28 格，四家）或大棋盘（40 格，八家） */
+  board?: BoardId;
 }
 
 export interface FuwengShowOptions {
@@ -214,7 +218,7 @@ export class FuwengUI {
     back.type = 'button';
     back.onclick = () => this.close();
     head.append(back, el('h2', undefined, '水浒大富翁'));
-    page.append(head, el('p', 'fw-hint', '掷骰子绕着江湖走一圈：买下州县、山寨、酒店收过路银，走到自己的州县上加盖茶坊、酒楼、庄园。别人倾家荡产就出局；打满轮数时身家（现银 + 地产 + 建筑）最多的赢。路上会碰到原著里的事，有的要你选择：劫不劫生辰纲、入不入伙……和官府、绿林、柴家庄的关系会变，得罪官府就被通缉，被官差撞见要下狱。'),
+    page.append(head, el('p', 'fw-hint', '掷骰子绕着江湖走一圈：买下州县、山寨、酒店收过路银，走到自己的州县上加盖茶坊、酒楼、庄园。别人倾家荡产就出局；打满轮数时身家（现银 + 地产 + 建筑）最多的赢。路上会碰到原著里的事，有的要你选择：劫不劫生辰纲、入不入伙……和官府、绿林、商帮的关系会变，得罪官府就被通缉，被官差撞见要下狱。'),
       el('p', 'fw-hint', `从宣和元年正月起，一轮一个月，逢${FESTIVALS.map((f) => f.name).join('、')}各有讲究。在${MISSIONS.map((m) => m.from).join('、')}能接押运（${MISSIONS.map((m) => m.name).join('、')}），路上别家可以劫纲，其他人选边帮劫或帮护送；碰上被通缉的人可以拿人领赏；京城买盐引，到盐场兑出赚差价。`));
 
     if (saved && saved.phase !== 'over') {
@@ -258,8 +262,25 @@ export class FuwengUI {
       }
       return r;
     };
+    // 大棋盘 40 格，最多八家（负责人 2026-12-06）；对手超过三家就得用大棋盘
+    const boardRow = row('棋盘', [['小（28 格，最多 4 家）', 0], ['大（40 格，最多 8 家）', 1]], () => (prefs.board === 'big' ? 1 : 0), (v) => {
+      prefs.board = v ? 'big' : 'small';
+      if (!v && prefs.rivals > MAX_SEATS.small - 1) prefs.rivals = MAX_SEATS.small - 1;
+      sync();
+    });
+    const rivalRow = row('对手', [1, 2, 3, 4, 5, 6, 7].map((n) => [`${n} 家`, n] as [string, number]), () => prefs.rivals, (v) => {
+      prefs.rivals = v;
+      if (v > MAX_SEATS.small - 1) prefs.board = 'big';
+      sync();
+    });
+    const sync = () => {
+      const on = (r: HTMLElement, v: number) => r.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === v));
+      on(boardRow, prefs.board === 'big' ? 1 : 0);
+      on(rivalRow, prefs.rivals - 1);
+    };
     page.append(
-      row('对手', [['1 家', 1], ['2 家', 2], ['3 家', 3]], () => prefs.rivals, (v) => (prefs.rivals = v)),
+      boardRow,
+      rivalRow,
       row('轮数', [['20 轮', 20], ['30 轮', 30], ['打到靖康之变（96 轮）', 0]], () => prefs.rounds, (v) => (prefs.rounds = v)),
     );
     const go = el('button', 'primary fw-go', saved && saved.phase !== 'over' ? '开新局（覆盖上一局）' : '开局');
@@ -268,7 +289,7 @@ export class FuwengUI {
       saveJson(PREFS_KEY, prefs);
       const others = HEROES.filter((h) => h.id !== prefs.hero).sort(() => Math.random() - 0.5).slice(0, prefs.rivals);
       const seats = [{ hero: prefs.hero, human: true }, ...others.map((h) => ({ hero: h.id, human: false }))];
-      this.start(new Fuweng({ seats, rounds: prefs.rounds }));
+      this.start(new Fuweng({ seats, rounds: prefs.rounds, board: prefs.board ?? 'small' }));
     };
     page.append(go);
     this.root.replaceChildren(page);
@@ -833,9 +854,10 @@ export class FuwengUI {
   private render(dice?: number[]) {
     const g = this.g;
     if (!g || !this.side || !this.boardBox) return;
+    this.root.style.setProperty('--n', String(boardSide() + 1));
     this.boardBox.classList.toggle('grid', this.view === 'grid');
     if (this.view === 'grid') {
-      // 原来的格子棋盘：8 × 8 外圈，操作区在当中
+      // 原来的格子棋盘：外圈一圈格子（小棋盘 8 × 8，大棋盘 11 × 11），操作区在当中
       this.boardBox.replaceChildren(this.gridBoard(dice));
       this.side.replaceChildren(this.playersPanel(), this.logPanel());
     } else {
@@ -849,11 +871,12 @@ export class FuwengUI {
   /** 格子棋盘（负责人 2026-12-04：保留原来的格子界面，能和地图切换） */
   private gridBoard(dice?: number[]) {
     const g = this.g!, s = g.s;
-    const board = el('div', 'fw-board');
+    const board = el('div', `fw-board${s.players.length > 4 ? ' many' : ''}`);
     const routes = this.routes();
     BOARD.forEach((t, i) => {
       const [r, c] = tileCell(i);
-      const corner = (r === 0 || r === 7) && (c === 0 || c === 7);
+      const e = boardSide();
+      const corner = (r === 0 || r === e) && (c === 0 || c === e);
       const cell = el('button', `fw-tile fw-k-${t.kind}${corner ? ' fw-corner' : ''}`);
       cell.type = 'button';
       cell.style.gridArea = `${r + 1} / ${c + 1}`;
@@ -1121,7 +1144,7 @@ export class FuwengUI {
           s.owner[i] = so;
         }
         s.level[i] = save;
-        box.append(el('div', 'fw-rent', `过路银：${lines.join(' · ')}${g.ownsGroup(owner, t.group!) ? '' : '（空地同色两处凑齐翻倍）'}`), el('div', 'fw-rent', `每级加盖 ${BUILD_COST[t.group!]} 两，停在自己的地上才能盖`));
+        box.append(el('div', 'fw-rent', `过路银：${lines.join(' · ')}${g.ownsGroup(owner, t.group!) ? '' : '（同色的地凑齐了，空地过路银翻倍）'}`), el('div', 'fw-rent', `每级加盖 ${BUILD_COST[t.group!]} 两，停在自己的地上才能盖`));
       }
     }
     if (t.kind === 'card') box.append(el('div', 'fw-rent', `共 ${CARDS[t.deck!].length} 张，抽完重洗`));
@@ -1143,7 +1166,7 @@ export class FuwengUI {
 
   private playersPanel() {
     const g = this.g!, s = g.s;
-    const box = el('div', 'fw-players');
+    const box = el('div', `fw-players${s.players.length > 4 ? ' many' : ''}`);
     s.players.forEach((p, k) => {
       const h = heroOf(p.hero);
       const open = this.expanded.has(k);

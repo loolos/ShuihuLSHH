@@ -428,7 +428,8 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
   position: fixed; inset: 0; z-index: 8; overflow: auto;
   padding: max(8px, var(--sat)) max(8px, var(--sar)) max(8px, var(--sab)) max(8px, var(--sal));
   background: radial-gradient(circle at 50% 0%, #3a2c1c, var(--bg) 75%);
-  --cell: min(calc((100vh - 16px - 16px) / 8), calc((100vw - 16px - 380px) / 8));
+  --n: 8;
+  --cell: min(calc((100vh - 16px - 16px) / var(--n)), calc((100vw - 16px - 380px) / var(--n)));
 }
 #fuweng[hidden] { display: none; }
 #fuweng button {
@@ -477,10 +478,10 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 /* 格子棋盘（原来的界面，能和地图切换） */
 .fw-boardbox.grid { overflow: visible; }
 .fw-board {
-  display: grid; grid-template-columns: repeat(8, var(--cell)); grid-template-rows: repeat(8, var(--cell));
+  display: grid; grid-template-columns: repeat(var(--n), var(--cell)); grid-template-rows: repeat(var(--n), var(--cell));
   gap: 2px; flex: none; position: relative;
 }
-.fw-board > .fw-center { grid-area: 2 / 2 / 8 / 8; min-height: 0; }
+.fw-board > .fw-center { grid-area: 2 / 2 / var(--n) / var(--n); min-height: 0; }
 #fuweng .fw-tile {
   position: relative; padding: 2px; min-height: 0; border-radius: 3px; overflow: hidden;
   display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
@@ -505,6 +506,8 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
   position: relative; width: calc(var(--cell) * 0.42); height: calc(var(--cell) * 0.42); border-radius: 50%;
   border: 2px solid; background: #000; margin: 0 calc(var(--cell) * -0.08); flex: none;
 }
+/* 八家挤在一格：棋子再叠紧些 */
+.fw-board.many .fw-token { width: calc(var(--cell) * 0.28); height: calc(var(--cell) * 0.28); margin: 0 calc(var(--cell) * -0.095); }
 .fw-token-face { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: top; display: block; }
 .fw-token.cur { z-index: 1; box-shadow: 0 0 6px #fff; }
 .fw-token-star { position: absolute; left: 50%; top: -0.9em; transform: translateX(-50%); color: #ff4a3a; font-size: 0.8em; white-space: nowrap; text-shadow: 0 0 2px #000; }
@@ -601,6 +604,8 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 /* 右侧：各家与记录 */
 .fw-side { width: 360px; flex: none; display: flex; flex-direction: column; gap: 8px; max-height: calc(100vh - 16px); }
 .fw-players { display: flex; flex-direction: column; gap: 6px; }
+/* 五家以上（大棋盘）：两列排，记录不被挤出屏幕 */
+.fw-players.many { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .fw-player { display: flex; gap: 8px; padding: 6px; background: rgba(20, 17, 13, 0.85); border: 1px solid #4a3b29; border-left: 4px solid; border-radius: 4px; }
 .fw-player.cur { background: #3a2e1e; }
 .fw-player { cursor: pointer; }
@@ -620,7 +625,7 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 
 /* 竖屏 / 手机：棋盘占满宽度，各家和记录排在下面 */
 @media (max-aspect-ratio: 5/4), (max-width: 760px) {
-  #fuweng { --cell: min(calc((100vw - 16px - 14px) / 8), calc((100vh - 220px) / 8)); }
+  #fuweng { --cell: min(calc((100vw - 16px - 14px) / var(--n)), calc((100vh - 220px) / var(--n))); }
   .fw-game { flex-direction: column; align-items: stretch; }
   .fw-boardbox { justify-content: flex-start; }
   .fw-side { width: 100%; max-height: none; }
