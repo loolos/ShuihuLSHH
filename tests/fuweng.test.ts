@@ -461,13 +461,17 @@ describe('水浒大富翁 · 宋代玩法', () => {
     expect(robber.rep.gov).toBe(-1);
   });
 
-  it('悬赏拿人：拿人的商帮 +4 以上比武 +1（负责人 2026-12-06）', () => {
+  it('悬赏拿人的、押运的商帮 +4 以上比武 +1（负责人 2026-12-06）', () => {
     const g = new Fuweng({ seats: seats(['songjiang', 'chaijin']), rounds: 0, seed: 1 });
     const f = { kind: 'bounty' as const, def: 1, atk: 0, defs: [], atks: [], resume: 0, at: 0 };
     g.s.players[0].rep.shang = 3;
     expect((g as any).fightPower(f).a).toBe(0);
     g.s.players[0].rep.shang = 4;
     expect((g as any).fightPower(f).aParts).toContain('商帮出资悬赏 +1');
+    // 押运的一方也加
+    g.s.players[1].rep.shang = 4;
+    g.s.players[1].convoy = { m: 0, left: 3, via: false, guard: false };
+    expect((g as any).fightPower({ ...f, kind: 'convoy', def: 1, atk: 0 }).dParts).toContain('商帮雇人护纲 +1');
   });
 
   it('劫囚车：掷骰不大于绿林才劫成，劫一次绿林 -1（负责人 2026-12-06）', () => {
