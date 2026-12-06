@@ -318,6 +318,10 @@ export interface GameState {
   salt: number;
   /** 被官府查封的地：地块序号 → 封到第几轮（含） */
   sealed: Record<number, number>;
+  /** 物价系数（每两年按场上总身家重算；旧档没有就按老算法） */
+  price?: number;
+  /** 开局时四家身家合计（算物价用） */
+  worth0?: number;
 }
 
 const START_CASH = 1500;
@@ -352,7 +356,7 @@ const BAIL = 50;
 export const BAIL_STAR_K = [1, 1, 3, 6, 10, 15];
 /** 绿林 +3 / +4 / +5：坐牢时每回合开头被山寨兄弟劫牢的机会（负责人 2026-12-05） */
 export const JAILBREAK_P: Record<number, number> = { 3: 0.06, 4: 0.08, 5: 0.1 };
-/** 物价：每 PRICE_YEARS 轮涨 PRICE_STEP */
+/** 物价：每 PRICE_YEARS 轮（两年）按场上总身家重算一次：系数 = √(没出局各家身家合计 ÷ 开局合计)，取一位小数，最低 1（负责人 2026-12-06；原来是两年固定涨 PRICE_STEP） */
 export const PRICE_YEARS = 24, PRICE_STEP = 0.1;
 /** 强买另付几次过路银 */
 export const TAKEOVER_RENTS = 3;
@@ -429,7 +433,9 @@ export class Fuweng {
       fight: null,
       salt: SALT_START,
       sealed: {},
+      price: 1,
     };
+    this.s.worth0 = this.s.players.reduce((a, _p, k) => a + this.worth(k), 0);
     this.s.decks.jinnang = this.shuffle(CARDS.jinnang.length);
     this.s.decks.chuanwen = this.shuffle(CARDS.chuanwen.length);
   }
@@ -490,9 +496,15 @@ export class Fuweng {
     return BOARD.filter((t, i) => t.kind === kind && this.s.owner[i] === who).length;
   }
   /** 这一轮的节令（没有就是平常月份） */
-  /** 物价：每过两年（24 轮）涨一成（负责人 2026-12-05：后期地块太强，别的银两跟着涨）；过路银、地价、梁山泊、课税、盐引不跟着涨 */
+  /** 物价：每过两年（24 轮）按场上总身家重算（负责人 2026-12-05 两年涨一成；2026-12-06 改成看身家）；过路银、地价、梁山泊、课税、盐引不跟着涨 */
   get priceK(): number {
-    return 1 + PRICE_STEP * Math.floor(Math.max(0, this.s.round - 1) / PRICE_YEARS);
+    return this.s.price ?? 1 + PRICE_STEP * Math.floor(Math.max(0, this.s.round - 1) / PRICE_YEARS);
+  }
+  /** 两年一次：按场上总身家重算物价 */
+  private repriceByWorth(): number {
+    const s = this.s, w0 = s.worth0 ?? s.players.length * 1500;
+    const total = s.players.reduce((a, p, k) => a + (p.out ? 0 : this.worth(k)), 0);
+    return Math.max(1, Math.round(Math.sqrt(total / w0) * 10) / 10);
   }
   /** 按物价折算的银两（事件、卡、押运、悬赏、罚银……） */
   inf(n: number): number {
@@ -522,7 +534,7 @@ export class Fuweng {
    *  官府 -4 以下再翻倍；按 5 两取整，最少 20 两 */
   bailCost(who = this.s.turn): number {
     const r = this.s.players[who].rep;
-    // 负责人 2026-12-05：打点钱也跟着物价两年涨一成
+    // 负责人 2026-12-05：打点钱也跟着物价涨
     let n = BAIL * BAIL_STAR_K[Math.min(5, this.wanted(who))] * this.priceK;
     n *= 1 - 0.1 * Math.max(0, r.gov);
     n *= 1 + 0.1 * Math.max(0, -r.lulin);
@@ -1838,7 +1850,12 @@ export class Fuweng {
       if (s.turn === 0) {
         s.round++;
         if (s.round > (s.rounds || JINGKANG_ROUND)) return this.endByWorth();
-        if (s.round > 1 && (s.round - 1) % PRICE_YEARS === 0) this.log(`又过了两年，物价涨了一成：事件、锦囊、押运、悬赏、罚银的银两现在是当初的 ${Math.round(this.priceK * 100)}%。`);
+        if (s.round > 1 && (s.round - 1) % PRICE_YEARS === 0) {
+          const old = this.priceK;
+          s.price = this.repriceByWorth();
+          const d = s.price > old ? '涨了' : s.price < old ? '落了' : '没变';
+          this.log(`又过了两年，按各家身家重算物价，${d}：事件、锦囊、押运、悬赏、罚银的银两现在是当初的 ${Math.round(s.price * 100)}%（${Math.round(old * 100)}% → ${Math.round(s.price * 100)}%）。`);
+        }
         this.newMonth();
       }
       const p = this.cur;

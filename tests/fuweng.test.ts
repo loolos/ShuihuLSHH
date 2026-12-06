@@ -218,12 +218,30 @@ describe('水浒大富翁 · 江湖关系', () => {
     expect(a - me.cash).toBeGreaterThanOrEqual(100);
   });
 
-  it('物价两年涨一成；地主坐牢过路银减半；强买另付三次过路银（负责人 2026-12-05）', () => {
+  it('物价两年按场上总身家重算（√ 倍数，最低 1）；地主坐牢过路银减半；强买另付三次过路银（负责人 2026-12-05 / 12-06）', () => {
     const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
     expect(g.inf(100)).toBe(100);
-    g.s.round = 25;
-    expect(g.inf(100)).toBe(110);
-    expect(g.infText('得 200 两')).toBe('得 220 两');
+    expect(g.s.worth0).toBe(3000);
+    // 两家身家翻到 4 倍（12000）→ 物价 ×2
+    g.s.players[0].cash = 6000;
+    g.s.players[1].cash = 6000;
+    g.s.round = 24;
+    g.s.turn = 1;
+    g.s.phase = 'done';
+    g.next();
+    expect(g.s.round).toBe(25);
+    expect(g.inf(100)).toBe(200);
+    expect(g.infText('得 200 两')).toBe('得 400 两');
+    // 身家缩回来，物价也会落，但不低于 1
+    g.s.players[0].cash = 100;
+    g.s.players[1].cash = 100;
+    g.s.round = 48;
+    g.s.turn = 1;
+    g.s.phase = 'done';
+    g.next();
+    expect(g.inf(100)).toBe(100);
+    // 旧档没有 price：照老算法两年一成
+    g.s.price = undefined;
     g.s.round = 49;
     expect(g.inf(100)).toBe(120);
     const i = tile('阳谷县');
