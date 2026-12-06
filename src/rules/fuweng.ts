@@ -353,7 +353,24 @@ export const CHAIJIN_RATE = 0.9;
 /** 宋江在梁山泊多领：70 + 每轮 5 两（负责人 2026-12-06 要宋江再强一点，原 100 + 每轮 2；及时雨名声越传越远，长局更值钱） */
 export const SONGJIANG_BONUS = 70, SONGJIANG_PER_ROUND = 5;
 /** 仗义疏财（负责人 2026-12-06：第二年起，身家第一的领梁山泊银子少、最后一名多）：从这一轮起，第一名 ×LEAD、最后一名 ×LAST */
-export const AID_ROUND = 13, AID_LEAD = 0.8, AID_LAST = 1.5;
+export const AID_ROUND = 13 /* = UNLOCK.power */, AID_LEAD = 0.8, AID_LAST = 1.5;
+/** 分批开放（负责人 2026-12-06：开局信息太多，新手看不过来）：这些机制从第几轮（月）起才有 */
+export const UNLOCK = {
+  /** 押运、劫纲；官差拿人、悬赏拿人 */
+  convoy: 4,
+  law: 4,
+  /** 盐引买卖、贩私盐、节令 */
+  salt: 7,
+  fest: 7,
+  /** 各势力的本事（查封、劫寨、陷害、调兵护纲、托眼线、强买、劫牢）、花钱结交、买通差拨 */
+  power: 13,
+} as const;
+export type UnlockId = keyof typeof UNLOCK;
+export const UNLOCK_NOTES: { round: number; text: string }[] = [
+  { round: UNLOCK.convoy, text: '各地开始托人押运纲运（路上会有人劫纲），官府也开始按海捕文书拿人、悬赏捉拿被通缉的。' },
+  { round: UNLOCK.salt, text: '京城榷货务开卖盐引，盐场能兑盐；江上有了私盐；各月的节令也开始了。' },
+  { round: UNLOCK.power, text: '到了第二年：官府、绿林、商帮的关系够了能使本事（查封、陷害、劫寨、托眼线、强买……），几处地方能花钱结交，牢城营能买通差拨。' },
+];
 /** 劫富济贫（传闻）：取身家第一那家现银的一成，平分给身家最低的两家 */
 export const ROBIN_SHARE = 0.1;
 /** 电脑找第一名的麻烦（负责人 2026-12-06）：对第一名下手估值 ×1.3 再加一点，第二名以下互相下手减一点 */
@@ -522,7 +539,11 @@ export class Fuweng {
     return this.priceK === 1 ? text : text.replace(/(\d+) 两/g, (_, n) => `${this.inf(Number(n))} 两`);
   }
   get festival() {
-    return festivalOf(this.s.round);
+    return this.open('fest') ? festivalOf(this.s.round) : undefined;
+  }
+  /** 这个机制开放了没有（UNLOCK） */
+  open(id: UnlockId): boolean {
+    return this.s.round >= UNLOCK[id];
   }
   /** 这一轮的年月 */
   get date(): string {
@@ -717,7 +738,7 @@ export class Fuweng {
   /** 绿林 +4 以上：用掉 1 点绿林，江湖眼线指路，这一步走几点自己定（2–12，负责人 2026-12-05）；不算对子 */
   canFixRoll(): boolean {
     const s = this.s, p = this.cur;
-    return s.phase === 'start' && !p.jail && p.rep.lulin >= REP_TOP;
+    return s.phase === 'start' && !p.jail && this.open('power') && p.rep.lulin >= REP_TOP;
   }
   fixRoll(total: number): boolean {
     const s = this.s, p = this.cur;
@@ -844,7 +865,7 @@ export class Fuweng {
     const reward = Math.round(this.inf(m.reward) * (p.rep.gov >= REP_TOP ? 1.5 : 1));
     this.event(who, `${m.name}送到`, `${p.name}把${m.name}平安送到${m.to}，领赏银 ${reward} 两${reward > this.inf(m.reward) ? '（朝中有人，多给五成）' : ''}${m.yin ? `，另给盐引 ${m.yin} 张` : ''}。`);
     this.cash(who, reward);
-    if (m.yin) p.yin = Math.min(YIN_MAX, p.yin + m.yin);
+    if (m.yin && this.open('salt')) p.yin = Math.min(YIN_MAX, p.yin + m.yin);
     this.repFx(who, 'gov', 1);
     this.repFx(who, 'shang', 1); // 纲里也有商货，送到了商帮也认
   }
@@ -922,6 +943,8 @@ export class Fuweng {
     if (!e.at.includes(BOARD[i].name)) return false;
     if (e.hero && e.hero !== p.hero) return false;
     if (e.notHero && e.notHero === p.hero) return false;
+    // 盐引还没开放：碰不上跟盐有关的事
+    if (!this.open('salt') && (e.options ?? []).some((o) => o.fx.some(isSaltFx))) return false;
     for (const w of e.when ?? []) {
       if (w === 'unowned' && s.owner[i] !== null) return false;
       if (w === 'others' && s.owner[i] === who) return false;
@@ -965,7 +988,7 @@ export class Fuweng {
       case 1: {
         // 通缉：停在别人买下的州县上（没主的不拿，负责人 2026-12-05），每颗星 ARREST_P 的机会被地主举报、官差拿人；元宵金吾不禁
         const stars = this.wanted(who), owner = s.owner[p.pos];
-        if (!stars || this.isFest('yuanxiao') || t.kind !== 'town' || owner === null || owner === who || this.rand() >= ARREST_P * Math.min(3, stars)) return 'go';
+        if (!stars || !this.open('law') || this.isFest('yuanxiao') || t.kind !== 'town' || owner === null || owner === who || this.rand() >= ARREST_P * Math.min(3, stars)) return 'go';
         this.event(who, '官差拿人', `${s.players[owner].name}在${t.name}认出了${p.name}的海捕文书（通缉${'★'.repeat(stars)}），报了官。`);
         if (p.shield) {
           p.shield = 0;
@@ -1045,7 +1068,7 @@ export class Fuweng {
       }
       // 负责人 2026-12-05：只有拿人的一方走动、路过被通缉的人时才能拿；被通缉的自己走过别人身边不算
       const wm = this.wanted(who), wj = this.wanted(j);
-      if (!wm && wj) {
+      if (!wm && wj && this.open('law')) {
         const hunter = who, target = j, stars = wj;
         const fb: Fight = { kind: 'bounty', def: target, atk: hunter, defs: [], atks: [], resume: 0, at: 0 };
         const pc = Math.round(this.fightOdds(fb) * 100);
@@ -1067,7 +1090,7 @@ export class Fuweng {
   }
   private offerDonate(who: number): 'go' | 'ask' {
     const s = this.s, p = s.players[who], t = BOARD[p.pos], d = DONATE_PLACES[t.name];
-    if (!d || p.rep[d.f] >= REP_MAX) return 'go';
+    if (!d || !this.open('power') || p.rep[d.f] >= REP_MAX) return 'go';
     const cost = this.donateCost(who, t.name);
     if (p.cash < cost) return 'go';
     const o = s.owner[p.pos], toOwner = d.f === 'lulin' && o !== null && o !== who;
@@ -1082,7 +1105,7 @@ export class Fuweng {
   /** 停在牢城营（探监，自己没坐牢）：牢里有别家，可以使钱买通差拨给他罪加一等 */
   private offerBribe(who: number): 'go' | 'ask' {
     const s = this.s, p = s.players[who], cost = this.inf(BRIBE_COST);
-    if (p.jail || p.cash < cost) return 'go';
+    if (p.jail || !this.open('power') || p.cash < cost) return 'go';
     const targets = s.players.map((q, k) => k).filter((k) => k !== who && !s.players[k].out && s.players[k].jail > 0 && s.players[k].rep.gov > REP_MIN);
     if (!targets.length) return 'go';
     return this.ask({
@@ -1103,6 +1126,7 @@ export class Fuweng {
   private offerRaid(who: number): 'go' | 'ask' {
     const s = this.s, p = s.players[who], i = p.pos, t = BOARD[i], o = s.owner[i];
     if (o === null || o === who || s.players[o].out || this.isSealed(i)) return 'go';
+    if (!this.open('power')) return 'go';
     const canRaid = t.kind === 'town' && s.level[i] >= RAID_LEVEL && p.rep.lulin >= RAID_REP;
     const rent = this.rentDue(who, i), O = s.players[o];
     const canSeal = ['town', 'camp', 'inn'].includes(t.kind) && p.rep.gov >= SEAL_REP && rent > 0;
@@ -1128,7 +1152,7 @@ export class Fuweng {
   /** 官府 +4 以上：用掉 2 点官府人情（负责人 2026-12-06 由 3 改 2），买通衙门陷害一家，对方官府 -2（负责人 2026-12-05） */
   canFrame(): boolean {
     const s = this.s, p = this.cur;
-    return s.phase === 'start' && !p.jail && p.rep.gov >= FRAME_REP && s.players.some((q, k) => k !== s.turn && !q.out);
+    return s.phase === 'start' && !p.jail && this.open('power') && p.rep.gov >= FRAME_REP && s.players.some((q, k) => k !== s.turn && !q.out);
   }
   frame(target: number): boolean {
     const s = this.s, p = this.cur, q = s.players[target];
@@ -1141,7 +1165,7 @@ export class Fuweng {
 
   private offerTakeover(who: number): 'go' | 'ask' {
     const s = this.s, p = s.players[who], i = p.pos, t = BOARD[i], o = s.owner[i];
-    if (p.rep.shang < TAKEOVER_REP || o === null || o === who || !['town', 'camp', 'inn'].includes(t.kind)) return 'go';
+    if (!this.open('power') || p.rep.shang < TAKEOVER_REP || o === null || o === who || !['town', 'camp', 'inn'].includes(t.kind)) return 'go';
     const cost = this.takeoverCost(i), rent = this.rentDue(who, i);
     if (p.cash < cost) return 'go';
     return this.ask({
@@ -1155,7 +1179,7 @@ export class Fuweng {
   private offerMission(who: number): 'go' | 'ask' {
     const p = this.s.players[who], name = BOARD[p.pos].name;
     const ref = MISSIONS.findIndex((m) => m.from === name);
-    if (ref < 0 || p.convoy || this.wanted(who) || this.rand() >= 0.5) return 'go';
+    if (!this.open('convoy') || ref < 0 || p.convoy || this.wanted(who) || this.rand() >= 0.5) return 'go';
     const m = MISSIONS[ref];
     const options = [{ key: 'self', label: '自己押运' }, { key: 'no', label: '不接' }];
     if (p.cash >= this.inf(GUARD_COST)) options.unshift({ key: 'guard', label: `雇镖师押运（${this.inf(GUARD_COST)} 两，比武 +${GUARD_POWER}）` });
@@ -1169,6 +1193,7 @@ export class Fuweng {
   /** 京城买盐引；盐场兑出 */
   private offerSalt(who: number): 'go' | 'ask' {
     const s = this.s, p = s.players[who], name = BOARD[p.pos].name;
+    if (!this.open('salt')) return 'go';
     const buy = this.saltBuy(who);
     if (SALT_BUY_AT.includes(name) && p.rep.shang <= -REP_TOP && p.yin < YIN_MAX) {
       this.log(`${p.name}被行会除了名，${SALT_BUY_NOTE[name] ?? name}不卖盐引给他。`, who);
@@ -1245,7 +1270,7 @@ export class Fuweng {
     const s = this.s, f = s.fight!, m = MISSIONS[s.players[f.def].convoy!.m];
     // 官府 +2 以上：押运的可以用掉 1 点官府人情调兵护纲（负责人 2026-12-05；先定 +1，嫌电脑次次都用改 +2）
     const D = s.players[f.def];
-    if (D.rep.gov >= TROOP_REP && !D.out) {
+    if (D.rep.gov >= TROOP_REP && !D.out && this.open('power')) {
       s.queue!.push({
         kind: 'troops', who: f.def, other: f.atk, resume: ARRIVE_STEPS, at: -1,
         title: `${s.players[f.atk].name}要劫你的${m.name}`,
@@ -1686,6 +1711,12 @@ export class Fuweng {
   private drawCard(who: number, deck: Deck) {
     const s = this.s, p = s.players[who];
     if (!s.decks[deck].length) s.decks[deck] = this.shuffle(CARDS[deck].length);
+    // 盐引还没开放：跟盐有关的卡放回牌底，换下一张
+    for (let k = 0; k < s.decks[deck].length && !this.open('salt'); k++) {
+      const c = CARDS[deck][s.decks[deck][0]];
+      if (![c.fx, ...(c.also ?? [])].some(isSaltFx)) break;
+      s.decks[deck].push(s.decks[deck].shift()!);
+    }
     const c = CARDS[deck][s.decks[deck].shift()!];
     this.beats.push({ t: 'card', who, deck, card: { ...c, text: this.infText(c.text) } });
     for (const f of c.also ?? []) this.applyFx(who, f);
@@ -1926,7 +1957,7 @@ export class Fuweng {
     if (p.jail && p.hero === 'linchong') {
       p.jail = 0;
       this.log(`${p.name}刺配惯了，管营不为难，直接出了牢城营。`);
-    } else if (p.jail && this.rand() < (JAILBREAK_P[p.rep.lulin] ?? 0)) {
+    } else if (p.jail && this.open('power') && this.rand() < (JAILBREAK_P[p.rep.lulin] ?? 0)) {
       // 绿林 +3 以上：山寨兄弟劫牢，出狱照常掷骰，通缉加一星（负责人 2026-12-05）
       p.jail = 0;
       this.event(s.turn, '劫牢', `${p.name}的山寨兄弟夜里打进牢城营，把他劫了出来。官府又记下一桩罪。`);
@@ -1942,6 +1973,8 @@ export class Fuweng {
     const s = this.s;
     const drift = Math.round((this.rand() - 0.5) * 40) + Math.round((SALT_START - s.salt) * 0.15);
     s.salt = Math.max(SALT_MIN, Math.min(SALT_MAX, s.salt + drift));
+    // 分批开放：到了那个月弹一张「新玩法」卡
+    for (const u of UNLOCK_NOTES) if (u.round === s.round) this.event(s.turn, `${this.date} · 新玩法`, u.text);
     const f = this.festival;
     if (!f) return;
     this.event(s.turn, `${this.date} · ${f.name}`, `${f.text}本月：${f.rule}。`);
@@ -2235,6 +2268,11 @@ export class Fuweng {
     }
     return 0;
   }
+}
+
+/** 跟盐引有关的效果（盐引没开放前不出） */
+function isSaltFx(fx: Fx): boolean {
+  return fx.t === 'yin' || fx.t === 'saltCut' || fx.t === 'saltPrice' || fx.t === 'smuggle';
 }
 
 /** n 颗骰子的点数分布：下标 = 点数和 */
