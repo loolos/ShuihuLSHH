@@ -1,6 +1,6 @@
 // 水浒大富翁界面（§15.42）：画面各块：格子棋盘、中间的操作区、格子说明、各家面板、记录。
 // 这些方法装到 FuwengUI.prototype 上（ui.ts 末尾），this 就是界面；拆文件只是为了好找。
-import { BOARD, BREAK_NEED, BUILD_COST, CARDS, EXPAND_COST, EXPAND_NAMES, type Faction, FACTION_NAMES, FRAME_COST, FRAME_HIT, GROUP_COLORS, heroOf, LEVEL_NAMES, levelName, MAX_LEVEL, MISSIONS, SALT_BUY_AT, SALT_BUY_NOTE, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE } from '../../rules/fuweng/index.ts';
+import { BOARD, BREAK_NEED, BUILD_COST, CARDS, EXPAND_COST, EXPAND_NAMES, type Faction, FACTION_NAMES, FRAME_COST, FRAME_HIT, GROUP_COLORS, heroOf, LEVEL_NAMES, levelName, MAX_LEVEL, MISSIONS, missionTurns, SALT_BUY_AT, SALT_BUY_NOTE, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE } from '../../rules/fuweng/index.ts';
 import { music } from '../music.ts';
 import { boardSide, tileCell } from './board.ts';
 import { DICE, el, FACTION_SHORT, loadJson, type Prefs, PREFS_KEY, saveJson, SEAT_COLORS } from './common.ts';
@@ -313,7 +313,7 @@ export const panelMethods = {
     }
     if (t.kind === 'card') box.append(el('div', 'fw-rent', `共 ${CARDS[t.deck!].length} 张，抽完重洗`));
     for (const m of MISSIONS) {
-      if (m.from === t.name) box.append(el('div', 'fw-rent', `接镖：${m.name}，送到${m.to}${m.via ? `（取道${m.via}）` : ''}，限 ${m.turns} 回合，赏银 ${g.inf(m.reward)} 两${m.yin ? `、盐引 ${m.yin} 张` : ''}`));
+      if (m.from === t.name) box.append(el('div', 'fw-rent', `接镖：${m.name}，送到${m.to}${m.via ? `（取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${g.inf(m.reward)} 两${m.yin ? `、盐引 ${m.yin} 张` : ''}`));
     }
     if (SALT_BUY_AT.includes(t.name)) box.append(el('div', 'fw-rent', `${SALT_BUY_NOTE[t.name]}：买盐引，每张 ${s.salt} 两`));
     if (SALT_SELL_AT.includes(t.name)) box.append(el('div', 'fw-rent', `${SALT_SELL_NOTE[t.name]}：盐引兑出每张 ${s.salt + SALT_PROFIT} 两（商帮 +2 以上再多 20 两）`));

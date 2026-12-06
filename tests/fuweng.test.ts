@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { BOARD, CARDS, dateOf, EVENTS, Fuweng, HEROES, JAIL, leaderLulin, MISSIONS, SALT_PROFIT, UNLOCK, useBoard, type HeroId } from '../src/rules/fuweng/index.ts';
+import { BIG_BOARD_V1, BOARD, CARDS, dateOf, EVENTS, Fuweng, HEROES, JAIL, leaderLulin, MISSIONS, missionTurns, SALT_PROFIT, UNLOCK, useBoard, type HeroId } from '../src/rules/fuweng/index.ts';
 
 const tile = (name: string) => BOARD.findIndex((t) => t.name === name);
 /** 有选择就选最后一项（多半是「不」） */
@@ -1014,6 +1014,39 @@ describe('水浒大富翁 · 八人大棋盘（负责人 2026-12-06）', () => {
     new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 30, seed: 1 });
     expect(BOARD.length).toBe(28);
     expect(JAIL).toBe(7);
+  });
+
+  it('大棋盘按真实方位排：南边江州一带、东边青州、北边河北、西边华州孟州；同组州县挨着，买价越走越贵', () => {
+    new Fuweng({ seats: seats(HEROES.slice(0, 8).map((h) => h.id)), rounds: 30, seed: 1, board: 'big' });
+    const side = (name: string) => Math.floor(tile(name) / 10);
+    expect(['江州', '揭阳镇', '无为军', '东溪村', '石碣村'].map(side)).toEqual([0, 0, 0, 0, 0]);
+    expect(['清风寨', '青州', '登州', '蓟州'].map(side)).toEqual([1, 1, 1, 1]);
+    expect(['沧州', '曾头市', '高唐州', '阳谷县', '大名府'].map(side)).toEqual([2, 2, 2, 2, 2]);
+    expect(['华州', '孟州', '快活林', '东京'].map(side)).toEqual([3, 3, 3, 3]);
+    const towns = BOARD.filter((t) => t.kind === 'town');
+    expect(towns.length).toBe(21);
+    for (let i = 1; i < towns.length; i++) {
+      expect(towns[i].price!).toBeGreaterThanOrEqual(towns[i - 1].price!);
+      expect(towns[i].group!).toBeGreaterThanOrEqual(towns[i - 1].group!);
+    }
+    // 押运限期按路程算；小棋盘照旧
+    expect(MISSIONS.map(missionTurns)).toEqual([6, 5, 8, 4]);
+    useBoard('small');
+    expect(MISSIONS.map(missionTurns)).toEqual(MISSIONS.map((m) => m.turns));
+  });
+
+  it('重排以前的大棋盘存档照旧排法读回来', () => {
+    const g = new Fuweng({ seats: seats(HEROES.slice(0, 8).map((h) => h.id)), rounds: 30, seed: 1, board: 'big' });
+    const old = JSON.parse(JSON.stringify(g.s));
+    delete old.geo;
+    const back = Fuweng.load(old);
+    expect(BOARD).toBe(BIG_BOARD_V1);
+    expect(back.s.board).toBe('big1');
+    expect(Fuweng.load(JSON.parse(JSON.stringify(back.s))).s.board).toBe('big1');
+    expect(BOARD).toBe(BIG_BOARD_V1);
+    const fresh = Fuweng.load(JSON.parse(JSON.stringify(g.s)));
+    expect(fresh.s.board).toBe('big');
+    expect(BOARD[4].name).toBe('江州');
   });
 
   it('八家电脑在大棋盘上能打完；存档读回来还是大棋盘', () => {

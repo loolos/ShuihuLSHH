@@ -39,8 +39,11 @@ export class Fuweng {
 
   /** 接着打存下来的一局 */
   static load(state: GameState): Fuweng {
-    const g = new Fuweng({ seats: state.players.map((p) => ({ hero: p.hero, human: p.human })), rounds: state.rounds, seed: 1, board: state.board });
+    // 2026-12-06 大棋盘按方位重排：以前的大棋盘存档没有 geo，照旧的排法接着打
+    const board = state.board === 'big' && !state.geo ? 'big1' : state.board;
+    const g = new Fuweng({ seats: state.players.map((p) => ({ hero: p.hero, human: p.human })), rounds: state.rounds, seed: 1, board });
     g.s = structuredClone(state);
+    g.s.board = board;
     // 旧存档没有的字段
     for (const p of g.s.players) {
       p.rep ??= { gov: 0, lulin: 0, shang: 0 };
@@ -101,6 +104,7 @@ export class Fuweng {
       salt: SALT_START,
       sealed: {},
       board: o.board ?? 'small',
+      ...(o.board === 'big' ? { geo: true } : {}),
       price: 1,
     };
     this.s.worth0 = this.s.players.reduce((a, _p, k) => a + this.worth(k), 0);
