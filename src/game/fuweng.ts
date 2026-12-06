@@ -476,7 +476,7 @@ export class FuwengUI {
     if (ask?.kind === 'mission' || p.convoy) due.add('mission');
     if (ask?.kind === 'convoy' || ask?.kind === 'join') due.add('rob');
     if (ask?.kind === 'bounty') due.add('bounty');
-    if (ask?.kind === 'buySalt' || ask?.kind === 'sellSalt' || ask?.kind === 'report' || p.yin) due.add('salt');
+    if (ask?.kind === 'buySalt' || ask?.kind === 'sellSalt' || p.yin) due.add('salt');
     if (ask?.kind === 'takeover') due.add('shang4');
     if (ask?.kind === 'raid') due.add(ask.options.some((o) => o.key === 'raid') ? 'raid' : 'gov3');
     if (ask?.kind === 'troops') due.add('gov2');

@@ -158,7 +158,8 @@ export const EVENTS: PlaceEvent[] = [
   {
     at: ['江州', '石碣村'], p: 0.35, title: '贩私盐', text: '混江龙李俊和童威、童猛在江上贩私盐，问你搭不搭一船。宋朝盐归官卖，贩私盐是重罪；私盐一多，官盐的盐引就不值钱了。',
     options: [
-      { label: '搭一船私盐（付 100 两，得 300 两，官府 -1，绿林 +1，商帮 -1；盐引行价跌 20，别家可能举报）', fx: [{ t: 'pay', n: 100 }, { t: 'gain', n: 300 }, rep('gov', -1), rep('lulin', 1), rep('shang', -1), { t: 'smuggle' }] },
+      { label: '搭一船一起卖（付 100 两，得 300 两，官府 -1，绿林 +1，商帮 -1；私盐冲了行市，盐引行价跌 20）', fx: [{ t: 'pay', n: 100 }, { t: 'gain', n: 300 }, rep('gov', -1), rep('lulin', 1), rep('shang', -1), { t: 'smuggle' }] },
+      { label: '告官举报（领赏 80 两，官府 +1，绿林 -2；私盐船被查，盐引行价涨 20）', fx: [{ t: 'gain', n: 80 }, rep('gov', 1), rep('lulin', -2), { t: 'saltPrice', n: 20 }] },
       { label: '不沾这个', fx: [] },
     ],
   },
