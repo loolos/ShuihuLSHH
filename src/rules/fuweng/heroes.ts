@@ -24,7 +24,7 @@ export const HEROES: HeroDef[] = [
   { id: 'daizong', name: '戴宗', nick: '神行太保', skill: '神行法', text: '每次可选掷 1、2 或 3 颗骰子（只有掷 2 颗算对子）。', face: 'faces/daizong.png' },
   { id: 'shiqian', name: '时迁', nick: '鼓上蚤', skill: '飞檐走壁', text: '交过路银时有四成机会溜走不交；停在有别家好汉的格子上可以偷钱，掷骰定偷多少。', face: 'faces/shiqian.png' },
   { id: 'huarong', name: '花荣', nick: '小李广', skill: '神箭', text: '百步穿杨：劫纲、拿人不用走过对方，停下的地方往前 5 格内的也射得着，隔空放箭比武 +2。百发百中：比武时掷两颗骰子取大的。', face: 'faces/huarong.png' },
-  { id: 'likui', name: '李逵', nick: '黑旋风', skill: '双斧开路', text: '走过别家好汉身边可以抡斧子打一架，赢了抢对方 5% 的现银，输了赔汤药钱，打不打得赢都官府 -1。掷出对子斧劲上来，下一场比武 +1。劫法场：走过牢城营可以掷骰把坐牢的人劫出来收谢银，失手自己下狱。只劫纲、不押运，也不帮人护送。天杀星：停在盖了楼的州县上（自己的也算）有五分之一的机会性起砍掉一级。', face: 'faces/likui.png' },
+  { id: 'likui', name: '李逵', nick: '黑旋风', skill: '双斧开路', text: '路过别家可抡斧子抢 5% 现银；能劫法场救人，坐牢能砍出去；只劫纲不押运；停在有楼的州县偶尔砍掉一级。', face: 'faces/likui.png' },
 ];
 
 export const heroOf = (id: HeroId) => HEROES.find((h) => h.id === id)!;
@@ -63,8 +63,11 @@ export const RESCUE_FEE = 100;
 export const RESCUE_NEED = 6;
 /** 牢里每多关一家，劫法场要的点数多几（负责人 2026-12-06：必须都劫出来，人多要的点数多一点） */
 export const RESCUE_NEED_EACH = 1;
-/** 李逵越狱：坐牢时不掷对子，改掷一颗骰子加本事、斧劲、绿林接应，到这个点数就砍出牢城营（负责人 2026-12-06） */
-export const BREAK_NEED = 6;
+/**
+ * 李逵越狱：坐牢时不掷对子，改掷一颗骰子加本事、斧劲、绿林接应，到这个点数就砍出牢城营（负责人 2026-12-06）。
+ * 越狱成了加绿林以后（负责人 2026-12-06）6 点时 96 轮李逵胜率 42%，调到 8 点（27.5%）。
+ */
+export const BREAK_NEED = 8;
 /** 李逵性起拆房（负责人 2026-12-06：不分敌我）：停在盖了楼的州县上，有这个机会砍掉一级（自己的也砍） */
 export const RAZE_P = 0.2;
 /** 砍了别人的楼赔多少：那一级盖楼钱的几成（负责人 2026-12-06：砍别人的楼才赔，但不多；自己的不赔） */

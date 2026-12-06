@@ -119,7 +119,7 @@ export const skillMethods = {
     return Math.max(0, Math.min(6, 7 - Math.max(1, need))) / 6;
   },
 
-  /** 越狱：掷一颗骰子加本事、斧劲、绿林接应，到 BREAK_NEED 点砍出去（官府 -1，接着照常掷骰）；不到就再挨一回合 */
+  /** 越狱：掷一颗骰子加本事、斧劲、绿林接应，到 BREAK_NEED 点砍出去（官府 -1、绿林 +1，接着照常掷骰）；不到就再挨一回合 */
   breakOut(this: Fuweng): boolean {
     if (!this.canBreakOut()) return false;
     const s = this.s, p = this.cur, x = this.die();
@@ -129,8 +129,10 @@ export const skillMethods = {
     const how = `掷 ${x}${parts.map((t) => `，${t}`).join('')}，共 ${x + add}（要 ${BREAK_NEED}）`;
     if (x + add >= BREAK_NEED) {
       p.jail = 0;
-      this.event(s.turn, '越狱', `${p.name}在牢里发起性来，扭断枷锁，抡起板斧砍翻牢子，杀出了牢城营（${how}）。官府又记下一桩罪。`);
+      this.event(s.turn, '越狱', `${p.name}在牢里发起性来，扭断枷锁，抡起板斧砍翻牢子，杀出了牢城营（${how}）。官府又记下一桩罪，绿林好汉却都叫好。`);
       this.repFx(s.turn, 'gov', -1);
+      // 负责人 2026-12-06：越狱成了绿林 +1
+      this.repFx(s.turn, 'lulin', 1);
       s.dice = [];
       return true;
     }

@@ -1241,24 +1241,25 @@ describe('水浒大富翁 · 李逵只劫纲（负责人 2026-12-06）', () => {
 });
 
 describe('水浒大富翁 · 李逵越狱（负责人 2026-12-06）', () => {
-  it('李逵坐牢时可以掷一颗骰子砍出去：到 6 点出狱、官府 -1、接着照常掷骰；不到再挨一回合', () => {
+  it('李逵坐牢时可以掷一颗骰子砍出去：到 8 点出狱、官府 -1、绿林 +1、接着照常掷骰；不到再挨一回合', () => {
     const g = new Fuweng({ seats: seats(['likui', 'songjiang']), rounds: 0, seed: 1 });
     const k = g.s.players[0];
     k.pos = JAIL; k.jail = 1; k.rep.lulin = 0;
     g.s.phase = 'start';
     expect(g.canBreakOut()).toBe(true);
-    (g as any).die = () => 3; // 3 + 本事 2 = 5，不够
+    (g as any).die = () => 5; // 5 + 本事 2 = 7，不够
     const gov = k.rep.gov;
     expect(g.breakOut()).toBe(true);
     expect(k.jail).toBe(2);
     expect(g.s.phase).toBe('done');
     expect(k.rep.gov).toBe(gov);
     g.s.phase = 'start';
-    (g as any).die = () => 4; // 4 + 2 = 6
+    (g as any).die = () => 6; // 6 + 2 = 8
     expect(g.breakOut()).toBe(true);
     expect(k.jail).toBe(0);
     expect(g.s.phase).toBe('start');
     expect(k.rep.gov).toBe(gov - 1);
+    expect(k.rep.lulin).toBe(1); // 越狱成了绿林 +1（负责人 2026-12-06）
     expect(g.canBreakOut()).toBe(false);
     // 别的好汉不能砍出去
     const g2 = new Fuweng({ seats: seats(['songjiang', 'likui']), rounds: 0, seed: 1 });

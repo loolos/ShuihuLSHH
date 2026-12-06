@@ -487,7 +487,7 @@ export class FuwengBoard {
       // 地理大地图比正方形棋盘大得多，地名牌放大一些
       ctx.save();
       ctx.translate(w.x, y);
-      if (isGeo()) ctx.scale(1.3, 1.3);
+      if (isGeo()) ctx.scale(1.15, 1.15);
       ctx.font = 'bold 26px "Noto Serif SC", "Songti SC", serif';
       const tw = Math.max(ctx.measureText(t.name).width, sub ? ctx.measureText(sub).width * 0.8 : 0) + 14;
       const h = sub ? 52 : 32;
