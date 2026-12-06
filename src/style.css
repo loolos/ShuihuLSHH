@@ -442,6 +442,8 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 #fuweng button:disabled { opacity: 0.45; cursor: default; }
 .fw-face { width: 48px; height: 48px; object-fit: cover; object-position: top; border-radius: 4px; background: #000; flex: none; }
 .fw-nick { color: var(--muted); font-size: 12px; margin-left: 4px; }
+.fw-rank { display: inline-block; margin-left: 4px; padding: 0 4px; border: 1px solid #6a5638; border-radius: 3px; font-size: 11px; line-height: 15px; color: #d8c49a; vertical-align: 2px; }
+.fw-rank.top { border-color: var(--accent); color: var(--accent); }
 .fw-skill { color: var(--muted); font-size: 12px; line-height: 1.4; }
 
 /* 开局 */

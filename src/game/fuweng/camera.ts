@@ -145,13 +145,29 @@ export const cameraMethods = {
     const g = this.g;
     if (!g) return;
     const me = g.s.players.findIndex((p) => p.human);
-    if (me >= 0) this.focusTile(this.shownPos[me], smooth);
+    if (me >= 0) {
+      this.camOn = me;
+      this.focusTile(this.shownPos[me], smooth);
+    }
   },
 
-  /** 走动时：自己的棋子在视角外就跟过去（自己拖过视角就不跟） */
+  /** 镜头跟谁走：自己；没开电脑快进时也跟着正在行动的电脑（负责人 2026-12-06） */
+  camFollows(this: FuwengUI, who: number): boolean {
+    const p = this.g?.s.players[who];
+    return !!p && (p.human || !this.skipAi);
+  },
+
+  /** 轮到这一家时镜头转过去（自己拖过视角就不转） */
+  focusTurn(this: FuwengUI, who: number) {
+    if (who === this.camOn || this.camLock || this.view !== 'map' || !this.camFollows(who)) return;
+    this.camOn = who;
+    this.focusTile(this.shownPos[who], true);
+  },
+
+  /** 走动时：棋子在视角外就跟过去（自己拖过视角就不跟） */
   follow(this: FuwengUI, who: number, i: number) {
     const box = this.boardBox, g = this.g;
-    if (!box || !g || this.view !== 'map' || this.camLock || !g.s.players[who].human) return;
+    if (!box || !g || this.view !== 'map' || this.camLock || !this.camFollows(who)) return;
     if (box.scrollWidth <= box.clientWidth + 4 && box.scrollHeight <= box.clientHeight + 4) return;
     const w = this.board.canvas.getBoundingClientRect().width;
     const { x, y } = this.board.standAt(i, w);
