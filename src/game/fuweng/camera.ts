@@ -26,8 +26,24 @@ export const cameraMethods = {
     return Math.min(box.clientWidth, (window.innerHeight - 20) / ratio);
   },
 
+  /**
+   * 地图上高亮谁（负责人 2026-12-06）：正在行动的人；开着「电脑快进」时电脑的回合一闪而过，
+   * 就一直高亮真人玩家（几个真人时高亮下一个轮到的）。没有就是 -1。
+   */
+  focusSeat(this: FuwengUI): number {
+    const s = this.g!.s;
+    if (s.phase === 'over') return -1;
+    if (!this.skipAi || s.players[s.turn].human) return s.turn;
+    const n = s.players.length;
+    for (let d = 1; d <= n; d++) {
+      const k = (s.turn + d) % n;
+      if (s.players[k].human && !s.players[k].out) return k;
+    }
+    return s.turn;
+  },
+
   drawBoard(this: FuwengUI, now: number) {
-    const g = this.g!, s = g.s;
+    const g = this.g!, s = g.s, focus = this.focusSeat();
     const tokens: TokenView[] = s.players.map((p, k) => {
       let pos = SPOTS[this.shownPos[k]].stand, walking = false;
       const w = this.walk;
@@ -44,7 +60,7 @@ export const cameraMethods = {
         y: pos.y,
         facing: this.facing[k] ?? 1,
         walking,
-        current: k === s.turn && s.phase !== 'over',
+        current: k === focus,
         out: p.out,
         stars: g.wanted(k),
         flag: p.convoy ? MISSIONS[p.convoy.m].name[0] : undefined,

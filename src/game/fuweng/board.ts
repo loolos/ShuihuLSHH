@@ -611,22 +611,53 @@ export class FuwengBoard {
     // 同一块地上站几个人时错开
     this.drawRoutes(ctx, routes, now);
     const crowd = new Map<string, number>();
-    const list = tokens.filter((t) => !t.out).sort((a, b) => a.x + a.y - (b.x + b.y));
+    // 正在行动的人最后画，站在一堆人里也在最上面
+    // 他占最前面的位子，别人往两边、后面让
+    const list = tokens.filter((t) => !t.out).sort((a, b) => +!!b.current - +!!a.current || a.x + a.y - (b.x + b.y));
+    const slot = new Map<TokenView, number>();
     for (const t of list) {
       const key = `${Math.round(t.x * 2)},${Math.round(t.y * 2)}`;
       const n = crowd.get(key) ?? 0;
       crowd.set(key, n + 1);
+      slot.set(t, n);
+    }
+    list.sort((a, b) => +!!a.current - +!!b.current || a.x + a.y - (b.x + b.y));
+    for (const t of list) {
+      const n = slot.get(t)!;
       const w = this.world(t.x, t.y);
       const ox = [0, 26, -26, 0][n % 4], oy = [0, -8, -8, -16][n % 4];
       const p = this.heroFrame(t.hero, t.facing, t.walking, now);
+      if (t.current) {
+        // 正在行动的人（负责人 2026-12-06 要高亮）：脚下一圈一圈往外扩的光环 + 一道淡淡的光柱
+        const pulse = (now % 1200) / 1200;
+        ctx.save();
+        for (const ph of [pulse, (pulse + 0.5) % 1]) {
+          ctx.beginPath();
+          ctx.ellipse(w.x + ox, w.y + oy, 30 + 34 * ph, 15 + 17 * ph, 0, 0, Math.PI * 2);
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = `rgba(255,236,150,${0.85 * (1 - ph)})`;
+          ctx.stroke();
+        }
+        const glow = ctx.createLinearGradient(0, w.y + oy - 130, 0, w.y + oy);
+        glow.addColorStop(0, 'rgba(255,236,150,0)');
+        glow.addColorStop(1, `rgba(255,236,150,${0.3 + 0.12 * Math.sin(now / 250)})`);
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.ellipse(w.x + ox, w.y + oy, 30, 15, 0, 0, Math.PI);
+        ctx.lineTo(w.x + ox - 30, w.y + oy - 130);
+        ctx.lineTo(w.x + ox + 30, w.y + oy - 130);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
       // 脚下一圈本家的颜色
       ctx.beginPath();
       ctx.ellipse(w.x + ox, w.y + oy, 26, 13, 0, 0, Math.PI * 2);
       ctx.fillStyle = t.color + (t.current ? 'cc' : '88');
       ctx.fill();
       if (t.current) {
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#fff6c8';
         ctx.stroke();
       }
       if (t.flag) {

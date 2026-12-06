@@ -27,7 +27,7 @@ export const panelMethods = {
 
   /** 格子棋盘（负责人 2026-12-04：保留原来的格子界面，能和地图切换） */
   gridBoard(this: FuwengUI, dice?: number[]) {
-    const g = this.g!, s = g.s;
+    const g = this.g!, s = g.s, focus = this.focusSeat();
     const board = el('div', `fw-board${s.players.length > 4 ? ' many' : ''}`);
     const routes = this.routes();
     BOARD.forEach((t, i) => {
@@ -66,7 +66,7 @@ export const panelMethods = {
       const toks = el('span', 'fw-tokens');
       s.players.forEach((p, k) => {
         if (p.out || this.shownPos[k] !== i) return;
-        const tok = el('span', `fw-token${k === s.turn && s.phase !== 'over' ? ' cur' : ''}`);
+        const tok = el('span', `fw-token${k === focus ? ' cur' : ''}`);
         tok.style.borderColor = SEAT_COLORS[k];
         tok.append(this.faceImg(heroOf(p.hero), 'fw-token-face'));
         const stars = g.wanted(k);
