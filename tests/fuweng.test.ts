@@ -706,14 +706,14 @@ describe('水浒大富翁 · 宋代玩法', () => {
     for (const robbed of [true, false]) {
       const g = new Fuweng({ seats: seats(['songjiang', 'wusong', 'linchong', 'wuyong']), rounds: 0, seed: 1 });
       const P = g.s.players;
-      P[0].convoy = { m: 2, left: 4, via: false, guard: false }; // 生辰纲 500
+      P[0].convoy = { m: 2, left: 4, via: false, guard: false }; // 生辰纲 700
       const cash = P.map((p) => p.cash), rep = P.map((p) => ({ ...p.rep }));
       g.s.fight = { kind: 'convoy', def: 0, atk: 1, atks: robbed ? [2] : [], defs: robbed ? [] : [3], resume: 0, at: 0 };
       (g as any).die = robbed ? (() => { let n = 0; return () => (n++ ? 1 : 6); })() : (() => { let n = 0; return () => (n++ ? 6 : 1); })();
       (g as any).resolveFight();
       if (robbed) {
-        expect(P[1].cash).toBe(cash[1] + 150 + 100); // 六成 300 两两人平分，主犯另拿 100
-        expect(P[2].cash).toBe(cash[2] + 150);
+        expect(P[1].cash).toBe(cash[1] + 210 + 140); // 六成 420 两两人平分，主犯另拿 140
+        expect(P[2].cash).toBe(cash[2] + 210);
         expect(P[1].rep.lulin).toBe(rep[1].lulin + 3); // 生辰纲是大纲，主犯绿林 +3
         expect(P[2].rep.lulin).toBe(rep[2].lulin + 1);
         expect(P[2].rep.gov).toBe(rep[2].gov);
@@ -760,7 +760,8 @@ describe('水浒大富翁 · 宋代玩法', () => {
     g.s.round = 37;
     expect((g as any).offerMission(0)).toBe('ask');
     expect(g.s.prompt?.title).toBe('押运花石纲');
-    expect(leaderLulin(800)).toBe(4);
+    expect(leaderLulin(1100)).toBe(4);
+    expect(leaderLulin(700)).toBe(3);
   });
 
   it('劫纲要劫的人走过押运的才算，反过来不问（负责人 2026-12-06）', () => {
