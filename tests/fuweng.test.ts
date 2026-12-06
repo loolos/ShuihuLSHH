@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { BOARD, Fuweng, HEROES, JAIL, UNLOCK, type HeroId } from '../src/rules/fuweng.ts';
+import { BOARD, Fuweng, HEROES, JAIL, UNLOCK, useBoard, type HeroId } from '../src/rules/fuweng.ts';
 import { MISSIONS, leaderLulin, SALT_PROFIT, dateOf } from '../src/rules/fuweng-song.ts';
 import { EVENTS } from '../src/rules/fuweng-events.ts';
 
@@ -997,5 +997,43 @@ describe('水浒大富翁 · 宋代玩法', () => {
     g.choose(0);
     expect(p.yin).toBe(0);
     expect(p.cash).toBe(cash + 3 * (g.s.salt + SALT_PROFIT));
+  });
+});
+
+describe('水浒大富翁 · 八人大棋盘（负责人 2026-12-06）', () => {
+  afterAll(() => useBoard('small'));
+
+  it('大棋盘 40 格，四角在 0/10/20/30，八组州县各有颜色和盖楼价', () => {
+    const g = new Fuweng({ seats: seats(HEROES.map((h) => h.id)), rounds: 30, seed: 1, board: 'big' });
+    expect(BOARD.length).toBe(40);
+    expect([0, 10, 20, 30].map((i) => BOARD[i].kind)).toEqual(['start', 'jail', 'pot', 'gojail']);
+    expect(JAIL).toBe(10);
+    expect(g.s.board).toBe('big');
+    const groups = new Set(BOARD.filter((t) => t.group !== undefined).map((t) => t.group));
+    expect(groups.size).toBe(8);
+    // 小棋盘再开一局就换回来
+    new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 30, seed: 1 });
+    expect(BOARD.length).toBe(28);
+    expect(JAIL).toBe(7);
+  });
+
+  it('八家电脑在大棋盘上能打完；存档读回来还是大棋盘', () => {
+    for (let seed = 1; seed <= 12; seed++) {
+      const g = new Fuweng({ seats: seats(HEROES.map((h) => h.id)), rounds: 30, seed, board: 'big' });
+      let steps = 0;
+      while (g.s.phase !== 'over' && steps < 60000) {
+        expect(g.aiStep()).toBe(true);
+        g.take();
+        for (const p of g.s.players) expect(Number.isFinite(p.cash) && p.cash >= 0).toBe(true);
+        steps++;
+        if (steps === 500) {
+          useBoard('small');
+          const back = Fuweng.load(JSON.parse(JSON.stringify(g.s)));
+          expect(BOARD.length).toBe(40);
+          expect(back.s.players.length).toBe(8);
+        }
+      }
+      expect(g.s.phase).toBe('over');
+    }
   });
 });
