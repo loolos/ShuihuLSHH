@@ -153,7 +153,7 @@ export function useBoard(id: BoardId) {
 
 // ---------------------------------------------------------------- 好汉
 
-export type HeroId = 'songjiang' | 'wuyong' | 'linchong' | 'luzhishen' | 'chaijin' | 'wusong' | 'daizong' | 'shiqian';
+export type HeroId = 'songjiang' | 'wuyong' | 'linchong' | 'luzhishen' | 'chaijin' | 'wusong' | 'daizong' | 'shiqian' | 'huarong' | 'likui';
 
 export interface HeroDef {
   id: HeroId;
@@ -175,6 +175,8 @@ export const HEROES: HeroDef[] = [
   { id: 'wusong', name: '武松', nick: '行者', skill: '打虎英雄', text: '有仇必报：谁收了他过路银、偷他劫他拿他害他，三回合内武松走过仇家可以寻仇比武，赢了讨回一倍半。三碗不过冈：停在酒店或酒肆以上的州县能喝酒，每碗下一场比武 +1，打完就醒，喝多了可能醉倒歇一回合。', face: 'faces/wusong.png' },
   { id: 'daizong', name: '戴宗', nick: '神行太保', skill: '神行法', text: '每次可选掷 1、2 或 3 颗骰子（只有掷 2 颗算对子）。', face: 'faces/daizong.png' },
   { id: 'shiqian', name: '时迁', nick: '鼓上蚤', skill: '飞檐走壁', text: '交过路银时有四成机会溜走不交；停在有别家好汉的格子上可以偷钱，掷骰定偷多少。', face: 'faces/shiqian.png' },
+  { id: 'huarong', name: '花荣', nick: '小李广', skill: '百步穿杨', text: '劫纲、拿人不用走过对方：停下的地方往前 3 格内的也射得着，隔空放箭比武 +1。', face: 'faces/huarong.png' },
+  { id: 'likui', name: '李逵', nick: '黑旋风', skill: '双斧开路', text: '走过别家好汉身边可以抡斧子打一架，赢了抢对方 5% 的现银，输了赔汤药钱，打不打得赢都官府 -1。掷出对子斧劲上来，下一场比武 +1。', face: 'faces/likui.png' },
 ];
 export const heroOf = (id: HeroId) => HEROES.find((h) => h.id === id)!;
 
@@ -259,6 +261,8 @@ export interface Player {
   grudge?: { who: number; amt: number; until: number; why: string };
   /** 武松的醉意（三碗不过冈）：几碗（每碗比武 +1），打一架就用完（负责人 2026-12-06） */
   drunk?: { n: number };
+  /** 李逵掷出对子：斧劲上来，下一场比武 +1，打一架就用完（负责人 2026-12-06） */
+  fury?: boolean;
 }
 
 export interface Convoy {
@@ -271,7 +275,7 @@ export interface Convoy {
   guard: boolean;
 }
 
-export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate' | 'steal' | 'revenge' | 'drink';
+export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate' | 'steal' | 'revenge' | 'drink' | 'axe';
 
 /** 等人做的选择；who 不一定是当前回合的人（路过的押运队、被拿的人、帮哪一边） */
 export interface Prompt {
@@ -285,6 +289,8 @@ export interface Prompt {
   ref?: number;
   /** convoy / bounty：对手 */
   other?: number;
+  /** convoy / bounty：花荣隔空放箭（对手在停下的地方前头） */
+  ranged?: boolean;
   /** 选完以后当前回合的人从 arrive 的第几步接着走 */
   resume: number;
   /** 当前回合的人那时站的格子（被挪走就不再接着结算） */
@@ -293,7 +299,9 @@ export interface Prompt {
 
 /** 正在凑人的一场架：押运（护送 / 劫纲两派）或拿人 */
 export interface Fight {
-  kind: 'convoy' | 'bounty' | 'raid' | 'revenge';
+  kind: 'convoy' | 'bounty' | 'raid' | 'revenge' | 'axe';
+  /** 花荣隔空放箭（停下的地方往前几格内的对手） */
+  ranged?: boolean;
   /** 押运的调了官兵护纲 */
   troops?: boolean;
   /** 劫寨：哪一块地 */
@@ -405,6 +413,10 @@ export const GRUDGE_ROUNDS = 3, REVENGE_MUL = 1.5, REVENGE_FAIL = 60;
 /** 武松三碗不过冈：最多几碗、醉意管几回合、每碗酒钱 */
 export const DRUNK_MAX = 3, DRINK_COST = 10;
 export const STEAL_PCT = 0.02;
+/** 李逵双斧开路：赢了抢对方现银的几成、输了赔多少汤药钱（负责人 2026-12-06） */
+export const AXE_PCT = 0.05, AXE_FAIL = 60;
+/** 花荣百步穿杨：停下的地方往前几格内都射得着、隔空放箭比武加几 */
+export const ARROW_RANGE = 3, ARROW_POWER = 1;
 /** 时迁交过路银时溜走的机会（负责人 2026-12-06：本事改成 0 后增强技能，1/4 → 0.4） */
 export const SHIQIAN_DODGE = 0.4;
 /** 劫寨（负责人 2026-12-05）：盖到第几级起别家能劫；最多拆几级；每点赢面抢走几成过路银；输了的汤药钱（每差一点再加一份）；输几点以上被庄客拿住送官 */
@@ -805,6 +817,10 @@ export class Fuweng {
     }
     if (dbl) {
       p.doubles++;
+      if (p.hero === 'likui' && !p.fury && p.doubles < 3) {
+        p.fury = true;
+        this.log(`${p.name}掷出对子，斧劲上来了（下一场比武 +1）。`);
+      }
       if (p.doubles >= 3) {
         this.log(`${p.name}连掷三次对子，惹人起疑，被拿下发配牢城营。`);
         this.sendToJail(s.turn);
@@ -929,6 +945,10 @@ export class Fuweng {
     if (p.drunk) {
       parts.push(`醉意 +${p.drunk.n}`);
       p.drunk = undefined;
+    }
+    if (p.fury) {
+      parts.push('斧劲 +1');
+      p.fury = undefined;
     }
     const d = parts.reduce((t, x) => t + Number(x.split('+').pop()), 0);
     const x = this.die(), y = this.die();
@@ -1147,11 +1167,16 @@ export class Fuweng {
     const path = new Set(this.lastPath);
     this.lastPath = [];
     if (!path.size) return 'go';
+    // 花荣百步穿杨（负责人 2026-12-06）：停下的地方往前 ARROW_RANGE 格内的也射得着（只算劫纲、拿人）
+    const ahead = new Set<number>();
+    if (me.hero === 'huarong') for (let k = 1; k <= ARROW_RANGE; k++) ahead.add((me.pos + k) % N);
     for (let d = 1; d < s.players.length; d++) {
       const j = (who + d) % s.players.length, q = s.players[j];
-      if (q.out || q.jail || !path.has(q.pos)) continue;
+      if (q.out || q.jail) continue;
+      const near = path.has(q.pos), ranged = !near && ahead.has(q.pos);
+      if (!near && !ranged) continue;
       // 负责人 2026-12-06：武松有仇必报，三回合内武松走过仇家（原先谁走到谁都算）
-      const avenger = this.grudgeOn(who, j) ? who : -1; // 负责人 2026-12-06 改：必须武松自己走过仇家
+      const avenger = near && this.grudgeOn(who, j) ? who : -1; // 负责人 2026-12-06 改：必须武松自己走过仇家
       if (avenger >= 0) {
         const foe = avenger === who ? j : who, g = s.players[avenger].grudge!;
         const fr: Fight = { kind: 'revenge', def: foe, atk: avenger, defs: [], atks: [], resume: 0, at: 0 };
@@ -1166,12 +1191,12 @@ export class Fuweng {
       if (!me.convoy && q.convoy) {
         const carrier = j, robber = who;
         const c = s.players[carrier].convoy!, m = MISSIONS[c.m];
-        const fc: Fight = { kind: 'convoy', def: carrier, atk: robber, defs: [], atks: [], resume: 0, at: 0 };
+        const fc: Fight = { kind: 'convoy', def: carrier, atk: robber, defs: [], atks: [], resume: 0, at: 0, ranged };
         const pc = Math.round(this.fightOdds(fc) * 100);
         return this.ask({
-          kind: 'convoy', who: robber, other: carrier,
+          kind: 'convoy', who: robber, other: carrier, ranged,
           title: `撞上${m.name}`,
-          text: `${s.players[carrier].name}押着${m.name}（赏银 ${this.inf(m.reward)} 两${c.guard ? '，雇了镖师' : ''}）从这里过。劫下来能分走 ${Math.round(this.inf(m.reward) * LOOT_SHARE)} 两，你是主犯再另拿 ${Math.round(this.inf(m.reward) * LEADER_SHARE)} 两、绿林 +${leaderLulin(m.reward)}，但官府 -1、商帮 -1；没劫成赔 ${this.inf(ROB_FINE)} 两、官府 -1，输 ${ROB_JAIL_DIFF} 点以上当场被拿住坐牢；别家会选边站，帮着劫或帮着护送（每个帮手 +2）。比武各掷一颗骰子再加：${this.powerText(fc)}。眼下胜算约 ${pc}%。`,
+          text: `${s.players[carrier].name}押着${m.name}（赏银 ${this.inf(m.reward)} 两${c.guard ? '，雇了镖师' : ''}）${ranged ? '就在前头，花荣隔空放箭射得着' : '从这里过'}。劫下来能分走 ${Math.round(this.inf(m.reward) * LOOT_SHARE)} 两，你是主犯再另拿 ${Math.round(this.inf(m.reward) * LEADER_SHARE)} 两、绿林 +${leaderLulin(m.reward)}，但官府 -1、商帮 -1；没劫成赔 ${this.inf(ROB_FINE)} 两、官府 -1，输 ${ROB_JAIL_DIFF} 点以上当场被拿住坐牢；别家会选边站，帮着劫或帮着护送（每个帮手 +2）。比武各掷一颗骰子再加：${this.powerText(fc)}。眼下胜算约 ${pc}%。`,
           options: [{ key: 'rob', label: '劫纲（官府 -1，绿林 +1）' }, { key: 'no', label: '不理，走自己的路' }],
         });
       }
@@ -1179,13 +1204,23 @@ export class Fuweng {
       const wm = this.wanted(who), wj = this.wanted(j);
       if (!wm && wj && this.open('law')) {
         const hunter = who, target = j, stars = wj;
-        const fb: Fight = { kind: 'bounty', def: target, atk: hunter, defs: [], atks: [], resume: 0, at: 0 };
+        const fb: Fight = { kind: 'bounty', def: target, atk: hunter, defs: [], atks: [], resume: 0, at: 0, ranged };
         const pc = Math.round(this.fightOdds(fb) * 100);
         return this.ask({
-          kind: 'bounty', who: hunter, other: target,
+          kind: 'bounty', who: hunter, other: target, ranged,
           title: '悬赏拿人',
-          text: `${s.players[target].name}是通缉${'★'.repeat(stars)}的要犯，官府悬赏 ${this.starPay(BOUNTY_PER_STAR, stars)} 两。拿住送官：官府 +1、绿林 -1；拿不住要赔 ${this.inf(BOUNTY_FAIL)} 两汤药钱。比武各掷一颗骰子再加：${this.powerText(fb)}。胜算约 ${pc}%。`,
+          text: `${ranged ? '花荣看见前头有个要犯，隔空一箭就能射倒。' : ''}${s.players[target].name}是通缉${'★'.repeat(stars)}的要犯，官府悬赏 ${this.starPay(BOUNTY_PER_STAR, stars)} 两。拿住送官：官府 +1、绿林 -1；拿不住要赔 ${this.inf(BOUNTY_FAIL)} 两汤药钱。比武各掷一颗骰子再加：${this.powerText(fb)}。胜算约 ${pc}%。`,
           options: [{ key: 'hunt', label: `拿人领赏（${this.starPay(BOUNTY_PER_STAR, stars)} 两）` }, { key: 'no', label: '放他一马' }],
+        });
+      }
+      // 李逵双斧开路（负责人 2026-12-06）：走过别家好汉身边，抡斧子打一架
+      if (near && me.hero === 'likui') {
+        const fa: Fight = { kind: 'axe', def: j, atk: who, defs: [], atks: [], resume: 0, at: 0 };
+        const pc = Math.round(this.fightOdds(fa) * 100), amt = Math.round(q.cash * AXE_PCT);
+        return this.ask({
+          kind: 'axe', who, other: j, title: '双斧开路',
+          text: `${q.name}就在路边，黑旋风手痒。抡斧子打一架：赢了抢走他 ${Math.round(AXE_PCT * 100)}% 的现银（${amt} 两），输了赔 ${this.inf(AXE_FAIL)} 两汤药钱；打不打得赢都官府 -1。比武各掷一颗骰子再加：${this.powerText(fa)}。胜算约 ${pc}%。`,
+          options: [{ key: 'go', label: `抡斧子（抢 ${amt} 两）` }, { key: 'no', label: '忍了' }],
         });
       }
     }
@@ -1379,10 +1414,12 @@ export class Fuweng {
     const base = (parts: string[], lead: number, help: number) => {
       add(parts, '本事', HERO_POWER[P[lead].hero] ?? 0);
       add(parts, '醉意', P[lead].drunk?.n ?? 0);
+      add(parts, '斧劲', P[lead].fury ? 1 : 0);
       add(parts, `帮手 ${help} 人`, 2 * help);
     };
     base(aParts, f.atk, f.atks.length);
     base(dParts, f.def, f.defs.length);
+    if (f.ranged) add(aParts, '百步穿杨', ARROW_POWER);
     if (f.kind === 'raid') {
       const lu = this.raidLulin ?? P[f.atk].rep.lulin;
       add(aParts, '山寨兄弟助阵', lu >= REP_MAX ? 2 : lu >= 2 ? 1 : 0);
@@ -1411,7 +1448,7 @@ export class Fuweng {
   private powerText(f: Fight): string {
     const { aParts, dParts } = this.fightPower(f), P = this.s.players;
     const one = (k: number, parts: string[]) => `${P[k].name}：${parts.length ? parts.join('、') : '不加'}`;
-    return `${one(f.atk, aParts)}；${one(f.def, dParts)}；平手算${f.kind === 'convoy' ? '押运' : f.kind === 'raid' ? '守寨' : f.kind === 'revenge' ? '仇家' : '被拿'}的赢`;
+    return `${one(f.atk, aParts)}；${one(f.def, dParts)}；平手算${f.kind === 'convoy' ? '押运' : f.kind === 'raid' ? '守寨' : f.kind === 'revenge' ? '仇家' : f.kind === 'axe' ? '挨打' : '被拿'}的赢`;
   }
   /** 进攻方赢的机会 */
   fightOdds(f: Fight): number {
@@ -1452,6 +1489,7 @@ export class Fuweng {
       P[k].drunk = undefined;
       this.log(`${P[k].name}这一架打完，酒劲也过了。`, k);
     }
+    for (const k of [f.atk, f.def]) P[k].fury = undefined;
     const x = this.die(), y = this.die();
     const side = (lead: number, help: number[]) => [lead, ...help].map((k) => P[k].name).join('、');
     const atkWin = x + a > y + d;
@@ -1460,9 +1498,9 @@ export class Fuweng {
     if (f.kind === 'raid') return this.resolveRaid(f, x + a - (y + d), x, y, a, d, aParts, dParts);
     this.beats.push({
       t: 'fight', who: f.atk, atkWin,
-      title: convoy ? `劫${MISSIONS[P[f.def].convoy!.m].name}` : f.kind === 'revenge' ? '有仇必报' : `悬赏拿人（通缉${'★'.repeat(this.wanted(f.def))}）`,
-      atk: { ids: [f.atk, ...f.atks], label: convoy ? '劫纲' : f.kind === 'revenge' ? '寻仇' : '拿人', roll: x, power: a, parts: aParts },
-      def: { ids: [f.def, ...f.defs], label: convoy ? '护送' : f.kind === 'revenge' ? '仇家' : '被通缉', roll: y, power: d, parts: dParts },
+      title: convoy ? `劫${MISSIONS[P[f.def].convoy!.m].name}` : f.kind === 'revenge' ? '有仇必报' : f.kind === 'axe' ? '双斧开路' : `悬赏拿人（通缉${'★'.repeat(this.wanted(f.def))}）`,
+      atk: { ids: [f.atk, ...f.atks], label: convoy ? '劫纲' : f.kind === 'revenge' ? '寻仇' : f.kind === 'axe' ? '抡斧' : '拿人', roll: x, power: a, parts: aParts },
+      def: { ids: [f.def, ...f.defs], label: convoy ? '护送' : f.kind === 'revenge' ? '仇家' : f.kind === 'axe' ? '挨打' : '被通缉', roll: y, power: d, parts: dParts },
     });
     const how = (roll: number, parts: string[]) => `掷 ${roll}${parts.map((t) => `，${t}`).join('')}，共 ${roll + sum(parts)}`;
     const sum = (parts: string[]) => parts.reduce((t, x) => t + Number(x.split('+').pop()), 0);
@@ -1503,6 +1541,17 @@ export class Fuweng {
           if (f.atk === s.turn) s.again = false;
         }
       }
+    } else if (f.kind === 'axe') {
+      const amt = Math.round(P[f.def].cash * AXE_PCT);
+      if (atkWin) {
+        this.event(f.atk, '双斧开路', `${score}。${P[f.atk].name}抡着板斧砍翻了${P[f.def].name}，抢走 ${amt} 两。官府 -1。`);
+        this.charge(f.def, amt, f.atk);
+        this.grudge(f.def, f.atk, amt, '被他抡斧子抢了银子');
+      } else {
+        this.event(f.def, '黑旋风吃了亏', `${score}。${P[f.def].name}打退了${P[f.atk].name}，${P[f.atk].name}赔 ${this.inf(AXE_FAIL)} 两汤药钱。官府 -1。`);
+        this.charge(f.atk, this.inf(AXE_FAIL), f.def);
+      }
+      this.repFx(f.atk, 'gov', -1);
     } else if (f.kind === 'revenge') {
       const amt = f.amt ?? 0;
       if (atkWin) {
@@ -1636,7 +1685,7 @@ export class Fuweng {
         break;
       case 'convoy':
         if (key === 'rob') {
-          s.fight = { kind: 'convoy', def: pr.other!, atk: who, defs: [], atks: [], resume: pr.resume, at: pr.at };
+          s.fight = { kind: 'convoy', def: pr.other!, atk: who, defs: [], atks: [], resume: pr.resume, at: pr.at, ranged: pr.ranged };
           this.queueJoin();
         }
         break;
@@ -1675,6 +1724,9 @@ export class Fuweng {
         if (key === 'go') s.fight = { kind: 'revenge', def: pr.other!, atk: who, defs: [], atks: [], resume: pr.resume, at: pr.at, amt };
         break;
       }
+      case 'axe':
+        if (key === 'go') s.fight = { kind: 'axe', def: pr.other!, atk: who, defs: [], atks: [], resume: pr.resume, at: pr.at };
+        break;
       case 'drink':
         if (key !== 'no') {
           const b = Number(key), cost = this.inf(DRINK_COST) * b, o = s.owner[P[who].pos];
@@ -1717,7 +1769,7 @@ export class Fuweng {
         }
         break;
       case 'bounty':
-        if (key === 'hunt') s.fight = { kind: 'bounty', def: pr.other!, atk: who, defs: [], atks: [], resume: pr.resume, at: pr.at };
+        if (key === 'hunt') s.fight = { kind: 'bounty', def: pr.other!, atk: who, defs: [], atks: [], resume: pr.resume, at: pr.at, ranged: pr.ranged };
         break;
       case 'join':
         if (key === 'atk') s.fight?.atks.push(who);
@@ -2325,7 +2377,7 @@ export class Fuweng {
       case 'convoy': {
         if (key === 'no') return 0;
         const m = MISSIONS[P[pr.other!].convoy!.m];
-        const w = this.fightOdds({ kind: 'convoy', def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0 });
+        const w = this.fightOdds({ kind: 'convoy', def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0, ranged: pr.ranged });
         return w * this.inf(m.reward) * (LOOT_SHARE + LEADER_SHARE) - (1 - w) * this.inf(ROB_FINE) + this.repValue(who, 'gov', -1) + (w > 0.4 ? this.repValue(who, 'lulin', leaderLulin(m.reward)) : 0) - (1 - w) * 0.3 * 120;
       }
       case 'join': {
@@ -2340,7 +2392,7 @@ export class Fuweng {
       }
       case 'bounty': {
         if (key === 'no') return 0;
-        const w = this.fightOdds({ kind: 'bounty', def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0 });
+        const w = this.fightOdds({ kind: 'bounty', def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0, ranged: pr.ranged });
         return w * (this.starPay(BOUNTY_PER_STAR, this.wanted(pr.other!)) + this.repValue(who, 'gov', 1) + this.repValue(who, 'lulin', -1)) - (1 - w) * this.inf(BOUNTY_FAIL);
       }
       case 'buySalt': {
@@ -2362,6 +2414,11 @@ export class Fuweng {
         if (key === 'no') return 0;
         const g = p.grudge!, w = this.fightOdds({ kind: 'revenge', def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0 });
         return w * (Math.round(g.amt * REVENGE_MUL) + this.repValue(who, 'gov', -1)) - (1 - w) * this.inf(REVENGE_FAIL);
+      }
+      case 'axe': {
+        if (key === 'no') return 0;
+        const w = this.fightOdds({ kind: 'axe', def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0 });
+        return w * P[pr.other!].cash * AXE_PCT - (1 - w) * this.inf(AXE_FAIL) + this.repValue(who, 'gov', -1);
       }
       case 'drink': {
         if (key === 'no') return 0;
@@ -2430,6 +2487,7 @@ export class Fuweng {
         if (key !== 'no') target = Number(key);
         break;
       case 'revenge':
+      case 'axe':
         if (key === 'go') target = pr.other!;
         break;
       case 'join':
