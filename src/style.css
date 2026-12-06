@@ -606,6 +606,7 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 .fw-info { display: flex; flex-direction: column; gap: 4px; line-height: 1.5; max-width: 100%; }
 .fw-info > b { color: var(--accent); font-size: 18px; }
 .fw-note, .fw-rent { color: var(--muted); font-size: 13px; }
+.fw-rules { align-self: stretch; text-align: left; margin: 4px 0 0; padding-left: 1.2em; color: var(--muted); font-size: 13px; line-height: 1.5; }
 .fw-rank { text-align: left; margin: 0; }
 
 /* 右侧：各家与记录 */

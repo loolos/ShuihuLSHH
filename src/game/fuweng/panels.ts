@@ -1,6 +1,6 @@
 // 水浒大富翁界面（§15.42）：画面各块：格子棋盘、中间的操作区、格子说明、各家面板、记录。
 // 这些方法装到 FuwengUI.prototype 上（ui.ts 末尾），this 就是界面；拆文件只是为了好找。
-import { BOARD, BREAK_NEED, BUILD_COST, CARDS, EXPAND_COST, EXPAND_NAMES, type Faction, FACTION_NAMES, FRAME_COST, FRAME_HIT, GROUP_COLORS, heroOf, LEVEL_NAMES, levelName, MAX_LEVEL, MISSIONS, missionTurns, SALT_BUY_AT, SALT_BUY_NOTE, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE } from '../../rules/fuweng/index.ts';
+import { ARREST_P, BOARD, BREAK_NEED, BRIBE_COST, DONATE_PLACES, EVENTS, INN_TRICK_P, LULIN_FOE_ROB, PASS_GO, RAID_COST, RAID_LEVEL, RAID_REP, REP_TOP, SEAL_COST, SEAL_REP, SHANG_INN_BONUS, SHANG_PORTS, TAKEOVER_REP, WATER_TILES, BUILD_COST, CARDS, EXPAND_COST, EXPAND_NAMES, type Faction, FACTION_NAMES, FRAME_COST, FRAME_HIT, GROUP_COLORS, heroOf, LEVEL_NAMES, levelName, MAX_LEVEL, MISSIONS, missionTurns, SALT_BUY_AT, SALT_BUY_NOTE, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE } from '../../rules/fuweng/index.ts';
 import { music } from '../music.ts';
 import { boardSide, tileCell } from './board.ts';
 import { DICE, el, FACTION_SHORT, loadJson, type Prefs, PREFS_KEY, saveJson, SEAT_COLORS } from './common.ts';
@@ -318,6 +318,14 @@ export const panelMethods = {
     if (SALT_BUY_AT.includes(t.name)) box.append(el('div', 'fw-rent', `${SALT_BUY_NOTE[t.name]}：买盐引，每张 ${s.salt} 两`));
     if (SALT_SELL_AT.includes(t.name)) box.append(el('div', 'fw-rent', `${SALT_SELL_NOTE[t.name]}：盐引兑出每张 ${s.salt + SALT_PROFIT} 两（商帮 +2 以上再多 20 两）`));
     if (!compact) {
+      const rules = this.tileRules(i);
+      if (rules.length) {
+        const ul = el('ul', 'fw-rules');
+        for (const r of rules) ul.append(el('li', undefined, r));
+        box.append(ul);
+      }
+    }
+    if (!compact) {
       const close = el('button', undefined, '收起');
       close.type = 'button';
       close.onclick = () => this.select(null);
@@ -326,6 +334,64 @@ export const panelMethods = {
       box.append(acts);
     }
     return box;
+  },
+
+  /**
+   * 点地格时列出这一格的规矩（负责人 2026-12-06：单独点一格，把它平常的效果写全，比如某些声望下多出来的好处、结交）。
+   * 只列已经开放的玩法；数字按现在的物价和看的人（你）的情况算。
+   */
+  tileRules(this: FuwengUI, i: number): string[] {
+    const g = this.g!, s = g.s, t = BOARD[i], out: string[] = [];
+    const meK = s.players.findIndex((p) => p.human), me = s.players[meK >= 0 ? meK : s.turn];
+    const fest = g.open('fest'), power = g.open('power'), law = g.open('law');
+    switch (t.kind) {
+      case 'start':
+        out.push(`每次经过或停下领 ${g.inf(PASS_GO)} 两（宋江多领，每过一轮再多 5 两）${fest ? '；八月中秋多领 100 两' : ''}。`);
+        out.push('第二年起身家第一的少领两成，身家最少的多领一半（仗义疏财）。');
+        break;
+      case 'town':
+        out.push('盖到酒楼（3 级）、庄园（5 级）时商帮 +1。');
+        if (SHANG_PORTS.includes(t.name)) out.push(`商埠：头一回买下商埠（${SHANG_PORTS.join('、')}里任一处）商帮 +1。`);
+        if (law) out.push(`被通缉的人停在别家的州县上，每颗星有 ${Math.round(ARREST_P * 100)}% 机会被官差拿下（先交过路银再下狱），地主得报官赏银${fest ? '；元宵官差不拿人' : ''}。`);
+        if (power) {
+          out.push(`别人的地：官府 +${SEAL_REP} 以上可花 ${SEAL_COST} 点查封，这回不交过路银；绿林 +${RAID_REP} 以上可花 ${RAID_COST} 点劫寨（${LEVEL_NAMES[RAID_LEVEL]}以上）；商帮 +${TAKEOVER_REP} 以上可强买。`);
+          out.push(`商帮 +${REP_TOP} 以上买地、盖楼九折。`);
+        }
+        if (fest) out.push('三月清明买地九折；腊月年关每处地产收年租。');
+        break;
+      case 'camp':
+        out.push('买下或停在自家山寨：绿林 +1；每座自家山寨在劫纲、劫寨时比武 +1。');
+        out.push('山寨越多过路银越高（每多一座翻一倍）；鲁智深的山寨再翻倍。');
+        out.push(`来的人绿林 +2 以上，过路银减半；绿林 -${REP_TOP} 以下停在别家山寨，喽啰先抢 ${g.inf(LULIN_FOE_ROB)} 两。`);
+        if (fest) out.push('九月重阳过路银翻倍。');
+        break;
+      case 'inn':
+        out.push('买下或停在自家酒店：商帮 +1。');
+        out.push(`店主商帮 +2 以上停在自家酒店，客商住店另得 ${g.inf(SHANG_INN_BONUS)} 两；店主商帮 -2 以下过路银减半，-${REP_TOP} 以下不收。`);
+        if (t.name === '十字坡酒店') out.push(`有主时：别家停下 ${Math.round(INN_TRICK_P * 100)}% 机会被孙二娘麻翻，歇一回合（武松不中招）。`);
+        if (t.name === '浔阳楼') out.push(`有主时：别家停下 ${Math.round(INN_TRICK_P * 100)}% 机会酒后题诗被告，官府 -1。`);
+        if (fest) out.push('正月元宵过路银翻倍。');
+        break;
+      case 'tax':
+        out.push(`官府 +2 以上免税；官府 -${REP_TOP} 以下画影图形，加倍${fest ? '；十月秋税翻倍' : ''}。你停下要交 ${me.rep.gov >= 2 ? 0 : g.taxOf(i, s.players.indexOf(me))} 两。`);
+        break;
+      case 'pot':
+        out.push(`罚银、课税都堆在这里，现在有 ${s.pot} 两，停下就劫走。`);
+        break;
+      case 'jail':
+        if (power) out.push(`没坐牢时停在这里，可以花 ${g.inf(BRIBE_COST)} 两买通差拨，给牢里的一家官府 -1。`);
+        if (s.players.some((p) => p.hero === 'likui')) out.push(`李逵走过或停下可以劫法场；李逵坐牢时可以掷到 ${BREAK_NEED} 点砍出去。`);
+        break;
+      default:
+        break;
+    }
+    const d = DONATE_PLACES[t.name];
+    if (d && power) out.push(`结交${FACTION_NAMES[d.f]}：停下可以花 ${g.donateCost(s.players.indexOf(me), t.name)} 两${d.label}，${FACTION_NAMES[d.f]} +1（关系越高越贵）${d.f === 'gov' ? '；被通缉的还能免下一次被官差拿' : d.f === 'lulin' ? '；有主的话钱给店主' : ''}。`);
+    if (fest && WATER_TILES.has(t.name)) out.push('五月端午停在这里得 100 两。');
+    if ((t.kind === 'inn' || t.kind === 'town') && s.players.some((p) => p.hero === 'wusong')) out.push(`武松停在${t.kind === 'inn' ? '这里' : '盖到酒肆以上的这里'}能喝酒，比武加点。`);
+    const evs = EVENTS.filter((e) => e.at.includes(t.name) && (!e.hero || s.players.some((p) => p.hero === e.hero)));
+    if (evs.length) out.push(`可能碰上：${evs.map((e) => (e.hero ? `${e.title}（${heroOf(e.hero).name}）` : e.title)).join('、')}。`);
+    return out;
   },
 
   playersPanel(this: FuwengUI) {
