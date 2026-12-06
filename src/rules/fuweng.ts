@@ -65,7 +65,7 @@ const card = (deck: Deck): Tile =>
 
 /** 棋盘：28 格绕一圈（8 × 8 的外圈），从梁山泊出发顺时针走 */
 export const BOARD: Tile[] = [
-  { kind: 'start', name: '梁山泊', note: '起点。每次经过或停下领 150 两（宋江 300 两起，每过一轮多 2 两）。' },
+  { kind: 'start', name: '梁山泊', note: '起点。每次经过或停下领 150 两（宋江 250 两起，每过一轮多 2 两）。' },
   town('石碣村', 60, 0, '阮氏三雄打鱼的地方。'),
   card('chuanwen'),
   town('东溪村', 60, 0, '晁盖做保正的村子。'),
@@ -113,11 +113,11 @@ export interface HeroDef {
 }
 
 export const HEROES: HeroDef[] = [
-  { id: 'songjiang', name: '宋江', nick: '及时雨', skill: '仗义疏财', text: '经过或停在梁山泊领 300 两（别人 150 两），名声越传越远，每过一轮再多 2 两。', face: 6 },
+  { id: 'songjiang', name: '宋江', nick: '及时雨', skill: '仗义疏财', text: '经过或停在梁山泊领 250 两（别人 150 两），名声越传越远，每过一轮再多 2 两。', face: 6 },
   { id: 'wuyong', name: '吴用', nick: '智多星', skill: '运筹帷幄', text: '掷完、走之前可以重掷一次（会先标出落点）；用掉后每经过两回梁山泊补回一次，最多存一次。', face: 10 },
   { id: 'linchong', name: '林冲', nick: '豹子头', skill: '禁军教头', text: '别人停在他的地上，过路银多收四分之一；发配牢城营后下回合直接出狱。', face: 11 },
   { id: 'luzhishen', name: '鲁智深', nick: '花和尚', skill: '占山为王', text: '自己山寨的过路银翻倍。', face: 16 },
-  { id: 'chaijin', name: '柴进', nick: '小旋风', skill: '大官人', text: '开局多带 300 两，买地、盖楼、扩建六五折。', face: 26 },
+  { id: 'chaijin', name: '柴进', nick: '小旋风', skill: '大官人', text: '开局多带 300 两，买地、盖楼、扩建九折；停在自己的地上一次能连盖两级（别人一次一级）。', face: 26 },
   { id: 'wusong', name: '武松', nick: '行者', skill: '打虎英雄', text: '在阳谷县、景阳冈、孟州不交过路银。', face: 'faces/wusong.png' },
   { id: 'daizong', name: '戴宗', nick: '神行太保', skill: '神行法', text: '每次可选掷 1、2 或 3 颗骰子（只有掷 2 颗算对子）。', face: 'faces/daizong.png' },
   { id: 'shiqian', name: '时迁', nick: '鼓上蚤', skill: '飞檐走壁', text: '交过路银时有四分之一的机会溜走不交。', face: 'faces/shiqian.png' },
@@ -333,10 +333,10 @@ export const TROOP_REP = 2, TROOP_COST = 1, TROOP_POWER = 2;
 const PASS_GO = 150;
 /** 吴用重掷：开局几次、经过梁山泊补几次、最多存几次（负责人 2026-12-06：整局 2 次太少）：开局 1 次，用掉后每经过两回梁山泊补回一次，最多存一次 */
 export const WUYONG_REROLLS = 1, WUYONG_REFILL_LAPS = 2, WUYONG_MAX = 1;
-/** 柴进买地、盖楼、扩建的折扣（负责人 2026-12-05：八折 → 六五折） */
-export const CHAIJIN_RATE = 0.65;
-/** 宋江在梁山泊多领：150 + 每轮 2 两（及时雨名声越传越远；负责人 2026-12-05 嫌宋江长局弱） */
-export const SONGJIANG_BONUS = 150, SONGJIANG_PER_ROUND = 2;
+/** 柴进买地、盖楼、扩建的折扣（负责人 2026-12-05：八折 → 六五折；2026-12-06 连盖两级成了柴进专属，回调到九折） */
+export const CHAIJIN_RATE = 0.9;
+/** 宋江在梁山泊多领：100 + 每轮 2 两（2026-12-06 一次只盖一级后宋江太强，150 → 100）（及时雨名声越传越远；负责人 2026-12-05 嫌宋江长局弱） */
+export const SONGJIANG_BONUS = 100, SONGJIANG_PER_ROUND = 2;
 const BAIL = 50;
 /** 打点出狱按通缉星数的倍数：0–5 星（负责人 2026-12-05） */
 export const BAIL_STAR_K = [1, 1, 3, 6, 10, 15];
@@ -347,7 +347,9 @@ export const PRICE_YEARS = 24, PRICE_STEP = 0.1;
 /** 强买另付几次过路银 */
 export const TAKEOVER_RENTS = 3;
 /** 停在自己的州县上一次最多连盖几级 */
-export const BUILD_PER_STOP = 2;
+export const BUILD_PER_STOP = 1;
+/** 柴进家大业大，停一次能连盖两级（负责人 2026-12-06：连盖两级改成柴进专属，别人一次一级） */
+export const CHAIJIN_BUILD_PER_STOP = 2;
 /** 绿林 -4 以下停在别人的山寨被抢多少 */
 const LULIN_FOE_ROB = 100;
 
@@ -554,7 +556,7 @@ export class Fuweng {
     if (s.owner[i] !== s.turn || s.level[i] >= maxLevelOf(i)) return false;
     return this.cur.cash >= this.buildCost(i);
   }
-  /** 这一家在 i 加盖一级要花多少（柴进六五折） */
+  /** 这一家在 i 加盖一级要花多少（柴进九折） */
   buildCost(i: number, who = this.s.turn): number {
     return Math.round(levelCost(i) * (this.s.players[who].hero === 'chaijin' ? CHAIJIN_RATE : 1) * (this.s.players[who].rep.shang >= REP_TOP ? 0.9 : 1));
   }
@@ -571,7 +573,7 @@ export class Fuweng {
   saltSell(who: number): number {
     return this.s.salt + SALT_PROFIT + (this.s.players[who].rep.shang >= 2 ? SHANG_SALT_BONUS : 0);
   }
-  /** 这一家买 i 要花多少（柴进六五折，清明九折，商帮 +2 九五折、-2 贵一成） */
+  /** 这一家买 i 要花多少（柴进九折，清明九折，商帮 +2 九五折、-2 贵一成） */
   priceFor(i: number, who = this.s.turn): number {
     const p = (BOARD[i].price ?? 0) * (this.s.players[who].hero === 'chaijin' ? CHAIJIN_RATE : 1) * (this.isFest('qingming') ? 0.9 : 1) * this.shangRate(who);
     return Math.round(p);
@@ -1148,7 +1150,7 @@ export class Fuweng {
       s.queue!.push({
         kind: 'join', who: j, resume: ARRIVE_STEPS, at: -1,
         title: `${s.players[f.atk].name}劫${s.players[f.def].name}的${m.name}`,
-        text: `江湖上传开了：${s.players[f.atk].name}要劫${s.players[f.def].name}押的${m.name}（赏银 ${this.inf(m.reward)} 两）。帮劫纲的一起分赃、官府 -1、绿林 +1；帮护送的赢了得 ${this.inf(HELP_FEE)} 两谢银、官府 +1。每个帮手比武 +2。`,
+        text: `江湖上传开了：${s.players[f.atk].name}要劫${s.players[f.def].name}押的${m.name}（赏银 ${this.inf(m.reward)} 两）。帮劫纲的：劫成了一起平分六成赏银，每人官府 -1、绿林 +1、商帮 -1；没劫成每人赔押运的 ${this.inf(ROB_FINE)} 两、官府 -1。帮护送的：护住了得 ${this.inf(HELP_FEE)} 两谢银、官府 +1、商帮 +1；被劫走也不受罚。每个帮手比武 +2。`,
         options: [{ key: 'atk', label: '帮着劫纲' }, { key: 'def', label: '帮着护送' }, { key: 'no', label: '袖手旁观' }],
       });
     });
@@ -1676,8 +1678,8 @@ export class Fuweng {
     const s = this.s, p = this.cur, i = p.pos, t = BOARD[i];
     if (s.phase !== 'buy') return false;
     if (s.owner[i] === s.turn) {
-      // 停一次最多连盖 BUILD_PER_STOP 级（负责人 2026-12-05 五级以后一级一级太慢）
-      if (yes && this.build(i) && ++this.builtHere < BUILD_PER_STOP && this.canBuild(i)) return true;
+      // 停一次盖一级；柴进能连盖两级（负责人 2026-12-06；12-05 曾经人人两级）
+      if (yes && this.build(i) && ++this.builtHere < (p.hero === 'chaijin' ? CHAIJIN_BUILD_PER_STOP : BUILD_PER_STOP) && this.canBuild(i)) return true;
       this.builtHere = 0;
       s.phase = 'done';
       return true;

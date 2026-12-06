@@ -908,6 +908,8 @@ export class FuwengUI {
       this.view = this.view === 'map' ? 'grid' : 'map';
       saveJson(PREFS_KEY, { ...loadJson<Prefs>(PREFS_KEY), view: this.view });
       this.render();
+      // 切换后正在问你的事（劫不劫纲、帮哪边……）可能跑到屏幕外（手机上地图模式在棋盘下面），滚过去
+      this.root?.querySelector('.fw-ask')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
     };
     const help = el('button', undefined, '玩法');
     help.type = 'button';
