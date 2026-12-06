@@ -88,6 +88,10 @@ export const EVENTS: PlaceEvent[] = [
   { at: ['黄泥冈'], hero: 'wuyong', p: 0.7, when: ['pot'], title: '智取生辰纲', text: '吴用扮作贩枣客人，酒里下了蒙汗药，生辰纲手到擒来，另得 100 两。', fx: [{ t: 'pot' }, { t: 'gain', n: 100 }, rep('gov', -1), rep('lulin', 1)] },
   { at: ['石碣村'], hero: 'wuyong', p: 0.6, title: '说三阮撞筹', text: '吴用到石碣村说动阮氏三雄入伙。绿林 +1，得 100 两。', fx: [rep('lulin', 1), { t: 'gain', n: 100 }] },
   { at: ['二龙山'], hero: 'luzhishen', p: 0.7, title: '智取宝珠寺', text: '鲁智深和杨志、曹正赚开宝珠寺，占了二龙山。二龙山没主就归你，有主就得 120 两。绿林 +1。', fx: [{ t: 'claim', n: 120 }, rep('lulin', 1)] },
+  // 负责人 2026-12-06：鲁智深太强，加几件原著里他闯祸的事
+  { at: ['十字坡酒店', '浔阳楼', '快活林'], hero: 'luzhishen', p: 0.4, when: ['others'], title: '醉打山门', text: '鲁智深吃得烂醉，学当年醉打五台山山门，把店里的桌椅门窗打得稀烂，赔 100 两（有主赔给店主）。', fx: [{ t: 'payOwner', n: 100 }] },
+  { at: ['桃花山'], hero: 'luzhishen', p: 0.5, when: ['others'], title: '卷了酒器下山', text: '鲁智深嫌李忠、周通小气，卷了山寨的金银酒器滚下山去。得 60 两，李忠、周通记恨，绿林 -1。', fx: [{ t: 'gain', n: 60 }, rep('lulin', -1)] },
+  { at: ['东京'], hero: 'luzhishen', p: 0.35, title: '高太尉记恨', text: '鲁智深在野猪林救了林冲，坏了高太尉的事。高俅记恨在心，行文捉拿。官府 -1。', fx: [rep('gov', -1)] },
   { at: ['东京'], hero: 'luzhishen', p: 0.6, title: '倒拔垂杨柳', text: '大相国寺菜园的泼皮看鲁智深倒拔垂杨柳，个个拜服，凑钱孝敬 120 两。', fx: [{ t: 'gain', n: 120 }] },
   { at: ['沧州'], hero: 'chaijin', p: 0.7, title: '回到自家庄院', text: '柴大官人回到庄上，庄客奉上租银 200 两，沧州的商户都来走动。商帮 +1。', fx: [{ t: 'gain', n: 200 }, rep('shang', 1)] },
   { at: ['高唐州'], hero: 'chaijin', p: 0.5, title: '陷落枯井', text: '柴进替叔叔争庄子，被高廉打入死牢、推下枯井。官府 -1，押入牢城营。', fx: [rep('gov', -1), { t: 'jail' }] },
