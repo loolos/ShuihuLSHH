@@ -326,8 +326,8 @@ export const RAID_LEVEL = 3, RAID_MAX_DOWN = 3, RAID_LOOT = 0.2, RAID_FEE = 50, 
 /** 劫寨要绿林几点、每劫一回用掉几点人情（负责人 2026-12-05：绿林 4 以上才能劫，要用掉人情；同日改成 +3） */
 export const RAID_REP = 3, RAID_COST = 2;
 /** 官府用掉人情（负责人 2026-12-05）：查封（要几点、用几点、封几轮）、陷害（要几点、用几点、对方官府降几）、调兵护纲（要几点、用几点、比武加几） */
-/** 查封：官府 ≥3 用 2 点；封几回合掷一颗骰子（负责人 2026-12-05） */
-export const SEAL_REP = 3, SEAL_COST = 2;
+/** 查封：官府 ≥3 用 1 点（负责人 2026-12-06：原 2 点太多）；封几回合掷一颗骰子（负责人 2026-12-05） */
+export const SEAL_REP = 3, SEAL_COST = 1;
 export const FRAME_REP = 4, FRAME_COST = 3, FRAME_HIT = 2;
 export const TROOP_REP = 2, TROOP_COST = 1, TROOP_POWER = 2;
 const PASS_GO = 150;
@@ -1003,7 +1003,7 @@ export class Fuweng {
     return Math.round((t.price ?? 0) * TAKEOVER_RATE) + this.s.level[i] * levelCost(i) + TAKEOVER_RENTS * this.rent(i);
   }
   /** 劫寨：停在别家盖到酒楼（3 级）以上的州县，可以不交过路银去劫（负责人 2026-12-05）；
-   *  查封：官府 +3 以上，停在别家的州县、山寨、酒店，用掉 2 点官府人情告官查封（负责人 2026-12-05） */
+   *  查封：官府 +3 以上，停在别家的州县、山寨、酒店，用掉 1 点官府人情告官查封（负责人 2026-12-05） */
   private offerRaid(who: number): 'go' | 'ask' {
     const s = this.s, p = s.players[who], i = p.pos, t = BOARD[i], o = s.owner[i];
     if (o === null || o === who || s.players[o].out || this.isSealed(i)) return 'go';

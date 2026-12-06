@@ -290,7 +290,7 @@ describe('水浒大富翁 · 江湖关系', () => {
       const a = me.cash;
       g.choose(0);
       declineAll(g);
-      expect(me.rep.gov).toBe(1);
+      expect(me.rep.gov).toBe(2); // 查封用 1 点（负责人 2026-12-06）;
       expect(g.s.level[i]).toBe(4);
       expect(me.cash).toBeGreaterThanOrEqual(a);
       const left = g.s.sealed[i] - g.s.round;
