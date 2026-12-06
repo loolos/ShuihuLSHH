@@ -34,7 +34,8 @@ const GEO = geoMapJson as unknown as GeoMap;
 /** 现在用的是不是照地理画的大棋盘 */
 const isGeo = () => BOARD === BIG_BOARD;
 
-const ROAD = 29, GRASS = 81, WATER = 314, STONE = 278;
+// 路用浅色石板（负责人 2026-12-06：原来的黄土路 29 在草地上不显眼）
+const ROAD = 62, GRASS = 81, WATER = 314, STONE = 278;
 /** 每边几步（小棋盘 7、大棋盘 10）；棋盘边长（格）N：角 3 格，每边 SIDE - 1 块地各 2 格宽，3 格深（外面一格是路，里面 2 × 2 是地块） */
 let SIDE = 7, N = 18;
 /** 格子范围（正方形棋盘 = N × N；地理地图 = GEO.w × GEO.h）和湖心岛的格子 */
