@@ -560,7 +560,7 @@ export class FuwengUI {
         if (stage === 1) return;
         clearInterval(timer);
         wrap.remove();
-        this.modalClose = null;
+        if (this.modalClose === step) this.modalClose = null;
         done();
       };
       wrap.onclick = step;
@@ -592,7 +592,7 @@ export class FuwengUI {
           return;
         }
         wrap.remove();
-        this.modalClose = null;
+        if (this.modalClose === step) this.modalClose = null;
         done();
       };
       wrap.onclick = step;
@@ -647,7 +647,10 @@ export class FuwengUI {
       ok.type = 'button';
       acts.append(ok);
       box.append(acts);
+      let closed = false;
       const close = () => {
+        if (closed) return;
+        closed = true;
         if (!checks.length) {
           /* 「玩法」不改设置 */
         } else {
@@ -656,12 +659,15 @@ export class FuwengUI {
           setTipsOff(cur);
         }
         wrap.remove();
-        this.modalClose = null;
+        if (this.modalClose === close) this.modalClose = null;
         done();
       };
       ok.onclick = close;
+      // 负责人 2026-12-06：有时点「知道了」没反应，改成点弹窗哪里都能关（「不再显示」那一行除外；「玩法」里点框外关）
       wrap.onclick = (e) => {
-        if (e.target === wrap && all) close();
+        const tgt = e.target as Element;
+        if (tgt.closest('.fw-modal-check')) return;
+        if (!all || tgt === wrap) close();
       };
       this.modalClose = close;
       this.root.append(wrap);
@@ -990,7 +996,12 @@ export class FuwengUI {
             // 绿林 +4：自己定这一步走几点
             acts.classList.add('fw-choices');
             acts.append(el('span', 'fw-wait', '托绿林眼线探路（绿林 -1），这一步走几点：'));
-            for (let n = 2; n <= 12; n++) acts.append(this.btn(`${n}`, () => ((this.fixOpen = false), g.fixRoll(n))));
+            // 负责人 2026-12-06：每个点数写明走到哪一格
+            for (let n = 2; n <= 12; n++) {
+              const to = (p.pos + n) % BOARD.length, o = s.owner[to];
+              const tag = o === null ? '' : o === s.turn ? '（自家）' : `（${s.players[o].name}的）`;
+              acts.append(this.btn(`${n} 点 → ${BOARD[to].name}${tag}`, () => ((this.fixOpen = false), g.fixRoll(n))));
+            }
             const back = el('button', undefined, '算了');
             back.type = 'button';
             back.onclick = () => ((this.fixOpen = false), this.render());
