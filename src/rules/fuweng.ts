@@ -117,7 +117,7 @@ export const HEROES: HeroDef[] = [
   { id: 'wuyong', name: '吴用', nick: '智多星', skill: '运筹帷幄', text: '掷完、走之前可以重掷（会先标出落点）；开局 2 次，每经过梁山泊补 1 次，最多存 3 次。', face: 10 },
   { id: 'linchong', name: '林冲', nick: '豹子头', skill: '禁军教头', text: '别人停在他的地上，过路银多收四分之一；发配牢城营后下回合直接出狱。', face: 11 },
   { id: 'luzhishen', name: '鲁智深', nick: '花和尚', skill: '占山为王', text: '自己山寨的过路银翻倍。', face: 16 },
-  { id: 'chaijin', name: '柴进', nick: '小旋风', skill: '大官人', text: '开局多带 300 两，买地、盖楼、扩建九折；停在自己的地上一次能连盖两级（别人一次一级）。', face: 26 },
+  { id: 'chaijin', name: '柴进', nick: '小旋风', skill: '大官人', text: '开局多带 300 两，买地、盖楼、扩建九折；停在自己的地上一次能连盖两级（别人一次一级）；家有丹书铁券，通缉最多 2 星。', face: 26 },
   { id: 'wusong', name: '武松', nick: '行者', skill: '打虎英雄', text: '有仇必报：谁收了他过路银、偷他劫他拿他害他，三回合内武松走过仇家可以寻仇比武，赢了讨回一倍半。三碗不过冈：停在酒店或酒肆以上的州县能喝酒，每碗下一场比武 +1，打完就醒，喝多了可能醉倒歇一回合。', face: 'faces/wusong.png' },
   { id: 'daizong', name: '戴宗', nick: '神行太保', skill: '神行法', text: '每次可选掷 1、2 或 3 颗骰子（只有掷 2 颗算对子）。', face: 'faces/daizong.png' },
   { id: 'shiqian', name: '时迁', nick: '鼓上蚤', skill: '飞檐走壁', text: '交过路银时有四成机会溜走不交；停在有别家好汉的格子上可以偷钱，掷骰定偷多少。', face: 'faces/shiqian.png' },
@@ -392,6 +392,8 @@ export const UNLOCK_NOTES: { round: number; text: string }[] = [
 /** 劫富济贫（传闻）：取身家第一那家现银的一成，平分给身家最低的两家 */
 export const ROBIN_SHARE = 0.1;
 /** 电脑找第一名的麻烦（负责人 2026-12-06）：对第一名下手估值 ×1.3 再加一点，第二名以下互相下手减一点 */
+/** 柴进丹书铁券：官府关系最低 -2（通缉最多 2 星） */
+export const CHAIJIN_GOV_MIN = -2;
 const AI_LEAD_MUL = 1.3, AI_LEAD_ADD = 40, AI_PEER_SUB = 30;
 const BAIL = 50;
 /** 打点出狱按通缉星数的倍数：0–5 星（负责人 2026-12-05） */
@@ -1899,7 +1901,10 @@ export class Fuweng {
       }
       case 'rep': {
         const old = p.rep[fx.f];
-        p.rep[fx.f] = Math.max(REP_MIN, Math.min(REP_MAX, old + fx.n));
+        // 负责人 2026-12-06：柴进有丹书铁券，通缉不超过 2 星
+        const min = fx.f === 'gov' && p.hero === 'chaijin' ? CHAIJIN_GOV_MIN : REP_MIN;
+        p.rep[fx.f] = Math.max(Math.min(min, old), Math.min(REP_MAX, old + fx.n));
+        if (min !== REP_MIN && old + fx.n < min && old >= min) this.log(`${p.name}家有太祖御赐的丹书铁券，官府不敢再往上加罪（通缉最多 ${-min} 星）。`, who);
         const d = p.rep[fx.f] - old;
         if (d) this.log(`${p.name}和${FACTION_NAMES[fx.f]}的关系 ${d > 0 ? '+' : ''}${d}（现在 ${p.rep[fx.f] > 0 ? '+' : ''}${p.rep[fx.f]}）${fx.f === 'gov' && p.rep.gov < 0 ? `，通缉${'★'.repeat(-p.rep.gov)}` : ''}。`, who);
         break;
