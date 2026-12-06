@@ -1108,3 +1108,32 @@ describe('水浒大富翁 · 花荣、李逵（负责人 2026-12-06）', () => {
     expect(g.fightOdds(f as any)).toBeGreaterThan(g2.fightOdds(f as any) + 0.05);
   });
 });
+
+describe('水浒大富翁 · 李逵劫法场（负责人 2026-12-06）', () => {
+  it('李逵走过牢城营能劫出坐牢的一家，收谢银，绿林 +1、官府 -1', () => {
+    const g = new Fuweng({ seats: seats(['likui', 'songjiang']), rounds: 0, seed: 1 });
+    const [k, q] = g.s.players;
+    q.pos = JAIL; q.jail = 2; q.cash = 500;
+    k.pos = JAIL + 2;
+    (g as any).passedJail = true;
+    expect((g as any).offerRescue(0)).toBe('ask');
+    expect(g.s.prompt?.kind).toBe('rescue');
+    g.s.prompt!.at = -1;
+    g.s.phase = 'choice';
+    const cash = k.cash, lu = k.rep.lulin, gov = k.rep.gov;
+    g.choose(0);
+    expect(q.jail).toBe(0);
+    expect(q.cash).toBe(450);
+    expect(k.cash).toBe(cash + 50);
+    expect(k.rep.lulin).toBe(lu + 1);
+    expect(k.rep.gov).toBe(gov - 1);
+    // 没走过牢城营不问；别的好汉也不问
+    (g as any).passedJail = false;
+    q.jail = 1;
+    expect((g as any).offerRescue(0)).toBe('go');
+    const g2 = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
+    g2.s.players[1].jail = 1;
+    (g2 as any).passedJail = true;
+    expect((g2 as any).offerRescue(0)).toBe('go');
+  });
+});

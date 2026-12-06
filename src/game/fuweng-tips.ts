@@ -6,7 +6,7 @@ import { ARREST_P, REPORT_REWARD, BOUNTY_PER_STAR, BOUNTY_STAR_K, FESTIVALS, MIS
 export type TipId =
   | 'basics' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'
   | 'mission' | 'rob' | 'bounty' | 'raid' | 'festival'
-  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow';
+  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue';
 
 export interface Tip {
   id: TipId;
@@ -160,6 +160,10 @@ export const TIPS: Tip[] = [
       '李逵走动时路上（走过或停下的格子）碰上别家好汉，可以抡斧子打一架：两边各掷一颗骰子加本事，平手算挨打的赢。赢了抢走对方 5% 的现银，输了赔 60 两汤药钱（随物价）；打不打得赢都官府 -1。',
       '李逵掷出对子，斧劲上来，下一场比武（劫纲、拿人、抡斧子……）+1，打一架就用完。',
     ],
+  },
+  {
+    id: 'rescue', title: '李逵：劫法场',
+    lines: ['李逵走过或停在牢城营，牢里关着别家时，可以杀进去劫出一家：被救的马上出狱（通缉不变），给李逵 50 两谢银（随物价，不够就有多少给多少）；李逵绿林 +1、官府 -1。'],
   },
   {
     id: 'arrow', open: 'law', title: '花荣：百步穿杨',

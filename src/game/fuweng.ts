@@ -619,6 +619,7 @@ export class FuwengUI {
     if (ask?.kind === 'revenge') due.add('revenge');
     if (ask?.kind === 'drink') due.add('drink');
     if (ask?.kind === 'axe') due.add('axe');
+    if (ask?.kind === 'rescue') due.add('rescue');
     if (ask?.ranged) due.add('arrow');
     const rep = JSON.stringify(p.rep);
     if (this.repShown !== null && rep !== this.repShown) {
