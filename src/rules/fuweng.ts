@@ -1008,20 +1008,20 @@ export class Fuweng {
     const s = this.s, p = s.players[who], i = p.pos, t = BOARD[i], o = s.owner[i];
     if (o === null || o === who || s.players[o].out || this.isSealed(i)) return 'go';
     const canRaid = t.kind === 'town' && s.level[i] >= RAID_LEVEL && p.rep.lulin >= RAID_REP;
-    const canSeal = ['town', 'camp', 'inn'].includes(t.kind) && p.rep.gov >= SEAL_REP && this.rent(i) > 0;
+    const rent = this.rentDue(who, i), O = s.players[o];
+    const canSeal = ['town', 'camp', 'inn'].includes(t.kind) && p.rep.gov >= SEAL_REP && rent > 0;
     if (!canRaid && !canSeal) return 'go';
-    const rent = this.rent(i), O = s.players[o];
     const options = [{ key: 'pay', label: `照常交过路银（${rent} 两）` }];
     const text: string[] = [`${O.name}的${t.name}${s.level[i] ? `盖到了${levelName(i, s.level[i])}` : ''}，要交过路银 ${rent} 两。`];
     if (canSeal) {
-      options.unshift({ key: 'seal', label: `告官查封（官府 -${SEAL_COST}）` });
-      text.push(`你在官府里有人，可以用掉 ${SEAL_COST} 点官府人情告官查封：这回不交过路银，再掷一颗骰子，掷几点${t.name}就贴几回合封条，谁来都不收过路银；楼不拆。`);
+      options.unshift({ key: 'seal', label: `告官查封（官府 -${SEAL_COST}，免 ${rent} 两）` });
+      text.push(`你在官府里有人，可以用掉 ${SEAL_COST} 点官府人情告官查封：这回不交过路银（免 ${rent} 两），再掷一颗骰子，掷几点${t.name}就贴几回合封条，谁来都不收过路银；楼不拆。`);
     }
     if (canRaid) {
       const f: Fight = { kind: 'raid', tile: i, def: o, atk: who, defs: [], atks: [], resume: 0, at: 0 };
       const pc = Math.round(this.fightOdds(f) * 100);
-      options.unshift({ key: 'raid', label: `劫寨（绿林 -${RAID_COST}）` });
-      text.push(`你在绿林里叫得响，可以用掉 ${RAID_COST} 点绿林人情，带山寨兄弟劫寨：两边各掷一颗骰子再加：${this.powerText(f)}。赢了这回不交过路银，每赢一点抢走过路银的两成（赢 1 点 ${Math.round(rent * RAID_LOOT)} 两），每赢两点拆掉一级（最多 ${RAID_MAX_DOWN} 级），官府 -1。输了照交过路银，另赔汤药钱（平手 ${this.inf(RAID_FEE) * 2} 两，每多输一点加 ${this.inf(RAID_FEE)} 两）、官府 -1；输 ${RAID_JAIL_DIFF} 点以上被庄客拿住送官。眼下胜算约 ${pc}%。`);
+      options.unshift({ key: 'raid', label: `劫寨（绿林 -${RAID_COST}，赢了免 ${rent} 两）` });
+      text.push(`你在绿林里叫得响，可以用掉 ${RAID_COST} 点绿林人情，带山寨兄弟劫寨：两边各掷一颗骰子再加：${this.powerText(f)}。赢了这回不交过路银（免 ${rent} 两），每赢一点抢走过路银的两成（赢 1 点 ${Math.round(rent * RAID_LOOT)} 两），每赢两点拆掉一级（最多 ${RAID_MAX_DOWN} 级），官府 -1。输了照交过路银，另赔汤药钱（平手 ${this.inf(RAID_FEE) * 2} 两，每多输一点加 ${this.inf(RAID_FEE)} 两）、官府 -1；输 ${RAID_JAIL_DIFF} 点以上被庄客拿住送官。眼下胜算约 ${pc}%。`);
     }
     return this.ask({
       kind: 'raid', who, other: o, ref: i, title: canRaid && canSeal ? `对付${O.name}的${t.name}` : canRaid ? `劫${O.name}的${t.name}` : `查封${O.name}的${t.name}`,
@@ -1046,12 +1046,12 @@ export class Fuweng {
   private offerTakeover(who: number): 'go' | 'ask' {
     const s = this.s, p = s.players[who], i = p.pos, t = BOARD[i], o = s.owner[i];
     if (p.rep.shang < TAKEOVER_REP || o === null || o === who || !['town', 'camp', 'inn'].includes(t.kind)) return 'go';
-    const cost = this.takeoverCost(i);
+    const cost = this.takeoverCost(i), rent = this.rentDue(who, i);
     if (p.cash < cost) return 'go';
     return this.ask({
       kind: 'takeover', who, other: o, ref: i, title: '商帮作保',
-      text: `商帮的行老都认得你，愿意作保替你出面，把${s.players[o].name}的${t.name}${s.level[i] ? `（连${levelName(i, s.level[i])}）` : ''}盘下来，对方不能不卖。要付 ${cost} 两（地价一倍半${s.level[i] ? ' + 建筑花费' : ''} + ${TAKEOVER_RENTS} 次过路银），用掉商帮的人情（商帮 -${TAKEOVER_REP}）。盘下来这回就不用交过路银。`,
-      options: [{ key: 'buy', label: `盘下来（${cost} 两，商帮 -${TAKEOVER_REP}）` }, { key: 'no', label: '算了' }],
+      text: `商帮的行老都认得你，愿意作保替你出面，把${s.players[o].name}的${t.name}${s.level[i] ? `（连${levelName(i, s.level[i])}）` : ''}盘下来，对方不能不卖。要付 ${cost} 两（地价一倍半${s.level[i] ? ' + 建筑花费' : ''} + ${TAKEOVER_RENTS} 次过路银），用掉商帮的人情（商帮 -${TAKEOVER_REP}）。盘下来这回就不用交过路银（免 ${rent} 两）。`,
+      options: [{ key: 'buy', label: `盘下来（${cost} 两，商帮 -${TAKEOVER_REP}，免 ${rent} 两过路银）` }, { key: 'no', label: '算了' }],
     });
   }
 
@@ -1243,11 +1243,11 @@ export class Fuweng {
     const how = (roll: number, parts: string[], tot: number) => `掷 ${roll}${parts.map((q) => `，${q}`).join('')}，共 ${tot}`;
     const score = `${A.name}${how(x, aParts, x + a)}；${D.name}${how(y, dParts, y + d)}`;
     if (atkWin) {
-      const rent = this.rent(i), loot = Math.round(rent * RAID_LOOT * diff);
+      const rent = this.rent(i), loot = Math.round(rent * RAID_LOOT * diff), saved = this.rentDue(f.atk, i);
       const down = Math.min(RAID_MAX_DOWN, Math.ceil(diff / 2), s.level[i]);
       const from = s.level[i];
       s.level[i] -= down;
-      this.event(f.atk, `劫了${t.name}`, `${score}。${A.name}赢了 ${diff} 点，打进${D.name}的${t.name}，抢走 ${loot} 两，${LEVEL_NAMES[from]}拆成了${s.level[i] ? LEVEL_NAMES[s.level[i]] : '空地'}（降 ${down} 级），这回不交过路银。`);
+      this.event(f.atk, `劫了${t.name}`, `${score}。${A.name}赢了 ${diff} 点，打进${D.name}的${t.name}，抢走 ${loot} 两，${LEVEL_NAMES[from]}拆成了${s.level[i] ? LEVEL_NAMES[s.level[i]] : '空地'}（降 ${down} 级），这回不交过路银（免了 ${saved} 两）。`);
       this.log(`${D.name}被劫走 ${loot} 两。`, f.def);
       this.charge(f.def, loot, f.atk);
       this.raided = i;
@@ -1301,8 +1301,8 @@ export class Fuweng {
         break;
       case 'takeover':
         if (key === 'buy') {
-          const i = pr.ref!, o = s.owner[i]!, cost = this.takeoverCost(i);
-          this.log(`${P[mover].name}请商帮作保，花 ${cost} 两把${P[o].name}的${BOARD[i].name}盘了下来。`, mover);
+          const i = pr.ref!, o = s.owner[i]!, cost = this.takeoverCost(i), saved = this.rentDue(mover, i);
+          this.log(`${P[mover].name}请商帮作保，花 ${cost} 两把${P[o].name}的${BOARD[i].name}盘了下来，这回不交过路银（免了 ${saved} 两）。`, mover);
           this.cash(mover, -cost);
           this.cash(o, cost);
           s.owner[i] = mover;
@@ -1342,12 +1342,12 @@ export class Fuweng {
           this.raidLulin = P[who].rep.lulin;
           this.repFx(who, 'lulin', -RAID_COST);
         } else if (key === 'seal') {
-          const i = pr.ref!, o = pr.other!;
+          const i = pr.ref!, o = pr.other!, saved = this.rentDue(who, i);
           const n = this.die();
           s.sealed[i] = s.round + n;
           this.raided = i;
           this.beats.push({ t: 'dice', who, dice: [n] });
-          this.event(who, `查封${BOARD[i].name}`, `${P[who].name}告到官府，掷了 ${n} 点：${P[o].name}的${BOARD[i].name}贴上封条，${n} 回合里不收过路银。`);
+          this.event(who, `查封${BOARD[i].name}`, `${P[who].name}告到官府，掷了 ${n} 点：${P[o].name}的${BOARD[i].name}贴上封条，${n} 回合里不收过路银；这回免了 ${saved} 两。`);
           this.repFx(who, 'gov', -SEAL_COST);
         }
         break;
@@ -1464,6 +1464,16 @@ export class Fuweng {
         break;
     }
     if (s.winner !== null) s.phase = 'over';
+  }
+
+  /** 这回停下要交多少过路银（不算时迁溜单这种碰运气的）：给查封、强买、劫寨的询问写「能免多少」用 */
+  rentDue(who: number, i: number): number {
+    const s = this.s, p = s.players[who], o = s.owner[i], t = BOARD[i];
+    if (o === null || o === who || this.isSealed(i) || (p.hero === 'wusong' && WUSONG_FREE.has(t.name))) return 0;
+    let n = this.rent(i, s.dice.reduce((a, b) => a + b, 0) || 7);
+    if (t.kind === 'camp' && p.rep.lulin >= 2) n = Math.ceil(n / 2);
+    if (s.players[o].jail) n = Math.ceil(n / 2);
+    return n;
   }
 
   private payRent(who: number, i: number) {

@@ -285,6 +285,8 @@ describe('水浒大富翁 · 江湖关系', () => {
       walk(g, 0, i - 4, 4);
       while ((g.s.phase as string) === 'choice' && g.s.prompt!.kind !== 'raid') g.choose(g.s.prompt!.options.length - 1);
       expect(g.s.prompt?.options.map((o) => o.key)).toEqual(['seal', 'pay']);
+      // 负责人 2026-12-06：询问里写明能免多少过路银
+      expect(g.s.prompt!.options[0].label).toContain(`免 ${g.rentDue(0, i)} 两`);
       const a = me.cash;
       g.choose(0);
       declineAll(g);
