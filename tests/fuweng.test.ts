@@ -769,15 +769,17 @@ describe('水浒大富翁 · 宋代玩法', () => {
     expect((g as any).offerSteal(0)).toBe('go');
   });
 
-  it('武松有仇必报：交了过路银记仇，三回合内谁碰上谁都能寻仇，赢了加倍讨回（负责人 2026-12-06）', () => {
+  it('武松有仇必报：交了过路银记仇，三回合内武松走过仇家能寻仇，赢了加倍讨回（负责人 2026-12-06）', () => {
     const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 1 });
     const [w, q] = g.s.players;
     (g as any).grudge(0, 1, 100, '收了他的过路银');
     expect(w.grudge).toMatchObject({ who: 1, amt: 100 });
-    // 宋江走过武松身边也算
+    // 宋江走过武松身边不算，武松走过宋江才算（负责人 2026-12-06 改）
     w.pos = 5; q.pos = 6;
     (g as any).lastPath = [4, 5, 6];
-    expect((g as any).encounter(1)).toBe('ask');
+    expect((g as any).encounter(1)).toBe('go');
+    (g as any).lastPath = [6, 5];
+    expect((g as any).encounter(0)).toBe('ask');
     expect(g.s.prompt?.kind).toBe('revenge');
     expect(g.s.prompt?.who).toBe(0);
     const pr = g.s.prompt!;
@@ -797,7 +799,7 @@ describe('水浒大富翁 · 宋代玩法', () => {
     expect((g as any).encounter(0)).toBe('go');
   });
 
-  it('武松三碗不过冈：每碗比武 +1，醉意管 3 回合（负责人 2026-12-06）', () => {
+  it('武松三碗不过冈：每碗比武 +1，打一架就用完（负责人 2026-12-06）', () => {
     const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 1 });
     const w = g.s.players[0];
     w.pos = tile('十字坡酒店');
@@ -807,11 +809,15 @@ describe('水浒大富翁 · 宋代玩法', () => {
     (g as any).die = () => 6;
     const cash = w.cash;
     g.choose(1); // 喝 2 碗
-    expect(w.drunk).toEqual({ n: 2, left: 3 });
+    expect(w.drunk).toEqual({ n: 2 });
     expect(w.cash).toBe(cash - 20);
     expect(w.skip).toBe(false);
-    const f = { kind: 'revenge', def: 1, atk: 0, defs: [], atks: [], resume: 0, at: 0 };
+    const f = { kind: 'revenge', def: 1, atk: 0, defs: [], atks: [], resume: 0, at: 0, amt: 50 };
     expect((g as any).fightPower(f).a).toBe(1 + 2);
+    // 打一架就用完
+    g.s.fight = f as any;
+    (g as any).resolveFight();
+    expect(w.drunk).toBeUndefined();
   });
 
   it('劫小纲主犯绿林 +2；劫纲输得不多主犯不坐牢（负责人 2026-12-06）', () => {
