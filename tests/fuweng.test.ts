@@ -264,11 +264,11 @@ describe('水浒大富翁 · 江湖关系', () => {
     expect(a - me.cash).toBeGreaterThanOrEqual(100);
   });
 
-  it('物价两年按场上总身家重算（√ 倍数，最低 1）；地主坐牢过路银减半；强买另付三次过路银（负责人 2026-12-05 / 12-06）', () => {
+  it('物价两年按场上总身家重算（0.4 次方，最低 1）；地主坐牢过路银减半；强买另付三次过路银（负责人 2026-12-05 / 12-06）', () => {
     const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
     expect(g.inf(100)).toBe(100);
     expect(g.s.worth0).toBe(3000);
-    // 两家身家翻到 4 倍（12000）→ 物价 ×2
+    // 两家身家翻到 4 倍（12000）→ 物价 ×4^0.4 ≈ 1.7（负责人 2026-12-06 由 √ 调低）
     g.s.players[0].cash = 6000;
     g.s.players[1].cash = 6000;
     g.s.round = 24;
@@ -276,8 +276,13 @@ describe('水浒大富翁 · 江湖关系', () => {
     g.s.phase = 'done';
     g.next();
     expect(g.s.round).toBe(25);
-    expect(g.inf(100)).toBe(200);
-    expect(g.infText('得 200 两')).toBe('得 400 两');
+    expect(g.inf(100)).toBe(170);
+    expect(g.infText('得 200 两')).toBe('得 340 两');
+    // 课税、盖楼也跟着涨（地价、过路银不涨）
+    const tx = BOARD.findIndex((t) => t.kind === 'tax');
+    g.s.players[0].rep.gov = 0;
+    expect(g.taxOf(tx, 0)).toBe(Math.round(BOARD[tx].tax! * 1.7));
+    expect(g.buildCost(tile('阳谷县'), 1)).toBe(85);
     // 身家缩回来，物价也会落，但不低于 1
     g.s.players[0].cash = 100;
     g.s.players[1].cash = 100;
@@ -293,7 +298,7 @@ describe('水浒大富翁 · 江湖关系', () => {
     const i = tile('阳谷县');
     g.s.owner[i] = 0;
     g.s.level[i] = 2;
-    expect(g.takeoverCost(i)).toBe(150 + 2 * 50 + 3 * g.rent(i));
+    expect(g.takeoverCost(i)).toBe(150 + 2 * g.inf(50) + 3 * g.rent(i)); // 建筑花费跟着物价涨
     g.s.players[0].jail = 1;
     const p = g.s.players[1], a = p.cash, rent = g.rent(i);
     g.s.turn = 1;

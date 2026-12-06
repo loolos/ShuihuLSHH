@@ -1101,7 +1101,7 @@ export class FuwengUI {
     if (t.price) {
       box.append(el('div', undefined, o === null ? `地价 ${t.price} 两，无主` : `主人：${s.players[o].name}${s.level[i] ? ` · ${levelName(i, s.level[i])}` : ''}`));
       if (g.isSealed(i)) box.append(el('div', 'fw-rent', `贴着官府的封条，到第 ${s.sealed[i]} 回合为止不收过路银`));
-      if (t.kind === 'camp' || t.kind === 'inn') box.append(el('div', 'fw-rent', `可以扩建一次（${EXPAND_NAMES[t.kind]}，${EXPAND_COST} 两），过路银翻倍；停在自己的地上才能扩建`));
+      if (t.kind === 'camp' || t.kind === 'inn') box.append(el('div', 'fw-rent', `可以扩建一次（${EXPAND_NAMES[t.kind]}，${g.inf(EXPAND_COST)} 两），过路银翻倍；停在自己的地上才能扩建`));
       if (t.kind === 'town') {
         const owner = o ?? s.turn;
         const save = s.level[i];
