@@ -26,6 +26,24 @@ const realUnlock = () => Object.assign(UNLOCK, REAL_UNLOCK);
 beforeAll(openAll);
 afterAll(realUnlock);
 
+describe('水浒大富翁 · 盐池晒成（负责人 2026-12-06）', () => {
+  it('六月月初手里每张盐引按行价分一成半，没有盐引的不分', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
+    const [a, b] = g.s.players;
+    a.yin = 4;
+    b.yin = 0;
+    const cash = [a.cash, b.cash];
+    g.s.round = 17;
+    g.s.turn = 1;
+    g.s.phase = 'done';
+    g.next();
+    expect(g.s.round).toBe(18);
+    expect(g.festival?.id).toBe('yanli');
+    expect(a.cash).toBe(cash[0] + Math.round(g.s.salt * 0.15) * 4);
+    expect(b.cash).toBe(cash[1]);
+  });
+});
+
 describe('水浒大富翁 · 分批开放（负责人 2026-12-06）', () => {
   it('押运、拿人第 4 轮起，盐引、节令、各势力本事、花钱结交、买通差拨第 7 轮起，贩私盐第二年起', () => {
     realUnlock();

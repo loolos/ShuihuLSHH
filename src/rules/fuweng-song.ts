@@ -86,6 +86,8 @@ export const SALT_MIN = 50, SALT_MAX = 200;
 export const YIN_MAX = 6;
 /** 在盐场兑出的利（盐引行价上加） */
 export const SALT_PROFIT = 40;
+/** 六月「盐池晒成」每张盐引分得行价的比例（负责人 2026-12-06：手持盐引每年特定时期按行价百分比分成） */
+export const YIN_DIVIDEND = 0.15;
 /** 商帮 +2 以上兑盐引每张再多给的 */
 export const SHANG_SALT_BONUS = 20;
 /** 商帮 +2 以上停在自己的酒店多收的 */
@@ -105,7 +107,7 @@ export const SALT_BUY_NOTE: Record<string, string> = { 东京: '榷货务', 大�
 
 // ---------------------------------------------------------------- 节令
 
-export type FestivalId = 'yuanxiao' | 'qingming' | 'duanwu' | 'zhongqiu' | 'chongyang' | 'qiushui' | 'nianguan';
+export type FestivalId = 'yuanxiao' | 'qingming' | 'duanwu' | 'zhongqiu' | 'chongyang' | 'qiushui' | 'nianguan' | 'yanli';
 
 export interface Festival {
   id: FestivalId;
@@ -120,6 +122,7 @@ export const FESTIVALS: Festival[] = [
   { id: 'yuanxiao', month: 1, name: '元宵', rule: '酒店过路银翻倍，官差不拿人', text: '东京张灯五夜，金吾不禁，满城看灯的人挤得水泄不通。' },
   { id: 'qingming', month: 3, name: '清明', rule: '买地九折', text: '汴河两岸清明上河，四方客商云集，地价也好商量。' },
   { id: 'duanwu', month: 5, name: '端午', rule: '停在水边（梁山泊、石碣村、江州、浔阳楼）得 100 两', text: '金明池上龙舟争标，水边人家都赶来看热闹。' },
+  { id: 'yanli', month: 6, name: '盐池晒成', rule: `月初手里每张盐引分得行价的 ${YIN_DIVIDEND * 100}%`, text: '解州盐池夏天南风一起，池盐晒成，盐引正吃香，持引的客商都分到利钱。' },
   { id: 'zhongqiu', month: 8, name: '中秋', rule: '经过梁山泊多领 100 两', text: '八月十五赏月，梁山泊上大秤分金。' },
   { id: 'chongyang', month: 9, name: '重阳', rule: '山寨过路银翻倍', text: '九九登高，山寨上的喽啰都守在路口。' },
   { id: 'qiushui', month: 10, name: '秋税', rule: '官府课税翻倍', text: '宋朝一年收夏、秋两税，十月秋税催得正紧。' },
