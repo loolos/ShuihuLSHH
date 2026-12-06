@@ -1135,35 +1135,37 @@ describe('水浒大富翁 · 花荣、李逵（负责人 2026-12-06）', () => {
     expect(k.fury).toBeUndefined();
   });
 
-  it('花荣路上走过一个要犯、停下后射程里也有一个：优先射远的（有放箭加成；负责人 2026-12-06）', () => {
+  it('花荣劫纲、拿人只对落脚那格和射程里的人，路上走过的不算（负责人 2026-12-06）', () => {
     const g = new Fuweng({ seats: seats(['huarong', 'songjiang', 'wuyong']), rounds: 0, seed: 1 });
     const [h, a, b] = g.s.players;
     h.pos = 5;
-    a.pos = 4; a.rep.gov = -1; // 路上走过的
+    a.pos = 4; a.rep.gov = -1; // 路上走过的要犯：不算
+    b.pos = 20;
+    (g as any).lastPath = [3, 4, 5];
+    expect((g as any).encounter(0)).toBe('go');
     b.pos = 8; b.rep.gov = -1; // 射程里的
     (g as any).lastPath = [3, 4, 5];
     expect((g as any).encounter(0)).toBe('ask');
     expect(g.s.prompt).toMatchObject({ kind: 'bounty', other: 2, ranged: true });
-    // 射程里没有要犯，就照常拿路上走过的
-    b.rep.gov = 0;
     g.s.prompt = null as any;
+    b.pos = 20; a.pos = 5; // 落在同一格的照常能拿（不加放箭）
     (g as any).lastPath = [3, 4, 5];
     expect((g as any).encounter(0)).toBe('ask');
     expect(g.s.prompt).toMatchObject({ kind: 'bounty', other: 1, ranged: false });
   });
 
-  it('花荣百步穿杨：停下的地方往前 6 格内的押运队也能劫，隔空放箭 +2；7 格就射不着（负责人 2026-12-06）', () => {
+  it('花荣百步穿杨：停下的地方往前 8 格（ARROW_RANGE）内的押运队也能劫，隔空放箭 +2；再远就射不着（负责人 2026-12-06）', () => {
     const g = new Fuweng({ seats: seats(['huarong', 'songjiang']), rounds: 0, seed: 1 });
     const [h, q] = g.s.players;
     h.pos = 5;
     q.convoy = { m: 0, left: 5, via: true, guard: false };
-    q.pos = 11;
+    q.pos = 13;
     (g as any).lastPath = [4, 5];
     expect((g as any).encounter(0)).toBe('ask');
     expect(g.s.prompt).toMatchObject({ kind: 'convoy', ranged: true });
     const f = { kind: 'convoy', def: 1, atk: 0, defs: [], atks: [], resume: 0, at: 0, ranged: true };
     expect((g as any).fightPower(f).aParts).toContain('百步穿杨 +2');
-    q.pos = 12;
+    q.pos = 14;
     (g as any).lastPath = [4, 5];
     expect((g as any).encounter(0)).toBe('go');
     // 别的好汉没有这本事
