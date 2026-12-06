@@ -2,7 +2,7 @@
 // 这些方法装到 FuwengUI.prototype 上（ui.ts 末尾），this 就是界面；拆文件只是为了好找。
 import { ARREST_P, BOARD, BREAK_NEED, BRIBE_COST, DONATE_PLACES, EVENTS, INN_TRICK_P, LULIN_FOE_ROB, PASS_GO, RAID_COST, RAID_LEVEL, RAID_REP, REP_TOP, SEAL_COST, SEAL_REP, SHANG_INN_BONUS, SHANG_PORTS, TAKEOVER_REP, WATER_TILES, BUILD_COST, CARDS, EXPAND_COST, EXPAND_NAMES, type Faction, FACTION_NAMES, FRAME_COST, FRAME_HIT, GROUP_COLORS, heroOf, LEVEL_NAMES, levelName, MAX_LEVEL, MISSIONS, missionTurns, SALT_BUY_AT, SALT_BUY_NOTE, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE } from '../../rules/fuweng/index.ts';
 import { music } from '../music.ts';
-import { boardSide, tileCell } from './board.ts';
+import { boardSide, type RouteView, tileCell } from './board.ts';
 import { DICE, el, FACTION_SHORT, loadJson, type Prefs, PREFS_KEY, saveJson, SEAT_COLORS } from './common.ts';
 import { TIPS } from './tips.ts';
 import type { FuwengUI } from './ui.ts';
@@ -44,20 +44,13 @@ export const panelMethods = {
       }
       if (t.group !== undefined) cell.style.setProperty('--grp', GROUP_COLORS[t.group]);
       cell.append(el('span', 'fw-name', t.name));
-      // 押运路线：路过的格子描一圈押运那家的虚线，目的地挂牌
-      const rings: string[] = [];
+      // 押运路线：目的地挂牌（路线本身是棋盘上面一层的虚线，见下面 routeSvg）
       for (const r of routes) {
-        if (r.path.includes(i)) rings.push(`inset 0 0 0 ${3 * (rings.length + 1)}px ${r.color}`);
         if (r.dest === i || r.via === i) {
           const tag = el('span', 'fw-route-tag', r.dest === i ? r.label.replace('·', ' ') : '先过此地');
           tag.style.background = r.color;
           cell.append(tag);
         }
-      }
-      if (rings.length) {
-        // 几家的路线叠在同一格：一圈套一圈
-        cell.classList.add('route');
-        cell.style.boxShadow = rings.join(', '); // 先写的在上面：细的压在粗的上
       }
       if ((s.sealed?.[i] ?? 0) >= s.round) cell.append(el('span', 'fw-lv', '封'));
       if (s.level[i]) cell.append(el('span', 'fw-lv', levelName(i, s.level[i])));
@@ -81,6 +74,7 @@ export const panelMethods = {
       board.append(cell);
     });
     board.append(this.center(dice));
+    if (routes.length) board.append(routeSvg(routes));
     return board;
   },
 
@@ -486,3 +480,42 @@ export const panelMethods = {
     return box;
   },
 };
+
+/**
+ * 格子棋盘上的押运路线（负责人 2026-12-06：格子棋盘也要像地图一样看得出路线）：
+ * 盖在格子上面的一层 SVG，每格 100 个单位；线走在外圈格子靠里的一侧，不挡格子名字，几家的路线再往里错开。
+ */
+function routeSvg(routes: RouteView[]): SVGSVGElement {
+  const e = boardSide(), n = e + 1, NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'fw-route-svg');
+  svg.setAttribute('viewBox', `0 0 ${n * 100} ${n * 100}`);
+  svg.setAttribute('preserveAspectRatio', 'none');
+  routes.forEach((r, k) => {
+    const inset = 40 - 9 * k;
+    const pts = r.path.map((i) => {
+      const [row, col] = tileCell(i);
+      let x = col * 100 + 50, y = row * 100 + 50;
+      if (row === 0) y += inset;
+      if (row === e) y -= inset;
+      if (col === 0) x += inset;
+      if (col === e) x -= inset;
+      return `${x},${y}`;
+    });
+    for (const [cls, color] of [['under', 'rgba(20,17,13,0.6)'], ['dash', r.color]]) {
+      const line = document.createElementNS(NS, 'polyline');
+      line.setAttribute('points', pts.join(' '));
+      line.setAttribute('class', cls);
+      line.setAttribute('stroke', color);
+      svg.append(line);
+    }
+    const [ex, ey] = pts[pts.length - 1].split(',');
+    const dot = document.createElementNS(NS, 'circle');
+    dot.setAttribute('cx', ex);
+    dot.setAttribute('cy', ey);
+    dot.setAttribute('r', '7');
+    dot.setAttribute('fill', r.color);
+    svg.append(dot);
+  });
+  return svg;
+}
