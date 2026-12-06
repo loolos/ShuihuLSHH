@@ -120,7 +120,7 @@ export const HEROES: HeroDef[] = [
   { id: 'chaijin', name: '柴进', nick: '小旋风', skill: '大官人', text: '开局多带 300 两，买地、盖楼、扩建九折；停在自己的地上一次能连盖两级（别人一次一级）。', face: 26 },
   { id: 'wusong', name: '武松', nick: '行者', skill: '打虎英雄', text: '在阳谷县、景阳冈、孟州不交过路银。', face: 'faces/wusong.png' },
   { id: 'daizong', name: '戴宗', nick: '神行太保', skill: '神行法', text: '每次可选掷 1、2 或 3 颗骰子（只有掷 2 颗算对子）。', face: 'faces/daizong.png' },
-  { id: 'shiqian', name: '时迁', nick: '鼓上蚤', skill: '飞檐走壁', text: '交过路银时有四分之一的机会溜走不交。', face: 'faces/shiqian.png' },
+  { id: 'shiqian', name: '时迁', nick: '鼓上蚤', skill: '飞檐走壁', text: '交过路银时有四分之一的机会溜走不交；停在有别家好汉的格子上可以偷钱，掷骰定偷多少。', face: 'faces/shiqian.png' },
 ];
 const WUSONG_FREE = new Set(['阳谷县', '景阳冈', '孟州']);
 export const heroOf = (id: HeroId) => HEROES.find((h) => h.id === id)!;
@@ -214,7 +214,7 @@ export interface Convoy {
   guard: boolean;
 }
 
-export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate';
+export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate' | 'steal';
 
 /** 等人做的选择；who 不一定是当前回合的人（路过的押运队、被拿的人、帮哪一边） */
 export interface Prompt {
@@ -327,7 +327,7 @@ export interface GameState {
 
 const START_CASH = 1500;
 /** arrive() 的步数（选完事以后从哪一步接着走；走完就照常结算） */
-const ARRIVE_STEPS = 9;
+const ARRIVE_STEPS = 10;
 /** 停下拿钱换声望的地方（负责人 2026-12-06 挑的三处）：底价跟着物价涨，关系越高越贵（底价 × max(1, 1 + 关系/2)），一次停留换 1 点 */
 export const DONATE_PLACES: Record<string, { f: Faction; base: number; title: string; text: string; label: string }> = {
   高唐州: { f: 'gov', base: 120, title: '高知府府上进奉', text: '高唐州知府高廉是高太尉的兄弟，府上收礼从不推辞。', label: '进奉' },
@@ -336,6 +336,8 @@ export const DONATE_PLACES: Record<string, { f: Faction; base: number; title: st
 };
 /** 停在牢城营探监：使钱买通差拨，给牢里的一家罪加一等（官府 -1、通缉多一星；负责人 2026-12-06），跟着物价涨 */
 export const BRIBE_COST = 100;
+/** 时迁停在有别家好汉的格子上可以偷钱：掷一颗骰子，每点 STEAL_PER 两（随物价；负责人 2026-12-06） */
+export const STEAL_PER = 30;
 /** 劫寨（负责人 2026-12-05）：盖到第几级起别家能劫；最多拆几级；每点赢面抢走几成过路银；输了的汤药钱（每差一点再加一份）；输几点以上被庄客拿住送官 */
 export const RAID_LEVEL = 3, RAID_MAX_DOWN = 3, RAID_LOOT = 0.2, RAID_FEE = 50, RAID_JAIL_DIFF = 3;
 /** 劫寨要绿林几点、每劫一回用掉几点人情（负责人 2026-12-05：绿林 4 以上才能劫，要用掉人情；同日改成 +3） */
@@ -1039,6 +1041,8 @@ export class Fuweng {
         return t.kind === 'jail' ? this.offerBribe(who) : this.offerRaid(who);
       case 8:
         return this.offerDonate(who);
+      case 9:
+        return this.offerSteal(who);
       case 6:
         // 依次：好汉专属、要选择的、随机的；碰上一件就停
         for (const e of EVENTS) {
@@ -1112,6 +1116,20 @@ export class Fuweng {
       kind: 'donate', who, ref: p.pos, title: d.title,
       text: `${d.text}花 ${cost} 两${toOwner ? `（给店主${s.players[o!].name}）` : ''}，${FACTION_NAMES[d.f]} +1。关系越高，要花的越多。${extra}`,
       options: [{ key: 'pay', label: `${d.label}（${cost} 两，${FACTION_NAMES[d.f]} +1）` }, { key: 'no', label: '不了' }],
+    });
+  }
+
+  /** 时迁停在有别家好汉的格子上：可以偷钱，掷骰定偷多少（负责人 2026-12-06） */
+  private offerSteal(who: number): 'go' | 'ask' {
+    const s = this.s, p = s.players[who];
+    if (p.hero !== 'shiqian' || p.jail) return 'go';
+    const targets = s.players.map((_, k) => k).filter((k) => k !== who && !s.players[k].out && !s.players[k].jail && s.players[k].pos === p.pos && s.players[k].cash > 0);
+    if (!targets.length) return 'go';
+    const per = this.inf(STEAL_PER);
+    return this.ask({
+      kind: 'steal', who, title: '鼓上蚤',
+      text: `${targets.map((k) => s.players[k].name).join('、')}也在${BOARD[p.pos].name}。时迁可以趁夜摸进他的住处偷钱：掷一颗骰子，掷几点偷几个 ${per} 两（最多偷 ${per * 6} 两，偷不过他身上的现银），官府 -1。`,
+      options: [...targets.map((k) => ({ key: String(k), label: `偷${s.players[k].name}的（官府 -1）` })), { key: 'no', label: '不偷' }],
     });
   }
 
@@ -1510,6 +1528,14 @@ export class Fuweng {
             this.log(`高知府收了礼，${P[who].name}下回被官差认出可以放过一次。`, who);
           }
           this.repFx(who, d.f, 1);
+        }
+        break;
+      case 'steal':
+        if (key !== 'no') {
+          const k = Number(key), d = this.die(), n = Math.min(P[k].cash, this.inf(STEAL_PER) * d);
+          this.event(who, '鼓上蚤', `${P[who].name}夜里摸进${P[k].name}的住处，掷 ${d} 点，偷走 ${n} 两。官府 -1。`);
+          if (n > 0) this.charge(k, n, who);
+          this.repFx(who, 'gov', -1); // 负责人 2026-12-06：偷钱扣官府
         }
         break;
       case 'bribe':
@@ -2169,6 +2195,8 @@ export class Fuweng {
         if (p.cash < cost * 3) return -100;
         return this.repValue(who, d.f, 1) + (d.f === 'gov' && this.wanted(who) ? 60 : 0) - cost * 0.8;
       }
+      case 'steal':
+        return key === 'no' ? 0 : Math.min(P[Number(key)].cash, this.inf(STEAL_PER) * 3.5) + this.repValue(who, 'gov', -1);
       case 'bribe': {
         // 只给身家比自己高的加罪：对方多坐几回合、出狱多花钱
         if (key === 'no') return 0;
@@ -2225,6 +2253,7 @@ export class Fuweng {
         if (key === 'raid' || key === 'seal') target = pr.other!;
         break;
       case 'bribe':
+      case 'steal':
         if (key !== 'no') target = Number(key);
         break;
       case 'join':
