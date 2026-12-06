@@ -27,21 +27,22 @@ export interface Mission {
 /** 超大纲花石纲第几轮起有（第四年正月） */
 export const HUASHI_ROUND = 37;
 
+// 负责人 2026-12-06：劫纲好处要多些，纲的额度整体上调约四成（劫纲分的、押到的赏银都按这个算）：花石 800 → 1100、茶 250 → 350、生辰 500 → 700、军饷 200 → 280
 export const MISSIONS: Mission[] = [
   {
-    name: '花石纲', from: '无为军', to: '东京', reward: 800, turns: 2, fromRound: HUASHI_ROUND,
+    name: '花石纲', from: '无为军', to: '东京', reward: 1100, turns: 2, fromRound: HUASHI_ROUND,
     text: '朱勔在苏杭设应奉局，搜罗太湖石、奇花异木，用纲船运往东京给官家修艮岳；这几年越运越多，是天下第一等的大纲。',
   },
   {
-    name: '茶纲', from: '江州', to: '大名府', reward: 250, turns: 2,
+    name: '茶纲', from: '江州', to: '大名府', reward: 350, turns: 2,
     text: '江南的茶凭茶引运往河北，宋朝拿茶和边地换战马（茶马互市）。',
   },
   {
-    name: '生辰纲', from: '大名府', to: '东京', via: '黄泥冈', reward: 500, turns: 5,
+    name: '生辰纲', from: '大名府', to: '东京', via: '黄泥冈', reward: 700, turns: 5,
     text: '梁中书给岳父蔡太师贺寿的十万贯金珠宝贝，要取道黄泥冈送到东京。',
   },
   {
-    name: '军饷', from: '东京', to: '沧州', reward: 200, yin: 2, turns: 4,
+    name: '军饷', from: '东京', to: '沧州', reward: 280, yin: 2, turns: 4,
     text: '「入中」：替朝廷把粮草运到边地，除了脚钱，还拿盐引抵价。',
   },
 ];
@@ -66,7 +67,7 @@ export const LOOT_SHARE = 0.6;
 /** 劫纲得手，主犯在平分之外另拿赏银的几成（负责人 2026-12-06） */
 export const LEADER_SHARE = 0.2;
 /** 劫纲得手主犯加的绿林：超大纲（花石纲，赏银 ≥ HUGE_CONVOY）+4，大纲（生辰纲，≥ BIG_CONVOY）+3，别的 +2（负责人 2026-12-06：大纲主犯声望加成更多） */
-export const BIG_CONVOY = 400, HUGE_CONVOY = 700;
+export const BIG_CONVOY = 400, HUGE_CONVOY = 1000;
 export const leaderLulin = (reward: number) => (reward >= HUGE_CONVOY ? 4 : reward >= BIG_CONVOY ? 3 : 2);
 /** 劫纲输了这么多点以上，主犯当场被拿住送牢城营（负责人 2026-12-06） */
 export const ROB_JAIL_DIFF = 3;
