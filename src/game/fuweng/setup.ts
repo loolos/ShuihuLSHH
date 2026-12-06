@@ -1,6 +1,6 @@
 // 水浒大富翁界面（§15.42）：开局页：挑好汉、对手、棋盘、轮数；开打 / 接着打。
 // 这些方法装到 FuwengUI.prototype 上（ui.ts 末尾），this 就是界面；拆文件只是为了好找。
-import { dateOf, FESTIVALS, Fuweng, type GameState, HEROES, type HeroId, MAX_SEATS, MISSIONS } from '../../rules/fuweng/index.ts';
+import { dateOf, FESTIVALS, Fuweng, type GameState, HERO_POWER, heroOf, HEROES, type HeroId, MAX_SEATS, MISSIONS } from '../../rules/fuweng/index.ts';
 import { el, loadJson, type Prefs, PREFS_KEY, SAVE_KEY, saveJson } from './common.ts';
 import type { FuwengUI } from './ui.ts';
 
@@ -31,9 +31,13 @@ export const setupMethods = {
 
     page.append(el('h3', undefined, '选一位好汉'));
     const grid = el('div', 'fw-heroes');
+    // 选中的好汉在下面列出详细本事（负责人 2026-12-06：卡片上只写一句简要说明）
+    const detail = el('div', 'fw-hero-detail');
     const pick = (id: HeroId) => {
       prefs.hero = id;
       for (const b of grid.querySelectorAll<HTMLElement>('button')) b.classList.toggle('on', b.dataset.hero === id);
+      const h = heroOf(id), pw = HERO_POWER[id];
+      detail.replaceChildren(el('b', undefined, `${h.name}【${h.skill}】`), document.createTextNode(`${pw ? `比武本事 +${pw}。` : ''}${h.detail}`));
     };
     for (const h of HEROES) {
       const b = el('button', 'fw-hero');
@@ -45,7 +49,7 @@ export const setupMethods = {
       b.onclick = () => pick(h.id);
       grid.append(b);
     }
-    page.append(grid);
+    page.append(grid, detail);
 
     const row = (label: string, opts: [string, number][], get: () => number, set: (v: number) => void) => {
       const r = el('div', 'fw-opt');

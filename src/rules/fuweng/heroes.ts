@@ -7,24 +7,67 @@ export interface HeroDef {
   id: HeroId;
   name: string;
   nick: string;
-  /** 本事的名字和说明 */
+  /** 本事的名字 */
   skill: string;
+  /** 简要说明（负责人 2026-12-06）：一句话，各家状态、选人时显示 */
   text: string;
+  /** 详细说明：「玩法」里「好汉本事」一节显示（比武本事由 HERO_POWER 自动加在前面） */
+  detail: string;
   /** 头像：原版职业号，或扩展包 mainline 的头像文件 */
   face: number | string;
 }
 
 export const HEROES: HeroDef[] = [
-  { id: 'songjiang', name: '宋江', nick: '及时雨', skill: '仗义疏财', text: '经过或停在梁山泊领 230 两（别人 150 两），名声越传越远，每过一轮再多 5 两。', face: 6 },
-  { id: 'wuyong', name: '吴用', nick: '智多星', skill: '运筹帷幄', text: '掷完、走之前可以重掷（会先标出落点）；开局 2 次，每经过梁山泊补 1 次，最多存 3 次。', face: 10 },
-  { id: 'linchong', name: '林冲', nick: '豹子头', skill: '禁军教头', text: '别人停在他的地上，过路银多收四分之一；发配牢城营后下回合直接出狱。', face: 11 },
-  { id: 'luzhishen', name: '鲁智深', nick: '花和尚', skill: '占山为王', text: '自己山寨的过路银翻倍。', face: 16 },
-  { id: 'chaijin', name: '柴进', nick: '小旋风', skill: '大官人', text: '开局多带 300 两，买地、盖楼、扩建九折；停在自己的地上一次能连盖两级（别人一次一级）；家有丹书铁券，通缉最多 2 星。', face: 26 },
-  { id: 'wusong', name: '武松', nick: '行者', skill: '打虎英雄', text: '有仇必报：谁收了他过路银、偷他劫他拿他害他，三回合内武松走过仇家可以寻仇比武，赢了讨回一倍半。三碗不过冈：停在酒店或酒肆以上的州县能喝酒，每碗下一场比武 +1，打完就醒，喝多了可能醉倒歇一回合。', face: 'faces/wusong.png' },
-  { id: 'daizong', name: '戴宗', nick: '神行太保', skill: '神行法', text: '每次可选掷 1、2 或 3 颗骰子（只有掷 2 颗算对子）。', face: 'faces/daizong.png' },
-  { id: 'shiqian', name: '时迁', nick: '鼓上蚤', skill: '飞檐走壁', text: '交过路银时有四成机会溜走不交；停在有别家好汉的格子上可以偷钱，掷骰定偷多少。', face: 'faces/shiqian.png' },
-  { id: 'huarong', name: '花荣', nick: '小李广', skill: '神箭', text: '百步穿杨：劫纲、拿人不用走过对方，停下的地方往前 5 格内的也射得着，隔空放箭比武 +2。百发百中：比武时掷两颗骰子取大的。', face: 'faces/huarong.png' },
-  { id: 'likui', name: '李逵', nick: '黑旋风', skill: '双斧开路', text: '和别家好汉停在一格可抡斧子抢钱；能劫法场、砍出牢城营；只劫纲；偶尔拆楼。', face: 'faces/likui.png' },
+  {
+    id: 'songjiang', name: '宋江', nick: '及时雨', skill: '仗义疏财', face: 6,
+    text: '过梁山泊多领银子，越往后越多。',
+    detail: '经过或停在梁山泊领 230 两（别人 150 两），名声越传越远，每过一轮再多 5 两。',
+  },
+  {
+    id: 'wuyong', name: '吴用', nick: '智多星', skill: '运筹帷幄', face: 10,
+    text: '掷完骰子可以重掷。',
+    detail: '掷完、走之前可以重掷（会先标出落点）；开局 2 次，每经过梁山泊补 1 次，最多存 3 次。',
+  },
+  {
+    id: 'linchong', name: '林冲', nick: '豹子头', skill: '禁军教头', face: 11,
+    text: '过路银多收四分之一；坐牢一回合就出。',
+    detail: '别人停在他的地上，过路银多收四分之一；发配牢城营后下回合直接出狱。',
+  },
+  {
+    id: 'luzhishen', name: '鲁智深', nick: '花和尚', skill: '占山为王', face: 16,
+    text: '自己山寨的过路银翻倍。',
+    detail: '自己山寨的过路银翻倍。',
+  },
+  {
+    id: 'chaijin', name: '柴进', nick: '小旋风', skill: '大官人', face: 26,
+    text: '本钱多，买地盖楼九折，通缉最多 2 星。',
+    detail: '开局多带 300 两，买地、盖楼、扩建九折；停在自己的地上一次能连盖两级（别人一次一级）；家有丹书铁券，通缉最多 2 星。',
+  },
+  {
+    id: 'wusong', name: '武松', nick: '行者', skill: '打虎英雄', face: 'faces/wusong.png',
+    text: '有仇必报；喝酒壮胆，比武加点。',
+    detail: '有仇必报：谁收了他过路银、偷他劫他拿他害他，三回合内武松走过仇家可以寻仇比武，赢了讨回一倍半，输了赔 60 两。三碗不过冈：停在酒店或酒肆以上的州县能喝酒，每碗 10 两，每碗下一场比武 +1，打完就醒，喝两碗以上可能醉倒歇一回合。',
+  },
+  {
+    id: 'daizong', name: '戴宗', nick: '神行太保', skill: '神行法', face: 'faces/daizong.png',
+    text: '可选掷 1 到 3 颗骰子。',
+    detail: '每次可选掷 1、2 或 3 颗骰子（只有掷 2 颗算对子）。',
+  },
+  {
+    id: 'shiqian', name: '时迁', nick: '鼓上蚤', skill: '飞檐走壁', face: 'faces/shiqian.png',
+    text: '常能赖掉过路银，还会偷钱。',
+    detail: '交过路银时有四成机会溜走不交；停在有别家好汉的格子上可以偷其中一家：掷一颗骰子，每点偷走对方现银的 2%，偷一次官府 -1。',
+  },
+  {
+    id: 'huarong', name: '花荣', nick: '小李广', skill: '神箭', face: 'faces/huarong.png',
+    text: '隔空劫纲拿人；比武掷两颗取大。',
+    detail: '百步穿杨：劫纲、拿人不用走过对方，停下的地方往前 5 格内的也射得着，隔空放箭比武 +2。百发百中：比武时掷两颗骰子取大的。',
+  },
+  {
+    id: 'likui', name: '李逵', nick: '黑旋风', skill: '双斧开路', face: 'faces/likui.png',
+    text: '同格抡斧抢钱；劫法场、越狱；只劫纲；偶尔拆楼。',
+    detail: '双斧开路：停下的格子上有别家好汉，可以抡斧子打一架，赢了抢对方 5% 现银，输了赔 60 两，打不打得赢都官府 -1；掷出对子斧劲上来，下一场比武 +1。劫法场：走过或停在牢城营时可以把牢里的人都劫出来（掷骰，到 6 点劫成，每多一家多要 1 点），被救的每家给 100 两谢银，绿林 +1；劫不成自己下狱。越狱：坐牢时可以掷骰到 6 点砍出去，官府 -1、绿林 +1。只劫纲：不接押运，也不帮护送。天杀星：停在盖了楼的州县，五分之一机会砍掉一级（自己的也砍），砍了别人的赔一半盖楼钱。',
+  },
 ];
 
 export const heroOf = (id: HeroId) => HEROES.find((h) => h.id === id)!;

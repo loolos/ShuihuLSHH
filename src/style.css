@@ -451,6 +451,7 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 .fw-setup h3 { margin: 6px 0 0; color: var(--accent); font-size: 16px; }
 .fw-hint { margin: 0; color: var(--muted); line-height: 1.6; }
 .fw-heroes { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+.fw-hero-detail { margin-top: 8px; padding: 8px 10px; border: 1px solid var(--line, #5a4a32); border-radius: 6px; font-size: 13px; line-height: 1.55; }
 #fuweng .fw-hero { display: flex; gap: 8px; align-items: flex-start; text-align: left; padding: 8px; }
 #fuweng .fw-hero.on { background: #4a3a22; color: var(--ink); }
 #fuweng .fw-hero.on .fw-skill, #fuweng .fw-hero.on .fw-nick { color: #e8d6b0; }
