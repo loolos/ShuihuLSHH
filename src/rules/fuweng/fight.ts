@@ -2,7 +2,7 @@
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
 import { ARRIVE_STEPS } from './arrive.ts';
 import { BOARD, MAX_LEVEL } from './board.ts';
-import { GUARD_POWER, HELP_FEE, LEADER_SHARE, leaderLulin, LOOT_SHARE, MISSION_FINE, MISSIONS, ROB_FINE, ROB_JAIL_DIFF } from './convoy.ts';
+import { GUARD_POWER, HELP_FEE, JOIN_NEAR, JOIN_NEAR_FROM, LEADER_SHARE, leaderLulin, LOOT_SHARE, MISSION_FINE, MISSIONS, ROB_FINE, ROB_JAIL_DIFF } from './convoy.ts';
 import { REP_MAX, REP_TOP, TROOP_COST, TROOP_POWER, TROOP_REP } from './factions.ts';
 import type { Fuweng } from './game.ts';
 import { ARROW_POWER, ARROW_RANGE, AXE_FAIL, AXE_PCT, HERO_POWER, REVENGE_FAIL, REVENGE_MUL } from './heroes.ts';
@@ -163,8 +163,13 @@ export const fightMethods = {
         options: [{ key: 'troops', label: `调兵护纲（官府 -${TROOP_COST}）` }, { key: 'no', label: '不调兵' }],
       });
     }
-    s.players.forEach((q, j) => {
-      if (j === f.atk || j === f.def || q.out || q.jail) return;
+    // 五家以上只问离押运的最近的 JOIN_NEAR 家（沿路前后都算，一样近的按座次）
+    const n = BOARD.length, at = s.players[f.def].pos;
+    const dist = (j: number) => { const d = Math.abs(s.players[j].pos - at) % n; return Math.min(d, n - d); };
+    let asked = s.players.map((_, j) => j).filter((j) => j !== f.atk && j !== f.def && !s.players[j].out && !s.players[j].jail);
+    if (s.players.length >= JOIN_NEAR_FROM) asked = [...asked].sort((x, y) => dist(x) - dist(y)).slice(0, JOIN_NEAR).sort((x, y) => x - y);
+    for (const j of asked) {
+      const q = s.players[j];
       s.queue!.push({
         kind: 'join', who: j, resume: ARRIVE_STEPS, at: -1,
         title: `${s.players[f.atk].name}劫${s.players[f.def].name}的${m.name}`,
@@ -172,7 +177,7 @@ export const fightMethods = {
         // 李逵只帮劫、不帮护送（负责人 2026-12-06）
         options: [{ key: 'atk', label: '帮着劫纲' }, ...(q.hero === 'likui' ? [] : [{ key: 'def', label: '帮着护送' }]), { key: 'no', label: '袖手旁观' }],
       });
-    });
+    }
   },
 
   resolveFight(this: Fuweng): void {
