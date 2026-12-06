@@ -88,7 +88,7 @@ export const panelMethods = {
     const g = this.g!, s = g.s, p = g.cur;
     const box = el('div', 'fw-center');
     const top = el('div', 'fw-top');
-    const quit = el('button', this.quitArmed ? 'danger' : undefined, this.quitArmed ? '再点一下退出（这局会保存）' : `‹ ${this.o.from}`);
+    const quit = el('button', this.quitArmed ? 'danger' : undefined, this.quitArmed ? '再点一下退出（这局会保存）' : `退出到${this.o.from}`);
     quit.type = 'button';
     quit.onclick = () => this.quit();
     const skip = el('button', this.skipAi ? 'on' : undefined, this.skipAi ? '电脑快进：开' : '电脑快进：关');
@@ -119,18 +119,18 @@ export const panelMethods = {
       music.toggle();
       this.render();
     };
-    // 这几个不常用的按钮收进「更多」菜单，给界面省地方（负责人 2026-12-06）
+    // 这几个不常用的按钮收进「更多」菜单，给界面省地方（负责人 2026-12-06；退出也收进去）
     const more = el('button', this.moreOpen ? 'on' : undefined, this.moreOpen ? '收起 ▴' : '更多 ▾');
     more.type = 'button';
     more.onclick = () => {
       this.moreOpen = !this.moreOpen;
       this.render();
     };
-    top.append(quit, el('span', 'fw-round', s.rounds ? `第 ${Math.min(s.round, s.rounds)} / ${s.rounds} 轮` : `第 ${s.round} / 96 轮`), more);
+    top.append(el('span', 'fw-round', s.rounds ? `第 ${Math.min(s.round, s.rounds)} / ${s.rounds} 轮` : `第 ${s.round} / 96 轮`), more);
     box.append(top);
     if (this.moreOpen) {
       const tools = el('div', 'fw-tools');
-      tools.append(help, view, skip, tune);
+      tools.append(help, view, skip, tune, quit);
       box.append(tools);
     }
     // 年月、节令、盐引行价
