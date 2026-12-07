@@ -14,7 +14,7 @@ import { type Faction, factionMethods, LULIN_FOE_ROB, REP_TOP } from './factions
 import { fightMethods } from './fight.ts';
 import { fxMethods } from './fx.ts';
 import { CHAIJIN_BUILD_PER_STOP, heroOf, SONGJIANG_BONUS, SONGJIANG_PER_ROUND, WUYONG_MAX, WUYONG_REFILL_LAPS, WUYONG_REROLLS } from './heroes.ts';
-import { JAILBREAK_P, lawMethods } from './law.ts';
+import { BAIL, JAILBREAK_P, lawMethods } from './law.ts';
 import { PROMPTS } from './prompts.ts';
 import { SALT_MAX, SALT_MIN, SALT_START, saltMethods, SHANG_INN_BONUS, SHANG_PORTS, YIN_DIVIDEND } from './salt.ts';
 import { skillMethods } from './skills.ts';
@@ -601,9 +601,14 @@ export class Fuweng {
       break;
     }
     const p = this.cur;
-    if (p.jail && p.hero === 'linchong') {
+    // 负责人 2026-12-07：林冲一回合出狱照旧，但自动交打点的底价（不乘通缉星数）；不够钱就和别人一样打点或掷对子
+    if (p.jail && p.hero === 'linchong' && p.cash < this.inf(BAIL)) {
+      this.log(`${p.name}凑不出 ${this.inf(BAIL)} 两常例钱，只好和别人一样等着出牢城营。`);
+    } else if (p.jail && p.hero === 'linchong') {
+      const fee = this.inf(BAIL);
       p.jail = 0;
-      this.log(`${p.name}刺配惯了，管营不为难，直接出了牢城营。`);
+      this.log(`${p.name}刺配惯了，管营不为难，交了 ${fee} 两常例钱，直接出了牢城营。`);
+      this.charge(s.turn, fee, null);
     } else if (p.jail && this.open('power') && this.rand() < (JAILBREAK_P[p.rep.lulin] ?? 0)) {
       // 绿林 +3 以上：山寨兄弟劫牢，出狱照常掷骰，通缉加一星（负责人 2026-12-05）
       p.jail = 0;
