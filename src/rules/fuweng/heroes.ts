@@ -26,12 +26,12 @@ export const HEROES: HeroDef[] = [
   {
     id: 'wuyong', name: '吴用', nick: '智多星', skill: '运筹帷幄', face: 10,
     text: '掷完骰子可以重掷。',
-    detail: '掷完、走之前可以重掷（会先标出落点）；开局 2 次，每经过梁山泊补 1 次，最多存 3 次。开局商帮 -1。',
+    detail: '掷完、走之前可以重掷（会先标出落点）；开局 2 次，每经过梁山泊补 1 次，最多存 3 次。',
   },
   {
     id: 'linchong', name: '林冲', nick: '豹子头', skill: '禁军教头', face: 11,
     text: '过路银多收四分之一；坐牢一回合就出（交底价打点钱）。',
-    detail: '别人停在他的地上，过路银多收四分之一；发配牢城营后下回合直接出狱，只交打点出狱的底价（80 两，跟着物价涨，不按通缉星数加倍），自动交；钱不够就和别人一样打点或掷对子。开局绿林 +1、商帮 +1。',
+    detail: '别人停在他的地上，过路银多收四分之一；发配牢城营后下回合直接出狱，只交打点出狱的底价（80 两，跟着物价涨，不按通缉星数加倍），自动交；钱不够就和别人一样打点或掷对子。开局绿林 +1。',
   },
   {
     id: 'luzhishen', name: '鲁智深', nick: '花和尚', skill: '占山为王', face: 16,
@@ -41,7 +41,7 @@ export const HEROES: HeroDef[] = [
   {
     id: 'chaijin', name: '柴进', nick: '小旋风', skill: '大官人', face: 26,
     text: '本钱多，买地盖楼九折，通缉最多 2 星。',
-    detail: '开局多带 300 两，买地、盖楼、扩建九折；停在自己的地上一次能连盖两级（别人一次一级）；家有丹书铁券，通缉最多 2 星。开局商帮 -1。',
+    detail: '开局多带 300 两，买地、盖楼、扩建九折；停在自己的地上一次能连盖两级（别人一次一级）；家有丹书铁券，通缉最多 2 星。',
   },
   {
     id: 'wusong', name: '武松', nick: '行者', skill: '打虎英雄', face: 'faces/wusong.png',
@@ -90,16 +90,15 @@ export const CHAIJIN_GOV_MIN = -2;
 export const SONGJIANG_BONUS = 30, SONGJIANG_PER_ROUND = 5;
 /**
  * 好汉开局的官府、绿林、商帮关系（负责人 2026-12-07：拿来微调胜率，每项不超过 ±1）。
- * 宋江各 +1：及时雨三方都有人缘；林冲、戴宗、时迁、李逵绿林 +1（江湖上有名号）；林冲另商帮 +1；柴进、吴用商帮 -1（2026-12-07 吃官司改罪名后调）。没列的都是 0。
+ * 负责人同日：要符合人物身份。宋江各 +1：及时雨，押司出身、江湖上人缘好、仗义疏财；林冲、时迁、李逵绿林 +1（江湖上有名号）；
+ * 戴宗绿林 +1（和吴用是旧交，暗里通着梁山）。没列的都是 0（柴进、吴用偏强改用专属事件压，不动开局关系）。
  */
 export const HERO_REP: Partial<Record<HeroId, Partial<Record<'gov' | 'lulin' | 'shang', number>>>> = {
   songjiang: { gov: 1, lulin: 1, shang: 1 },
   shiqian: { lulin: 1 },
   daizong: { lulin: 1 },
   likui: { lulin: 1 },
-  linchong: { lulin: 1, shang: 1 },
-  chaijin: { shang: -1 },
-  wuyong: { shang: -1 },
+  linchong: { lulin: 1 },
 };
 export function startRep(h: HeroId): { gov: number; lulin: number; shang: number } {
   return { gov: 0, lulin: 0, shang: 0, ...HERO_REP[h] };
