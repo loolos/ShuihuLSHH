@@ -20,6 +20,8 @@ export const SHANG_INN_BONUS = 50;
 /** 商埠：买下这几处在当地入了行，商帮 +1（负责人 2026-12-05 要地格也能影响商帮） */
 export const SHANG_PORTS = ['东京', '大名府', '江州', '快活林'];
 /** 京城榷货务卖盐引，大名府、江州有交引铺倒卖（负责人 2026-12-05 嫌盐引少见，多开两处）；盐场兑盐 */
+/** 盐引买卖地归自己：在自家买入地买每张便宜 OWN_SALT_OFF（最低 OWN_SALT_MIN），在自家盐场兑每张多 OWN_SALT_OFF（负责人 2026-12-07） */
+export const OWN_SALT_OFF = 20, OWN_SALT_MIN = 10;
 export const SALT_BUY_AT = ['东京', '大名府', '江州'];
 export const SALT_SELL_AT = ['沧州', '无为军'];
 /** 贩私盐（负责人 2026-12-06：停在这格的人可以一起卖或者举报，影响盐引行价）：一起卖，私盐冲了行市，行价跌多少；举报，私盐船被查，行价涨多少 */
@@ -30,12 +32,18 @@ export const SALT_BUY_NOTE: Record<string, string> = { 东京: '榷货务', 大�
 export const saltMethods = {
   /** 这一家买一张盐引要花多少（行价 × 商帮折扣） */
   saltBuy(this: Fuweng, who: number): number {
-    return Math.round(this.s.salt * this.shangRate(who));
+    const base = Math.round(this.s.salt * this.shangRate(who));
+    return this.ownsHere(who) ? Math.max(OWN_SALT_MIN, base - OWN_SALT_OFF) : base;
+  },
+
+  /** 脚下这格是不是自己的（盐引买卖地的东家价） */
+  ownsHere(this: Fuweng, who: number): boolean {
+    return this.s.owner[this.s.players[who].pos] === who;
   },
 
   /** 这一家在盐场兑一张盐引得多少（行价 + 40，商帮 +2 以上再 +20） */
   saltSell(this: Fuweng, who: number): number {
-    return this.s.salt + SALT_PROFIT + (this.s.players[who].rep.shang >= 2 ? SHANG_SALT_BONUS : 0);
+    return this.s.salt + SALT_PROFIT + (this.s.players[who].rep.shang >= 2 ? SHANG_SALT_BONUS : 0) + (this.ownsHere(who) ? OWN_SALT_OFF : 0);
   },
 
   /** 京城买盐引；盐场兑出 */
@@ -51,7 +59,7 @@ export const saltMethods = {
       options.push({ key: '0', label: '不买' });
       return this.ask({
         kind: 'buySalt', who, title: `${SALT_BUY_NOTE[name] ?? name}卖盐引`,
-        text: `宋朝盐归官卖，商人在京城榷货务（各地交引铺也倒卖）买盐引，凭引到盐场支盐。行价每张 ${s.salt} 两${buy !== s.salt ? `（商帮关系${buy < s.salt ? '好，算你' : '差，要你'} ${buy} 两）` : ''}，每月涨落；到${SALT_SELL_AT.join('、')}的盐场兑出，每张多卖 ${SALT_PROFIT} 两。你手里 ${p.yin} 张（最多 ${YIN_MAX} 张）。`,
+        text: `宋朝盐归官卖，商人在京城榷货务（各地交引铺也倒卖）买盐引，凭引到盐场支盐。行价每张 ${s.salt} 两${buy !== s.salt ? `（${this.ownsHere(who) ? `自家的地，东家价减 ${OWN_SALT_OFF}；` : ''}${this.shangRate(who) !== 1 ? `商帮关系${this.shangRate(who) < 1 ? '好；' : '差；'}` : ''}算你 ${buy} 两）` : ''}，每月涨落；到${SALT_SELL_AT.join('、')}的盐场兑出，每张多卖 ${SALT_PROFIT} 两。你手里 ${p.yin} 张（最多 ${YIN_MAX} 张）。`,
         options,
       });
     }
@@ -59,7 +67,7 @@ export const saltMethods = {
       const each = this.saltSell(who);
       return this.ask({
         kind: 'sellSalt', who, title: `${SALT_SELL_NOTE[name] ?? name}支盐`,
-        text: `凭盐引在${SALT_SELL_NOTE[name] ?? name}支盐转卖，每张 ${each} 两（行价 ${s.salt} 两，加 ${SALT_PROFIT} 两${each > s.salt + SALT_PROFIT ? `，商帮照应再加 ${SHANG_SALT_BONUS} 两` : ''}）。你手里 ${p.yin} 张。`,
+        text: `凭盐引在${SALT_SELL_NOTE[name] ?? name}支盐转卖，每张 ${each} 两（行价 ${s.salt} 两，加 ${SALT_PROFIT} 两${p.rep.shang >= 2 ? `，商帮照应再加 ${SHANG_SALT_BONUS} 两` : ''}${this.ownsHere(who) ? `，自家盐场再加 ${OWN_SALT_OFF} 两` : ''}）。你手里 ${p.yin} 张。`,
         options: [{ key: 'sell', label: `全部兑出（${each * p.yin} 两）` }, { key: 'keep', label: '留着等涨价' }],
       });
     }

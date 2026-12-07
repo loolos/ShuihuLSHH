@@ -36,7 +36,7 @@ export class FuwengUI {
 
   /** 当中那张结果卡：只放自己碰上的（或牵扯到自己的）事和节令；who = 碰上的好汉（节令没有） */
   lastCard: { deck: string; title: string; text: string; who: number | null } | null = null;
-  logLines: { text: string; who?: number }[] = [];
+  logLines: { text: string; who?: number; big?: boolean }[] = [];
   board: FuwengBoard;
   side: HTMLElement | null = null;
   boardBox: HTMLElement | null = null;
