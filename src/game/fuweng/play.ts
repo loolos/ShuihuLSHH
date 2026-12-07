@@ -4,6 +4,7 @@ import { type Beat, BOARD, Fuweng } from '../../rules/fuweng/index.ts';
 import { sound } from '../sound.ts';
 import { facingBetween } from './board.ts';
 import { PACE, SAVE_KEY, saveJson, sleep } from './common.ts';
+import { BIG_MONEY, bigMoney } from './common.ts';
 import { logShown } from './panels.ts';
 import type { FuwengUI } from './ui.ts';
 
@@ -161,7 +162,7 @@ export const playMethods = {
           if (b.delta < 0 && g.s.players[b.who].human) sound.play('hit');
           break;
         case 'log':
-          this.logLines.push({ text: b.text, who: b.who });
+          this.logLines.push({ text: b.text, who: b.who, big: bigMoney(b.text, g.inf(BIG_MONEY)) });
           if (b.who !== undefined && g.s.players[b.who]?.human && b.text.includes('缺银子')) this.tipsDue.add('debt');
           if (pace.log) this.render();
           await sleep(pace.log);

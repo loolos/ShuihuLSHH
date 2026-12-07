@@ -249,6 +249,25 @@ describe('水浒大富翁', () => {
     expect(p.cash).toBe(cash + n);
   });
 
+  it('盐引买卖地归自己：买每张减 20（最低 10），兑每张加 20（负责人 2026-12-07）', () => {
+    const g = new Fuweng({ seats: seats(['wusong', 'wuyong']), rounds: 0, seed: 1 });
+    const p = g.s.players[0];
+    g.s.salt = 100;
+    p.pos = tile('东京');
+    expect((g as any).saltBuy(0)).toBe(100);
+    g.s.owner[p.pos] = 0;
+    expect((g as any).saltBuy(0)).toBe(80);
+    g.s.salt = 25;
+    expect((g as any).saltBuy(0)).toBe(10);
+    g.s.salt = 100;
+    p.pos = tile('沧州');
+    expect((g as any).saltSell(0)).toBe(140);
+    g.s.owner[p.pos] = 0;
+    expect((g as any).saltSell(0)).toBe(160);
+    g.s.owner[p.pos] = 1; // 别人的地不加
+    expect((g as any).saltSell(0)).toBe(140);
+  });
+
   it('林冲坐牢下回合直接出狱，自动交打点底价；钱不够就照常坐（负责人 2026-12-07）', () => {
     const g = new Fuweng({ seats: seats(['linchong', 'wuyong']), rounds: 0, seed: 3 });
     const p = g.s.players[0];

@@ -56,3 +56,11 @@ export interface FuwengShowOptions {
   from: string;
   onExit: () => void;
 }
+
+/** 负责人 2026-12-07：一笔银两进出超过 1000 两（跟着物价涨）的日志加粗 */
+export const BIG_MONEY = 1000;
+/** 这行日志里有没有一笔 ≥ limit 两的进出（身家、地产、行价这类不是进出的数不算） */
+export function bigMoney(text: string, limit: number): boolean {
+  for (const m of text.matchAll(/(身家|地产|行价|现有|手里|有)?\s*(\d+) 两/g)) if (!m[1] && Number(m[2]) >= limit) return true;
+  return false;
+}
