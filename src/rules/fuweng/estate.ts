@@ -13,6 +13,8 @@ import { CHAIJIN_RATE, SHIQIAN_DODGE } from './heroes.ts';
 export const POT_SHARE = 0.5, POT_ROLL = 400, POT_NEED = 4, POT_WANTED = 1;
 /** 传闻「方田均税」（负责人 2026-12-07）：每家按地产（地价 + 建筑花费）交 LAND_TAX_PCT，其中 LAND_TAX_POT 进黄泥冈 */
 export const LAND_TAX_PCT = 0.05, LAND_TAX_POT = 0.25;
+/** 停在自家盖满的州县：佃户交租，收这块地过路银的 OWN_RENT_SHARE（负责人 2026-12-07） */
+export const OWN_RENT_SHARE = 0.25;
 
 export const estateMethods = {
   /** 某组的格子 */
@@ -116,6 +118,13 @@ export const estateMethods = {
       this.log(`${p.name}在${owner.name}的浔阳楼上喝多了，在粉壁上题了几句歪诗，被人告到官府。`, who);
       this.repFx(who, 'gov', -1);
     }
+  },
+
+  /** 停在自家盖满的州县能收多少租（不是盖满的州县 = 0） */
+  ownRent(this: Fuweng, i: number): number {
+    const s = this.s;
+    if (BOARD[i].kind !== 'town' || s.owner[i] === null || s.level[i] < maxLevelOf(i)) return 0;
+    return Math.round((this.rent(i) * OWN_RENT_SHARE) / 5) * 5;
   },
 
   /** 停在自己的州县（山寨、酒店）上能不能加盖一级（像大富翁：走到自己的地上才能盖） */

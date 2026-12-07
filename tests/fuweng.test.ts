@@ -230,6 +230,25 @@ describe('水浒大富翁', () => {
     expect(p.rep.lulin).toBe(4);
   });
 
+  it('自家州县盖满了停上去收租（过路银的四分之一）；没盖满不收（负责人 2026-12-07）', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
+    const i = tile('阳谷县');
+    g.s.owner[i] = 0;
+    g.s.level[i] = 4;
+    expect((g as any).ownRent(i)).toBe(0);
+    g.s.level[i] = 5;
+    const n = (g as any).ownRent(i);
+    expect(n).toBe(Math.round(((g as any).rent(i) * 0.25) / 5) * 5);
+    const p = g.s.players[0];
+    p.pos = i - 2;
+    const cash = p.cash;
+    g.s.phase = 'rolled';
+    g.s.dice = [1, 1];
+    (g as any).rand = () => 0.99; // 不碰奇遇
+    g.go(false);
+    expect(p.cash).toBe(cash + n);
+  });
+
   it('林冲坐牢下回合直接出狱，自动交打点底价；钱不够就照常坐（负责人 2026-12-07）', () => {
     const g = new Fuweng({ seats: seats(['linchong', 'wuyong']), rounds: 0, seed: 3 });
     const p = g.s.players[0];

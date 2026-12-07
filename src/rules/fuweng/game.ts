@@ -485,6 +485,12 @@ export class Fuweng {
             this.log(`商帮的客商都住进${p.name}的${t.name}，进账 ${this.inf(SHANG_INN_BONUS)} 两。`, who);
             this.cash(who, this.inf(SHANG_INN_BONUS));
           }
+          // 负责人 2026-12-07：自家州县盖满了，停上去佃户交租
+          const own = this.ownRent(i);
+          if (own) {
+            this.log(`${p.name}回到自家的${t.name}，佃户、店家交上租子 ${own} 两。`, who);
+            this.cash(who, own);
+          }
           if (this.canBuild(i)) s.phase = 'buy';
         }
         break;
