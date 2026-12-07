@@ -179,15 +179,28 @@ describe('水浒大富翁', () => {
     expect(g.s.phase).toBe('over');
   });
 
-  it('林冲坐牢下回合直接出狱', () => {
+  it('林冲坐牢下回合直接出狱，自动交打点底价；钱不够就照常坐（负责人 2026-12-07）', () => {
     const g = new Fuweng({ seats: seats(['linchong', 'wuyong']), rounds: 0, seed: 3 });
+    const p = g.s.players[0];
     g.s.turn = 1;
-    g.s.players[0].jail = 1;
-    g.s.players[0].pos = JAIL;
+    p.jail = 1;
+    p.pos = JAIL;
+    p.rep.gov = -3; // 有通缉也只交底价
+    const cash = p.cash;
     g.s.phase = 'done';
     g.next();
     expect(g.s.turn).toBe(0);
-    expect(g.s.players[0].jail).toBe(0);
+    expect(p.jail).toBe(0);
+    expect(p.cash).toBe(cash - 80);
+    // 钱不够：留在牢里
+    g.s.turn = 1;
+    p.jail = 1;
+    p.cash = 50;
+    g.s.phase = 'done';
+    g.next();
+    expect(g.s.turn).toBe(0);
+    expect(p.jail).toBeGreaterThan(0);
+    expect(p.cash).toBe(50);
   });
 });
 
