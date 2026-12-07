@@ -73,7 +73,7 @@ const START: Tile = { kind: 'start', name: '梁山泊', note: '起点。每次�
 const JAIL_TILE: Tile = { kind: 'jail', name: '牢城营', note: '路过只是探监。被发配到这里的要坐牢：打点差拨，或掷出对子出狱（被通缉的对子点数要不小于星数）。' };
 const POT: Tile = { kind: 'pot', name: '黄泥冈', note: '智取生辰纲。罚银和课税有一半堆在这里，谁停下谁劫走；超过 400 两要掷骰 4 点以上才劫得成，成不成都官府 -1。' };
 const GOJAIL: Tile = { kind: 'gojail', name: '吃官司', note: '停在这里就被拿下，发配牢城营，不经过梁山泊。' };
-const TAX: Tile = { kind: 'tax', name: '官府课税', tax: 150, note: '交 150 两课税（银子堆到黄泥冈）。' };
+const TAX: Tile = { kind: 'tax', name: '官府课税', tax: 150, note: '交 150 两课税（一半堆到黄泥冈）。' };
 
 /**
  * 小棋盘：28 格绕一圈（8 × 8 的外圈），按真实方位排（负责人 2026-12-06：四人地图也按真实位置，还是正方形）。
