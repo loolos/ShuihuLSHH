@@ -105,10 +105,10 @@ export const lawMethods = {
     }
   },
 
-  /** 押往牢城营路上，绿林兄弟劫不劫囚车：掷一颗骰子，点数不大于绿林关系才劫成（负责人 2026-12-06：跟声望走，不是总一半）；通缉星数不变 */
+  /** 押往牢城营路上，绿林兄弟劫不劫囚车：掷一颗骰子，点数小于绿林关系才劫成（负责人 2026-12-06：跟声望走，不是总一半；2026-12-07 从「不大于」收紧）；通缉星数不变 */
   rescued(this: Fuweng, who: number): boolean {
     const lulin = this.s.players[who].rep.lulin;
-    if (lulin <= 0 || this.die() > lulin) return false;
+    if (lulin <= 1 || this.die() >= lulin) return false;
     this.repFx(who, 'lulin', -1); // 劫一次囚车欠兄弟一份人情，用掉 1 点绿林（负责人 2026-12-06）
     return true;
   },
