@@ -11,6 +11,8 @@ import { CHAIJIN_RATE, SHIQIAN_DODGE } from './heroes.ts';
  * 而且不管成不成都多一星通缉（官府再 -POT_WANTED）
  */
 export const POT_SHARE = 0.5, POT_ROLL = 400, POT_NEED = 4, POT_WANTED = 1;
+/** 传闻「方田均税」（负责人 2026-12-07）：每家按地产（地价 + 建筑花费）交 LAND_TAX_PCT，其中 LAND_TAX_POT 进黄泥冈 */
+export const LAND_TAX_PCT = 0.05, LAND_TAX_POT = 0.25;
 
 export const estateMethods = {
   /** 某组的格子 */
@@ -25,6 +27,11 @@ export const estateMethods = {
 
   countKind(this: Fuweng, who: number, kind: TileKind): number {
     return BOARD.filter((t, i) => t.kind === kind && this.s.owner[i] === who).length;
+  },
+
+  /** 地产值 = 地价 + 建筑花费（方田均税按这个收） */
+  estateOf(this: Fuweng, who: number): number {
+    return BOARD.reduce((a, t, i) => (this.s.owner[i] === who ? a + (t.price ?? 0) + this.s.level[i] * levelCost(i) : a), 0);
   },
 
   /** 课税多少（秋税翻倍；官府 -4 以下画影图形，再翻倍） */
@@ -150,8 +157,8 @@ export const estateMethods = {
 
   /** who 付 n 两给 to（null = 堆到黄泥冈）；不够就变卖，还不够就出局（能凑出多少给多少） */
   /** 交给官府的钱：一半堆到黄泥冈，其余收走 */
-  potIn(this: Fuweng, n: number): void {
-    this.s.pot += Math.round(n * POT_SHARE);
+  potIn(this: Fuweng, n: number, share = POT_SHARE): void {
+    this.s.pot += Math.round(n * share);
   },
 
   /** 劫生辰纲：数目大要掷骰（POT_NEED 点以上），成不成都多一星通缉；sure = 吴用智取，不用掷骰 */
@@ -175,12 +182,12 @@ export const estateMethods = {
     s.pot = 0;
   },
 
-  charge(this: Fuweng, who: number, n: number, to: number | null): void {
+  charge(this: Fuweng, who: number, n: number, to: number | null, share = POT_SHARE): void {
     this.cash(who, -n);
     const got = n - this.settleDebt(who);
     // 负责人 2026-12-05：所有银两变动都要进日志；凑不齐的写明实际给了多少
     if (got < n) this.log(`${this.s.players[who].name}只凑出 ${got} 两${to === null ? '' : `给${this.s.players[to].name}`}。`, who);
-    if (to === null) this.potIn(got);
+    if (to === null) this.potIn(got, share);
     else this.cash(to, got);
   },
 
