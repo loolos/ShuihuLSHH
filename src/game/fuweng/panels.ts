@@ -340,7 +340,7 @@ export const panelMethods = {
     const fest = g.open('fest'), power = g.open('power'), law = g.open('law');
     switch (t.kind) {
       case 'start':
-        out.push(`每次经过或停下领 ${g.inf(PASS_GO)} 两（宋江多领，每过一轮再多 5 两）${fest ? '；八月中秋多领 100 两' : ''}。`);
+        out.push(`每次经过或停下领 ${PASS_GO} 两（宋江多领，每过一轮再多 5 两）${fest ? '；八月中秋多领 100 两' : ''}。`);
         out.push('第二年起身家第一的少领两成，身家最少的多领一半（仗义疏财）。');
         break;
       case 'town':

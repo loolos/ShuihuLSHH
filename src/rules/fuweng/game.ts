@@ -352,7 +352,8 @@ export class Fuweng {
   passGo(who: number) {
     const p = this.s.players[who];
     // 负责人 2026-12-06：梁山泊领钱也跟着物价涨（宋江每轮多的那份本来就随轮数涨，不再乘物价）
-    const base = this.inf((p.hero === 'songjiang' ? PASS_GO + SONGJIANG_BONUS : PASS_GO) + (this.isFest('zhongqiu') ? 100 : 0)) + (p.hero === 'songjiang' ? SONGJIANG_PER_ROUND * this.s.round : 0);
+    // 负责人 2026-12-07：梁山泊领钱不跟物价涨（原先 2026-12-06 起跟着涨）
+    const base = (p.hero === 'songjiang' ? PASS_GO + SONGJIANG_BONUS : PASS_GO) + (this.isFest('zhongqiu') ? 100 : 0) + (p.hero === 'songjiang' ? SONGJIANG_PER_ROUND * this.s.round : 0);
     // 仗义疏财：第二年起，身家第一的少领、最后一名多领
     let n = base, aid = '';
     if (this.s.round >= AID_ROUND) {
