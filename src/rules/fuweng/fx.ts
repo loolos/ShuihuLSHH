@@ -91,11 +91,7 @@ export const fxMethods = {
         break;
       }
       case 'pot':
-        if (s.pot) {
-          this.log(`${p.name}劫走生辰纲 ${s.pot} 两！`, who);
-          this.cash(who, s.pot);
-          s.pot = 0;
-        }
+        this.grabPot(who, fx.sure);
         break;
       case 'claim': {
         const i = fx.name ? BOARD.findIndex((t) => t.name === fx.name) : p.pos;
@@ -233,7 +229,7 @@ export const fxPrompts: PromptRules = {
       for (const fx of EVENTS[pr.ref!].options![Number(key)].fx) {
         if (fx.t === 'gain') v += this.inf(fx.n);
         else if (fx.t === 'pay' || fx.t === 'payOwner') v -= this.inf(fx.n) * (p.cash < this.inf(fx.n) + 100 ? 3 : 1);
-        else if (fx.t === 'pot') v += s.pot;
+        else if (fx.t === 'pot') v += this.potValue(who, fx.sure);
         else if (fx.t === 'gamble') v += this.inf(fx.step) * 2.5 - this.inf(fx.n) * (p.cash < this.inf(fx.n) + 100 ? 3 : 1);
         else if (fx.t === 'jail') v -= 200;
         else if (fx.t === 'saltPrice') v += p.yin * fx.n;

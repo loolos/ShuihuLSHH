@@ -2,6 +2,7 @@
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
 import { BOARD } from './board.ts';
 import { type Faction, REP_MAX, REP_MIN } from './factions.ts';
+import { POT_NEED, POT_ROLL, POT_WANTED } from './estate.ts';
 import type { Fuweng } from './game.ts';
 import { PROMPTS } from './prompts.ts';
 import type { Player, Prompt } from './types.ts';
@@ -128,11 +129,18 @@ export const aiMethods = {
     return best;
   },
 
+  /** 劫生辰纲值多少（数目大要掷骰、多一星通缉） */
+  potValue(this: Fuweng, who: number, sure = false): number {
+    const pot = this.s.pot;
+    if (pot <= this.inf(POT_ROLL)) return pot;
+    return pot * (sure ? 1 : (7 - POT_NEED) / 6) + this.repValue(who, 'gov', -POT_WANTED);
+  },
+
   tileValue(this: Fuweng, i: number): number {
     const t = BOARD[i], o = this.s.owner[i], me = this.s.turn;
     if (t.kind === 'gojail') return -150;
     if (t.kind === 'tax') return -this.taxOf(i);
-    if (t.kind === 'pot') return this.s.pot;
+    if (t.kind === 'pot') return this.potValue(me);
     if (t.kind === 'card') return 20;
     if (t.price) {
       if (o === null) return this.cur.cash > t.price + 150 ? 60 : 0;

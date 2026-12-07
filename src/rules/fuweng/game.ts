@@ -502,11 +502,8 @@ export class Fuweng {
       case 'pot':
         if (!autoPot) {
           if (!s.pot) this.log(`${p.name}在黄泥冈歇脚，这回没有生辰纲可劫。`, who);
-        } else if (s.pot) {
-          this.log(`${p.name}在黄泥冈智取生辰纲，劫得 ${s.pot} 两！`, who);
-          this.cash(who, s.pot);
-          s.pot = 0;
-        } else this.log(`${p.name}在黄泥冈歇脚，这回没有生辰纲可劫。`, who);
+        } else if (s.pot) this.grabPot(who);
+        else this.log(`${p.name}在黄泥冈歇脚，这回没有生辰纲可劫。`, who);
         break;
       case 'gojail':
         this.log(`${p.name}吃了官司，发配牢城营。`, who);
