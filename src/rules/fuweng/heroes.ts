@@ -20,8 +20,8 @@ export interface HeroDef {
 export const HEROES: HeroDef[] = [
   {
     id: 'songjiang', name: '宋江', nick: '及时雨', skill: '仗义疏财', face: 6,
-    text: '过梁山泊多领银子，越往后越多。',
-    detail: '经过或停在梁山泊领 230 两（别人 150 两），名声越传越远，每过一轮再多 5 两。',
+    text: '过梁山泊多领银子，越往后越多；开局三方关系各 +1。',
+    detail: '经过或停在梁山泊领 180 两（别人 150 两），名声越传越远，每过一轮再多 5 两；人缘好，开局官府、绿林、商帮各 +1。',
   },
   {
     id: 'wuyong', name: '吴用', nick: '智多星', skill: '运筹帷幄', face: 10,
@@ -31,7 +31,7 @@ export const HEROES: HeroDef[] = [
   {
     id: 'linchong', name: '林冲', nick: '豹子头', skill: '禁军教头', face: 11,
     text: '过路银多收四分之一；坐牢一回合就出（交底价打点钱）。',
-    detail: '别人停在他的地上，过路银多收四分之一；发配牢城营后下回合直接出狱，只交打点出狱的底价（80 两，跟着物价涨，不按通缉星数加倍），自动交；钱不够就和别人一样打点或掷对子。',
+    detail: '别人停在他的地上，过路银多收四分之一；发配牢城营后下回合直接出狱，只交打点出狱的底价（80 两，跟着物价涨，不按通缉星数加倍），自动交；钱不够就和别人一样打点或掷对子。开局绿林 +1。',
   },
   {
     id: 'luzhishen', name: '鲁智深', nick: '花和尚', skill: '占山为王', face: 16,
@@ -51,12 +51,12 @@ export const HEROES: HeroDef[] = [
   {
     id: 'daizong', name: '戴宗', nick: '神行太保', skill: '神行法', face: 'faces/daizong.png',
     text: '可选掷 1 到 3 颗骰子。',
-    detail: '每次可选掷 1、2 或 3 颗骰子（只有掷 2 颗算对子）。',
+    detail: '每次可选掷 1、2 或 3 颗骰子（只有掷 2 颗算对子）。开局绿林 +1。',
   },
   {
     id: 'shiqian', name: '时迁', nick: '鼓上蚤', skill: '飞檐走壁', face: 'faces/shiqian.png',
     text: '常能赖掉过路银，还会偷钱。',
-    detail: '交过路银时有四成机会溜走不交；停在有别家好汉的格子上可以偷其中一家：掷一颗骰子，每点偷走对方现银的 2%，偷一次官府 -1。',
+    detail: '交过路银时有四成机会溜走不交；停在有别家好汉的格子上可以偷其中一家：掷一颗骰子，每点偷走对方现银的 2%，偷一次官府 -1。开局绿林 +1。',
   },
   {
     id: 'huarong', name: '花荣', nick: '小李广', skill: '神箭', face: 'faces/huarong.png',
@@ -66,7 +66,7 @@ export const HEROES: HeroDef[] = [
   {
     id: 'likui', name: '李逵', nick: '黑旋风', skill: '双斧开路', face: 'faces/likui.png',
     text: '同格抡斧抢钱；劫法场、越狱；只劫纲；偶尔拆楼。',
-    detail: '双斧开路：停下的格子上有别家好汉，可以抡斧子打一架，赢了抢对方 5% 现银，输了赔 60 两，打不打得赢都官府 -1；掷出对子斧劲上来，下一场比武 +1。劫法场：走过或停在牢城营时可以把牢里的人都劫出来（掷骰，到 6 点劫成，每多一家多要 1 点），被救的每家给 100 两谢银，绿林 +1；劫不成自己下狱。越狱：坐牢时可以掷骰到 6 点砍出去，官府 -1、绿林 +1。只劫纲：不接押运，也不帮护送。天杀星：停在盖了楼的州县，五分之一机会砍掉一级（自己的也砍），砍了别人的赔一半盖楼钱。',
+    detail: '双斧开路：停下的格子上有别家好汉，可以抡斧子打一架，赢了抢对方 5% 现银，输了赔 60 两，打不打得赢都官府 -1；掷出对子斧劲上来，下一场比武 +1。劫法场：走过或停在牢城营时可以把牢里的人都劫出来（掷骰，到 6 点劫成，每多一家多要 1 点），被救的每家给 100 两谢银，绿林 +1；劫不成自己下狱。越狱：坐牢时可以掷骰到 6 点砍出去，官府 -1、绿林 +1。只劫纲：不接押运，也不帮护送。天杀星：停在盖了楼的州县，五分之一机会砍掉一级（自己的也砍），砍了别人的赔一半盖楼钱。开局绿林 +1。',
   },
 ];
 
@@ -87,7 +87,21 @@ export const CHAIJIN_BUILD_PER_STOP = 2;
 /** 柴进丹书铁券：官府关系最低 -2（通缉最多 2 星） */
 export const CHAIJIN_GOV_MIN = -2;
 /** 宋江在梁山泊多领：70 + 每轮 5 两（负责人 2026-12-06 要宋江再强一点，原 100 + 每轮 2；及时雨名声越传越远，长局更值钱） */
-export const SONGJIANG_BONUS = 80, SONGJIANG_PER_ROUND = 5;
+export const SONGJIANG_BONUS = 30, SONGJIANG_PER_ROUND = 5;
+/**
+ * 好汉开局的官府、绿林、商帮关系（负责人 2026-12-07：拿来微调胜率，每项不超过 ±1）。
+ * 宋江各 +1：及时雨三方都有人缘；林冲、戴宗、时迁、李逵绿林 +1（江湖上有名号）。没列的都是 0。
+ */
+export const HERO_REP: Partial<Record<HeroId, Partial<Record<'gov' | 'lulin' | 'shang', number>>>> = {
+  songjiang: { gov: 1, lulin: 1, shang: 1 },
+  shiqian: { lulin: 1 },
+  daizong: { lulin: 1 },
+  likui: { lulin: 1 },
+  linchong: { lulin: 1 },
+};
+export function startRep(h: HeroId): { gov: number; lulin: number; shang: number } {
+  return { gov: 0, lulin: 0, shang: 0, ...HERO_REP[h] };
+}
 /** 时迁交过路银时溜走的机会（负责人 2026-12-06：本事改成 0 后增强技能，1/4 → 0.4） */
 export const SHIQIAN_DODGE = 0.4;
 /** 时迁停在有别家好汉的格子上可以偷钱：掷一颗骰子，每点偷对方现银的 STEAL_PCT（负责人 2026-12-06：按对方银两的比例） */
