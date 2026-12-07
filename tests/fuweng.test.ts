@@ -1135,7 +1135,7 @@ describe('水浒大富翁 · 花荣、李逵（负责人 2026-12-06）', () => {
     expect(k.fury).toBeUndefined();
   });
 
-  it('花荣劫纲、拿人只对落脚那格和射程里的人，路上走过的不算（负责人 2026-12-06）', () => {
+  it('花荣劫纲、拿人只对射程里（落脚点前方）的人，路上走过的不算（负责人 2026-12-06）', () => {
     const g = new Fuweng({ seats: seats(['huarong', 'songjiang', 'wuyong']), rounds: 0, seed: 1 });
     const [h, a, b] = g.s.players;
     h.pos = 5;
@@ -1148,10 +1148,9 @@ describe('水浒大富翁 · 花荣、李逵（负责人 2026-12-06）', () => {
     expect((g as any).encounter(0)).toBe('ask');
     expect(g.s.prompt).toMatchObject({ kind: 'bounty', other: 2, ranged: true });
     g.s.prompt = null as any;
-    b.pos = 20; a.pos = 5; // 落在同一格的照常能拿（不加放箭）
+    b.pos = 20; a.pos = 5; // 落在同一格的也不算（负责人 2026-12-07：只算前方的）
     (g as any).lastPath = [3, 4, 5];
-    expect((g as any).encounter(0)).toBe('ask');
-    expect(g.s.prompt).toMatchObject({ kind: 'bounty', other: 1, ranged: false });
+    expect((g as any).encounter(0)).toBe('go');
   });
 
   it('花荣百步穿杨：停下的地方往前 8 格（ARROW_RANGE）内的押运队也能劫，隔空放箭 +2；再远就射不着（负责人 2026-12-06）', () => {

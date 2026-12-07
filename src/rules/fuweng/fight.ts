@@ -37,8 +37,8 @@ export const fightMethods = {
       if (q.out || q.jail) continue;
       const near = path.has(q.pos), ranged = !near && ahead.has(q.pos);
       if (!near && !ranged) continue;
-      // 负责人 2026-12-06：花荣劫纲、拿人只能对落脚的那格和往前 ARROW_RANGE 格里的人下手，路上走过的不算
-      const arrowOnly = me.hero === 'huarong' && near && q.pos !== me.pos;
+      // 负责人 2026-12-06：花荣劫纲、拿人只能对往前 ARROW_RANGE 格里的人下手，路上走过的、落脚那格的都不算（2026-12-07 去掉落脚那格）
+      const arrowOnly = me.hero === 'huarong' && near;
       // 负责人 2026-12-06：武松有仇必报，三回合内武松走过仇家（原先谁走到谁都算）
       const avenger = near && this.grudgeOn(who, j) ? who : -1; // 负责人 2026-12-06 改：必须武松自己走过仇家
       if (avenger >= 0) {
