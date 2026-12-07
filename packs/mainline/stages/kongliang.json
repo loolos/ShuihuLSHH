@@ -181,6 +181,17 @@
       "ai": "still",
       "hidden": true,
       "name": "孔家庄客"
+    },
+    {
+      "id": "huanggou",
+      "class": "huanggou",
+      "side": "ally",
+      "x": 19,
+      "y": 17,
+      "level": 5,
+      "ai": "still",
+      "hidden": true,
+      "name": "黄狗"
     }
   ],
   "script": [
@@ -361,13 +372,40 @@
           18
         ],
         [
+          "appear",
+          "huanggou"
+        ],
+        [
+          "face",
+          "huanggou",
+          "wusong"
+        ],
+        [
           "narrate",
           "却被那北风卷将起来，武行者捉脚不住，一路上抢将来。只见旁边土墙里走出一只黄狗，看着武松叫。"
+        ],
+        [
+          "act",
+          "huanggou",
+          "attack",
+          "wusong"
         ],
         [
           "say",
           "wusong",
           "这鸟狗也来欺负我！"
+        ],
+        [
+          "act",
+          "wusong",
+          "attack",
+          "huanggou"
+        ],
+        [
+          "move",
+          "huanggou",
+          22,
+          20
         ],
         [
           "narrate",
@@ -377,6 +415,10 @@
           "act",
           "wusong",
           "hurt"
+        ],
+        [
+          "leave",
+          "huanggou"
         ],
         [
           "narrate",

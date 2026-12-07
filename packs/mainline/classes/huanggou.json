@@ -1,0 +1,35 @@
+{
+  "id": "huanggou",
+  "name": "黄狗",
+  "base": {
+    "hp": 40,
+    "mp": 20,
+    "attack": 15,
+    "defense": 5,
+    "hit": 70,
+    "agility": 50,
+    "crit": 2
+  },
+  "move": 8,
+  "skills": [
+    {
+      "id": "huanggou-bite",
+      "name": "扑咬",
+      "from": 179,
+      "anim": "attack",
+      "hitAt": [
+        0.55
+      ],
+      "power": 5
+    }
+  ],
+  "sprite": {
+    "sheet": "sprites/dog",
+    "idle": "idle",
+    "walk": "walk",
+    "hurt": "hit",
+    "defend": "defend",
+    "head": 33
+  },
+  "face": null
+}
