@@ -2,10 +2,15 @@
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
 import { BOARD } from './board.ts';
 import { type Faction, REP_MAX, REP_MIN } from './factions.ts';
+import { CHARGES } from './law.ts';
 import { POT_NEED, POT_ROLL, POT_WANTED } from './estate.ts';
 import type { Fuweng } from './game.ts';
 import { PROMPTS } from './prompts.ts';
 import type { Player, Prompt } from './types.ts';
+
+/** 吃官司：判下来的机会和平均扣几点官府 */
+const CHARGE_JAIL_P = CHARGES.filter((c) => c.gov).length / CHARGES.length;
+const CHARGE_GOV_AVG = CHARGES.reduce((a, c) => a + c.gov, 0) / CHARGES.length;
 
 /** 电脑找第一名的麻烦（负责人 2026-12-06）：对第一名下手估值 ×1.3 再加一点，第二名以下互相下手减一点 */
 export const AI_LEAD_MUL = 1.3, AI_LEAD_ADD = 40, AI_PEER_SUB = 30;
@@ -138,7 +143,7 @@ export const aiMethods = {
 
   tileValue(this: Fuweng, i: number): number {
     const t = BOARD[i], o = this.s.owner[i], me = this.s.turn;
-    if (t.kind === 'gojail') return -150;
+    if (t.kind === 'gojail') return -150 * CHARGE_JAIL_P + this.repValue(me, 'gov', -CHARGE_GOV_AVG); // 吃官司：按罪名的平均算
     if (t.kind === 'tax') return -this.taxOf(i);
     if (t.kind === 'pot') return this.potValue(me);
     if (t.kind === 'card') return 20;
