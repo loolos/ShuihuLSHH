@@ -36,23 +36,37 @@ export async function decodeIndexedPng(buf: Uint8Array, file = 'png'): Promise<I
   for (const d of idat) all.set(d, (p += d.length) - d.length);
   const raw = await inflate(all);
   const pixels = new Uint8Array(width * height);
-  // 逐行反滤波（每像素 1 字节）
+  // 逐行反滤波（每像素 1 字节）。大图（技能图条有上千万像素）在浏览器主线程上一口气做完要 100 毫秒上下，
+  // 开打后在后台下载技能时会让画面卡一下：每做约 50 万像素让出一次（2026-12-07）。
+  let budget = 0;
   for (let y = 0; y < height; y++) {
     const f = raw[y * (width + 1)];
-    const src = raw.subarray(y * (width + 1) + 1, (y + 1) * (width + 1));
-    const row = pixels.subarray(y * width, (y + 1) * width);
-    const up = y ? pixels.subarray((y - 1) * width, y * width) : new Uint8Array(width);
-    for (let x = 0; x < width; x++) {
-      const a = x ? row[x - 1] : 0, b = up[x], c = x ? up[x - 1] : 0;
-      let v = src[x];
-      if (f === 1) v += a;
-      else if (f === 2) v += b;
-      else if (f === 3) v += (a + b) >> 1;
-      else if (f === 4) {
-        const q = a + b - c, pa = Math.abs(q - a), pb = Math.abs(q - b), pc = Math.abs(q - c);
-        v += pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+    const s0 = y * (width + 1) + 1;
+    const o = y * width;
+    const u = o - width; // 上一行
+    if (f === 0) pixels.set(raw.subarray(s0, s0 + width), o);
+    else if (f === 1) {
+      let a = 0;
+      for (let x = 0; x < width; x++) pixels[o + x] = a = (raw[s0 + x] + a) & 0xff;
+    } else if (f === 2) {
+      if (y) for (let x = 0; x < width; x++) pixels[o + x] = (raw[s0 + x] + pixels[u + x]) & 0xff;
+      else pixels.set(raw.subarray(s0, s0 + width), o);
+    } else if (f === 3) {
+      let a = 0;
+      for (let x = 0; x < width; x++) pixels[o + x] = a = (raw[s0 + x] + ((a + (y ? pixels[u + x] : 0)) >> 1)) & 0xff;
+    } else if (f === 4) {
+      let a = 0, c = 0;
+      for (let x = 0; x < width; x++) {
+        const b = y ? pixels[u + x] : 0;
+        const q = a + b - c, pa = q > a ? q - a : a - q, pb = q > b ? q - b : b - q, pc = q > c ? q - c : c - q;
+        pixels[o + x] = a = (raw[s0 + x] + (pa <= pb && pa <= pc ? a : pb <= pc ? b : c)) & 0xff;
+        c = b;
       }
-      row[x] = v & 0xff;
+    } else throw new Error(`${file}: 不认识的 PNG 滤波类型 ${f}`);
+    budget += width;
+    if (budget >= 500_000 && y + 1 < height && typeof window !== 'undefined') {
+      budget = 0;
+      await new Promise((r) => setTimeout(r, 0));
     }
   }
   return { width, height, pixels };
