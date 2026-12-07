@@ -1,6 +1,6 @@
 // 水浒大富翁界面（§15.42）：画面各块：格子棋盘、中间的操作区、格子说明、各家面板、记录。
 // 这些方法装到 FuwengUI.prototype 上（ui.ts 末尾），this 就是界面；拆文件只是为了好找。
-import { ARREST_P, BOARD, BREAK_NEED, BRIBE_COST, DONATE_PLACES, EVENTS, INN_TRICK_P, LULIN_FOE_ROB, PASS_GO, RAID_COST, RAID_LEVEL, RAID_REP, REP_TOP, SEAL_COST, SEAL_REP, SHANG_INN_BONUS, SHANG_PORTS, TAKEOVER_REP, WATER_TILES, BUILD_COST, CARDS, EXPAND_COST, EXPAND_NAMES, type Faction, FACTION_NAMES, FRAME_COST, FRAME_HIT, GROUP_COLORS, heroOf, LEVEL_NAMES, levelName, MAX_LEVEL, MISSIONS, missionTurns, SALT_BUY_AT, SALT_BUY_NOTE, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE } from '../../rules/fuweng/index.ts';
+import { ARREST_P, BOARD, POT_NEED, POT_ROLL, POT_WANTED, BREAK_NEED, BRIBE_COST, DONATE_PLACES, EVENTS, INN_TRICK_P, LULIN_FOE_ROB, PASS_GO, RAID_COST, RAID_LEVEL, RAID_REP, REP_TOP, SEAL_COST, SEAL_REP, SHANG_INN_BONUS, SHANG_PORTS, TAKEOVER_REP, WATER_TILES, BUILD_COST, CARDS, EXPAND_COST, EXPAND_NAMES, type Faction, FACTION_NAMES, FRAME_COST, FRAME_HIT, GROUP_COLORS, heroOf, LEVEL_NAMES, levelName, MAX_LEVEL, MISSIONS, missionTurns, SALT_BUY_AT, SALT_BUY_NOTE, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE } from '../../rules/fuweng/index.ts';
 import { music } from '../music.ts';
 import { boardSide, type RouteView, tileCell } from './board.ts';
 import { DICE, el, FACTION_SHORT, loadJson, type Prefs, PREFS_KEY, saveJson, SEAT_COLORS } from './common.ts';
@@ -370,7 +370,7 @@ export const panelMethods = {
         out.push(`官府 +2 以上免税；官府 -${REP_TOP} 以下画影图形，加倍${fest ? '；十月秋税翻倍' : ''}。你停下要交 ${me.rep.gov >= 2 ? 0 : g.taxOf(i, s.players.indexOf(me))} 两。`);
         break;
       case 'pot':
-        out.push(`罚银、课税都堆在这里，现在有 ${s.pot} 两，停下就劫走。`);
+        out.push(`罚银、课税的一半堆在这里，现在有 ${s.pot} 两，停下就劫走；超过 ${g.inf(POT_ROLL)} 两要掷骰 ${POT_NEED} 点以上才劫得成，成不成都官府 -${POT_WANTED}。`);
         break;
       case 'jail':
         if (power) out.push(`没坐牢时停在这里，可以花 ${g.inf(BRIBE_COST)} 两买通差拨，给牢里的一家官府 -1。`);

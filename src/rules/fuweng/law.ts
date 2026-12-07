@@ -16,7 +16,7 @@ export const REPORT_REWARD = 50;
 /** 拿人失手赔给对方的汤药钱 */
 export const BOUNTY_FAIL = 60;
 /** 打点出狱的底价（再乘通缉星数倍数、关系、物价） */
-export const BAIL = 50;
+export const BAIL = 80; // 负责人 2026-12-07：打点出狱提高（原 50）
 /** 打点出狱按通缉星数的倍数：0–5 星（负责人 2026-12-05） */
 export const BAIL_STAR_K = [1, 1, 3, 6, 10, 15];
 /** 绿林 +3 / +4 / +5：坐牢时每回合开头被山寨兄弟劫牢的机会（负责人 2026-12-05） */
@@ -58,7 +58,7 @@ export const lawMethods = {
       const n = this.bailCost();
       if (p.cash < n) return false;
       this.cash(this.s.turn, -n);
-      this.s.pot += n;
+      this.potIn(n);
       this.log(`${p.name}使了 ${n} 两银子打点差拨，出了牢城营。`);
     }
     p.jail = 0;

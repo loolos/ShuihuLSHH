@@ -257,19 +257,20 @@ describe('水浒大富翁 · 江湖关系', () => {
     // 打点出狱随通缉星数、官府、绿林浮动（负责人 2026-12-05）；官府 -4 不再另外翻倍（2026-12-06）
     me.rep.lulin = 0;
     me.rep.gov = 0;
-    expect(g.bailCost(0)).toBe(50);
+    // 底价 80（负责人 2026-12-07 由 50 提高）
+    expect(g.bailCost(0)).toBe(80);
     me.rep.gov = 3;
     me.rep.lulin = 2; // 绿林正数不算
-    expect(g.bailCost(0)).toBe(35);
+    expect(g.bailCost(0)).toBe(55);
     me.rep.gov = -2;
     me.rep.lulin = 0;
-    expect(g.bailCost(0)).toBe(150);
+    expect(g.bailCost(0)).toBe(240);
     me.rep.gov = -3;
     me.rep.lulin = -2;
-    expect(g.bailCost(0)).toBe(360);
+    expect(g.bailCost(0)).toBe(575);
     me.rep.gov = -5;
     me.rep.lulin = 0;
-    expect(g.bailCost(0)).toBe(750);
+    expect(g.bailCost(0)).toBe(1200);
     // 绿林 -4：停在别人的山寨被喽啰抢 100 两
     me.rep.lulin = -4;
     const camp = tile('二龙山');
@@ -1133,6 +1134,40 @@ describe('水浒大富翁 · 花荣、李逵（负责人 2026-12-06）', () => {
     g.s.fight = f as any;
     (g as any).resolveFight();
     expect(k.fury).toBeUndefined();
+  });
+
+  it('黄泥冈：公家收的钱一半进奖池；超过 400 两要掷骰 4 点以上，成不成都官府 -1（负责人 2026-12-07）', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wusong']), rounds: 0, seed: 1 });
+    const me = g.s.players[0];
+    g.s.pot = 0;
+    (g as any).charge(1, 100, null);
+    expect(g.s.pot).toBe(50);
+    // 小奖池：照旧直接拿走
+    me.rep.gov = 0;
+    let cash = me.cash;
+    (g as any).grabPot(0);
+    expect(me.cash).toBe(cash + 50);
+    expect(me.rep.gov).toBe(0);
+    // 大奖池掷 3：没劫成，奖池还在，官府照样 -1
+    g.s.pot = 600;
+    cash = me.cash;
+    (g as any).die = () => 3;
+    (g as any).grabPot(0);
+    expect(me.cash).toBe(cash);
+    expect(g.s.pot).toBe(600);
+    expect(me.rep.gov).toBe(-1);
+    // 掷 4：劫成
+    (g as any).die = () => 4;
+    (g as any).grabPot(0);
+    expect(me.cash).toBe(cash + 600);
+    expect(g.s.pot).toBe(0);
+    expect(me.rep.gov).toBe(-2);
+    // 吴用智取：不用掷骰，但官府照样 -1
+    g.s.pot = 600;
+    (g as any).die = () => 1;
+    (g as any).grabPot(0, true);
+    expect(g.s.pot).toBe(0);
+    expect(me.rep.gov).toBe(-3);
   });
 
   it('花荣劫纲、拿人只对射程里（落脚点前方）的人，路上走过的不算（负责人 2026-12-06）', () => {

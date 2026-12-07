@@ -22,7 +22,7 @@ export type Fx =
   | { t: 'nearestCamp' }
   | { t: 'rep'; f: Faction; n: number }
   /** 劫走黄泥冈的生辰纲 */
-  | { t: 'pot' }
+  | { t: 'pot'; sure?: boolean }
   /** 这块地（name，默认脚下这块）没主就白占了，有主就改得 n 两 */
   | { t: 'claim'; n: number; name?: string }
   /** 盐引行价涨跌 n 两 */
@@ -95,7 +95,7 @@ export const EVENTS: PlaceEvent[] = [
   // 宋江长局偏弱（负责人 2026-12-06 要用特殊事件调）：第四年起及时雨的名声传遍江湖
   { at: ['清风寨', '青州', '江州', '无为军'], hero: 'songjiang', p: 0.5, from: 37, title: '四方好汉来投', text: '及时雨的名声传遍江湖，各路好汉带着银两人马来投奔，得 250 两。绿林 +1。', fx: [{ t: 'gain', n: 250 }, rep('lulin', 1)] },
   { at: ['清风寨'], hero: 'songjiang', p: 0.5, title: '元宵看灯被擒', text: '宋江看灯被刘高认出拿下，花荣带人抢了回来。歇一回合，绿林 +1。', fx: [{ t: 'skip' }, rep('lulin', 1)] },
-  { at: ['黄泥冈'], hero: 'wuyong', p: 0.7, when: ['pot'], title: '智取生辰纲', text: '吴用扮作贩枣客人，酒里下了蒙汗药，生辰纲手到擒来，另得 100 两。', fx: [{ t: 'pot' }, { t: 'gain', n: 100 }, rep('gov', -1), rep('lulin', 1)] },
+  { at: ['黄泥冈'], hero: 'wuyong', p: 0.7, when: ['pot'], title: '智取生辰纲', text: '吴用扮作贩枣客人，酒里下了蒙汗药，生辰纲手到擒来，另得 100 两。', fx: [{ t: 'pot', sure: true }, { t: 'gain', n: 100 }, rep('gov', -1), rep('lulin', 1)] },
   // 负责人 2026-12-06：吴用本事改成 0 后长局偏弱，第四年起加几件运筹的奇遇
   { at: ['大名府'], hero: 'wuyong', p: 0.6, from: 37, title: '智赚玉麒麟', text: '吴用扮作算命先生，在卢俊义家粉壁上题了藏头诗，赚得玉麒麟上山，卢员外送他 300 两。', fx: [{ t: 'gain', n: 300 }] },
   { at: ['东京', '高唐州'], hero: 'wuyong', p: 0.6, from: 37, title: '定计破敌', text: '朝廷大军压境，吴用定下计策，梁山以少胜多，众头领分他 250 两。绿林 +1。', fx: [{ t: 'gain', n: 250 }, rep('lulin', 1)] },
@@ -159,7 +159,7 @@ export const EVENTS: PlaceEvent[] = [
   {
     at: ['黄泥冈'], p: 1, when: ['pot'], title: '生辰纲', text: '梁中书给蔡太师贺寿的生辰纲正从黄泥冈过，押送的军汉热得走不动了。',
     options: [
-      { label: '劫了生辰纲（官府 -1，绿林 +1）', fx: [{ t: 'pot' }, rep('gov', -1), rep('lulin', 1)] },
+      { label: '劫了生辰纲（官府 -1，绿林 +1；超过 400 两要掷骰、4 点以上劫成，不管成不成官府再 -1）', fx: [{ t: 'pot' }, rep('gov', -1), rep('lulin', 1)] },
       { label: '不劫，赶自己的路', fx: [] },
     ],
   },

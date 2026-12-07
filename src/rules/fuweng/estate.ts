@@ -5,6 +5,13 @@ import { REP_TOP } from './factions.ts';
 import type { Fuweng } from './game.ts';
 import { CHAIJIN_RATE, SHIQIAN_DODGE } from './heroes.ts';
 
+/**
+ * 黄泥冈生辰纲奖池（负责人 2026-12-07：后期身家涨得太快，公家收的钱原先全堆在黄泥冈又被劫回来）：
+ * 交给官府的钱只有 POT_SHARE 进奖池，其余真正收走；奖池超过 POT_ROLL 两（随物价）要掷一颗骰子，POT_NEED 点以上才劫得成，
+ * 而且不管成不成都多一星通缉（官府再 -POT_WANTED）
+ */
+export const POT_SHARE = 0.5, POT_ROLL = 400, POT_NEED = 4, POT_WANTED = 1;
+
 export const estateMethods = {
   /** 某组的格子 */
   groupTiles(this: Fuweng, g: number): number[] {
@@ -142,12 +149,38 @@ export const estateMethods = {
   },
 
   /** who 付 n 两给 to（null = 堆到黄泥冈）；不够就变卖，还不够就出局（能凑出多少给多少） */
+  /** 交给官府的钱：一半堆到黄泥冈，其余收走 */
+  potIn(this: Fuweng, n: number): void {
+    this.s.pot += Math.round(n * POT_SHARE);
+  },
+
+  /** 劫生辰纲：数目大要掷骰（POT_NEED 点以上），成不成都多一星通缉；sure = 吴用智取，不用掷骰 */
+  grabPot(this: Fuweng, who: number, sure = false): void {
+    const s = this.s, p = s.players[who];
+    if (!s.pot) return;
+    if (s.pot > this.inf(POT_ROLL)) {
+      this.log(`生辰纲有 ${s.pot} 两，押送的军汉戒备森严，官府也盯得紧（官府 -${POT_WANTED}）。`, who);
+      this.repFx(who, 'gov', -POT_WANTED);
+      if (!sure) {
+        const d = this.die();
+        if (d < POT_NEED) {
+          this.log(`${p.name}掷了 ${d} 点（要 ${POT_NEED} 点以上），没劫成，生辰纲还留在黄泥冈。`, who);
+          return;
+        }
+        this.log(`${p.name}掷了 ${d} 点，劫成了！`, who);
+      }
+    }
+    this.log(`${p.name}劫走生辰纲 ${s.pot} 两！`, who);
+    this.cash(who, s.pot);
+    s.pot = 0;
+  },
+
   charge(this: Fuweng, who: number, n: number, to: number | null): void {
     this.cash(who, -n);
     const got = n - this.settleDebt(who);
     // 负责人 2026-12-05：所有银两变动都要进日志；凑不齐的写明实际给了多少
     if (got < n) this.log(`${this.s.players[who].name}只凑出 ${got} 两${to === null ? '' : `给${this.s.players[to].name}`}。`, who);
-    if (to === null) this.s.pot += got;
+    if (to === null) this.potIn(got);
     else this.cash(to, got);
   },
 
