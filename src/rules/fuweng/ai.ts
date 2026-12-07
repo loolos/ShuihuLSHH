@@ -147,6 +147,7 @@ export const aiMethods = {
     if (t.kind === 'tax') return -this.taxOf(i);
     if (t.kind === 'pot') return this.potValue(me);
     if (t.kind === 'card') return 20;
+    if (o === me && this.ownRent(i)) return this.ownRent(i);
     if (t.price) {
       if (o === null) return this.cur.cash > t.price + 150 ? 60 : 0;
       if (o !== me) return -this.rent(i);
