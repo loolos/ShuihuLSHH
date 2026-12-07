@@ -1172,6 +1172,25 @@ describe('水浒大富翁 · 花荣、李逵（负责人 2026-12-06）', () => {
     expect(me.rep.gov).toBe(-3);
   });
 
+  it('传闻「方田均税」：每家按地产（地价 + 建筑）交 5%，其中四分之一进黄泥冈（负责人 2026-12-07）', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wusong', 'wuyong']), rounds: 0, seed: 1 });
+    const [a, b, c] = g.s.players;
+    const i = tile('东京'), j = tile('江州');
+    g.s.owner[i] = 0; g.s.level[i] = 2;
+    g.s.owner[j] = 1;
+    const ea = BOARD[i].price! + 2 * BUILD_COST[BOARD[i].group!], eb = BOARD[j].price!;
+    expect((g as any).estateOf(0)).toBe(ea);
+    const ca = a.cash, cb = b.cash, cc = c.cash;
+    g.s.pot = 0;
+    (g as any).applyFx(2, { t: 'landTax' });
+    const ta = Math.round((ea * 0.05) / 5) * 5, tb = Math.round((eb * 0.05) / 5) * 5;
+    expect(a.cash).toBe(ca - ta);
+    expect(b.cash).toBe(cb - tb);
+    expect(c.cash).toBe(cc); // 没地产不交
+    expect(g.s.pot).toBe(Math.round(ta * 0.25) + Math.round(tb * 0.25));
+    expect(CARDS.chuanwen.some((k) => k.fx.t === 'landTax')).toBe(true);
+  });
+
   it('花荣劫纲、拿人只对射程里（落脚点前方）的人，路上走过的不算（负责人 2026-12-06）', () => {
     const g = new Fuweng({ seats: seats(['huarong', 'songjiang', 'wuyong']), rounds: 0, seed: 1 });
     const [h, a, b] = g.s.players;

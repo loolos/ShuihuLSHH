@@ -35,6 +35,8 @@ export type Fx =
   | { t: 'gamble'; n: number; step: number }
   /** 劫富济贫：身家第一那家的现银取一成，平分给身家最低的两家 */
   | { t: 'robin' }
+  /** 方田均税：每家按地产（地价 + 建筑花费）交 LAND_TAX_PCT，其中 LAND_TAX_POT 堆到黄泥冈 */
+  | { t: 'landTax' }
   /** 贩私盐：盐引行价跌，其他人可以举报 */
   | { t: 'smuggle' };
 

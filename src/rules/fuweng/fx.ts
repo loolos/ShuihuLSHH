@@ -6,6 +6,7 @@ import { ROBIN_SHARE } from './economy.ts';
 import { EVENTS, type Fx, type PlaceEvent } from './events.ts';
 import { FACTION_NAMES, REP_MAX, REP_MIN } from './factions.ts';
 import type { Fuweng } from './game.ts';
+import { LAND_TAX_PCT, LAND_TAX_POT } from './estate.ts';
 import { CHAIJIN_GOV_MIN } from './heroes.ts';
 import { SALT_MAX, SALT_MIN, SMUGGLE_SALT_DROP, YIN_MAX } from './salt.ts';
 import type { Player, Prompt, PromptRules, StepResult } from './types.ts';
@@ -170,6 +171,22 @@ export const fxMethods = {
         this.cash(rich, -take);
         this.log(`梁山好汉劫富济贫：从${s.players[rich].name}手里取走 ${take} 两，${poor.map((k) => `${s.players[k].name}得 ${take / poor.length} 两`).join('，')}。`, rich);
         for (const k of poor) this.cash(k, take / poor.length);
+        break;
+      }
+      case 'landTax': {
+        const before = s.pot;
+        let paid = 0;
+        for (const k of s.players.map((_, j) => j)) {
+          const q = s.players[k];
+          if (q.out) continue;
+          const n = Math.round((this.estateOf(k) * LAND_TAX_PCT) / 5) * 5;
+          if (!n) continue;
+          this.log(`${q.name}名下地产 ${this.estateOf(k)} 两，交方田税 ${n} 两。`, k);
+          this.charge(k, n, null, LAND_TAX_POT);
+          paid++;
+        }
+        if (!paid) this.log('各家都没有地产，这回方田税一文没收着。', who);
+        else this.log(`方田税有 ${s.pot - before} 两运往黄泥冈，其余解送东京。`, who);
         break;
       }
       case 'smuggle': {

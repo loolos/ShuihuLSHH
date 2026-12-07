@@ -44,6 +44,7 @@ export const CARDS: Record<Deck, Card[]> = {
     { title: '赊欠货款', text: '赊了客商的货迟迟没还，被告到了行会。商帮 -1。', fx: { t: 'rep', f: 'shang', n: -1 } },
     { title: '蔡京改钞法', text: '蔡太师又改了盐钞法，旧盐引只认一半。各家的盐引作废一半。', fx: { t: 'saltCut' } },
     { title: '劫富济贫', text: '梁山好汉替天行道，从身家最多的那家取走一成现银，平分给身家最少的两家。', fx: { t: 'robin' } },
+    { title: '方田均税', text: '蔡太师推行方田均税法，派人丈量各家田产。每家按地产（地价加建筑）交五分税，其中四分之一运往黄泥冈。', fx: { t: 'landTax' } },
     { title: '西夏用兵', text: '西边打仗，边地缺粮，盐引行价涨 40 两。', fx: { t: 'saltPrice', n: 40 } },
   ],
 };
