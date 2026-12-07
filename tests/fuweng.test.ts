@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { BIG_BOARD_V1, BIG_BOARD_V2, BOARD, BOUNTY_PER_STAR, BRIBE_COST, BUILD_COST, CARDS, dateOf, EVENTS, Fuweng, HERO_REP, HEROES, JAIL, leaderLulin, MISSIONS, missionTurns, SALT_PROFIT, UNLOCK, useBoard, type HeroId } from '../src/rules/fuweng/index.ts';
+import { BIG_BOARD_V1, BIG_BOARD_V2, BOARD, BOUNTY_PER_STAR, BRIBE_COST, BUILD_COST, CARDS, CHARGES, dateOf, EVENTS, Fuweng, HERO_REP, HEROES, JAIL, leaderLulin, MISSIONS, missionTurns, SALT_PROFIT, UNLOCK, useBoard, type HeroId } from '../src/rules/fuweng/index.ts';
 
 const tile = (name: string) => BOARD.findIndex((t) => t.name === name);
 /** 有选择就选最后一项（多半是「不」） */
@@ -197,6 +197,37 @@ describe('水浒大富翁', () => {
     expect(g.s.players[0].cash - before).toBe(100 + 30);
     expect(g.s.winner).toBe(0);
     expect(g.s.phase).toBe('over');
+  });
+
+  it('吃官司：随机罪名，没罪当堂开释，有罪扣官府 1–3 再发配，绿林照样劫囚车（负责人 2026-12-07）', () => {
+    expect(CHARGES.some((c) => c.gov === 0)).toBe(true);
+    expect(Math.max(...CHARGES.map((c) => c.gov))).toBe(3);
+    for (const [k, c] of CHARGES.entries()) {
+      const g = new Fuweng({ seats: seats(['wusong', 'wuyong']), rounds: 0, seed: 1 });
+      const p = g.s.players[0];
+      p.pos = tile('吃官司');
+      (g as any).rand = () => (k + 0.5) / CHARGES.length;
+      (g as any).chargeAt(0);
+      expect(p.rep.gov).toBe(0 - c.gov || 0);
+      expect(p.jail > 0).toBe(c.gov > 0);
+      // 官府 +4 朝中有人：罪名不落下来
+      const h = new Fuweng({ seats: seats(['wusong', 'wuyong']), rounds: 0, seed: 1 });
+      h.s.players[0].rep.gov = 4;
+      (h as any).rand = () => (k + 0.5) / CHARGES.length;
+      (h as any).chargeAt(0);
+      expect(h.s.players[0].rep.gov).toBe(4);
+      expect(h.s.players[0].jail).toBe(0);
+    }
+    // 绿林 +5 掷 1：劫了囚车，不坐牢，绿林 -1
+    const g = new Fuweng({ seats: seats(['wusong', 'wuyong']), rounds: 0, seed: 1 });
+    const p = g.s.players[0];
+    p.rep.lulin = 5;
+    (g as any).rand = () => 0.99; // 最后一个罪名：官府 -3
+    (g as any).die = () => 1;
+    (g as any).chargeAt(0);
+    expect(p.rep.gov).toBe(-CHARGES[CHARGES.length - 1].gov);
+    expect(p.jail).toBe(0);
+    expect(p.rep.lulin).toBe(4);
   });
 
   it('林冲坐牢下回合直接出狱，自动交打点底价；钱不够就照常坐（负责人 2026-12-07）', () => {

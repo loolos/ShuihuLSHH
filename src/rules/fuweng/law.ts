@@ -22,7 +22,53 @@ export const BAIL_STAR_K = [1, 1, 3, 6, 10, 15];
 /** 绿林 +3 / +4 / +5：坐牢时每回合开头被山寨兄弟劫牢的机会（负责人 2026-12-05） */
 export const JAILBREAK_P: Record<number, number> = { 3: 0.06, 4: 0.08, 5: 0.1 };
 
+/**
+ * 「吃官司」格：官府随机安插一个罪名（负责人 2026-12-07，情节照原著编）。
+ * gov = 官府扣几点（0 = 查无实据当堂开释，直接走；1–3 = 扣官府、发配牢城营，路上绿林兄弟照样能劫囚车）。
+ */
+export interface Charge {
+  title: string;
+  text: string;
+  gov: 0 | 1 | 2 | 3;
+}
+export const CHARGES: Charge[] = [
+  { title: '认错了贼', text: '县里丢了东西，做公的把你当贼拿了去。当堂对质，原来认错了人。', gov: 0 },
+  { title: '孙孔目周全', text: '有人告你带刀闯了官府，当案的孙孔目一力周全，查明是诬告。', gov: 0 },
+  { title: '朱仝放人', text: '都头奉命来拿你，美髯公朱仝念你是条好汉，故意放开一条路。', gov: 0 },
+  { title: '杨志卖刀', text: '泼皮牛二夺刀撒泼，你失手杀了他，自去官府出首。街坊都替你说话，从轻发落。', gov: 1 },
+  { title: '失陷花石纲', text: '押运的纲船在黄河里翻了，回不得东京交差，被拿去问罪。', gov: 1 },
+  { title: '枷打白秀英', text: '白秀英辱骂老母，你一枷梢打死了她，知县的相好记下了这笔账。', gov: 1 },
+  { title: '解珍解宝争虎', text: '射死的大虫滚进毛太公庄院，毛太公反告你白昼抢劫。', gov: 1 },
+  { title: '张都监栽赃', text: '张都监把银酒器塞进你的箱笼，诬你做贼。', gov: 2 },
+  { title: '私放晁盖', text: '做公的查出是你通风报信，放走了劫生辰纲的晁保正。', gov: 2 },
+  { title: '拳打镇关西', text: '三拳打死了渭州的郑屠，经略府行文缉捕。', gov: 2 },
+  { title: '误入白虎节堂', text: '高太尉设计赚你带刀进了白虎节堂，硬说你要行刺本官。', gov: 3 },
+  { title: '题写反诗', text: '黄文炳把你酒后题在粉壁上的诗抄了去，告你谋反。', gov: 3 },
+];
+
 export const lawMethods = {
+  /** 停在「吃官司」：抽一个罪名；没罪当堂开释，有罪扣官府、发配牢城营（绿林兄弟能劫囚车） */
+  chargeAt(this: Fuweng, who: number): void {
+    const p = this.s.players[who];
+    const c = CHARGES[Math.floor(this.rand() * CHARGES.length)];
+    if (!c.gov) {
+      this.event(who, `吃官司 · ${c.title}`, `${c.text}无罪开释，当堂放了。`);
+      return;
+    }
+    if (p.rep.gov >= REP_TOP) {
+      // 官府 +4 朝中有人：先说情，罪名不落下来（不扣官府）
+      this.event(who, `吃官司 · ${c.title}`, `${c.text}${p.name}朝中有人，衙门里说了句情，当堂开释。`);
+      return;
+    }
+    this.event(who, `吃官司 · ${c.title}`, `${c.text}官府 -${c.gov}，发配牢城营。`);
+    this.repFx(who, 'gov', -c.gov);
+    if (this.rescued(who)) {
+      this.log(`绿林兄弟半路劫了囚车，把${p.name}救走了！（绿林 -1）`, who);
+      return;
+    }
+    this.sendToJail(who);
+  },
+
   /** 通缉 星级 */
   wanted(this: Fuweng, who: number): number {
     return Math.max(0, -this.s.players[who].rep.gov);

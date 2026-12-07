@@ -507,9 +507,8 @@ export class Fuweng {
         else this.log(`${p.name}在黄泥冈歇脚，这回没有生辰纲可劫。`, who);
         break;
       case 'gojail':
-        this.log(`${p.name}吃了官司，发配牢城营。`, who);
-        this.sendToJail(who);
-        s.again = false;
+        this.chargeAt(who);
+        if (p.jail) s.again = false;
         break;
       default:
         break;
