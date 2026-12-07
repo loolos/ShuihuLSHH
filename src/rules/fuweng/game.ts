@@ -13,7 +13,7 @@ import { EVENTS, type Fx } from './events.ts';
 import { type Faction, factionMethods, LULIN_FOE_ROB, REP_TOP } from './factions.ts';
 import { fightMethods } from './fight.ts';
 import { fxMethods } from './fx.ts';
-import { CHAIJIN_BUILD_PER_STOP, heroOf, SONGJIANG_BONUS, SONGJIANG_PER_ROUND, WUYONG_MAX, WUYONG_REFILL_LAPS, WUYONG_REROLLS } from './heroes.ts';
+import { CHAIJIN_BUILD_PER_STOP, heroOf, SONGJIANG_BONUS, SONGJIANG_PER_ROUND, startRep, WUYONG_MAX, WUYONG_REFILL_LAPS, WUYONG_REROLLS } from './heroes.ts';
 import { BAIL, JAILBREAK_P, lawMethods } from './law.ts';
 import { PROMPTS } from './prompts.ts';
 import { SALT_MAX, SALT_MIN, SALT_START, saltMethods, SHANG_INN_BONUS, SHANG_PORTS, YIN_DIVIDEND } from './salt.ts';
@@ -85,7 +85,7 @@ export class Fuweng {
         pardons: 0,
         skip: false,
         doubles: 0,
-        rep: { gov: 0, lulin: 0, shang: 0 },
+        rep: startRep(x.hero),
         convoy: null,
         yin: 0,
       })),

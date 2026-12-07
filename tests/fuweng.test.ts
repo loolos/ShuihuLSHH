@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { BIG_BOARD_V1, BIG_BOARD_V2, BOARD, BOUNTY_PER_STAR, BRIBE_COST, BUILD_COST, CARDS, dateOf, EVENTS, Fuweng, HEROES, JAIL, leaderLulin, MISSIONS, missionTurns, SALT_PROFIT, UNLOCK, useBoard, type HeroId } from '../src/rules/fuweng/index.ts';
+import { BIG_BOARD_V1, BIG_BOARD_V2, BOARD, BOUNTY_PER_STAR, BRIBE_COST, BUILD_COST, CARDS, dateOf, EVENTS, Fuweng, HERO_REP, HEROES, JAIL, leaderLulin, MISSIONS, missionTurns, SALT_PROFIT, UNLOCK, useBoard, type HeroId } from '../src/rules/fuweng/index.ts';
 
 const tile = (name: string) => BOARD.findIndex((t) => t.name === name);
 /** 有选择就选最后一项（多半是「不」） */
@@ -23,6 +23,26 @@ const openAll = () => Object.assign(UNLOCK, Object.fromEntries(Object.keys(UNLOC
 const realUnlock = () => Object.assign(UNLOCK, REAL_UNLOCK);
 beforeAll(openAll);
 afterAll(realUnlock);
+// 同理：各机制的测试从关系 0 起算，好汉开局关系另有一条测试
+const REAL_HERO_REP = { ...HERO_REP };
+const neutralRep = () => { for (const k of Object.keys(HERO_REP)) delete (HERO_REP as any)[k]; };
+const realHeroRep = () => Object.assign(HERO_REP, REAL_HERO_REP);
+beforeAll(neutralRep);
+afterAll(realHeroRep);
+
+describe('水浒大富翁 · 好汉开局关系（负责人 2026-12-07）', () => {
+  it('宋江开局官府、绿林、商帮各 +1；每位好汉的开局关系都在 ±1 以内', () => {
+    realHeroRep();
+    try {
+      const g = new Fuweng({ seats: seats(['songjiang', 'wusong']), rounds: 0, seed: 1 });
+      expect(g.s.players[0].rep).toEqual({ gov: 1, lulin: 1, shang: 1 });
+      expect(g.s.players[1].rep).toEqual({ gov: 0, lulin: 0, shang: 0 });
+      for (const r of Object.values(HERO_REP)) for (const v of Object.values(r!)) expect(Math.abs(v!)).toBeLessThanOrEqual(1);
+    } finally {
+      neutralRep();
+    }
+  });
+});
 
 describe('水浒大富翁 · 盐池晒成（负责人 2026-12-06）', () => {
   it('六月月初手里每张盐引按行价分一成半，没有盐引的不分', () => {
