@@ -17,6 +17,8 @@ import { cellToWorld, depthOf, HALF_H, HALF_W, worldToCell } from './iso.ts';
 import { Minimap, ringPoints, type MiniMark, type MiniZone, zoneCorners } from './minimap.ts';
 import { multiTouch, releaseStalePointers } from './touch.ts';
 import { coarseMask, OccluderIndex, type CoarseMask } from './occlusion.ts';
+import { StaticCuller } from './cull.ts';
+import { UnitBar } from './unit-bar.ts';
 import { dirIndex, FIXED_FX, FX_BLAZE, FX_COUNTER, FX_DEFEND, HIT_FX, type HitFxPreset, fxChain, fxGroups, fxSpots, skillFx } from './effects.ts';
 import { MISS_FLOAT, damageFloat, recoveryFloats } from './float-text.ts';
 import { atStepRun, batchFamily, batchLength, walkBatch } from './event-batch.ts';
@@ -135,7 +137,7 @@ export class BattleScene extends Phaser.Scene {
   private onEnd?: BattleSceneData['onEnd'];
   battle!: Battle;
   /** head：头顶高度（世界像素，见 classHead），状态条和飘字放在它上面 */
-  private sprites = new Map<number, { spr: Phaser.GameObjects.Sprite; bar: Phaser.GameObjects.Graphics; cart?: Phaser.GameObjects.Image; head: number; tag?: Phaser.GameObjects.Text }>();
+  private sprites = new Map<number, { spr: Phaser.GameObjects.Sprite; bar: UnitBar; cart?: Phaser.GameObjects.Image; head: number; tag?: Phaser.GameObjects.Text }>();
   /**
    * 画面上的人物状态。规则引擎一次算完整个敌方回合，事件再逐个回放；
    * 回放期间画面必须按事件推进，不能直接读引擎里的最终位置和体力。
@@ -146,6 +148,8 @@ export class BattleScene extends Phaser.Scene {
   /** 地上物的遮挡索引，和被挡住的人物的虚影（按单位 uid；key 记下上次判断时的位置和帧，没变就不重算） */
   private occluders = new OccluderIndex();
   private upperImages = new Map<string, Phaser.GameObjects.Image[]>();
+  /** 不会动的图：镜头外不画（cull.ts） */
+  private culler = new StaticCuller();
   /** 关卡摆的路障（map.seal 带图块号、剧本指令 129）：格子 → 图【新】 */
   private sealImages = new Map<string, Phaser.GameObjects.Image>();
   private ghosts = new Map<number, { img: Phaser.GameObjects.Image; key: string; cover: number | null }>();
@@ -215,6 +219,7 @@ export class BattleScene extends Phaser.Scene {
     this.groundItems = new Map();
     this.occluders = new OccluderIndex();
     this.upperImages = new Map();
+    this.culler = new StaticCuller();
     this.sealImages = new Map();
     this.ghosts = new Map();
     this.mode = { kind: 'idle' };
@@ -272,6 +277,7 @@ export class BattleScene extends Phaser.Scene {
             .image(p.x, p.y, key)
             .setOrigin(fr.anchorX / Math.max(1, fr.width), fr.anchorY / Math.max(1, fr.height))
             .setDepth(depth);
+          this.culler.add(image);
           if (k === 0 || !fr.width || !fr.height) return;
           const cellKey = `${x},${y}`;
           this.upperImages.set(cellKey,[...(this.upperImages.get(cellKey)??[]),image]);
@@ -399,6 +405,7 @@ export class BattleScene extends Phaser.Scene {
       .image(p.x, p.y, chestKey)
       .setOrigin(chest.anchorX / Math.max(1, chest.width), chest.anchorY / Math.max(1, chest.height))
       .setDepth(depthOf(g.x, g.y, 7));
+    this.culler.add(img);
     this.groundItems.set(`${g.x},${g.y}`, img);
   }
 
@@ -420,7 +427,7 @@ export class BattleScene extends Phaser.Scene {
     if (at) Object.assign(v, at);
     const p = cellToWorld(v.x, v.y);
     const spr = this.add.sprite(p.x, p.y, '__DEFAULT').setDepth(depthOf(v.x, v.y, 8));
-    const bar = this.add.graphics().setDepth(depthOf(v.x, v.y, 9));
+    const bar = new UnitBar(this).setDepth(depthOf(v.x, v.y, 9));
     let cart: Phaser.GameObjects.Image | undefined;
     if (this.battle.prisonCarts.has(u.uid)) {
       // 原版物件拼的囚车（prison-cart.ts），画在人物身后
@@ -785,7 +792,7 @@ export class BattleScene extends Phaser.Scene {
       for (let x = 0; x < w; x++) {
         const p = cellToWorld(x, y);
         // 盖在这一格所有东西上面、前一排的人物下面（depthOf 每排 16 层）
-        this.fogImages.set(y * w + x, this.add.image(p.x, p.y, key).setDepth(depthOf(x, y, 15)));
+        this.fogImages.set(y * w + x, this.culler.add(this.add.image(p.x, p.y, key).setDepth(depthOf(x, y, 15))));
       }
     this.updateFog();
   }
@@ -844,6 +851,7 @@ export class BattleScene extends Phaser.Scene {
   }
 
   update() {
+    this.culler.update(this.cameras.main);
     this.updateFog();
     this.placeFloat();
     this.drawZones();
@@ -893,9 +901,9 @@ export class BattleScene extends Phaser.Scene {
         .setTexture(spr.texture.key, spr.frame.name)
         .setPosition(spr.x, spr.y)
         .setFlipX(spr.flipX)
-        .setDepth(g.cover + 0.5)
         .setAlpha(spr.alpha * GHOST_ALPHA)
         .setVisible(true);
+      if (img.depth !== g.cover + 0.5) img.setDepth(g.cover + 0.5); // 设深度会让整个场景重新排序，没变就不设
       if (spr.isTinted) img.setTint(spr.tintTopLeft);
       else img.clearTint();
       s.bar.setDepth(g.cover + 0.6);
@@ -1391,11 +1399,13 @@ export class BattleScene extends Phaser.Scene {
     const fr = this.assets.upper.frame(tile);
     const p = cellToWorld(x, y, 0);
     const key = textureFor(this, `upper:${tile}`, () => frameToCanvas(fr, this.assets.palette));
-    return this.add.image(p.x, p.y, key).setOrigin(fr.anchorX / Math.max(1, fr.width), fr.anchorY / Math.max(1, fr.height)).setDepth(depthOf(x, y, 1));
+    return this.culler.add(this.add.image(p.x, p.y, key).setOrigin(fr.anchorX / Math.max(1, fr.width), fr.anchorY / Math.max(1, fr.height)).setDepth(depthOf(x, y, 1)));
   }
 
   private removeTree(cells: {x:number;y:number}[]) {
-    return cells.flatMap(c=>{const key=`${c.x},${c.y}`,images=this.upperImages.get(key)??[];this.upperImages.delete(key);this.occluders.remove(key);this.cellCover.clear();return images;});
+    const images=cells.flatMap(c=>{const key=`${c.x},${c.y}`,images=this.upperImages.get(key)??[];this.upperImages.delete(key);this.occluders.remove(key);this.cellCover.clear();return images;});
+    this.culler.release(images); // 拔树要拿去做动画（放进容器）
+    return images;
   }
 
   private setPortrait(e: Extract<BattleEvent, { type: 'portrait' }>) {
