@@ -610,6 +610,13 @@ export class BattleScene extends Phaser.Scene {
       const color = isSupportSkill(m.skill) ? 0x40b0e0 : 0xb050e0;
       for (const c of this.battle.skillCells(u, m.skill)) this.diamond(g, c, color, 0.25);
       for (const c of this.battle.skillTargets(u, m.skill)) this.diamond(g, c, color, 0.9, true);
+      // 作用范围固定的技能（八面威风等）：作用范围里的格子也能点，一并标出（负责人 2026-12-07）
+      const fixed = this.battle.fixedSkillArea(u, m.skill);
+      if (fixed) {
+        const can = this.battle.skillTargets(u, m.skill).length > 0;
+        const cells = this.battle.skillCells(u, m.skill);
+        for (const c of fixed) if (!cells.some((t) => sameCell(t, c))) this.diamond(g, c, color, 0.25), can && this.diamond(g, c, color, 0.9, true);
+      }
     }
     this.diamond(g, u, 0xffffff, 0.8, true);
     this.drawHover();
@@ -622,10 +629,11 @@ export class BattleScene extends Phaser.Scene {
     if (!c || !this.battle.board.inBounds(c.x, c.y)) return;
     const m = this.mode;
     // 范围里没有目标的格子也画出作用范围，方便查看（不能施放）
-    if (m.kind === 'skill' && !this.busy && this.battle.skillCells(m.u, m.skill).some((t) => sameCell(t, c)))
-      for (const a of this.battle.skillArea(m.u, m.skill, c)) {
+    const p = m.kind === 'skill' && !this.busy ? this.battle.previewCellFor(m.u, m.skill, c) : null;
+    if (m.kind === 'skill' && p)
+      for (const a of this.battle.skillArea(m.u, m.skill, p)) {
         // 作用范围 60% 深浅；衰减的格子每衰减一级（×0.9）浅 10%，最浅 20%（负责人 2026-11-28，§6.5.4）
-        const f = isSupportSkill(m.skill) ? 1 : (falloffSkill(m.skill, m.u, c, a).damageScale ?? 1) / (m.skill.damageScale ?? 1);
+        const f = isSupportSkill(m.skill) ? 1 : (falloffSkill(m.skill, m.u, p, a).damageScale ?? 1) / (m.skill.damageScale ?? 1);
         const steps = f < 1 ? Math.max(1, Math.round(Math.log(f) / Math.log(0.9))) : 0;
         this.diamond(g, a, isSupportSkill(m.skill) ? 0x40b0e0 : 0xf09030, Math.max(0.2, 0.6 - 0.1 * steps));
       }
@@ -661,16 +669,17 @@ export class BattleScene extends Phaser.Scene {
         this.ui.showUnit(u, null, this.armed && sameCell(this.armed, c) ? `${tip}　再点一次踢球` : tip);
       } else if (c && b.cuju && !isSupportSkill(m.skill) && b.skillCells(u, m.skill).some((t) => sameCell(t, c))) {
         this.ui.showUnit(u, null, `${name}：作用范围要盖到球才能踢`);
-      } else if (c && b.skillTargets(u, m.skill).some((t) => sameCell(t, c))) {
-        const hit = b.affected(u, m.skill, c);
+      } else if (c && b.castCellFor(u, m.skill, c)) {
+        const tc = b.castCellFor(u, m.skill, c)!;
+        const hit = b.affected(u, m.skill, tc);
         const t = hit.find((h) => sameCell(h, c)) ?? hit[0];
         const more = hit.length > 1 ? `${name}：范围内 ${hit.length} 人` : name;
         const tip = this.armed && sameCell(this.armed, c) ? `${more}　再点一次施放` : more;
         if (isSupportSkill(m.skill)) this.ui.showUnit(t, null, tip);
         else if (m.skill.calm) this.ui.showUnit(t, null, `${tip}　消掉他的疑心（不伤人、不惊动）`);
         else if (m.skill.drug) this.ui.showUnit(t, null, `${tip}　${m.skill.drugText ? `${m.skill.drugText.replace(/！$/, '')} ${m.skill.drug} 回合` : `喝下就麻翻 ${m.skill.drug} 回合`}（不伤人）`);
-        else this.ui.showUnit(t, b.preview(u, t, m.skill, c), tip);
-      } else if (c && b.skillCells(u, m.skill).some((t) => sameCell(t, c))) {
+        else this.ui.showUnit(t, b.preview(u, t, m.skill, tc), tip);
+      } else if (c && b.previewCellFor(u, m.skill, c)) {
         this.ui.showUnit(u, null, `${name}：这里没有可作用的目标`);
       } else {
         const bonus = skillBonusText(m.skill);
@@ -1280,17 +1289,19 @@ export class BattleScene extends Phaser.Scene {
     const m = this.mode;
     if (m.kind === 'skill') {
       const { u, skill } = m;
-      if (b.skillTargets(u, skill).some((t) => sameCell(t, c))) {
+      // 作用范围固定的技能点自己或作用范围里任一格也能放（负责人 2026-12-07）
+      const tc = b.castCellFor(u, skill, c);
+      if (tc) {
         // 触屏没有悬停：第一次点先显示作用范围，再点同一格才施放
         if (touch && !(this.armed && sameCell(this.armed, c))) {
           this.armed = { x: c.x, y: c.y };
           this.hoverCell = null;
           return this.hover(c);
         }
-        return void this.exec(u, () => b.useSkill(u, skill, c));
+        return void this.exec(u, () => b.useSkill(u, skill, tc));
       }
       // 射程内但没有目标：只显示作用范围，不出手、不耗气（lolo 2026-11-13）
-      if (b.skillCells(u, skill).some((t) => sameCell(t, c))) {
+      if (b.previewCellFor(u, skill, c)) {
         this.armed = null;
         this.hoverCell = null;
         return this.hover(c);

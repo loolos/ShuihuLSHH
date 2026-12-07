@@ -1025,6 +1025,47 @@ export class Battle {
     return this.skillCells(u, skill, at).filter((c) => u.mp >= skillCost(skill, at, c) && this.affected(u, skill, c, at).length > 0);
   }
 
+  /**
+   * 作用范围固定的技能【新】（负责人 2026-12-07）：射程里点哪一格作用范围都一样（如八面威风、迴旋技），
+   * 返回这个范围，否则 null。这种技能点自己、射程里或作用范围里任何一格都能施放（见 castCellFor）。
+   * 援气、助阵按选的人定作用对象，蹴鞠按球定，不算。
+   */
+  fixedSkillArea(u: Unit, skill: SkillDef): Cell[] | null {
+    if ((this.cuju && !isSupportSkill(skill)) || isAllyChargeSkill(skill) || skill.buffAlly) return null;
+    const cells = this.skillCells(u, skill);
+    if (!cells.length) return null;
+    const w = this.board.width;
+    const key = (a: Cell[]) => [...new Set(a.map((c) => c.y * w + c.x))].sort((p, q) => p - q).join(',');
+    const area = this.skillArea(u, skill, cells[0]);
+    const k = key(area);
+    for (let i = 1; i < cells.length; i++) if (key(this.skillArea(u, skill, cells[i])) !== k) return null;
+    return area;
+  }
+  /**
+   * 点格子 c 时的施放点：c 本身能施放就用 c；作用范围固定的技能点自己、射程里或作用范围里任一格，
+   * 按第一个能施放的格子放（作用范围一样）。不能施放返回 null。
+   */
+  castCellFor(u: Unit, skill: SkillDef, c: Cell): Cell | null {
+    const targets = this.skillTargets(u, skill);
+    const same = (a: Cell) => a.x === c.x && a.y === c.y;
+    const hit = targets.find(same);
+    if (hit) return hit;
+    if (!targets.length) return null;
+    const area = this.fixedSkillArea(u, skill);
+    if (!area || !(same(u) || area.some(same) || this.skillCells(u, skill).some(same))) return null;
+    return targets.find((t) => t.x === u.x && t.y === u.y) ?? targets[0];
+  }
+  /** 悬停 / 点格子 c 时显示哪个施放点的作用范围（射程里的格子是它自己；固定范围技能的作用范围格也算），不在射程里返回 null */
+  previewCellFor(u: Unit, skill: SkillDef, c: Cell): Cell | null {
+    const cells = this.skillCells(u, skill);
+    const same = (a: Cell) => a.x === c.x && a.y === c.y;
+    const hit = cells.find(same);
+    if (hit) return hit;
+    const area = this.fixedSkillArea(u, skill);
+    if (!area || !(same(u) || area.some(same))) return null;
+    return cells.find((t) => t.x === u.x && t.y === u.y) ?? cells[0];
+  }
+
   // ───────────── 流程 ─────────────
 
   /** 开战：执行开战事件，进入第 1 回合我方阶段 */
