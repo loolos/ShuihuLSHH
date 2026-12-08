@@ -127,6 +127,8 @@ export const fightMethods = {
       add(aParts, `自家山寨 ${this.countKind(f.atk, 'camp')} 座出人`, this.countKind(f.atk, 'camp'));
       if (P[f.def].rep.gov >= 2) add(dParts, '官府派兵', 1);
       if (this.s.level[f.tile!] >= MAX_LEVEL) add(dParts, '庄客护院', 1);
+      // 负责人 2026-12-08：守寨的一方，自家每座山寨也 +1（山上兄弟下山帮着守）
+      add(dParts, `自家山寨 ${this.countKind(f.def, 'camp')} 座来援`, this.countKind(f.def, 'camp'));
     } else if (f.kind === 'convoy') {
       if (P[f.def].convoy?.guard) add(dParts, '镖师', GUARD_POWER);
       if (f.troops) add(dParts, '调兵护纲', TROOP_POWER);
