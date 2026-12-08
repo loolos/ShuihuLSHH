@@ -5,10 +5,11 @@ import { GAMEDATA_JSON } from './platform/gamedata-json.ts';
 import { idbClear } from './platform/idb.ts';
 import { deleteOffline, downloadOffline, initOffline, markOfflineComplete, registerOfflineWorker, mb, offlineStatus, wantsOfflineTopUp } from './platform/offline.ts';
 import { BUILD, applyUpdate, checkForUpdate, versionLabel } from './platform/update.ts';
+import { campaignPrint, clearAutosave, readAutosave, writeAutosave } from './game/autosave.ts';
 import { frameToCanvas, loadAssets, preloadStage, releaseStageImages, startupImages, type Assets } from './game/assets.ts';
 import { releaseSprites, spriteBytes } from './game/sprites.ts';
 import { PRISON_CART_TILES } from './game/prison-cart.ts';
-import { BattleScene } from './game/BattleScene.ts';
+import { BattleScene, type BattleSceneData } from './game/BattleScene.ts';
 import { installSound } from './game/sound.ts';
 import { installTouchGuards } from './game/touch.ts';
 import { installMusic, music, type Playlist } from './game/music.ts';
@@ -468,6 +469,47 @@ function startGame(assets: Assets) {
       else void music.playStage(stageOf(campaign.stage).mapName);
     }
   };
+  /** 刷新后第一次进关时问要不要接着打自动存档（之后「重新开始本关」等都从头打） */
+  let offerResume = true;
+  /**
+   * 开打（或重开）战斗场景。camp = 主线存档指纹（外传不读写主线存档，为 ''）；
+   * 每个我方回合开始自动存档，本页第一次进关时有同一关的自动存档就问要不要接着打。
+   */
+  const launch = async (data: BattleSceneData, camp: string, ticket: number) => {
+    data.autosave = (b) => writeAutosave(data.stage, camp, b);
+    // 打赢了就删掉（输了留着：刷新后还能接着打最后一回合）
+    const end = data.onEnd;
+    data.onEnd = (b, won, text) => {
+      if (won) clearAutosave();
+      end?.(b, won, text);
+    };
+    if (offerResume) {
+      offerResume = false;
+      const a = readAutosave(data.stage, camp);
+      if (a) {
+        const at = new Date(a.at).toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        const yes = await new Promise<boolean>((r) =>
+          ui.result(true, `本关上次打到第 ${a.turn} 回合（自动存档于 ${at}）。`, [
+            { label: `从第 ${a.turn} 回合继续`, run: () => r(true) },
+            { label: '从本关开头重来', run: () => r(false) },
+          ], '自动存档'),
+        );
+        ui.hideResult();
+        if (ticket !== loading) return;
+        if (yes) data.resume = a.history;
+        else clearAutosave();
+      }
+    }
+    if (scene()) scene()!.scene.restart(data);
+    else game.scene.add('battle', BattleScene, true, data);
+  };
+  const mainPrint = () => {
+    try {
+      return campaignPrint(localStorage.getItem(SAVE_KEY));
+    } catch {
+      return '';
+    }
+  };
   let loading = 0;
   /** 外传关卡的背景音乐（倒流回来时换回）；玩主线时为 null */
   let packBgm: Playlist = null;
@@ -518,8 +560,7 @@ function startGame(assets: Assets) {
         makeInput: () => compileStage(rt, st, assets.files, { seed, text: assets.tr }),
         onEnd: (b: Battle, won: boolean, text: string) => onPackEnd(value, b, won, text),
       };
-      if (scene()) scene()!.scene.restart(data);
-      else game.scene.add('battle', BattleScene, true, data);
+      await launch(data, '', ticket);
       const u = new URL(location.href);
       u.searchParams.set('stage', value);
       history.replaceState(null, '', u);
@@ -578,8 +619,7 @@ function startGame(assets: Assets) {
         feast: feastFor(campaign, ref),
         onEnd: (b: Battle, won: boolean, text: string) => onInsertEnd(ref, e.pov, b, won, text),
       };
-      if (scene()) scene()!.scene.restart(data);
-      else game.scene.add('battle', BattleScene, true, data);
+      await launch(data, mainPrint(), ticket);
       const u = new URL(location.href);
       u.searchParams.set('stage', insValue(ref));
       history.replaceState(null, '', u);
@@ -714,8 +754,7 @@ function startGame(assets: Assets) {
     void music.playStage(stage);
     chapterSting(stageLabel(stageOf(campaign.stage).title, stage).chapterLabel);
     const data = { assets, stage, ui, seed, party: partyOf(campaign), joinLevel: joinLevel(campaign), feast: feastFor(campaign, stage), onEnd, story: stageLabel(stageOf(campaign.stage).title, stage).kind === '剧情' };
-    if (scene()) scene()!.scene.restart(data);
-    else game.scene.add('battle', BattleScene, true, data);
+    await launch(data, mainPrint(), ticket);
     const u = new URL(location.href);
     u.searchParams.set('stage', stage);
     history.replaceState(null, '', u);
@@ -731,7 +770,7 @@ function startGame(assets: Assets) {
     if (b && !ui.inDialog) ui.say('', b.objectives.join('\n') || '（本关没有写明的胜负条件）');
   };
   $('menu').onclick = () =>
-    toast('回到标题画面？本关的进度会丢失（存档记在关卡开头，读取存档会从本关开头重来）。', [
+    toast('回到标题画面？本关已自动存到这一回合开始，读取存档后可以从这一回合接着打。', [
       { label: '回到标题', primary: true, run: () => (location.href = location.pathname) },
       { label: '取消', run: hideToast },
     ]);
@@ -874,8 +913,8 @@ function setupUpdateButton() {
     btn.disabled = false;
     if (r.kind === 'latest') return toast(`已是最新版本 ${versionLabel(BUILD)}`);
     if (r.kind === 'unavailable') return toast(r.reason);
-    // 刷新会丢掉本关进行中的战斗（存档记在关卡开头），所以先问一下
-    toast(`发现新版本 ${versionLabel(r)}。更新会刷新页面，本关从头开始，存档保留。`, [
+    // 刷新后战斗从本回合开始接着打（每回合开始自动存档），本回合已做的行动会丢，所以先问一下
+    toast(`发现新版本 ${versionLabel(r)}。更新会刷新页面，战斗回到本回合开始（自动存档），存档保留。`, [
       {
         label: '立即更新',
         primary: true,

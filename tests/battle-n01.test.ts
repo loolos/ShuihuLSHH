@@ -296,6 +296,34 @@ describe.skipIf(!has)('N01', () => {
     expect(b.units.filter((u) => u.side === 'player').every((u) => !u.ended || u.stunTurns > 0)).toBe(true);
   });
 
+  it('自动存档：每个我方回合开始存一份，新开的战斗读进来接着打', () => {
+    const b = make();
+    let saved: { turn: number; state: string }[] = [];
+    b.onRecord = () => (saved = JSON.parse(JSON.stringify(b.history)));
+    b.begin();
+    expect(saved.at(-1)!.turn).toBe(1);
+    b.endPlayerPhase();
+    b.endPlayerPhase(); // → 第 3 回合，武龍登场
+    expect(saved.at(-1)!.turn).toBe(3);
+    const wl = b.unitByChar(0)!;
+    // 刷新页面：同一关新建一场，不演开场，直接回到第 3 回合开始
+    const c = make(9);
+    const events = c.resume(saved, 5);
+    expect(events.some((e) => e.type === 'phase')).toBe(true);
+    expect(c.turn).toBe(3);
+    expect(c.phase).toBe('player');
+    expect(c.state()).toBe(saved.at(-1)!.state);
+    const wl2 = c.unitByChar(0)!;
+    expect([wl2.x, wl2.y, wl2.hp, wl2.present]).toEqual([wl.x, wl.y, wl.hp, wl.present]);
+    expect(c.rewindTarget()).toBe(2); // 时光倒流的记录也接上了
+    c.endPlayerPhase();
+    expect(c.turn).toBe(4);
+    // 关卡改过（人数对不上）就不读
+    const d = make();
+    d.units.pop();
+    expect(() => d.resume(saved)).toThrow();
+  });
+
   it('整场模拟：双方都用 AI，不出错，并在 50 回合内结束', () => {
     for (const seed of [1, 2, 3]) {
       const b = make(seed);

@@ -55,6 +55,10 @@ export interface BattleSceneData {
   tint?: StageTint;
   /** 剧情关（过场）：不画「本回合已行动」的变灰（负责人 2026-11-22） */
   story?: boolean;
+  /** 接着打自动存档（src/game/autosave.ts）：时光倒流记录，最后一份是要回到的我方回合开始 */
+  resume?: { turn: number; state: string }[];
+  /** 每个我方回合开始时调用（自动存档） */
+  autosave?: (battle: Battle) => void;
   /** 视野迷雾【新】（扩展包关卡的 fog，探穴救柴进）：radius = 我方人物周围探开几格（切比雪夫距离） */
   fog?: { radius?: number };
 }
@@ -135,6 +139,8 @@ export class BattleScene extends Phaser.Scene {
   private joinLevel?: number;
   private feast?: Buff[];
   private onEnd?: BattleSceneData['onEnd'];
+  private resumeFrom?: BattleSceneData['resume'];
+  private autosave?: BattleSceneData['autosave'];
   battle!: Battle;
   /** head：头顶高度（世界像素，见 classHead），状态条和飘字放在它上面 */
   private sprites = new Map<number, { spr: Phaser.GameObjects.Sprite; bar: UnitBar; cart?: Phaser.GameObjects.Image; head: number; tag?: Phaser.GameObjects.Text }>();
@@ -208,6 +214,8 @@ export class BattleScene extends Phaser.Scene {
     this.joinLevel = data.joinLevel;
     this.feast = data.feast;
     this.onEnd = data.onEnd;
+    this.resumeFrom = data.resume;
+    this.autosave = data.autosave;
     // 原版关卡的地图写在关卡 JSON 里（柳树下用狮子楼裁图）
     this.mapName = data.map ?? (data.assets.files ? stageMap(data.assets.files, data.stage) : data.stage);
     this.tint = data.tint;
@@ -248,6 +256,19 @@ export class BattleScene extends Phaser.Scene {
     // 主菜单的等级调整（level-shift.ts）：每次进关按当时的设置
     const levelTarget = battleLevelTarget();
     this.battle = new Battle({ ...input, ...(this.feast ? { feast: this.feast } : {}), ...(levelTarget ? { levelTarget } : {}) });
+    // 读自动存档：开战剧本不再演，直接回到存档那一回合的我方回合开始；对不上（关卡改过）就从头打
+    let resumed: BattleEvent[] | null = null;
+    let resumeError = '';
+    if (this.resumeFrom) {
+      try {
+        resumed = this.battle.resume(this.resumeFrom);
+      } catch (e) {
+        resumeError = (e as Error).message;
+        this.battle = new Battle({ ...input, ...(this.feast ? { feast: this.feast } : {}), ...(levelTarget ? { levelTarget } : {}) });
+      }
+    }
+    const battle = this.battle;
+    battle.onRecord = () => this.autosave?.(battle);
     this.ui.spectators = this.battle.spectators;
     this.ui.taskOf = (u) => this.battle.ferryTaskLabel(u)?.text ?? null;
     this.ui.standbyOf = (u) => this.battle.isStandby(u);
@@ -300,7 +321,7 @@ export class BattleScene extends Phaser.Scene {
     this.drawChests();
     this.placeBall();
     this.ring = this.battle.royale && { zone: this.battle.royale.zone, next: this.battle.royale.next };
-    for (const u of this.battle.units) if (u.present) this.spawn(u);
+    for (const u of this.battle.units) if (u.present && (!resumed || u.alive)) this.spawn(u);
     this.setupFog(map.width, map.height);
 
     // 相机：可拖动范围覆盖整张地图
@@ -346,7 +367,9 @@ export class BattleScene extends Phaser.Scene {
     this.ui.clearLog();
     this.ui.showUnit(null);
     this.ui.setCommands(null);
-    this.run(this.battle.begin()).then(() => this.autoEndTurn());
+    if (resumed) this.ui.message(`读取自动存档：回到第 ${this.battle.turn} 回合开始。`);
+    else if (resumeError) this.ui.message(`自动存档读不了（${resumeError}），本关从头开始。`);
+    this.run(resumed ?? this.battle.begin()).then(() => this.autoEndTurn());
   }
 
   /** 蹴鞠：按规则状态摆球（开场、时光倒流后） */
