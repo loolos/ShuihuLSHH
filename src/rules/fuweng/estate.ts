@@ -119,6 +119,8 @@ export const estateMethods = {
     if (t.kind === 'inn' && this.isBlack(i) && p.hero !== 'wusong' && !p.skip) {
       this.log(`${owner.name}的${t.name}是家黑店，${p.name}吃了下过蒙汗药的酒，被麻翻在地，歇一回合。`, who);
       p.skip = true;
+      // 负责人 2026-12-08：每麻翻一个人，店主官府 -1（开店时不扣）
+      this.repFx(o, 'gov', -1);
     }
     if (t.name === '浔阳楼' && this.rand() < INN_TRICK_P) {
       this.log(`${p.name}在${owner.name}的浔阳楼上喝多了，在粉壁上题了几句歪诗，被人告到官府。`, who);
@@ -177,8 +179,6 @@ export const estateMethods = {
       else delete s.black[i];
     }
     this.log(`${this.cur.name}在${BOARD[i].name}${BOARD[i].kind === 'town' ? '盖起' : top && black ? '开起' : '扩建'}${levelName(i, s.level[i], top && black)}（花 ${cost} 两）。`);
-    // 负责人 2026-12-08：开黑店官府 -1
-    if (top && black) this.repFx(s.turn, 'gov', -1);
     // 盖到酒楼、庄园，买卖做大了，商帮 +1（负责人 2026-12-05）
     if (BOARD[i].kind === 'town' && (this.s.level[i] === 3 || this.s.level[i] === 5)) this.repFx(this.s.turn, 'shang', 1);
     return true;

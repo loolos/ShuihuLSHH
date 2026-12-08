@@ -1701,14 +1701,15 @@ describe('水浒大富翁 · 酒店第三级：黑店或大酒楼（负责人 20
     expect(g.s.players[0].rep.gov).toBe(gov);
   });
 
-  it('黑店：过路银不变，开店官府 -1，来客歇一回合', () => {
+  it('黑店：过路银不变，来客歇一回合，每麻翻一人店主官府 -1', () => {
     const { g, i, r1, gov } = setup(true);
     expect(g.isBlack(i)).toBe(true);
     expect(g.rent(i, 7)).toBe(r1);
-    expect(g.s.players[0].rep.gov).toBe(gov - 1);
+    expect(g.s.players[0].rep.gov).toBe(gov);
     (g as any).rand = () => 0.99;
     g.s.dice = [3, 4];
     (g as any).payRent(1, i);
     expect(g.s.players[1].skip).toBe(true);
+    expect(g.s.players[0].rep.gov).toBe(gov - 1);
   });
 });
