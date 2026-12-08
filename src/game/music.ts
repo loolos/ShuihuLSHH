@@ -14,7 +14,10 @@
 // 关卡没在 stages 里指定时：Act 剧情关 → story，其余 → battle、battle2 轮放。战斗关的 stages 值多是 2–3 首的歌单，
 // 一首放完交叉淡化接下一首（负责人 2026-11-12 要求）。缺哪首就用 FALLBACK 里的替身。
 // 播放（负责人 2026-11-12 要求）：
-// - 循环接缝：Suno 的曲子最后约 5 秒是渐弱，不能直接 loop。两个播放器轮流放：快到结尾时另一个从头淡入，前一个淡出。
+// - 循环接缝：Suno 的曲子结尾多有渐弱，不能直接 loop。两个播放器轮流放：快到结尾时另一个从头淡入，前一个淡出。
+//   渐弱多长每首不一样（0–8 秒，很多首是满音量收住的），由 tools/bgm-tails.ts 量好写在 index.json 的 tails 里；
+//   离结尾还剩这么多秒才接，交叉淡化不超过这段（负责人 2026-12-08 反映三打祝家庄两首一起放：以前一律提前 5 秒接、
+//   淡 2.5 秒，结尾不渐弱的曲子就和下一首满音量叠着响好几秒）。
 // - 换曲时旧曲 1 秒淡出、新曲淡入，不硬切。
 // - 过关 / 失败音效播放期间把音乐压低（duck），播完再恢复。
 // - 同一时间只响一首音乐（负责人 2026-11-26 反映有时两首一起放）：插播短曲期间背景音乐完全静音（以前只压到 20%，
@@ -28,9 +31,11 @@ import { REPO_GAMEDATA } from '../platform/gamefiles.ts';
 import { musicVolume } from './volume.ts';
 
 const STORE = 'shuihu.music';
-/** 离结尾还剩多少秒时开始接下一遍（曲子尾部的渐弱大约从这里开始） */
+/** index.json 没写 tails 时：离结尾还剩多少秒开始接下一遍 */
 const LOOP_TAIL = 5;
-/** 循环接缝的交叉淡化时长（秒） */
+/** 接缝至少提前这么多秒（定时器 50 毫秒一拍，页面忙时会晚一点） */
+const MIN_SEAM = 0.3;
+/** 循环接缝的交叉淡化时长上限（秒） */
 const LOOP_XFADE = 2.5;
 /** 换曲的淡出 / 淡入时长（秒） */
 const SWITCH_FADE = 1;
@@ -79,6 +84,8 @@ interface BgmIndex {
   tracks: Record<string, string>;
   /** 关卡 → 一首，或几首轮流放的歌单 */
   stages?: Record<string, string | string[]>;
+  /** 文件 → 结尾渐弱的秒数（tools/bgm-tails.ts 量的） */
+  tails?: Record<string, number>;
 }
 /** play() 的参数：一首、一个歌单（轮流放）或 null（停） */
 export type Playlist = string | string[] | null;
@@ -116,6 +123,8 @@ class Deck {
   rate = 1;
   /** 正在放的歌单（曲目名用逗号连起来） */
   key: string | null = null;
+  /** 正在放的文件 */
+  file = '';
   /** 接进 Web Audio 后的增益节点：有它就用它调音量，el.volume 保持 1 */
   gain: GainNode | null = null;
   constructor(viaWebAudio: boolean) {
@@ -155,6 +164,7 @@ class MusicPlayer {
   /** 当前（或即将）主放的播放器 */
   private active = 0;
   private index: Promise<BgmIndex | null> | null = null;
+  private tails: Record<string, number> = {};
   private current: Playlist = null;
   private currentKey: string | null = null;
   /** 正在轮放的文件和当前是第几首 */
@@ -188,7 +198,7 @@ class MusicPlayer {
     for (const d of this.decks) {
       // 后台标签页里定时器会被放慢，接不上下一遍时至少在结束时马上接
       d.el.addEventListener('ended', () => {
-        if (this.decks[this.active] === d) this.loopNow(LOOP_XFADE / 2);
+        if (this.decks[this.active] === d) this.loopNow(MIN_SEAM);
       });
     }
   }
@@ -203,6 +213,7 @@ class MusicPlayer {
       .catch(() => null)
       .then((j) => {
         this.available = !!j && Object.keys(j.tracks).length > 0;
+        this.tails = j?.tails ?? {};
         this.onChange();
         return j;
       });
@@ -271,8 +282,9 @@ class MusicPlayer {
     // 只有主放的播放器可以有声：另一个不论因为什么还开着，都淡出
     const other = this.decks[1 - this.active];
     if (other.target > 0) other.fadeTo(0, SWITCH_FADE);
-    // 循环接缝：快到结尾时另一个播放器从头接上
-    if (a.target > 0 && !a.el.paused && a.el.duration > LOOP_TAIL * 3 && a.el.currentTime >= a.el.duration - LOOP_TAIL) this.loopNow(LOOP_XFADE);
+    // 循环接缝：快到结尾（渐弱开始）时另一个播放器从头接上
+    const seam = this.seam(a.file);
+    if (a.target > 0 && !a.el.paused && a.el.duration > seam * 3 && a.el.currentTime >= a.el.duration - seam) this.loopNow(Math.min(LOOP_XFADE, seam));
     for (const d of this.decks) {
       d.step(dt);
       d.setVolume(musicVolume(this.level, this.duck, d.level));
@@ -282,6 +294,11 @@ class MusicPlayer {
       this.timer = null;
     }
   }
+  /** 离结尾还剩多少秒开始接下一首：这首结尾渐弱的长度 */
+  private seam(file: string) {
+    const t = this.tails[file];
+    return typeof t === 'number' && t >= 0 ? Math.max(MIN_SEAM, t) : LOOP_TAIL;
+  }
   /** 接歌单里的下一首（只有一首就从头再来），和尾部交叉淡化 */
   private loopNow(xfade: number) {
     const old = this.decks[this.active];
@@ -290,6 +307,7 @@ class MusicPlayer {
     this.pos = (this.pos + 1) % this.files.length;
     const url = this.url(this.files[this.pos]);
     if (next.el.src !== url) next.el.src = url;
+    next.file = this.files[this.pos];
     next.key = old.key;
     next.level = 0;
     next.fadeTo(1, xfade);
@@ -331,6 +349,7 @@ class MusicPlayer {
     this.active = 1 - this.active;
     const d = this.decks[this.active];
     d.key = key;
+    d.file = files[0];
     if (d.el.src !== url) d.el.src = url;
     d.level = 0;
     d.fadeTo(1, a.level > 0 ? SWITCH_FADE : 0.5);

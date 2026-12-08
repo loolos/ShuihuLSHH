@@ -1831,7 +1831,7 @@ N01 的原版事件（已全部由 PAS 直接驱动）：开战时王進、王�
   | victory | 14 | 过关结算画面（剧情关直接接下一关，不放） |
   | defeat | 15 | 失败画面 |
 
-  某首缺失时用替身（shop/inn→town、rock→battle、boss→tense、comic→story、battle2/army/night→battle、sad/eerie→story、liangshan→town；title/ending→liangshan，naval/march/jiangzhou→battle，tiger/fire→tense，nightduel→night，rescue→boss，reeds/brothers→story，escape→army；短曲缺失就不放；victory/defeat 缺失则接着放战斗曲）。过关 / 失败时仍先播原版音效 m12 / m05。顶栏「音乐开 / 关」按钮单独控制，记在浏览器里；还没有配乐时按钮显示为不可用。播放方式（负责人 2026-11-12 要求）：Suno 的曲子最后约 5 秒是渐弱，所以不直接循环，而是离结尾 5 秒时另一个播放器从头接上，2.5 秒交叉淡化；换曲时 1 秒淡出淡入；过关 m12、失败 m05 播放期间音乐压到 20%，播完 0.6 秒恢复。音量跟"♪"档位走（见上面「音量」），「音乐开 / 关」按钮只管放不放。浏览器拦住自动播放时，第一次点击（包括点音乐按钮）就开始放，不会把它关掉。
+  某首缺失时用替身（shop/inn→town、rock→battle、boss→tense、comic→story、battle2/army/night→battle、sad/eerie→story、liangshan→town；title/ending→liangshan，naval/march/jiangzhou→battle，tiger/fire→tense，nightduel→night，rescue→boss，reeds/brothers→story，escape→army；短曲缺失就不放；victory/defeat 缺失则接着放战斗曲）。过关 / 失败时仍先播原版音效 m12 / m05。顶栏「音乐开 / 关」按钮单独控制，记在浏览器里；还没有配乐时按钮显示为不可用。播放方式（负责人 2026-11-12 要求）：Suno 的曲子结尾多有渐弱，所以不直接循环，而是快到结尾时另一个播放器接下一首、交叉淡化。渐弱多长每首不同（0–8 秒，不少首是满音量收住的），`tools/bgm-tails.ts`（需要 ffmpeg，加新曲后重跑）量好写进 `index.json` 的 `tails`（文件 → 秒）：离结尾还剩这么多秒（至少 0.3 秒）时接，交叉淡化时长取它和 2.5 秒中小的；没写 tails 的按 5 秒。以前一律提前 5 秒接、淡 2.5 秒，结尾不渐弱的曲子会和下一首满音量叠着响好几秒（负责人 2026-12-08 反映三打祝家庄两首一起放，三打用的 infiltrate / manor / sanda / fire 渐弱都只有 1–2 秒）；换曲时 1 秒淡出淡入；过关 m12、失败 m05 播放期间音乐压到 20%，播完 0.6 秒恢复。音量跟"♪"档位走（见上面「音量」），「音乐开 / 关」按钮只管放不放。浏览器拦住自动播放时，第一次点击（包括点音乐按钮）就开始放，不会把它关掉。
 
 ---
 
