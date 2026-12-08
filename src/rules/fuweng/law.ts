@@ -15,6 +15,8 @@ export const ARREST_P = 0.06;
 export const REPORT_REWARD = 50;
 /** 窝藏逃犯（负责人 2026-12-08）：通缉几星以上的人停在别家州县，地主可以窝藏；窝主钱是过路银的几倍、最少多少（随物价） */
 export const HIDE_STARS = 5, HIDE_RATE = 1.5, HIDE_MIN = 50;
+/** 电脑逃犯估坐一回牢城营值多少银两（决定求不求窝藏） */
+export const HIDE_JAIL_VALUE = 400;
 /** 瞒田漏税（负责人 2026-12-08）：掷几点以下被查出来，补交几倍 */
 export const DODGE_CAUGHT = 2, DODGE_MUL = 2;
 /** 拿人失手赔给对方的汤药钱 */
@@ -170,14 +172,14 @@ export const lawMethods = {
     const s = this.s, p = s.players[who], t = BOARD[p.pos];
     const stars = this.wanted(who), owner = s.owner[p.pos];
     if (!stars || !this.open('law') || this.isFest('yuanxiao') || t.kind !== 'town' || owner === null || owner === who) return 'go';
-    // 负责人 2026-12-08：通缉 5、6 星的要犯，地主可以窝藏（收窝主钱代替过路银，官差这回不拿）
+    // 负责人 2026-12-08：通缉 5、6 星的要犯可以求地主窝藏（多交窝主钱代替过路银，官差这回不拿）；问的是逃犯自己，地主绿林 +1、不扣官府
     const o = s.players[owner];
     if (stars >= HIDE_STARS && !o.out && !o.jail) {
       const fee = this.hideFee(who, p.pos), rent = this.rentDue(who, p.pos);
       return this.ask({
-        kind: 'hide', who: owner, other: who, ref: p.pos, title: '窝藏逃犯',
-        text: `${p.name}是通缉${'★'.repeat(stars)}的要犯，躲进了你在${t.name}的地方。窝藏他：收 ${fee} 两窝主钱（代替过路银 ${rent} 两），官差这回不拿他，你绿林 +1、官府 -1。不管：照收过路银，他还可能被官差认出来（你领 ${this.starPay(REPORT_REWARD, stars)} 两举报赏）。`,
-        options: [{ key: 'hide', label: `窝藏（收 ${fee} 两，绿林 +1、官府 -1）` }, { key: 'no', label: '不管' }],
+        kind: 'hide', who, other: owner, ref: p.pos, title: '窝藏逃犯',
+        text: `你是通缉${'★'.repeat(stars)}的要犯，停在了${o.name}在${t.name}的地方。求他窝藏：多交窝主钱 ${fee} 两（代替过路银 ${rent} 两），官差这回不拿你，${o.name}绿林 +1。不求：照交过路银，还可能被官差认出来拿去牢城营。`,
+        options: [{ key: 'hide', label: `求窝藏（交 ${fee} 两）` }, { key: 'no', label: '不求' }],
       });
     }
     return this.arrestRoll(who);
@@ -236,20 +238,20 @@ export const lawMethods = {
 export const lawPrompts: PromptRules = {
   hide: {
     choose(this: Fuweng, key: string, pr: Prompt, who: number, mover: number) {
-      const s = this.s, f = pr.other!, i = pr.ref!;
+      const s = this.s, o = pr.other!, i = pr.ref!;
       if (key === 'hide') {
-        const fee = this.hideFee(f, i);
-        this.event(who, '窝藏逃犯', `${s.players[who].name}把通缉要犯${s.players[f].name}藏在${BOARD[i].name}的后院，收了 ${fee} 两窝主钱，官差搜了一圈没找着。`);
-        this.charge(f, fee, who);
-        this.repFx(who, 'lulin', 1);
-        this.repFx(who, 'gov', -1);
+        const fee = this.hideFee(who, i);
+        this.event(who, '窝藏逃犯', `通缉要犯${s.players[who].name}求${s.players[o].name}把他藏在${BOARD[i].name}的后院，交了 ${fee} 两窝主钱，官差搜了一圈没找着。`);
+        this.charge(who, fee, o);
+        this.repFx(o, 'lulin', 1);
         this.raided = i; // 这回不再交过路银
-      } else this.arrestRoll(f);
+      } else this.arrestRoll(who);
     },
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
-      const f = pr.other!, i = pr.ref!;
-      if (key === 'hide') return this.hideFee(f, i) + this.repValue(who, 'lulin', 1) + this.repValue(who, 'gov', -1);
-      return this.rentDue(f, i) + ARREST_P * 3 * this.starPay(REPORT_REWARD, this.wanted(f));
+      const i = pr.ref!;
+      if (key === 'hide') return -this.hideFee(who, i);
+      // 不求：照交过路银，还有三星封顶的机会被拿（坐牢折 HIDE_JAIL_VALUE 两）
+      return -this.rentDue(who, i) - ARREST_P * 3 * this.inf(HIDE_JAIL_VALUE);
     },
   },
   dodge: {

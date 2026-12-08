@@ -1612,7 +1612,7 @@ describe('水浒大富翁 · 关系 ±6、通缉 6 星（负责人 2026-12-08）
 });
 
 describe('水浒大富翁 · 违法事：窝藏逃犯、瞒田漏税（负责人 2026-12-08）', () => {
-  it('通缉 5 星停在别家州县：地主可以窝藏，收一倍半窝主钱，不交过路银、不被拿', () => {
+  it('通缉 5 星停在别家州县：问逃犯求不求窝藏，交一倍半窝主钱，不交过路银、不被拿，地主绿林 +1 不扣官府', () => {
     const g = new Fuweng({ seats: seats(['songjiang', 'wusong']), rounds: 0, seed: 3 });
     g.s.round = 2;
     const me = g.s.players[0], owner = g.s.players[1];
@@ -1625,13 +1625,13 @@ describe('水浒大富翁 · 违法事：窝藏逃犯、瞒田漏税（负责人
     (g as any).rand = () => 0;
     walk(g, 0, at - 4, 4);
     expect(g.s.prompt?.kind).toBe('hide');
-    expect(g.s.prompt?.who).toBe(1);
+    expect(g.s.prompt?.who).toBe(0);
     const fee = g.hideFee(0, at), oc = owner.cash, gov = owner.rep.gov, lu = owner.rep.lulin;
     g.choose(0);
     declineAll(g);
     expect(me.jail).toBe(0);
     expect(owner.cash).toBe(oc + fee);
-    expect(owner.rep.gov).toBe(gov - 1);
+    expect(owner.rep.gov).toBe(gov);
     expect(owner.rep.lulin).toBe(lu + 1);
   });
 
