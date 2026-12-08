@@ -1677,3 +1677,38 @@ describe('水浒大富翁 · 违法事：窝藏逃犯、瞒田漏税（负责人
     }
   });
 });
+
+describe('水浒大富翁 · 酒店第三级：黑店或大酒楼（负责人 2026-12-08）', () => {
+  const setup = (black: boolean) => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'linchong']), rounds: 0, seed: 3 });
+    const i = tile('浔阳楼');
+    g.s.owner[i] = 0;
+    g.s.level[i] = 1;
+    g.s.turn = 0;
+    g.s.players[0].pos = i;
+    g.s.players[0].cash = 5000;
+    g.s.phase = 'buy';
+    const r1 = g.rent(i, 7), gov = g.s.players[0].rep.gov;
+    g.buy(true, black);
+    return { g, i, r1, gov };
+  };
+
+  it('大酒楼过路银 ×3（客房 ×2），官府不变', () => {
+    const { g, i, r1, gov } = setup(false);
+    expect(g.s.level[i]).toBe(2);
+    expect(g.isBlack(i)).toBe(false);
+    expect(g.rent(i, 7)).toBe(Math.round((r1 * 3) / 2));
+    expect(g.s.players[0].rep.gov).toBe(gov);
+  });
+
+  it('黑店：过路银不变，开店官府 -1，来客歇一回合', () => {
+    const { g, i, r1, gov } = setup(true);
+    expect(g.isBlack(i)).toBe(true);
+    expect(g.rent(i, 7)).toBe(r1);
+    expect(g.s.players[0].rep.gov).toBe(gov - 1);
+    (g as any).rand = () => 0.99;
+    g.s.dice = [3, 4];
+    (g as any).payRent(1, i);
+    expect(g.s.players[1].skip).toBe(true);
+  });
+});

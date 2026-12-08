@@ -53,7 +53,7 @@ export const panelMethods = {
         }
       }
       if ((s.sealed?.[i] ?? 0) >= s.round) cell.append(el('span', 'fw-lv', '封'));
-      if (s.level[i]) cell.append(el('span', 'fw-lv', levelName(i, s.level[i])));
+      if (s.level[i]) cell.append(el('span', 'fw-lv', levelName(i, s.level[i], g.isBlack(i))));
       else if (t.price && o === null) cell.append(el('span', 'fw-price', `${t.price}`));
       else if (t.kind === 'pot' && s.pot) cell.append(el('span', 'fw-price', `${s.pot}`));
       const toks = el('span', 'fw-tokens');
@@ -226,7 +226,14 @@ export const panelMethods = {
         if (g.offer === 'buy') {
           acts.append(this.btn(`买下${t.name}（${g.priceFor(i)} 两）`, () => g.buy(true), true), this.btn('不买', () => g.buy(false)));
         } else {
-          acts.append(this.btn(`${t.kind === 'town' ? '盖' : '扩建'}${levelName(i, s.level[i] + 1)}（${g.buildCost(i)} 两）`, () => g.buy(true), true), this.btn('不盖', () => g.buy(false)));
+          if (t.kind === 'inn' && s.level[i] === 1) {
+            // 酒店第二级两路：大酒楼（过路银 ×3）或黑店（麻翻来客，官府 -1）
+            acts.append(
+              this.btn(`扩成大酒楼（${g.buildCost(i)} 两，过路银 ×3）`, () => g.buy(true), true),
+              this.btn(`开黑店（${g.buildCost(i)} 两，来客歇一回合，官府 -1）`, () => g.buy(true, true)),
+              this.btn('不盖', () => g.buy(false)),
+            );
+          } else acts.append(this.btn(`${t.kind === 'town' ? '盖' : '扩建'}${levelName(i, s.level[i] + 1)}（${g.buildCost(i)} 两）`, () => g.buy(true), true), this.btn('不盖', () => g.buy(false)));
         }
       }
     } else if (s.phase === 'choice' && s.prompt) {
@@ -287,7 +294,7 @@ export const panelMethods = {
     box.append(el('div', 'fw-note', t.note));
     const o = s.owner[i];
     if (t.price) {
-      box.append(el('div', undefined, o === null ? `地价 ${t.price} 两，无主` : `主人：${s.players[o].name}${s.level[i] ? ` · ${levelName(i, s.level[i])}` : ''}`));
+      box.append(el('div', undefined, o === null ? `地价 ${t.price} 两，无主` : `主人：${s.players[o].name}${s.level[i] ? ` · ${levelName(i, s.level[i], g.isBlack(i))}` : ''}`));
       if (g.isSealed(i)) box.append(el('div', 'fw-rent', `贴着官府的封条，到第 ${s.sealed[i]} 回合为止不收过路银`));
       if (t.kind === 'camp' || t.kind === 'inn') box.append(el('div', 'fw-rent', `可以扩建一次（${EXPAND_NAMES[t.kind]}，${g.inf(EXPAND_COST)} 两），过路银翻倍；停在自己的地上才能扩建`));
       if (t.kind === 'town') {
@@ -363,6 +370,7 @@ export const panelMethods = {
         break;
       case 'inn':
         out.push('买下或停在自家酒店：商帮 +1。');
+        out.push(`停在自家酒店能扩建：客房（过路银翻倍），再往上二选一：大酒楼（过路银 ×3）或黑店（过路银不变，来客被麻翻歇一回合，开店时官府 -1；武松不中招）${g.isBlack(i) ? '。这里现在是黑店' : ''}。`);
         out.push(`店主商帮 +2 以上停在自家酒店，客商住店另得 ${g.inf(SHANG_INN_BONUS)} 两；店主商帮 -2 以下过路银减半，-${REP_TOP} 以下不收。`);
         if (t.name === '十字坡酒店') out.push(`有主时：别家停下 ${Math.round(INN_TRICK_P * 100)}% 机会被孙二娘麻翻，歇一回合（武松不中招）。`);
         if (t.name === '浔阳楼') out.push(`有主时：别家停下 ${Math.round(INN_TRICK_P * 100)}% 机会酒后题诗被告，官府 -1。`);
