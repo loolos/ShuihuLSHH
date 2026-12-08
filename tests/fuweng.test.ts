@@ -1693,11 +1693,11 @@ describe('水浒大富翁 · 酒店第三级：黑店或大酒楼（负责人 20
     return { g, i, r1, gov };
   };
 
-  it('大酒楼过路银 ×3（客房 ×2），官府不变', () => {
+  it('大酒楼过路银 ×4（客房 ×2），官府不变', () => {
     const { g, i, r1, gov } = setup(false);
     expect(g.s.level[i]).toBe(2);
     expect(g.isBlack(i)).toBe(false);
-    expect(g.rent(i, 7)).toBe(Math.round((r1 * 3) / 2));
+    expect(g.rent(i, 7)).toBe(r1 * 2);
     expect(g.s.players[0].rep.gov).toBe(gov);
   });
 
