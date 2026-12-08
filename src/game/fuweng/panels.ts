@@ -230,7 +230,7 @@ export const panelMethods = {
             // 酒店第二级两路：大酒楼（过路银 ×4）或黑店（麻翻来客，官府 -1）
             acts.append(
               this.btn(`扩成大酒楼（${g.buildCost(i)} 两，过路银 ×4）`, () => g.buy(true), true),
-              this.btn(`开黑店（${g.buildCost(i)} 两，来客歇一回合，官府 -1）`, () => g.buy(true, true)),
+              this.btn(`开黑店（${g.buildCost(i)} 两，来客歇一回合，每麻翻一人官府 -1）`, () => g.buy(true, true)),
               this.btn('不盖', () => g.buy(false)),
             );
           } else acts.append(this.btn(`${t.kind === 'town' ? '盖' : '扩建'}${levelName(i, s.level[i] + 1)}（${g.buildCost(i)} 两）`, () => g.buy(true), true), this.btn('不盖', () => g.buy(false)));
@@ -370,7 +370,7 @@ export const panelMethods = {
         break;
       case 'inn':
         out.push('买下或停在自家酒店：商帮 +1。');
-        out.push(`停在自家酒店能扩建：客房（过路银翻倍），再往上二选一：大酒楼（过路银 ×4）或黑店（过路银不变，来客被麻翻歇一回合，开店时官府 -1；武松不中招）${g.isBlack(i) ? '。这里现在是黑店' : ''}。`);
+        out.push(`停在自家酒店能扩建：客房（过路银翻倍），再往上二选一：大酒楼（过路银 ×4）或黑店（过路银不变，来客被麻翻歇一回合，每麻翻一人店主官府 -1；武松不中招）${g.isBlack(i) ? '。这里现在是黑店' : ''}。`);
         out.push(`店主商帮 +2 以上停在自家酒店，客商住店另得 ${g.inf(SHANG_INN_BONUS)} 两；店主商帮 -2 以下过路银减半，-${REP_TOP} 以下不收。`);
         if (t.name === '十字坡酒店') out.push(`有主时：别家停下 ${Math.round(INN_TRICK_P * 100)}% 机会被孙二娘麻翻，歇一回合（武松不中招）。`);
         if (t.name === '浔阳楼') out.push(`有主时：别家停下 ${Math.round(INN_TRICK_P * 100)}% 机会酒后题诗被告，官府 -1。`);
