@@ -362,7 +362,7 @@ export const panelMethods = {
         out.push(`盖满以后地主停在自家这里，佃户交租：过路银的${OWN_RENT_SHARE === 0.25 ? '四分之一' : `${OWN_RENT_SHARE * 100}%`}${g.ownRent(i) ? `（现在 ${g.ownRent(i)} 两）` : ''}。`);
         if (SHANG_PORTS.includes(t.name)) out.push(`商埠：头一回买下商埠（${SHANG_PORTS.join('、')}里任一处）商帮 +1。`);
         if (law) out.push(`被通缉的人停在别家的州县上，每颗星有 ${Math.round(ARREST_P * 100)}% 机会被官差拿下（先交过路银再下狱），地主得报官赏银${fest ? '；元宵官差不拿人' : ''}。`);
-        if (law) out.push('通缉 5 星以上的人停在别家的州县上，地主可以窝藏他：收过路银一倍半的窝主钱，官差这回不拿，地主绿林 +1、官府 -1。');
+        if (law) out.push('通缉 5 星以上的人停在别家的州县上，可以求地主窝藏：交过路银一倍半的窝主钱，官差这回不拿，地主绿林 +1。');
         if (power) {
           out.push(`别人的地：官府 +${SEAL_REP} 以上可花 ${SEAL_COST} 点查封，这回不交过路银；绿林 +${RAID_REP} 以上可花 ${RAID_COST} 点劫寨（${LEVEL_NAMES[RAID_LEVEL]}以上）；商帮 +${TAKEOVER_REP} 以上可强买。`);
           out.push(`商帮 +${REP_TOP} 以上买地、盖楼九折。`);
