@@ -7,8 +7,8 @@ import type { Player, Prompt, PromptRules, StepResult } from './types.ts';
 
 /** 每颗通缉星的赏银 */
 export const BOUNTY_PER_STAR = 80;
-/** 悬赏、举报赏按星数的倍数（负责人 2026-12-06：随星数非线性涨）：1–5 星 */
-export const BOUNTY_STAR_K = [0, 1, 2.5, 4.5, 7, 10];
+/** 悬赏、举报赏按星数的倍数（负责人 2026-12-06：随星数非线性涨）：1–6 星（6 星负责人 2026-12-08 加） */
+export const BOUNTY_STAR_K = [0, 1, 2.5, 4.5, 7, 10, 13.5];
 /** 被通缉的停在别人州县上，每颗星被官差认出来押进牢城营的机会（原 12%，负责人 2026-12-05 嫌坐牢太多） */
 export const ARREST_P = 0.06;
 /** 官差在谁的州县上拿住人，地主每颗星领的举报赏（官府出钱；负责人 2026-12-05） */
@@ -17,10 +17,12 @@ export const REPORT_REWARD = 50;
 export const BOUNTY_FAIL = 60;
 /** 打点出狱的底价（再乘通缉星数倍数、关系、物价） */
 export const BAIL = 80; // 负责人 2026-12-07：打点出狱提高（原 50）
-/** 打点出狱按通缉星数的倍数：0–5 星（负责人 2026-12-05） */
-export const BAIL_STAR_K = [1, 1, 3, 6, 10, 15];
-/** 绿林 +3 / +4 / +5：坐牢时每回合开头被山寨兄弟劫牢的机会（负责人 2026-12-05） */
-export const JAILBREAK_P: Record<number, number> = { 3: 0.06, 4: 0.08, 5: 0.1 };
+/** 打点出狱按通缉星数的倍数：0–6 星（负责人 2026-12-05；6 星 2026-12-08） */
+export const BAIL_STAR_K = [1, 1, 3, 6, 10, 15, 21];
+/** 最多几星 */
+export const MAX_STARS = BAIL_STAR_K.length - 1;
+/** 绿林 +3 / +4 / +5 / +6：坐牢时每回合开头被山寨兄弟劫牢的机会（负责人 2026-12-05） */
+export const JAILBREAK_P: Record<number, number> = { 3: 0.06, 4: 0.08, 5: 0.1, 6: 0.12 };
 
 /**
  * 「吃官司」格：官府随机安插一个罪名（负责人 2026-12-07，情节照原著编）。
@@ -76,13 +78,13 @@ export const lawMethods = {
 
   /** 打点出狱要多少（负责人 2026-12-06：官府 -4 不再另外翻倍，星数倍数已经够了） */
   /** 打点出狱的价钱（负责人 2026-12-05：随通缉星数、官府、绿林关系浮动）：
-   *  底价 50 × 星数倍数（1–5 星 1/3/6/10/15 倍）；官府每 +1 少一成；绿林只在负数时算，每 -1 多一成（同伙出卖）；
+   *  底价 50 × 星数倍数（1–6 星 1/3/6/10/15/21 倍）；官府每 +1 少一成；绿林只在负数时算，每 -1 多一成（同伙出卖）；
    *  官府 -4 以下再翻倍；按 5 两取整，最少 20 两 */
   bailCost(this: Fuweng, who?: number): number {
     who ??= this.s.turn;
     const r = this.s.players[who].rep;
     // 负责人 2026-12-05：打点钱也跟着物价涨
-    let n = BAIL * BAIL_STAR_K[Math.min(5, this.wanted(who))] * this.priceK;
+    let n = BAIL * BAIL_STAR_K[Math.min(MAX_STARS, this.wanted(who))] * this.priceK;
     n *= 1 - 0.1 * Math.max(0, r.gov);
     n *= 1 + 0.1 * Math.max(0, -r.lulin);
     return Math.max(20, Math.round(n / 5) * 5);
@@ -90,7 +92,7 @@ export const lawMethods = {
 
   /** 悬赏、举报赏：每星底价 × 星数倍数（BOUNTY_STAR_K，非线性）× 物价，凑到 5 的倍数 */
   starPay(this: Fuweng, base: number, stars: number): number {
-    return Math.round((this.inf(base) * BOUNTY_STAR_K[Math.min(5, stars)]) / 5) * 5;
+    return Math.round((this.inf(base) * BOUNTY_STAR_K[Math.min(MAX_STARS, stars)]) / 5) * 5;
   },
 
   /** 坐牢时花银子打点出狱（之后照常掷骰） */

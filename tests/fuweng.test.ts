@@ -335,7 +335,7 @@ describe('水浒大富翁 · 江湖关系', () => {
     expect(me.cash).toBeLessThanOrEqual(a - cost);
   });
 
-  it('关系 ±5；±4 的额外效果（负责人 2026-12-05）', () => {
+  it('关系 ±6；±4 的额外效果（负责人 2026-12-05）', () => {
     const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 1 });
     const me = g.s.players[0];
     // 绿林 +4：用掉 1 点自己定点数，不算对子
@@ -765,7 +765,7 @@ describe('水浒大富翁 · 宋代玩法', () => {
     expect(me.rep.shang).toBe(1);
     expect(g.take().some((b) => b.t === 'log' && b.text.includes('花了 180 两'))).toBe(true);
     expect(run('江州', 'shang', 4).g.donateCost(0, '江州')).toBe(540);
-    expect(run('江州', 'shang', 5).g.s.prompt?.kind === 'donate').toBe(false);
+    expect(run('江州', 'shang', 6).g.s.prompt?.kind === 'donate').toBe(false);
     // 十字坡有主：钱归店主
     const r = run('十字坡酒店', 'lulin', 0, 1);
     if (r.g.s.prompt?.kind === 'donate') {
@@ -1592,5 +1592,21 @@ describe('水浒大富翁 · 结交的地是自己的减半（负责人 2026-12-
     g.s.owner[tile('江州')] = 0;
     expect(g.donateCost(0, '江州')).toBe(90);
     expect(g.donateCost(1, '江州')).toBe(180 * (1 + Math.max(0, g.s.players[1].rep.shang) / 2));
+  });
+});
+
+describe('水浒大富翁 · 关系 ±6、通缉 6 星（负责人 2026-12-08）', () => {
+  it('官府能降到 -6，6 星有打点价和悬赏', () => {
+    const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 1 });
+    const me = g.s.players[0];
+    me.rep.gov = -5;
+    me.rep.lulin = 0;
+    (g as any).applyFx(0, { t: 'rep', f: 'gov', n: -3 });
+    expect(me.rep.gov).toBe(-6);
+    expect(g.wanted(0)).toBe(6);
+    expect(g.bailCost(0)).toBe(80 * 21);
+    expect(g.starPay(50, 6)).toBe(675);
+    (g as any).applyFx(0, { t: 'rep', f: 'shang', n: 9 });
+    expect(me.rep.shang).toBe(6);
   });
 });
