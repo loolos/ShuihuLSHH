@@ -572,6 +572,8 @@ export class Battle {
   ambushers = new Set<number>();
   /** 时光倒流：最近 REWIND_TURNS 个我方回合开始时的完整状态（JSON，不含随机数状态），旧的在前【新】 */
   history: { turn: number; state: string }[] = [];
+  /** 每次记下一份我方回合开始的状态后调用（网页版据此自动存档，刷新后能从这一回合接着打） */
+  onRecord?: () => void;
   /** 每个单位出手用过的技能号（按顺序，含普通攻击和反击），扩展包的 used 触发用 */
   used: Record<number, number[]> = {};
   /** 刚做过、还没判过 did 触发的操作（教学关，§15.26）；判完就清空，不进存档 */

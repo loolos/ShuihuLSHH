@@ -25,6 +25,28 @@ export const rewindMethods = {
     if (this.status !== 'playing' || this.phase !== 'player') return;
     this.history.push({ turn: this.turn, state: this.state() });
     while (this.history.length > REWIND_TURNS) this.history.shift();
+    this.onRecord?.();
+  },
+
+  /**
+   * 读自动存档：刚建好、还没 begin() 的战斗直接换成存档里最后一份我方回合开始的状态（开战剧本不再演），
+   * 时光倒流的记录一并接上。单位数或编号对不上（关卡改过）时抛错，调用方改为从头开打。
+   */
+  resume(this: Battle, history: { turn: number; state: string }[], seed?: number): BattleEvent[] {
+    const last = history.at(-1);
+    if (!last) throw new Error('自动存档是空的');
+    const s = JSON.parse(last.state);
+    const units = s.units as Unit[];
+    if (!Array.isArray(units) || units.length !== this.units.length || units.some((u, i) => u.uid !== this.units[i].uid))
+      throw new Error('关卡已改动，自动存档对不上');
+    this.out = [];
+    this.history = history.slice(-REWIND_TURNS);
+    this.restoreState(s);
+    this.rng.reseed(seed);
+    this.emit({ type: 'phase', side: 'player', turn: this.turn });
+    const prompt = this.data.prompts?.[0];
+    if (this.awaitingSignal && prompt) this.emit({ type: 'ask', prompt });
+    return this.flush();
   },
 
   /** 本回合开始后有没有变化（行动过、或者已经分出胜负） */
@@ -48,7 +70,16 @@ export const rewindMethods = {
     this.out = [];
     if (this.rewindTarget() === null) return [];
     if (!this.changedSinceTurnStart()) this.history.pop();
-    const s = JSON.parse(this.history.at(-1)!.state);
+    this.restoreState(JSON.parse(this.history.at(-1)!.state));
+    this.rng.reseed(seed);
+    this.emit({ type: 'phase', side: 'player', turn: this.turn });
+    const prompt = this.data.prompts?.[0];
+    if (this.awaitingSignal && prompt) this.emit({ type: 'ask', prompt });
+    return this.flush();
+  },
+
+  /** 把 state() 存下的状态装回这场战斗（时光倒流、读自动存档共用） */
+  restoreState(this: Battle, s: any) {
     // 单位按原对象原地恢复（画面和 AI 拿着的引用不失效）
     s.units.forEach((u: Unit, i: number) => Object.assign(this.units[i], u));
     this.items.splice(0, this.items.length, ...s.items);
@@ -99,10 +130,5 @@ export const rewindMethods = {
     if (s.homes) for (const [id, h] of s.homes) this.homes.set(id, h);
     if (s.cartAt !== undefined) this.cartAt = s.cartAt;
     if (s.escaped !== undefined) this.escaped = s.escaped;
-    this.rng.reseed(seed);
-    this.emit({ type: 'phase', side: 'player', turn: this.turn });
-    const prompt = this.data.prompts?.[0];
-    if (this.awaitingSignal && prompt) this.emit({ type: 'ask', prompt });
-    return this.flush();
   },
 };
