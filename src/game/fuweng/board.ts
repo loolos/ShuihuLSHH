@@ -483,7 +483,7 @@ export class FuwengBoard {
       const w = this.world(sp.lot.x + 0.5, sp.lot.y + 0.5);
       const y = w.y + HALF_H * 1.45;
       const sealed = (s.sealed?.[i] ?? 0) >= s.round;
-      let sub = t.price ? (s.level[i] ? levelName(i, s.level[i]) : s.owner[i] === null ? `${t.price}` : '') : t.kind === 'pot' && s.pot ? `${s.pot} 两` : '';
+      let sub = t.price ? (s.level[i] ? levelName(i, s.level[i], !!s.black?.[i]) : s.owner[i] === null ? `${t.price}` : '') : t.kind === 'pot' && s.pot ? `${s.pot} 两` : '';
       if (sealed) sub = `封到第 ${s.sealed[i]} 轮${sub ? ` · ${sub}` : ''}`;
       // 地理大地图比正方形棋盘大得多，地名牌放大一些
       ctx.save();

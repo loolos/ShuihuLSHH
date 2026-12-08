@@ -42,16 +42,22 @@ export const EXPAND_COST = 150;
 /** 别人停在有主的十字坡、浔阳楼，碰上酒店绝活的机会 */
 export const INN_TRICK_P = 0.25;
 
-/** 这块地的第 lv 级叫什么（州县：茶坊……庄园；山寨、酒店：水寨、客房） */
-export function levelName(i: number, lv: number): string {
+/** 酒店第二次扩建（负责人 2026-12-08）分两路：黑店（来客麻翻歇一回合，过路银不变，开店时官府 -1）或大酒楼（过路银 ×3） */
+export const INN_TOP_NAMES = { black: '黑店', big: '大酒楼' } as const;
+/** 大酒楼的过路银倍数（客房 ×2） */
+export const BIG_INN_MULT = 3;
+
+/** 这块地的第 lv 级叫什么（州县：茶坊……庄园；山寨、酒店：水寨、客房；酒店第二级：黑店 / 大酒楼，black = 开的是黑店） */
+export function levelName(i: number, lv: number, black = false): string {
   const t = BOARD[i];
+  if (t.kind === 'inn' && lv >= 2) return black ? INN_TOP_NAMES.black : INN_TOP_NAMES.big;
   return t.kind === 'town' ? LEVEL_NAMES[lv] : lv ? EXPAND_NAMES[t.kind] ?? '' : '';
 }
 
 /** 这块地最多几级 */
 export function maxLevelOf(i: number): number {
   const k = BOARD[i].kind;
-  return k === 'town' ? MAX_LEVEL : k === 'camp' || k === 'inn' ? 1 : 0;
+  return k === 'town' ? MAX_LEVEL : k === 'inn' ? 2 : k === 'camp' ? 1 : 0;
 }
 
 /** 这块地盖一级的原价 */
