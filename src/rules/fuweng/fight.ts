@@ -123,7 +123,7 @@ export const fightMethods = {
     if (f.ranged) add(aParts, '百步穿杨', ARROW_POWER);
     if (f.kind === 'raid') {
       const lu = this.raidLulin ?? P[f.atk].rep.lulin;
-      add(aParts, '山寨兄弟助阵', lu >= REP_MAX ? 2 : lu >= 2 ? 1 : 0);
+      add(aParts, '山寨兄弟助阵', lu >= 5 ? 2 : lu >= 2 ? 1 : 0);
       add(aParts, `自家山寨 ${this.countKind(f.atk, 'camp')} 座出人`, this.countKind(f.atk, 'camp'));
       if (P[f.def].rep.gov >= 2) add(dParts, '官府派兵', 1);
       if (this.s.level[f.tile!] >= MAX_LEVEL) add(dParts, '庄客护院', 1);

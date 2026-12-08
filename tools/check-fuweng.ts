@@ -25,7 +25,7 @@ for (let seed = 1; seed <= games; seed++) {
       if (!p.out && p.cash < 0) bad('negative cash alive', `${seed} ${p.hero} ${p.cash} phase ${s.phase}`);
       if (p.pos < 0 || p.pos >= BOARD.length || !Number.isInteger(p.pos)) bad('bad pos', `${seed} ${p.pos}`);
       if (p.jail && p.pos !== JAIL) bad('jailed off jail', `${seed} ${p.hero} pos ${p.pos}`);
-      for (const f of ['gov', 'lulin', 'shang'] as const) if (p.rep[f] < -5 || p.rep[f] > 5 || !Number.isInteger(p.rep[f])) bad('rep range', `${seed} ${f} ${p.rep[f]}`);
+      for (const f of ['gov', 'lulin', 'shang'] as const) if (p.rep[f] < -6 || p.rep[f] > 6 || !Number.isInteger(p.rep[f])) bad('rep range', `${seed} ${f} ${p.rep[f]}`);
       if (p.yin < 0 || p.yin > 6) bad('yin range', `${seed} ${p.yin}`);
       if (p.out && s.owner.some((o) => o === i)) bad('out still owns', `${seed} ${p.hero}`);
       
