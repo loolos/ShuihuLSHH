@@ -26,7 +26,7 @@ export const HEROES: HeroDef[] = [
   {
     id: 'wuyong', name: '吴用', nick: '智多星', skill: '运筹帷幄', face: 10,
     text: '掷完骰子可以重掷。',
-    detail: '掷完、走之前可以重掷（会先标出落点）；开局 2 次，每经过梁山泊补 1 次，最多存 2 次。',
+    detail: '掷完、走之前可以重掷（会先标出落点）；开局 2 次，每经过梁山泊补 1 次，最多存 3 次。',
   },
   {
     id: 'linchong', name: '林冲', nick: '豹子头', skill: '禁军教头', face: 11,
@@ -41,7 +41,7 @@ export const HEROES: HeroDef[] = [
   {
     id: 'chaijin', name: '柴进', nick: '小旋风', skill: '大官人', face: 26,
     text: '本钱多，买地盖楼九折，通缉最多 2 星。',
-    detail: '开局多带 300 两，买地、盖楼、扩建九折；停在自己的州县上一次能连盖两级（别人一次一级；山寨、酒店也是一次一级）；家有丹书铁券，前三年通缉最多 2 星（第四年起高太尉一党不认铁券）。',
+    detail: '开局多带 300 两，买地、盖楼、扩建九折；停在自己的州县上一次能连盖两级（别人一次一级；山寨、酒店也是一次一级）；家有丹书铁券，通缉最多 2 星。',
   },
   {
     id: 'wusong', name: '武松', nick: '行者', skill: '打虎英雄', face: 'faces/wusong.png',
@@ -79,13 +79,11 @@ export const HERO_POWER: Record<string, number> = {
   wusong: 1, luzhishen: 2, linchong: 2, wuyong: 0, shiqian: 0, daizong: 1, songjiang: 0, chaijin: 0, huarong: 0, likui: 2,
 };
 /** 吴用重掷：开局几次、经过梁山泊补几次、最多存几次（负责人 2026-12-06：整局 2 次太少）：原先开局 1 次、每两回梁山泊补 1 次、最多 1 次；本事改成 0 后（同日）开局 2 次、每回梁山泊补 1 次、最多 3 次 */
-export const WUYONG_REROLLS = 2, WUYONG_REFILL_LAPS = 1, WUYONG_MAX = 2;
+export const WUYONG_REROLLS = 2, WUYONG_REFILL_LAPS = 1, WUYONG_MAX = 3;
 /** 柴进买地、盖楼、扩建的折扣（负责人 2026-12-05：八折 → 六五折；2026-12-06 连盖两级成了柴进专属，回调到九折） */
 export const CHAIJIN_RATE = 0.9;
 /** 柴进家大业大，停一次能连盖两级（负责人 2026-12-06：连盖两级改成柴进专属，别人一次一级；2026-12-08 只限州县，山寨、酒店一次一级） */
 export const CHAIJIN_BUILD_PER_STOP = 2;
-/** 柴进丹书铁券：官府关系最低 -2（通缉最多 2 星）；负责人 2026-12-08 起只管前三年（到第 CHAIJIN_GOV_UNTIL 轮） */
-export const CHAIJIN_GOV_UNTIL = 36;
 export const CHAIJIN_GOV_MIN = -2;
 /** 宋江在梁山泊多领：70 + 每轮 5 两（负责人 2026-12-06 要宋江再强一点，原 100 + 每轮 2；及时雨名声越传越远，长局更值钱） */
 export const SONGJIANG_BONUS = 30, SONGJIANG_PER_ROUND = 5;
