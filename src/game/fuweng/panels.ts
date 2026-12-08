@@ -53,7 +53,7 @@ export const panelMethods = {
         }
       }
       if ((s.sealed?.[i] ?? 0) >= s.round) cell.append(el('span', 'fw-lv', '封'));
-      if (s.level[i]) cell.append(el('span', 'fw-lv', levelName(i, s.level[i], g.isBlack(i))));
+      if (s.level[i]) cell.append(el('span', 'fw-lv', levelName(i, s.level[i], g.isAlt(i))));
       else if (t.price && o === null) cell.append(el('span', 'fw-price', `${t.price}`));
       else if (t.kind === 'pot' && s.pot) cell.append(el('span', 'fw-price', `${s.pot}`));
       const toks = el('span', 'fw-tokens');
@@ -233,6 +233,13 @@ export const panelMethods = {
               this.btn(`开黑店（${g.buildCost(i)} 两，来客歇一回合，每麻翻一人官府 -1）`, () => g.buy(true, true)),
               this.btn('不盖', () => g.buy(false)),
             );
+          } else if (t.kind === 'camp' && s.level[i] === 1) {
+            // 山寨第二级两路：剪径寨（再抢来客一笔，寨主官府 -1）或投名状（来客官府 -1，寨主绿林 +1）
+            acts.append(
+              this.btn(`开剪径寨（${g.buildCost(i)} 两，来客再被抢 5% 现银，每抢一次官府 -1）`, () => g.buy(true), true),
+              this.btn(`立投名状（${g.buildCost(i)} 两，来客官府 -1，你绿林 +1）`, () => g.buy(true, true)),
+              this.btn('不盖', () => g.buy(false)),
+            );
           } else acts.append(this.btn(`${t.kind === 'town' ? '盖' : '扩建'}${levelName(i, s.level[i] + 1)}（${g.buildCost(i)} 两）`, () => g.buy(true), true), this.btn('不盖', () => g.buy(false)));
         }
       }
@@ -294,7 +301,7 @@ export const panelMethods = {
     box.append(el('div', 'fw-note', t.note));
     const o = s.owner[i];
     if (t.price) {
-      box.append(el('div', undefined, o === null ? `地价 ${t.price} 两，无主` : `主人：${s.players[o].name}${s.level[i] ? ` · ${levelName(i, s.level[i], g.isBlack(i))}` : ''}`));
+      box.append(el('div', undefined, o === null ? `地价 ${t.price} 两，无主` : `主人：${s.players[o].name}${s.level[i] ? ` · ${levelName(i, s.level[i], g.isAlt(i))}` : ''}`));
       if (g.isSealed(i)) box.append(el('div', 'fw-rent', `贴着官府的封条，到第 ${s.sealed[i]} 回合为止不收过路银`));
       if (t.kind === 'camp' || t.kind === 'inn') box.append(el('div', 'fw-rent', `可以扩建一次（${EXPAND_NAMES[t.kind]}，${g.inf(EXPAND_COST)} 两），过路银翻倍；停在自己的地上才能扩建`));
       if (t.kind === 'town') {
@@ -365,6 +372,7 @@ export const panelMethods = {
       case 'camp':
         out.push('买下或停在自家山寨：绿林 +1；每座自家山寨在劫纲、劫寨时比武 +1。');
         out.push('山寨越多过路银越高（每多一座翻一倍）；鲁智深的山寨再翻倍。');
+        out.push(`停在自家山寨能扩建：水寨（过路银翻倍），再往上二选一（过路银都和水寨一样）：剪径寨（来客交完过路银再被抢 5% 现银，每抢一次寨主官府 -1）或投名状（来客官府 -1，寨主绿林 +1）${s.level[i] >= 2 ? `。这里现在是${levelName(i, 2, g.isAlt(i))}` : ''}。`);
         out.push(`来的人绿林 +2 以上，过路银减半；绿林 -${REP_TOP} 以下停在别家山寨，喽啰先抢 ${g.inf(LULIN_FOE_ROB)} 两。`);
         if (fest) out.push('九月重阳过路银翻倍。');
         break;

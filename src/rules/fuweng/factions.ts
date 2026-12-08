@@ -107,7 +107,7 @@ export const factionMethods = {
     if (p.cash < cost) return 'go';
     return this.ask({
       kind: 'takeover', who, other: o, ref: i, title: '商帮作保',
-      text: `商帮的行老都认得你，愿意作保替你出面，把${s.players[o].name}的${t.name}${s.level[i] ? `（连${levelName(i, s.level[i], this.isBlack(i))}）` : ''}盘下来，对方不能不卖。要付 ${cost} 两（地价一倍半${s.level[i] ? ' + 建筑花费' : ''} + ${TAKEOVER_RENTS} 次过路银），用掉商帮的人情（商帮 -${TAKEOVER_REP}）。盘下来这回就不用交过路银（免 ${rent} 两）。`,
+      text: `商帮的行老都认得你，愿意作保替你出面，把${s.players[o].name}的${t.name}${s.level[i] ? `（连${levelName(i, s.level[i], this.isAlt(i))}）` : ''}盘下来，对方不能不卖。要付 ${cost} 两（地价一倍半${s.level[i] ? ' + 建筑花费' : ''} + ${TAKEOVER_RENTS} 次过路银），用掉商帮的人情（商帮 -${TAKEOVER_REP}）。盘下来这回就不用交过路银（免 ${rent} 两）。`,
       options: [{ key: 'buy', label: `盘下来（${cost} 两，商帮 -${TAKEOVER_REP}，免 ${rent} 两过路银）` }, { key: 'no', label: '算了' }],
     });
   },
@@ -123,7 +123,7 @@ export const factionMethods = {
     const canSeal = ['town', 'camp', 'inn'].includes(t.kind) && p.rep.gov >= SEAL_REP && rent > 0;
     if (!canRaid && !canSeal) return 'go';
     const options = [{ key: 'pay', label: `照常交过路银（${rent} 两）` }];
-    const text: string[] = [`${O.name}的${t.name}${s.level[i] ? `盖到了${levelName(i, s.level[i], this.isBlack(i))}` : ''}，要交过路银 ${rent} 两。`];
+    const text: string[] = [`${O.name}的${t.name}${s.level[i] ? `盖到了${levelName(i, s.level[i], this.isAlt(i))}` : ''}，要交过路银 ${rent} 两。`];
     if (canSeal) {
       options.unshift({ key: 'seal', label: `告官查封（官府 -${SEAL_COST}，免 ${rent} 两）` });
       text.push(`你在官府里有人，可以用掉 ${SEAL_COST} 点官府人情告官查封：这回不交过路银（免 ${rent} 两），再掷一颗骰子，掷几点${t.name}就贴几回合封条，谁来都不收过路银；楼不拆。`);

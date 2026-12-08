@@ -47,17 +47,23 @@ export const INN_TOP_NAMES = { black: '黑店', big: '大酒楼' } as const;
 /** 大酒楼的过路银倍数（客房 ×2） */
 export const BIG_INN_MULT = 4;
 
-/** 这块地的第 lv 级叫什么（州县：茶坊……庄园；山寨、酒店：水寨、客房；酒店第二级：黑店 / 大酒楼，black = 开的是黑店） */
-export function levelName(i: number, lv: number, black = false): string {
+/** 山寨第二次扩建（负责人 2026-12-08）分两路：剪径寨（来客再被抢一成半成现银归寨主，每抢一次寨主官府 -1）或投名状（来客官府 -1、寨主绿林 +1）；过路银都和水寨一样 */
+export const CAMP_TOP_NAMES = { rob: '剪径寨', oath: '投名状' } as const;
+/** 剪径寨抢走来客现银的比例 */
+export const CAMP_ROB_PCT = 0.05;
+
+/** 这块地的第 lv 级叫什么（州县：茶坊……庄园；山寨、酒店：水寨、客房；第二级两路，alt = 选了第二路：酒店黑店（否则大酒楼）、山寨投名状（否则剪径寨）） */
+export function levelName(i: number, lv: number, alt = false): string {
   const t = BOARD[i];
-  if (t.kind === 'inn' && lv >= 2) return black ? INN_TOP_NAMES.black : INN_TOP_NAMES.big;
+  if (t.kind === 'inn' && lv >= 2) return alt ? INN_TOP_NAMES.black : INN_TOP_NAMES.big;
+  if (t.kind === 'camp' && lv >= 2) return alt ? CAMP_TOP_NAMES.oath : CAMP_TOP_NAMES.rob;
   return t.kind === 'town' ? LEVEL_NAMES[lv] : lv ? EXPAND_NAMES[t.kind] ?? '' : '';
 }
 
 /** 这块地最多几级 */
 export function maxLevelOf(i: number): number {
   const k = BOARD[i].kind;
-  return k === 'town' ? MAX_LEVEL : k === 'inn' ? 2 : k === 'camp' ? 1 : 0;
+  return k === 'town' ? MAX_LEVEL : k === 'inn' || k === 'camp' ? 2 : 0;
 }
 
 /** 这块地盖一级的原价 */
