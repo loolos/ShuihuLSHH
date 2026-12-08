@@ -24,7 +24,7 @@ import { MISS_FLOAT, damageFloat, recoveryFloats } from './float-text.ts';
 import { atStepRun, batchFamily, batchLength, walkBatch } from './event-batch.ts';
 import { applyTint, isStageTint, snowfall, snowing, type StageTint } from './tint.ts';
 import { actionMs, castPlayMs, castPlaybackRate, castSegmentMs } from './cast-timing.ts';
-import { ACTION, HEAD_STD, ACTION_FRAME_MS, animFor, EFFECT_FRAME_MS, effectAnim, blazeAnim, classHead, idleAction, PACK_IDLE, textureFor } from './sprites.ts';
+import { ACTION, HEAD_STD, ACTION_FRAME_MS, animFor, EFFECT_FRAME_MS, effectAnim, blazeAnim, classHead, idleAction, PACK_IDLE, textureFor, pruneSprites } from './sprites.ts';
 import type { BattleUI, Command } from './ui.ts';
 import { prisonCartCanvas } from './prison-cart.ts';
 import { packFaceUrl } from './packs.ts';
@@ -1190,6 +1190,8 @@ export class BattleScene extends Phaser.Scene {
     } finally {
       this.ending = false;
     }
+    // 大关里人物、特效帧纹理一回合比一回合多，超过上限就删掉眼下没在用的（用到再建）
+    pruneSprites(this.game);
     // 新的我方回合如果没人能动（比如全员昏迷），接着自动结束
     this.autoEndTurn();
   }
