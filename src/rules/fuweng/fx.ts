@@ -52,6 +52,9 @@ export const fxMethods = {
     this.beats.push({ t: 'card', who, deck, card: { ...c, text: this.infText(c.text) } });
     for (const f of c.also ?? []) this.applyFx(who, f);
     this.applyFx(who, c.fx);
+    // 挪到地方以后的小插曲（到了那里照常结算之后）
+    const p = s.players[who];
+    for (const f of c.then ?? []) if (!p.out && !p.jail) this.applyFx(who, f);
   },
 
   applyFx(this: Fuweng, who: number, fx: Fx): void {
@@ -211,8 +214,33 @@ export const fxMethods = {
         while (BOARD[k].kind !== 'camp');
         this.moveTo(who, k);
         this.land(who, false);
+        // 负责人 2026-12-08：投奔别人的（或没主的）山寨算入伙，绿林 +1；自家山寨照常 +1，不重复给
+        if (!p.out && !p.jail && s.owner[k] !== who) {
+          this.log(`${p.name}在${BOARD[k].name}拜了山头入伙。`, who);
+          this.repFx(who, 'lulin', 1);
+        }
         break;
       }
+      case 'roll': {
+        const pick = fx.outcomes.find((o) => o.hero === p.hero);
+        let o = pick;
+        if (!o) {
+          const d = this.die();
+          o = fx.outcomes.find((x) => !x.hero && x.notHero !== p.hero && d >= x.min && d <= x.max);
+          if (!o) {
+            this.log(`${p.name}掷出 ${d} 点，${fx.title}没出什么事。`, who);
+            break;
+          }
+          this.event(who, fx.title, `掷出 ${d} 点：${this.infText(o.text)}`);
+        } else this.event(who, fx.title, this.infText(o.text));
+        this.applyAll(who, o.fx);
+        break;
+      }
+      case 'again':
+        if (p.out || p.jail) break;
+        s.again = true;
+        s.againWhy = fx.why;
+        break;
     }
   },
 

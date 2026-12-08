@@ -1524,3 +1524,73 @@ describe('水浒大富翁 · 封条跟着原主走', () => {
     expect(g.isSealed(i)).toBe(false);
   });
 });
+
+describe('水浒大富翁 · 挪人的锦囊带小插曲（负责人 2026-12-08）', () => {
+  const card = (title: string) => CARDS.jinnang.find((c) => c.title === title)!;
+  const draw = (g: Fuweng, who: number, title: string, roll: number) => {
+    const c = card(title);
+    g.s.players[who].pos = 1;
+    g.s.phase = 'done';
+    // 骰子固定掷 roll 点（rand 的值落到那一点）
+    (g as any).rand = () => (roll - 0.5) / 6;
+    for (const f of c.also ?? []) (g as any).applyFx(who, f);
+    (g as any).applyFx(who, c.fx);
+    for (const f of c.then ?? []) (g as any).applyFx(who, f);
+  };
+
+  it('神行千里：到了江州再走一次，日志不说对子', () => {
+    const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 3 });
+    draw(g, 0, '神行千里', 3);
+    expect(g.s.again).toBe(true);
+    g.s.phase = 'done';
+    g.take();
+    g.next();
+    expect(g.s.phase).toBe('start');
+    expect(g.take().some((b) => b.t === 'log' && b.text.includes('神行法') && !b.text.includes('对子'))).toBe(true);
+  });
+
+  it('清风寨赏灯：1 点被认出官府 -1，花荣不会；6 点绿林 +1', () => {
+    const g = new Fuweng({ seats: seats(['wusong', 'huarong']), rounds: 0, seed: 3 });
+    draw(g, 0, '清风寨赏灯', 1);
+    expect(g.s.players[0].rep.gov).toBe(-1);
+    const hr = g.s.players[1].rep.gov;
+    draw(g, 1, '清风寨赏灯', 1);
+    expect(g.s.players[1].rep.gov).toBe(hr);
+    const l = g.s.players[0].rep.lulin;
+    draw(g, 0, '清风寨赏灯', 6);
+    expect(g.s.players[0].rep.lulin).toBe(l + 1);
+  });
+
+  it('浪里白条：1 点歇一回合，李逵一定歇一回合再绿林 +1', () => {
+    const g = new Fuweng({ seats: seats(['wusong', 'likui']), rounds: 0, seed: 3 });
+    draw(g, 0, '浪里白条', 2);
+    expect(g.s.players[0].skip).toBe(true);
+    const l = g.s.players[1].rep.lulin;
+    draw(g, 1, '浪里白条', 6);
+    expect(g.s.players[1].skip).toBe(true);
+    expect(g.s.players[1].rep.lulin).toBe(l + 1);
+  });
+
+  it('雪夜上梁山 4 点以上绿林 +1；东京献艺补 30 两赏钱', () => {
+    const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 3 });
+    const l = g.s.players[0].rep.lulin;
+    draw(g, 0, '雪夜上梁山', 4);
+    expect(g.s.players[0].rep.lulin).toBe(l + 1);
+    g.s.players[0].pos = 1;
+    const c = g.s.players[0].cash;
+    draw(g, 0, '东京献艺', 3);
+    // 东京可能没主要买，现银只多了赏钱
+    expect(g.s.players[0].cash).toBe(c + 30);
+  });
+});
+
+describe('水浒大富翁 · 结交的地是自己的减半（负责人 2026-12-08）', () => {
+  it('江州是自己的，商帮结交 180 → 90', () => {
+    const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 3 });
+    g.s.players[0].rep.shang = 0;
+    expect(g.donateCost(0, '江州')).toBe(180);
+    g.s.owner[tile('江州')] = 0;
+    expect(g.donateCost(0, '江州')).toBe(90);
+    expect(g.donateCost(1, '江州')).toBe(180 * (1 + Math.max(0, g.s.players[1].rep.shang) / 2));
+  });
+});

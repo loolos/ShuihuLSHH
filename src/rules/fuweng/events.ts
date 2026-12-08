@@ -38,7 +38,21 @@ export type Fx =
   /** 方田均税：每家按地产（地价 + 建筑花费）交 LAND_TAX_PCT，其中 LAND_TAX_POT 堆到黄泥冈 */
   | { t: 'landTax' }
   /** 贩私盐：盐引行价跌，其他人可以举报 */
-  | { t: 'smuggle' };
+  | { t: 'smuggle' }
+  /** 掷一颗骰子看落在哪一档（锦囊把人挪到地方以后的小插曲；负责人 2026-12-08） */
+  | { t: 'roll'; title: string; outcomes: RollOutcome[] }
+  /** 这回合再走一次（神行法），why 是日志里的说法 */
+  | { t: 'again'; why: string };
+
+/** 掷骰的一档：点数在 [min, max] 之间；写了 hero 的只给那位好汉、不用掷，写了 notHero 的那位好汉跳过这一档 */
+export interface RollOutcome {
+  min: number;
+  max: number;
+  hero?: HeroId;
+  notHero?: HeroId;
+  text: string;
+  fx: Fx[];
+}
 
 export interface EventOption {
   label: string;
