@@ -17,6 +17,8 @@ export const DONATE_PLACES: Record<string, { f: Faction; base: number; title: st
   十字坡酒店: { f: 'lulin', base: 100, title: '包下孙二娘的酒店', text: '十字坡孙二娘的酒店南来北往的好汉都认得，包下来请一回，江湖上传开你的名头。', label: '包店请客' },
   江州: { f: 'shang', base: 180, title: '浔阳楼宴请客商', text: '江州是江南的大码头，在浔阳楼摆一桌请各路客商，商帮记你一份情。', label: '摆酒' },
 };
+/** 结交的那块地是自己的：价钱打几折（负责人 2026-12-08：减半） */
+export const DONATE_OWN_RATE = 0.5;
 /** 停在牢城营探监：使钱买通差拨，给牢里的一家罪加一等（官府 -1、通缉多一星；负责人 2026-12-06），跟着物价涨 */
 export const BRIBE_COST = 50; // 负责人 2026-12-06：100 → 50
 /** 劫寨（负责人 2026-12-05）：盖到第几级起别家能劫；最多拆几级；每点赢面抢走几成过路银；输了的汤药钱（每差一点再加一份）；输几点以上被庄客拿住送官 */
@@ -57,10 +59,11 @@ export const factionMethods = {
     return true;
   },
 
-  /** 拿钱换声望要花多少 */
+  /** 拿钱换声望要花多少；这块地是自己的减半（负责人 2026-12-08） */
   donateCost(this: Fuweng, who: number, name: string): number {
     const d = DONATE_PLACES[name], r = this.s.players[who].rep[d.f];
-    return Math.round((this.inf(d.base) * Math.max(1, 1 + r / 2)) / 5) * 5;
+    const own = this.s.owner[BOARD.findIndex((t) => t.name === name)] === who;
+    return Math.max(5, Math.round((this.inf(d.base) * Math.max(1, 1 + r / 2) * (own ? DONATE_OWN_RATE : 1)) / 5) * 5);
   },
 
   offerDonate(this: Fuweng, who: number): 'go' | 'ask' {
@@ -72,7 +75,7 @@ export const factionMethods = {
     const extra = d.f === 'gov' && this.wanted(who) ? '被通缉的送了礼，下回被官差认出时高知府打个招呼放过一次。' : '';
     return this.ask({
       kind: 'donate', who, ref: p.pos, title: d.title,
-      text: `${d.text}花 ${cost} 两${toOwner ? `（给店主${s.players[o!].name}）` : ''}，${FACTION_NAMES[d.f]} +1。关系越高，要花的越多。${extra}`,
+      text: `${d.text}花 ${cost} 两${toOwner ? `（给店主${s.players[o!].name}）` : o === who ? '（自家的地方，半价）' : ''}，${FACTION_NAMES[d.f]} +1。关系越高，要花的越多。${extra}`,
       options: [{ key: 'pay', label: `${d.label}（${cost} 两，${FACTION_NAMES[d.f]} +1）` }, { key: 'no', label: '不了' }],
     });
   },

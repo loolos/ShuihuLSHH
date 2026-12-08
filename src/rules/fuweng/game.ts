@@ -392,6 +392,8 @@ export class Fuweng {
   arrive(who: number, from = 0): boolean {
     const s = this.s;
     for (let k = from; k < ARRIVE_STEPS; k++) {
+      // 前一步（如七星劫纲罚银）把人弄出局了：后面的不再问
+      if (s.players[who].out) return true;
       const r = ARRIVE[k].call(this, who);
       if (r === 'go') continue;
       if (r === 'ask') {
@@ -560,7 +562,8 @@ export class Fuweng {
     if (s.again && !this.cur.out && !this.cur.jail) {
       s.again = false;
       s.phase = 'start';
-      this.log(`${this.cur.name}掷出对子，再掷一次。`);
+      this.log(s.againWhy ? `${this.cur.name}${s.againWhy}，再掷一次。` : `${this.cur.name}掷出对子，再掷一次。`);
+      s.againWhy = undefined;
       return true;
     }
     return this.finishTurn();

@@ -8,22 +8,24 @@ export interface Card {
   fx: Fx;
   /** 另外的效果（如商帮关系） */
   also?: Fx[];
+  /** 挪到地方、照常结算以后的小插曲（负责人 2026-12-08：挪人的牌要有点别的效果） */
+  then?: Fx[];
 }
 
 export const CARDS: Record<Deck, Card[]> = {
   jinnang: [
-    { title: '雪夜上梁山', text: '林冲风雪夜投梁山。前往梁山泊，领过路银。', fx: { t: 'to', tile: 0 } },
-    { title: '神行千里', text: '戴宗作起神行法，一日八百里。前往江州。', fx: { t: 'goto', name: '江州' } },
+    { title: '雪夜上梁山', text: '林冲风雪夜投梁山。前往梁山泊，领过路银。王伦要投名状：掷 4 点以上纳了投名状，绿林 +1。', fx: { t: 'to', tile: 0 }, then: [{ t: 'roll', title: '投名状', outcomes: [{ min: 4, max: 6, text: '下山三日，纳了投名状，王伦只得留下入伙。绿林 +1。', fx: [{ t: 'rep', f: 'lulin', n: 1 }] }] }] },
+    { title: '神行千里', text: '戴宗作起神行法，一日八百里。前往江州，到了再走一回。', fx: { t: 'goto', name: '江州' }, then: [{ t: 'again', why: '甲马还没解下，神行法接着走' }] },
     { title: '浔阳楼题反诗', text: '醉后题了反诗，被黄文炳告发。押入牢城营。', fx: { t: 'jail' } },
     { title: '柴大官人的书信', text: '柴进修书给牢城管营，留着可免一次牢狱。', fx: { t: 'pardon' } },
     { title: '风雪山神庙', text: '草料场起火，连夜往回奔。后退 3 步。', fx: { t: 'back', n: 3 } },
-    { title: '清风寨赏灯', text: '元宵节到清风寨看灯。前往清风寨。', fx: { t: 'goto', name: '清风寨' } },
+    { title: '清风寨赏灯', text: '元宵节到清风寨看灯。前往清风寨。掷 1、2 点被刘高的老婆认出来，官府 -1；掷 6 点花荣请酒，绿林 +1。', fx: { t: 'goto', name: '清风寨' }, then: [{ t: 'roll', title: '清风寨看灯', outcomes: [{ min: 1, max: 2, notHero: 'huarong', text: '刘高的老婆在灯下认出了你，一声喊叫，刘知寨的军汉把你拿去吃了一顿打。官府 -1。', fx: [{ t: 'rep', f: 'gov', n: -1 }] }, { min: 6, max: 6, text: '花知寨请到寨里吃酒叙旧。绿林 +1。', fx: [{ t: 'rep', f: 'lulin', n: 1 }] }] }] },
     { title: '高太尉陷害', text: '误入白虎节堂。罚银 150 两（堆到黄泥冈）。', fx: { t: 'pay', n: 150 } },
     { title: '大闹五台山', text: '醉打山门，要赔修缮钱。每一级建筑付 25 两。', fx: { t: 'repair', n: 25 } },
-    { title: '浪里白条', text: '张顺在浔阳江上等你。前往浔阳楼。', fx: { t: 'goto', name: '浔阳楼' } },
+    { title: '浪里白条', text: '张顺在浔阳江上等你。前往浔阳楼，和他比比水性：掷 1、2 点被按进江里，歇一回合；掷 5、6 点不打不相识，绿林 +1。', fx: { t: 'goto', name: '浔阳楼' }, then: [{ t: 'roll', title: '江上比水性', outcomes: [{ min: 0, max: 0, hero: 'likui', text: '李逵抢了渔船的鱼，被张顺引下江去按在水里灌了一肚子水；宋江、戴宗赶来劝住，两人倒成了兄弟。歇一回合，绿林 +1。', fx: [{ t: 'skip' }, { t: 'rep', f: 'lulin', n: 1 }] }, { min: 1, max: 2, text: '张顺把你引下江去，按在水里灌了一肚子江水。歇一回合。', fx: [{ t: 'skip' }] }, { min: 5, max: 6, text: '水里斗了个平手，不打不相识，张顺请你到琵琶亭吃鱼。绿林 +1。', fx: [{ t: 'rep', f: 'lulin', n: 1 }] }] }] },
     { title: '七星聚义', text: '晁盖、吴用聚齐好汉。每位好汉送你 50 两。', fx: { t: 'collectEach', n: 50 } },
-    { title: '梁山招兵', text: '投奔山寨入伙。前往前方最近的山寨。', fx: { t: 'nearestCamp' } },
-    { title: '东京献艺', text: '御街卖艺得了赏钱。前往东京。', fx: { t: 'goto', name: '东京' } },
+    { title: '梁山招兵', text: '投奔山寨入伙。前往前方最近的山寨，不是自家的就拜山头，绿林 +1。', fx: { t: 'nearestCamp' } },
+    { title: '东京献艺', text: '御街卖艺得了 30 两赏钱。前往东京。掷 6 点像高俅那样被端王看中，官府 +1。', fx: { t: 'goto', name: '东京' }, then: [{ t: 'gain', n: 30 }, { t: 'roll', title: '御街献艺', outcomes: [{ min: 6, max: 6, text: '一脚气毬踢得好，被端王府的人看中，荐到了衙门里。官府 +1。', fx: [{ t: 'rep', f: 'gov', n: 1 }] }] }] },
     { title: '汴河纲船', text: '搭上汴河的纲船贩货进京，沿路客商都认得你了。前往东京，商帮 +1。', fx: { t: 'goto', name: '东京' }, also: [{ t: 'rep', f: 'shang', n: 1 }] },
     { title: '抢了行市', text: '压价抢了同行的大主顾，行会里都说你不讲规矩。商帮 -1。', fx: { t: 'rep', f: 'shang', n: -1 } },
     { title: '入中粮草', text: '替朝廷往边地运了一批粮草，官府拿盐引抵价。得盐引 2 张。', fx: { t: 'yin', n: 2 } },

@@ -381,7 +381,7 @@ export const panelMethods = {
         break;
     }
     const d = DONATE_PLACES[t.name];
-    if (d && power) out.push(`结交${FACTION_NAMES[d.f]}：停下可以花 ${g.donateCost(s.players.indexOf(me), t.name)} 两${d.label}，${FACTION_NAMES[d.f]} +1（关系越高越贵）${d.f === 'gov' ? '；被通缉的还能免下一次被官差拿' : d.f === 'lulin' ? '；有主的话钱给店主' : ''}。`);
+    if (d && power) out.push(`结交${FACTION_NAMES[d.f]}：停下可以花 ${g.donateCost(s.players.indexOf(me), t.name)} 两${d.label}，${FACTION_NAMES[d.f]} +1（关系越高越贵，这块地是自己的减半）${d.f === 'gov' ? '；被通缉的还能免下一次被官差拿' : d.f === 'lulin' ? '；有主的话钱给店主' : ''}。`);
     if (fest && WATER_TILES.has(t.name)) out.push('五月端午停在这里得 100 两。');
     if ((t.kind === 'inn' || t.kind === 'town') && s.players.some((p) => p.hero === 'wusong')) out.push(`武松停在${t.kind === 'inn' ? '这里' : '盖到酒肆以上的这里'}能喝酒，比武加点。`);
     const evs = EVENTS.filter((e) => e.at.includes(t.name) && (!e.board || (s.board ?? 'small').startsWith(e.board)) && (!e.hero || s.players.some((p) => p.hero === e.hero)));

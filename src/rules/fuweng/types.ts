@@ -149,6 +149,8 @@ export interface GameState {
   dice: number[];
   /** 再掷一次（对子） */
   again: boolean;
+  /** 再掷一次不是因为对子（如神行千里）：这里写原因，日志照它说 */
+  againWhy?: string;
   decks: Record<Deck, number[]>;
   winner: number | null;
   seed: number;
