@@ -28,6 +28,93 @@ export function textureFor(scene: Phaser.Scene, key: string, make: () => HTMLCan
   return key;
 }
 
+/**
+ * 人物、特效帧的纹理：裁掉四周透明的边再存（原版帧四周平均七成是透明边，三打祝家庄这种几百人的大关一关能省一百多 MB）。
+ * 用 Phaser 的 trim 记下原来的大小和偏移，精灵的宽高、锚点、翻转和没裁时一模一样。
+ */
+function frameTexture(scene: Phaser.Scene, key: string, make: () => HTMLCanvasElement): string {
+  if (scene.textures.exists(key)) return key;
+  const full = make();
+  const box = opaqueBox(full);
+  const trimmed = box && (box.w < full.width || box.h < full.height);
+  let src = full;
+  if (trimmed) {
+    src = document.createElement('canvas');
+    src.width = box.w;
+    src.height = box.h;
+    src.getContext('2d')!.drawImage(full, box.x, box.y, box.w, box.h, 0, 0, box.w, box.h);
+  }
+  scene.textures.addImage(key, src as unknown as HTMLImageElement);
+  madeTextures.add(key);
+  if (trimmed) scene.textures.get(key).get().setTrim(full.width, full.height, box.x, box.y, box.w, box.h);
+  return key;
+}
+
+/** 画布里不透明像素的包围盒；全透明时返回 null（不裁） */
+function opaqueBox(c: HTMLCanvasElement): { x: number; y: number; w: number; h: number } | null {
+  const { width: w, height: h } = c;
+  if (!w || !h) return null;
+  const a = c.getContext('2d', { willReadFrequently: true })!.getImageData(0, 0, w, h).data;
+  let x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (let y = 0; y < h; y++) {
+    const row = y * w * 4;
+    for (let x = 0; x < w; x++) {
+      if (!a[row + x * 4 + 3]) continue;
+      if (x < x0) x0 = x;
+      if (x > x1) x1 = x;
+      if (y < y0) y0 = y;
+      y1 = y;
+    }
+  }
+  return x1 < 0 ? null : { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+}
+
+/** 战斗中人物、特效帧纹理的上限（超过就在回合开始时删掉眼下没人在用的动画，见 pruneSprites） */
+export const BATTLE_SPRITE_MEMORY = 48e6;
+
+/**
+ * 战斗进行中控制人物、特效帧纹理的总量：超过 budget 字节时，删掉眼下没有精灵在播的动画，
+ * 以及不再被留下的动画、也没被游戏对象用着的人物 / 特效帧纹理。之后用到时 animFor / effectAnim 会按需重建。
+ * 大关（三打祝家庄几百人、几十种职业，每人每个技能、朝向都是一组帧）不删的话一关里一直涨，
+ * 手机上显存、内存不够，浏览器会把网页白屏重新载入。
+ */
+export function pruneSprites(game: Phaser.Game, budget = BATTLE_SPRITE_MEMORY): void {
+  if (frameBytes(game) < budget) return;
+  const usedAnims = new Set<string>();
+  const usedTextures = new Set<string>();
+  const visit = (list: Phaser.GameObjects.GameObject[]) => {
+    for (const o of list) {
+      const t = (o as Phaser.GameObjects.Sprite).texture;
+      if (t) usedTextures.add(t.key);
+      const a = (o as Phaser.GameObjects.Sprite).anims?.currentAnim;
+      if (a) usedAnims.add(a.key);
+      const kids = (o as Phaser.GameObjects.Container).list;
+      if (Array.isArray(kids)) visit(kids);
+    }
+  };
+  for (const s of game.scene.getScenes(false)) if (s.sys.displayList) visit(s.sys.displayList.list);
+  for (const k of [...madeAnims]) {
+    if (usedAnims.has(k)) continue;
+    game.anims.remove(k);
+    madeAnims.delete(k);
+  }
+  for (const k of usedAnims) for (const f of game.anims.get(k)?.frames ?? []) usedTextures.add(f.textureKey);
+  for (const k of [...madeTextures]) {
+    if (!isFrameKey(k) || usedTextures.has(k)) continue;
+    if (game.textures.exists(k)) game.textures.remove(k);
+    madeTextures.delete(k);
+  }
+}
+
+const isFrameKey = (k: string) => k.startsWith('man:') || k.startsWith('fx:') || k.startsWith('pack:');
+
+/** 人物、特效帧纹理大约占多少字节（RGBA） */
+function frameBytes(game: Phaser.Game): number {
+  let n = 0;
+  for (const k of madeTextures) if (isFrameKey(k)) for (const s of game.textures.get(k)?.source ?? []) n += s.width * s.height * 4;
+  return n;
+}
+
 function createAnim(scene: Phaser.Scene, config: Phaser.Types.Animations.Animation & { key: string }) {
   scene.anims.create(config);
   madeAnims.add(config.key);
@@ -81,7 +168,7 @@ export function animFor(scene: Phaser.Scene, assets: Assets, cls: number, action
     const frames: Phaser.Types.Animations.AnimationFrame[] = [];
     for (let i = range.first; i <= range.last; i++) {
       const fr = assets.man.frame(i);
-      const tk = textureFor(scene, `man:${i}${tag}`, () => {
+      const tk = frameTexture(scene, `man:${i}${tag}`, () => {
         if (!lut && !shoes) return frameToCanvas(fr, assets.palette);
         const pixels = lut ? fr.pixels.map((p) => lut[p]) : Uint8Array.from(fr.pixels);
         if (shoes) paintShoes(pixels, fr.width, fr.height, shoes);
@@ -113,7 +200,7 @@ export function effectAnim(scene: Phaser.Scene, assets: Assets, group: number): 
     const frames: Phaser.Types.Animations.AnimationFrame[] = [];
     for (let i = range.first; i <= range.last; i++) {
       const fr = assets.effects.frame(i);
-      const tk = textureFor(scene, `fx:f${i}`, () => frameToCanvas(fr, assets.palette));
+      const tk = frameTexture(scene, `fx:f${i}`, () => frameToCanvas(fr, assets.palette));
       const f = scene.textures.get(tk).get();
       f.customPivot = true;
       f.pivotX = fr.anchorX / Math.max(1, fr.width);
@@ -237,7 +324,7 @@ function packAnim(scene: Phaser.Scene, pack: PackAssets, cls: number, action: nu
     const [fw, fh] = sheet.frame;
     const frames: Phaser.Types.Animations.AnimationFrame[] = [];
     for (let k = 0; k < strip.frames; k++) {
-      const tk = textureFor(scene, `pack:${look.sheet}/${strip.file}:${k}:${flip ? 'f' : ''}`, () => {
+      const tk = frameTexture(scene, `pack:${look.sheet}/${strip.file}:${k}:${flip ? 'f' : ''}`, () => {
         const c = document.createElement('canvas');
         c.width = fw;
         c.height = fh;
