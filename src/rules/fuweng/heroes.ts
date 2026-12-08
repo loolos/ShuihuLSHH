@@ -41,7 +41,7 @@ export const HEROES: HeroDef[] = [
   {
     id: 'chaijin', name: '柴进', nick: '小旋风', skill: '大官人', face: 26,
     text: '本钱多，买地盖楼九折，通缉最多 2 星。',
-    detail: '开局多带 300 两，买地、盖楼、扩建九折；停在自己的地上一次能连盖两级（别人一次一级）；家有丹书铁券，通缉最多 2 星。',
+    detail: '开局多带 300 两，买地、盖楼、扩建九折；停在自己的州县上一次能连盖两级（别人一次一级；山寨、酒店也是一次一级）；家有丹书铁券，通缉最多 2 星。',
   },
   {
     id: 'wusong', name: '武松', nick: '行者', skill: '打虎英雄', face: 'faces/wusong.png',
@@ -82,7 +82,7 @@ export const HERO_POWER: Record<string, number> = {
 export const WUYONG_REROLLS = 2, WUYONG_REFILL_LAPS = 1, WUYONG_MAX = 3;
 /** 柴进买地、盖楼、扩建的折扣（负责人 2026-12-05：八折 → 六五折；2026-12-06 连盖两级成了柴进专属，回调到九折） */
 export const CHAIJIN_RATE = 0.9;
-/** 柴进家大业大，停一次能连盖两级（负责人 2026-12-06：连盖两级改成柴进专属，别人一次一级） */
+/** 柴进家大业大，停一次能连盖两级（负责人 2026-12-06：连盖两级改成柴进专属，别人一次一级；2026-12-08 只限州县，山寨、酒店一次一级） */
 export const CHAIJIN_BUILD_PER_STOP = 2;
 /** 柴进丹书铁券：官府关系最低 -2（通缉最多 2 星） */
 export const CHAIJIN_GOV_MIN = -2;

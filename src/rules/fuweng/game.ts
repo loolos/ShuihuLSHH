@@ -536,7 +536,7 @@ export class Fuweng {
     if (s.phase !== 'buy') return false;
     if (s.owner[i] === s.turn) {
       // 停一次盖一级；柴进能连盖两级（负责人 2026-12-06；12-05 曾经人人两级）
-      if (yes && this.build(i, black) && ++this.builtHere < (p.hero === 'chaijin' ? CHAIJIN_BUILD_PER_STOP : BUILD_PER_STOP) && this.canBuild(i)) return true;
+      if (yes && this.build(i, black) && ++this.builtHere < (p.hero === 'chaijin' && t.kind === 'town' ? CHAIJIN_BUILD_PER_STOP : BUILD_PER_STOP) && this.canBuild(i)) return true;
       this.builtHere = 0;
       s.phase = 'done';
       return true;
