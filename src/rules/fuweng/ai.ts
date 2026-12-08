@@ -36,8 +36,8 @@ export const aiMethods = {
         if (p.rerolls > 0 && this.aiBadLanding()) return this.reroll();
         return this.go();
       case 'buy': {
-        // 酒店第二级：官府 +2 以上才开黑店（每麻翻一人掉一点官府）
-        if (this.offer === 'build') return this.buy(p.cash - this.buildCost(p.pos) >= 150, p.rep.gov >= 2);
+        // 第二级两路：酒店官府 +2 以上才开黑店（每麻翻一人掉一点官府）；山寨官府 +2 以上开剪径寨（每抢一次掉一点），不然投名状
+        if (this.offer === 'build') return this.buy(p.cash - this.buildCost(p.pos) >= 150, BOARD[p.pos].kind === 'camp' ? p.rep.gov < 2 : p.rep.gov >= 2);
         const reserve = 120 + s.round * 8;
         return this.buy(p.cash - this.priceFor(p.pos) >= reserve || this.completesGroup(s.turn, p.pos));
       }

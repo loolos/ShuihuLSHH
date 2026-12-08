@@ -1,6 +1,6 @@
 // 水浒大富翁（§15.42）：地产——买地、盖楼、过路银、课税、欠债变卖。
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
-import { BIG_INN_MULT, BOARD, INN_TRICK_P, LEVEL_MULT, levelCost, levelName, maxLevelOf, type TileKind } from './board.ts';
+import { BIG_INN_MULT, BOARD, CAMP_ROB_PCT, INN_TRICK_P, LEVEL_MULT, levelCost, levelName, maxLevelOf, type TileKind } from './board.ts';
 import { REP_TOP } from './factions.ts';
 import type { Fuweng } from './game.ts';
 import { CHAIJIN_RATE, SHIQIAN_DODGE } from './heroes.ts';
@@ -64,7 +64,7 @@ export const estateMethods = {
     }
     // 山寨、酒店：扩建过翻倍，跟着物价涨（负责人 2026-12-05）；酒店再扩成大酒楼 ×3，开黑店不变（负责人 2026-12-08）
     const lv = this.s.level[i];
-    const ex = (lv >= 2 && !this.isBlack(i) ? BIG_INN_MULT : lv ? 2 : 1) * this.priceK;
+    const ex = (t.kind === 'inn' && lv >= 2 && !this.isBlack(i) ? BIG_INN_MULT : lv ? 2 : 1) * this.priceK;
     if (t.kind === 'camp') {
       const r = Math.round(40 * 2 ** (this.countKind(o, 'camp') - 1) * (this.isFest('chongyang') ? 2 : 1) * ex);
       return this.s.players[o].hero === 'luzhishen' ? r * 2 : r;
@@ -122,6 +122,22 @@ export const estateMethods = {
       // 负责人 2026-12-08：每麻翻一个人，店主官府 -1（开店时不扣）
       this.repFx(o, 'gov', -1);
     }
+    // 山寨第二级（负责人 2026-12-08）：剪径寨再抢一笔现银，寨主官府 -1；投名状逼来客纳投名状，来客官府 -1、寨主绿林 +1（寨主不扣官府）
+    if (t.kind === 'camp' && this.s.level[i] >= 2) {
+      if (this.isAlt(i)) {
+        this.log(`${owner.name}的${t.name}要${p.name}纳投名状，逼他下山做了一桩案子，官府记下了他。`, who);
+        this.repFx(who, 'gov', -1);
+        this.repFx(o, 'lulin', 1);
+      } else {
+        const take = Math.round(p.cash * CAMP_ROB_PCT);
+        if (take > 0) {
+          this.log(`${owner.name}的${t.name}喽啰拦路剪径，又从${p.name}身上抢走 ${take} 两。`, who);
+          this.charge(who, take, o);
+          this.repFx(o, 'gov', -1);
+          if (p.out) return;
+        }
+      }
+    }
     if (t.name === '浔阳楼' && this.rand() < INN_TRICK_P) {
       this.log(`${p.name}在${owner.name}的浔阳楼上喝多了，在粉壁上题了几句歪诗，被人告到官府。`, who);
       this.repFx(who, 'gov', -1);
@@ -163,22 +179,27 @@ export const estateMethods = {
 
   /** 这家酒店开成了黑店 */
   isBlack(this: Fuweng, i: number): boolean {
-    return BOARD[i].kind === 'inn' && this.s.level[i] >= 2 && !!this.s.black?.[i];
+    return BOARD[i].kind === 'inn' && this.isAlt(i);
   },
 
-  /** black：酒店第二级开黑店（否则扩成大酒楼） */
+  /** 酒店、山寨第二级选的是第二路（黑店、投名状） */
+  isAlt(this: Fuweng, i: number): boolean {
+    return this.s.level[i] >= 2 && !!this.s.black?.[i];
+  },
+
+  /** black：第二级选第二路（酒店开黑店、山寨投名状；否则大酒楼、剪径寨） */
   build(this: Fuweng, i: number, black = false): boolean {
     if (!this.canBuild(i)) return false;
     const s = this.s, cost = this.buildCost(i);
     this.cash(s.turn, -cost);
     s.level[i]++;
-    const top = BOARD[i].kind === 'inn' && s.level[i] >= 2;
+    const top = (BOARD[i].kind === 'inn' || BOARD[i].kind === 'camp') && s.level[i] >= 2;
     if (top) {
       s.black ??= {};
       if (black) s.black[i] = true;
       else delete s.black[i];
     }
-    this.log(`${this.cur.name}在${BOARD[i].name}${BOARD[i].kind === 'town' ? '盖起' : top && black ? '开起' : '扩建'}${levelName(i, s.level[i], top && black)}（花 ${cost} 两）。`);
+    this.log(`${this.cur.name}在${BOARD[i].name}${BOARD[i].kind === 'town' ? '盖起' : top && (black || BOARD[i].kind === 'camp') ? '开起' : '扩建'}${levelName(i, s.level[i], top && black)}（花 ${cost} 两）。`);
     // 盖到酒楼、庄园，买卖做大了，商帮 +1（负责人 2026-12-05）
     if (BOARD[i].kind === 'town' && (this.s.level[i] === 3 || this.s.level[i] === 5)) this.repFx(this.s.turn, 'shang', 1);
     return true;

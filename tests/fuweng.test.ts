@@ -552,7 +552,7 @@ describe('水浒大富翁 · 江湖关系', () => {
     g.buy(true);
     expect(g.s.level[camp]).toBe(1);
     expect(g.rent(camp)).toBe(base * 2);
-    expect(g.canBuild(camp)).toBe(false);
+    expect(g.s.phase).toBe('done'); // 一次停留只盖一级（第三级要下回再来）
   });
 
   it('商埠：头一回买下商埠商帮 +1，再买别的商埠不再加', () => {
@@ -1711,5 +1711,44 @@ describe('水浒大富翁 · 酒店第三级：黑店或大酒楼（负责人 20
     (g as any).payRent(1, i);
     expect(g.s.players[1].skip).toBe(true);
     expect(g.s.players[0].rep.gov).toBe(gov - 1);
+  });
+});
+
+describe('水浒大富翁 · 山寨第三级：剪径寨或投名状（负责人 2026-12-08）', () => {
+  const setup = (oath: boolean) => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'linchong']), rounds: 0, seed: 3 });
+    const i = BOARD.findIndex((t) => t.kind === 'camp');
+    g.s.owner[i] = 0;
+    g.s.level[i] = 1;
+    g.s.turn = 0;
+    g.s.players[0].pos = i;
+    g.s.players[0].cash = 5000;
+    g.s.phase = 'buy';
+    const r1 = g.rent(i, 7);
+    g.buy(true, oath);
+    g.s.players[1].rep.lulin = 0;
+    g.s.players[1].cash = 1000;
+    (g as any).rand = () => 0.99;
+    return { g, i, r1 };
+  };
+
+  it('剪径寨：过路银和水寨一样，另抢 5% 现银，寨主官府 -1', () => {
+    const { g, i, r1 } = setup(false);
+    expect(g.s.level[i]).toBe(2);
+    expect(g.rent(i, 7)).toBe(r1);
+    const gov = g.s.players[0].rep.gov, c0 = g.s.players[0].cash;
+    (g as any).payRent(1, i);
+    expect(g.s.players[1].cash).toBe(Math.round((1000 - r1) * 0.95));
+    expect(g.s.players[0].cash).toBe(c0 + r1 + Math.round((1000 - r1) * 0.05));
+    expect(g.s.players[0].rep.gov).toBe(gov - 1);
+  });
+
+  it('投名状：来者官府 -1，寨主绿林 +1，寨主不扣官府', () => {
+    const { g, i } = setup(true);
+    const gov = g.s.players[0].rep.gov, lu = g.s.players[0].rep.lulin, vg = g.s.players[1].rep.gov;
+    (g as any).payRent(1, i);
+    expect(g.s.players[1].rep.gov).toBe(vg - 1);
+    expect(g.s.players[0].rep.lulin).toBe(lu + 1);
+    expect(g.s.players[0].rep.gov).toBe(gov);
   });
 });

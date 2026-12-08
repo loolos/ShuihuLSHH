@@ -165,7 +165,7 @@ export interface GameState {
   salt: number;
   /** 被官府查封的地：地块序号 → 封到第几轮（含） */
   sealed: Record<number, number>;
-  /** 开成黑店的酒店（第二级选了黑店；负责人 2026-12-08）：地块序号 → true；旧档没有 */
+  /** 第二级选了第二路的地（负责人 2026-12-08）：酒店 = 黑店，山寨 = 投名状；地块序号 → true；旧档没有 */
   black?: Record<number, boolean>;
   /** 物价系数（每两年按场上总身家重算；旧档没有就按老算法） */
   price?: number;
