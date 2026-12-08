@@ -12,6 +12,7 @@ import { PRISON_CART_TILES } from './game/prison-cart.ts';
 import { BattleScene, type BattleSceneData } from './game/BattleScene.ts';
 import { installSound } from './game/sound.ts';
 import { installTouchGuards } from './game/touch.ts';
+import { installViewportFix } from './game/viewport.ts';
 import { installMusic, music, type Playlist } from './game/music.ts';
 import { BattleUI } from './game/ui.ts';
 import { initI18n } from './game/i18n-dom.ts';
@@ -304,6 +305,8 @@ function startGame(assets: Assets) {
     scale: { mode: Phaser.Scale.RESIZE, width: window.innerWidth, height: window.innerHeight },
     scene: [],
   });
+  // 手机转屏后画布位置 / 大小跟上，免得点击偏位（src/game/viewport.ts）
+  installViewportFix(game);
   const scene = () => game.scene.getScene('battle') as BattleScene | null;
   /**
    * 进下一关前：之前几关的人物、特效、图块（解码后的图 + 纹理）超过 STAGE_MEMORY 就全部释放，本关要用的再从浏览器缓存读。
