@@ -7,7 +7,7 @@ import { EVENTS, type Fx, type PlaceEvent } from './events.ts';
 import { FACTION_NAMES, REP_MAX, REP_MIN } from './factions.ts';
 import type { Fuweng } from './game.ts';
 import { LAND_TAX_PCT, LAND_TAX_POT } from './estate.ts';
-import { CHAIJIN_GOV_MIN } from './heroes.ts';
+import { CHAIJIN_GOV_MIN, CHAIJIN_GOV_UNTIL } from './heroes.ts';
 import { SALT_MAX, SALT_MIN, SMUGGLE_SALT_DROP, YIN_MAX } from './salt.ts';
 import type { Player, Prompt, PromptRules, StepResult } from './types.ts';
 
@@ -87,7 +87,7 @@ export const fxMethods = {
       case 'rep': {
         const old = p.rep[fx.f];
         // 负责人 2026-12-06：柴进有丹书铁券，通缉不超过 2 星
-        const min = fx.f === 'gov' && p.hero === 'chaijin' ? CHAIJIN_GOV_MIN : REP_MIN;
+        const min = fx.f === 'gov' && p.hero === 'chaijin' && s.round <= CHAIJIN_GOV_UNTIL ? CHAIJIN_GOV_MIN : REP_MIN;
         p.rep[fx.f] = Math.max(Math.min(min, old), Math.min(REP_MAX, old + fx.n));
         if (min !== REP_MIN && old + fx.n < min && old >= min) this.log(`${p.name}家有太祖御赐的丹书铁券，官府不敢再往上加罪（通缉最多 ${-min} 星）。`, who);
         const d = p.rep[fx.f] - old;
