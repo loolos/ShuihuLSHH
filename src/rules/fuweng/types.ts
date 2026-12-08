@@ -48,7 +48,7 @@ export interface Convoy {
   guard: boolean;
 }
 
-export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate' | 'steal' | 'revenge' | 'drink' | 'axe' | 'rescue';
+export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate' | 'steal' | 'revenge' | 'drink' | 'axe' | 'rescue' | 'dodge' | 'hide';
 
 /** 等人做的选择；who 不一定是当前回合的人（路过的押运队、被拿的人、帮哪一边） */
 export interface Prompt {
