@@ -348,6 +348,7 @@ export const panelMethods = {
         out.push(`盖满以后地主停在自家这里，佃户交租：过路银的${OWN_RENT_SHARE === 0.25 ? '四分之一' : `${OWN_RENT_SHARE * 100}%`}${g.ownRent(i) ? `（现在 ${g.ownRent(i)} 两）` : ''}。`);
         if (SHANG_PORTS.includes(t.name)) out.push(`商埠：头一回买下商埠（${SHANG_PORTS.join('、')}里任一处）商帮 +1。`);
         if (law) out.push(`被通缉的人停在别家的州县上，每颗星有 ${Math.round(ARREST_P * 100)}% 机会被官差拿下（先交过路银再下狱），地主得报官赏银${fest ? '；元宵官差不拿人' : ''}。`);
+        if (law) out.push('通缉 5 星以上的人停在别家的州县上，地主可以窝藏他：收过路银一倍半的窝主钱，官差这回不拿，地主绿林 +1、官府 -1。');
         if (power) {
           out.push(`别人的地：官府 +${SEAL_REP} 以上可花 ${SEAL_COST} 点查封，这回不交过路银；绿林 +${RAID_REP} 以上可花 ${RAID_COST} 点劫寨（${LEVEL_NAMES[RAID_LEVEL]}以上）；商帮 +${TAKEOVER_REP} 以上可强买。`);
           out.push(`商帮 +${REP_TOP} 以上买地、盖楼九折。`);
@@ -369,6 +370,7 @@ export const panelMethods = {
         break;
       case 'tax':
         out.push(`官府 +2 以上免税；官府 -${REP_TOP} 以下画影图形，加倍${fest ? '；十月秋税翻倍' : ''}。你停下要交 ${me.rep.gov >= 2 ? 0 : g.taxOf(i, s.players.indexOf(me))} 两。`);
+        if (law) out.push('可以瞒报不交：掷 1、2 点被查出来，补交双倍、官府 -1。');
         break;
       case 'pot':
         out.push(`罚银、课税的一半堆在这里，现在有 ${s.pot} 两，停下就劫走；超过 ${g.inf(POT_ROLL)} 两要掷骰 ${POT_NEED} 点以上才劫得成，成不成都官府 -${POT_WANTED}。`);

@@ -42,6 +42,8 @@ export const modalMethods = {
     if (ask?.kind === 'raid') due.add(ask.options.some((o) => o.key === 'raid') ? 'raid' : 'gov3');
     if (ask?.kind === 'troops') due.add('gov2');
     if (ask?.kind === 'donate') due.add('donate');
+    if (ask?.kind === 'dodge') due.add('dodge');
+    if (ask?.kind === 'hide') due.add('hide');
     if (s.round >= AID_ROUND && (g.leader() === me || g.laggard() === me)) due.add('catchup');
     const off = tipsOff();
     for (const t of TIPS) {

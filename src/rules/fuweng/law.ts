@@ -13,6 +13,10 @@ export const BOUNTY_STAR_K = [0, 1, 2.5, 4.5, 7, 10, 13.5];
 export const ARREST_P = 0.06;
 /** 官差在谁的州县上拿住人，地主每颗星领的举报赏（官府出钱；负责人 2026-12-05） */
 export const REPORT_REWARD = 50;
+/** 窝藏逃犯（负责人 2026-12-08）：通缉几星以上的人停在别家州县，地主可以窝藏；窝主钱是过路银的几倍、最少多少（随物价） */
+export const HIDE_STARS = 5, HIDE_RATE = 1.5, HIDE_MIN = 50;
+/** 瞒田漏税（负责人 2026-12-08）：掷几点以下被查出来，补交几倍 */
+export const DODGE_CAUGHT = 2, DODGE_MUL = 2;
 /** 拿人失手赔给对方的汤药钱 */
 export const BOUNTY_FAIL = 60;
 /** 打点出狱的底价（再乘通缉星数倍数、关系、物价） */
@@ -164,9 +168,45 @@ export const lawMethods = {
   /** 停下第 1 步：被通缉的停在别人买下的州县上，可能被地主举报、官差拿人 */
   arrestStep(this: Fuweng, who: number): StepResult {
     const s = this.s, p = s.players[who], t = BOARD[p.pos];
-    // 通缉：停在别人买下的州县上（没主的不拿，负责人 2026-12-05），每颗星 ARREST_P 的机会被地主举报、官差拿人；元宵金吾不禁
     const stars = this.wanted(who), owner = s.owner[p.pos];
-    if (!stars || !this.open('law') || this.isFest('yuanxiao') || t.kind !== 'town' || owner === null || owner === who || this.rand() >= ARREST_P * Math.min(3, stars)) return 'go';
+    if (!stars || !this.open('law') || this.isFest('yuanxiao') || t.kind !== 'town' || owner === null || owner === who) return 'go';
+    // 负责人 2026-12-08：通缉 5、6 星的要犯，地主可以窝藏（收窝主钱代替过路银，官差这回不拿）
+    const o = s.players[owner];
+    if (stars >= HIDE_STARS && !o.out && !o.jail) {
+      const fee = this.hideFee(who, p.pos), rent = this.rentDue(who, p.pos);
+      return this.ask({
+        kind: 'hide', who: owner, other: who, ref: p.pos, title: '窝藏逃犯',
+        text: `${p.name}是通缉${'★'.repeat(stars)}的要犯，躲进了你在${t.name}的地方。窝藏他：收 ${fee} 两窝主钱（代替过路银 ${rent} 两），官差这回不拿他，你绿林 +1、官府 -1。不管：照收过路银，他还可能被官差认出来（你领 ${this.starPay(REPORT_REWARD, stars)} 两举报赏）。`,
+        options: [{ key: 'hide', label: `窝藏（收 ${fee} 两，绿林 +1、官府 -1）` }, { key: 'no', label: '不管' }],
+      });
+    }
+    return this.arrestRoll(who);
+  },
+
+  /** 窝主钱 */
+  hideFee(this: Fuweng, who: number, i: number): number {
+    return Math.max(this.inf(HIDE_MIN), Math.round((this.rentDue(who, i) * HIDE_RATE) / 5) * 5);
+  },
+
+  /** 停在课税格：可以瞒报不交（负责人 2026-12-08） */
+  offerDodge(this: Fuweng, who: number): StepResult {
+    const s = this.s, p = s.players[who], i = p.pos;
+    if (BOARD[i].kind !== 'tax' || !this.open('law') || p.rep.gov >= 2) return 'go';
+    const n = this.taxOf(i, who);
+    if (!n) return 'go';
+    return this.ask({
+      kind: 'dodge', who, ref: i, title: '瞒田漏税',
+      text: `官府来收课税 ${n} 两。可以瞒报田产不交：掷一颗骰子，${DODGE_CAUGHT} 点以下被查出来，补交 ${DODGE_MUL} 倍 ${n * DODGE_MUL} 两、官府 -1（通缉多一星）；${DODGE_CAUGHT + 1} 点以上就混过去了。`,
+      options: [{ key: 'pay', label: `照交（${n} 两）` }, { key: 'dodge', label: '瞒报' }],
+    });
+  },
+
+  /** 官差认人：每颗星 ARREST_P 的机会（三星以上按三星）被地主举报、官差拿人 */
+  arrestRoll(this: Fuweng, who: number): StepResult {
+    const s = this.s, p = s.players[who], t = BOARD[p.pos];
+    // 通缉：停在别人买下的州县上（没主的不拿，负责人 2026-12-05），每颗星 ARREST_P 的机会被地主举报、官差拿人；元宵金吾不禁
+    const stars = this.wanted(who), owner = s.owner[p.pos]!;
+    if (this.rand() >= ARREST_P * Math.min(3, stars)) return 'go';
     this.event(who, '官差拿人', `${s.players[owner].name}在${t.name}认出了${p.name}的海捕文书（通缉${'★'.repeat(stars)}），报了官。`);
     if (p.shield) {
       p.shield = 0;
@@ -194,6 +234,41 @@ export const lawMethods = {
 
 /** 悬赏拿人 */
 export const lawPrompts: PromptRules = {
+  hide: {
+    choose(this: Fuweng, key: string, pr: Prompt, who: number, mover: number) {
+      const s = this.s, f = pr.other!, i = pr.ref!;
+      if (key === 'hide') {
+        const fee = this.hideFee(f, i);
+        this.event(who, '窝藏逃犯', `${s.players[who].name}把通缉要犯${s.players[f].name}藏在${BOARD[i].name}的后院，收了 ${fee} 两窝主钱，官差搜了一圈没找着。`);
+        this.charge(f, fee, who);
+        this.repFx(who, 'lulin', 1);
+        this.repFx(who, 'gov', -1);
+        this.raided = i; // 这回不再交过路银
+      } else this.arrestRoll(f);
+    },
+    ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
+      const f = pr.other!, i = pr.ref!;
+      if (key === 'hide') return this.hideFee(f, i) + this.repValue(who, 'lulin', 1) + this.repValue(who, 'gov', -1);
+      return this.rentDue(f, i) + ARREST_P * 3 * this.starPay(REPORT_REWARD, this.wanted(f));
+    },
+  },
+  dodge: {
+    choose(this: Fuweng, key: string, pr: Prompt, who: number, mover: number) {
+      if (key !== 'dodge') return;
+      const s = this.s, p = s.players[who], i = pr.ref!, n = this.taxOf(i, who), d = this.die();
+      this.taxDone = i;
+      if (d <= DODGE_CAUGHT) {
+        this.event(who, '瞒税被查', `掷出 ${d} 点：县里派人丈量田亩，查出${p.name}瞒报的田产，补交 ${n * DODGE_MUL} 两，官府 -1。`);
+        this.charge(who, n * DODGE_MUL, null);
+        this.repFx(who, 'gov', -1);
+      } else this.log(`${p.name}掷出 ${d} 点，瞒报的田产没被查出来，省下 ${n} 两课税。`, who);
+    },
+    ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
+      const n = this.taxOf(pr.ref!, who), q = DODGE_CAUGHT / 6;
+      if (key === 'pay') return -n;
+      return q * (-n * DODGE_MUL * (p.cash < n * DODGE_MUL + 100 ? 3 : 1) + this.repValue(who, 'gov', -1));
+    },
+  },
   bounty: {
     choose(this: Fuweng, key: string, pr: Prompt, who: number, mover: number) {
       const s = this.s;

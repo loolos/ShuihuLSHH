@@ -1610,3 +1610,70 @@ describe('水浒大富翁 · 关系 ±6、通缉 6 星（负责人 2026-12-08）
     expect(me.rep.shang).toBe(6);
   });
 });
+
+describe('水浒大富翁 · 违法事：窝藏逃犯、瞒田漏税（负责人 2026-12-08）', () => {
+  it('通缉 5 星停在别家州县：地主可以窝藏，收一倍半窝主钱，不交过路银、不被拿', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wusong']), rounds: 0, seed: 3 });
+    g.s.round = 2;
+    const me = g.s.players[0], owner = g.s.players[1];
+    me.rep.gov = -5;
+    me.cash = 5000;
+    owner.pos = tile('梁山泊');
+    const at = tile('阳谷县');
+    g.s.owner[at] = 1;
+    g.s.level[at] = 2;
+    (g as any).rand = () => 0;
+    walk(g, 0, at - 4, 4);
+    expect(g.s.prompt?.kind).toBe('hide');
+    expect(g.s.prompt?.who).toBe(1);
+    const fee = g.hideFee(0, at), oc = owner.cash, gov = owner.rep.gov, lu = owner.rep.lulin;
+    g.choose(0);
+    declineAll(g);
+    expect(me.jail).toBe(0);
+    expect(owner.cash).toBe(oc + fee);
+    expect(owner.rep.gov).toBe(gov - 1);
+    expect(owner.rep.lulin).toBe(lu + 1);
+  });
+
+  it('不窝藏就照常认人；4 星不问', () => {
+    for (const stars of [5, 4]) {
+      const g = new Fuweng({ seats: seats(['songjiang', 'wusong']), rounds: 0, seed: 3 });
+      g.s.round = 2;
+      const me = g.s.players[0];
+      me.rep.gov = -stars;
+      g.s.players[1].pos = tile('梁山泊');
+      const at = tile('阳谷县');
+      g.s.owner[at] = 1;
+      (g as any).rand = () => 0;
+      walk(g, 0, at - 4, 4);
+      if (stars === 5) {
+        expect(g.s.prompt?.kind).toBe('hide');
+        g.choose(1);
+      } else expect(g.s.prompt?.kind).not.toBe('hide');
+      declineAll(g);
+      expect(me.jail).toBeGreaterThan(0);
+    }
+  });
+
+  it('课税格瞒报：混过去不交；被查出补交双倍、官府 -1', () => {
+    for (const roll of [6, 1]) {
+      const g = new Fuweng({ seats: seats(['songjiang', 'wusong']), rounds: 0, seed: 3 });
+      g.s.round = 2;
+      const me = g.s.players[0], at = BOARD.findIndex((t) => t.kind === 'tax');
+      me.rep.gov = 0;
+      const n = g.taxOf(at, 0);
+      walk(g, 0, at - 4, 4);
+      while ((g.s.phase as string) === 'choice' && g.s.prompt!.kind !== 'dodge') g.choose(g.s.prompt!.options.length - 1);
+      expect(g.s.prompt?.kind).toBe('dodge');
+      const cash = me.cash;
+      (g as any).die = () => roll;
+      g.choose(1);
+      declineAll(g);
+      if (roll === 6) expect(me.cash).toBe(cash);
+      else {
+        expect(me.cash).toBe(cash - n * 2);
+        expect(me.rep.gov).toBe(-1);
+      }
+    }
+  });
+});

@@ -6,7 +6,7 @@ import { ARREST_P, HERO_POWER, HEROES, REPORT_REWARD, BOUNTY_PER_STAR, BOUNTY_ST
 export type TipId =
   | 'basics' | 'heroes' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'
   | 'mission' | 'rob' | 'bounty' | 'raid' | 'festival'
-  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'breakout';
+  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'breakout' | 'dodge' | 'hide';
 
 export interface Tip {
   id: TipId;
@@ -161,6 +161,14 @@ export const TIPS: Tip[] = [
       `你走动时路上（走过或停下的格子）碰上被通缉的人（你自己没被通缉），可以拿他领赏：1–6 颗星分别是 ${BOUNTY_STAR_K.slice(1).map((k) => Math.round((BOUNTY_PER_STAR * k) / 5) * 5).join(' / ')} 两（跟着物价涨）。只有拿人的一方走过去才算，被通缉的自己走过别人身边不会被拿。`,
       '比武：两边各掷一颗骰子加本事，没有帮手；你官府 +2 以上 +1、商帮 +4 以上 +1（客商盼世道太平），对方绿林 +2 以上 +1；平手算被拿的赢。拿住了：你官府 +1、绿林 -1；对方押进牢城营，对方绿林越高越可能被兄弟劫了囚车（掷骰不大于对方绿林就劫成，劫一次绿林 -1）。拿不住：赔对方 60 两汤药钱。',
     ],
+  },
+  {
+    id: 'dodge', open: 'law', title: '瞒田漏税',
+    lines: ['停在官府课税格要交税时，可以选瞒报不交：掷一颗骰子，1、2 点被查出来，补交双倍、官府 -1（通缉多一星）；3 点以上省下这笔课税。官府 +2 以上本来就免税，不用瞒。'],
+  },
+  {
+    id: 'hide', open: 'law', title: '窝藏逃犯',
+    lines: ['通缉 5、6 星的要犯停在你买下的州县上，你可以窝藏他：收过路银一倍半的窝主钱（代替过路银），官差这回不拿他，你绿林 +1、官府 -1。不窝藏就照收过路银，他照样可能被官差认出来，你领举报赏。你自己坐牢时没法窝藏。'],
   },
   {
     id: 'revenge', title: '武松：有仇必报',

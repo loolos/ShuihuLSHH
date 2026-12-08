@@ -34,6 +34,8 @@ export class Fuweng {
   builtHere = 0;
   /** 刚劫寨得手的地块：这回不交过路银 */
   raided = -1;
+  /** 这一格瞒税瞒过去了（或被查出补交过了）：照常结算时不再收课税 */
+  taxDone = -1;
   /** 花荣百发百中这一架掷的两颗骰子（比武动画里两颗都显示；负责人 2026-12-06） */
   shots = new Map<number, number[]>();
   /** 劫寨出手前的绿林（加值按这个算） */
@@ -501,6 +503,10 @@ export class Fuweng {
         this.drawCard(who, t.deck!);
         break;
       case 'tax':
+        if (this.taxDone === i) {
+          this.taxDone = -1;
+          break;
+        }
         if (p.rep.gov >= 2) {
           this.log(`官府上下都认得${p.name}，课税免了。`, who);
           break;
