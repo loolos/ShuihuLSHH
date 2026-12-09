@@ -5,7 +5,7 @@ import { BOARD, MAX_LEVEL } from './board.ts';
 import { GUARD_POWER, HELP_FEE, JOIN_NEAR, JOIN_NEAR_FROM, LEADER_SHARE, leaderLulin, LOOT_SHARE, MISSION_FINE, MISSIONS, ROB_FINE, ROB_JAIL_DIFF } from './convoy.ts';
 import { REP_MAX, REP_TOP, TROOP_COST, TROOP_POWER, TROOP_REP } from './factions.ts';
 import type { Fuweng } from './game.ts';
-import { ARROW_POWER, ARROW_RANGE, AXE_FAIL, AXE_PCT, HERO_POWER, LU_HELP_POWER, RUAN_LAND_POWER, RUAN_NEAR_BIG, RUAN_NEAR_SMALL, RUAN_ROB_POWER, RUAN_WATER, RUAN_WATER_POWER, REVENGE_FAIL, REVENGE_MUL } from './heroes.ts';
+import { ARROW_POWER, ARROW_RANGE, AXE_FAIL, AXE_PCT, HERO_POWER, LU_HELP_POWER, RUAN_LAND_POWER, RUAN_NEAR, RUAN_ROB_POWER, RUAN_WATER, RUAN_WATER_POWER, REVENGE_FAIL, REVENGE_MUL } from './heroes.ts';
 import { BOUNTY_FAIL, BOUNTY_PER_STAR } from './law.ts';
 import type { Fight } from './types.ts';
 
@@ -20,6 +20,13 @@ export function winChance(a: number, d: number, aReroll = false, dReroll = false
   let w = 0;
   for (let x = 1; x <= 6; x++) for (let y = 1; y <= 6; y++) if (x + a > y + d) w += pa[x - 1] * pd[y - 1];
   return w;
+}
+
+/** 阮氏三雄的「水边」：水边的格子和它们前后 RUAN_NEAR 格（负责人 2026-12-09；地图上阮氏三雄是玩家时标出来） */
+export function inWater(i: number): boolean {
+  const n = BOARD.length;
+  for (let d = -RUAN_NEAR; d <= RUAN_NEAR; d++) if (RUAN_WATER.includes(BOARD[(i + d + n) % n].name)) return true;
+  return false;
 }
 
 export const fightMethods = {
@@ -109,9 +116,7 @@ export const fightMethods = {
 
   /** 阮氏三雄的「水边」：水边的格子和它们前后 RUAN_NEAR 格（负责人 2026-12-09） */
   waterZone(this: Fuweng, i: number): boolean {
-    const n = BOARD.length;
-    const near = n > 30 ? RUAN_NEAR_BIG : RUAN_NEAR_SMALL; for (let d = -near; d <= near; d++) if (RUAN_WATER.includes(BOARD[(i + d + n) % n].name)) return true;
-    return false;
+    return inWater(i);
   },
 
   /** 架两边的力气：一颗骰子 + 本事 + 帮手各 +2 + 镖师 + 关系 */

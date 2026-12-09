@@ -3,7 +3,7 @@
 import { mapFromJson, cropMap, type MapJson } from '../../formats/map.ts';
 import type { Frame } from '../../formats/image.ts';
 import { recolorLut, type RecolorGroup } from '../../packs/recolor.ts';
-import { BIG_BOARD, BIG_BOARD_V1, BOARD, GROUP_COLORS, SMALL_BOARD_V1, levelName, type GameState, type HeroId } from '../../rules/fuweng/index.ts';
+import { BIG_BOARD, BIG_BOARD_V1, BOARD, GROUP_COLORS, inWater, RUAN_WATER, SMALL_BOARD_V1, levelName, type GameState, type HeroId } from '../../rules/fuweng/index.ts';
 import { frameToCanvas, manClassOf, type Assets } from '../assets.ts';
 import { cellToWorld, worldToCell, HALF_H, HALF_W } from '../iso.ts';
 import { packFaceUrl } from '../packs.ts';
@@ -395,7 +395,9 @@ export class FuwengBoard {
   private renderLayer(s: GameState, colors: string[]): HTMLCanvasElement {
     // 查封也要进缓存键：封上、到期都得重画（原先漏了，封了看不出来）
     const sealedNow = BOARD.map((_, i) => ((s.sealed?.[i] ?? 0) >= s.round ? 1 : 0)).join('');
-    const key = `${s.owner.join(',')}|${s.level.join(',')}|${s.pot}|${this.selected}|${sealedNow}`;
+    // 玩家是阮氏三雄：标出水边（负责人 2026-12-09）
+    const water = s.players.some((p) => p.human && p.hero === 'ruan');
+    const key = `${s.owner.join(',')}|${s.level.join(',')}|${s.pot}|${this.selected}|${sealedNow}|${water}`;
     if (this.layer && key === this.layerKey) return this.layer;
     const c = this.layer ?? document.createElement('canvas');
     c.width = WORLD_W;
@@ -423,6 +425,22 @@ export class FuwengBoard {
         ctx.strokeStyle = GROUP_COLORS[t.group];
         ctx.stroke();
       }
+    });
+    // 水边：地块里面描一圈水蓝的虚线，水边的格子本身再铺一层浅蓝
+    if (water) BOARD.forEach((t, i) => {
+      if (!inWater(i)) return;
+      const sp = SPOTS[i];
+      this.diamond(ctx, sp.lot.x, sp.lot.y, 2, 2, 0.3);
+      if (RUAN_WATER.includes(t.name)) {
+        ctx.fillStyle = 'rgba(80,170,230,0.28)';
+        ctx.fill();
+      }
+      ctx.save();
+      ctx.setLineDash([18, 10]);
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#5ec2f2';
+      ctx.stroke();
+      ctx.restore();
     });
     // 湖心岛
     const hall = this.stamps.get('hall')!;
@@ -509,6 +527,19 @@ export class FuwengBoard {
         ctx.font = '21px "Noto Serif SC", "Songti SC", serif';
         ctx.fillStyle = own !== null ? '#1b1610' : '#f0c860';
         ctx.fillText(sub, 0, 23);
+      }
+      // 阮氏三雄的水边：地名牌左边挂一枚蓝色「水」字
+      if (water && inWater(i)) {
+        ctx.beginPath();
+        ctx.arc(-tw / 2 - 16, -2, 15, 0, Math.PI * 2);
+        ctx.fillStyle = RUAN_WATER.includes(t.name) ? '#1f7fc4' : '#2f5f86';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#bfe6ff';
+        ctx.stroke();
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 19px "Noto Serif SC", "Songti SC", serif';
+        ctx.fillText('水', -tw / 2 - 16, -1);
       }
       ctx.restore();
     });
