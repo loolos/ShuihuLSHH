@@ -58,6 +58,8 @@ const LOOKS: Record<HeroId, Look> = {
   // 花荣同扩展包 mainline：借弓箭手（34 号）的动画换色；李逵用扩展包的 3D 渲染图条
   huarong: { kind: 'man', cls: 34, recolor: (huarongClass as unknown as { sprite: { recolor: RecolorGroup[] } }).sprite.recolor },
   likui: { kind: 'sheet', sheet: 'likui' },
+  // 阮氏三雄用原版阮小二（7 号）的动画
+  ruan: { kind: 'man', cls: 7 },
 };
 /** 扩展包图条：每帧 160 × 160，脚底锚点 (80, 120)，正面 / 背面两条，另两个朝向水平镜像 */
 const SHEET = { w: 160, h: 160, ax: 80, ay: 120, frames: 8, walkMs: 167, idleMs: 150 };

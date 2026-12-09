@@ -44,6 +44,7 @@ export const modalMethods = {
     if (ask?.kind === 'donate') due.add('donate');
     if (ask?.kind === 'dodge') due.add('dodge');
     if (ask?.kind === 'hide') due.add('hide');
+    if (ask?.kind === 'rigSalt') due.add('water');
     if (s.round >= AID_ROUND && (g.leader() === me || g.laggard() === me)) due.add('catchup');
     const off = tipsOff();
     for (const t of TIPS) {

@@ -9,6 +9,8 @@ export interface Player {
   hero: HeroId;
   /** 柴进：头一回要破产时好汉代付过了（负责人 2026-12-09） */
   saved?: boolean;
+  /** 阮氏三雄：这一站已经问过操纵盐价了（接着问买卖盐引时清掉） */
+  rigged?: boolean;
   name: string;
   human: boolean;
   cash: number;
@@ -50,7 +52,7 @@ export interface Convoy {
   guard: boolean;
 }
 
-export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate' | 'steal' | 'revenge' | 'drink' | 'axe' | 'rescue' | 'dodge' | 'hide';
+export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate' | 'steal' | 'revenge' | 'drink' | 'axe' | 'rescue' | 'dodge' | 'hide' | 'rigSalt';
 
 /** 等人做的选择；who 不一定是当前回合的人（路过的押运队、被拿的人、帮哪一边） */
 export interface Prompt {

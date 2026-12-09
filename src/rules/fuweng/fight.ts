@@ -5,7 +5,7 @@ import { BOARD, MAX_LEVEL } from './board.ts';
 import { GUARD_POWER, HELP_FEE, JOIN_NEAR, JOIN_NEAR_FROM, LEADER_SHARE, leaderLulin, LOOT_SHARE, MISSION_FINE, MISSIONS, ROB_FINE, ROB_JAIL_DIFF } from './convoy.ts';
 import { REP_MAX, REP_TOP, TROOP_COST, TROOP_POWER, TROOP_REP } from './factions.ts';
 import type { Fuweng } from './game.ts';
-import { ARROW_POWER, ARROW_RANGE, AXE_FAIL, AXE_PCT, HERO_POWER, LU_HELP_POWER, REVENGE_FAIL, REVENGE_MUL } from './heroes.ts';
+import { ARROW_POWER, ARROW_RANGE, AXE_FAIL, AXE_PCT, HERO_POWER, LU_HELP_POWER, RUAN_LAND_POWER, RUAN_NEAR_BIG, RUAN_NEAR_SMALL, RUAN_ROB_POWER, RUAN_WATER, RUAN_WATER_POWER, REVENGE_FAIL, REVENGE_MUL } from './heroes.ts';
 import { BOUNTY_FAIL, BOUNTY_PER_STAR } from './law.ts';
 import type { Fight } from './types.ts';
 
@@ -107,11 +107,18 @@ export const fightMethods = {
     return best;
   },
 
+  /** 阮氏三雄的「水边」：水边的格子和它们前后 RUAN_NEAR 格（负责人 2026-12-09） */
+  waterZone(this: Fuweng, i: number): boolean {
+    const n = BOARD.length;
+    const near = n > 30 ? RUAN_NEAR_BIG : RUAN_NEAR_SMALL; for (let d = -near; d <= near; d++) if (RUAN_WATER.includes(BOARD[(i + d + n) % n].name)) return true;
+    return false;
+  },
+
   /** 架两边的力气：一颗骰子 + 本事 + 帮手各 +2 + 镖师 + 关系 */
   fightPower(this: Fuweng, f: Fight): { a: number; d: number; aParts: string[]; dParts: string[] } {
     const P = this.s.players;
     const aParts: string[] = [], dParts: string[] = [];
-    const add = (parts: string[], label: string, n: number) => n && parts.push(`${label} +${n}`);
+    const add = (parts: string[], label: string, n: number) => n && parts.push(`${label} ${n > 0 ? '+' : ''}${n}`);
     const base = (parts: string[], lead: number, helpers: number[]) => {
       add(parts, '本事', HERO_POWER[P[lead].hero] ?? 0);
       add(parts, '醉意', P[lead].drunk?.n ?? 0);
@@ -122,6 +129,19 @@ export const fightMethods = {
     };
     base(aParts, f.atk, f.atks);
     base(dParts, f.def, f.defs);
+    // 负责人 2026-12-09：阮氏三雄（带头或帮手）在水边比武 +2，劫纲再 +2；在哪里打看被劫、被拿的那家（劫寨看那块地）
+    const at = f.tile ?? P[f.def].pos;
+    if (this.waterZone(at)) {
+      if ([f.atk, ...f.atks].some((k) => P[k].hero === 'ruan')) {
+        add(aParts, '阮家兄弟水上功夫', RUAN_WATER_POWER);
+        if (f.kind === 'convoy') add(aParts, '水路截纲', RUAN_ROB_POWER);
+      }
+      if ([f.def, ...f.defs].some((k) => P[k].hero === 'ruan')) add(dParts, '阮家兄弟水上功夫', RUAN_WATER_POWER);
+    } else {
+      // 负责人 2026-12-09：离了水，旱地上比武 -1（只算带头的）
+      if (P[f.atk].hero === 'ruan') add(aParts, '阮家兄弟上了岸', RUAN_LAND_POWER);
+      if (P[f.def].hero === 'ruan') add(dParts, '阮家兄弟上了岸', RUAN_LAND_POWER);
+    }
     if (f.ranged) add(aParts, '百步穿杨', ARROW_POWER);
     if (f.kind === 'raid') {
       const lu = this.raidLulin ?? P[f.atk].rep.lulin;
@@ -146,7 +166,7 @@ export const fightMethods = {
       // 负责人 2026-12-06：商帮 +4 以上也 +1，客商盼着世道太平
       if (P[f.atk].rep.shang >= REP_TOP) add(aParts, '商帮出资悬赏', 1);
     }
-    const sum = (parts: string[]) => parts.reduce((t, x) => t + Number(x.split('+').pop()), 0);
+    const sum = (parts: string[]) => parts.reduce((t, x) => t + Number(x.split(' ').pop()), 0);
     return { a: sum(aParts), d: sum(dParts), aParts, dParts };
   },
 
@@ -217,7 +237,7 @@ export const fightMethods = {
       def: { ids: [f.def, ...f.defs], label: convoy ? '护送' : f.kind === 'revenge' ? '仇家' : f.kind === 'axe' ? '挨打' : '被通缉', roll: y, power: d, parts: dParts, ...this.shotOf(f.def) },
     });
     const how = (roll: number, parts: string[]) => `掷 ${roll}${parts.map((t) => `，${t}`).join('')}，共 ${roll + sum(parts)}`;
-    const sum = (parts: string[]) => parts.reduce((t, x) => t + Number(x.split('+').pop()), 0);
+    const sum = (parts: string[]) => parts.reduce((t, x) => t + Number(x.split(' ').pop()), 0);
     const score = `${side(f.atk, f.atks)}${how(x, aParts)}；${side(f.def, f.defs)}${how(y, dParts)}`;
     if (f.kind === 'convoy') {
       const c = P[f.def].convoy!, m = MISSIONS[c.m];

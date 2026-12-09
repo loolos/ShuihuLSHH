@@ -1,7 +1,7 @@
 // 水浒大富翁（§15.42）：好汉——名字、头像、本事说明，以及各人本事用到的数。
 // 本事的规则在 skills.ts（武松、时迁、李逵……）和用到它的玩法文件里（搜 p.hero ===）。
 
-export type HeroId = 'songjiang' | 'wuyong' | 'linchong' | 'luzhishen' | 'chaijin' | 'wusong' | 'daizong' | 'shiqian' | 'huarong' | 'likui';
+export type HeroId = 'songjiang' | 'wuyong' | 'linchong' | 'luzhishen' | 'chaijin' | 'wusong' | 'daizong' | 'shiqian' | 'huarong' | 'likui' | 'ruan';
 
 export interface HeroDef {
   id: HeroId;
@@ -68,6 +68,11 @@ export const HEROES: HeroDef[] = [
     text: '同格抡斧抢钱；劫法场、越狱；只劫纲；偶尔拆楼。',
     detail: '双斧开路：停下的格子上有别家好汉，可以抡斧子打一架，赢了抢对方 5% 现银，输了赔 60 两，打不打得赢都官府 -1；掷出对子斧劲上来，下一场比武 +1。劫法场：走过或停在牢城营时可以把牢里的人都劫出来（掷骰，到 6 点劫成，每多一家多要 1 点），被救的每家给 100 两谢银，绿林 +1；劫不成自己下狱。越狱：坐牢时可以掷骰到 6 点砍出去，官府 -1、绿林 +1。只劫纲：不接押运，也不帮护送。天杀星：停在盖了楼的州县，五分之一机会砍掉一级（自己的也砍），砍了别人的赔一半盖楼钱。开局绿林 +1。',
   },
+  {
+    id: 'ruan', name: '阮氏三雄', nick: '石碣村渔家', skill: '水上好汉', face: 7,
+    text: '水边比武 +2、劫纲再 +2，离了水 -1；水边能买卖盐引、操纵盐价。',
+    detail: '石碣村打渔出身，阮小二、阮小五、阮小七兄弟三个。水上好汉：水边的格子（梁山泊、石碣村、浔阳楼、江州、无为军、揭阳镇、登州、朱贵酒店）和它们前后的格子（小棋盘前后 2 格、大棋盘前后 1 格）上比武 +2，在这些地方劫纲再 +2；离了水，自己带头的比武 -1。渔船贩盐：盐引开放以后，在水边随时能买盐引、兑盐引，兑出每张多 50 两；还能操纵盐价：扣下盐船放风抬价 30，或者贩一船私盐（得 80 两）压价 30，都是官府 -1。',
+  },
 ];
 
 export const heroOf = (id: HeroId) => HEROES.find((h) => h.id === id)!;
@@ -76,8 +81,20 @@ export const heroOf = (id: HeroId) => HEROES.find((h) => h.id === id)!;
 
 /** 比武的本事（加在一颗骰子上） */
 export const HERO_POWER: Record<string, number> = {
-  wusong: 1, luzhishen: 2, linchong: 2, wuyong: 0, shiqian: 0, daizong: 1, songjiang: 0, chaijin: 0, huarong: 0, likui: 2,
+  wusong: 1, luzhishen: 2, linchong: 2, wuyong: 0, shiqian: 0, daizong: 1, songjiang: 0, chaijin: 0, huarong: 0, likui: 2, ruan: 0,
 };
+/** 阮氏三雄：水边的格子（负责人 2026-12-09）；它们前后 ruanNear() 格以内也算「水边」 */
+export const RUAN_WATER = ['梁山泊', '石碣村', '浔阳楼', '江州', '无为军', '揭阳镇', '登州', '朱贵酒店'];
+/** 水边算前后几格：小棋盘 2 格、大棋盘 1 格，两边都约四成格子（按平衡定） */
+export const RUAN_NEAR_SMALL = 2, RUAN_NEAR_BIG = 1;
+/** 阮氏三雄在水边比武 +几、劫纲再 +几、兑盐引每张多几两 */
+export const RUAN_WATER_POWER = 2, RUAN_ROB_POWER = 2, RUAN_SALT_BONUS = 50;
+/** 阮氏三雄在水边操纵盐价：抬 / 压多少，扣官府多少（负责人 2026-12-09） */
+export const RUAN_RIG = 30, RUAN_RIG_GOV = 1;
+/** 放私盐压价顺手赚的（随物价涨） */
+export const RUAN_SMUGGLE = 80;
+/** 阮氏三雄在旱地（不在水边）带头比武 -几（负责人 2026-12-09，看平衡定） */
+export const RUAN_LAND_POWER = -1;
 /** 吴用重掷：开局几次、经过梁山泊补几次、最多存几次（负责人 2026-12-06：整局 2 次太少）：原先开局 1 次、每两回梁山泊补 1 次、最多 1 次；本事改成 0 后（同日）开局 2 次、每回梁山泊补 1 次、最多 3 次 */
 export const WUYONG_REROLLS = 2, WUYONG_REFILL_LAPS = 1, WUYONG_MAX = 3;
 /** 柴进买地、盖楼、扩建的折扣（负责人 2026-12-05：八折 → 六五折；2026-12-06 连盖两级成了柴进专属，回调到九折） */

@@ -1826,4 +1826,32 @@ describe('水浒大富翁 · 建筑加减事件（负责人 2026-12-09）', () =
     g.applyFx(0, { t: 'level', n: -2 });
     expect(g.s.level[a] + g.s.level[b]).toBe(1);
   });
+  it('阮氏三雄：水边比武 +2、劫纲再 +2，离了水 -1（负责人 2026-12-09）', () => {
+    const g = new Fuweng({ seats: seats(['ruan', 'songjiang']), rounds: 0, seed: 1 });
+    const water = BOARD.findIndex((t) => t.name === '石碣村'), land = BOARD.findIndex((t) => t.name === '东京');
+    const f = { kind: 'bounty' as const, def: 1, atk: 0, defs: [], atks: [], resume: 0, at: 0 };
+    expect((g as any).fightPower({ ...f, tile: water }).aParts).toContain('阮家兄弟水上功夫 +2');
+    expect((g as any).fightPower({ ...f, tile: water + 1 }).aParts).toContain('阮家兄弟水上功夫 +2');
+    expect((g as any).fightPower({ ...f, tile: land }).aParts).toContain('阮家兄弟上了岸 -1');
+    g.s.players[1].convoy = { m: 0, left: 3, via: false, guard: false };
+    const rob = (g as any).fightPower({ ...f, kind: 'convoy', tile: water });
+    expect(rob.aParts).toContain('水路截纲 +2');
+    expect(rob.a).toBe(4);
+  });
+
+  it('阮氏三雄：水边操纵盐价，问完接着买卖盐引（负责人 2026-12-09）', () => {
+    const g = new Fuweng({ seats: seats(['ruan', 'songjiang']), rounds: 0, seed: 1 });
+    const p = g.s.players[0];
+    p.pos = BOARD.findIndex((t) => t.name === '石碣村');
+    p.yin = 2;
+    g.s.turn = 0;
+    const price = g.s.salt;
+    expect(g.arrive(0, 5)).toBe(true);
+    expect(g.s.prompt!.kind).toBe('rigSalt');
+    g.choose(g.s.prompt!.options.findIndex((o) => o.key === 'up'));
+    expect(g.s.salt).toBe(price + 30);
+    expect(p.rep.gov).toBe(-1);
+    expect(g.s.prompt!.kind).toBe('sellSalt');
+    expect(g.s.prompt!.options[0].label).toContain(String(2 * (price + 30 + 40 + 50)));
+  });
 });
