@@ -1839,7 +1839,7 @@ describe('水浒大富翁 · 建筑加减事件（负责人 2026-12-09）', () =
     expect(rob.a).toBe(4);
   });
 
-  it('阮氏三雄：水边买、兑、抬价、压价、贩私盐只能挑一样（负责人 2026-12-09）', () => {
+  it('阮氏三雄：水边买、兑、抬价、贩私盐只能挑一样，盐引最多 10 张（负责人 2026-12-09）', () => {
     const g = new Fuweng({ seats: seats(['ruan', 'songjiang']), rounds: 0, seed: 1 });
     const p = g.s.players[0];
     p.pos = BOARD.findIndex((t) => t.name === '石碣村');
@@ -1849,10 +1849,10 @@ describe('水浒大富翁 · 建筑加减事件（负责人 2026-12-09）', () =
     const price = g.s.salt;
     expect(g.arrive(0, 5)).toBe(true);
     expect(g.s.prompt!.kind).toBe('rigSalt');
-    expect(g.s.prompt!.options.map((o) => o.key)).toEqual(['b1', 'b3', 'sell', 'up', 'down', 'smuggle', 'no']);
-    expect(g.s.prompt!.options[2].label).toContain(String(price + 40 + 30));
+    expect(g.s.prompt!.options.map((o) => o.key)).toEqual(['buy', 'sell', 'up', 'smuggle', 'no']);
+    expect(g.s.prompt!.options[1].label).toContain(String(price + 40 + 30));
     g.choose(g.s.prompt!.options.findIndex((o) => o.key === 'up'));
-    expect(g.s.salt).toBe(price + 30);
+    expect(g.s.salt).toBe(price + 60);
     expect(p.rep.gov).toBe(-1);
     expect(p.yin).toBe(2);
     expect(g.s.prompt?.kind).not.toBe('sellSalt');
