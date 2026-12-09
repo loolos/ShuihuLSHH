@@ -80,8 +80,13 @@ export const playMethods = {
       let said: [number, string] | null = null;
       if (b.t === 'card' || b.t === 'event') {
         said = [b.who, b.t === 'card' ? `${b.deck === 'jinnang' ? '锦囊' : '江湖传闻'}：${b.card.title}` : b.title];
-        this.newsBig.add(b.who);
-      } else if (b.t === 'log' && b.who !== undefined && !b.text.startsWith('【') && !this.newsBig.has(b.who)) said = [b.who, b.text];
+        this.newsBig.set(b.who, said[1]);
+      } else if (b.t === 'log' && b.who !== undefined && !b.text.startsWith('【')) {
+        const big = this.newsBig.get(b.who);
+        if (big === undefined) said = [b.who, b.text];
+        // 自己碰上的奇遇、抽的卡，后面的结果（赌输赢、得失多少）接在标题后面，也停 1 秒（负责人 2026-12-09：西门庆开赌看不到结果）
+        else if (g.s.players[b.who]?.human) said = [b.who, `${big}：${b.text.replace(`${g.s.players[b.who].name}：`, '')}`];
+      }
       if (said && this.news[said[0]] !== said[1]) {
         // 自己那一栏的消息（交了多少过路银、押纲、比武结果……）至少停 1 秒再换（负责人 2026-12-09）
         if (g.s.players[said[0]]?.human) {

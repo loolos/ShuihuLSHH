@@ -73,7 +73,7 @@ export class FuwengUI {
   /** 自己那一栏的消息上次换的时刻（负责人 2026-12-09：跟自己有关的消息至少停 1 秒） */
   newsAt = 0;
   newsOwner = -1;
-  newsBig = new Set<number>();
+  newsBig = new Map<number, string>();
   expanded = new Set<number>();
 
   /** 正开着的说明弹窗：按回车 / Esc 关掉 */
