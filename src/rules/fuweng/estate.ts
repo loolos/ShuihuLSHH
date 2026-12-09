@@ -5,6 +5,9 @@ import { REP_TOP } from './factions.ts';
 import type { Fuweng } from './game.ts';
 import { CHAIJIN_RATE, SHIQIAN_DODGE } from './heroes.ts';
 
+/** 柴进好汉解囊：由身家前几名平摊（负责人 2026-12-09） */
+export const SAVE_PAYERS = 3;
+
 /**
  * 黄泥冈生辰纲奖池（负责人 2026-12-07：后期身家涨得太快，公家收的钱原先全堆在黄泥冈又被劫回来）：
  * 交给官府的钱只有 POT_SHARE 进奖池，其余真正收走；奖池超过 POT_ROLL 两（随物价）要掷一颗骰子，POT_NEED 点以上才劫得成，
@@ -233,14 +236,20 @@ export const estateMethods = {
   },
 
   charge(this: Fuweng, who: number, n: number, to: number | null, share = POT_SHARE): void {
-    // 负责人 2026-12-09：柴进头一回要因这笔钱破产，受过他恩惠的好汉替他付了，他不用掏
-    const p = this.s.players[who];
+    // 负责人 2026-12-09：柴进头一回要因这笔钱破产，由当时身家前三名（不算他）平摊替他付，他不用掏；收钱的人自己在前三就免了他那一份（不凭空生钱）
+    const P = this.s.players, p = P[who];
     if (p.hero === 'chaijin' && !p.saved && !p.out && n > 0 && p.cash - n + this.liquid(who) < 0) {
-      p.saved = true;
-      this.event(who, '好汉解囊', `${p.name}眼看要倾家荡产，当年在柴家庄吃过酒饭、拿过盘缠的好汉们凑钱替他付了这 ${n} 两，柴大官人一文不用掏（只救这一回）。`);
-      if (to === null) this.potIn(n, share);
-      else this.cash(to, n);
-      return;
+      const payers = this.ranking().filter((k) => k !== who).slice(0, SAVE_PAYERS);
+      if (payers.length) {
+        p.saved = true;
+        const each = Math.ceil(n / payers.length / 5) * 5;
+        this.event(who, '好汉解囊', `${p.name}眼看要倾家荡产，当年受过柴大官人恩惠的${payers.map((k) => P[k].name).join('、')}（身家前${payers.length}名）每人凑 ${each} 两替他付了这 ${n} 两，柴大官人一文不用掏（只救这一回）。`);
+        for (const k of payers) {
+          if (k === to) this.log(`${P[k].name}自己就是收钱的，免了自己那一份。`, k);
+          else this.charge(k, each, to, share);
+        }
+        return;
+      }
     }
     this.cash(who, -n);
     const got = n - this.settleDebt(who);
