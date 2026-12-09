@@ -1793,3 +1793,19 @@ describe('水浒大富翁 · 柴进门客回报（负责人 2026-12-09）', () =
     expect(poor - (me.cash - c1)).toBeGreaterThanOrEqual(100);
   });
 });
+
+describe('水浒大富翁 · 柴进好汉解囊（负责人 2026-12-09）', () => {
+  it('头一回要破产的那笔钱好汉代付，只救一回', () => {
+    const g = new Fuweng({ seats: seats(['chaijin', 'wusong']), rounds: 0, seed: 1 });
+    const me = g.s.players[0], o = g.s.players[1];
+    g.s.owner.fill(null);
+    me.cash = 50;
+    const oc = o.cash;
+    g.charge(0, 500, 1);
+    expect(me.out).toBe(false);
+    expect(me.cash).toBe(50);
+    expect(o.cash).toBe(oc + 500);
+    g.charge(0, 500, 1);
+    expect(me.out).toBe(true);
+  });
+});

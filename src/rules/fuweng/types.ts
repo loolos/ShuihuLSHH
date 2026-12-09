@@ -7,6 +7,8 @@ import type { HeroId } from './heroes.ts';
 
 export interface Player {
   hero: HeroId;
+  /** 柴进：头一回要破产时好汉代付过了（负责人 2026-12-09） */
+  saved?: boolean;
   name: string;
   human: boolean;
   cash: number;

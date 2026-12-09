@@ -233,12 +233,33 @@ export const estateMethods = {
   },
 
   charge(this: Fuweng, who: number, n: number, to: number | null, share = POT_SHARE): void {
+    // 负责人 2026-12-09：柴进头一回要因这笔钱破产，受过他恩惠的好汉替他付了，他不用掏
+    const p = this.s.players[who];
+    if (p.hero === 'chaijin' && !p.saved && !p.out && n > 0 && p.cash - n + this.liquid(who) < 0) {
+      p.saved = true;
+      this.event(who, '好汉解囊', `${p.name}眼看要倾家荡产，当年在柴家庄吃过酒饭、拿过盘缠的好汉们凑钱替他付了这 ${n} 两，柴大官人一文不用掏（只救这一回）。`);
+      if (to === null) this.potIn(n, share);
+      else this.cash(to, n);
+      return;
+    }
     this.cash(who, -n);
     const got = n - this.settleDebt(who);
     // 负责人 2026-12-05：所有银两变动都要进日志；凑不齐的写明实际给了多少
     if (got < n) this.log(`${this.s.players[who].name}只凑出 ${got} 两${to === null ? '' : `给${this.s.players[to].name}`}。`, who);
     if (to === null) this.potIn(got, share);
     else this.cash(to, got);
+  },
+
+  /** 拆光建筑、典当全部地产能换回多少（照 settleDebt 的退价） */
+  liquid(this: Fuweng, who: number): number {
+    const s = this.s;
+    let n = 0;
+    BOARD.forEach((t, i) => {
+      if (s.owner[i] !== who) return;
+      for (let lv = s.level[i]; lv > 0; lv--) n += levelCost(i) / 2;
+      n += t.price! / 2;
+    });
+    return n;
   },
 
   /** 现银为负：先拆建筑（退一半），再典当地产（退一半、地归公），还不够就出局；返回最后还欠多少 */
