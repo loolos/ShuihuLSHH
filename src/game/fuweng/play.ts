@@ -177,6 +177,13 @@ export const playMethods = {
     if (g.s.phase !== 'over' && g.s.players[g.s.turn].human) this.focusTurn(g.s.turn);
     const keep = 2 * logShown(g.s.players.length);
     if (this.logLines.length > keep) this.logLines.splice(0, this.logLines.length - keep);
+    // 负责人 2026-12-09：自己走到一格、那一格的事结算完，先停一会儿让人看清结果，再轮到电脑（只管自己触发的）
+    const landed = beats.some((b) => b.t === 'move' && g.s.players[b.who]?.human);
+    const next = g.s.phase === 'choice' && g.s.prompt ? g.s.prompt.who : g.s.turn;
+    if (landed && g.s.phase !== 'over' && (g.s.phase === 'done' || !g.s.players[next].human) && epoch === this.epoch) {
+      this.render();
+      await sleep(PACE.human.result);
+    }
   },
 
   act(this: FuwengUI, f: (g: Fuweng) => boolean) {
