@@ -1813,3 +1813,17 @@ describe('水浒大富翁 · 柴进好汉解囊（负责人 2026-12-09）', () =
     expect(me.out).toBe(true);
   });
 });
+
+describe('水浒大富翁 · 建筑加减事件（负责人 2026-12-09）', () => {
+  it('level +1 白盖最贵的自家州县，-1 拆最高的', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wusong']), rounds: 0, seed: 1 });
+    const a = tile('阳谷县'), b = tile('东京');
+    g.s.owner.fill(null);
+    g.s.owner[a] = 0; g.s.owner[b] = 0;
+    g.s.level[a] = 2; g.s.level[b] = 0;
+    g.applyFx(0, { t: 'level', n: 1 });
+    expect(g.s.level[b]).toBe(1);
+    g.applyFx(0, { t: 'level', n: -2 });
+    expect(g.s.level[a] + g.s.level[b]).toBe(1);
+  });
+});

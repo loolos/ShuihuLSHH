@@ -1,6 +1,6 @@
 // 水浒大富翁（§15.42）：地点事件和锦囊、传闻的效果。事件数据在 events.ts，牌在 cards.ts。
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
-import { BOARD, type Deck } from './board.ts';
+import { BOARD, type Deck, levelName, maxLevelOf } from './board.ts';
 import { CARDS } from './cards.ts';
 import { ROBIN_SHARE } from './economy.ts';
 import { EVENTS, type Fx, type PlaceEvent } from './events.ts';
@@ -129,6 +129,21 @@ export const fxMethods = {
           this.charge(k, this.inf(fx.n), who);
         }
         break;
+      case 'level': {
+        for (let k = 0; k < Math.abs(fx.n); k++) {
+          const mine = BOARD.map((_, i) => i).filter((i) => s.owner[i] === who && BOARD[i].kind === 'town');
+          const i = fx.n > 0
+            ? mine.filter((i) => s.level[i] < maxLevelOf(i)).sort((a, b) => BOARD[b].price! - BOARD[a].price! || s.level[a] - s.level[b])[0]
+            : mine.filter((i) => s.level[i] > 0).sort((a, b) => s.level[b] - s.level[a] || BOARD[b].price! - BOARD[a].price!)[0];
+          if (i === undefined) {
+            this.log(fx.n > 0 ? `${p.name}没有能加盖的州县，这回作罢。` : `${p.name}没有建筑可拆。`, who);
+            break;
+          }
+          s.level[i] += fx.n > 0 ? 1 : -1;
+          this.log(fx.n > 0 ? `${BOARD[i].name}白加盖一级（${levelName(i, s.level[i], this.isAlt(i))}）。` : `${BOARD[i].name}的建筑拆了一级。`, who);
+        }
+        break;
+      }
       case 'repair': {
         const lv = BOARD.reduce((a, _, i) => a + (s.owner[i] === who ? s.level[i] : 0), 0);
         if (lv) {
