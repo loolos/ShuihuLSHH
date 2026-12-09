@@ -9,7 +9,7 @@ export const SEAT_COLORS = ['#e0b04a', '#d0503e', '#4f9fd0', '#7cc06a', '#b07ad8
 export const DICE = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 /** 动画快慢（毫秒）：真人看得清，电脑快一些（负责人 2026-12-03：电脑行动快一点，不用一直等）；电脑「快进」时不放动画 */
 export const PACE = {
-  /** result：自己走完一格的结果停留多久再轮到电脑（负责人 2026-12-09） */
+  /** result：自己那一栏的消息（交过路银、押纲、比武结果……）至少停多久才换、才轮到下一家（负责人 2026-12-09） */
   human: { think: 0, dice: 380, step: 200, card: 1100, log: 140, result: 1000 },
   ai: { think: 160, dice: 220, step: 95, card: 650, log: 60 },
   skip: { think: 0, dice: 0, step: 0, card: 0, log: 0 },

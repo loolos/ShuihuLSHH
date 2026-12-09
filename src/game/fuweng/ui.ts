@@ -70,6 +70,8 @@ export class FuwengUI {
 
   /** 好汉栏：各家这一回合（或上一回合）最后碰上的事；点开的几家显示详细状态（负责人 2026-12-04：平时只显示银两和遭遇） */
   news: string[] = [];
+  /** 自己那一栏的消息上次换的时刻（负责人 2026-12-09：跟自己有关的消息至少停 1 秒） */
+  newsAt = 0;
   newsOwner = -1;
   newsBig = new Set<number>();
   expanded = new Set<number>();
