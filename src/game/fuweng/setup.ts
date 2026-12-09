@@ -119,7 +119,7 @@ export const setupMethods = {
     this.repShown = null;
     this.news = g.s.players.map(() => '');
     this.newsOwner = -1;
-    this.newsBig = new Set();
+    this.newsBig = new Map();
     this.expanded = new Set();
     this.shownPos = g.s.players.map((p) => p.pos);
     this.shownCash = g.s.players.map((p) => p.cash);
