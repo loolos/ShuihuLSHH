@@ -42,7 +42,7 @@
 | `node --experimental-transform-types tools/compact-script.ts [--write] [包/关卡 …]` | 压缩扩展包关卡剧本：同一组人连着的同样指令并成 `"@标签"`，只差回合号的区块并成 `on.turn: [从, 到]` + `repeat`（展开回去核对行为不变；§15.2「剧本简写」） |
 | `node --experimental-transform-types tools/stage-kit/example.ts` | 关卡生成工具 `tools/stage-kit`（找空格、阵型、增援波、亲兵、过场站位、可达检查）的示例；新关卡的生成脚本用它写、放进仓库 `tools/stages/`，说明见 `tools/stage-kit/README.md` |
 | `node --experimental-transform-types tools/sim-cuju.ts [局数]` | 蹴鞠外传试打：双方都交给蹴鞠 AI，打印胜率、比分、出界 / 拦截次数（§15.25） |
-| `node --experimental-transform-types tools/sim-fuweng.ts [局数] [轮数]` | 水浒大富翁好汉平衡：电脑四家对打，打印每位好汉的胜率、平均身家、破产率（§15.42） |
+| `node --experimental-transform-types tools/sim-fuweng.ts [局数] [轮数] [big] [-j 进程数]` | 水浒大富翁好汉平衡：电脑对打，按平均名次排出每位好汉的名次、胜率、进前一半、平均身家、破产率；校准只看四家 30 轮和八家 96 轮（`6000 30`、`3000 96 big`），流程见 §15.42「平衡调整流程」 |
 | `node --experimental-transform-types tools/check-fuweng.ts [局数]` | 水浒大富翁状态检查：电脑对打，每一步核对银子记录、地产、坐牢、关系、文字里没有 NaN、存档能读回，列出出错的种类（§15.42；找 bug 用） |
 | `python3 tools/fuweng-geo-map.py` | 水浒大富翁大棋盘的地理地图（每格位置、路、湖河海、山林景物）重新生成 `src/game/fuweng/geo-map.json`（§15.42；格子顺序要和 `BIG_BOARD` 一致） |
 | `node --experimental-transform-types tools/sim-fuweng-jail.ts [局数] [轮数]` | 水浒大富翁电脑对打，统计每家进牢城营的次数和原因（§15.42） |
