@@ -1839,19 +1839,22 @@ describe('水浒大富翁 · 建筑加减事件（负责人 2026-12-09）', () =
     expect(rob.a).toBe(4);
   });
 
-  it('阮氏三雄：水边操纵盐价，问完接着买卖盐引（负责人 2026-12-09）', () => {
+  it('阮氏三雄：水边买、兑、抬价、压价、贩私盐只能挑一样（负责人 2026-12-09）', () => {
     const g = new Fuweng({ seats: seats(['ruan', 'songjiang']), rounds: 0, seed: 1 });
     const p = g.s.players[0];
     p.pos = BOARD.findIndex((t) => t.name === '石碣村');
     p.yin = 2;
     g.s.turn = 0;
+    (g as any).placeEvent = () => 'go'; // 选完接着走，别让石碣村的奇遇再动官府
     const price = g.s.salt;
     expect(g.arrive(0, 5)).toBe(true);
     expect(g.s.prompt!.kind).toBe('rigSalt');
+    expect(g.s.prompt!.options.map((o) => o.key)).toEqual(['b1', 'b3', 'sell', 'up', 'down', 'smuggle', 'no']);
+    expect(g.s.prompt!.options[2].label).toContain(String(price + 40 + 30));
     g.choose(g.s.prompt!.options.findIndex((o) => o.key === 'up'));
     expect(g.s.salt).toBe(price + 30);
     expect(p.rep.gov).toBe(-1);
-    expect(g.s.prompt!.kind).toBe('sellSalt');
-    expect(g.s.prompt!.options[0].label).toContain(String(2 * (price + 30 + 40 + 50)));
+    expect(p.yin).toBe(2);
+    expect(g.s.prompt?.kind).not.toBe('sellSalt');
   });
 });
