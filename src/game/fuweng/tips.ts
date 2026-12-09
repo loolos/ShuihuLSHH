@@ -6,7 +6,7 @@ import { ARREST_P, HERO_POWER, HEROES, REPORT_REWARD, BOUNTY_PER_STAR, BOUNTY_ST
 export type TipId =
   | 'basics' | 'heroes' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'
   | 'mission' | 'rob' | 'bounty' | 'raid' | 'festival'
-  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'breakout' | 'dodge' | 'hide';
+  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'breakout' | 'dodge' | 'hide' | 'water';
 
 export interface Tip {
   id: TipId;
@@ -198,6 +198,10 @@ export const TIPS: Tip[] = [
   {
     id: 'breakout', title: '李逵：越狱',
     lines: ['李逵坐牢时，除了打点差拨、掷对子，还可以抡斧子砍出去：掷一颗骰子加本事（+2）、斧劲、绿林 +2 以上兄弟接应 +1，到 6 点就杀出牢城营，官府 -1、绿林 +1，接着照常掷骰走路；不到就再挨一回合。'],
+  },
+  {
+    id: 'water', open: 'salt', title: '阮氏三雄：渔船贩盐',
+    lines: ['阮氏三雄停在水边（水边的格子和它们前后的格子，小棋盘前后 2 格、大棋盘前后 1 格），能操纵盐引行价：扣下盐船、放出风声，行价涨 30；贩一船私盐，得 80 两（随物价），行价跌 30。不管哪样官府 -1。', '问完再照常买卖盐引：水边随时能买、能兑，兑出每张多 50 两。'],
   },
   {
     id: 'arrow', open: 'law', title: '花荣：百步穿杨',
