@@ -8,7 +8,7 @@ import { FACTION_NAMES, REP_MAX, REP_MIN } from './factions.ts';
 import type { Fuweng } from './game.ts';
 import { LAND_TAX_PCT, LAND_TAX_POT } from './estate.ts';
 import { CHAIJIN_GOV_MIN } from './heroes.ts';
-import { SALT_MAX, SALT_MIN, SMUGGLE_SALT_DROP, YIN_MAX } from './salt.ts';
+import { SALT_MAX, SALT_MIN, SMUGGLE_SALT_DROP } from './salt.ts';
 import type { Player, Prompt, PromptRules, StepResult } from './types.ts';
 
 /** 跟盐引有关的效果（盐引没开放前不出） */
@@ -219,9 +219,9 @@ export const fxMethods = {
         this.log('各家的盐引都作废了一半。', who);
         break;
       case 'yin': {
-        const n = Math.min(fx.n, YIN_MAX - p.yin);
+        const n = Math.min(fx.n, this.yinMax(who) - p.yin);
         p.yin += n;
-        this.log(n ? `${p.name}得了 ${n} 张盐引（现有 ${p.yin} 张）。` : `${p.name}的盐引已经攥满 ${YIN_MAX} 张，没再多拿。`, who);
+        this.log(n ? `${p.name}得了 ${n} 张盐引（现有 ${p.yin} 张）。` : `${p.name}的盐引已经攥满 ${this.yinMax(who)} 张，没再多拿。`, who);
         break;
       }
       case 'nearestCamp': {

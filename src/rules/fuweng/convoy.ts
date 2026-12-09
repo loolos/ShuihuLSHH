@@ -4,7 +4,6 @@ import { BOARD, SMALL_BOARD_V1 } from './board.ts';
 import { REP_TOP, TROOP_COST } from './factions.ts';
 import type { Fuweng } from './game.ts';
 import { HERO_POWER } from './heroes.ts';
-import { YIN_MAX } from './salt.ts';
 import type { Player, Prompt, PromptRules } from './types.ts';
 
 export interface Mission {
@@ -167,7 +166,7 @@ export const convoyMethods = {
     const reward = Math.round(this.inf(m.reward) * (p.rep.gov >= REP_TOP ? 1.5 : 1));
     this.event(who, `${m.name}送到`, `${p.name}把${m.name}平安送到${m.to}，领赏银 ${reward} 两${reward > this.inf(m.reward) ? '（朝中有人，多给五成）' : ''}${m.yin && this.open('salt') ? `，另给盐引 ${m.yin} 张` : ''}。`);
     this.cash(who, reward);
-    if (m.yin && this.open('salt')) p.yin = Math.min(YIN_MAX, p.yin + m.yin);
+    if (m.yin && this.open('salt')) p.yin = Math.min(this.yinMax(who), p.yin + m.yin);
     this.repFx(who, 'gov', 1);
     this.repFx(who, 'shang', 1); // 纲里也有商货，送到了商帮也认
   },
