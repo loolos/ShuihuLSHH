@@ -695,7 +695,7 @@ describe('水浒大富翁 · 宋代玩法', () => {
   });
 
   it('追赶：第二年起梁山泊第一名少领两成、最后一名多领五成；劫富济贫取第一名一成现银分给最少的两家（负责人 2026-12-06）', () => {
-    const g = new Fuweng({ seats: seats(['wusong', 'linchong', 'chaijin']), rounds: 0, seed: 1 });
+    const g = new Fuweng({ seats: seats(['wusong', 'linchong', 'daizong']), rounds: 0, seed: 1 });
     const P = g.s.players;
     P[0].cash = 3000; P[1].cash = 1000; P[2].cash = 500;
     const before = P.map((p) => p.cash);
@@ -1775,5 +1775,21 @@ describe('水浒大富翁 · 宋江回山、鲁智深帮手（负责人 2026-12-
     expect(fp([2]).aParts.join()).toContain('鲁智深拔刀相助 +1');
     expect(fp([2]).a - fp([]).a).toBe(3);
     expect(fp([], 2).aParts.join()).not.toContain('拔刀相助');
+  });
+});
+
+describe('水浒大富翁 · 柴进门客回报（负责人 2026-12-09）', () => {
+  it('第二年起身家在后一半，过梁山泊多领 100 两；前一半不多领', () => {
+    const g = new Fuweng({ seats: seats(['chaijin', 'wusong', 'songjiang', 'linchong']), rounds: 0, seed: 1 });
+    g.s.round = 20;
+    const me = g.s.players[0];
+    g.s.players.forEach((p, k) => (p.cash = k === 0 ? 100 : 5000));
+    const c0 = me.cash;
+    g.passGo(0);
+    const poor = me.cash - c0;
+    g.s.players.forEach((p, k) => (p.cash = k === 0 ? 9000 : 100));
+    const c1 = me.cash;
+    g.passGo(0);
+    expect(poor - (me.cash - c1)).toBeGreaterThanOrEqual(100);
   });
 });

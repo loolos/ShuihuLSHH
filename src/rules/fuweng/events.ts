@@ -70,9 +70,10 @@ export interface PlaceEvent {
   p: number;
   /**
    * 条件：unowned = 这块地没主；others = 这块地不是自己的；pot = 黄泥冈有生辰纲；wanted = 被官府通缉；
-   * notFriend = 和绿林关系不到 +1；govLow = 和官府关系不到 +2
+   * notFriend = 和绿林关系不到 +1；govLow = 和官府关系不到 +2；
+   * ahead = 身家排在前一半（负责人 2026-12-09：柴进落后时那几条花大钱的事不来）
    */
-  when?: ('unowned' | 'others' | 'pot' | 'wanted' | 'notFriend' | 'govLow')[];
+  when?: ('unowned' | 'others' | 'pot' | 'wanted' | 'notFriend' | 'govLow' | 'ahead')[];
   /** 从第几轮起才会碰上 / 到第几轮为止（负责人 2026-12-06：用好汉的特殊事件调长短局的强弱） */
   from?: number;
   until?: number;
@@ -125,14 +126,14 @@ export const EVENTS: PlaceEvent[] = [
   { at: ['桃花山'], hero: 'luzhishen', p: 0.5, when: ['others'], title: '卷了酒器下山', text: '鲁智深嫌李忠、周通小气，卷了山寨的金银酒器滚下山去。得 50 两，李忠、周通记恨，绿林 -1。', fx: [{ t: 'gain', n: 50 }, rep('lulin', -1)] },
   { at: ['东京'], hero: 'luzhishen', p: 0.2, title: '高太尉记恨', text: '鲁智深在野猪林救了林冲，坏了高太尉的事。高俅记恨在心，行文捉拿。官府 -1。', fx: [rep('gov', -1)] },
   { at: ['东京'], hero: 'luzhishen', p: 0.6, title: '倒拔垂杨柳', text: '大相国寺菜园的泼皮看鲁智深倒拔垂杨柳，个个拜服，凑钱孝敬 95 两。', fx: [{ t: 'gain', n: 95 }] },
-  { at: ['沧州'], hero: 'chaijin', p: 0.7, until: 36, board: 'small', title: '回到自家庄院', text: '柴大官人回到庄上，庄客奉上租银 150 两，沧州的商户都来走动。商帮 +1。', fx: [{ t: 'gain', n: 150 }, rep('shang', 1)] },
+  { at: ['沧州'], hero: 'chaijin', p: 0.7, until: 36, board: 'small', title: '回到自家庄院', text: '柴大官人回到庄上，庄客奉上租银 100 两，沧州的商户都来走动。商帮 +1。', fx: [{ t: 'gain', n: 100 }, rep('shang', 1)] },
   { at: ['沧州'], hero: 'chaijin', p: 0.7, until: 36, board: 'big', title: '回到自家庄院', text: '柴大官人回到庄上，庄客奉上租银 95 两，沧州的商户都来走动。商帮 +1。', fx: [{ t: 'gain', n: 95 }, rep('shang', 1)] },
   // 柴进长局太强（负责人 2026-12-06 要用特殊事件调）：第四年起庄上开销大、丹书铁券也不灵了
-  { at: ['沧州'], hero: 'chaijin', p: 0.8, from: 37, title: '庄上养客', text: '柴大官人仗义疏财，庄上收留的江湖好汉越来越多，一年的酒饭盘缠花了 800 两。', fx: [{ t: 'pay', n: 800 }] },
+  { at: ['沧州'], hero: 'chaijin', p: 0.8, from: 37, when: ['ahead'], title: '庄上养客', text: '柴大官人仗义疏财，庄上收留的江湖好汉越来越多，一年的酒饭盘缠花了 1300 两。', fx: [{ t: 'pay', n: 1300 }] },
   // 负责人 2026-12-06：柴进长局偏弱（96 轮 21%、破产 21%），后期加一件好事、庄上养客 250 → 150
   { at: ['江州', '青州', '清风寨'], hero: 'chaijin', p: 0.1, from: 37, title: '好汉报恩', text: '当年在柴家庄吃过酒饭、拿过盘缠的好汉如今都有了出息，凑了 60 两送来报恩。', fx: [{ t: 'gain', n: 60 }] },
-  { at: ['东京', '高唐州'], hero: 'chaijin', p: 0.9, from: 37, title: '丹书铁券不灵', text: '高太尉一党当道，殷天锡之流根本不认柴家的丹书铁券，柴进上下打点花了 300 两。官府 -1。', fx: [{ t: 'pay', n: 300 }, rep('gov', -1)] },
-  { at: ['少华山', '二龙山', '桃花山'], hero: 'chaijin', p: 0.9, from: 37, title: '资助山寨', text: '山寨的好汉都受过柴大官人的恩惠，如今缺粮，派人来求。柴进出了 300 两，绿林 +1。', fx: [{ t: 'pay', n: 300 }, rep('lulin', 1)] },
+  { at: ['东京', '高唐州'], hero: 'chaijin', p: 0.9, from: 37, when: ['ahead'], title: '丹书铁券不灵', text: '高太尉一党当道，殷天锡之流根本不认柴家的丹书铁券，柴进上下打点花了 400 两。官府 -1。', fx: [{ t: 'pay', n: 400 }, rep('gov', -1)] },
+  { at: ['少华山', '二龙山', '桃花山'], hero: 'chaijin', p: 0.9, from: 37, when: ['ahead'], title: '资助山寨', text: '山寨的好汉都受过柴大官人的恩惠，如今缺粮，派人来求。柴进出了 300 两，绿林 +1。', fx: [{ t: 'pay', n: 300 }, rep('lulin', 1)] },
   { at: ['高唐州'], hero: 'chaijin', p: 0.5, title: '陷落枯井', text: '柴进替叔叔争庄子，被高廉打入死牢、推下枯井。官府 -1，押入牢城营。', fx: [rep('gov', -1), { t: 'jail' }] },
   // 负责人 2026-12-06：新好汉花荣、李逵的奇遇
   { at: ['清风寨'], hero: 'huarong', p: 0.35, title: '小李广镇清风寨', text: '花荣是清风寨武知寨，寨里军汉都服他的箭。清风寨没主就归你，有主就得 120 两。', fx: [{ t: 'claim', n: 120 }] },

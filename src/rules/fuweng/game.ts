@@ -13,7 +13,7 @@ import { EVENTS, type Fx } from './events.ts';
 import { type Faction, factionMethods, LULIN_FOE_ROB, REP_TOP } from './factions.ts';
 import { fightMethods } from './fight.ts';
 import { fxMethods } from './fx.ts';
-import { CHAIJIN_BUILD_PER_STOP, heroOf, SONGJIANG_BONUS, SONGJIANG_LULIN_CAP, SONGJIANG_PER_ROUND, startRep, WUYONG_MAX, WUYONG_REFILL_LAPS, WUYONG_REROLLS } from './heroes.ts';
+import { CHAIJIN_AID, CHAIJIN_BUILD_PER_STOP, heroOf, SONGJIANG_BONUS, SONGJIANG_LULIN_CAP, SONGJIANG_PER_ROUND, startRep, WUYONG_MAX, WUYONG_REFILL_LAPS, WUYONG_REROLLS } from './heroes.ts';
 import { BAIL, JAILBREAK_P, lawMethods } from './law.ts';
 import { PROMPTS } from './prompts.ts';
 import { SALT_MAX, SALT_MIN, SALT_START, saltMethods, SHANG_INN_BONUS, SHANG_PORTS, YIN_DIVIDEND } from './salt.ts';
@@ -202,6 +202,12 @@ export class Fuweng {
     return this.s.players.map((_, k) => k).filter((k) => !this.s.players[k].out).sort((a, b) => this.worth(b) - this.worth(a));
   }
 
+  /** 身家排在前一半（活着的人里） */
+  ahead(who: number): boolean {
+    const r = this.ranking();
+    return r.indexOf(who) < r.length / 2;
+  }
+
   /** 身家第一（并列不算，返回 -1） */
   leader(): number {
     const r = this.ranking();
@@ -369,6 +375,11 @@ export class Fuweng {
     }
     this.cash(who, n);
     this.log(`${p.name}回到梁山泊，领 ${n} 两${this.isFest('zhongqiu') ? '（中秋分金多 100 两）' : ''}${aid}。`, who);
+    // 负责人 2026-12-09：柴进落后（第二年起身家排在后一半），当年受过恩惠的门客回报
+    if (p.hero === 'chaijin' && this.s.round >= AID_ROUND && !p.out && !this.ahead(who)) {
+      this.cash(who, CHAIJIN_AID);
+      this.log(`柴大官人家道中落，当年受过恩惠的门客凑来 ${CHAIJIN_AID} 两相助。`, who);
+    }
     // 负责人 2026-12-09：宋江每回经过梁山泊绿林 +1（众头领越发敬服），加到 SONGJIANG_LULIN_CAP 为止
     if (p.hero === 'songjiang' && p.rep.lulin < SONGJIANG_LULIN_CAP) {
       this.log(`山寨众头领越发敬服${p.name}。`, who);
