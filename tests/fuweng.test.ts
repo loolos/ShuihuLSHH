@@ -1752,3 +1752,28 @@ describe('水浒大富翁 · 山寨第三级：剪径寨或投名状（负责人
     expect(g.s.players[0].rep.gov).toBe(gov);
   });
 });
+
+describe('水浒大富翁 · 宋江回山、鲁智深帮手（负责人 2026-12-09）', () => {
+  it('宋江每回经过梁山泊绿林 +1，加到 +2 为止', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wusong']), rounds: 0, seed: 1 });
+    const me = g.s.players[0];
+    me.rep.lulin = 0;
+    g.passGo(0);
+    expect(me.rep.lulin).toBe(1);
+    g.passGo(0);
+    g.passGo(0);
+    expect(me.rep.lulin).toBe(2);
+    const other = g.s.players[1];
+    other.rep.lulin = 0;
+    g.passGo(1);
+    expect(other.rep.lulin).toBe(0);
+  });
+
+  it('鲁智深当帮手比武再 +1，自己带头不加', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wusong', 'luzhishen']), rounds: 0, seed: 1 });
+    const fp = (atks: number[], atk = 0) => g.fightPower({ kind: 'convoy', def: 1, atk, atks, defs: [] } as any);
+    expect(fp([2]).aParts.join()).toContain('鲁智深拔刀相助 +1');
+    expect(fp([2]).a - fp([]).a).toBe(3);
+    expect(fp([], 2).aParts.join()).not.toContain('拔刀相助');
+  });
+});
