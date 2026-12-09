@@ -63,7 +63,7 @@ export const saltMethods = {
       const up = Math.min(SALT_MAX, s.salt + RUAN_RIG), down = Math.max(SALT_MIN, s.salt - RUAN_SMUGGLE_DROP);
       const options: Prompt['options'] = [];
       const barred = p.rep.shang <= -REP_TOP;
-      const nb = barred ? 0 : Math.min(RUAN_LOT, this.yinMax(who) - p.yin, Math.floor(p.cash / buy)), ns = Math.min(RUAN_LOT, p.yin);
+      const nb = barred ? 0 : Math.min(RUAN_LOT, this.yinMax(who) - p.yin, Math.floor(p.cash / buy)), ns = p.yin;
       if (nb > 0) options.push({ key: 'buy', label: `买 ${nb} 张盐引（${nb * buy} 两）` });
       if (ns > 0) options.push({ key: 'sell', label: `兑出 ${ns} 张盐引（每张 ${this.saltSell(who)} 两）` });
       if (up > s.salt) options.push({ key: 'up', label: `扣船抬价（行价涨到 ${up} 两，官府 -${RUAN_RIG_GOV}）` });
@@ -71,7 +71,7 @@ export const saltMethods = {
       options.push({ key: 'no', label: '什么都不做' });
       return this.ask({
         kind: 'rigSalt', who, title: '渔船贩盐',
-        text: `阮家兄弟在水上有门路，这回只能挑一样做：买最多 ${RUAN_LOT} 张盐引、兑最多 ${RUAN_LOT} 张（每张比别人多 ${RUAN_SALT_BONUS} 两），或者犯禁搅动行市——扣下盐船抬价、自己贩一船私盐压价（都官府 -${RUAN_RIG_GOV}）。行价每张 ${s.salt} 两，你手里 ${p.yin} 张盐引（最多 ${this.yinMax(who)} 张）。${barred ? '你被行会除了名，买不到盐引。' : ''}`,
+        text: `阮家兄弟在水上有门路，这回只能挑一样做：买最多 ${RUAN_LOT} 张盐引、把手里的盐引全部兑出（每张比别人多 ${RUAN_SALT_BONUS} 两），或者犯禁搅动行市——扣下盐船抬价、自己贩一船私盐压价（都官府 -${RUAN_RIG_GOV}）。行价每张 ${s.salt} 两，你手里 ${p.yin} 张盐引（最多 ${this.yinMax(who)} 张）。${barred ? '你被行会除了名，买不到盐引。' : ''}`,
         options,
       });
     }
@@ -107,7 +107,7 @@ export const saltPrompts: PromptRules = {
       const s = this.s, p = s.players[who];
       if (key === 'buy') return saltPrompts.buySalt!.choose.call(this, String(RUAN_LOT), pr, who, mover);
       if (key === 'sell') {
-        const n = Math.min(RUAN_LOT, p.yin), each = this.saltSell(who);
+        const n = p.yin, each = this.saltSell(who);
         p.yin -= n;
         this.cash(who, n * each);
         this.log(`${p.name}兑出 ${n} 张盐引，得 ${n * each} 两。`, who);
@@ -126,13 +126,13 @@ export const saltPrompts: PromptRules = {
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
       if (key === 'buy') return saltPrompts.buySalt!.ai.call(this, pr, String(Math.min(RUAN_LOT, this.yinMax(who) - p.yin)), who, p);
       // 兑：这回兑出的利（比行价多的部分）；只能挑一样，所以和买比着来
-      if (key === 'sell') return p.cash < 200 ? 500 : Math.min(RUAN_LOT, p.yin) * (this.saltSell(who) - this.s.salt) * 0.6;
+      if (key === 'sell') return p.cash < 200 ? 500 : p.yin * (this.saltSell(who) - this.s.salt) * 0.6;
       if (key === 'no') return 0;
       // 犯禁要挨官差：电脑只在官府 +1 以上（扣了也不至于被通缉）才干。抬价是给下回兑铺路，按一半算
       if (p.rep.gov < 1) return -1000;
       const gov = this.repValue(who, 'gov', -RUAN_RIG_GOV);
       if (key === 'smuggle') return this.inf(RUAN_SMUGGLE) + gov;
-      return Math.min(RUAN_LOT, p.yin) * (Math.min(SALT_MAX, this.s.salt + RUAN_RIG) - this.s.salt) * 0.5 + gov;
+      return p.yin * (Math.min(SALT_MAX, this.s.salt + RUAN_RIG) - this.s.salt) * 0.5 + gov;
     },
   },
   buySalt: {
