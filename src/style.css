@@ -496,6 +496,8 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
   background: #2f261b; border: 1px solid #4a3b29; font-size: calc(var(--cell) * 0.2); line-height: 1.15;
 }
 #fuweng .fw-tile.owned { background: color-mix(in srgb, var(--own) 55%, #2a2219); border: 2px solid var(--own); }
+#fuweng .fw-tile.fw-water { box-shadow: inset 0 0 0 3px #5ec2f2; }
+#fuweng .fw-tile.fw-water::after { content: '水'; position: absolute; right: 2px; top: 1px; font-size: 10px; color: #5ec2f2; font-weight: bold; }
 #fuweng .fw-tile.sel { outline: 2px solid #fff; }
 #fuweng .fw-tile.target { outline: 3px dashed #ffe88c; outline-offset: -3px; animation: fw-target 0.9s ease-in-out infinite alternate; }
 @keyframes fw-target { from { outline-color: #ffe88c; } to { outline-color: #fff6; } }
