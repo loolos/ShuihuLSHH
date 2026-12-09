@@ -77,10 +77,20 @@ export const playMethods = {
         this.newsBig.delete(b.who);
       }
       // 抽卡、奇遇比流水记录要紧：这一回合碰上过就留着，不让后面的「关系 +1」「领 150 两」盖掉
+      let said: [number, string] | null = null;
       if (b.t === 'card' || b.t === 'event') {
-        this.news[b.who] = b.t === 'card' ? `${b.deck === 'jinnang' ? '锦囊' : '江湖传闻'}：${b.card.title}` : b.title;
+        said = [b.who, b.t === 'card' ? `${b.deck === 'jinnang' ? '锦囊' : '江湖传闻'}：${b.card.title}` : b.title];
         this.newsBig.add(b.who);
-      } else if (b.t === 'log' && b.who !== undefined && !b.text.startsWith('【') && !this.newsBig.has(b.who)) this.news[b.who] = b.text;
+      } else if (b.t === 'log' && b.who !== undefined && !b.text.startsWith('【') && !this.newsBig.has(b.who)) said = [b.who, b.text];
+      if (said && this.news[said[0]] !== said[1]) {
+        // 自己那一栏的消息（交了多少过路银、押纲、比武结果……）至少停 1 秒再换（负责人 2026-12-09）
+        if (g.s.players[said[0]]?.human) {
+          await this.holdNews();
+          if (epoch !== this.epoch) return;
+          this.newsAt = performance.now();
+        }
+        this.news[said[0]] = said[1];
+      }
       const pace = this.pace(b.t === 'log' || b.t === 'cash' ? g.s.turn : b.who);
       switch (b.t) {
         case 'dice':
@@ -177,12 +187,20 @@ export const playMethods = {
     if (g.s.phase !== 'over' && g.s.players[g.s.turn].human) this.focusTurn(g.s.turn);
     const keep = 2 * logShown(g.s.players.length);
     if (this.logLines.length > keep) this.logLines.splice(0, this.logLines.length - keep);
-    // 负责人 2026-12-09：自己走到一格、那一格的事结算完，先停一会儿让人看清结果，再轮到电脑（只管自己触发的）
-    const landed = beats.some((b) => b.t === 'move' && g.s.players[b.who]?.human);
+    // 负责人 2026-12-09：自己那一栏刚换的消息，停够 1 秒再往下走（轮到电脑或下一回合）
     const next = g.s.phase === 'choice' && g.s.prompt ? g.s.prompt.who : g.s.turn;
-    if (landed && g.s.phase !== 'over' && (g.s.phase === 'done' || !g.s.players[next].human) && epoch === this.epoch) {
+    if (g.s.phase !== 'over' && (g.s.phase === 'done' || !g.s.players[next].human) && epoch === this.epoch) {
       this.render();
-      await sleep(PACE.human.result);
+      await this.holdNews();
+    }
+  },
+
+  /** 自己那一栏的消息换上去还不到 1 秒，就等到 1 秒 */
+  async holdNews(this: FuwengUI) {
+    const left = PACE.human.result - (performance.now() - this.newsAt);
+    if (left > 0) {
+      this.render();
+      await sleep(left);
     }
   },
 
