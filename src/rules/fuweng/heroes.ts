@@ -20,8 +20,8 @@ export interface HeroDef {
 export const HEROES: HeroDef[] = [
   {
     id: 'songjiang', name: '宋江', nick: '及时雨', skill: '仗义疏财', face: 6,
-    text: '过梁山泊多领银子，越往后越多；开局三方关系各 +1。',
-    detail: '经过或停在梁山泊领 180 两（别人 150 两），名声越传越远，每过一轮再多 5 两；人缘好，开局官府、绿林、商帮各 +1。',
+    text: '过梁山泊多领银子，越往后越多；开局三方关系各 +1，回山绿林 +1（到 +2 为止）。',
+    detail: '经过或停在梁山泊领 180 两（别人 150 两），名声越传越远，每过一轮再多 5 两；人缘好，开局官府、绿林、商帮各 +1；每回经过或停在梁山泊，众头领越发敬服，绿林 +1（加到 +2 为止）。',
   },
   {
     id: 'wuyong', name: '吴用', nick: '智多星', skill: '运筹帷幄', face: 10,
@@ -35,8 +35,8 @@ export const HEROES: HeroDef[] = [
   },
   {
     id: 'luzhishen', name: '鲁智深', nick: '花和尚', skill: '占山为王', face: 16,
-    text: '自己山寨的过路银翻倍。',
-    detail: '自己山寨的过路银翻倍。',
+    text: '自己山寨的过路银翻倍；给人当帮手比武再 +1。',
+    detail: '自己山寨的过路银翻倍；路见不平、拔刀相助，给别家劫纲、护纲当帮手时比武再 +1。',
   },
   {
     id: 'chaijin', name: '柴进', nick: '小旋风', skill: '大官人', face: 26,
@@ -87,6 +87,10 @@ export const CHAIJIN_BUILD_PER_STOP = 2;
 export const CHAIJIN_GOV_MIN = -2;
 /** 宋江在梁山泊多领：70 + 每轮 5 两（负责人 2026-12-06 要宋江再强一点，原 100 + 每轮 2；及时雨名声越传越远，长局更值钱） */
 export const SONGJIANG_BONUS = 30, SONGJIANG_PER_ROUND = 5;
+/** 宋江每回经过梁山泊绿林 +1，加到几为止（负责人 2026-12-09 要试；不封顶四人局胜率 41–44%，封在 2 约 27–30%） */
+export const SONGJIANG_LULIN_CAP = 2;
+/** 鲁智深当别家劫纲、护纲的帮手时比武再 +几（负责人 2026-12-09：路见不平拔刀相助） */
+export const LU_HELP_POWER = 1;
 /**
  * 好汉开局的官府、绿林、商帮关系（负责人 2026-12-07：拿来微调胜率，每项不超过 ±1）。
  * 负责人同日：要符合人物身份。宋江各 +1：及时雨，押司出身、江湖上人缘好、仗义疏财；林冲、时迁、李逵绿林 +1（江湖上有名号）；

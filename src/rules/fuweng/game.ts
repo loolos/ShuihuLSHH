@@ -13,7 +13,7 @@ import { EVENTS, type Fx } from './events.ts';
 import { type Faction, factionMethods, LULIN_FOE_ROB, REP_TOP } from './factions.ts';
 import { fightMethods } from './fight.ts';
 import { fxMethods } from './fx.ts';
-import { CHAIJIN_BUILD_PER_STOP, heroOf, SONGJIANG_BONUS, SONGJIANG_PER_ROUND, startRep, WUYONG_MAX, WUYONG_REFILL_LAPS, WUYONG_REROLLS } from './heroes.ts';
+import { CHAIJIN_BUILD_PER_STOP, heroOf, SONGJIANG_BONUS, SONGJIANG_LULIN_CAP, SONGJIANG_PER_ROUND, startRep, WUYONG_MAX, WUYONG_REFILL_LAPS, WUYONG_REROLLS } from './heroes.ts';
 import { BAIL, JAILBREAK_P, lawMethods } from './law.ts';
 import { PROMPTS } from './prompts.ts';
 import { SALT_MAX, SALT_MIN, SALT_START, saltMethods, SHANG_INN_BONUS, SHANG_PORTS, YIN_DIVIDEND } from './salt.ts';
@@ -369,6 +369,11 @@ export class Fuweng {
     }
     this.cash(who, n);
     this.log(`${p.name}回到梁山泊，领 ${n} 两${this.isFest('zhongqiu') ? '（中秋分金多 100 两）' : ''}${aid}。`, who);
+    // 负责人 2026-12-09：宋江每回经过梁山泊绿林 +1（众头领越发敬服），加到 SONGJIANG_LULIN_CAP 为止
+    if (p.hero === 'songjiang' && p.rep.lulin < SONGJIANG_LULIN_CAP) {
+      this.log(`山寨众头领越发敬服${p.name}。`, who);
+      this.repFx(who, 'lulin', 1);
+    }
     if (p.hero === 'wuyong' && p.rerolls < WUYONG_MAX && (p.wit = (p.wit ?? 0) + 1) >= WUYONG_REFILL_LAPS) {
       p.wit = 0;
       p.rerolls++;

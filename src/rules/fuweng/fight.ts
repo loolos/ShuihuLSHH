@@ -5,7 +5,7 @@ import { BOARD, MAX_LEVEL } from './board.ts';
 import { GUARD_POWER, HELP_FEE, JOIN_NEAR, JOIN_NEAR_FROM, LEADER_SHARE, leaderLulin, LOOT_SHARE, MISSION_FINE, MISSIONS, ROB_FINE, ROB_JAIL_DIFF } from './convoy.ts';
 import { REP_MAX, REP_TOP, TROOP_COST, TROOP_POWER, TROOP_REP } from './factions.ts';
 import type { Fuweng } from './game.ts';
-import { ARROW_POWER, ARROW_RANGE, AXE_FAIL, AXE_PCT, HERO_POWER, REVENGE_FAIL, REVENGE_MUL } from './heroes.ts';
+import { ARROW_POWER, ARROW_RANGE, AXE_FAIL, AXE_PCT, HERO_POWER, LU_HELP_POWER, REVENGE_FAIL, REVENGE_MUL } from './heroes.ts';
 import { BOUNTY_FAIL, BOUNTY_PER_STAR } from './law.ts';
 import type { Fight } from './types.ts';
 
@@ -112,14 +112,16 @@ export const fightMethods = {
     const P = this.s.players;
     const aParts: string[] = [], dParts: string[] = [];
     const add = (parts: string[], label: string, n: number) => n && parts.push(`${label} +${n}`);
-    const base = (parts: string[], lead: number, help: number) => {
+    const base = (parts: string[], lead: number, helpers: number[]) => {
       add(parts, '本事', HERO_POWER[P[lead].hero] ?? 0);
       add(parts, '醉意', P[lead].drunk?.n ?? 0);
       add(parts, '斧劲', P[lead].fury ? 1 : 0);
-      add(parts, `帮手 ${help} 人`, 2 * help);
+      add(parts, `帮手 ${helpers.length} 人`, 2 * helpers.length);
+      // 负责人 2026-12-09：鲁智深最爱路见不平、拔刀相助，当帮手再 +1
+      add(parts, '鲁智深拔刀相助', helpers.some((k) => P[k].hero === 'luzhishen') ? LU_HELP_POWER : 0);
     };
-    base(aParts, f.atk, f.atks.length);
-    base(dParts, f.def, f.defs.length);
+    base(aParts, f.atk, f.atks);
+    base(dParts, f.def, f.defs);
     if (f.ranged) add(aParts, '百步穿杨', ARROW_POWER);
     if (f.kind === 'raid') {
       const lu = this.raidLulin ?? P[f.atk].rep.lulin;
