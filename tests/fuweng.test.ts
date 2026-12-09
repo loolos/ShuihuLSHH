@@ -1793,3 +1793,23 @@ describe('水浒大富翁 · 柴进门客回报（负责人 2026-12-09）', () =
     expect(poor - (me.cash - c1)).toBeGreaterThanOrEqual(100);
   });
 });
+
+describe('水浒大富翁 · 柴进好汉解囊（负责人 2026-12-09）', () => {
+  it('头一回要破产的那笔钱由身家前三名平摊，只救一回', () => {
+    const g = new Fuweng({ seats: seats(['chaijin', 'wusong', 'songjiang', 'linchong', 'daizong']), rounds: 0, seed: 1, board: 'big' });
+    const P = g.s.players, me = P[0];
+    g.s.owner.fill(null);
+    me.cash = 50;
+    P[1].cash = 3000; P[2].cash = 4000; P[3].cash = 5000; P[4].cash = 100;
+    g.charge(0, 600, 1);
+    expect(me.out).toBe(false);
+    expect(me.cash).toBe(50);
+    // 前三名：林冲、宋江、武松；武松是收钱的，免自己那份
+    expect(P[3].cash).toBe(4800);
+    expect(P[2].cash).toBe(3800);
+    expect(P[1].cash).toBe(3400);
+    expect(P[4].cash).toBe(100);
+    g.charge(0, 500, 1);
+    expect(me.out).toBe(true);
+  });
+});
