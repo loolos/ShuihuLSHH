@@ -36,6 +36,8 @@ export class Fuweng {
   raided = -1;
   /** 这一格瞒税瞒过去了（或被查出补交过了）：照常结算时不再收课税 */
   taxDone = -1;
+  /** 这一格吃官司花钱消了灾：照常结算时不再抽罪名 */
+  atoned = -1;
   /** 花荣百发百中这一架掷的两颗骰子（比武动画里两颗都显示；负责人 2026-12-06） */
   shots = new Map<number, number[]>();
   /** 劫寨出手前的绿林（加值按这个算） */
@@ -537,6 +539,10 @@ export class Fuweng {
         else this.log(`${p.name}在黄泥冈歇脚，这回没有生辰纲可劫。`, who);
         break;
       case 'gojail':
+        if (this.atoned === i) {
+          this.atoned = -1;
+          break;
+        }
         this.chargeAt(who);
         if (p.jail) s.again = false;
         break;

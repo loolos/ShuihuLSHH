@@ -22,6 +22,7 @@ export const ARRIVE: ((this: Fuweng, who: number) => StepResult)[] = [
   /* 11 李逵劫法场 */ function (who) { return this.offerRescue(who); },
   /* 12 李逵天杀星 */ function (who) { this.likuiRaze(who); return this.s.players[who].out ? 'stop' : 'go'; },
   /* 13 课税格瞒田漏税 */ function (who) { return this.offerDodge(who); },
+  /* 14 吃官司花钱消灾 */ function (who) { return this.offerAtone(who); },
 ];
 /** 走完所有步骤（选完事以后不用再接着问了） */
 export const ARRIVE_STEPS = ARRIVE.length;

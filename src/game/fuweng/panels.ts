@@ -383,6 +383,9 @@ export const panelMethods = {
         out.push(`官府 +2 以上免税；官府 -${REP_TOP} 以下画影图形，加倍${fest ? '；十月秋税翻倍' : ''}。你停下要交 ${me.rep.gov >= 2 ? 0 : g.taxOf(i, s.players.indexOf(me))} 两。`);
         if (law) out.push('可以瞒报不交：掷 1、2 点被查出来，补交双倍、官府 -1。');
         break;
+      case 'gojail':
+        if (law) out.push('被通缉的停在这里可以花钱消灾：交自己身上的悬赏银子，消掉最多 2 颗通缉星，这回不抽罪名。');
+        break;
       case 'pot':
         out.push(`罚银、课税的一半堆在这里，现在有 ${s.pot} 两，停下就劫走；超过 ${g.inf(POT_ROLL)} 两要掷骰 ${POT_NEED} 点以上才劫得成，成不成都官府 -${POT_WANTED}。`);
         break;
