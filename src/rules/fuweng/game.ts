@@ -13,7 +13,7 @@ import { EVENTS, type Fx } from './events.ts';
 import { type Faction, factionMethods, LULIN_FOE_ROB, REP_TOP } from './factions.ts';
 import { fightMethods } from './fight.ts';
 import { fxMethods } from './fx.ts';
-import { CHAIJIN_AID, CHAIJIN_BUILD_PER_STOP, heroOf, SONGJIANG_BONUS, SONGJIANG_LULIN_CAP, SONGJIANG_PER_ROUND, startRep, JIAMA_MAX, WUYONG_MAX, WUYONG_REFILL_LAPS, WUYONG_REROLLS } from './heroes.ts';
+import { CHAIJIN_BUILD_PER_STOP, CHAIJIN_GIFT, CHAIJIN_GIFT_BIG, heroOf, SONGJIANG_BONUS, SONGJIANG_LULIN_CAP, SONGJIANG_PER_ROUND, startRep, JIAMA_MAX, WUYONG_MAX, WUYONG_REFILL_LAPS, WUYONG_REROLLS } from './heroes.ts';
 import { BAIL, JAILBREAK_P, lawMethods } from './law.ts';
 import { PROMPTS } from './prompts.ts';
 import { SALT_MAX, SALT_MIN, SALT_START, saltMethods, SHANG_INN_BONUS, SHANG_PORTS, YIN_DIVIDEND } from './salt.ts';
@@ -394,10 +394,22 @@ export class Fuweng {
     }
     this.cash(who, n);
     this.log(`${p.name}回到梁山泊，领 ${n} 两${this.isFest('zhongqiu') ? '（中秋分金多 100 两）' : ''}${aid}。`, who);
-    // 负责人 2026-12-09：柴进落后（第二年起身家排在后一半），当年受过恩惠的门客回报
-    if (p.hero === 'chaijin' && this.s.round >= AID_ROUND && !p.out && !this.ahead(who)) {
-      this.cash(who, CHAIJIN_AID);
-      this.log(`柴大官人家道中落，当年受过恩惠的门客凑来 ${CHAIJIN_AID} 两相助。`, who);
+    // 负责人 2026-12-10：柴进仗义疏财，第二年起（AID_ROUND）经过梁山泊发钱（每份四人局 50、五人以上 25，跟着物价涨）：
+    // 身家第一给其他每家一份，绿林 +1、商帮 +1；四人局第二、五人以上第二到第四，只给最后一名一份，声望不变
+    if (p.hero === 'chaijin' && !p.out && this.s.round >= AID_ROUND) {
+      const P = this.s.players, r = this.ranking(), at = r.indexOf(who), big = P.length > 4;
+      const each = this.inf(big ? CHAIJIN_GIFT_BIG : CHAIJIN_GIFT);
+      const to = at === 0 ? r.filter((k) => k !== who) : at >= 1 && at <= (big ? 3 : 1) ? [r[r.length - 1]].filter((k) => k !== who) : [];
+      const per = to.length ? Math.floor(Math.min(each, p.cash / to.length) / 5) * 5 : 0;
+      if (per > 0) {
+        this.log(at === 0 ? `柴大官人身家第一，仗义疏财，给其他各家每家送 ${per} 两，共 ${per * to.length} 两。` : `柴大官人周济身家最少的${P[to[0]].name}，送去 ${per} 两。`, who);
+        this.cash(who, -per * to.length);
+        for (const k of to) this.cash(k, per);
+        if (at === 0) {
+          this.repFx(who, 'lulin', 1);
+          this.repFx(who, 'shang', 1);
+        }
+      }
     }
     // 负责人 2026-12-09：宋江每回经过梁山泊绿林 +1（众头领越发敬服），加到 SONGJIANG_LULIN_CAP 为止
     if (p.hero === 'songjiang' && p.rep.lulin < SONGJIANG_LULIN_CAP) {

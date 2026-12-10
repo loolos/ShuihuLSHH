@@ -3,7 +3,7 @@
 import { BIG_INN_MULT, BOARD, CAMP_ROB_PCT, INN_TRICK_P, LEVEL_MULT, levelCost, levelName, maxLevelOf, type TileKind } from './board.ts';
 import { REP_TOP } from './factions.ts';
 import type { Fuweng } from './game.ts';
-import { CHAIJIN_RATE, SHIQIAN_DODGE } from './heroes.ts';
+import { CHAIJIN_RATE, SHIQIAN_DODGE, SONGJIANG_AID_LULIN_CAP } from './heroes.ts';
 
 /** 柴进好汉解囊：由身家前几名平摊（负责人 2026-12-09） */
 export const SAVE_PAYERS = 3;
@@ -109,6 +109,16 @@ export const estateMethods = {
       // 负责人 2026-12-05：地主坐牢，没人张罗，过路银减半
       n = Math.ceil(n / 2);
       this.log(`${owner.name}还在牢城营里，${t.name}没人张罗，过路银减半。`, who);
+    }
+    // 负责人 2026-12-10：宋江及时雨，济困免租——四人局最后一名、五人以上最后两名停在宋江的地上，过路银减半，宋江绿林 +1（加到 +3 为止）
+    if (owner.hero === 'songjiang' && !owner.out && o !== who) {
+      const r = this.ranking();
+      if (r.indexOf(who) >= r.length - (this.s.players.length > 4 ? 2 : 1)) {
+        n = Math.ceil(n / 2);
+        const up = owner.rep.lulin < SONGJIANG_AID_LULIN_CAP;
+        this.log(`${owner.name}及时雨，见${p.name}手头拮据，过路银只收一半。${up ? '绿林 +1。' : ''}`, who);
+        if (up) this.repFx(o, 'lulin', 1);
+      }
     }
     if (p.hero === 'shiqian' && this.rand() < SHIQIAN_DODGE) {
       this.log(`${p.name}飞檐走壁，没交${owner.name} ${n} 两过路银就溜了。`, who);

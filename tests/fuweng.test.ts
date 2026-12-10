@@ -895,8 +895,18 @@ describe('水浒大富翁 · 宋代玩法', () => {
     const n = Math.round(cash[1] * 0.08);
     expect(a.cash).toBe(cash[0] + n);
     expect(b.cash).toBe(cash[1] - n);
-    b.pos = 6;
+    b.pos = 7;
     expect((g as any).offerSteal(0)).toBe('go');
+    // 负责人 2026-12-10：前一格的也能偷，每点 1%，不扣官府
+    b.pos = 6;
+    const gov = a.rep.gov, c2 = [a.cash, b.cash];
+    expect((g as any).offerSteal(0)).toBe('ask');
+    g.s.phase = 'choice';
+    g.choose(0);
+    const m = Math.round(c2[1] * 0.04);
+    expect(a.cash).toBe(c2[0] + m);
+    expect(b.cash).toBe(c2[1] - m);
+    expect(a.rep.gov).toBe(gov);
   });
 
   it('武松有仇必报：交了过路银记仇，三回合内武松走过仇家能寻仇，赢了讨回一倍半（负责人 2026-12-06）', () => {
@@ -1132,6 +1142,52 @@ describe('水浒大富翁 · 宋代玩法', () => {
       expect(target.rep.gov).toBe(-2); // 进牢不降星（负责人 2026-12-05）
       expect(g.s.players[0].rep.gov).toBe(1);
     } else expect(g.s.players[0].cash).toBeLessThan(cash + 1);
+  });
+
+  it('宋江及时雨：最后一名停在宋江的地上过路银减半，宋江绿林 +1（负责人 2026-12-10）', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wuyong', 'linchong', 'wusong']), rounds: 0, seed: 1 });
+    const P = g.s.players, i = tile('阳谷县');
+    g.s.owner[i] = 0;
+    g.s.dice = [3, 4];
+    P[0].cash = 5000; P[1].cash = 3000; P[2].cash = 2000; P[3].cash = 100;
+    const full = (g as any).rent(i, 7), lulin = P[0].rep.lulin;
+    (g as any).payRent(3, i);
+    expect(P[3].cash).toBe(100 - Math.ceil(full / 2));
+    expect(P[0].rep.lulin).toBe(lulin + 1);
+    (g as any).payRent(2, i); // 第三名照常交
+    expect(P[2].cash).toBe(2000 - full);
+  });
+
+  it('柴进仗义疏财：第二年起过梁山泊，第一名给其他每家一份，第二名只给最后一名（负责人 2026-12-10）', () => {
+    const g = new Fuweng({ seats: seats(['chaijin', 'wuyong', 'linchong', 'wusong']), rounds: 0, seed: 1 });
+    const P = g.s.players;
+    P[0].cash = 9000; P[1].cash = 3000; P[2].cash = 2000; P[3].cash = 100;
+    const before = P.map((p) => p.cash);
+    g.s.round = 5;
+    g.passGo(0);
+    expect(P[3].cash).toBe(before[3]); // 第一年不发
+    g.s.round = 13;
+    const c = P.map((p) => p.cash), rep = { ...P[0].rep };
+    g.passGo(0);
+    for (const k of [1, 2, 3]) expect(P[k].cash).toBe(c[k] + 50);
+    expect(P[0].rep.lulin).toBe(Math.min(5, rep.lulin + 1));
+    expect(P[0].rep.shang).toBe(Math.min(5, rep.shang + 1));
+    P[0].cash = 2500;
+    const d = P.map((p) => p.cash), rep2 = { ...P[0].rep };
+    g.passGo(0); // 第二名：只给最后一名，声望不变
+    expect(P[3].cash).toBe(d[3] + 50);
+    expect(P[2].cash).toBe(d[2]);
+    expect(P[0].rep).toEqual(rep2);
+  });
+
+  it('一路上碰到好几个通缉犯，拿通缉星最多的那个（负责人 2026-12-10）', () => {
+    const g = new Fuweng({ seats: seats(['wusong', 'songjiang', 'wuyong', 'linchong']), rounds: 0, seed: 6 });
+    const [, a, b, c] = g.s.players;
+    a.rep.gov = -1; b.rep.gov = -3; c.rep.gov = -2;
+    a.pos = tile('阳谷县') - 1; b.pos = tile('阳谷县'); c.pos = tile('阳谷县') + 1;
+    walk(g, 0, tile('阳谷县') - 2, 4);
+    expect(g.s.prompt?.kind).toBe('bounty');
+    expect(g.s.prompt?.other).toBe(2);
   });
 
   it('盐引在盐场兑出：行价 + 40', () => {
@@ -1733,7 +1789,7 @@ describe('水浒大富翁 · 酒店第三级：黑店或大酒楼（负责人 20
 
 describe('水浒大富翁 · 山寨第三级：剪径寨或投名状（负责人 2026-12-08）', () => {
   const setup = (oath: boolean) => {
-    const g = new Fuweng({ seats: seats(['songjiang', 'linchong']), rounds: 0, seed: 3 });
+    const g = new Fuweng({ seats: seats(['wuyong', 'linchong']), rounds: 0, seed: 3 });
     const i = BOARD.findIndex((t) => t.kind === 'camp');
     g.s.owner[i] = 0;
     g.s.level[i] = 1;
@@ -1792,22 +1848,6 @@ describe('水浒大富翁 · 宋江回山、鲁智深帮手（负责人 2026-12-
     expect(fp([2]).aParts.join()).toContain('鲁智深拔刀相助 +1');
     expect(fp([2]).a - fp([]).a).toBe(3);
     expect(fp([], 2).aParts.join()).not.toContain('拔刀相助');
-  });
-});
-
-describe('水浒大富翁 · 柴进门客回报（负责人 2026-12-09）', () => {
-  it('第二年起身家在后一半，过梁山泊多领 100 两；前一半不多领', () => {
-    const g = new Fuweng({ seats: seats(['chaijin', 'wusong', 'songjiang', 'linchong']), rounds: 0, seed: 1 });
-    g.s.round = 20;
-    const me = g.s.players[0];
-    g.s.players.forEach((p, k) => (p.cash = k === 0 ? 100 : 5000));
-    const c0 = me.cash;
-    g.passGo(0);
-    const poor = me.cash - c0;
-    g.s.players.forEach((p, k) => (p.cash = k === 0 ? 9000 : 100));
-    const c1 = me.cash;
-    g.passGo(0);
-    expect(poor - (me.cash - c1)).toBeGreaterThanOrEqual(100);
   });
 });
 
