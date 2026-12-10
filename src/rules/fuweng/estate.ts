@@ -34,6 +34,11 @@ export const estateMethods = {
     return BOARD.filter((t, i) => t.kind === kind && this.s.owner[i] === who).length;
   },
 
+  /** 能下山出人的山寨：扩成水寨（2 级）以上的才算（负责人 2026-12-10） */
+  fightCamps(this: Fuweng, who: number): number {
+    return BOARD.filter((t, i) => t.kind === 'camp' && this.s.owner[i] === who && this.s.level[i] >= 1).length;
+  },
+
   /** 地产值 = 地价 + 建筑花费（方田均税按这个收） */
   estateOf(this: Fuweng, who: number): number {
     return BOARD.reduce((a, t, i) => (this.s.owner[i] === who ? a + (t.price ?? 0) + this.s.level[i] * levelCost(i) : a), 0);

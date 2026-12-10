@@ -120,6 +120,11 @@ export const setupMethods = {
     this.news = g.s.players.map(() => '');
     this.newsOwner = -1;
     this.newsBig = new Map();
+    this.result = '';
+    for (const t of this.newsTimer.values()) clearTimeout(t);
+    this.newsQ = new Map();
+    this.newsTimer = new Map();
+    this.newsAtSeat = g.s.players.map(() => 0);
     this.expanded = new Set();
     this.shownPos = g.s.players.map((p) => p.pos);
     this.shownCash = g.s.players.map((p) => p.cash);

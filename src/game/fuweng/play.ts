@@ -6,8 +6,10 @@ import { facingBetween } from './board.ts';
 import { PACE, SAVE_KEY, saveJson, sleep } from './common.ts';
 import { BIG_MONEY, bigMoney } from './common.ts';
 import { logShown } from './panels.ts';
+import { shortNews } from './news.ts';
 import type { FuwengUI } from './ui.ts';
-
+/** 别人牵连到某家的消息最多排几条（AI 走得快时只留最近的） */
+const NEWS_BACKLOG = 4;
 export const playMethods = {
   /** 电脑连着走；轮到真人就停下等按钮 */
   async loop(this: FuwengUI) {
@@ -70,31 +72,51 @@ export const playMethods = {
     const g = this.g!;
     for (const b of beats) {
       if (epoch !== this.epoch) return;
+      const me0 = g.s.players.findIndex((q) => q.human);
       // 记下各家的遭遇：轮到谁第一次掷骰时清掉他上一回合的
       if (b.t === 'dice' && b.who !== this.newsOwner) {
+        // 轮到自己了：别人那里牵连到自己的消息先放完；电脑轮到了就不再放它排着的旧消息
+        if (g.s.players[b.who]?.human) {
+          await this.holdNews();
+          if (epoch !== this.epoch) return;
+        } else this.dropNews(b.who);
         this.newsOwner = b.who;
         this.news[b.who] = '';
+        if (b.who === me0) this.result = '';
         this.newsBig.delete(b.who);
       }
-      // 抽卡、奇遇比流水记录要紧：这一回合碰上过就留着，不让后面的「关系 +1」「领 150 两」盖掉
-      let said: [number, string] | null = null;
-      if (b.t === 'card' || b.t === 'event') {
-        said = [b.who, b.t === 'card' ? `${b.deck === 'jinnang' ? '锦囊' : '江湖传闻'}：${b.card.title}` : b.title];
-        this.newsBig.set(b.who, said[1]);
-      } else if (b.t === 'log' && b.who !== undefined && !b.text.startsWith('【')) {
-        const big = this.newsBig.get(b.who);
-        if (big === undefined) said = [b.who, b.text];
+      const turn = g.s.turn, me = g.s.players.findIndex((q) => q.human);
+      // 这一条是行动的人自己的：抽卡、奇遇比流水记录要紧，这一回合碰上过就留着，不让后面的「关系 +1」「领 150 两」盖掉
+      let said: string | null = null;
+      if ((b.t === 'card' || b.t === 'event') && b.who === turn) {
+        said = b.t === 'card' ? `${b.deck === 'jinnang' ? '锦囊' : '江湖传闻'}：${b.card.title}` : b.title;
+        this.newsBig.set(turn, said);
+      } else if (b.t === 'log' && b.who === turn && !b.text.startsWith('【')) {
+        const big = this.newsBig.get(turn);
+        if (big === undefined) said = b.text;
         // 自己碰上的奇遇、抽的卡，后面的结果（赌输赢、得失多少）接在标题后面，也停 1 秒（负责人 2026-12-09：西门庆开赌看不到结果）
-        else if (g.s.players[b.who]?.human) said = [b.who, `${big}：${b.text.replace(`${g.s.players[b.who].name}：`, '')}`];
+        else if (turn === me) said = `${big}：${b.text.replace(`${g.s.players[turn].name}：`, '')}`;
       }
-      if (said && this.news[said[0]] !== said[1]) {
-        // 自己那一栏的消息（交了多少过路银、押纲、比武结果……）至少停 1 秒再换（负责人 2026-12-09）
-        if (g.s.players[said[0]]?.human) {
+      // 牵连到别家的（交给他过路银、偷了他、劫了他的纲、他的关系变了……）：记到他那一栏，按家排队每条停 1 秒，不挡行动（负责人 2026-12-10）
+      if ((b.t === 'log' && !b.text.startsWith('【')) || b.t === 'event') {
+        const text = b.t === 'log' ? b.text : `${b.title}：${b.text}`;
+        g.s.players.forEach((q, k) => {
+          if (k === turn || q.out) return;
+          if (b.who === k || text.includes(q.name)) this.queueNews(k, b.t === 'log' ? shortNews(b.text, q.name) : b.title);
+        });
+      }
+      if (said !== null) {
+        // 自己回合的结果（交了多少过路银、押纲、比武结果……）：大消息栏放全文，至少停 1 秒再换（负责人 2026-12-09、12-10）
+        if (turn === me && this.result !== said) {
           await this.holdNews();
           if (epoch !== this.epoch) return;
           this.newsAt = performance.now();
+          this.result = said;
         }
-        this.news[said[0]] = said[1];
+        // 好汉栏放简短版
+        const big = this.newsBig.get(turn), short = b.t === 'log' ? shortNews(b.text, g.s.players[turn].name) : said;
+        this.news[turn] = b.t === 'log' && big !== undefined && turn === me ? `${big}：${short}` : short;
+        this.newsAtSeat[turn] = performance.now();
       }
       const pace = this.pace(b.t === 'log' || b.t === 'cash' ? g.s.turn : b.who);
       switch (b.t) {
@@ -200,13 +222,52 @@ export const playMethods = {
     }
   },
 
-  /** 自己那一栏的消息换上去还不到 1 秒，就等到 1 秒 */
+  /** 自己那一栏的消息换上去还不到 1 秒，或者还有排着队的，就等到都放完 */
   async holdNews(this: FuwengUI) {
-    const left = PACE.human.result - (performance.now() - this.newsAt);
-    if (left > 0) {
+    const epoch = this.epoch, me = this.g?.s.players.findIndex((q) => q.human) ?? -1;
+    for (;;) {
+      if (epoch !== this.epoch) return;
+      const left = PACE.human.result - (performance.now() - this.newsAt);
+      if (left <= 0 && !this.newsQ.get(me)?.length) return;
       this.render();
-      await sleep(left);
+      await sleep(Math.max(left, 50));
     }
+  },
+
+  /** 某家那一栏排一条消息：上一条停够 1 秒就换上，不够就排队（不挡行动）；排太多只留最近的几条 */
+  queueNews(this: FuwengUI, who: number, text: string) {
+    const q = this.newsQ.get(who) ?? [];
+    if ((q.length ? q[q.length - 1] : this.news[who]) === text) return;
+    q.push(text);
+    if (q.length > NEWS_BACKLOG) q.splice(0, q.length - NEWS_BACKLOG);
+    this.newsQ.set(who, q);
+    this.pumpNews(who);
+  },
+
+  /** 电脑轮到了：它排着的旧消息不放了 */
+  dropNews(this: FuwengUI, who: number) {
+    clearTimeout(this.newsTimer.get(who));
+    this.newsTimer.delete(who);
+    this.newsQ.delete(who);
+  },
+
+  pumpNews(this: FuwengUI, who: number) {
+    if (this.newsTimer.has(who) || !this.newsQ.get(who)?.length) return;
+    const me = this.g!.s.players.findIndex((q) => q.human);
+    const at = who === me ? Math.max(this.newsAt, this.newsAtSeat[who] ?? 0) : (this.newsAtSeat[who] ?? 0);
+    const left = PACE.human.result - (performance.now() - at);
+    const epoch = this.epoch;
+    this.newsTimer.set(who, window.setTimeout(() => {
+      this.newsTimer.delete(who);
+      if (epoch !== this.epoch || !this.g) return;
+      const text = this.newsQ.get(who)?.shift();
+      if (text === undefined) return;
+      this.news[who] = text;
+      this.newsAtSeat[who] = performance.now();
+      if (who === me) this.newsAt = this.newsAtSeat[who];
+      this.render();
+      this.pumpNews(who);
+    }, Math.max(0, left)));
   },
 
   act(this: FuwengUI, f: (g: Fuweng) => boolean) {

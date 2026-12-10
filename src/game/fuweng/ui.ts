@@ -74,6 +74,13 @@ export class FuwengUI {
   newsAt = 0;
   newsOwner = -1;
   newsBig = new Map<number, string>();
+  /** 大消息栏：自己回合主动行动的结果（交了多少过路银、劫纲、拿人、盖楼、二选一、赌钱……），每条至少停 1 秒（负责人 2026-12-10） */
+  result = '';
+  /** 别人行动时牵连到这一家的消息（交来的过路银、被偷、被劫、关系变了……）按家排队，每条停 1 秒，不挡电脑行动（负责人 2026-12-10：每位好汉都要） */
+  newsQ = new Map<number, string[]>();
+  newsTimer = new Map<number, number>();
+  /** 各家那一栏上次换消息的时刻 */
+  newsAtSeat: number[] = [];
   expanded = new Set<number>();
 
   /** 正开着的说明弹窗：按回车 / Esc 关掉 */

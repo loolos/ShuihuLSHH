@@ -163,6 +163,8 @@ export const panelMethods = {
       return box;
     }
     box.append(el('div', 'fw-turn', `轮到 ${p.name}${p.human ? '（你）' : ''}${p.jail ? ' · 在牢城营' : ''}`));
+    // 自己回合主动行动的结果（负责人 2026-12-10：放在大消息栏）
+    if (this.result) box.append(el('div', 'fw-result', this.result));
     const ask = this.busy ? null : this.myPrompt();
     if (d.length) box.append(el('div', 'fw-dice', d.map((x) => DICE[x]).join(' ') + `  ${d.reduce((a, b) => a + b, 0)} 点`));
     const acts = el('div', 'fw-actions');
@@ -372,7 +374,7 @@ export const panelMethods = {
         if (fest) out.push('三月清明买地九折；腊月年关每处地产收年租。');
         break;
       case 'camp':
-        out.push('买下或停在自家山寨：绿林 +1；每座自家山寨在劫纲、劫寨时比武 +1。');
+        out.push('买下或停在自家山寨：绿林 +1；自家山寨扩成水寨（2 级）以后，每座在劫纲、劫寨时比武 +1。');
         out.push('山寨越多过路银越高（每多一座翻一倍）；鲁智深的山寨再翻倍。');
         out.push(`停在自家山寨能扩建：水寨（过路银翻倍），再往上二选一（过路银都和水寨一样）：剪径寨（来客交完过路银再被抢 5% 现银，每抢一次寨主官府 -1）或投名状（来客官府 -1，寨主绿林 +1）${s.level[i] >= 2 ? `。这里现在是${levelName(i, 2, g.isAlt(i))}` : ''}。`);
         out.push(`来的人绿林 +2 以上，过路银减半；绿林 -${REP_TOP} 以下停在别家山寨，喽啰先抢 ${g.inf(LULIN_FOE_ROB)} 两。`);
@@ -458,6 +460,8 @@ export const panelMethods = {
         txt.firstChild!.appendChild(r);
       }
       txt.firstChild!.appendChild(el('span', 'fw-nick', `${h.nick}${p.human ? ' · 你' : ''}`));
+      // 手机上银两挪到第一排（名字、排名后面），省一行（负责人 2026-12-10）
+      txt.firstChild!.appendChild(el('span', 'fw-cash-inline', p.out ? '出局' : `${this.shownCash[k]} 两`));
       txt.firstChild!.appendChild(el('span', 'fw-more', open ? '▴' : '▾'));
       row.append(img, txt);
       box.append(row);

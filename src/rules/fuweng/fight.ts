@@ -151,11 +151,11 @@ export const fightMethods = {
     if (f.kind === 'raid') {
       const lu = this.raidLulin ?? P[f.atk].rep.lulin;
       add(aParts, '山寨兄弟助阵', lu >= 5 ? 2 : lu >= 2 ? 1 : 0);
-      add(aParts, `自家山寨 ${this.countKind(f.atk, 'camp')} 座出人`, this.countKind(f.atk, 'camp'));
+      add(aParts, `自家水寨 ${this.fightCamps(f.atk)} 座出人`, this.fightCamps(f.atk));
       if (P[f.def].rep.gov >= 2) add(dParts, '官府派兵', 1);
       if (this.s.level[f.tile!] >= MAX_LEVEL) add(dParts, '庄客护院', 1);
       // 负责人 2026-12-08：守寨的一方，自家每座山寨也 +1（山上兄弟下山帮着守）
-      add(dParts, `自家山寨 ${this.countKind(f.def, 'camp')} 座来援`, this.countKind(f.def, 'camp'));
+      add(dParts, `自家水寨 ${this.fightCamps(f.def)} 座来援`, this.fightCamps(f.def));
     } else if (f.kind === 'convoy') {
       if (P[f.def].convoy?.guard) add(dParts, '镖师', GUARD_POWER);
       if (f.troops) add(dParts, '调兵护纲', TROOP_POWER);
@@ -163,8 +163,8 @@ export const fightMethods = {
       // 负责人 2026-12-06：押运的商帮 +4 以上也 +1（纲里也有商货，客商盼世道太平）
       if (P[f.def].rep.shang >= REP_TOP) add(dParts, '商帮雇人护纲', 1);
       if (P[f.atk].rep.lulin >= 2) add(aParts, '绿林兄弟助阵', 1);
-      // 负责人 2026-12-05：自己每有一座山寨，劫纲、劫寨时 +1
-      add(aParts, `自家山寨 ${this.countKind(f.atk, 'camp')} 座出人`, this.countKind(f.atk, 'camp'));
+      // 负责人 2026-12-05：自己每有一座山寨，劫纲、劫寨时 +1；2026-12-10 改成扩成水寨（2 级）的才算
+      add(aParts, `自家水寨 ${this.fightCamps(f.atk)} 座出人`, this.fightCamps(f.atk));
     } else if (f.kind === 'bounty') {
       if (P[f.def].rep.lulin >= 2) add(dParts, '绿林兄弟相助', 1);
       if (P[f.atk].rep.gov >= 2) add(aParts, '官府派人', 1);
