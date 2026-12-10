@@ -143,7 +143,7 @@ export const panelMethods = {
     const d = dice ?? s.dice;
     if (s.phase === 'over') {
       const w = s.players[s.winner!];
-      box.append(el('div', 'fw-turn', `${w.name}${w.human ? '（你）' : ''}赢了！`));
+      box.append(el('div', 'fw-turn', `${w.name}${this.youTag(s.winner!)}赢了！`));
       const rank = s.players.map((_, k) => k).sort((a, b) => Number(s.players[a].out) - Number(s.players[b].out) || g.worth(b) - g.worth(a));
       const ol = el('ol', 'fw-rank');
       for (const k of rank) ol.append(el('li', undefined, `${s.players[k].name} ${s.players[k].out ? '出局' : `身家 ${g.worth(k)} 两`}`));
@@ -153,7 +153,7 @@ export const panelMethods = {
       box.append(acts);
       return box;
     }
-    box.append(el('div', 'fw-turn', `轮到 ${p.name}${p.human ? '（你）' : ''}${p.jail ? ' · 在牢城营' : ''}`));
+    box.append(el('div', 'fw-turn', `轮到 ${p.name}${this.youTag(s.turn)}${p.jail ? ' · 在牢城营' : ''}`));
     // 自己回合主动行动的结果（负责人 2026-12-10：放在大消息栏）
     if (this.msg.result) box.append(el('div', 'fw-result', this.msg.result));
     const ask = this.busy ? null : this.myPrompt();
@@ -162,6 +162,8 @@ export const panelMethods = {
     box.append(acts);
     if (ask) {
       acts.classList.add('fw-choices');
+      // 几个真人轮流：写明该谁选（负责人 2026-12-10）
+      if (this.multi()) acts.append(el('span', 'fw-wait', `请玩家 ${this.playerNo(ask.who)} · ${s.players[ask.who].name}选：`));
       ask.options.forEach((o, k) => acts.append(this.btn(o.label, () => g.choose(k), k === 0)));
     } else if (p.human && !this.busy) {
       if (s.phase === 'start') {
@@ -345,7 +347,7 @@ export const panelMethods = {
    */
   tileRules(this: FuwengUI, i: number): string[] {
     const g = this.g!, s = g.s, t = BOARD[i], out: string[] = [];
-    const meK = s.players.findIndex((p) => p.human), me = s.players[meK >= 0 ? meK : s.turn];
+    const meK = this.meSeat(), me = s.players[meK >= 0 ? meK : s.turn];
     const fest = g.open('fest'), power = g.open('power'), law = g.open('law');
     switch (t.kind) {
       case 'start':
@@ -427,7 +429,7 @@ export const panelMethods = {
       const txt = el('div', 'fw-ptext');
       const cv = p.convoy ? MISSIONS[p.convoy.m] : null;
       const tags = [
-        p.human ? '你' : '电脑',
+        p.human ? (this.multi() ? `玩家 ${this.playerNo(k)}` : '你') : '电脑',
         p.jail ? '坐牢' : '',
         p.out ? '' : `盐引 ${p.yin} 张`,
         p.pardons ? `书信 ×${p.pardons}` : '',
@@ -458,7 +460,7 @@ export const panelMethods = {
         r.title = `身家 ${worth[k]} 两，排第 ${rank(k)}`;
         txt.firstChild!.appendChild(r);
       }
-      txt.firstChild!.appendChild(el('span', 'fw-nick', `${h.nick}${p.human ? ' · 你' : ''}`));
+      txt.firstChild!.appendChild(el('span', 'fw-nick', `${h.nick}${p.human ? (this.multi() ? ` · 玩家 ${this.playerNo(k)}` : ' · 你') : ''}`));
       // 手机上银两挪到第一排（名字、排名后面），省一行（负责人 2026-12-10）
       txt.firstChild!.appendChild(el('span', 'fw-cash-inline', p.out ? '出局' : `${this.shownCash[k]} 两`));
       txt.firstChild!.appendChild(el('span', 'fw-more', open ? '▴' : '▾'));

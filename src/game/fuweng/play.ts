@@ -21,10 +21,19 @@ export const playMethods = {
         const who = g.s.phase === 'choice' && g.s.prompt ? g.s.prompt.who : g.s.turn;
         const p = g.s.players[who];
         if (p.human) {
+          this.lastMe = who;
           // 真人：掷完骰子没有可选的（不是吴用）就直接走；这一步做完了就自动下一步
           if (g.s.phase === 'rolled' && p.rerolls <= 0) g.go();
           else if (g.s.phase === 'done') g.next();
-          else break;
+          else {
+            // 几个真人轮流：换了一位要操作，先弹「轮到某某」，好把屏幕交给他（负责人 2026-12-10）
+            if (this.multi() && who !== this.handTo) {
+              this.handTo = who;
+              this.render();
+              await this.handoff(who);
+            }
+            break;
+          }
           await this.play(g.take(), epoch);
           await this.tips(epoch);
           continue;
@@ -45,6 +54,34 @@ export const playMethods = {
         } else if ((g.cur.human && g.s.phase === 'start') || this.myPrompt()) sound.play('turn');
       }
     }
+  },
+
+  /** 几个真人轮流（负责人 2026-12-10） */
+  multi(this: FuwengUI): boolean {
+    return (this.g?.s.players.filter((p) => p.human).length ?? 0) > 1;
+  },
+
+  /** 现在算「自己」的真人：正在操作的那位；轮到电脑时是最近操作过的那位 */
+  meSeat(this: FuwengUI): number {
+    const s = this.g?.s;
+    if (!s) return -1;
+    const k = s.phase === 'choice' && s.prompt ? s.prompt.who : s.turn;
+    if (s.players[k]?.human) return k;
+    if (s.players[this.lastMe]?.human) return this.lastMe;
+    return s.players.findIndex((p) => p.human);
+  },
+
+  /** 名字后面的标记：一个真人是「（你）」，几个真人是「（玩家 2）」，电脑没有 */
+  youTag(this: FuwengUI, k: number): string {
+    const P = this.g?.s.players;
+    if (!P?.[k]?.human) return '';
+    return this.multi() ? `（玩家 ${this.playerNo(k)}）` : '（你）';
+  },
+
+  /** 第几位真人（从 1 数，按开局设置的顺序） */
+  playerNo(this: FuwengUI, k: number): number {
+    const P = this.g!.s.players;
+    return P[k].player ?? P.slice(0, k + 1).filter((p) => p.human).length;
   },
 
   /** 正在等真人做的选择 */
@@ -120,8 +157,7 @@ export const playMethods = {
         case 'event':
         {
             // 只在跟自己有关时弹：自己碰上的，或说的是自己
-            const me = g.s.players.find((q) => q.human);
-            const mine = g.s.players[b.who]?.human || (!!me && b.text.includes(me.name));
+            const mine = g.s.players[b.who]?.human || g.s.players.some((q) => q.human && b.text.includes(q.name));
             const fest = b.title.includes(' · ');
             if (mine && b.title === '官差拿人') this.tipsDue.add('arrest');
             if (mine && /被劫$|保住了$|^七星聚义$/.test(b.title)) this.tipsDue.add('rob');

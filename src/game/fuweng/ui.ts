@@ -70,6 +70,9 @@ export class FuwengUI {
 
   /** 消息：大消息栏、好汉栏、日志区（news.ts） */
   msg = new Messages(() => this.render());
+  /** 几个真人轮流（负责人 2026-12-10）：最近操作的真人、上回交给谁操作（换人时弹「轮到某某」） */
+  lastMe = -1;
+  handTo = -1;
   expanded = new Set<number>();
 
   /** 正开着的说明弹窗：按回车 / Esc 关掉 */

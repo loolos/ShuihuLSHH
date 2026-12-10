@@ -81,6 +81,7 @@ export class Fuweng {
         hero: x.hero,
         name: heroOf(x.hero).name,
         human: x.human,
+        ...(x.player ? { player: x.player } : {}),
         cash: START_CASH + (x.hero === 'chaijin' ? 300 : 0),
         pos: 0,
         jail: 0,

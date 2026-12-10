@@ -70,7 +70,7 @@ export class Messages {
   /** 日志区 */
   log: LogLine[] = [];
 
-  /** 真人坐第几家（没有真人 = -1） */
+  /** 大消息栏现在归哪位真人（几个真人轮流时是最近一个掷骰的真人；没有真人 = -1） */
   private me = -1;
   /** 上一个掷骰的：换人时清掉新掷骰那家上一回合的消息 */
   private owner = -1;
@@ -122,19 +122,21 @@ export class Messages {
    * 大消息栏的上一条还没停够 1 秒就先等着；返回 false = 等的时候这局关了。
    */
   async take(b: Beat, sc: NewsScene): Promise<boolean> {
-    const { players, turn } = sc, me = this.me;
+    const { players, turn } = sc;
     // 轮到谁第一次掷骰：清掉他上一回合的
     if (b.t === 'dice' && b.who !== this.owner) {
-      // 轮到自己了：别人那里牵连到自己的消息先放完；电脑轮到了就不再放它排着的旧消息
-      if (b.who === me) {
+      // 轮到真人了：先把上一位真人的大消息栏放够，再把别人那里牵连到这位的消息放完；电脑轮到了就不再放它排着的旧消息
+      if (players[b.who].human) {
+        if (!(await this.hold())) return false;
+        this.me = b.who;
         if (!(await this.hold())) return false;
       } else this.drop(b.who);
       this.owner = b.who;
       this.rows[b.who] = '';
-      if (b.who === me) this.result = '';
+      if (players[b.who].human) this.result = '';
       this.title.delete(b.who);
     }
-    const name = players[turn].name;
+    const name = players[turn].name, mine = players[turn].human;
     // 这一条是行动的人自己的：said = 好汉栏，full = 大消息栏（没有就同 said）
     let said: string | null = null, full: string | null = null;
     // 比武的结果（劫纲、劫寨、拿人、寻仇……）记在赢家名下；输的是行动的人也算他自己的（负责人 2026-12-10：失手赔汤药钱也要显示）
@@ -144,12 +146,12 @@ export class Messages {
       // 比武的把比分后面的结果也带上
       if (fought) full = `${b.title}：${b.text.slice(b.text.indexOf('。') + 1)}`;
       this.title.set(turn, said);
-    } else if (b.t === 'log' && !b.text.startsWith('【') && (b.who === turn || (turn === me && b.text.includes(players[me].name)))) {
+    } else if (b.t === 'log' && !b.text.startsWith('【') && (b.who === turn || (mine && b.text.includes(name)))) {
       // 自己回合里做的一切带来的结果都算（负责人 2026-12-10：买盐引、拿人、劫纲、借债、交过路银、请客加声望……）
       const big = this.title.get(turn);
       if (big === undefined) said = b.text;
       // 自己碰上的奇遇、抽的卡，后面的结果（赌输赢、得失多少）接在标题后面（负责人 2026-12-09：西门庆开赌看不到结果）
-      else if (turn === me) said = `${big}：${b.text.replace(`${name}：`, '')}`;
+      else if (mine) said = `${big}：${b.text.replace(`${name}：`, '')}`;
     }
     // 牵连到别家的（交给他过路银、偷了他、劫了他的纲、他的关系变了……）：记到他那一栏排队
     if ((b.t === 'log' && !b.text.startsWith('【')) || b.t === 'event') {
@@ -160,13 +162,13 @@ export class Messages {
       });
     }
     if (said !== null) {
-      if (turn === me && this.result !== (full ?? said)) {
+      if (mine && this.result !== (full ?? said)) {
         if (!(await this.hold())) return false;
         this.resultAt = performance.now();
         this.result = full ?? said;
       }
       const big = this.title.get(turn), short = b.t === 'log' ? shortNews(b.text, name) : said;
-      this.rows[turn] = b.t === 'log' && big !== undefined && turn === me ? `${big}：${short}` : short;
+      this.rows[turn] = b.t === 'log' && big !== undefined && mine ? `${big}：${short}` : short;
       this.rowAt[turn] = performance.now();
     }
     if (b.t === 'card') this.log.push({ text: `【${cardDeck(b.deck)}·${b.card.title}】${b.card.text}`, who: b.who });

@@ -11,7 +11,7 @@ export const modalMethods = {
   async tips(this: FuwengUI, epoch: number) {
     const g = this.g;
     if (!g || epoch !== this.epoch) return;
-    const s = g.s, me = s.players.findIndex((p) => p.human);
+    const s = g.s, me = this.meSeat();
     if (me < 0) return;
     const p = s.players[me], ask = this.myPrompt();
     const due = this.tipsDue;
@@ -26,8 +26,8 @@ export const modalMethods = {
     if (ask?.kind === 'rescue') due.add('rescue');
     if (p.human && p.jail && g.canBreakOut()) due.add('breakout');
     if (ask?.ranged) due.add('arrow');
-    const rep = JSON.stringify(p.rep);
-    if (this.repShown !== null && rep !== this.repShown) {
+    const rep = `${me}:${JSON.stringify(p.rep)}`;
+    if (this.repShown !== null && this.repShown.startsWith(`${me}:`) && rep !== this.repShown) {
       due.add('rep');
       // 关系升（降）到哪一级才弹那一级的说明（负责人 2026-12-05：不一下全给）；开局就有的等关系头一回变动时再说
       for (const t of TIPS) if (t.rep && (t.rep[1] > 0 ? p.rep[t.rep[0]] >= t.rep[1] : p.rep[t.rep[0]] <= t.rep[1])) due.add(t.id);
@@ -89,7 +89,7 @@ export const modalMethods = {
           face.append(this.faceImg(heroOf(P[lead].hero)));
           face.style.borderColor = SEAT_COLORS[lead];
         } else face.append(el('span', 'fw-duel-npc', '七星'));
-        col.append(face, el('div', 'fw-duel-name', lead !== undefined ? `${P[lead].name}${P[lead].human ? '（你）' : ''}` : side.npc ?? ''));
+        col.append(face, el('div', 'fw-duel-name', lead !== undefined ? `${P[lead].name}${this.youTag(lead)}` : side.npc ?? ''));
         if (side.ids.length > 1) col.append(el('div', 'fw-duel-help', `帮手：${side.ids.slice(1).map((k) => P[k].name).join('、')}`));
         const power = el('div', 'fw-duel-power');
         for (const t of side.parts.length ? side.parts : ['没有加成']) power.append(el('div', undefined, t));
@@ -184,6 +184,35 @@ export const modalMethods = {
       wrap.onclick = step;
       this.modalClose = step;
       sound.play('click');
+      this.root.append(wrap);
+    });
+  },
+
+  /** 几个真人轮流：换人操作时弹「轮到玩家 N · 某某」，点一下接手（负责人 2026-12-10） */
+  handoff(this: FuwengUI, who: number): Promise<void> {
+    this.modalClose?.();
+    const s = this.g!.s, p = s.players[who];
+    const ask = s.phase === 'choice' && s.prompt && s.prompt.who === who && who !== s.turn;
+    return new Promise((done) => {
+      const wrap = el('div', 'fw-modal fw-handoff');
+      const box = el('div', 'fw-modal-box');
+      box.style.borderColor = SEAT_COLORS[who];
+      const face = this.faceImg(heroOf(p.hero));
+      box.append(
+        face,
+        el('h3', undefined, `轮到玩家 ${this.playerNo(who)} · ${p.name}`),
+        el('p', undefined, ask ? `${s.players[s.turn].name}那边的事要你来选。` : '该你走了。'),
+        el('p', 'fw-hint', '点一下开始'),
+      );
+      wrap.append(box);
+      const close = () => {
+        wrap.remove();
+        if (this.modalClose === close) this.modalClose = null;
+        done();
+      };
+      wrap.onclick = close;
+      this.modalClose = close;
+      sound.play('turn');
       this.root.append(wrap);
     });
   },
