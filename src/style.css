@@ -651,7 +651,7 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 }
 .fw-log > div { border-left: 3px solid transparent; padding-left: 6px; }
 .fw-logname { border: 1px solid; border-radius: 3px; padding: 0 3px; margin: 0 1px; font-weight: bold; background: rgba(0, 0, 0, 0.35); }
-.fw-log > div.fw-logbig { font-weight: bold; }
+.fw-log > div.fw-logbig { font-weight: bold; font-size: 1.2em; } /* 大笔银子：加粗、大两成（负责人 2026-12-10） */
 
 /* 竖屏 / 手机：棋盘占满宽度，各家和记录排在下面 */
 @media (max-aspect-ratio: 5/4), (max-width: 760px) {
