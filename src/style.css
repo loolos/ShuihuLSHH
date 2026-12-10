@@ -634,6 +634,8 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 .fw-ptext { flex: 1 1 auto; min-width: 0; }
 .fw-player.out { opacity: 0.45; }
 .fw-cash { color: #f0c860; font-size: 18px; }
+.fw-result { color: #ffe3a3; font-size: 14px; line-height: 1.45; padding: 4px 8px; background: rgba(240, 200, 96, 0.12); border-left: 3px solid #f0c860; border-radius: 3px; }
+.fw-cash-inline { display: none; color: #f0c860; font-weight: bold; margin-left: 4px; }
 .fw-tags { color: var(--muted); font-size: 12px; }
 .fw-ptext { min-width: 0; }
 .fw-log {
@@ -653,6 +655,9 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
   .fw-players { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .fw-player:not(.open) .fw-skill { display: none; }
   .fw-player .fw-face { width: 36px; height: 36px; }
+  .fw-player .fw-cash { display: none; }
+  .fw-cash-inline { display: inline; }
+  .fw-player:not(.open) .fw-nick { display: none; }
   .fw-log { max-height: 220px; }
   .fw-title { display: none; }
   .fw-turn { font-size: 15px; }
