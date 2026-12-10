@@ -13,7 +13,10 @@ export type Fx =
   | { t: 'payOwner'; n: number }
   | { t: 'to'; tile: number }
   | { t: 'goto'; name: string }
-  | { t: 'back'; n: number }
+  /** 后退 n 步；有 max 就随机 n–max 步（负责人 2026-12-10：景阳冈大虫吓退 2–6 步） */
+  | { t: 'back'; n: number; max?: number }
+  /** 把脚下这块地的过路银照交给主人（景阳冈有主时大虫吓得丢下过路银） */
+  | { t: 'dropRent' }
   | { t: 'jail' }
   | { t: 'pardon' }
   | { t: 'payEach'; n: number }
@@ -75,7 +78,7 @@ export interface PlaceEvent {
    * notFriend = 和绿林关系不到 +1；govLow = 和官府关系不到 +2；
    * ahead = 身家排在前一半（负责人 2026-12-09：柴进落后时那几条花大钱的事不来）
    */
-  when?: ('unowned' | 'others' | 'pot' | 'wanted' | 'notFriend' | 'govLow' | 'ahead')[];
+  when?: ('unowned' | 'owned' | 'others' | 'pot' | 'wanted' | 'notFriend' | 'govLow' | 'ahead')[];
   /** 从第几轮起才会碰上 / 到第几轮为止（负责人 2026-12-06：用好汉的特殊事件调长短局的强弱） */
   from?: number;
   until?: number;
@@ -299,7 +302,9 @@ export const EVENTS: PlaceEvent[] = [
   // ------------------------------------------------ 谁都可能碰上的随机事
   { at: ['石碣村'], p: 0.3, title: '阮家请吃鱼', text: '阮小七捞了几尾金色鲤鱼请你吃酒，临走送你 40 两。', fx: [{ t: 'gain', n: 40 }] },
   { at: ['东溪村'], p: 0.3, title: '晁保正资助', text: '托塔天王晁盖仗义疏财，送你 65 两盘缠。', fx: [{ t: 'gain', n: 65 }] },
-  { at: ['景阳冈'], notHero: 'wusong', p: 0.3, when: ['unowned'], title: '冈上有大虫', text: '天色已晚，林子里跳出一只吊睛白额大虫！吓得往回跑 3 步。', fx: [{ t: 'back', n: 3 }] },
+  // 负责人 2026-12-10：没主时三成机会吓退 2–6 步；有主（别人的）时一成半，丢下过路银再往回跑
+  { at: ['景阳冈'], notHero: 'wusong', p: 0.3, when: ['unowned'], title: '冈上有大虫', text: '天色已晚，林子里跳出一只吊睛白额大虫！吓得往回跑。', fx: [{ t: 'back', n: 2, max: 6 }] },
+  { at: ['景阳冈'], notHero: 'wusong', p: 0.15, when: ['owned'], title: '冈上有大虫', text: '猎户没拦住，林子里跳出一只吊睛白额大虫！慌忙丢下过路银，往回逃命。', fx: [{ t: 'dropRent' }, { t: 'back', n: 2, max: 6 }] },
   { at: ['少华山', '桃花山'], p: 0.3, when: ['others', 'notFriend'], title: '喽啰剪径', text: '山上喽啰不认得你，剪径抢去 60 两。', fx: [{ t: 'pay', n: 60 }] },
   { at: ['青州'], p: 0.5, when: ['wanted'], title: '霹雳火巡城', text: '青州兵马总管秦明正在城中巡查，认出了你的海捕文书。使了 100 两才脱身。', fx: [{ t: 'pay', n: 100 }] },
   { at: ['高唐州'], p: 0.3, title: '高廉妖法', text: '知府高廉作起妖法，飞沙走石，迷了路。歇一回合。', fx: [{ t: 'skip' }] },
