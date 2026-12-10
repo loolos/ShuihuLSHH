@@ -30,6 +30,7 @@ export const fxMethods = {
     if (!this.open('smuggle') && (e.options ?? []).some((o) => o.fx.some((f) => f.t === 'smuggle'))) return false;
     for (const w of e.when ?? []) {
       if (w === 'unowned' && s.owner[i] !== null) return false;
+      if (w === 'owned' && (s.owner[i] === null || s.owner[i] === who)) return false;
       if (w === 'others' && s.owner[i] === who) return false;
       if (w === 'pot' && !s.pot) return false;
       if (w === 'wanted' && !this.wanted(who)) return false;
@@ -76,10 +77,18 @@ export const fxMethods = {
         this.moveTo(who, BOARD.findIndex((t) => t.name === fx.name));
         this.land(who, false);
         break;
-      case 'back':
-        this.advance(who, -fx.n);
+      case 'back': {
+        const n = fx.max ? fx.n + Math.floor(this.rand() * (fx.max - fx.n + 1)) : fx.n;
+        if (fx.max) this.log(`${p.name}往回跑了 ${n} 步。`, who);
+        this.advance(who, -n);
         this.land(who, false);
         break;
+      }
+      case 'dropRent': {
+        const o = s.owner[p.pos];
+        if (o !== null && o !== who) this.payRent(who, p.pos);
+        break;
+      }
       case 'payOwner': {
         const o = s.owner[p.pos];
         this.charge(who, this.inf(fx.n), o === null || o === who ? null : o);
