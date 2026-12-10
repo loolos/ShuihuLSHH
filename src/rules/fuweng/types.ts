@@ -22,6 +22,8 @@ export interface Player {
   rerolls: number;
   /** 吴用：重掷用掉以后经过梁山泊的次数（满两回补一次） */
   wit?: number;
+  /** 戴宗四甲马（负责人 2026-12-10）：还能用几次一次掷 4 颗骰子；经过梁山泊补满，最多 1 次 */
+  jiama?: number;
   pardons: number;
   skip: boolean;
   /** 本回合掷出对子的次数 */

@@ -50,8 +50,8 @@ export const HEROES: HeroDef[] = [
   },
   {
     id: 'daizong', name: '戴宗', nick: '神行太保', skill: '神行法', face: 'faces/daizong.png',
-    text: '可选掷 1 到 3 颗骰子。',
-    detail: '每次可选掷 1、2 或 3 颗骰子（只有掷 2 颗算对子）。开局绿林 +1。',
+    text: '可选掷 1 到 3 颗骰子；四甲马能掷 4 颗。',
+    detail: '每次可选掷 1、2 或 3 颗骰子（只有掷 2 颗算对子）。四甲马：可以一次掷 4 颗，用掉后经过梁山泊再补一次，最多存 1 次（开局有 1 次）。开局绿林 +1。',
   },
   {
     id: 'shiqian', name: '时迁', nick: '鼓上蚤', skill: '飞檐走壁', face: 'faces/shiqian.png',
@@ -164,3 +164,6 @@ export const BREAK_NEED = 6;
 export const RAZE_P = 0.2;
 /** 砍了别人的楼赔多少：那一级盖楼钱的几成（负责人 2026-12-06：砍别人的楼才赔，但不多；自己的不赔） */
 export const RAZE_PAY = 0.5;
+
+/** 戴宗四甲马：最多存几次（负责人 2026-12-10） */
+export const JIAMA_MAX = 1;

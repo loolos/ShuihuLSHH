@@ -1949,3 +1949,21 @@ describe('水浒大富翁 · 打破祝家庄（负责人 2026-12-10）', () => {
     expect(g.s.level[got]).toBe(2);
   });
 });
+
+describe('水浒大富翁 · 戴宗四甲马（负责人 2026-12-10）', () => {
+  it('能一次掷 4 颗，用掉后经过梁山泊补一次，最多 1 次', () => {
+    const g = new Fuweng({ seats: seats(['daizong', 'songjiang']), rounds: 30, seed: 1 });
+    const d = g.s.players[0];
+    expect(g.diceChoices()).toEqual([1, 2, 3, 4]);
+    g.s.phase = 'start';
+    d.pos = 1;
+    expect(g.roll(4)).toBe(true);
+    expect(g.s.dice.length).toBe(4);
+    expect(d.jiama).toBe(0);
+    g.s.turn = 0;
+    expect(g.diceChoices()).toEqual([1, 2, 3]);
+    g.passGo(0);
+    g.passGo(0);
+    expect(d.jiama).toBe(1);
+  });
+});

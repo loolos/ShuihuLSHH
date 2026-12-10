@@ -13,7 +13,7 @@ import { EVENTS, type Fx } from './events.ts';
 import { type Faction, factionMethods, LULIN_FOE_ROB, REP_TOP } from './factions.ts';
 import { fightMethods } from './fight.ts';
 import { fxMethods } from './fx.ts';
-import { CHAIJIN_AID, CHAIJIN_BUILD_PER_STOP, heroOf, SONGJIANG_BONUS, SONGJIANG_LULIN_CAP, SONGJIANG_PER_ROUND, startRep, WUYONG_MAX, WUYONG_REFILL_LAPS, WUYONG_REROLLS } from './heroes.ts';
+import { CHAIJIN_AID, CHAIJIN_BUILD_PER_STOP, heroOf, SONGJIANG_BONUS, SONGJIANG_LULIN_CAP, SONGJIANG_PER_ROUND, startRep, JIAMA_MAX, WUYONG_MAX, WUYONG_REFILL_LAPS, WUYONG_REROLLS } from './heroes.ts';
 import { BAIL, JAILBREAK_P, lawMethods } from './law.ts';
 import { PROMPTS } from './prompts.ts';
 import { SALT_MAX, SALT_MIN, SALT_START, saltMethods, SHANG_INN_BONUS, SHANG_PORTS, YIN_DIVIDEND } from './salt.ts';
@@ -96,6 +96,7 @@ export class Fuweng {
         jail: 0,
         out: false,
         rerolls: x.hero === 'wuyong' ? WUYONG_REROLLS : 0,
+        jiama: x.hero === 'daizong' ? JIAMA_MAX : undefined,
         pardons: 0,
         skip: false,
         doubles: 0,
@@ -251,7 +252,9 @@ export class Fuweng {
 
   /** 这回合能掷几颗骰子 */
   diceChoices(): number[] {
-    return this.cur.hero === 'daizong' && !this.cur.jail ? [1, 2, 3] : [2];
+    const p = this.cur;
+    // 负责人 2026-12-10：戴宗拴上四个甲马可以一次掷 4 颗，经过梁山泊补一次，最多存 1 次
+    return p.hero === 'daizong' && !p.jail ? [1, 2, 3, ...((p.jiama ?? 0) > 0 ? [4] : [])] : [2];
   }
 
   /** 掷骰；n = 颗数（只有戴宗能选 1 或 3） */
@@ -259,6 +262,10 @@ export class Fuweng {
     const s = this.s, p = this.cur;
     if (s.phase !== 'start') return false;
     if (!this.diceChoices().includes(n)) n = 2;
+    if (n === 4) {
+      p.jiama = (p.jiama ?? 0) - 1;
+      this.log(`${p.name}腿上拴了四个甲马，作起神行法，一次掷 4 颗骰子。`);
+    }
     s.dice = Array.from({ length: n }, this.die);
     this.beats.push({ t: 'dice', who: s.turn, dice: s.dice });
     const dbl = n === 2 && s.dice[0] === s.dice[1];
@@ -396,6 +403,10 @@ export class Fuweng {
     if (p.hero === 'songjiang' && p.rep.lulin < SONGJIANG_LULIN_CAP) {
       this.log(`山寨众头领越发敬服${p.name}。`, who);
       this.repFx(who, 'lulin', 1);
+    }
+    if (p.hero === 'daizong' && (p.jiama ?? 0) < JIAMA_MAX) {
+      p.jiama = JIAMA_MAX;
+      this.log(`${p.name}回到梁山泊，又备好了四个甲马。`, who);
     }
     if (p.hero === 'wuyong' && p.rerolls < WUYONG_MAX && (p.wit = (p.wit ?? 0) + 1) >= WUYONG_REFILL_LAPS) {
       p.wit = 0;
