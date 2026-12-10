@@ -183,7 +183,7 @@ export const convoyPrompts: PromptRules = {
       if (key === 'no') return 0;
       const m = MISSIONS[pr.ref!];
       const odds = 1 - (m.via ? 0.25 : 0.1);
-      const v = odds * (this.inf(m.reward) + (m.yin ?? 0) * s.salt + 35) - (1 - odds) * (this.inf(MISSION_FINE) + 60) - 80;
+      const v = odds * (this.inf(m.reward) + (m.yin ?? 0) * this.saltPrice + 35) - (1 - odds) * (this.inf(MISSION_FINE) + 60) - 80;
       return key === 'guard' ? v + 60 - this.inf(GUARD_COST) * (p.cash < 400 ? 2 : 1) : v;
     },
   },
