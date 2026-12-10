@@ -3,7 +3,7 @@
 import { BOARD, SMALL_BOARD_V1 } from './board.ts';
 import { REP_TOP, TROOP_COST } from './factions.ts';
 import type { Fuweng } from './game.ts';
-import { HERO_POWER } from './heroes.ts';
+import { HERO_POWER, JOIN_LEAN } from './heroes.ts';
 import type { Player, Prompt, PromptRules } from './types.ts';
 
 export interface Mission {
@@ -217,12 +217,13 @@ export const convoyPrompts: PromptRules = {
       const s = this.s, P = s.players;
       if (key === 'no') return 0;
       const f = s.fight!, m = MISSIONS[P[f.def].convoy!.m];
+      const lean = JOIN_LEAN[p.hero] ?? 0;
       if (key === 'atk') {
         const w = this.fightOdds({ ...f, atks: [...f.atks, who] });
-        return (w * this.inf(m.reward) * LOOT_SHARE) / (f.atks.length + 2) - (1 - w) * (this.inf(ROB_FINE) - this.repValue(who, 'gov', -1)) + w * this.repValue(who, 'lulin', 1);
+        return (w * this.inf(m.reward) * LOOT_SHARE) / (f.atks.length + 2) - (1 - w) * (this.inf(ROB_FINE) - this.repValue(who, 'gov', -1)) + w * this.repValue(who, 'lulin', 1) + lean;
       }
       const w = 1 - this.fightOdds({ ...f, defs: [...f.defs, who] });
-      return w * (this.inf(HELP_FEE) + (this.repValue(who, 'gov', 1) + this.repValue(who, 'shang', 1)) / 2);
+      return w * (this.inf(HELP_FEE) + (this.repValue(who, 'gov', 1) + this.repValue(who, 'shang', 1)) / 2) - lean;
     },
     target(this: Fuweng, pr: Prompt, key: string) {
       if (key === 'atk') return { who: this.s.fight!.def };

@@ -5,6 +5,7 @@ import { type Faction, REP_MAX, REP_MIN } from './factions.ts';
 import { CHARGES } from './law.ts';
 import { POT_NEED, POT_ROLL, POT_WANTED } from './estate.ts';
 import type { Fuweng } from './game.ts';
+import { JOIN_NOISE } from './heroes.ts';
 import { PROMPTS } from './prompts.ts';
 import type { Player, Prompt } from './types.ts';
 
@@ -67,7 +68,9 @@ export const aiMethods = {
   /** 电脑做选择：银子 + 关系折成银子比一比，再加一点随机（各家脾气不一样）；返回选项序号 */
   aiPrompt(this: Fuweng): number {
     const s = this.s, pr = s.prompt!, who = pr.who, p = s.players[who];
-    const vals = pr.options.map(({ key }) => this.aiOptionValue(pr, key, who, p) + this.aiLeadBias(pr, key, who) + (this.rand() - 0.5) * 60);
+    // 帮劫 / 帮护送多一些随机（负责人 2026-12-10：别一边倒）
+    const noise = pr.kind === 'join' ? JOIN_NOISE : 60;
+    const vals = pr.options.map(({ key }) => this.aiOptionValue(pr, key, who, p) + this.aiLeadBias(pr, key, who) + (this.rand() - 0.5) * noise);
     return vals.indexOf(Math.max(...vals));
   },
 

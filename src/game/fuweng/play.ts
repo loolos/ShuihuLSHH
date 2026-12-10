@@ -87,11 +87,16 @@ export const playMethods = {
       }
       const turn = g.s.turn, me = g.s.players.findIndex((q) => q.human);
       // 这一条是行动的人自己的：抽卡、奇遇比流水记录要紧，这一回合碰上过就留着，不让后面的「关系 +1」「领 150 两」盖掉
-      let said: string | null = null;
-      if ((b.t === 'card' || b.t === 'event') && b.who === turn) {
+      let said: string | null = null, full: string | null = null;
+      // 比武的结果（劫纲、劫寨、拿人、寻仇……）记在赢家名下；输的是行动的人也算他自己的（负责人 2026-12-10：失手赔汤药钱也要显示）
+      const fought = b.t === 'event' && /掷 \d/.test(b.text) && b.text.includes(g.s.players[turn].name);
+      if ((b.t === 'card' || b.t === 'event') && (b.who === turn || fought)) {
         said = b.t === 'card' ? `${b.deck === 'jinnang' ? '锦囊' : '江湖传闻'}：${b.card.title}` : b.title;
+        // 大消息栏：比武的把比分后面的结果也带上
+        if (fought) full = `${b.title}：${b.text.slice(b.text.indexOf('。') + 1)}`;
         this.newsBig.set(turn, said);
-      } else if (b.t === 'log' && b.who === turn && !b.text.startsWith('【')) {
+      } else if (b.t === 'log' && !b.text.startsWith('【') && (b.who === turn || (turn === me && b.text.includes(g.s.players[me].name)))) {
+        // 自己回合里做的一切带来的结果都算（负责人 2026-12-10：买盐引、拿人、劫纲、借债、交过路银、请客加声望……）
         const big = this.newsBig.get(turn);
         if (big === undefined) said = b.text;
         // 自己碰上的奇遇、抽的卡，后面的结果（赌输赢、得失多少）接在标题后面，也停 1 秒（负责人 2026-12-09：西门庆开赌看不到结果）
@@ -107,11 +112,11 @@ export const playMethods = {
       }
       if (said !== null) {
         // 自己回合的结果（交了多少过路银、押纲、比武结果……）：大消息栏放全文，至少停 1 秒再换（负责人 2026-12-09、12-10）
-        if (turn === me && this.result !== said) {
+        if (turn === me && this.result !== (full ?? said)) {
           await this.holdNews();
           if (epoch !== this.epoch) return;
           this.newsAt = performance.now();
-          this.result = said;
+          this.result = full ?? said;
         }
         // 好汉栏放简短版
         const big = this.newsBig.get(turn), short = b.t === 'log' ? shortNews(b.text, g.s.players[turn].name) : said;

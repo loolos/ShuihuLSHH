@@ -83,6 +83,12 @@ export const heroOf = (id: HeroId) => HEROES.find((h) => h.id === id)!;
 export const HERO_POWER: Record<string, number> = {
   wusong: 1, luzhishen: 2, linchong: 2, wuyong: 0, shiqian: 0, daizong: 1, songjiang: 0, chaijin: 0, huarong: 0, likui: 2, ruan: 0,
 };
+/** 电脑帮劫 / 帮护送的脾气（负责人 2026-12-10：别都选一边）：正数更爱帮着劫纲，负数更爱帮着护送，按两算 */
+export const JOIN_LEAN: Record<string, number> = {
+  likui: 80, shiqian: 60, ruan: 60, wuyong: 40, wusong: 20, songjiang: 0, linchong: -20, chaijin: -40, huarong: -60, daizong: -60, luzhishen: -80,
+};
+/** 帮劫 / 帮护送时电脑的随机起伏（两） */
+export const JOIN_NOISE = 160;
 /** 阮氏三雄：水边的格子（负责人 2026-12-09）；它们前后 RUAN_NEAR 格以内也算「水边」 */
 export const RUAN_WATER = ['梁山泊', '石碣村', '浔阳楼', '江州', '无为军', '沧州', '揭阳镇', '登州', '朱贵酒店'];
 /** 水边的格子前后几格也算水边（负责人 2026-12-09：大小棋盘一样） */
