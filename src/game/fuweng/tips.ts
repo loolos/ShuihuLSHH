@@ -6,7 +6,7 @@ import { ARREST_P, HERO_POWER, HEROES, REPORT_REWARD, BOUNTY_PER_STAR, BOUNTY_ST
 export type TipId =
   | 'basics' | 'heroes' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'
   | 'mission' | 'rob' | 'bounty' | 'raid' | 'festival'
-  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'breakout' | 'dodge' | 'hide' | 'water' | 'atone' | 'inns';
+  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'breakout' | 'dodge' | 'hide' | 'water' | 'atone' | 'inns' | 'jiama';
 
 export interface Tip {
   id: TipId;
@@ -59,6 +59,10 @@ export const TIPS: Tip[] = [
   },
   {
     // 负责人 2026-12-10：快活林、景阳冈改成酒店，朱贵酒店、快活林、景阳冈各有绝活
+    id: 'jiama', title: '戴宗：四甲马',
+    lines: ['戴宗可以拴上四个甲马，一次掷 4 颗骰子（不算对子）。用掉以后，下回经过梁山泊再补上；最多存 1 次，开局就有 1 次。'],
+  },
+  {
     id: 'inns', title: '朱贵酒店、快活林、景阳冈',
     lines: [
       '朱贵酒店（八人棋盘）：有主时，官府 +2 以上的来客四分之一的机会被朱贵麻翻，劫走现银的 5%（最多 400 两）给店主，店主绿林 +1。店主停在自家店里，可以射号箭叫船，坐船去一处水边（往前走，经过梁山泊照领银子）。',

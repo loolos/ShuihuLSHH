@@ -26,6 +26,7 @@ export const modalMethods = {
     if (ask?.kind === 'rescue') due.add('rescue');
     if (p.human && p.jail && g.canBreakOut()) due.add('breakout');
     if (ask?.ranged) due.add('arrow');
+    if (p.hero === 'daizong' && g.cur === p && g.diceChoices().includes(4)) due.add('jiama');
     const rep = `${me}:${JSON.stringify(p.rep)}`;
     if (this.repShown !== null && this.repShown.startsWith(`${me}:`) && rep !== this.repShown) {
       due.add('rep');

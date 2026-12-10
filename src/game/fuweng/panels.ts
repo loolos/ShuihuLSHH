@@ -204,7 +204,7 @@ export const panelMethods = {
             acts.append(back);
           } else {
             if (ch.length === 1) acts.append(this.btn('掷骰', () => this.rollNow(2), true));
-            else for (const n of ch) acts.append(this.btn(`掷 ${n} 颗`, () => this.rollNow(n), n === 2));
+            else for (const n of ch) acts.append(this.btn(n === 4 ? '四甲马：掷 4 颗' : `掷 ${n} 颗`, () => this.rollNow(n), n === 2));
             if (g.canFixRoll()) {
               const fx = el('button', undefined, '托眼线定点数（绿林 -1）');
               fx.type = 'button';
