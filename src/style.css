@@ -457,6 +457,13 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 #fuweng .fw-hero { display: flex; gap: 8px; align-items: flex-start; text-align: left; padding: 8px; }
 #fuweng .fw-hero.on { background: #4a3a22; color: var(--ink); }
 #fuweng .fw-hero.on .fw-skill, #fuweng .fw-hero.on .fw-nick { color: #e8d6b0; }
+/* 几个真人轮流：别的玩家挑走的好汉标上「玩家 N」（负责人 2026-12-10） */
+#fuweng .fw-hero { position: relative; }
+#fuweng .fw-hero.taken { opacity: 0.6; }
+#fuweng .fw-hero[data-player]:not([data-player=''])::after { content: attr(data-player); position: absolute; top: 4px; right: 6px; font-size: 11px; color: var(--accent); }
+.fw-slots { margin-bottom: 8px; }
+.fw-handoff .fw-modal-box { text-align: center; border: 2px solid; max-width: 320px; }
+.fw-handoff .fw-modal-box img { width: 72px; height: 72px; object-fit: contain; }
 .fw-opt { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .fw-opt > span { width: 3em; color: var(--muted); }
 #fuweng .fw-go { align-self: flex-start; padding: 8px 28px; font-size: 18px; }

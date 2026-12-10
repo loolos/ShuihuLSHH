@@ -50,6 +50,8 @@ export interface Prefs {
   view?: 'map' | 'grid';
   /** 小棋盘（28 格，四家）或大棋盘（40 格，八家） */
   board?: BoardId;
+  /** 几个真人轮流时每位挑的好汉（第一个同 hero；负责人 2026-12-10） */
+  heroes?: HeroId[];
   /** 谁先走（负责人 2026-12-10）：自己先走（默认）或随机排座位 */
   order?: 'me' | 'random';
 }

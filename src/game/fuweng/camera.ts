@@ -146,7 +146,7 @@ export const cameraMethods = {
   focusSelf(this: FuwengUI, smooth: boolean) {
     const g = this.g;
     if (!g) return;
-    const me = g.s.players.findIndex((p) => p.human);
+    const me = this.meSeat();
     if (me >= 0) {
       this.camOn = me;
       this.focusTile(this.shownPos[me], smooth);

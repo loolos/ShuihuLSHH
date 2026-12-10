@@ -11,6 +11,8 @@ export interface Player {
   saved?: boolean;
   name: string;
   human: boolean;
+  /** 几个真人轮流时是第几位玩家（从 1 数；负责人 2026-12-10） */
+  player?: number;
   cash: number;
   pos: number;
   /** 0 = 自由；>0 = 在牢城营，已坐了几回合（1 起） */
@@ -131,7 +133,7 @@ export type Phase =
   | 'over';
 
 export interface GameOptions {
-  seats: { hero: HeroId; human: boolean }[];
+  seats: { hero: HeroId; human: boolean; player?: number }[];
   /** 打满几轮按身家定胜负；0 = 打到只剩一家或靖康之变（第 96 轮） */
   rounds: number;
   seed?: number;

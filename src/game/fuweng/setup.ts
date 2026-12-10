@@ -23,21 +23,52 @@ export const setupMethods = {
     if (saved && saved.phase !== 'over') {
       const cont = el('button', 'primary fw-continue');
       cont.type = 'button';
-      const me = saved.players.find((p) => p.human);
-      cont.append(el('span', undefined, '继续上一局'), el('small', undefined, `${me?.name ?? ''} · 第 ${saved.round} 轮${saved.rounds ? ` / ${saved.rounds}` : ''} · ${dateOf(saved.round)}`));
+      const me = saved.players.filter((p) => p.human).map((p) => p.name).join('、');
+      cont.append(el('span', undefined, '继续上一局'), el('small', undefined, `${me} · 第 ${saved.round} 轮${saved.rounds ? ` / ${saved.rounds}` : ''} · ${dateOf(saved.round)}`));
       cont.onclick = () => this.start(Fuweng.load(saved));
       page.append(cont);
     }
 
-    page.append(el('h3', undefined, '选一位好汉'));
+    // 几个真人轮流（负责人 2026-12-10）：每位真人挑一位好汉，点上面的「玩家 N」换着挑
+    const mine: HeroId[] = (prefs.heroes?.length ? prefs.heroes : [prefs.hero]).filter((id, i, a) => HEROES.some((h) => h.id === id) && a.indexOf(id) === i);
+    if (!mine.length) mine.push('songjiang');
+    let slot = 0;
+    const title = el('h3');
+    const slots = el('div', 'fw-opt fw-slots');
     const grid = el('div', 'fw-heroes');
     // 选中的好汉在下面列出详细本事（负责人 2026-12-06：卡片上只写一句简要说明）
     const detail = el('div', 'fw-hero-detail');
-    const pick = (id: HeroId) => {
-      prefs.hero = id;
-      for (const b of grid.querySelectorAll<HTMLElement>('button')) b.classList.toggle('on', b.dataset.hero === id);
-      const h = heroOf(id), pw = HERO_POWER[id];
+    const save = () => {
+      prefs.hero = mine[0];
+      prefs.heroes = [...mine];
+    };
+    const show = () => {
+      const multi = mine.length > 1;
+      title.textContent = multi ? `给玩家 ${slot + 1} 选一位好汉` : '选一位好汉';
+      slots.hidden = !multi;
+      slots.replaceChildren(el('span', undefined, '玩家'));
+      mine.forEach((id, i) => {
+        const b = el('button', i === slot ? 'on' : undefined, `${i + 1} · ${heroOf(id).name}`);
+        b.type = 'button';
+        b.onclick = () => ((slot = i), show());
+        slots.append(b);
+      });
+      for (const b of grid.querySelectorAll<HTMLElement>('button')) {
+        const k = mine.indexOf(b.dataset.hero as HeroId);
+        b.classList.toggle('on', k === slot);
+        b.classList.toggle('taken', multi && k >= 0 && k !== slot);
+        b.dataset.player = multi && k >= 0 ? `玩家 ${k + 1}` : '';
+      }
+      const h = heroOf(mine[slot]), pw = HERO_POWER[mine[slot]];
       detail.replaceChildren(el('b', undefined, `${h.name}【${h.skill}】`), document.createTextNode(`${pw ? `比武本事 +${pw}。` : ''}${h.detail}`));
+    };
+    const pick = (id: HeroId) => {
+      // 挑了别的玩家的好汉就两人对换
+      const k = mine.indexOf(id);
+      if (k >= 0) mine[k] = mine[slot];
+      mine[slot] = id;
+      save();
+      show();
     };
     for (const h of HEROES) {
       const b = el('button', 'fw-hero');
@@ -49,7 +80,7 @@ export const setupMethods = {
       b.onclick = () => pick(h.id);
       grid.append(b);
     }
-    page.append(grid, detail);
+    page.append(title, slots, grid, detail);
 
     const row = (label: string, opts: [string, number][], get: () => number, set: (v: number) => void) => {
       const r = el('div', 'fw-opt');
@@ -68,32 +99,51 @@ export const setupMethods = {
     // 大棋盘 40 格，最多八家（负责人 2026-12-06）；对手超过三家就得用大棋盘
     const boardRow = row('棋盘', [['小（28 格，最多 4 家）', 0], ['大（40 格，最多 8 家）', 1]], () => (prefs.board === 'big' ? 1 : 0), (v) => {
       prefs.board = v ? 'big' : 'small';
-      if (!v && prefs.rivals > MAX_SEATS.small - 1) prefs.rivals = MAX_SEATS.small - 1;
+      if (!v && mine.length + prefs.rivals > MAX_SEATS.small) prefs.rivals = Math.max(0, MAX_SEATS.small - mine.length);
       sync();
     });
-    const rivalRow = row('对手', [1, 2, 3, 4, 5, 6, 7].map((n) => [`${n} 家`, n] as [string, number]), () => prefs.rivals, (v) => {
+    // 真人几位（负责人 2026-12-10：多个人类玩家轮流用一台电脑），电脑几家；一共 2–8 家
+    const humanRow = row('真人', [1, 2, 3, 4].map((n) => [`${n} 位`, n] as [string, number]), () => mine.length, (v) => {
+      while (mine.length < v) mine.push(HEROES.find((h) => !mine.includes(h.id))!.id);
+      mine.length = v;
+      slot = Math.min(slot, v - 1);
+      save();
+      sync();
+      show();
+    });
+    const rivalRow = row('电脑', [0, 1, 2, 3, 4, 5, 6, 7].map((n) => [`${n} 家`, n] as [string, number]), () => prefs.rivals, (v) => {
       prefs.rivals = v;
-      if (v > MAX_SEATS.small - 1) prefs.board = 'big';
       sync();
     });
     const sync = () => {
+      const max = MAX_SEATS.big;
+      prefs.rivals = Math.min(Math.max(prefs.rivals, 2 - mine.length), max - mine.length);
+      if (mine.length + prefs.rivals > MAX_SEATS.small) prefs.board = 'big';
       const on = (r: HTMLElement, v: number) => r.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === v));
       on(boardRow, prefs.board === 'big' ? 1 : 0);
-      on(rivalRow, prefs.rivals - 1);
+      on(humanRow, mine.length - 1);
+      on(rivalRow, prefs.rivals);
+      rivalRow.querySelectorAll('button').forEach((b, i) => (b.disabled = i < 2 - mine.length || i > max - mine.length));
     };
+    sync();
+    show();
     page.append(
       boardRow,
+      humanRow,
       rivalRow,
       row('轮数', [['20 轮', 20], ['30 轮', 30], ['打到靖康之变（96 轮）', 0]], () => prefs.rounds, (v) => (prefs.rounds = v)),
       // 负责人 2026-12-10：开局可选自己先走，或者随机排座位（自己可能排在后面）
-      row('先手', [['自己先走', 0], ['随机座位', 1]], () => (prefs.order === 'random' ? 1 : 0), (v) => (prefs.order = v ? 'random' : 'me')),
+      row('先手', [['玩家先走', 0], ['随机座位', 1]], () => (prefs.order === 'random' ? 1 : 0), (v) => (prefs.order = v ? 'random' : 'me')),
     );
     const go = el('button', 'primary fw-go', saved && saved.phase !== 'over' ? '开新局（覆盖上一局）' : '开局');
     go.type = 'button';
     go.onclick = () => {
       saveJson(PREFS_KEY, prefs);
-      const others = HEROES.filter((h) => h.id !== prefs.hero).sort(() => Math.random() - 0.5).slice(0, prefs.rivals);
-      const seats = [{ hero: prefs.hero, human: true }, ...others.map((h) => ({ hero: h.id, human: false }))];
+      const others = HEROES.filter((h) => !mine.includes(h.id)).sort(() => Math.random() - 0.5).slice(0, prefs.rivals);
+      const seats: { hero: HeroId; human: boolean; player?: number }[] = [
+        ...mine.map((hero, i) => ({ hero, human: true, ...(mine.length > 1 ? { player: i + 1 } : {}) })),
+        ...others.map((h) => ({ hero: h.id, human: false })),
+      ];
       if (prefs.order === 'random') {
         for (let i = seats.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
@@ -104,7 +154,6 @@ export const setupMethods = {
     };
     page.append(go);
     this.root.replaceChildren(page);
-    pick(prefs.hero);
     go.focus({ preventScroll: true });
   },
 
@@ -125,6 +174,7 @@ export const setupMethods = {
     this.tipsSeen = new Set();
     this.tipsDue = new Set();
     this.repShown = null;
+    this.lastMe = this.handTo = -1;
     this.expanded = new Set();
     this.shownPos = g.s.players.map((p) => p.pos);
     this.shownCash = g.s.players.map((p) => p.cash);
