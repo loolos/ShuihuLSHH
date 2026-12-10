@@ -61,6 +61,12 @@ export class Fuweng {
       p.rep.shang ??= 0;
       p.convoy ??= null;
       p.yin ??= 0;
+      // 2026-12-10 武松的仇改成各记一笔
+      if (p.grudge) {
+        const { who, ...rest } = p.grudge;
+        p.grudges = { ...p.grudges, [who]: rest };
+        delete p.grudge;
+      }
     }
     g.s.salt ??= SALT_START;
     g.s.sealed ??= {};

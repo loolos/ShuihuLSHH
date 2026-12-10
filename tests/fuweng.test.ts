@@ -903,7 +903,7 @@ describe('水浒大富翁 · 宋代玩法', () => {
     const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 1 });
     const [w, q] = g.s.players;
     (g as any).grudge(0, 1, 100, '收了他的过路银');
-    expect(w.grudge).toMatchObject({ who: 1, amt: 100 });
+    expect(w.grudges?.[1]).toMatchObject({ amt: 100 });
     // 宋江走过武松身边不算，武松走过宋江才算（负责人 2026-12-06 改）
     w.pos = 5; q.pos = 6;
     (g as any).lastPath = [4, 5, 6];
@@ -921,12 +921,29 @@ describe('水浒大富翁 · 宋代玩法', () => {
     expect(w.cash).toBe(cash[0] + 150);
     expect(q.cash).toBe(cash[1] - 150);
     expect(w.rep.gov).toBe(gov - 1);
-    expect(w.grudge).toBeUndefined();
+    expect(w.grudges?.[1]).toBeUndefined();
     // 过了三回合就不算了
     (g as any).grudge(0, 1, 100, '收了他的过路银');
     g.s.round += 4;
     (g as any).lastPath = [5, 6];
     expect((g as any).encounter(0)).toBe('go');
+  });
+
+  it('武松最多记金额最大的两笔仇，碰上哪个都能寻仇（负责人 2026-12-10）', () => {
+    const g = new Fuweng({ seats: seats(['wusong', 'songjiang', 'linchong', 'wuyong']), rounds: 0, seed: 1 });
+    const w = g.s.players[0];
+    (g as any).grudge(0, 1, 100, '收了他的过路银');
+    (g as any).grudge(0, 2, 300, '收了他的过路银');
+    expect(Object.keys(w.grudges!).sort()).toEqual(['1', '2']);
+    (g as any).grudge(0, 3, 50, '偷了他的钱');
+    expect(Object.keys(w.grudges!).sort()).toEqual(['1', '2']);
+    (g as any).grudge(0, 3, 150, '偷了他的钱');
+    expect(Object.keys(w.grudges!).sort()).toEqual(['2', '3']);
+    expect(w.grudges![3].amt).toBe(150);
+    expect(g.grudgeOn(0, 2) && g.grudgeOn(0, 3)).toBe(true);
+    // 同一个仇家又欠一笔就加上去
+    (g as any).grudge(0, 2, 20, '收了他的过路银');
+    expect(w.grudges![2].amt).toBe(320);
   });
 
   it('武松三碗不过冈：每碗比武 +1，打一架就用完（负责人 2026-12-06）', () => {

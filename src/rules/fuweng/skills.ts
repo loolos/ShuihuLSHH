@@ -3,22 +3,38 @@
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
 import { BOARD, levelCost, levelName } from './board.ts';
 import type { Fuweng } from './game.ts';
-import { AXE_FAIL, AXE_PCT, BREAK_NEED, DRINK_COST, DRUNK_MAX, GRUDGE_ROUNDS, HERO_POWER, RAZE_P, RAZE_PAY, RESCUE_FEE, RESCUE_NEED, RESCUE_NEED_EACH, REVENGE_FAIL, REVENGE_MUL, STEAL_PCT } from './heroes.ts';
+import { AXE_FAIL, AXE_PCT, BREAK_NEED, DRINK_COST, DRUNK_MAX, GRUDGE_MAX, GRUDGE_ROUNDS, HERO_POWER, RAZE_P, RAZE_PAY, RESCUE_FEE, RESCUE_NEED, RESCUE_NEED_EACH, REVENGE_FAIL, REVENGE_MUL, STEAL_PCT } from './heroes.ts';
 import type { Player, Prompt, PromptRules } from './types.ts';
 
 export const skillMethods = {
   /** 武松（avenger）这会儿记着 foe 的仇 */
   grudgeOn(this: Fuweng, avenger: number, foe: number): boolean {
-    const g = this.s.players[avenger].grudge;
-    return !!g && g.who === foe && g.until >= this.s.round && !this.s.players[avenger].jail;
+    return !!this.grudgeOf(avenger, foe) && !this.s.players[avenger].jail;
   },
 
-  /** 武松吃了亏就记仇（只记最近一笔） */
+  /** 武松记着 foe 的那笔仇（过期了 = 没有） */
+  grudgeOf(this: Fuweng, avenger: number, foe: number): { amt: number; until: number; why: string } | undefined {
+    const g = this.s.players[avenger].grudges?.[foe];
+    return g && g.until >= this.s.round ? g : undefined;
+  },
+
+  /** 武松吃了亏就记仇：最多记金额最大的 GRUDGE_MAX 笔（负责人 2026-12-10）；同一个仇家又欠一笔就加上去，从这回合重新算 */
   grudge(this: Fuweng, victim: number, foe: number | null, amt: number, why: string): void {
     const s = this.s, p = s.players[victim];
     if (p.hero !== 'wusong' || foe === null || foe === victim || p.out || s.players[foe].out || amt <= 0) return;
-    p.grudge = { who: foe, amt, until: s.round + GRUDGE_ROUNDS, why };
-    this.log(`${p.name}记下了${s.players[foe].name}的仇（${amt} 两），${GRUDGE_ROUNDS} 回合内碰上可以寻仇。`, victim);
+    const old = this.grudgeOf(victim, foe), total = (old?.amt ?? 0) + amt;
+    // 过期的先清掉，加上这一笔，只留金额最大的 GRUDGE_MAX 笔
+    const list = Object.entries(p.grudges ?? {}).filter(([k, g]) => Number(k) !== foe && g.until >= s.round).map(([k, g]) => ({ k: Number(k), g }));
+    list.push({ k: foe, g: { amt: total, until: s.round + GRUDGE_ROUNDS, why } });
+    list.sort((a, b) => b.g.amt - a.g.amt);
+    const kept = list.slice(0, GRUDGE_MAX);
+    p.grudges = Object.fromEntries(kept.map(({ k, g }) => [k, g]));
+    if (!kept.some(({ k }) => k === foe)) {
+      this.log(`${p.name}心里记着更大的仇，${s.players[foe].name}这 ${total} 两就不放在心上了。`, victim);
+      return;
+    }
+    const dropped = list.slice(GRUDGE_MAX).map(({ k }) => s.players[k].name);
+    this.log(`${p.name}记下了${s.players[foe].name}的仇（${old ? `又添 ${amt} 两，共 ` : ''}${total} 两），${GRUDGE_ROUNDS} 回合内碰上可以寻仇${dropped.length ? `；和${dropped.join('、')}的小仇就算了` : ''}。`, victim);
   },
 
   /** 武松停在酒店或酒肆以上的州县：三碗不过冈（负责人 2026-12-06） */
@@ -153,13 +169,13 @@ export const skillPrompts: PromptRules = {
   revenge: {
     choose(this: Fuweng, key: string, pr: Prompt, who: number, mover: number) {
       const s = this.s, P = s.players;
-      const amt = P[who].grudge?.amt ?? 0;
-      P[who].grudge = undefined;
+      const amt = this.grudgeOf(who, pr.other!)?.amt ?? 0;
+      if (P[who].grudges) delete P[who].grudges![pr.other!];
       if (key === 'go') s.fight = { kind: 'revenge', def: pr.other!, atk: who, defs: [], atks: [], resume: pr.resume, at: pr.at, amt };
     },
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
       if (key === 'no') return 0;
-      const g = p.grudge!, w = this.fightOdds({ kind: 'revenge', def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0 });
+      const g = this.grudgeOf(who, pr.other!)!, w = this.fightOdds({ kind: 'revenge', def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0 });
       return w * (Math.round(g.amt * REVENGE_MUL) + this.repValue(who, 'gov', -1)) - (1 - w) * this.inf(REVENGE_FAIL);
     },
     target(this: Fuweng, pr: Prompt, key: string) {
@@ -204,7 +220,7 @@ export const skillPrompts: PromptRules = {
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
       const P = this.s.players;
       if (key === 'no') return 0;
-      const b = Number(key), want = p.grudge || P.some((q) => q.convoy && !q.out) ? 40 : 12;
+      const b = Number(key), want = P.some((_, k) => this.grudgeOf(who, k)) || P.some((q) => q.convoy && !q.out) ? 40 : 12;
       return want * b - this.inf(DRINK_COST) * b - ((b - 1) / 6) * 80;
     },
   },

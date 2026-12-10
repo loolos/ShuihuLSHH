@@ -50,7 +50,7 @@ export const fightMethods = {
       // 负责人 2026-12-06：武松有仇必报，三回合内武松走过仇家（原先谁走到谁都算）
       const avenger = near && this.grudgeOn(who, j) ? who : -1; // 负责人 2026-12-06 改：必须武松自己走过仇家
       if (avenger >= 0) {
-        const foe = avenger === who ? j : who, g = s.players[avenger].grudge!;
+        const foe = avenger === who ? j : who, g = this.grudgeOf(avenger, foe)!;
         const fr: Fight = { kind: 'revenge', def: foe, atk: avenger, defs: [], atks: [], resume: 0, at: 0 };
         const pc = Math.round(this.fightOdds(fr) * 100);
         return this.ask({

@@ -46,7 +46,7 @@ export const HEROES: HeroDef[] = [
   {
     id: 'wusong', name: '武松', nick: '行者', skill: '打虎英雄', face: 'faces/wusong.png',
     text: '有仇必报；喝酒壮胆，比武加点。',
-    detail: '有仇必报：谁收了他过路银、偷他劫他拿他害他，三回合内武松走过仇家可以寻仇比武，赢了讨回一倍半，输了赔 60 两。三碗不过冈：停在酒店或酒肆以上的州县能喝酒，每碗 10 两，每碗下一场比武 +1，打完就醒，喝两碗以上可能醉倒歇一回合。',
+    detail: '有仇必报：谁收了他过路银、偷他劫他拿他害他，最多记金额最大的两笔仇，三回合内武松走过仇家可以寻仇比武，赢了讨回一倍半，输了赔 60 两。三碗不过冈：停在酒店或酒肆以上的州县能喝酒，每碗 10 两，每碗下一场比武 +1，打完就醒，喝两碗以上可能醉倒歇一回合。',
   },
   {
     id: 'daizong', name: '戴宗', nick: '神行太保', skill: '神行法', face: 'faces/daizong.png',
@@ -141,6 +141,8 @@ export const SHIQIAN_DODGE = 0.4;
 export const STEAL_PCT = 0.02;
 /** 武松有仇必报：记仇管几轮、寻仇赢了讨回几倍、输了赔多少（负责人 2026-12-06） */
 export const GRUDGE_ROUNDS = 3, REVENGE_MUL = 1.5, REVENGE_FAIL = 60;
+/** 负责人 2026-12-10：武松最多同时记几笔仇（留金额最大的） */
+export const GRUDGE_MAX = 2;
 /** 武松三碗不过冈：最多几碗、醉意管几回合、每碗酒钱 */
 export const DRUNK_MAX = 3, DRINK_COST = 10;
 /** 花荣百步穿杨：停下的地方往前几格内都射得着、隔空放箭比武加几 */
