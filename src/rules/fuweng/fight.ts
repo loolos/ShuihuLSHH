@@ -40,6 +40,13 @@ export const fightMethods = {
     // 花荣百步穿杨（负责人 2026-12-06）：停下的地方往前 ARROW_RANGE 格内的也射得着（只算劫纲、拿人）
     const ahead = new Set<number>();
     if (me.hero === 'huarong') for (let k = 1; k <= ARROW_RANGE; k++) ahead.add((me.pos + k) % BOARD.length);
+    // 负责人 2026-12-10：一路上碰到好几个通缉犯，拿通缉星最多的那个（一样多按座次）
+    const reach = (j: number) => { const q = s.players[j]; return !q.out && !q.jail && (path.has(q.pos) || ahead.has(q.pos)); };
+    let mostWanted = -1;
+    if (!this.wanted(who)) for (let d = 1; d < s.players.length; d++) {
+      const j = (who + d) % s.players.length;
+      if (reach(j) && !(me.hero === 'huarong' && path.has(s.players[j].pos)) && this.wanted(j) > (mostWanted < 0 ? 0 : this.wanted(mostWanted))) mostWanted = j;
+    }
     for (let d = 1; d < s.players.length; d++) {
       const j = (who + d) % s.players.length, q = s.players[j];
       if (q.out || q.jail) continue;
@@ -74,7 +81,7 @@ export const fightMethods = {
       }
       // 负责人 2026-12-05：只有拿人的一方走动、路过被通缉的人时才能拿；被通缉的自己走过别人身边不算
       const wm = this.wanted(who), wj = this.wanted(j);
-      if (!wm && wj && this.open('law') && !arrowOnly) {
+      if (!wm && wj && j === mostWanted && this.open('law') && !arrowOnly) {
         const hunter = who, target = j, stars = wj;
         const fb: Fight = { kind: 'bounty', def: target, atk: hunter, defs: [], atks: [], resume: 0, at: 0, ranged };
         const pc = Math.round(this.fightOdds(fb) * 100);

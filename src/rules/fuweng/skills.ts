@@ -3,7 +3,7 @@
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
 import { BOARD, levelCost, levelName } from './board.ts';
 import type { Fuweng } from './game.ts';
-import { AXE_FAIL, AXE_PCT, BREAK_NEED, DRINK_COST, DRUNK_MAX, GRUDGE_MAX, GRUDGE_ROUNDS, HERO_POWER, RAZE_P, RAZE_PAY, RESCUE_FEE, RESCUE_NEED, RESCUE_NEED_EACH, REVENGE_FAIL, REVENGE_MUL, STEAL_PCT } from './heroes.ts';
+import { AXE_FAIL, AXE_PCT, BREAK_NEED, DRINK_COST, DRUNK_MAX, GRUDGE_MAX, GRUDGE_ROUNDS, HERO_POWER, RAZE_P, RAZE_PAY, RESCUE_FEE, RESCUE_NEED, RESCUE_NEED_EACH, REVENGE_FAIL, REVENGE_MUL, STEAL_FRONT_PCT, STEAL_PCT } from './heroes.ts';
 import type { Player, Prompt, PromptRules } from './types.ts';
 
 export const skillMethods = {
@@ -56,13 +56,15 @@ export const skillMethods = {
   offerSteal(this: Fuweng, who: number): 'go' | 'ask' {
     const s = this.s, p = s.players[who];
     if (p.hero !== 'shiqian' || p.jail) return 'go';
-    const targets = s.players.map((_, k) => k).filter((k) => k !== who && !s.players[k].out && !s.players[k].jail && s.players[k].pos === p.pos && s.players[k].cash > 0);
+    // 负责人 2026-12-10：同一格、往前一格的都能偷；偷前一格的是夜里摸过去，没人看见，不扣官府
+    const front = (p.pos + 1) % BOARD.length;
+    const targets = s.players.map((_, k) => k).filter((k) => k !== who && !s.players[k].out && !s.players[k].jail && (s.players[k].pos === p.pos || s.players[k].pos === front) && s.players[k].cash > 0);
     if (!targets.length) return 'go';
-    const pct = STEAL_PCT * 100;
+    const near = (k: number) => s.players[k].pos === p.pos, pc = (k: number) => +((near(k) ? STEAL_PCT : STEAL_FRONT_PCT) * 100).toFixed(1);
     return this.ask({
       kind: 'steal', who, title: '鼓上蚤',
-      text: `${targets.map((k) => s.players[k].name).join('、')}也在${BOARD[p.pos].name}。时迁可以趁夜摸进他的住处偷钱：掷一颗骰子，每点偷走他现银的 ${pct}%（掷 6 偷 ${+(pct * 6).toFixed(1)}%），官府 -1。`,
-      options: [...targets.map((k) => ({ key: String(k), label: `偷${s.players[k].name}的（现银 ${s.players[k].cash} 两，官府 -1）` })), { key: 'no', label: '不偷' }],
+      text: `${targets.map((k) => `${s.players[k].name}（${near(k) ? '同一格' : `前一格${BOARD[front].name}`}）`).join('、')}就在近旁。时迁可以趁夜摸进他的住处偷钱：掷一颗骰子，每点偷走他现银的 ${STEAL_PCT * 100}%（掷 6 偷 ${STEAL_PCT * 600}%）。偷同一格的被人瞧见，官府 -1；偷前一格的要摸黑走过去，每点只偷 ${STEAL_FRONT_PCT * 100}%，但神不知鬼不觉，不扣官府。`,
+      options: [...targets.map((k) => ({ key: String(k), label: `偷${s.players[k].name}的（现银 ${s.players[k].cash} 两，每点 ${pc(k)}%${near(k) ? '，官府 -1' : '，不扣官府'}）` })), { key: 'no', label: '不偷' }],
     });
   },
 
@@ -228,16 +230,20 @@ export const skillPrompts: PromptRules = {
     choose(this: Fuweng, key: string, pr: Prompt, who: number, mover: number) {
       const P = this.s.players;
       if (key !== 'no') {
-        const k = Number(key), d = this.die(), n = Math.max(0, Math.round(P[k].cash * STEAL_PCT * d));
-        this.event(who, '鼓上蚤', `${P[who].name}夜里摸进${P[k].name}的住处，掷 ${d} 点，偷走他现银的 ${+(STEAL_PCT * 100 * d).toFixed(1)}%，共 ${n} 两。官府 -1。`);
+        const k = Number(key), d = this.die(), near = P[k].pos === P[who].pos, pct = near ? STEAL_PCT : STEAL_FRONT_PCT;
+        const n = Math.max(0, Math.round(P[k].cash * pct * d));
+        this.event(who, '鼓上蚤', `${P[who].name}夜里摸进${P[k].name}的住处，掷 ${d} 点，偷走他现银的 ${+(pct * 100 * d).toFixed(1)}%，共 ${n} 两。${near ? '官府 -1。' : '神不知鬼不觉，官府没察觉。'}`);
         if (n > 0) this.charge(k, n, who);
         this.grudge(k, who, n, '偷了他的钱');
-        this.repFx(who, 'gov', -1); // 负责人 2026-12-06：偷钱扣官府
+        if (near) this.repFx(who, 'gov', -1); // 负责人 2026-12-06：偷钱扣官府；2026-12-10 偷前一格的不扣
       }
     },
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
       const P = this.s.players;
-      return key === 'no' ? 0 : P[Number(key)].cash * STEAL_PCT * 3.5 + this.repValue(who, 'gov', -1);
+      const k = Number(key);
+      if (key === 'no') return 0;
+      const near = P[k].pos === p.pos;
+      return P[k].cash * (near ? STEAL_PCT : STEAL_FRONT_PCT) * 3.5 + (near ? this.repValue(who, 'gov', -1) : 0);
     },
     target(this: Fuweng, pr: Prompt, key: string) {
       if (key !== 'no') return { who: Number(key) };
