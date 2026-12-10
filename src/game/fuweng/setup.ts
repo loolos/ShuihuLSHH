@@ -85,6 +85,8 @@ export const setupMethods = {
       boardRow,
       rivalRow,
       row('轮数', [['20 轮', 20], ['30 轮', 30], ['打到靖康之变（96 轮）', 0]], () => prefs.rounds, (v) => (prefs.rounds = v)),
+      // 负责人 2026-12-10：开局可选自己先走，或者随机排座位（自己可能排在后面）
+      row('先手', [['自己先走', 0], ['随机座位', 1]], () => (prefs.order === 'random' ? 1 : 0), (v) => (prefs.order = v ? 'random' : 'me')),
     );
     const go = el('button', 'primary fw-go', saved && saved.phase !== 'over' ? '开新局（覆盖上一局）' : '开局');
     go.type = 'button';
@@ -92,6 +94,12 @@ export const setupMethods = {
       saveJson(PREFS_KEY, prefs);
       const others = HEROES.filter((h) => h.id !== prefs.hero).sort(() => Math.random() - 0.5).slice(0, prefs.rivals);
       const seats = [{ hero: prefs.hero, human: true }, ...others.map((h) => ({ hero: h.id, human: false }))];
+      if (prefs.order === 'random') {
+        for (let i = seats.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [seats[i], seats[j]] = [seats[j], seats[i]];
+        }
+      }
       this.start(new Fuweng({ seats, rounds: prefs.rounds, board: prefs.board ?? 'small' }));
     };
     page.append(go);
