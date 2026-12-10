@@ -6,7 +6,7 @@ import { ARREST_P, HERO_POWER, HEROES, REPORT_REWARD, BOUNTY_PER_STAR, BOUNTY_ST
 export type TipId =
   | 'basics' | 'heroes' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'
   | 'mission' | 'rob' | 'bounty' | 'raid' | 'festival'
-  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'breakout' | 'dodge' | 'hide' | 'water';
+  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'breakout' | 'dodge' | 'hide' | 'water' | 'atone';
 
 export interface Tip {
   id: TipId;
@@ -167,6 +167,10 @@ export const TIPS: Tip[] = [
   {
     id: 'dodge', open: 'law', title: '瞒田漏税',
     lines: ['停在官府课税格要交税时，可以选瞒报不交：掷一颗骰子，1、2 点被查出来，补交双倍、官府 -1（通缉多一星）；3 点以上省下这笔课税。官府 +2 以上本来就免税，不用瞒。'],
+  },
+  {
+    id: 'atone', open: 'law', title: '花钱消灾',
+    lines: ['你被通缉时停在「吃官司」，可以花钱消灾：交一笔和你身上悬赏一样多的银子，消掉最多 2 颗通缉星（官府 +1 或 +2），这回不抽罪名。不花就照常抽罪名：查无实据当堂开释，有罪扣官府、发配牢城营。银子不够悬赏的数就没得选。'],
   },
   {
     id: 'hide', open: 'law', title: '窝藏逃犯',

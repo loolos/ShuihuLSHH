@@ -19,6 +19,8 @@ export const HIDE_STARS = 5, HIDE_RATE = 1.5, HIDE_MIN = 50;
 export const HIDE_JAIL_VALUE = 400;
 /** 瞒田漏税（负责人 2026-12-08）：掷几点以下被查出来，补交几倍 */
 export const DODGE_CAUGHT = 2, DODGE_MUL = 2;
+/** 吃官司花钱消灾（负责人 2026-12-10）：被通缉的停在吃官司，花自己的悬赏银子，最多消几颗星 */
+export const ATONE_STARS = 2;
 /** 拿人失手赔给对方的汤药钱 */
 export const BOUNTY_FAIL = 60;
 /** 打点出狱的底价（再乘通缉星数倍数、关系、物价） */
@@ -203,6 +205,19 @@ export const lawMethods = {
     });
   },
 
+  /** 停在吃官司：被通缉的可以花钱消灾（负责人 2026-12-10）——交自己的悬赏银子，消掉最多 2 颗星，这回不抽罪名；不交就照常抽罪名 */
+  offerAtone(this: Fuweng, who: number): StepResult {
+    const p = this.s.players[who], i = p.pos, stars = this.wanted(who);
+    if (BOARD[i].kind !== 'gojail' || !stars || !this.open('law')) return 'go';
+    const n = this.starPay(BOUNTY_PER_STAR, stars), k = Math.min(ATONE_STARS, stars);
+    if (p.cash < n) return 'go';
+    return this.ask({
+      kind: 'atone', who, ref: i, title: '花钱消灾',
+      text: `你身上有通缉${'★'.repeat(stars)}，官府悬赏 ${n} 两。花这笔银子上下打点：消掉 ${k} 颗星（官府 +${k}），这回不抽罪名。不花：照常抽罪名，有罪扣官府、发配牢城营。`,
+      options: [{ key: 'pay', label: `花钱消灾（${n} 两）` }, { key: 'no', label: '听天由命' }],
+    });
+  },
+
   /** 官差认人：每颗星 ARREST_P 的机会（三星以上按三星）被地主举报、官差拿人 */
   arrestRoll(this: Fuweng, who: number): StepResult {
     const s = this.s, p = s.players[who], t = BOARD[p.pos];
@@ -252,6 +267,23 @@ export const lawPrompts: PromptRules = {
       if (key === 'hide') return -this.hideFee(who, i);
       // 不求：照交过路银，还有三星封顶的机会被拿（坐牢折 HIDE_JAIL_VALUE 两）
       return -this.rentDue(who, i) - ARREST_P * 3 * this.inf(HIDE_JAIL_VALUE);
+    },
+  },
+  atone: {
+    choose(this: Fuweng, key: string, pr: Prompt, who: number, mover: number) {
+      if (key !== 'pay') return;
+      const p = this.s.players[who], stars = this.wanted(who), n = this.starPay(BOUNTY_PER_STAR, stars), k = Math.min(ATONE_STARS, stars);
+      this.atoned = pr.ref!;
+      this.event(who, '花钱消灾', `${p.name}把 ${n} 两银子送进衙门，上下打点，海捕文书撤了 ${k} 道（官府 +${k}），这回没抽罪名。`);
+      this.charge(who, n, null);
+      this.repFx(who, 'gov', k);
+    },
+    ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
+      const stars = this.wanted(who);
+      if (key === 'pay') return -this.starPay(BOUNTY_PER_STAR, stars) + this.repValue(who, 'gov', Math.min(ATONE_STARS, stars));
+      // 不花：照常抽罪名（有罪的机会、平均扣几点官府；坐牢折 HIDE_JAIL_VALUE 两）
+      const jail = CHARGES.filter((c) => c.gov).length / CHARGES.length, gov = CHARGES.reduce((a, c) => a + c.gov, 0) / CHARGES.length;
+      return -jail * this.inf(HIDE_JAIL_VALUE) + this.repValue(who, 'gov', -Math.round(gov));
     },
   },
   dodge: {
