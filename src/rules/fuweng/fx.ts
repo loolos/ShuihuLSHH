@@ -204,6 +204,23 @@ export const fxMethods = {
         for (const k of poor) this.cash(k, take / poor.length);
         break;
       }
+      case 'shareLand': {
+        // 负责人 2026-12-10：地产（地价 + 建筑）最多的随机一处给地产最少的；一样多看身家
+        const alive = s.players.map((_, k) => k).filter((k) => !s.players[k].out);
+        const est = (k: number) => this.estateOf(k);
+        const by = [...alive].sort((a, b) => est(b) - est(a) || this.worth(b) - this.worth(a));
+        const rich = by[0], poor = by[by.length - 1];
+        if (by.length < 2 || est(rich) === 0 || est(rich) === est(poor)) {
+          this.log('各家地产差不多，梁山没有分谁的庄子。');
+          break;
+        }
+        const mine = s.owner.map((o, i) => (o === rich ? i : -1)).filter((i) => i >= 0);
+        const i = mine[Math.floor(this.rand() * mine.length)];
+        s.owner[i] = poor;
+        delete s.sealed[i];
+        this.log(`梁山把${s.players[rich].name}的${BOARD[i].name}${s.level[i] ? `（连${levelName(i, s.level[i], this.isAlt(i))}）` : ''}分给了${s.players[poor].name}。`, rich);
+        break;
+      }
       case 'landTax': {
         const before = s.pot;
         let paid = 0;
