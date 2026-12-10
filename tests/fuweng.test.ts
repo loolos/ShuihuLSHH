@@ -1190,6 +1190,16 @@ describe('水浒大富翁 · 宋代玩法', () => {
     expect(g.s.prompt?.other).toBe(2);
   });
 
+  it('盐引跟着物价涨，物价越高涨得越多（负责人 2026-12-10）', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
+    g.s.salt = 100;
+    expect(g.saltPrice).toBe(100);
+    g.s.price = 2;
+    expect(g.saltPrice).toBe(300);
+    g.s.price = 1.5;
+    expect(g.saltPrice).toBe(188);
+  });
+
   it('盐引在盐场兑出：行价 + 40', () => {
     const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
     const p = g.s.players[0];

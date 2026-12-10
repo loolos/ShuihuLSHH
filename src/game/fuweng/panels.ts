@@ -138,7 +138,7 @@ export const panelMethods = {
     const fest = g.festival;
     cal.append(el('b', undefined, g.date));
     if (fest) cal.append(el('span', 'fw-fest', `${fest.name}：${fest.rule}`));
-    cal.append(el('span', 'fw-salt', `盐引 ${s.salt} 两${g.priceK > 1 ? ` · 物价 ${Math.round(g.priceK * 100)}%` : ''}`));
+    cal.append(el('span', 'fw-salt', `盐引 ${g.saltPrice} 两${g.priceK > 1 ? ` · 物价 ${Math.round(g.priceK * 100)}%` : ''}`));
     box.append(cal);
     if (this.info !== null) {
       box.append(this.tileInfo(this.info));
@@ -347,8 +347,8 @@ export const panelMethods = {
     for (const m of MISSIONS) {
       if (m.from === t.name) box.append(el('div', 'fw-rent', `接镖：${m.name}，送到${m.to}${m.via ? `（取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${g.inf(m.reward)} 两${m.yin ? `、盐引 ${m.yin} 张` : ''}`));
     }
-    if (SALT_BUY_AT.includes(t.name)) box.append(el('div', 'fw-rent', `${SALT_BUY_NOTE[t.name]}：买盐引，每张 ${s.salt} 两（地主自己买每张便宜 ${OWN_SALT_OFF} 两，最低 ${OWN_SALT_MIN} 两）`));
-    if (SALT_SELL_AT.includes(t.name)) box.append(el('div', 'fw-rent', `${SALT_SELL_NOTE[t.name]}：盐引兑出每张 ${s.salt + SALT_PROFIT} 两（商帮 +2 以上再多 20 两；地主自己兑再多 ${OWN_SALT_OFF} 两）`));
+    if (SALT_BUY_AT.includes(t.name)) box.append(el('div', 'fw-rent', `${SALT_BUY_NOTE[t.name]}：买盐引，每张 ${g.saltPrice} 两（地主自己买每张便宜 ${g.saltAt(OWN_SALT_OFF)} 两，最低 ${g.saltAt(OWN_SALT_MIN)} 两）`));
+    if (SALT_SELL_AT.includes(t.name)) box.append(el('div', 'fw-rent', `${SALT_SELL_NOTE[t.name]}：盐引兑出每张 ${g.saltPrice + g.saltAt(SALT_PROFIT)} 两（商帮 +2 以上再多 ${g.saltAt(20)} 两；地主自己兑再多 ${g.saltAt(OWN_SALT_OFF)} 两）`));
     if (!compact) {
       const rules = this.tileRules(i);
       if (rules.length) {
@@ -399,8 +399,8 @@ export const panelMethods = {
     else lines.push(t.note.split('。')[0] + '。');
     const extra: string[] = [];
     for (const m of MISSIONS) if (m.from === t.name) extra.push(`可接${m.name}`);
-    if (SALT_BUY_AT.includes(t.name)) extra.push(`买盐引 ${s.salt} 两一张`);
-    if (SALT_SELL_AT.includes(t.name)) extra.push(`兑盐引 ${s.salt + SALT_PROFIT} 两一张`);
+    if (SALT_BUY_AT.includes(t.name)) extra.push(`买盐引 ${g.saltPrice} 两一张`);
+    if (SALT_SELL_AT.includes(t.name)) extra.push(`兑盐引 ${g.saltPrice + g.saltAt(SALT_PROFIT)} 两一张`);
     if (DONATE_PLACES[t.name] && g.open('power')) extra.push(`可结交${FACTION_NAMES[DONATE_PLACES[t.name].f]}`);
     if (s.players.some((p) => p.hero === 'ruan') && g.waterZone(i)) extra.push('阮氏三雄的水边');
     if (extra.length) lines.push(extra.join('；'));

@@ -180,7 +180,7 @@ export const fxMethods = {
       }
       case 'saltPrice':
         s.salt = Math.max(SALT_MIN, Math.min(SALT_MAX, s.salt + fx.n));
-        this.log(`盐引行价变成每张 ${s.salt} 两。`, who);
+        this.log(`盐引行价变成每张 ${this.saltPrice} 两。`, who);
         break;
       case 'gamble': {
         const stake = this.inf(fx.n), d = this.die(), back = this.inf(fx.step) * (d - 1);
@@ -238,9 +238,9 @@ export const fxMethods = {
         break;
       }
       case 'smuggle': {
-        const old = s.salt;
+        const old = this.saltPrice;
         s.salt = Math.max(SALT_MIN, s.salt - SMUGGLE_SALT_DROP);
-        this.log(`私盐冲了官盐的行市，盐引行价 ${old} → ${s.salt} 两。`, who);
+        this.log(`私盐冲了官盐的行市，盐引行价 ${old} → ${this.saltPrice} 两。`, who);
         break;
       }
       case 'saltCut':

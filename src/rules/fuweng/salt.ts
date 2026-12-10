@@ -12,6 +12,8 @@ export const SALT_MIN = 50, SALT_MAX = 200;
 export const YIN_MAX = 6;
 /** 在盐场兑出的利（盐引行价上加） */
 export const SALT_PROFIT = 40;
+/** 盐引行价 = 基价 × 物价 × (1 + SALT_LATE × (物价 − 1))：物价越高，盐引涨得比别的东西还多（负责人 2026-12-10） */
+export const SALT_LATE = 0.5;
 /** 六月「盐池晒成」每张盐引分得行价的比例（负责人 2026-12-06：手持盐引每年特定时期按行价百分比分成） */
 export const YIN_DIVIDEND = 0.15;
 /** 商帮 +2 以上兑盐引每张再多给的 */
@@ -38,8 +40,8 @@ export const saltMethods = {
 
   /** 这一家买一张盐引要花多少（行价 × 商帮折扣） */
   saltBuy(this: Fuweng, who: number): number {
-    const base = Math.round(this.s.salt * this.shangRate(who));
-    return this.ownsHere(who) ? Math.max(OWN_SALT_MIN, base - OWN_SALT_OFF) : base;
+    const base = Math.round(this.saltPrice * this.shangRate(who));
+    return this.ownsHere(who) ? Math.max(this.saltAt(OWN_SALT_MIN), base - this.saltAt(OWN_SALT_OFF)) : base;
   },
 
   /** 脚下这格是不是自己的（盐引买卖地的东家价） */
@@ -49,7 +51,7 @@ export const saltMethods = {
 
   /** 这一家在盐场兑一张盐引得多少（行价 + 40，商帮 +2 以上再 +20） */
   saltSell(this: Fuweng, who: number): number {
-    return this.s.salt + SALT_PROFIT + (this.s.players[who].rep.shang >= 2 ? SHANG_SALT_BONUS : 0) + (this.ownsHere(who) ? OWN_SALT_OFF : 0) + (this.s.players[who].hero === 'ruan' ? RUAN_SALT_BONUS : 0);
+    return this.saltPrice + this.saltAt(SALT_PROFIT + (this.s.players[who].rep.shang >= 2 ? SHANG_SALT_BONUS : 0) + (this.ownsHere(who) ? OWN_SALT_OFF : 0) + (this.s.players[who].hero === 'ruan' ? RUAN_SALT_BONUS : 0));
   },
 
   /** 京城买盐引；盐场兑出 */
@@ -66,12 +68,12 @@ export const saltMethods = {
       const nb = barred ? 0 : Math.min(RUAN_LOT, this.yinMax(who) - p.yin, Math.floor(p.cash / buy)), ns = p.yin;
       if (nb > 0) options.push({ key: 'buy', label: `买 ${nb} 张盐引（${nb * buy} 两）` });
       if (ns > 0) options.push({ key: 'sell', label: `兑出 ${ns} 张盐引（每张 ${this.saltSell(who)} 两）` });
-      if (up > s.salt) options.push({ key: 'up', label: `扣船抬价（行价涨到 ${up} 两，官府 -${RUAN_RIG_GOV}）` });
-      options.push({ key: 'smuggle', label: `贩一船私盐（得 ${this.inf(RUAN_SMUGGLE)} 两，${down < s.salt ? `行价跌到 ${down} 两` : '行价已经最低'}，官府 -${RUAN_RIG_GOV}）` });
+      if (up > s.salt) options.push({ key: 'up', label: `扣船抬价（行价涨到 ${this.saltAt(up)} 两，官府 -${RUAN_RIG_GOV}）` });
+      options.push({ key: 'smuggle', label: `贩一船私盐（得 ${this.inf(RUAN_SMUGGLE)} 两，${down < s.salt ? `行价跌到 ${this.saltAt(down)} 两` : '行价已经最低'}，官府 -${RUAN_RIG_GOV}）` });
       options.push({ key: 'no', label: '什么都不做' });
       return this.ask({
         kind: 'rigSalt', who, title: '渔船贩盐',
-        text: `阮家兄弟在水上有门路，这回只能挑一样做：买最多 ${RUAN_LOT} 张盐引、把手里的盐引全部兑出（每张比别人多 ${RUAN_SALT_BONUS} 两），或者犯禁搅动行市——扣下盐船抬价、自己贩一船私盐压价（都官府 -${RUAN_RIG_GOV}）。行价每张 ${s.salt} 两，你手里 ${p.yin} 张盐引（最多 ${this.yinMax(who)} 张）。${barred ? '你被行会除了名，买不到盐引。' : ''}`,
+        text: `阮家兄弟在水上有门路，这回只能挑一样做：买最多 ${RUAN_LOT} 张盐引、把手里的盐引全部兑出（每张比别人多 ${this.saltAt(RUAN_SALT_BONUS)} 两），或者犯禁搅动行市——扣下盐船抬价、自己贩一船私盐压价（都官府 -${RUAN_RIG_GOV}）。行价每张 ${this.saltPrice} 两，你手里 ${p.yin} 张盐引（最多 ${this.yinMax(who)} 张）。${barred ? '你被行会除了名，买不到盐引。' : ''}`,
         options,
       });
     }
@@ -84,7 +86,7 @@ export const saltMethods = {
       options.push({ key: '0', label: '不买' });
       return this.ask({
         kind: 'buySalt', who, title: `${SALT_BUY_NOTE[name] ?? name}卖盐引`,
-        text: `宋朝盐归官卖，商人在京城榷货务（各地交引铺也倒卖）买盐引，凭引到盐场支盐。行价每张 ${s.salt} 两${buy !== s.salt ? `（${this.ownsHere(who) ? `自家的地，东家价减 ${OWN_SALT_OFF}；` : ''}${this.shangRate(who) !== 1 ? `商帮关系${this.shangRate(who) < 1 ? '好；' : '差；'}` : ''}算你 ${buy} 两）` : ''}，每月涨落；到${SALT_SELL_AT.join('、')}的盐场兑出，每张多卖 ${SALT_PROFIT} 两。你手里 ${p.yin} 张（最多 ${this.yinMax(who)} 张）。`,
+        text: `宋朝盐归官卖，商人在京城榷货务（各地交引铺也倒卖）买盐引，凭引到盐场支盐。行价每张 ${this.saltPrice} 两${buy !== this.saltPrice ? `（${this.ownsHere(who) ? `自家的地，东家价减 ${this.saltAt(OWN_SALT_OFF)}；` : ''}${this.shangRate(who) !== 1 ? `商帮关系${this.shangRate(who) < 1 ? '好；' : '差；'}` : ''}算你 ${buy} 两）` : ''}，每月涨落；到${SALT_SELL_AT.join('、')}的盐场兑出，每张多卖 ${this.saltAt(SALT_PROFIT)} 两。你手里 ${p.yin} 张（最多 ${this.yinMax(who)} 张）。`,
         options,
       });
     }
@@ -92,7 +94,7 @@ export const saltMethods = {
       const each = this.saltSell(who);
       return this.ask({
         kind: 'sellSalt', who, title: `${SALT_SELL_NOTE[name] ?? name}支盐`,
-        text: `凭盐引在${SALT_SELL_NOTE[name] ?? name}支盐转卖，每张 ${each} 两（行价 ${s.salt} 两，加 ${SALT_PROFIT} 两${p.rep.shang >= 2 ? `，商帮照应再加 ${SHANG_SALT_BONUS} 两` : ''}${this.ownsHere(who) ? `，自家盐场再加 ${OWN_SALT_OFF} 两` : ''}${p.hero === 'ruan' ? `，阮家门路再加 ${RUAN_SALT_BONUS} 两` : ''}）。你手里 ${p.yin} 张。`,
+        text: `凭盐引在${SALT_SELL_NOTE[name] ?? name}支盐转卖，每张 ${each} 两（行价 ${this.saltPrice} 两，再加 ${each - this.saltPrice} 两：盐场差价${p.rep.shang >= 2 ? '、商帮照应' : ''}${this.ownsHere(who) ? '、自家盐场' : ''}${p.hero === 'ruan' ? '、阮家门路' : ''}）。你手里 ${p.yin} 张。`,
         options: [{ key: 'sell', label: `全部兑出（${each * p.yin} 两）` }, { key: 'keep', label: '留着等涨价' }],
       });
     }
@@ -115,24 +117,24 @@ export const saltPrompts: PromptRules = {
         return;
       }
       if (key === 'no') return;
-      const was = s.salt;
+      const was = this.saltPrice;
       s.salt = Math.max(SALT_MIN, Math.min(SALT_MAX, s.salt + (key === 'up' ? RUAN_RIG : -RUAN_SMUGGLE_DROP)));
       const got = key === 'smuggle' ? this.inf(RUAN_SMUGGLE) : 0;
       if (got) this.cash(who, got);
       const what = key === 'up' ? '扣下盐船、囤着不放' : `贩了一船私盐，得 ${got} 两`;
-      this.log(`${p.name}${what}，盐引行价${s.salt === was ? `还是 ${was} 两` : `从 ${was} 两${s.salt > was ? '涨' : '跌'}到 ${s.salt} 两`}。`, who);
+      this.log(`${p.name}${what}，盐引行价${this.saltPrice === was ? `还是 ${was} 两` : `从 ${was} 两${this.saltPrice > was ? '涨' : '跌'}到 ${this.saltPrice} 两`}。`, who);
       this.repFx(who, 'gov', -RUAN_RIG_GOV);
     },
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
       if (key === 'buy') return saltPrompts.buySalt!.ai.call(this, pr, String(Math.min(RUAN_LOT, this.yinMax(who) - p.yin)), who, p);
       // 兑：这回兑出的利（比行价多的部分）；只能挑一样，所以和买比着来
-      if (key === 'sell') return p.cash < 200 ? 500 : p.yin * (this.saltSell(who) - this.s.salt) * 0.6;
+      if (key === 'sell') return p.cash < 200 ? 500 : p.yin * (this.saltSell(who) - this.saltPrice) * 0.6;
       if (key === 'no') return 0;
       // 犯禁要挨官差：电脑只在官府 +1 以上（扣了也不至于被通缉）才干。抬价是给下回兑铺路，按一半算
       if (p.rep.gov < 1) return -1000;
       const gov = this.repValue(who, 'gov', -RUAN_RIG_GOV);
       if (key === 'smuggle') return this.inf(RUAN_SMUGGLE) + gov;
-      return p.yin * (Math.min(SALT_MAX, this.s.salt + RUAN_RIG) - this.s.salt) * 0.5 + gov;
+      return p.yin * (this.saltAt(Math.min(SALT_MAX, this.s.salt + RUAN_RIG)) - this.saltPrice) * 0.5 + gov;
     },
   },
   buySalt: {
@@ -152,7 +154,7 @@ export const saltPrompts: PromptRules = {
       const n = Number(key);
       if (!n) return 0;
       const spare = p.cash - n * this.saltBuy(who) - 300;
-      return spare < 0 ? -1000 : n * (SALT_START + SALT_PROFIT - s.salt - 20);
+      return spare < 0 ? -1000 : n * this.saltAt(SALT_START + SALT_PROFIT - s.salt - 20);
     },
   },
   sellSalt: {
@@ -169,7 +171,7 @@ export const saltPrompts: PromptRules = {
     },
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
       const s = this.s;
-      return key === 'sell' ? (p.cash < 200 ? 500 : s.salt - 80) : 0;
+      return key === 'sell' ? (p.cash < 200 ? 500 : this.saltAt(s.salt - 80)) : 0;
     },
   },
 };

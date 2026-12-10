@@ -16,7 +16,7 @@ import { fxMethods } from './fx.ts';
 import { CHAIJIN_BUILD_PER_STOP, CHAIJIN_GIFT, CHAIJIN_GIFT_BIG, heroOf, SONGJIANG_BONUS, SONGJIANG_LULIN_CAP, SONGJIANG_PER_ROUND, startRep, JIAMA_MAX, WUYONG_MAX, WUYONG_REFILL_LAPS, WUYONG_REROLLS } from './heroes.ts';
 import { BAIL, JAILBREAK_P, lawMethods } from './law.ts';
 import { PROMPTS } from './prompts.ts';
-import { SALT_MAX, SALT_MIN, SALT_START, saltMethods, SHANG_INN_BONUS, SHANG_PORTS, YIN_DIVIDEND } from './salt.ts';
+import { SALT_LATE, SALT_MAX, SALT_MIN, SALT_START, saltMethods, SHANG_INN_BONUS, SHANG_PORTS, YIN_DIVIDEND } from './salt.ts';
 import { skillMethods } from './skills.ts';
 import { innMethods } from './inns.ts';
 import type { Beat, GameOptions, GameState, Player, Prompt, StepResult } from './types.ts';
@@ -170,9 +170,25 @@ export class Fuweng {
   }
 
   /** 这一轮的节令（没有就是平常月份） */
-  /** 物价：每过两年（24 轮）按场上总身家重算（负责人 2026-12-05 两年涨一成；2026-12-06 改成看身家，同日改成 0.4 次方、除地价和过路银外都跟着涨）；地价、过路银、盐引不跟着涨 */
+  /** 物价：每过两年（24 轮）按场上总身家重算（负责人 2026-12-05 两年涨一成；2026-12-06 改成看身家，同日改成 0.4 次方、除地价和过路银外都跟着涨）；地价、过路银不跟着涨；盐引另有 saltK */
   get priceK(): number {
     return this.s.price ?? 1 + PRICE_STEP * Math.floor(Math.max(0, this.s.round - 1) / PRICE_YEARS);
+  }
+
+  /** 盐引的物价系数（负责人 2026-12-10：盐引跟着物价涨，物价越高涨得越多）：物价 × (1 + SALT_LATE × (物价 − 1)) */
+  get saltK(): number {
+    const k = this.priceK;
+    return k * (1 + SALT_LATE * (k - 1));
+  }
+
+  /** 盐引基价换成现在的行价 */
+  saltAt(base: number): number {
+    return Math.round(base * this.saltK);
+  }
+
+  /** 盐引眼下的行价（基价 s.salt 按 saltK 涨） */
+  get saltPrice(): number {
+    return this.saltAt(this.s.salt);
   }
 
   /** 两年一次：按场上总身家重算物价 */
@@ -235,7 +251,7 @@ export class Fuweng {
 
   /** 身家 = 现银 + 地价 + 建筑花费 + 盐引行价 */
   worth(who: number): number {
-    let w = this.s.players[who].cash + this.s.players[who].yin * this.s.salt;
+    let w = this.s.players[who].cash + this.s.players[who].yin * this.saltPrice;
     BOARD.forEach((t, i) => {
       if (this.s.owner[i] !== who) return;
       w += t.price ?? 0;
@@ -709,7 +725,7 @@ export class Fuweng {
       });
     }
     if (f.id === 'yanli') {
-      const each = Math.round(s.salt * YIN_DIVIDEND);
+      const each = Math.round(this.saltPrice * YIN_DIVIDEND);
       s.players.forEach((p, k) => {
         if (p.out || !p.yin) return;
         this.cash(k, each * p.yin);
