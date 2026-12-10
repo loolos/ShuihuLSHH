@@ -1934,3 +1934,18 @@ describe('水浒大富翁 · 酒店绝活（负责人 2026-12-10）', () => {
     expect(g.s.prompt!.options.at(-1)!.key).toBe('no');
   });
 });
+
+describe('水浒大富翁 · 打破祝家庄（负责人 2026-12-10）', () => {
+  it('地产最多的那家随机一处地产连房屋归地产最少的那家', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wuyong', 'linchong']), rounds: 30, seed: 1 });
+    const a = tile('石碣村'), b = tile('东溪村'), c = tile('青州');
+    g.s.owner[a] = 0; g.s.owner[b] = 0; g.s.owner[c] = 1;
+    g.s.level[a] = 2; g.s.level[b] = 2;
+    g.applyFx(0, { t: 'shareLand' });
+    expect(g.s.owner.filter((o) => o === 0).length).toBe(1);
+    expect(g.s.owner.filter((o) => o === 2).length).toBe(1);
+    const got = g.s.owner.findIndex((o) => o === 2);
+    expect([a, b]).toContain(got);
+    expect(g.s.level[got]).toBe(2);
+  });
+});
