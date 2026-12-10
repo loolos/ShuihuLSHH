@@ -641,7 +641,8 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 .fw-ptext { flex: 1 1 auto; min-width: 0; }
 .fw-player.out { opacity: 0.45; }
 .fw-cash { color: #f0c860; font-size: 18px; }
-.fw-result { color: #ffe3a3; font-size: 14px; line-height: 1.45; padding: 4px 8px; background: rgba(240, 200, 96, 0.12); border-left: 3px solid #f0c860; border-radius: 3px; }
+/* 行动结果：消息框里的一行，字和框里正文一样（负责人 2026-12-10） */
+.fw-result { margin-top: 2px; }
 .fw-cash-inline { display: none; color: #f0c860; font-weight: bold; margin-left: 4px; }
 .fw-tags { color: var(--muted); font-size: 12px; }
 .fw-ptext { min-width: 0; }

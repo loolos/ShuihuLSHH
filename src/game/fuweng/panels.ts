@@ -261,8 +261,18 @@ export const panelMethods = {
       info = this.tileInfo(this.landing()!, false);
       info.querySelector(':scope > button')?.remove();
     }
+    // 结果和框里的标题、正文重复的部分去掉（负责人 2026-12-10：选择框上面又写了一遍「路见不平」）
+    const dedupe = (r: string, titles: string[], text: string) => {
+      for (const t of titles) {
+        if (r === t) return '';
+        if (r.startsWith(`${t}：`)) r = r.slice(t.length + 1);
+      }
+      return r && text.includes(r.replace(/[。！]$/, '')) ? '' : r;
+    };
     if (info) {
-      if (result) info.prepend(el('div', 'fw-result', result));
+      const rest = result && (ask ? dedupe(result, [ask.title], ask.text) : result);
+      // 和框里正文一样的字（负责人 2026-12-10：不要另起一个样式的栏）
+      if (rest) info.prepend(el('div', 'fw-result', rest));
       if (ask) box.insertBefore(info, acts);
       else box.append(info);
     } else if (this.lastCard || result) {
@@ -280,11 +290,7 @@ export const panelMethods = {
         }
         c.append(head, el('div', undefined, lc.text));
         // 结果就是这张卡、这件奇遇的：只留标题后面那句，卡上已经写了的不再重复
-        for (const t of [lc.title, `${lc.deck}：${lc.title}`]) {
-          if (rest === t) rest = '';
-          else if (rest.startsWith(`${t}：`)) rest = rest.slice(t.length + 1);
-        }
-        if (rest && lc.text.includes(rest.replace(/[。！]$/, ''))) rest = '';
+        rest = dedupe(rest, [lc.title, `${lc.deck}：${lc.title}`], lc.text);
       }
       if (rest) c.append(el('div', 'fw-result', rest));
       box.append(c);
