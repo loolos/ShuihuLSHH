@@ -136,15 +136,6 @@ export const panelMethods = {
     if (fest) cal.append(el('span', 'fw-fest', `${fest.name}：${fest.rule}`));
     cal.append(el('span', 'fw-salt', `盐引 ${s.salt} 两${g.priceK > 1 ? ` · 物价 ${Math.round(g.priceK * 100)}%` : ''}`));
     box.append(cal);
-    // 谁在押运、送到哪
-    s.players.forEach((q, k) => {
-      if (!q.convoy || q.out) return;
-      const m = MISSIONS[q.convoy.m];
-      const line = el('div', 'fw-convoy', `🚩 ${q.name}押${m.name}：${m.via && !q.convoy.via ? `先过${m.via}，` : ''}送到${m.to}，剩 ${g.convoyLeft(k)} 回合${q.convoy.guard ? '，有镖师' : ''}`);
-      line.style.borderLeftColor = SEAT_COLORS[k];
-      box.append(line);
-    });
-
     if (this.info !== null) {
       box.append(this.tileInfo(this.info));
       return box;
@@ -164,7 +155,7 @@ export const panelMethods = {
     }
     box.append(el('div', 'fw-turn', `轮到 ${p.name}${p.human ? '（你）' : ''}${p.jail ? ' · 在牢城营' : ''}`));
     // 自己回合主动行动的结果（负责人 2026-12-10：放在大消息栏）
-    if (this.result) box.append(el('div', 'fw-result', this.result));
+    if (this.msg.result) box.append(el('div', 'fw-result', this.msg.result));
     const ask = this.busy ? null : this.myPrompt();
     if (d.length) box.append(el('div', 'fw-dice', d.map((x) => DICE[x]).join(' ') + `  ${d.reduce((a, b) => a + b, 0)} 点`));
     const acts = el('div', 'fw-actions');
@@ -435,7 +426,6 @@ export const panelMethods = {
       const tags = [
         p.human ? '你' : '电脑',
         p.jail ? '坐牢' : '',
-        cv ? `押${cv.name}→${cv.via && !p.convoy!.via ? `${cv.via}→` : ''}${cv.to}（剩 ${g.convoyLeft(k)} 回合${p.convoy!.guard ? '，有镖师' : ''}）` : '',
         p.out ? '' : `盐引 ${p.yin} 张`,
         p.pardons ? `书信 ×${p.pardons}` : '',
         p.rerolls ? `重掷 ×${p.rerolls}` : '',
@@ -443,9 +433,15 @@ export const panelMethods = {
       ]
         .filter(Boolean)
         .join(' · ');
-      const news = el('div', 'fw-news', this.news[k] || (p.out ? '' : '—'));
-      news.title = this.news[k] ?? '';
+      const news = el('div', 'fw-news', this.msg.rows[k] || (p.out ? '' : '—'));
+      news.title = this.msg.rows[k] ?? '';
       txt.append(el('div', undefined, `${h.name} `), el('div', 'fw-cash', p.out ? '出局' : `${this.shownCash[k]} 两`), news);
+      // 押纲是大家都看得见的：收起来也显示，押什么、送到哪、还剩几回合（负责人 2026-12-10：从大消息栏挪到好汉栏）
+      if (cv && !p.out) {
+        const line = el('div', 'fw-convoy', `🚩 押${cv.name}→${cv.via && !p.convoy!.via ? `${cv.via}→` : ''}${cv.to} 剩 ${g.convoyLeft(k)} 回合${p.convoy!.guard ? ' · 镖师' : ''}`);
+        line.style.borderLeftColor = SEAT_COLORS[k];
+        txt.append(line);
+      }
       // 详细状态点开才显示
       if (open) {
         txt.append(
@@ -488,7 +484,7 @@ export const panelMethods = {
     // 负责人 2026-12-05：日志里的好汉名字用本家颜色、加框
     const names = s.players.map((p, i) => ({ name: p.name, i })).sort((a, b) => b.name.length - a.name.length);
     const re = names.length ? new RegExp(`(${names.map((n) => n.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`) : null;
-    for (const l of this.logLines.slice(-logShown(s.players.length))) {
+    for (const l of this.msg.log.slice(-logShown(s.players.length))) {
       const line = el('div');
       for (const part of re ? l.text.split(re) : [l.text]) {
         const hit = names.find((n) => n.name === part);

@@ -599,7 +599,7 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 .fw-route-svg .dash { stroke-width: 4.5; stroke-dasharray: 16 10; animation: fw-route-flow 0.8s linear infinite; }
 @keyframes fw-route-flow { to { stroke-dashoffset: -26; } }
 .fw-route-tag { position: absolute; left: 0; right: 0; top: 0; color: #1b1610; font-size: 0.62em; font-weight: bold; line-height: 1.2; z-index: 3; }
-.fw-convoy { align-self: stretch; text-align: left; font-size: 13px; padding: 2px 6px; border-left: 4px solid; background: rgba(0, 0, 0, 0.25); }
+.fw-convoy { align-self: stretch; text-align: left; font-size: 12px; margin-top: 2px; padding: 2px 6px; border-left: 4px solid; background: rgba(0, 0, 0, 0.25); }
 .fw-cal { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: center; align-items: baseline; font-size: 13px; }
 .fw-cal b { color: #f0dcb0; }
 .fw-fest { color: #f2c94c; }

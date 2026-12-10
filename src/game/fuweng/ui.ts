@@ -6,6 +6,7 @@ import { music } from '../music.ts';
 import { FuwengBoard } from './board.ts';
 import { cameraMethods } from './camera.ts';
 import { el, type FuwengShowOptions } from './common.ts';
+import { Messages } from './news.ts';
 import { modalMethods } from './modals.ts';
 import { panelMethods } from './panels.ts';
 import { playMethods } from './play.ts';
@@ -36,7 +37,6 @@ export class FuwengUI {
 
   /** 当中那张结果卡：只放自己碰上的（或牵扯到自己的）事和节令；who = 碰上的好汉（节令没有） */
   lastCard: { deck: string; title: string; text: string; who: number | null } | null = null;
-  logLines: { text: string; who?: number; big?: boolean }[] = [];
   board: FuwengBoard;
   side: HTMLElement | null = null;
   boardBox: HTMLElement | null = null;
@@ -68,19 +68,8 @@ export class FuwengUI {
   /** 自己的关系值上次看到的样子（变了才弹「江湖关系」；开局柴进本来就 +2 不算） */
   repShown: string | null = null;
 
-  /** 好汉栏：各家这一回合（或上一回合）最后碰上的事；点开的几家显示详细状态（负责人 2026-12-04：平时只显示银两和遭遇） */
-  news: string[] = [];
-  /** 自己那一栏的消息上次换的时刻（负责人 2026-12-09：跟自己有关的消息至少停 1 秒） */
-  newsAt = 0;
-  newsOwner = -1;
-  newsBig = new Map<number, string>();
-  /** 大消息栏：自己回合主动行动的结果（交了多少过路银、劫纲、拿人、盖楼、二选一、赌钱……），每条至少停 1 秒（负责人 2026-12-10） */
-  result = '';
-  /** 别人行动时牵连到这一家的消息（交来的过路银、被偷、被劫、关系变了……）按家排队，每条停 1 秒，不挡电脑行动（负责人 2026-12-10：每位好汉都要） */
-  newsQ = new Map<number, string[]>();
-  newsTimer = new Map<number, number>();
-  /** 各家那一栏上次换消息的时刻 */
-  newsAtSeat: number[] = [];
+  /** 消息：大消息栏、好汉栏、日志区（news.ts） */
+  msg = new Messages(() => this.render());
   expanded = new Set<number>();
 
   /** 正开着的说明弹窗：按回车 / Esc 关掉 */
@@ -134,6 +123,7 @@ export class FuwengUI {
     cancelAnimationFrame(this.raf);
     this.side = this.boardBox = null;
     this.epoch++;
+    this.msg.stop();
     this.busy = false;
     this.g = null;
     this.root.hidden = true;

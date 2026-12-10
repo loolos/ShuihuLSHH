@@ -117,14 +117,6 @@ export const setupMethods = {
     this.tipsSeen = new Set();
     this.tipsDue = new Set();
     this.repShown = null;
-    this.news = g.s.players.map(() => '');
-    this.newsOwner = -1;
-    this.newsBig = new Map();
-    this.result = '';
-    for (const t of this.newsTimer.values()) clearTimeout(t);
-    this.newsQ = new Map();
-    this.newsTimer = new Map();
-    this.newsAtSeat = g.s.players.map(() => 0);
     this.expanded = new Set();
     this.shownPos = g.s.players.map((p) => p.pos);
     this.shownCash = g.s.players.map((p) => p.cash);
@@ -133,7 +125,7 @@ export const setupMethods = {
     this.info = null;
     this.board.selected = null;
     this.lastCard = null;
-    this.logLines = [{ text: g.s.round === 1 && g.s.turn === 0 && g.s.phase === 'start' ? '各路好汉齐聚梁山泊，开局！' : '接着上一局。' }];
+    this.msg.reset(g.s.players, g.s.round === 1 && g.s.turn === 0 && g.s.phase === 'start' ? '各路好汉齐聚梁山泊，开局！' : '接着上一局。');
     this.quitArmed = false;
     // 左边（手机上面）棋盘画布，右边（手机下面）操作、各家、记录
     const wrap = el('div', 'fw-game');
