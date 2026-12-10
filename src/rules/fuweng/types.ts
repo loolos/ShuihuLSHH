@@ -52,7 +52,7 @@ export interface Convoy {
   guard: boolean;
 }
 
-export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate' | 'steal' | 'revenge' | 'drink' | 'axe' | 'rescue' | 'dodge' | 'hide' | 'rigSalt' | 'atone';
+export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate' | 'steal' | 'revenge' | 'drink' | 'axe' | 'rescue' | 'dodge' | 'hide' | 'rigSalt' | 'atone' | 'boat';
 
 /** 等人做的选择；who 不一定是当前回合的人（路过的押运队、被拿的人、帮哪一边） */
 export interface Prompt {
@@ -76,7 +76,7 @@ export interface Prompt {
 
 /** 正在凑人的一场架：押运（护送 / 劫纲两派）或拿人 */
 export interface Fight {
-  kind: 'convoy' | 'bounty' | 'raid' | 'revenge' | 'axe';
+  kind: 'convoy' | 'bounty' | 'raid' | 'revenge' | 'axe' | 'seize';
   /** 花荣隔空放箭（停下的地方往前几格内的对手） */
   ranged?: boolean;
   /** 押运的调了官兵护纲 */

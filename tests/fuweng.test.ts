@@ -419,7 +419,7 @@ describe('水浒大富翁 · 江湖关系', () => {
     g.s.price = undefined;
     g.s.round = 49;
     expect(g.inf(100)).toBe(120);
-    const i = tile('景阳冈');
+    const i = tile('阳谷县');
     g.s.owner[i] = 0;
     g.s.level[i] = 2;
     expect(g.takeoverCost(i)).toBe(BOARD[i].price! * 1.5 + 2 * g.inf(BUILD_COST[BOARD[i].group!]) + 3 * g.rent(i)); // 建筑花费跟着物价涨
@@ -567,7 +567,7 @@ describe('水浒大富翁 · 江湖关系', () => {
     };
     buyAt('阳谷县');
     expect(me.rep.shang).toBe(0);
-    buyAt('快活林');
+    buyAt('东京');
     expect(me.rep.shang).toBe(1);
     buyAt('江州');
     expect(me.rep.shang).toBe(1);
@@ -1153,7 +1153,7 @@ describe('水浒大富翁 · 八人大棋盘（负责人 2026-12-06）', () => {
     const route = ['梁山泊', '青州', '登州', '蓟州', '沧州', '高唐州', '大名府', '华州', '孟州', '东京', '江州', '无为军', '黄泥冈', '东溪村'].map(tile);
     for (let i = 1; i < route.length; i++) expect(route[i]).toBeGreaterThan(route[i - 1]);
     const towns = BOARD.filter((t) => t.kind === 'town');
-    expect(towns.length).toBe(21);
+    expect(towns.length).toBe(19);
     for (let g = 0; g < 8; g++) expect([2, 3]).toContain(towns.filter((t) => t.group === g).length);
     // 押运限期按路程算（每 7 格 1 回合再宽限 1 回合）；旧小棋盘这样算正好是原来的限期
     expect(MISSIONS.map(missionTurns)).toEqual([6, 5, 8, 4]);
@@ -1856,5 +1856,64 @@ describe('水浒大富翁 · 建筑加减事件（负责人 2026-12-09）', () =
     expect(p.rep.gov).toBe(-1);
     expect(p.yin).toBe(2);
     expect(g.s.prompt?.kind).not.toBe('sellSalt');
+  });
+});
+
+describe('水浒大富翁 · 酒店绝活（负责人 2026-12-10）', () => {
+  it('朱贵酒店麻翻官府客人，快活林打架夺店，景阳冈打虎或逃命，店主号箭送船', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wuyong', 'linchong', 'shiqian']), rounds: 30, seed: 1, board: 'big' });
+    const P = g.s.players;
+    // 朱贵酒店：官府 +2 的来客被劫走现银的 5%，店主绿林 +1
+    const zg = tile('朱贵酒店');
+    g.s.owner[zg] = 1;
+    P[0].rep.gov = 2;
+    P[0].cash = 2000;
+    P[0].pos = zg;
+    g.s.dice = [3, 4];
+    (g as any).rand = () => 0.1;
+    const before = P[1].cash;
+    g.payRent(0, zg);
+    expect(P[1].cash - before).toBeGreaterThan(g.rent(zg, 7) + 80); // 交完过路银再劫走现银的 5%
+    expect(P[1].rep.lulin).toBe(1);
+    // 快活林：店主本事外护店 +2，赢了付地价归来客
+    const kh = tile('快活林');
+    expect(BOARD[kh].kind).toBe('inn');
+    g.s.owner[kh] = 2;
+    g.s.turn = 0;
+    P[0].pos = kh;
+    P[0].cash = 3000;
+    expect(g.offerRaid(0)).toBe('ask');
+    expect(g.s.prompt!.options[0].key).toBe('seize');
+    expect(g.fightPower({ kind: 'seize', tile: kh, def: 2, atk: 0, defs: [], atks: [], resume: 0, at: 0 }).dParts).toContain('店主护店 +2');
+    g.s.prompt!.resume = 8;
+    g.s.prompt!.at = kh;
+    g.s.phase = 'choice';
+    let n = 0;
+    (g as any).die = () => (n++ === 0 ? 6 : 1);
+    const p2 = P[2].cash;
+    g.choose(0);
+    expect(g.s.owner[kh]).toBe(0);
+    expect(P[2].cash - p2).toBe(BOARD[kh].price);
+    // 景阳冈：打虎（掷 6 打死，赏银、官府 +1，人不动），打不过丢 60 两往回跑；武松、李逵必胜
+    const jy = tile('景阳冈');
+    P[3].pos = jy;
+    P[3].rep.gov = 0;
+    (g as any).die = () => 6;
+    g.tiger(3, false);
+    expect(P[3].pos).toBe(jy);
+    expect(P[3].rep.gov).toBe(1);
+    (g as any).die = () => 1;
+    (g as any).rand = () => 0.99;
+    const c3 = P[3].cash;
+    g.tiger(3, false);
+    expect(P[3].pos).toBe(jy - 6);
+    expect(c3 - P[3].cash).toBeGreaterThanOrEqual(60);
+    const ev = EVENTS.filter((e) => e.at.includes('景阳冈') && e.title === '冈上有大虫');
+    expect(ev.some((e) => e.hero === 'likui')).toBe(true);
+    // 朱贵酒店店主停在自家店：号箭叫船去水边
+    g.s.turn = 1;
+    P[1].pos = zg;
+    expect(g.offerArrow(1)).toBe('ask');
+    expect(g.s.prompt!.options.at(-1)!.key).toBe('no');
   });
 });

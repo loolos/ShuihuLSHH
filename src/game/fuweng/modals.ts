@@ -39,7 +39,12 @@ export const modalMethods = {
     if (ask?.kind === 'bounty') due.add('bounty');
     if (ask?.kind === 'buySalt' || ask?.kind === 'sellSalt' || p.yin) due.add('salt');
     if (ask?.kind === 'takeover') due.add('shang4');
-    if (ask?.kind === 'raid') due.add(ask.options.some((o) => o.key === 'raid') ? 'raid' : 'gov3');
+    if (ask?.kind === 'raid') {
+      if (ask.options.some((o) => o.key === 'raid')) due.add('raid');
+      if (ask.options.some((o) => o.key === 'seal')) due.add('gov3');
+      if (ask.options.some((o) => o.key === 'seize')) due.add('inns');
+    }
+    if (ask?.kind === 'boat' || (ask?.kind === 'event' && ask.title === '冈上有大虫')) due.add('inns');
     if (ask?.kind === 'troops') due.add('gov2');
     if (ask?.kind === 'donate') due.add('donate');
     if (ask?.kind === 'dodge') due.add('dodge');

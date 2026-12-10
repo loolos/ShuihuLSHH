@@ -6,7 +6,7 @@ import { ARREST_P, HERO_POWER, HEROES, REPORT_REWARD, BOUNTY_PER_STAR, BOUNTY_ST
 export type TipId =
   | 'basics' | 'heroes' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'
   | 'mission' | 'rob' | 'bounty' | 'raid' | 'festival'
-  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'breakout' | 'dodge' | 'hide' | 'water' | 'atone';
+  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'breakout' | 'dodge' | 'hide' | 'water' | 'atone' | 'inns';
 
 export interface Tip {
   id: TipId;
@@ -55,6 +55,15 @@ export const TIPS: Tip[] = [
       '山寨有了水寨也能再扩一级，二选一，过路银都和水寨一样：剪径寨（别家交完过路银再被喽啰抢走 5% 现银，每抢一次寨主官府 -1），或者投名状（别家停下要纳投名状，他官府 -1，寨主绿林 +1，寨主不扣官府）。',
       '买下或停在自家山寨：绿林 +1；买下或停在自家酒店：商帮 +1。自己每有一座扩成水寨（2 级）的山寨，劫纲、劫寨时比武 +1。',
       '别人停在有主的十字坡酒店，四分之一的机会吃了蒙汗药歇一回合（武松不会）；停在有主的浔阳楼，四分之一的机会题了歪诗被告，官府 -1。',
+    ],
+  },
+  {
+    // 负责人 2026-12-10：快活林、景阳冈改成酒店，朱贵酒店、快活林、景阳冈各有绝活
+    id: 'inns', title: '朱贵酒店、快活林、景阳冈',
+    lines: [
+      '朱贵酒店（八人棋盘）：有主时，官府 +2 以上的来客四分之一的机会被朱贵麻翻，劫走现银的 5%（最多 400 两）给店主，店主绿林 +1。店主停在自家店里，可以射号箭叫船，坐船去一处水边（往前走，经过梁山泊照领银子）。',
+      '快活林：有主时，来客可以学武松醉打蒋门神，和店主打一架夺店。店主本事之外护店 +2，平手算店主赢。赢了付地价加一半建筑花费给店主，店就归你，这回不交过路银；输了赔汤药钱，过路银照交。',
+      '景阳冈：冈上有大虫，停下三成机会碰上。上去打：掷一颗骰子，加本事和醉意够 6 点就打死，赏银、官府 +1，人不动、过路银照交；打不过丢 60 两，往回跑 2–6 步。也可以直接逃，往回跑 2–6 步。有主时打输、逃命都先丢下过路银。武松、李逵碰上必定打死。',
     ],
   },
   {

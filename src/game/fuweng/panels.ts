@@ -1,6 +1,6 @@
 // 水浒大富翁界面（§15.42）：画面各块：格子棋盘、中间的操作区、格子说明、各家面板、记录。
 // 这些方法装到 FuwengUI.prototype 上（ui.ts 末尾），this 就是界面；拆文件只是为了好找。
-import { ARREST_P, BOARD, OWN_RENT_SHARE, OWN_SALT_MIN, OWN_SALT_OFF, POT_NEED, POT_ROLL, POT_WANTED, BREAK_NEED, BRIBE_COST, DONATE_PLACES, EVENTS, INN_TRICK_P, LULIN_FOE_ROB, PASS_GO, RAID_COST, RAID_LEVEL, RAID_REP, REP_TOP, SEAL_COST, SEAL_REP, SHANG_INN_BONUS, SHANG_PORTS, TAKEOVER_REP, WATER_TILES, inWater, BUILD_COST, CARDS, EXPAND_COST, EXPAND_NAMES, type Faction, FACTION_NAMES, FRAME_COST, FRAME_HIT, GROUP_COLORS, heroOf, LEVEL_NAMES, levelName, MAX_LEVEL, MISSIONS, missionTurns, SALT_BUY_AT, SALT_BUY_NOTE, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE } from '../../rules/fuweng/index.ts';
+import { ARREST_P, BOARD, OWN_RENT_SHARE, OWN_SALT_MIN, OWN_SALT_OFF, POT_NEED, POT_ROLL, POT_WANTED, BREAK_NEED, BRIBE_COST, DONATE_PLACES, EVENTS, INN_TRICK_P, LULIN_FOE_ROB, PASS_GO, RAID_COST, RAID_FEE, RAID_LEVEL, RAID_REP, REP_TOP, SEAL_COST, SEAL_REP, SEIZE_DEF, TIGER_LOSS, TIGER_NEED, TIGER_REWARD, ZHUGUI_GOV, ZHUGUI_MAX, ZHUGUI_PCT, SHANG_INN_BONUS, SHANG_PORTS, TAKEOVER_REP, WATER_TILES, inWater, BUILD_COST, CARDS, EXPAND_COST, EXPAND_NAMES, type Faction, FACTION_NAMES, FRAME_COST, FRAME_HIT, GROUP_COLORS, heroOf, LEVEL_NAMES, levelName, MAX_LEVEL, MISSIONS, missionTurns, SALT_BUY_AT, SALT_BUY_NOTE, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE } from '../../rules/fuweng/index.ts';
 import { music } from '../music.ts';
 import { boardSide, type RouteView, tileCell } from './board.ts';
 import { DICE, el, FACTION_SHORT, loadJson, type Prefs, PREFS_KEY, saveJson, SEAT_COLORS } from './common.ts';
@@ -447,6 +447,9 @@ export const panelMethods = {
         out.push(`店主商帮 +2 以上停在自家酒店，客商住店另得 ${g.inf(SHANG_INN_BONUS)} 两；店主商帮 -2 以下过路银减半，-${REP_TOP} 以下不收。`);
         if (t.name === '十字坡酒店') out.push(`有主时：别家停下 ${Math.round(INN_TRICK_P * 100)}% 机会被孙二娘麻翻，歇一回合（武松不中招）。`);
         if (t.name === '浔阳楼') out.push(`有主时：别家停下 ${Math.round(INN_TRICK_P * 100)}% 机会酒后题诗被告，官府 -1。`);
+        if (t.name === '朱贵酒店') out.push(`有主时：官府 +${ZHUGUI_GOV} 以上的来客 ${Math.round(INN_TRICK_P * 100)}% 机会被朱贵麻翻，劫走现银的 ${ZHUGUI_PCT * 100}%（最多 ${ZHUGUI_MAX} 两）给店主，店主绿林 +1。店主停在自家店里可以射号箭叫船，坐船去一处水边。`);
+        if (t.name === '快活林') out.push(`有主时：来客可以和店主打一架夺店（店主本事之外护店 +${SEIZE_DEF}，平手算店主赢）。赢了付地价${s.level[i] ? ' + 一半建筑花费' : ''}（${g.seizeCost(i)} 两）给店主，店归来客，这回不交过路银；输了赔汤药钱 ${g.inf(RAID_FEE) * 2} 两，过路银照交。`);
+        if (t.name === '景阳冈') out.push(`冈上有大虫，停下三成机会碰上：上去打，掷一颗骰子 + 本事 + 醉意够 ${TIGER_NEED} 就打死，赏 ${g.inf(TIGER_REWARD)} 两、官府 +1，人不动、过路银照交；打不过丢 ${g.inf(TIGER_LOSS)} 两往回跑 2–6 步；逃命就往回跑 2–6 步。有主时打输、逃命都先丢下过路银。武松、李逵碰上必定打死。`);
         if (fest) out.push('正月元宵过路银翻倍。');
         break;
       case 'tax':

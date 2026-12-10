@@ -2,6 +2,7 @@
 import { convoyPrompts } from './convoy.ts';
 import { factionPrompts } from './factions.ts';
 import { fxPrompts } from './fx.ts';
+import { innPrompts } from './inns.ts';
 import { lawPrompts } from './law.ts';
 import { saltPrompts } from './salt.ts';
 import { skillPrompts } from './skills.ts';
@@ -14,5 +15,6 @@ export const PROMPTS: Record<PromptKind, PromptRule> = {
   ...saltPrompts,
   ...factionPrompts,
   ...skillPrompts,
+  ...innPrompts,
 } as Record<PromptKind, PromptRule>;
 

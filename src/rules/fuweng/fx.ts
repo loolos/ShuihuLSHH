@@ -22,7 +22,7 @@ export const fxMethods = {
     const s = this.s, p = s.players[who], i = p.pos;
     if (!e.at.includes(BOARD[i].name)) return false;
     if (e.hero && e.hero !== p.hero) return false;
-    if (e.notHero && e.notHero === p.hero) return false;
+    if (e.notHero && [e.notHero].flat().includes(p.hero)) return false;
     if ((e.from && s.round < e.from) || (e.until && s.round > e.until)) return false;
     if (e.board && !(s.board ?? 'small').startsWith(e.board)) return false;
     // 盐引还没开放：碰不上跟盐有关的事
@@ -84,6 +84,9 @@ export const fxMethods = {
         this.land(who, false);
         break;
       }
+      case 'tiger':
+        this.tiger(who, !!fx.flee);
+        break;
       case 'dropRent': {
         const o = s.owner[p.pos];
         if (o !== null && o !== who) this.payRent(who, p.pos);
@@ -305,6 +308,7 @@ export const fxPrompts: PromptRules = {
         else if (fx.t === 'saltPrice') v += p.yin * fx.n;
         else if (fx.t === 'smuggle') v -= p.yin * SMUGGLE_SALT_DROP;
         else if (fx.t === 'skip') v -= 100;
+        else if (fx.t === 'tiger') v += this.tigerValue(who, !!fx.flee);
         else if (fx.t === 'rep') {
           if (fx.f === 'gov') {
             const after = Math.max(REP_MIN, Math.min(REP_MAX, gov + fx.n));

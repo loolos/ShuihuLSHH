@@ -3,6 +3,7 @@
 import { BOARD, LEVEL_NAMES, levelCost, levelName } from './board.ts';
 import { JINGKANG_ROUND } from './calendar.ts';
 import type { Fuweng } from './game.ts';
+import { seizeValue } from './inns.ts';
 import type { Fight, Player, Prompt, PromptRules } from './types.ts';
 
 /** 三方势力：官府（负数 = 通缉星级）、绿林（各山头）、商帮（负责人 2026-12-05 换掉了柴家庄：买地、盐引、年租） */
@@ -118,10 +119,12 @@ export const factionMethods = {
     const s = this.s, p = s.players[who], i = p.pos, t = BOARD[i], o = s.owner[i];
     if (o === null || o === who || s.players[o].out || this.isSealed(i)) return 'go';
     if (!this.open('power')) return 'go';
+    // 快活林（负责人 2026-12-10）：来客可以学武松醉打蒋门神，和店主打一架夺店；店主本事之外护店 +2
+    const canSeize = t.name === '快活林' && p.cash >= this.seizeCost(i) + 100;
     const canRaid = t.kind === 'town' && s.level[i] >= RAID_LEVEL && p.rep.lulin >= RAID_REP;
     const rent = this.rentDue(who, i), O = s.players[o];
     const canSeal = ['town', 'camp', 'inn'].includes(t.kind) && p.rep.gov >= SEAL_REP && rent > 0;
-    if (!canRaid && !canSeal) return 'go';
+    if (!canRaid && !canSeal && !canSeize) return 'go';
     const options = [{ key: 'pay', label: `照常交过路银（${rent} 两）` }];
     const text: string[] = [`${O.name}的${t.name}${s.level[i] ? `盖到了${levelName(i, s.level[i], this.isAlt(i))}` : ''}，要交过路银 ${rent} 两。`];
     if (canSeal) {
@@ -134,8 +137,14 @@ export const factionMethods = {
       options.unshift({ key: 'raid', label: `劫寨（绿林 -${RAID_COST}，赢了免 ${rent} 两）` });
       text.push(`你在绿林里叫得响，可以用掉 ${RAID_COST} 点绿林人情，带山寨兄弟劫寨：两边各掷一颗骰子再加：${this.powerText(f)}。赢了这回不交过路银（免 ${rent} 两），每赢一点抢走过路银的两成（赢 1 点 ${Math.round(rent * RAID_LOOT)} 两），每赢两点拆掉一级（最多 ${RAID_MAX_DOWN} 级），官府 -1。输了照交过路银，另赔汤药钱（平手 ${this.inf(RAID_FEE) * 2} 两，每多输一点加 ${this.inf(RAID_FEE)} 两）、官府 -1；输 ${RAID_JAIL_DIFF} 点以上被庄客拿住送官（身上有通缉，寨主还领悬赏、官府 +1）。眼下胜算约 ${pc}%。`);
     }
+    if (canSeize) {
+      const f: Fight = { kind: 'seize', tile: i, def: o, atk: who, defs: [], atks: [], resume: 0, at: 0 };
+      const pc = Math.round(this.fightOdds(f) * 100), cost = this.seizeCost(i);
+      options.unshift({ key: 'seize', label: `打一架夺店（赢了付 ${cost} 两，胜算约 ${pc}%）` });
+      text.push(`你可以学武松醉打蒋门神，和${O.name}打一架夺店：两边各掷一颗骰子再加：${this.powerText(f)}。赢了付 ${cost} 两（地价${s.level[i] ? ' + 一半建筑花费' : ''}）给${O.name}，店归你，这回不交过路银；输了赔汤药钱 ${this.inf(RAID_FEE) * 2} 两，过路银照交。眼下胜算约 ${pc}%。`);
+    }
     return this.ask({
-      kind: 'raid', who, other: o, ref: i, title: canRaid && canSeal ? `对付${O.name}的${t.name}` : canRaid ? `劫${O.name}的${t.name}` : `查封${O.name}的${t.name}`,
+      kind: 'raid', who, other: o, ref: i, title: canSeize && !canRaid && !canSeal ? `醉打蒋门神` : canRaid && canSeal ? `对付${O.name}的${t.name}` : canRaid ? `劫${O.name}的${t.name}` : `查封${O.name}的${t.name}`,
       text: text.join(''), options,
     });
   },
@@ -226,7 +235,9 @@ export const factionPrompts: PromptRules = {
   raid: {
     choose(this: Fuweng, key: string, pr: Prompt, who: number, mover: number) {
       const s = this.s, P = s.players;
-      if (key === 'raid') {
+      if (key === 'seize') {
+        s.fight = { kind: 'seize', tile: pr.ref!, def: pr.other!, atk: who, defs: [], atks: [], resume: pr.resume, at: pr.at };
+      } else if (key === 'raid') {
         // 先算加值（看出手前的绿林），再用掉人情
         s.fight = { kind: 'raid', tile: pr.ref!, def: pr.other!, atk: who, defs: [], atks: [], resume: pr.resume, at: pr.at };
         this.raidLulin = P[who].rep.lulin;
@@ -246,6 +257,10 @@ export const factionPrompts: PromptRules = {
       // 赢了：省下过路银 + 抢的 + 对手拆楼（按一份过路银算）；输了：汤药钱（还可能坐牢）
       if (key === 'pay') return 0;
       const i = pr.ref!, rent = this.rent(i);
+      if (key === 'seize') {
+        const f: Fight = { kind: 'seize', tile: i, def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0 };
+        return seizeValue.call(this, i, who, p, this.fightOdds(f));
+      }
       if (key === 'seal') {
         // 省下这回的过路银 + 地主几回合收不到（对手越富越值）
         const others = P.filter((q, k) => k !== pr.other && !q.out).length;
@@ -257,7 +272,7 @@ export const factionPrompts: PromptRules = {
       return w * rent * 1.6 - (1 - w) * (this.inf(RAID_FEE) * 3 + 60) + this.repValue(who, 'gov', -1) + this.repValue(who, 'lulin', -RAID_COST) - (p.cash < rent + 200 ? 0 : 50);
     },
     target(this: Fuweng, pr: Prompt, key: string) {
-      if (key === 'raid' || key === 'seal') return { who: pr.other! };
+      if (key === 'raid' || key === 'seal' || key === 'seize') return { who: pr.other! };
       return null;
     },
   },
