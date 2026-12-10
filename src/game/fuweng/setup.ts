@@ -170,6 +170,7 @@ export const setupMethods = {
     if (epoch !== this.epoch) return;
     this.g = g;
     this.skipAi = !!loadJson<Prefs>(PREFS_KEY)?.skipAi;
+    this.logOpen = !!loadJson<Prefs>(PREFS_KEY)?.logOpen;
     this.view = loadJson<Prefs>(PREFS_KEY)?.view === 'grid' ? 'grid' : 'map';
     this.tipsSeen = new Set();
     this.tipsDue = new Set();

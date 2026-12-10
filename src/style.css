@@ -645,9 +645,14 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 .fw-cash-inline { display: none; color: #f0c860; font-weight: bold; margin-left: 4px; }
 .fw-tags { color: var(--muted); font-size: 12px; }
 .fw-ptext { min-width: 0; }
+.fw-logwrap { position: relative; flex: 1 1 auto; min-height: 120px; display: flex; flex-direction: column; }
+/* 收起：矮一些（负责人 2026-12-10：日志区能收起 / 展开，只是高度不同） */
+.fw-logwrap:not(.open) { flex: none; height: 120px; min-height: 0; }
+#fuweng .fw-logfold { position: absolute; top: 4px; right: 14px; z-index: 1; padding: 1px 8px; min-height: 0; font-size: 12px; opacity: 0.85; }
 .fw-log {
-  flex: 1 1 auto; min-height: 120px; overflow: auto; padding: 6px; font-size: 13px; line-height: 1.5;
+  flex: 1 1 auto; min-height: 0; overflow: auto; padding: 6px; font-size: 13px; line-height: 1.5;
   background: rgba(20, 17, 13, 0.85); border: 1px solid #4a3b29; border-radius: 4px;
+  overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch;
 }
 .fw-log > div { border-left: 3px solid transparent; padding-left: 6px; }
 .fw-logname { border: 1px solid; border-radius: 3px; padding: 0 3px; margin: 0 1px; font-weight: bold; background: rgba(0, 0, 0, 0.35); }
@@ -665,7 +670,15 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
   .fw-player .fw-cash { display: none; }
   .fw-cash-inline { display: inline; }
   .fw-player:not(.open) .fw-nick { display: none; }
-  .fw-log { max-height: 220px; }
+  .fw-logwrap.open { flex: none; height: 60vh; }
+  /* 手机上好汉栏小一号（负责人 2026-12-10：折叠时尽量一屏放下） */
+  .fw-players { gap: 4px; }
+  .fw-player { padding: 3px 4px; gap: 5px; font-size: 13px; }
+  .fw-player .fw-face { width: 30px; height: 30px; }
+  .fw-news { font-size: 11px; line-height: 1.3; }
+  .fw-convoy { font-size: 11px; }
+  .fw-cash-inline { font-size: 13px; }
+  .fw-player .fw-rank { font-size: 11px; }
   .fw-title { display: none; }
   .fw-turn { font-size: 15px; }
   .fw-dice { font-size: 22px; }

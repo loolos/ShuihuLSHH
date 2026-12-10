@@ -82,6 +82,8 @@ export class Messages {
   /** 各家那一栏、大消息栏上次换的时刻 */
   private rowAt: number[] = [];
   private resultAt = 0;
+  /** 上一步是谁的回合：换了人就把上一回合留下的卡、奇遇标题清掉 */
+  private lastTurn = -1;
   /** 换局、关掉时加一：排着的计时、正在等的 hold 都作废 */
   private gen = 0;
 
@@ -100,6 +102,7 @@ export class Messages {
     this.rowAt = players.map(() => 0);
     this.resultAt = 0;
     this.owner = -1;
+    this.lastTurn = -1;
     this.title.clear();
     this.log = [{ text: firstLine }];
   }
@@ -136,12 +139,19 @@ export class Messages {
       if (players[b.who].human) this.result = '';
       this.title.delete(b.who);
     }
+    // 换了回合：上一回合碰上的卡、奇遇标题不再往后面的结果前面接（负责人 2026-12-10：出狱那句前面挂着上回合的「官差拿人」）
+    if (turn !== this.lastTurn) {
+      this.title.clear();
+      this.lastTurn = turn;
+    }
     const name = players[turn].name, mine = players[turn].human;
     // 这一条是行动的人自己的：said = 好汉栏，full = 大消息栏（没有就同 said）
     let said: string | null = null, full: string | null = null;
     // 比武的结果（劫纲、劫寨、拿人、寻仇……）记在赢家名下；输的是行动的人也算他自己的（负责人 2026-12-10：失手赔汤药钱也要显示）
     const fought = b.t === 'event' && /掷 \d/.test(b.text) && b.text.includes(name);
-    if ((b.t === 'card' || b.t === 'event') && (b.who === turn || fought)) {
+    // 节令、新玩法是大家的事，不算行动的人自己的（下面消息框里照样有那张节令卡）
+    const fest = b.t === 'event' && /^\S+年 \S+月 · /.test(b.title);
+    if ((b.t === 'card' || b.t === 'event') && (b.who === turn || fought) && !fest) {
       said = b.t === 'card' ? `${cardDeck(b.deck)}：${b.card.title}` : b.title;
       // 比武的把比分后面的结果也带上
       if (fought) full = `${b.title}：${b.text.slice(b.text.indexOf('。') + 1)}`;

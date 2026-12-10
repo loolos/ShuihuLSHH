@@ -224,7 +224,7 @@ export const lawMethods = {
     // 通缉：停在别人买下的州县上（没主的不拿，负责人 2026-12-05），每颗星 ARREST_P 的机会被地主举报、官差拿人；元宵金吾不禁
     const stars = this.wanted(who), owner = s.owner[p.pos]!;
     if (this.rand() >= ARREST_P * Math.min(3, stars)) return 'go';
-    this.event(who, '官差拿人', `${s.players[owner].name}在${t.name}认出了${p.name}的海捕文书（通缉${'★'.repeat(stars)}），报了官。`);
+    this.event(who, '官差拿人', `${p.name}是通缉${'★'.repeat(stars)}的要犯，停在${s.players[owner].name}的${t.name}，被${s.players[owner].name}对着官府张贴的海捕文书（通缉告示）认了出来，报了官。`);
     if (p.shield) {
       p.shield = 0;
       this.log(`高知府打过招呼，官差收了文书没拿${p.name}。`, who);

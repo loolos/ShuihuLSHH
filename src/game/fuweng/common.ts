@@ -46,6 +46,8 @@ export interface Prefs {
   rounds: number;
   /** 电脑回合快进（不放动画） */
   skipAi?: boolean;
+  /** 日志区展开（高一些）还是收起（负责人 2026-12-10） */
+  logOpen?: boolean;
   /** 棋盘画面：等距地图（默认）或原来的格子 */
   view?: 'map' | 'grid';
   /** 小棋盘（28 格，四家）或大棋盘（40 格，八家） */

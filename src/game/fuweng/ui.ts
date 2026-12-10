@@ -72,6 +72,9 @@ export class FuwengUI {
   msg = new Messages(() => this.render());
   /** 几个真人轮流（负责人 2026-12-10）：最近操作的真人、上回交给谁操作（换人时弹「轮到某某」） */
   lastMe = -1;
+  /** 日志区展开着没有；手指 / 鼠标正按在日志上（这时重画不换掉日志，免得拖到一半跳回底下） */
+  logOpen = false;
+  logHeld = false;
   handTo = -1;
   expanded = new Set<number>();
 

@@ -71,7 +71,7 @@ export const cameraMethods = {
     const cssW = this.boardWidth();
     this.board.canvas.style.width = `${cssW}px`;
     // 视角框的高度按不缩放时的棋盘定，放大了在框里拖着看
-    const boxH = `${Math.round(this.baseWidth() * this.board.aspect())}px`;
+    const boxH = `${Math.round(this.boxHeight())}px`;
     if (this.boardBox!.style.height !== boxH) this.boardBox!.style.height = boxH;
     this.board.target = this.landing();
     this.board.draw(s, tokens, SEAT_COLORS, cssW, now, this.routes());
@@ -107,10 +107,21 @@ export const cameraMethods = {
     return out;
   },
 
-  /** 缩放范围：最小能看到整张棋盘，最大 3 倍 */
+  /**
+   * 视角框的高度：电脑上按不缩放时的棋盘；手机上按缩到整张看得见时的棋盘，最高半屏
+   * （负责人 2026-12-10：手机上地图太大、上下有黑边，下面显示不全）
+   */
+  boxHeight(this: FuwengUI): number {
+    const a = this.board.aspect(), full = this.baseWidth() * a;
+    const narrow = window.innerWidth <= 760 || window.innerWidth / window.innerHeight < 1.25;
+    if (!narrow) return full;
+    return Math.min(full, this.boardBox!.clientWidth * a, window.innerHeight * 0.48);
+  },
+
+  /** 缩放范围：最小能看到整张棋盘（宽或高放得下），最大 3 倍 */
   zoomRange(this: FuwengUI): [number, number] {
-    const box = this.boardBox!;
-    return [Math.min(1, box.clientWidth / this.baseWidth()), 3];
+    const box = this.boardBox!, base = this.baseWidth();
+    return [Math.min(1, box.clientWidth / base, this.boxHeight() / (base * this.board.aspect())), 3];
   },
 
   /** 缩放；(cx, cy) 是视角框里不动的那一点（默认正中） */
