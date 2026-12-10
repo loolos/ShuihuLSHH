@@ -13,16 +13,20 @@ export const panelMethods = {
     if (!g || !this.side || !this.boardBox) return;
     this.root.style.setProperty('--n', String(boardSide() + 1));
     this.boardBox.classList.toggle('grid', this.view === 'grid');
+    // 日志：正按着拖的时候不换（负责人 2026-12-10：日志有时拖不动）；往上翻看着旧的时候重画也停在原处，在最底下才跟着新的走
+    const old = this.side.querySelector<HTMLElement>('.fw-logwrap'), oldLog = old?.querySelector<HTMLElement>('.fw-log');
+    const atEnd = !oldLog || oldLog.scrollHeight - oldLog.scrollTop - oldLog.clientHeight < 8, top = oldLog?.scrollTop ?? 0;
+    const logBox = this.logHeld && old ? old : this.logPanel();
     if (this.view === 'grid') {
       // 原来的格子棋盘：外圈一圈格子（小棋盘 8 × 8，大棋盘 11 × 11），操作区在当中
       this.boardBox.replaceChildren(this.gridBoard(dice));
-      this.side.replaceChildren(this.playersPanel(), this.logPanel());
+      this.side.replaceChildren(this.playersPanel(), logBox);
     } else {
       if (this.board.canvas.parentElement !== this.boardBox) this.boardBox.replaceChildren(this.board.canvas);
-      this.side.replaceChildren(this.center(dice), this.playersPanel(), this.logPanel());
+      this.side.replaceChildren(this.center(dice), this.playersPanel(), logBox);
     }
-    const log = this.side.querySelector('.fw-log');
-    if (log) log.scrollTop = log.scrollHeight;
+    const log = logBox.querySelector<HTMLElement>('.fw-log');
+    if (log && logBox !== old) log.scrollTop = atEnd ? log.scrollHeight : top;
   },
 
   /** 格子棋盘（负责人 2026-12-04：保留原来的格子界面，能和地图切换） */
@@ -154,8 +158,6 @@ export const panelMethods = {
       return box;
     }
     box.append(el('div', 'fw-turn', `轮到 ${p.name}${this.youTag(s.turn)}${p.jail ? ' · 在牢城营' : ''}`));
-    // 自己回合主动行动的结果（负责人 2026-12-10：放在大消息栏）
-    if (this.msg.result) box.append(el('div', 'fw-result', this.msg.result));
     const ask = this.busy ? null : this.myPrompt();
     if (d.length) box.append(el('div', 'fw-dice', d.map((x) => DICE[x]).join(' ') + `  ${d.reduce((a, b) => a + b, 0)} 点`));
     const acts = el('div', 'fw-actions');
@@ -245,29 +247,46 @@ export const panelMethods = {
     } else if (!p.human) {
       acts.append(el('span', 'fw-wait', `${p.name}正在盘算…`));
     }
-    // 要你选：附上这件事的来由；买地 / 盖楼时附上这块地的说明；否则显示刚抽到的卡
+    // 下面只有一个消息框（负责人 2026-12-10：大消息栏并进来，重复的去掉）：
+    // 要你选 → 这件事的来由；买地 / 盖楼 → 这块地的说明；吴用看落点 → 那一格；否则 → 刚碰上的卡、奇遇。
+    // 真人自己回合行动的结果（交过路银、赌钱输赢、出狱……）放在这个框的第一行或接在卡后面
+    const result = this.msg.result;
+    let info: HTMLElement | null = null;
     if (ask) {
-      const c = el('div', 'fw-drawn fw-ask');
-      c.append(el('b', undefined, ask.who === s.turn ? ask.title : `${ask.title}（问你）`), el('div', undefined, ask.text));
-      box.insertBefore(c, acts);
-    } else if (p.human && !this.busy && s.phase === 'buy') box.append(this.tileInfo(p.pos, true));
+      info = el('div', 'fw-drawn fw-ask');
+      info.append(el('b', undefined, ask.who === s.turn ? ask.title : `${ask.title}（问${this.multi() ? `玩家 ${this.playerNo(ask.who)}` : '你'}）`), el('div', undefined, ask.text));
+    } else if (p.human && !this.busy && s.phase === 'buy') info = this.tileInfo(p.pos, true);
     else if (this.landing() !== null) {
       // 吴用看落点：带上那一格的说明（不要「收起」）
-      const inf = this.tileInfo(this.landing()!, false);
-      inf.querySelector(':scope > button')?.remove();
-      box.append(inf);
+      info = this.tileInfo(this.landing()!, false);
+      info.querySelector(':scope > button')?.remove();
     }
-    else if (this.lastCard) {
-      // 前面带上碰上这件事的好汉名字和本家颜色
-      const lc = this.lastCard, c = el('div', 'fw-drawn');
-      if (lc.who !== null) c.style.borderLeft = `6px solid ${SEAT_COLORS[lc.who]}`;
-      const head = el('b', undefined, `${lc.deck} · ${lc.title}`);
-      if (lc.who !== null) {
-        const tag = el('span', 'fw-drawn-who', s.players[lc.who].name);
-        tag.style.background = SEAT_COLORS[lc.who];
-        head.prepend(tag);
+    if (info) {
+      if (result) info.prepend(el('div', 'fw-result', result));
+      if (ask) box.insertBefore(info, acts);
+      else box.append(info);
+    } else if (this.lastCard || result) {
+      const c = el('div', 'fw-drawn');
+      const lc = this.lastCard;
+      let rest = result;
+      if (lc) {
+        // 前面带上碰上这件事的好汉名字和本家颜色
+        if (lc.who !== null) c.style.borderLeft = `6px solid ${SEAT_COLORS[lc.who]}`;
+        const head = el('b', undefined, `${lc.deck} · ${lc.title}`);
+        if (lc.who !== null) {
+          const tag = el('span', 'fw-drawn-who', s.players[lc.who].name);
+          tag.style.background = SEAT_COLORS[lc.who];
+          head.prepend(tag);
+        }
+        c.append(head, el('div', undefined, lc.text));
+        // 结果就是这张卡、这件奇遇的：只留标题后面那句，卡上已经写了的不再重复
+        for (const t of [lc.title, `${lc.deck}：${lc.title}`]) {
+          if (rest === t) rest = '';
+          else if (rest.startsWith(`${t}：`)) rest = rest.slice(t.length + 1);
+        }
+        if (rest && lc.text.includes(rest.replace(/[。！]$/, ''))) rest = '';
       }
-      c.append(head, el('div', undefined, lc.text));
+      if (rest) c.append(el('div', 'fw-result', rest));
       box.append(c);
     }
     return box;
@@ -485,7 +504,24 @@ export const panelMethods = {
 
   logPanel(this: FuwengUI) {
     const s = this.g!.s;
+    // 日志区能收起 / 展开，只是高度不同（负责人 2026-12-10）
+    const wrap = el('div', `fw-logwrap${this.logOpen ? ' open' : ''}`);
+    const fold = el('button', 'fw-logfold', this.logOpen ? '收起 ▴' : '展开 ▾');
+    fold.type = 'button';
+    fold.onclick = () => {
+      this.logOpen = !this.logOpen;
+      saveJson(PREFS_KEY, { ...loadJson<Prefs>(PREFS_KEY), logOpen: this.logOpen });
+      this.logHeld = false;
+      this.render();
+    };
     const box = el('div', 'fw-log');
+    wrap.append(fold, box);
+    const hold = (on: boolean) => () => {
+      this.logHeld = on;
+    };
+    box.addEventListener('pointerdown', hold(true));
+    box.addEventListener('touchstart', hold(true), { passive: true });
+    for (const ev of ['pointerup', 'pointercancel', 'touchend', 'touchcancel']) box.addEventListener(ev, hold(false), { passive: true });
     // 负责人 2026-12-05：日志里的好汉名字用本家颜色、加框
     const names = s.players.map((p, i) => ({ name: p.name, i })).sort((a, b) => b.name.length - a.name.length);
     const re = names.length ? new RegExp(`(${names.map((n) => n.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`) : null;
@@ -505,7 +541,7 @@ export const panelMethods = {
       if (l.big) line.classList.add('fw-logbig');
       box.append(line);
     }
-    return box;
+    return wrap;
   },
 };
 
