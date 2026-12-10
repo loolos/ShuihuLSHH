@@ -7,6 +7,7 @@ import { REP_MAX, REP_TOP, TROOP_COST, TROOP_POWER, TROOP_REP } from './factions
 import type { Fuweng } from './game.ts';
 import { ARROW_POWER, ARROW_RANGE, AXE_FAIL, AXE_PCT, HERO_POWER, LU_HELP_POWER, RUAN_LAND_POWER, RUAN_NEAR, RUAN_ROB_POWER, RUAN_WATER, RUAN_WATER_POWER, REVENGE_FAIL, REVENGE_MUL } from './heroes.ts';
 import { BOUNTY_FAIL, BOUNTY_PER_STAR } from './law.ts';
+import { SEIZE_DEF } from './inns.ts';
 import type { Fight } from './types.ts';
 
 /** 掷一颗骰子比武：进攻方 a 点本事、防守方 d 点本事，平手算防守方赢；返回进攻方赢的机会 */
@@ -156,6 +157,8 @@ export const fightMethods = {
       if (this.s.level[f.tile!] >= MAX_LEVEL) add(dParts, '庄客护院', 1);
       // 负责人 2026-12-08：守寨的一方，自家每座山寨也 +1（山上兄弟下山帮着守）
       add(dParts, `自家水寨 ${this.fightCamps(f.def)} 座来援`, this.fightCamps(f.def));
+    } else if (f.kind === 'seize') {
+      add(dParts, '店主护店', SEIZE_DEF);
     } else if (f.kind === 'convoy') {
       if (P[f.def].convoy?.guard) add(dParts, '镖师', GUARD_POWER);
       if (f.troops) add(dParts, '调兵护纲', TROOP_POWER);
@@ -179,7 +182,7 @@ export const fightMethods = {
   powerText(this: Fuweng, f: Fight): string {
     const { aParts, dParts } = this.fightPower(f), P = this.s.players;
     const one = (k: number, parts: string[]) => `${P[k].name}：${parts.length ? parts.join('、') : '不加'}`;
-    return `${one(f.atk, aParts)}；${one(f.def, dParts)}；平手算${f.kind === 'convoy' ? '押运' : f.kind === 'raid' ? '守寨' : f.kind === 'revenge' ? '仇家' : f.kind === 'axe' ? '挨打' : '被拿'}的赢`;
+    return `${one(f.atk, aParts)}；${one(f.def, dParts)}；平手算${f.kind === 'convoy' ? '押运' : f.kind === 'raid' ? '守寨' : f.kind === 'seize' ? '店主' : f.kind === 'revenge' ? '仇家' : f.kind === 'axe' ? '挨打' : '被拿'}的赢`;
   },
 
   /** 进攻方赢的机会 */
@@ -234,6 +237,7 @@ export const fightMethods = {
     const atkWin = x + a > y + d;
     const convoy = f.kind === 'convoy';
     this.raidLulin = null;
+    if (f.kind === 'seize') return this.resolveSeize(f, x + a - (y + d), x, y, a, d, aParts, dParts);
     if (f.kind === 'raid') return this.resolveRaid(f, x + a - (y + d), x, y, a, d, aParts, dParts);
     this.beats.push({
       t: 'fight', who: f.atk, atkWin,

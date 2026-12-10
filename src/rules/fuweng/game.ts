@@ -18,6 +18,7 @@ import { BAIL, JAILBREAK_P, lawMethods } from './law.ts';
 import { PROMPTS } from './prompts.ts';
 import { SALT_MAX, SALT_MIN, SALT_START, saltMethods, SHANG_INN_BONUS, SHANG_PORTS, YIN_DIVIDEND } from './salt.ts';
 import { skillMethods } from './skills.ts';
+import { innMethods } from './inns.ts';
 import type { Beat, GameOptions, GameState, Player, Prompt, StepResult } from './types.ts';
 
 export class Fuweng {
@@ -65,6 +66,8 @@ export class Fuweng {
     g.s.sealed ??= {};
     g.s.queue ??= [];
     g.s.fight ??= null;
+    // 2026-12-10 景阳冈、快活林改成酒店：旧档里盖过的楼最多算扩建一次
+    BOARD.forEach((t, i) => { if (t.kind === 'inn' && g.s.level[i] > 1) g.s.level[i] = 1; });
     if (g.s.phase === 'choice' && !g.s.prompt && g.s.choice != null) {
       const e = EVENTS[g.s.choice];
       g.s.prompt = { kind: 'event', who: g.s.turn, title: e.title, text: e.text, options: e.options!.map((o, j) => ({ key: String(j), label: o.label })), ref: g.s.choice, resume: ARRIVE_STEPS, at: g.s.players[g.s.turn].pos };
@@ -724,7 +727,7 @@ export class Fuweng {
 }
 
 // 按玩法拆出去的方法装回 Fuweng 上
-type Mixins = typeof lawMethods & typeof convoyMethods & typeof saltMethods & typeof factionMethods & typeof fightMethods & typeof skillMethods & typeof estateMethods & typeof fxMethods & typeof aiMethods;
+type Mixins = typeof lawMethods & typeof convoyMethods & typeof saltMethods & typeof factionMethods & typeof fightMethods & typeof skillMethods & typeof estateMethods & typeof fxMethods & typeof aiMethods & typeof innMethods;
 export interface Fuweng extends Mixins {}
-Object.assign(Fuweng.prototype, lawMethods, convoyMethods, saltMethods, factionMethods, fightMethods, skillMethods, estateMethods, fxMethods, aiMethods);
+Object.assign(Fuweng.prototype, lawMethods, convoyMethods, saltMethods, factionMethods, fightMethods, skillMethods, estateMethods, fxMethods, aiMethods, innMethods);
 

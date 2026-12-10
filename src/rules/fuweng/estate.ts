@@ -146,6 +146,8 @@ export const estateMethods = {
         }
       }
     }
+    if (t.kind === 'inn') this.innTrick(who, i);
+    if (p.out) return;
     if (t.name === '浔阳楼' && this.rand() < INN_TRICK_P) {
       this.log(`${p.name}在${owner.name}的浔阳楼上喝多了，在粉壁上题了几句歪诗，被人告到官府。`, who);
       this.repFx(who, 'gov', -1);

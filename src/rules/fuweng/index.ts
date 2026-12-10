@@ -16,4 +16,5 @@ export * from './estate.ts';
 export * from './fx.ts';
 export * from './ai.ts';
 export * from './prompts.ts';
+export * from './inns.ts';
 export { Fuweng } from './game.ts';
