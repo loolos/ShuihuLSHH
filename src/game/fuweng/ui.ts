@@ -74,6 +74,8 @@ export class FuwengUI {
   lastMe = -1;
   /** 日志区展开着没有；手指 / 鼠标正按在日志上（这时重画不换掉日志，免得拖到一半跳回底下） */
   logOpen = false;
+  /** 地块说明展开着（全部规矩）还是简要（负责人 2026-12-10） */
+  tileOpen = false;
   logHeld = false;
   handTo = -1;
   expanded = new Set<number>();
