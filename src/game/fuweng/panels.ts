@@ -157,7 +157,8 @@ export const panelMethods = {
       box.append(acts);
       return box;
     }
-    box.append(el('div', 'fw-turn', `轮到 ${p.name}${this.youTag(s.turn)}${p.jail ? ' · 在牢城营' : ''}`));
+    const turnLine = el('div', 'fw-turn', `轮到 ${p.name}${this.youTag(s.turn)}${p.jail ? ' · 在牢城营' : ''}`);
+    box.append(turnLine);
     const ask = this.busy ? null : this.myPrompt();
     if (d.length) box.append(el('div', 'fw-dice', d.map((x) => DICE[x]).join(' ') + `  ${d.reduce((a, b) => a + b, 0)} 点`));
     const acts = el('div', 'fw-actions');
@@ -273,8 +274,8 @@ export const panelMethods = {
       const rest = result && (ask ? dedupe(result, [ask.title], ask.text) : result);
       // 和框里正文一样的字（负责人 2026-12-10：不要另起一个样式的栏）
       if (rest) info.prepend(el('div', 'fw-result', rest));
-      if (ask) box.insertBefore(info, acts);
-      else box.append(info);
+      // 消息框放在「轮到谁」前面（负责人 2026-12-10）
+      box.insertBefore(info, turnLine);
     } else if (this.lastCard || result) {
       const c = el('div', 'fw-drawn');
       const lc = this.lastCard;
@@ -293,7 +294,7 @@ export const panelMethods = {
         rest = dedupe(rest, [lc.title, `${lc.deck}：${lc.title}`], lc.text);
       }
       if (rest) c.append(el('div', 'fw-result', rest));
-      box.append(c);
+      box.insertBefore(c, turnLine);
     }
     return box;
   },
