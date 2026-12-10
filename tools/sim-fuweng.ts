@@ -5,9 +5,9 @@ import { fork } from 'node:child_process';
 import { availableParallelism } from 'node:os';
 import { Fuweng, HEROES } from '../src/rules/fuweng/index.ts';
 
-type Row = { n: number; w: number; rank: number; top: number; worth: number; out: number };
+type Row = { n: number; w: number; rank: number; top: number; worth: number; out: number; last: number; sq: number };
 const ids = HEROES.map((h) => h.id);
-const empty = () => Object.fromEntries(ids.map((id) => [id, { n: 0, w: 0, rank: 0, top: 0, worth: 0, out: 0 }])) as Record<string, Row>;
+const empty = () => Object.fromEntries(ids.map((id) => [id, { n: 0, w: 0, rank: 0, top: 0, worth: 0, out: 0, last: 0, sq: 0 }])) as Record<string, Row>;
 
 function run(from: number, to: number, rounds: number, board: 'small' | 'big'): Record<string, Row> {
   const seats = board === 'big' ? 8 : 4, st = empty();
@@ -26,7 +26,7 @@ function run(from: number, to: number, rounds: number, board: 'small' | 'big'): 
     const order = g.s.players.map((_, i) => i).sort((a, b) => (a === g.s.winner ? -1 : b === g.s.winner ? 1 : outAt[b] - outAt[a] || g.worth(b) - g.worth(a)));
     order.forEach((i, rank) => {
       const p = g.s.players[i], s = st[p.hero];
-      s.n++; s.rank += rank + 1; if (rank === 0) s.w++; if (rank < seats / 2) s.top++;
+      s.n++; s.rank += rank + 1; s.sq += (rank + 1) ** 2; if (rank === seats - 1) s.last++; if (rank === 0) s.w++; if (rank < seats / 2) s.top++;
       s.worth += p.out ? 0 : g.worth(i); if (p.out) s.out++;
     });
   }
@@ -53,5 +53,5 @@ for (const p of parts) for (const id of ids) for (const k of Object.keys(st[id])
 console.log(`${games} 局 × ${rounds} 轮，${seats} 家随机（${board === 'big' ? '大棋盘，' : ''}平均名次中间值 ${((seats + 1) / 2).toFixed(1)}，期望胜率 ${(100 / seats).toFixed(1)}%）`);
 for (const id of ids.sort((a, b) => st[a].rank / st[a].n - st[b].rank / st[b].n)) {
   const s = st[id];
-  console.log(`${id.padEnd(10)} 名次 ${(s.rank / s.n).toFixed(2)}  胜 ${(100 * s.w / s.n).toFixed(1)}%  前一半 ${(100 * s.top / s.n).toFixed(0)}%  平均身家 ${Math.round(s.worth / s.n)}  破产 ${(100 * s.out / s.n).toFixed(0)}%  (${s.n})`);
+  console.log(`${id.padEnd(10)} 名次 ${(s.rank / s.n).toFixed(2)}  胜 ${(100 * s.w / s.n).toFixed(1)}%  前一半 ${(100 * s.top / s.n).toFixed(0)}%  垫底 ${(100 * s.last / s.n).toFixed(1)}%  名次标准差 ${Math.sqrt(s.sq / s.n - (s.rank / s.n) ** 2).toFixed(2)}  平均身家 ${Math.round(s.worth / s.n)}  破产 ${(100 * s.out / s.n).toFixed(0)}%  (${s.n})`);
 }
