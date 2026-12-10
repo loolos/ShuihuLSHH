@@ -259,8 +259,7 @@ export const panelMethods = {
     } else if (p.human && !this.busy && s.phase === 'buy') info = this.tileInfo(p.pos, true);
     else if (this.landing() !== null) {
       // 吴用看落点：带上那一格的说明（不要「收起」）
-      info = this.tileInfo(this.landing()!, false);
-      info.querySelector(':scope > button')?.remove();
+      info = this.tileInfo(this.landing()!, false, false);
     }
     // 结果和框里的标题、正文重复的部分去掉（负责人 2026-12-10：选择框上面又写了一遍「路见不平」）
     const dedupe = (r: string, titles: string[], text: string) => {
@@ -317,8 +316,10 @@ export const panelMethods = {
   },
 
   /** 点格子看说明；compact = 买地 / 盖楼时附在按钮上面 */
-  tileInfo(this: FuwengUI, i: number, compact = false) {
+  tileInfo(this: FuwengUI, i: number, compact = false, closable = true) {
     const g = this.g!, s = g.s, t = BOARD[i];
+    // 点开的地块、吴用看落点：先显示简要（主人、建筑、过路银、别的效果一句话），点「展开」才列全（负责人 2026-12-10）
+    if (!compact && !this.tileOpen) return this.tileBrief(i, closable);
     const box = el('div', 'fw-info');
     if (!compact) box.append(el('b', undefined, t.name));
     box.append(el('div', 'fw-note', t.note));
@@ -356,14 +357,55 @@ export const panelMethods = {
         box.append(ul);
       }
     }
-    if (!compact) {
-      const close = el('button', undefined, '收起');
+    if (!compact) box.append(this.tileActs(closable));
+    return box;
+  },
+
+  /** 地块说明下面的按钮：展开 / 简要，（点开的地块）关掉 */
+  tileActs(this: FuwengUI, closable: boolean) {
+    const acts = el('div', 'fw-actions');
+    const fold = el('button', undefined, this.tileOpen ? '简要 ▴' : '展开 ▾');
+    fold.type = 'button';
+    fold.onclick = (e) => {
+      e.stopPropagation();
+      this.tileOpen = !this.tileOpen;
+      this.render();
+    };
+    acts.append(fold);
+    if (closable) {
+      const close = el('button', undefined, '关掉');
       close.type = 'button';
       close.onclick = () => this.select(null);
-      const acts = el('div', 'fw-actions');
       acts.append(close);
-      box.append(acts);
     }
+    return acts;
+  },
+
+  /** 地块简要：名字、主人和建筑、你停下要交的过路银，别的效果一句话 */
+  tileBrief(this: FuwengUI, i: number, closable: boolean) {
+    const g = this.g!, s = g.s, t = BOARD[i], o = s.owner[i], me = this.meSeat();
+    const box = el('div', 'fw-info fw-brief');
+    box.append(el('b', undefined, t.name));
+    const lines: string[] = [];
+    if (t.price) {
+      if (o === null) lines.push(`无主，地价 ${t.price} 两`);
+      else {
+        lines.push(`主人：${s.players[o].name}${o === me ? '（自家）' : ''} · ${s.level[i] ? levelName(i, s.level[i], g.isAlt(i)) : t.kind === 'town' ? '空地' : t.kind === 'camp' ? '山寨' : '酒店'}`);
+        if (g.isSealed(i)) lines.push('贴着封条，不收过路银');
+        else if (me >= 0 && o !== me) lines.push(`你停下交过路银 ${g.rentDue(me, i)} 两`);
+        else lines.push(`过路银 ${g.rent(i)} 两`);
+      }
+    } else if (t.kind === 'tax' && me >= 0) lines.push(`你停下要交课税 ${s.players[me].rep.gov >= 2 ? 0 : g.taxOf(i, me)} 两`);
+    else lines.push(t.note.split('。')[0] + '。');
+    const extra: string[] = [];
+    for (const m of MISSIONS) if (m.from === t.name) extra.push(`可接${m.name}`);
+    if (SALT_BUY_AT.includes(t.name)) extra.push(`买盐引 ${s.salt} 两一张`);
+    if (SALT_SELL_AT.includes(t.name)) extra.push(`兑盐引 ${s.salt + SALT_PROFIT} 两一张`);
+    if (DONATE_PLACES[t.name] && g.open('power')) extra.push(`可结交${FACTION_NAMES[DONATE_PLACES[t.name].f]}`);
+    if (s.players.some((p) => p.hero === 'ruan') && g.waterZone(i)) extra.push('阮氏三雄的水边');
+    if (extra.length) lines.push(extra.join('；'));
+    for (const l of lines) box.append(el('div', undefined, l));
+    box.append(this.tileActs(closable));
     return box;
   },
 
