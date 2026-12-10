@@ -36,6 +36,8 @@ export interface Player {
   shield?: number;
   /** 武松记的仇（负责人 2026-12-06：有仇必报）：仇家、那笔账、到第几轮为止、怎么结的仇 */
   grudge?: { who: number; amt: number; until: number; why: string };
+  /** 负责人 2026-12-10：最多记金额最大的两个仇家（按仇家座次），各管各的回合；旧档的 grudge 读档时搬进来 */
+  grudges?: Record<number, { amt: number; until: number; why: string }>;
   /** 武松的醉意（三碗不过冈）：几碗（每碗比武 +1），打一架就用完（负责人 2026-12-06） */
   drunk?: { n: number };
   /** 李逵掷出对子：斧劲上来，下一场比武 +1，打一架就用完（负责人 2026-12-06） */
