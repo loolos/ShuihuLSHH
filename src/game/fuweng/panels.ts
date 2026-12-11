@@ -167,7 +167,13 @@ export const panelMethods = {
       acts.classList.add('fw-choices');
       // 几个真人轮流：写明该谁选（负责人 2026-12-10）
       if (this.multi()) acts.append(el('span', 'fw-wait', `请玩家 ${this.playerNo(ask.who)} · ${s.players[ask.who].name}选：`));
-      ask.options.forEach((o, k) => acts.append(this.btn(o.label, () => g.choose(k), k === 0)));
+      // 帮劫帮护、悬赏拿人在对决画面里选（负责人 2026-12-11）；关掉了这里可以再打开
+      if (ask.kind === 'join' || ask.kind === 'bounty' || ask.kind === 'convoy') {
+        const b = el('button', 'primary', ask.kind === 'join' ? '选边站' : ask.kind === 'bounty' ? '看看拿不拿' : '看看劫不劫');
+        b.type = 'button';
+        b.onclick = () => this.faceoff(ask);
+        acts.append(b);
+      } else ask.options.forEach((o, k) => acts.append(this.btn(o.label, () => g.choose(k), k === 0)));
     } else if (p.human && !this.busy) {
       if (s.phase === 'start') {
         if (p.jail) {
