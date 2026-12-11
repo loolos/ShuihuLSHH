@@ -24,6 +24,7 @@ export const ARRIVE: ((this: Fuweng, who: number) => StepResult)[] = [
   /* 13 课税格瞒田漏税 */ function (who) { return this.offerDodge(who); },
   /* 14 吃官司花钱消灾 */ function (who) { return this.offerAtone(who); },
   /* 15 朱贵酒店店主号箭送船 */ function (who) { return this.offerArrow(who); },
+  /* 16 鲁智深倒拔垂杨柳 */ function (who) { return this.offerWillow(who); },
 ];
 /** 走完所有步骤（选完事以后不用再接着问了） */
 export const ARRIVE_STEPS = ARRIVE.length;

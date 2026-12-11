@@ -3,7 +3,7 @@
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
 import { BOARD, levelCost, levelName } from './board.ts';
 import type { Fuweng } from './game.ts';
-import { AXE_FAIL, AXE_PCT, BREAK_NEED, DRINK_COST, DRUNK_MAX, GRUDGE_MAX, GRUDGE_ROUNDS, HERO_POWER, RAZE_P, RAZE_PAY, RESCUE_FEE, RESCUE_NEED, RESCUE_NEED_EACH, REVENGE_FAIL, REVENGE_MUL, STEAL_FRONT_PCT, STEAL_PCT } from './heroes.ts';
+import { AXE_FAIL, AXE_PCT, BREAK_NEED, DRINK_COST, DRUNK_MAX, GRUDGE_MAX, GRUDGE_ROUNDS, HERO_POWER, RAZE_P, RAZE_PAY, RESCUE_FEE, RESCUE_NEED, RESCUE_NEED_EACH, REVENGE_FAIL, REVENGE_MUL, STEAL_FRONT_PCT, STEAL_PCT, WILLOW_NEED } from './heroes.ts';
 import type { Player, Prompt, PromptRules } from './types.ts';
 
 export const skillMethods = {
@@ -98,6 +98,17 @@ export const skillMethods = {
     this.event(who, '黑旋风性起', `${p.name}在${t.name}吃醉了酒，不分青红皂白抡起板斧，把${mine ? '自家' : `${s.players[o].name}家`}的${from}砍塌了一层${s.level[i] ? `，只剩${levelName(i, s.level[i])}` : '，成了空地'}。${pay ? `赔给${s.players[o].name} ${pay} 两。` : ''}`);
     if (pay) this.charge(who, pay, o);
     if (!mine) this.grudge(o, who, this.inf(levelCost(i)), '砍了他家的楼');
+  },
+
+  /** 鲁智深倒拔垂杨柳（负责人 2026-12-11）：停在别家盖了楼的州县上，可以掷骰拔掉一级楼，不赔钱，拔倒了官府 -1 */
+  offerWillow(this: Fuweng, who: number): 'go' | 'ask' {
+    const s = this.s, p = s.players[who], i = p.pos, t = BOARD[i], o = s.owner[i];
+    if (p.hero !== 'luzhishen' || p.jail || p.out || !(p.willow ?? 0) || t.kind !== 'town' || o === null || o === who || !s.level[i]) return 'go';
+    return this.ask({
+      kind: 'willow', who, other: o, title: '倒拔垂杨柳',
+      text: `${s.players[o].name}在${t.name}盖了${levelName(i, s.level[i])}。鲁智深可以使出倒拔垂杨柳的蛮力，把它掀掉一层：掷一颗骰子，${WILLOW_NEED} 点以上拔得动，拆掉一级楼、不赔钱，但官府 -1；拔不动白费力气。每回经过梁山泊攒一次力气，最多存 1 次（现在 ${p.willow} 次）。`,
+      options: [{ key: 'pull', label: `倒拔垂杨柳（${WILLOW_NEED} 点以上拆一级，官府 -1）` }, { key: 'no', label: '算了' }],
+    });
   },
 
   /** 劫法场掷骰的加值：本事、斧劲、绿林兄弟接应 */
@@ -224,6 +235,30 @@ export const skillPrompts: PromptRules = {
       if (key === 'no') return 0;
       const b = Number(key), want = P.some((_, k) => this.grudgeOf(who, k)) || P.some((q) => q.convoy && !q.out) ? 40 : 12;
       return want * b - this.inf(DRINK_COST) * b - ((b - 1) / 6) * 80;
+    },
+  },
+  willow: {
+    choose(this: Fuweng, key: string, pr: Prompt, who: number) {
+      if (key !== 'pull') return;
+      const s = this.s, p = s.players[who], i = p.pos, t = BOARD[i], o = pr.other!;
+      p.willow = Math.max(0, (p.willow ?? 0) - 1);
+      const d = this.die();
+      if (d < WILLOW_NEED || !s.level[i]) {
+        this.event(who, '倒拔垂杨柳', `${p.name}抱住${s.players[o].name}家的${levelName(i, s.level[i])}使劲一拔，掷 ${d} 点，没拔动。`);
+        return;
+      }
+      const from = levelName(i, s.level[i]);
+      s.level[i]--;
+      this.event(who, '倒拔垂杨柳', `${p.name}掷 ${d} 点，抱住${s.players[o].name}在${t.name}的${from}，连根拔起，掀掉了一层${s.level[i] ? `，只剩${levelName(i, s.level[i])}` : '，成了空地'}。官府 -1。`);
+      this.repFx(who, 'gov', -1);
+      this.grudge(o, who, this.inf(levelCost(i)), '拆了他家的楼');
+    },
+    ai(this: Fuweng, pr: Prompt, key: string, who: number) {
+      if (key !== 'pull') return 0;
+      // 电脑只拆身家在前一半的人家，自己官府不到 +1 不拆（免得被通缉）
+      if (!this.ahead(pr.other!) || this.s.players[who].rep.gov < 1) return -1000;
+      const i = this.s.players[who].pos, odds = (7 - WILLOW_NEED) / 6;
+      return odds * (this.inf(levelCost(i)) * 1.5 + this.repValue(who, 'gov', -1));
     },
   },
   steal: {
