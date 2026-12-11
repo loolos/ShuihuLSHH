@@ -3,7 +3,7 @@
 // 各玩法拆在同目录的文件里（law / convoy / salt / factions / fight / skills / estate / fx / ai），方法装回 Fuweng.prototype。
 import { aiMethods } from './ai.ts';
 import { ARRIVE, ARRIVE_STEPS } from './arrive.ts';
-import { BOARD, JAIL, levelCost, useBoard } from './board.ts';
+import { BOARD, JAIL, LEVEL_NAMES, levelCost, maxLevelOf, useBoard } from './board.ts';
 import { fallOrder, inJk, JK_END, JK_START, lastRound, zoneOf, ZONE_NAMES } from './zones.ts';
 import { BAR_START, JK_PASS_RATE } from './war.ts';
 import { dateOf, festivalOf, JINGKANG_ROUND, UNLOCK, UNLOCK_NOTES, type UnlockId, WATER_TILES } from './calendar.ts';
@@ -23,6 +23,9 @@ import { skillMethods } from './skills.ts';
 import { innMethods } from './inns.ts';
 import { warMethods } from './war.ts';
 import type { Beat, GameOptions, GameState, Player, Prompt, StepResult } from './types.ts';
+
+/** 直接从靖康以后开局：分出去的州县占几成、楼最高几级（负责人 2026-12-11） */
+export const JK_DEAL_SHARE = 0.85, JK_DEAL_TOP = 4;
 
 export class Fuweng {
   s: GameState;
@@ -149,24 +152,33 @@ export class Fuweng {
    * 每家块数一样；按地价从高到低蛇形轮着挑，地价总和接近；不让一家凑齐一整组；每家挑的第二、四……块盖一级。
    */
   jkDeal() {
+    // 负责人 2026-12-11：直接从靖康以后开局时，大部分州县（约八成五）都已经有主，楼高高低低；
+    // 每家分到的块数一样、楼的层数是同一组（0 到 4 级打散），地价和楼钱的差额用现银补齐
     const s = this.s, n = s.players.length;
     const towns = BOARD.map((t, i) => ({ t, i })).filter(({ t }) => t.kind === 'town').sort((a, b) => b.t.price! - a.t.price! || this.rand() - 0.5);
-    const per = Math.max(1, Math.floor(towns.length / 2 / n));
+    const per = Math.max(1, Math.floor((towns.length * JK_DEAL_SHARE) / n));
     const order = s.players.map((_, k) => k).sort(() => this.rand() - 0.5);
-    const got = s.players.map(() => 0);
+    const mine: number[][] = s.players.map(() => []);
     for (let r = 0; r < per; r++) {
       const seq = r % 2 ? [...order].reverse() : order;
       for (const k of seq) {
-        const pick = towns.find(({ t, i }) => s.owner[i] === null && !this.groupTiles(t.group!).every((j) => j === i || s.owner[j] === k));
+        const free = towns.filter(({ i }) => s.owner[i] === null);
+        const pick = free.find(({ t, i }) => !this.groupTiles(t.group!).every((j) => j === i || s.owner[j] === k)) ?? free[0];
         if (!pick) continue;
         s.owner[pick.i] = k;
-        if (++got[k] % 2 === 0) s.level[pick.i] = 1;
+        mine[k].push(pick.i);
       }
     }
+    // 楼的层数：每家同一组，0 到 JK_DEAL_TOP 级摊开，再随机分给自家的地
+    const lv = Array.from({ length: per }, (_, j) => Math.min(JK_DEAL_TOP, Math.floor((j * (JK_DEAL_TOP + 1)) / per)));
+    mine.forEach((tiles) => {
+      const ls = [...lv].sort(() => this.rand() - 0.5);
+      tiles.forEach((i, j) => (s.level[i] = Math.min(ls[j] ?? 0, maxLevelOf(i))));
+    });
     // 地价不一样的差额用现银补齐（只补分到的地，柴进本来多带的钱照旧）
     const top = Math.max(...s.players.map((_, k) => this.estateOf(k)));
     s.players.forEach((p, k) => (p.cash += top - this.estateOf(k)));
-    this.log(`开局分了家产：每家 ${per} 块州县，${per > 1 ? '其中一半盖了一级，' : ''}地价少的多给现银补齐，其余的地还空着。`);
+    this.log(`开局分了家产：每家 ${per} 块州县，楼从空地到${LEVEL_NAMES[JK_DEAL_TOP]}高高低低，每家的层数一样；地价和楼钱少的多给现银补齐，剩下 ${towns.length - per * n} 块还空着。`);
   }
 
   /** 这一局打了几轮（直接从靖康以后开局的从第 97 轮算第 1 轮） */
