@@ -271,6 +271,11 @@ export const fightMethods = {
           }
           this.repFx(k, 'lulin', k === f.atk ? leaderLulin(m.reward) : 1); // 主犯在绿林里出了名，劫大纲名气更大
         }
+        // 负责人 2026-12-11：鲁智深拔刀相助有回报——帮着劫成了，主犯也跟着在绿林里多 +1
+        for (const k of f.atks) if (P[k].hero === 'luzhishen') {
+          this.log(`${P[k].name}拔刀相助，江湖上都说${P[f.atk].name}请得动花和尚。`, f.atk);
+          this.repFx(f.atk, 'lulin', 1);
+        }
         this.log(`${P[f.def].name}失陷官物，和误期一样罚银 ${this.inf(MISSION_FINE)} 两。`, f.def);
         this.charge(f.def, this.inf(MISSION_FINE), null);
         this.repFx(f.def, 'gov', -1);
@@ -284,7 +289,12 @@ export const fightMethods = {
         }
         for (const k of f.defs) {
           this.charge(f.def, this.inf(HELP_FEE), k);
-          this.repFx(k, this.rand() < 0.5 ? 'gov' : 'shang', 1); // 负责人 2026-12-06：谢银之外官府或商帮随机 +1（原先不加声望，电脑八成五都帮劫）
+          // 负责人 2026-12-11：鲁智深拔刀相助有回报——帮着护住了，他和押运的都官府 +1
+          if (P[k].hero === 'luzhishen') {
+            this.log(`${P[k].name}拔刀相助护住了${m.name}，官府记下了他和${P[f.def].name}的功劳。`, k);
+            this.repFx(k, 'gov', 1);
+            this.repFx(f.def, 'gov', 1);
+          } else this.repFx(k, this.rand() < 0.5 ? 'gov' : 'shang', 1); // 负责人 2026-12-06：谢银之外官府或商帮随机 +1（原先不加声望，电脑八成五都帮劫）
         }
         // 负责人 2026-12-06：骰子输得多，主犯直接坐牢（帮手不坐）
         if (caught && !P[f.atk].out) {

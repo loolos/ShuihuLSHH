@@ -1180,6 +1180,28 @@ describe('水浒大富翁 · 宋代玩法', () => {
     expect(P[0].rep).toEqual(rep2);
   });
 
+  it('鲁智深倒拔垂杨柳：停在别家盖了楼的州县上，4 点以上拆一级、官府 -1；用掉后过梁山泊补上（负责人 2026-12-11）', () => {
+    const g = new Fuweng({ seats: seats(['luzhishen', 'wuyong']), rounds: 0, seed: 1 });
+    const [l] = g.s.players, i = tile('阳谷县');
+    g.s.owner[i] = 1; g.s.level[i] = 2;
+    l.pos = i;
+    expect(l.willow).toBe(1);
+    expect((g as any).offerWillow(0)).toBe('ask');
+    expect(g.s.prompt?.kind).toBe('willow');
+    (g as any).die = () => 5;
+    const gov = l.rep.gov;
+    g.s.phase = 'choice';
+    g.choose(0);
+    expect(g.s.level[i]).toBe(1);
+    expect(l.rep.gov).toBe(gov - 1);
+    expect(l.willow).toBe(0);
+    expect((g as any).offerWillow(0)).toBe('go');
+    g.passGo(0);
+    expect(l.willow).toBe(1);
+    g.s.owner[i] = 0; // 自己的地不拔
+    expect((g as any).offerWillow(0)).toBe('go');
+  });
+
   it('一路上碰到好几个通缉犯，拿通缉星最多的那个（负责人 2026-12-10）', () => {
     const g = new Fuweng({ seats: seats(['wusong', 'songjiang', 'wuyong', 'linchong']), rounds: 0, seed: 6 });
     const [, a, b, c] = g.s.players;

@@ -13,7 +13,7 @@ import { EVENTS, type Fx } from './events.ts';
 import { type Faction, factionMethods, LULIN_FOE_ROB, REP_TOP } from './factions.ts';
 import { fightMethods } from './fight.ts';
 import { fxMethods } from './fx.ts';
-import { CHAIJIN_BUILD_PER_STOP, CHAIJIN_GIFT, CHAIJIN_GIFT_BIG, heroOf, SONGJIANG_BONUS, SONGJIANG_LULIN_CAP, SONGJIANG_PER_ROUND, startRep, JIAMA_MAX, WUYONG_MAX, WUYONG_REFILL_LAPS, WUYONG_REROLLS } from './heroes.ts';
+import { CHAIJIN_BUILD_PER_STOP, CHAIJIN_GIFT, CHAIJIN_GIFT_BIG, heroOf, SONGJIANG_BONUS, SONGJIANG_LULIN_CAP, SONGJIANG_PER_ROUND, startRep, JIAMA_MAX, WILLOW_MAX, WUYONG_MAX, WUYONG_REFILL_LAPS, WUYONG_REROLLS } from './heroes.ts';
 import { BAIL, JAILBREAK_P, lawMethods } from './law.ts';
 import { PROMPTS } from './prompts.ts';
 import { SALT_LATE, SALT_MAX, SALT_MIN, SALT_START, saltMethods, SHANG_INN_BONUS, SHANG_PORTS, YIN_DIVIDEND } from './salt.ts';
@@ -69,6 +69,7 @@ export class Fuweng {
       }
     }
     g.s.salt ??= SALT_START;
+    for (const p of g.s.players) if (p.hero === 'luzhishen') p.willow ??= WILLOW_MAX; // 2026-12-11 以前的存档没有倒拔垂杨柳
     g.s.sealed ??= {};
     g.s.queue ??= [];
     g.s.fight ??= null;
@@ -97,6 +98,7 @@ export class Fuweng {
         out: false,
         rerolls: x.hero === 'wuyong' ? WUYONG_REROLLS : 0,
         jiama: x.hero === 'daizong' ? JIAMA_MAX : undefined,
+        willow: x.hero === 'luzhishen' ? WILLOW_MAX : undefined,
         pardons: 0,
         skip: false,
         doubles: 0,
@@ -431,6 +433,10 @@ export class Fuweng {
     if (p.hero === 'songjiang' && p.rep.lulin < SONGJIANG_LULIN_CAP) {
       this.log(`山寨众头领越发敬服${p.name}。`, who);
       this.repFx(who, 'lulin', 1);
+    }
+    if (p.hero === 'luzhishen' && (p.willow ?? 0) < WILLOW_MAX) {
+      p.willow = WILLOW_MAX;
+      this.log(`${p.name}回到梁山泊歇了口气，又攒足了倒拔垂杨柳的力气。`, who);
     }
     if (p.hero === 'daizong' && (p.jiama ?? 0) < JIAMA_MAX) {
       p.jiama = JIAMA_MAX;

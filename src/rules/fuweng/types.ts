@@ -24,6 +24,8 @@ export interface Player {
   wit?: number;
   /** 戴宗四甲马（负责人 2026-12-10）：还能用几次一次掷 4 颗骰子；经过梁山泊补满，最多 1 次 */
   jiama?: number;
+  /** 鲁智深倒拔垂杨柳还能用几次 */
+  willow?: number;
   pardons: number;
   skip: boolean;
   /** 本回合掷出对子的次数 */
@@ -56,7 +58,7 @@ export interface Convoy {
   guard: boolean;
 }
 
-export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate' | 'steal' | 'revenge' | 'drink' | 'axe' | 'rescue' | 'dodge' | 'hide' | 'rigSalt' | 'atone' | 'boat';
+export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate' | 'steal' | 'revenge' | 'drink' | 'axe' | 'rescue' | 'dodge' | 'hide' | 'rigSalt' | 'atone' | 'boat' | 'willow';
 
 /** 等人做的选择；who 不一定是当前回合的人（路过的押运队、被拿的人、帮哪一边） */
 export interface Prompt {
