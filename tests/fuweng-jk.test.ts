@@ -252,23 +252,32 @@ describe('水浒大富翁 · 抗金降金', () => {
     const gt = at('高唐州');
     const f = g.newFront([gt], 'jin', 'jin', '测试');
     g.s.fronts.push(f);
-    const p = g.s.players[0];
+    const p = g.s.players[1];
     p.jail = 0; p.cash = 2000;
     p.pos = at('江州');
-    expect(keys(g, 0)).toEqual([]);
+    expect(keys(g, 1)).toEqual([]);
     p.pos = gt;
-    expect(keys(g, 0)).toEqual(['donate', 'fight', 'guide', 'grain']);
-    g.s.turn = 0;
-    g.offerWar(0);
+    expect(keys(g, 1)).toEqual(['donate', 'fight', 'guide', 'grain']);
+    g.s.turn = 1;
+    g.offerWar(1);
     const gov = p.rep.gov, c = p.cash;
     pick(g, 'donate');
     expect(f.song).toBe(1);
     expect(p.rep.gov).toBe(gov + 1);
     expect(p.cash).toBe(c - g.inf(100));
-    g.offerWar(0);
+    g.offerWar(1);
     pick(g, 'guide');
     expect(f.jin).toBe(2);
-    expect(f.credit[0]).toEqual([1, 2]);
+    expect(f.credit[1]).toEqual([1, 2]);
+  });
+
+  it('宋江只能帮宋', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 31, board: 'big', jk: 'late' });
+    const gt = at('高唐州');
+    g.s.fronts = [g.newFront([gt], 'jin', 'jin', '测试')];
+    const k = g.s.players.findIndex((p) => p.hero === 'songjiang'), p = g.s.players[k];
+    p.jail = 0; p.cash = 2000; p.pos = gt;
+    expect(keys(g, k)).toEqual(['donate', 'fight']);
   });
 
   it('靖康以后开局：大约一半州县分给各家，块数一样、地产补齐，没人凑齐一组', () => {
