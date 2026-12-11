@@ -583,6 +583,7 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 .fw-duel-side.lose { opacity: 0.45; }
 .fw-duel-result { margin-top: 12px; color: #f6e7c1; }
 .fw-faceoff { cursor: default; }
+.fw-faceoff-who { display: inline-block; margin: 0 auto 8px; padding: 3px 12px; border: 2px solid; border-radius: 14px; color: #f2c94c; font-weight: bold; }
 .fw-faceoff-text { color: #f6e7c1; margin-bottom: 10px; line-height: 1.5; }
 .fw-faceoff .fw-duel-side button { margin-top: 6px; }
 .fw-faceoff-acts { justify-content: center; margin-top: 12px; }
