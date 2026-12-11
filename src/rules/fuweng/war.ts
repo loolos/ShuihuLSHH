@@ -34,6 +34,8 @@ export const BAR_MAX = 10, BAR_START = -4;
 export const DRAG_MAX = 3;
 /** 好汉每出 1 点战功，战力条往那边走多少（负责人 2026-12-11：好汉做的事都推战力条） */
 export const BAR_PER_PT = 0.1;
+/** 前期在战区真去打（比武、带路）的每点战功补 / 砍这处多少个月的血 */
+export const HP_PER_PT = 0.25;
 /** 战力条决定沦陷快慢：每月战役倒数走多少个月（金强 10 时 2 个月，宋强 10 时半个月） */
 export function warPace(bar: number): number {
   return bar < 0 ? 1 + -bar / 10 : 1 - bar / 20;
@@ -149,12 +151,14 @@ export const warMethods = {
   /** 两边每月的兵力：看战力条 */
   frontBase(this: Fuweng): { song: number; jin: number } {
     const b = this.s.bar ?? BAR_START;
+    // 拉锯时两边差不多（负责人 2026-12-11）：两边各 2，战力条只管快慢和谁进攻
+    if (inStale(this.s)) return { song: 2, jin: 2 };
     return { song: b >= 4 ? 3 : b >= -2 ? 2 : 1, jin: b <= -4 ? 3 : b <= 2 ? 2 : 1 };
   },
 
   newFront(this: Fuweng, tiles: number[], att: 'jin' | 'song', to: Zone, why: string): Front {
     const stale = inStale(this.s), b = this.s.bar ?? BAR_START;
-    const left = stale ? STALE_LEN : 4 + (b >= 0 ? 1 : 0) + Math.floor(this.rand() * 2);
+    const left = stale ? STALE_LEN : 5 + (b >= 0 ? 1 : 0) + Math.floor(this.rand() * 2);
     return { tiles, att, to, why, left, len: left, song: 0, jin: 0, mSong: 0, mJin: 0, drag: 0, credit: {} };
   },
 
@@ -192,7 +196,7 @@ export const warMethods = {
   /** 拉锯：在宋和金交界处挑一块地开战役，谁攻看战力条 */
   borderFront(this: Fuweng): Front | null {
     const s = this.s, n = BOARD.length, b = s.bar ?? BAR_START;
-    const jinAtt = this.rand() < 0.5 - b / 20;
+    const jinAtt = this.rand() < 0.5 - b / 40;
     const near = (i: number, z: Zone) => {
       for (let d = -3; d <= 3; d++) {
         const k = (i + d + n) % n;
@@ -219,7 +223,11 @@ export const warMethods = {
   /** 好汉出的力：推战力条；捐钱、献粮（at 不给）平分给所有在打的战役，真去打的（at）全归那一场（负责人 2026-12-11） */
   heroWar(this: Fuweng, side: 'song' | 'jin', n: number, who: number, at?: Front): string {
     const s = this.s, fs = at ? [at] : s.fronts ?? [];
-    for (const f of fs) this.warAdd(f, side, n / fs.length, who);
+    for (const f of fs) {
+      this.warAdd(f, side, n / fs.length, who);
+      // 前期真去打的：每点战功补 / 砍这处的血 HP_PER_PT 个月，补不过开战时的血（负责人 2026-12-11：战区像一条血槽）
+      if (at && !inStale(s) && f.att === 'jin') f.left = Math.max(0, Math.min(f.len ?? f.left, f.left + (side === 'song' ? 1 : -1) * n * HP_PER_PT));
+    }
     const old = s.bar ?? BAR_START;
     s.bar = Math.max(-BAR_MAX, Math.min(BAR_MAX, old + (side === 'song' ? 1 : -1) * n * BAR_PER_PT));
     const where = at ? '' : fs.length > 1 ? `，平分给 ${fs.length} 场战役各 ${pts(n / fs.length)}` : '';
@@ -233,11 +241,14 @@ export const warMethods = {
     for (const f of s.fronts ?? []) {
       this.warAdd(f, 'song', base.song);
       this.warAdd(f, 'jin', base.jin);
+      // 站边：只在前期算；拉锯时不算（负责人 2026-12-11：两边效率平衡些，金国 +3 的人远比宋廷 +3 的多）
+      const sides = { song: [] as number[], jin: [] as number[] };
       s.players.forEach((p, k) => {
         if (p.out || p.jail) return;
-        if (p.rep.gov >= SIDE_REP) this.warAdd(f, 'song', 1, k);
-        if (p.rep.jin >= SIDE_REP) this.warAdd(f, 'jin', 1, k);
+        if (p.rep.gov >= SIDE_REP) sides.song.push(k);
+        if (p.rep.jin >= SIDE_REP) sides.jin.push(k);
       });
+      if (!stale) for (const side of ['song', 'jin'] as const) for (const k of sides[side]) this.warAdd(f, side, 1, k);
       if (f.mJin > f.mSong) {
         const razed: string[] = [];
         for (const i of f.tiles) if (s.level[i] > 0) {
@@ -253,12 +264,7 @@ export const warMethods = {
       if (f.left > 1e-9) continue;
       const names = f.tiles.map((i) => BOARD[i].name).join('、');
       if (!stale && f.att === 'jin') {
-        if (f.song > f.jin && f.drag < DRAG_MAX) {
-          f.drag++;
-          f.left = 1;
-          this.log(`${names}的守军战功领先（宋 ${pts(f.song)} : 金 ${pts(f.jin)}），又拖住金兵一个月（拖了 ${f.drag} 个月，最多 ${DRAG_MAX}）。`);
-          continue;
-        }
+        // 前期血砍完就沦陷，不再看战功拖延（负责人 2026-12-11）
         done.push(f);
         this.settleFront(f, true);
         continue;

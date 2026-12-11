@@ -1,6 +1,6 @@
 // 水浒大富翁·靖康以后（§15.43）
 import { describe, expect, it } from 'vitest';
-import { BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, DRAG_MAX, Fuweng, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
+import { BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
 
 const seats = (n: number) => (['songjiang', 'wusong', 'linchong', 'luzhishen', 'wuyong', 'daizong', 'shiqian', 'chaijin'] as const).slice(0, n).map((hero) => ({ hero, human: false }));
 
@@ -143,15 +143,23 @@ describe('水浒大富翁 · 靖康以后战役', () => {
     expect(g.s.fronts!.length).toBe(0);
   });
 
-  it('前 48 轮宋领先只能再拖，最多拖 3 个月，然后沦陷', () => {
+  it('前期战区是一条血：金每月按战力条砍，砍完就沦陷；战功领先也拖不住；真去打的补血', () => {
     const g = mk(), zt = at('曾头市');
-    const f = front(g, [zt], 1);
+    const f = front(g, [zt], 2);
+    f.len = 4;
     f.song = 100;
     g.s.round = 100;
-    for (let k = 0; k < DRAG_MAX; k++) { g.frontMonth(); expect(g.s.fronts!.length).toBe(1); }
+    g.s.bar = -10;
     g.frontMonth();
     expect(g.s.fronts!.length).toBe(0);
     expect(zoneOf(g.s, zt)).toBe('jin');
+    const g2 = mk(), f2 = front(g2, [zt], 2);
+    f2.len = 4;
+    g2.s.bar = 0;
+    g2.heroWar('song', 2, 1, f2);
+    expect(f2.left).toBeCloseTo(2 + 2 * HP_PER_PT);
+    g2.heroWar('song', 40, 1, f2);
+    expect(f2.left).toBe(4);
   });
 
   it('献地保产：地主金国 +2 以上保住所有权，塌了的楼不回来；宋廷 +2 以上得抚恤', () => {
