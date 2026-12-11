@@ -20,8 +20,13 @@ export interface Mission {
   turns: number;
   /** 第几轮起才有人托（负责人 2026-12-06：超大纲花石纲第四年起才出） */
   fromRound?: number;
+  /** 到第几轮为止（负责人 2026-12-11：后期身家大了，小纲换成大纲） */
+  untilRound?: number;
   text: string;
 }
+
+/** 这一轮有没有人托这趟纲 */
+export const missionOpen = (m: Mission, round: number) => (!m.fromRound || round >= m.fromRound) && (!m.untilRound || round <= m.untilRound);
 
 /** 超大纲花石纲第几轮起有（第四年正月） */
 export const HUASHI_ROUND = 37;
@@ -33,7 +38,7 @@ export const MISSIONS: Mission[] = [
     text: '朱勔在苏杭设应奉局，搜罗太湖石、奇花异木，用纲船运往东京给官家修艮岳；这几年越运越多，是天下第一等的大纲。',
   },
   {
-    name: '茶纲', from: '江州', to: '大名府', reward: 350, turns: 2,
+    name: '茶纲', from: '江州', to: '大名府', reward: 350, turns: 2, untilRound: HUASHI_ROUND - 1,
     text: '江南的茶凭茶引运往河北，宋朝拿茶和边地换战马（茶马互市）。',
   },
   {
@@ -41,8 +46,17 @@ export const MISSIONS: Mission[] = [
     text: '梁中书给岳父蔡太师贺寿的十万贯金珠宝贝，要取道黄泥冈送到东京。',
   },
   {
-    name: '军饷', from: '东京', to: '沧州', reward: 280, yin: 2, turns: 4,
+    name: '军饷', from: '东京', to: '沧州', reward: 280, yin: 2, turns: 4, untilRound: HUASHI_ROUND - 1,
     text: '「入中」：替朝廷把粮草运到边地，除了脚钱，还拿盐引抵价。',
+  },
+  // 负责人 2026-12-11：第四年起茶纲、军饷这样的小纲对身家上万的人无关紧要，换成大纲（同一起点、终点；加在末尾，旧存档的编号不变）
+  {
+    name: '盐纲', from: '江州', to: '大名府', reward: 600, turns: 2, fromRound: HUASHI_ROUND,
+    text: '淮南、江南的官盐装上纲船运往河北，盐利是朝廷的命根子，押运的油水也大。',
+  },
+  {
+    name: '岁币纲', from: '东京', to: '沧州', reward: 800, turns: 4, fromRound: HUASHI_ROUND,
+    text: '每年送给北边的岁币银绢，从东京押往边关交割；如今辽、金都要，一年比一年多。',
   },
 ];
 
@@ -92,11 +106,10 @@ export const convoyMethods = {
   /** 在接镖的地方：没押着纲、没被通缉，七成机会有人托你押运 */
   offerMission(this: Fuweng, who: number): 'go' | 'ask' {
     const p = this.s.players[who], name = BOARD[p.pos].name;
-    const ref = MISSIONS.findIndex((m) => m.from === name);
+    const ref = MISSIONS.findIndex((m) => m.from === name && missionOpen(m, this.s.round));
     // 负责人 2026-12-06：李逵不押运，只劫纲
     if (!this.open('convoy') || ref < 0 || p.convoy || p.hero === 'likui' || this.wanted(who) || this.rand() >= 0.5) return 'go';
     const m = MISSIONS[ref];
-    if (m.fromRound && this.s.round < m.fromRound) return 'go';
     const options = [{ key: 'self', label: '自己押运' }, { key: 'no', label: '不接' }];
     if (p.cash >= this.inf(GUARD_COST)) options.unshift({ key: 'guard', label: `雇镖师押运（${this.inf(GUARD_COST)} 两，比武 +${GUARD_POWER}）` });
     return this.ask({

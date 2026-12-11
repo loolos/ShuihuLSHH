@@ -45,9 +45,10 @@ export const fxMethods = {
     const s = this.s;
     if (!s.decks[deck].length) s.decks[deck] = this.shuffle(CARDS[deck].length);
     // 盐引还没开放：跟盐有关的卡放回牌底，换下一张
-    for (let k = 0; k < s.decks[deck].length && !this.open('salt'); k++) {
+    // 还没到年份的卡（兵灾摊派）也一样放回牌底
+    for (let k = 0; k < s.decks[deck].length; k++) {
       const c = CARDS[deck][s.decks[deck][0]];
-      if (![c.fx, ...(c.also ?? [])].some(isSaltFx)) break;
+      if (!(c.from && s.round < c.from) && (this.open('salt') || ![c.fx, ...(c.also ?? [])].some(isSaltFx))) break;
       s.decks[deck].push(s.decks[deck].shift()!);
     }
     const c = CARDS[deck][s.decks[deck].shift()!];
@@ -219,6 +220,17 @@ export const fxMethods = {
         s.owner[i] = poor;
         delete s.sealed[i];
         this.log(`梁山把${s.players[rich].name}的${BOARD[i].name}${s.level[i] ? `（连${levelName(i, s.level[i], this.isAlt(i))}）` : ''}分给了${s.players[poor].name}。`, rich);
+        break;
+      }
+      case 'levy': {
+        for (const k of s.players.map((_, j) => j)) {
+          const q = s.players[k];
+          if (q.out) continue;
+          const n = Math.round((this.worth(k) * fx.pct) / 5) * 5;
+          if (!n) continue;
+          this.log(`${q.name}身家 ${this.worth(k)} 两，摊派军饷 ${n} 两。`, k);
+          this.charge(k, n, null, 0);
+        }
         break;
       }
       case 'landTax': {

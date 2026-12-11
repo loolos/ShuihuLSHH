@@ -10,6 +10,8 @@ export interface Card {
   also?: Fx[];
   /** 挪到地方、照常结算以后的小插曲（负责人 2026-12-08：挪人的牌要有点别的效果） */
   then?: Fx[];
+  /** 从第几轮起才会抽到（之前放回牌底） */
+  from?: number;
 }
 
 export const CARDS: Record<Deck, Card[]> = {
@@ -47,6 +49,10 @@ export const CARDS: Record<Deck, Card[]> = {
     { title: '蔡京改钞法', text: '蔡太师又改了盐钞法，旧盐引只认一半。各家的盐引作废一半。', fx: { t: 'saltCut' } },
     { title: '劫富济贫', text: '梁山好汉替天行道，从身家最多的那家取走一成现银，平分给身家最少的两家。', fx: { t: 'robin' } },
     { title: '方田均税', text: '蔡太师推行方田均税法，派人丈量各家田产。每家按地产（地价加建筑）交五分税，其中四分之一运往黄泥冈。', fx: { t: 'landTax' } },
+    // 兵灾摊派（负责人 2026-12-11：让钱流出去，越到靖康越重）
+    { title: '方腊起事', text: '方腊在睦州造反，朝廷调兵南征，向各家摊派军饷：每家交身家的一成。', fx: { t: 'levy', pct: 0.1 }, from: 37 },
+    { title: '征辽括钱', text: '童贯联金伐辽，户部括天下钱粮：每家交身家的一成。', fx: { t: 'levy', pct: 0.1 }, from: 49 },
+    { title: '金兵南下', text: '金兵铁骑南下，京城告急，各路勤王都要钱粮：每家交身家的一成半。', fx: { t: 'levy', pct: 0.15 }, from: 61 },
     { title: '西夏用兵', text: '西边打仗，边地缺粮，盐引行价涨 40 两。', fx: { t: 'saltPrice', n: 40 } },
   ],
 };

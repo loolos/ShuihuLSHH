@@ -1275,9 +1275,9 @@ describe('水浒大富翁 · 八人大棋盘（负责人 2026-12-06）', () => {
     expect(towns.length).toBe(19);
     for (let g = 0; g < 8; g++) expect([2, 3]).toContain(towns.filter((t) => t.group === g).length);
     // 押运限期按路程算（每 7 格 1 回合再宽限 1 回合）；旧小棋盘这样算正好是原来的限期
-    expect(MISSIONS.map(missionTurns)).toEqual([6, 5, 8, 4]);
+    expect(MISSIONS.map(missionTurns)).toEqual([6, 5, 8, 4, 5, 4]);
     useBoard('small');
-    expect(MISSIONS.map(missionTurns)).toEqual([4, 4, 6, 3]);
+    expect(MISSIONS.map(missionTurns)).toEqual([4, 4, 6, 3, 4, 3]);
     useBoard('small1');
     expect(MISSIONS.map(missionTurns)).toEqual(MISSIONS.map((m) => m.turns));
   });
@@ -1545,6 +1545,39 @@ describe('水浒大富翁 · 八人局劫纲只问最近的三家（负责人 20
     g4.s.queue = [];
     (g4 as any).queueJoin();
     expect(g4.s.queue!.filter((q: any) => q.kind === 'join').map((q: any) => q.who)).toEqual([2, 3]);
+  });
+});
+
+describe('水浒大富翁 · 通胀收口（负责人 2026-12-11）', () => {
+  it('第四年起东京不再托军饷，改托岁币纲', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
+    const p = g.s.players[0];
+    p.pos = BOARD.findIndex((t) => t.name === '东京');
+    (g as any).rand = () => 0;
+    g.s.round = 36;
+    expect((g as any).offerMission(0)).toBe('ask');
+    expect(MISSIONS[g.s.prompt!.ref!].name).toBe('军饷');
+    g.s.prompt = null;
+    g.s.round = 37;
+    expect((g as any).offerMission(0)).toBe('ask');
+    expect(MISSIONS[g.s.prompt!.ref!].name).toBe('岁币纲');
+  });
+
+  it('正月岁修：二级以上的楼交修缮钱，现银不够的塌一级', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
+    const towns = BOARD.map((t, i) => (t.kind === 'town' ? i : -1)).filter((i) => i >= 0);
+    const [a, b, c] = towns;
+    g.s.owner[a] = 0; g.s.level[a] = 3;
+    g.s.owner[b] = 0; g.s.level[b] = 1; // 一级不用修
+    g.s.owner[c] = 1; g.s.level[c] = 4;
+    g.s.players[1].cash = 0;
+    const cash = g.s.players[0].cash, due = (g as any).suixiuOf(a);
+    expect(due).toBeGreaterThan(0);
+    (g as any).suixiu();
+    expect(g.s.players[0].cash).toBe(cash - due);
+    expect(g.s.level[a]).toBe(3);
+    expect(g.s.level[b]).toBe(1);
+    expect(g.s.level[c]).toBe(3);
   });
 });
 
