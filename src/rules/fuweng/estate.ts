@@ -2,7 +2,7 @@
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
 import { BIG_INN_MULT, BOARD, CAMP_ROB_PCT, INN_TRICK_P, LEVEL_MULT, levelCost, levelName, maxLevelOf, type TileKind } from './board.ts';
 import { REP_TOP } from './factions.ts';
-import { zoneOf } from './zones.ts';
+import { RUIN_PRICE, zoneOf } from './zones.ts';
 import type { Fuweng } from './game.ts';
 import { CHAIJIN_RATE, SHIQIAN_DODGE, SONGJIANG_AID_LULIN_CAP } from './heroes.ts';
 
@@ -65,7 +65,8 @@ export const estateMethods = {
   /** 停在 i 要交的过路银（inn 要骰点） */
   rent(this: Fuweng, i: number, roll: number = 7): number {
     const o = this.s.owner[i];
-    if (o === null || this.isSealed(i)) return 0;
+    // 废墟不收过路银（负责人 2026-12-11）
+    if (o === null || this.isSealed(i) || this.s.ruin?.[i]) return 0;
     const r = this.baseRent(i, o, roll);
     return this.s.players[o].hero === 'linchong' ? Math.round(r * 1.25) : r;
   },
@@ -196,7 +197,7 @@ export const estateMethods = {
   /** 停在自己的州县（山寨、酒店）上能不能加盖一级（像大富翁：走到自己的地上才能盖） */
   canBuild(this: Fuweng, i: number): boolean {
     const s = this.s;
-    if (s.owner[i] !== s.turn || s.level[i] >= maxLevelOf(i)) return false;
+    if (s.owner[i] !== s.turn || (s.level[i] >= maxLevelOf(i) && !s.ruin?.[i])) return false;
     return this.cur.cash >= this.buildCost(i);
   },
 
@@ -215,7 +216,7 @@ export const estateMethods = {
   /** 这一家买 i 要花多少（柴进九折，清明九折，商帮 +2 九五折、-2 贵一成） */
   priceFor(this: Fuweng, i: number, who?: number): number {
     who ??= this.s.turn;
-    const p = (BOARD[i].price ?? 0) * (this.s.players[who].hero === 'chaijin' ? CHAIJIN_RATE : 1) * (this.isFest('qingming') ? 0.9 : 1) * this.shangRate(who) * (this.s.merit?.[i] === who ? 0.5 : 1);
+    const p = (BOARD[i].price ?? 0) * (this.s.players[who].hero === 'chaijin' ? CHAIJIN_RATE : 1) * (this.isFest('qingming') ? 0.9 : 1) * this.shangRate(who) * (this.s.merit?.[i] === who ? 0.5 : 1) * (this.s.ruin?.[i] ? RUIN_PRICE : 1);
     return Math.round(p);
   },
 
@@ -234,6 +235,12 @@ export const estateMethods = {
     if (!this.canBuild(i)) return false;
     const s = this.s, cost = this.buildCost(i);
     this.cash(s.turn, -cost);
+    // 废墟比空地还低一级：先清理成空地（负责人 2026-12-11）
+    if (s.ruin?.[i]) {
+      delete s.ruin[i];
+      this.log(`${this.cur.name}把${BOARD[i].name}的废墟清理干净，又是一块空地了（花 ${cost} 两）。`);
+      return true;
+    }
     s.level[i]++;
     const top = (BOARD[i].kind === 'inn' || BOARD[i].kind === 'camp') && s.level[i] >= 2;
     if (top) {

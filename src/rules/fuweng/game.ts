@@ -699,7 +699,6 @@ export class Fuweng {
     if (yes && p.cash >= price) {
       this.cash(s.turn, -price);
       s.owner[i] = s.turn;
-      if (s.ruin?.[i]) delete s.ruin[i];
       if (s.merit?.[i] !== undefined) delete s.merit[i];
       // 商埠：头一回在商埠置产才算入行，商帮 +1（只算一次，免得商帮涨得太容易）
       const join = SHANG_PORTS.includes(t.name) && !SHANG_PORTS.some((n) => n !== t.name && s.owner[BOARD.findIndex((b) => b.name === n)] === s.turn);

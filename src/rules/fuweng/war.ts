@@ -54,6 +54,8 @@ export const MERIT_PAY = 150;
 export const WAR_PT_PAY = 30, WAR_PT_PAY_LOW = 20, BIG_WIN = 4, SONG_AID_HOLD_PCT = 0.5;
 /** 沦陷战宋领先这么多，金兵占不住，成了无主之地（负责人 2026-12-11：小概率） */
 export const FALL_FREE_LEAD = 14;
+/** 别家停在废墟上碰上坏事的机会；溃兵抢走多少（地主分一半）、瓦砾里开路钱（归地主）（负责人 2026-12-11） */
+export const RUIN_EVENT_P = 0.35, RUIN_ROB = 60, RUIN_TOLL = 40;
 /** 停在战区或前后几格以内能出手 */
 export const FRONT_NEAR = 2;
 /** 变卖家产拿回地价加楼钱的几成 */
@@ -354,10 +356,8 @@ export const warMethods = {
       this.cash(best, n);
       if (!repAll) this.repFx(best, repOf(side), 1);
       for (const i of ruined) {
-        if (gift) {
-          s.owner[i] = best;
-          if (s.ruin) delete s.ruin[i];
-        } else s.merit = { ...s.merit, [i]: best };
+        if (gift) s.owner[i] = best;
+        else s.merit = { ...s.merit, [i]: best };
       }
     }
     // 拉锯：输的一边出力最多的被对方记恨
@@ -517,6 +517,24 @@ export const warMethods = {
     s.level[i] = 0;
     if (s.black) delete s.black[i];
     if (s.sealed) delete s.sealed[i];
+  },
+
+  /** 停在废墟上：别家可能碰上溃兵、瓦砾（地主自己不会碰上，还能分到钱；负责人 2026-12-11） */
+  ruinVisit(this: Fuweng, who: number): StepResult {
+    const s = this.s, p = s.players[who], i = p.pos, o = s.owner[i];
+    if (!s.ruin?.[i] || o === who || this.rand() >= RUIN_EVENT_P) return 'go';
+    const name = BOARD[i].name, host = o === null ? null : s.players[o];
+    if (this.rand() < 0.5) {
+      const n = Math.min(p.cash, this.inf(RUIN_ROB)), half = host ? Math.round(n / 2 / 5) * 5 : 0;
+      this.charge(who, n, null, 0);
+      if (half) this.cash(o!, half);
+      this.event(who, '废墟里的溃兵', `${name}的废墟里藏着一伙溃兵，抢走${p.name} ${n} 两${half ? `，${host!.name}收留了他们，分到 ${half} 两` : ''}。`);
+    } else {
+      const n = Math.min(p.cash, this.inf(RUIN_TOLL));
+      this.charge(who, n, o, 0);
+      this.event(who, '瓦砾挡路', `${name}的废墟瓦砾遍地，${p.name}${host ? `只好花 ${n} 两雇${host.name}的人开路` : `花了 ${n} 两雇人开路`}。`);
+    }
+    return p.out ? 'stop' : 'go';
   },
 
   /** 沦为战区：不管上面有什么都成了无主废墟 */

@@ -26,6 +26,7 @@ export const ARRIVE: ((this: Fuweng, who: number) => StepResult)[] = [
   /* 15 朱贵酒店店主号箭送船 */ function (who) { return this.offerArrow(who); },
   /* 16 鲁智深倒拔垂杨柳 */ function (who) { return this.offerWillow(who); },
   /* 17 靖康以后：抗金、捐钱、带路、献城（§15.43） */ function (who) { return this.offerWar(who); },
+  /* 18 靖康以后：停在废墟上碰上溃兵、瓦砾 */ function (who) { return this.ruinVisit(who); },
 ];
 /** 走完所有步骤（选完事以后不用再接着问了） */
 export const ARRIVE_STEPS = ARRIVE.length;
