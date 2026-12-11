@@ -3,6 +3,7 @@
 import { BIG_INN_MULT, BOARD, CAMP_ROB_PCT, INN_TRICK_P, LEVEL_MULT, levelCost, levelName, maxLevelOf, type TileKind } from './board.ts';
 import { REP_TOP } from './factions.ts';
 import { RUIN_PRICE, zoneOf } from './zones.ts';
+import { JIN_OFFICIAL_CUT } from './war.ts';
 import type { Fuweng } from './game.ts';
 import { CHAIJIN_RATE, SHIQIAN_DODGE, SONGJIANG_AID_LULIN_CAP } from './heroes.ts';
 
@@ -143,6 +144,11 @@ export const estateMethods = {
         if (up) this.repFx(o, 'lulin', 1);
       }
     }
+    if (this.jinPass === i) {
+      this.jinPass = -1;
+      n = Math.ceil(n / 2);
+      this.log(`${p.name}亮了金牌借道，过路银减半。`, who);
+    }
     if (p.hero === 'shiqian' && this.rand() < SHIQIAN_DODGE) {
       this.log(`${p.name}飞檐走壁，没交${owner.name} ${n} 两过路银就溜了。`, who);
       return;
@@ -150,6 +156,15 @@ export const estateMethods = {
     this.log(`${p.name}在${owner.name}的${t.name}交过路银 ${n} 两。`, who);
     this.charge(who, n, o);
     this.grudge(who, o, n, `在${t.name}收了他的过路银`);
+    // 金营伪官抽一成（§15.43，负责人 2026-12-11）
+    const off = this.officialNow();
+    if (off !== null && off !== who && off !== o && zoneOf(s, i) === 'jin') {
+      const cut = Math.round(n * JIN_OFFICIAL_CUT);
+      if (cut > 0 && !owner.out) {
+        this.log(`伪官${s.players[off].name}从${owner.name}收的过路银里抽了 ${cut} 两。`, o);
+        this.charge(o, cut, off);
+      }
+    }
     if (p.out) return;
     // 酒店各有绝活（负责人 2026-12-05）：十字坡下蒙汗药，浔阳楼酒后题诗
     if (t.name === '十字坡酒店' && p.hero !== 'wusong' && this.rand() < INN_TRICK_P) {

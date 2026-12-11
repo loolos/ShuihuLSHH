@@ -42,6 +42,7 @@ export const modalMethods = {
       // 开局只弹总说明；打过一个月再讲战役，免得一下弹好几条
       if (s.fronts?.length && s.round > JK_START) due.add('jkWar');
       if (ask?.kind === 'war') due.add('jkAct');
+      if (ask?.kind === 'jin') due.add('jkJin');
       if (zoneOf(s, p.pos) !== 'song') due.add('jkZone');
       if (ask?.kind === 'mission') due.add('jkConvoy');
     }

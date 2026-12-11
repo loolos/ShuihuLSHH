@@ -58,7 +58,7 @@ export interface Convoy {
   guard: boolean;
 }
 
-export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate' | 'steal' | 'revenge' | 'drink' | 'axe' | 'rescue' | 'dodge' | 'hide' | 'rigSalt' | 'atone' | 'boat' | 'willow' | 'war';
+export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate' | 'steal' | 'revenge' | 'drink' | 'axe' | 'rescue' | 'dodge' | 'hide' | 'rigSalt' | 'atone' | 'boat' | 'willow' | 'war' | 'jin';
 
 /** 等人做的选择；who 不一定是当前回合的人（路过的押运队、被拿的人、帮哪一边） */
 export interface Prompt {
@@ -171,6 +171,8 @@ export interface GameState {
   merit?: Record<number, number>;
   /** 前 48 轮金兵还没打的（FALL_ORDER 序号，按这局的先后） */
   fallQ?: number[];
+  /** 金营伪官（§15.43，负责人 2026-12-11）：谁当、当到第几轮；别家在金区交的过路银他抽一成 */
+  official?: { who: number; until: number };
   /** 沦陷表打完，进入宋金拉锯（§15.43，负责人 2026-12-11：不等第 145 轮） */
   stale?: boolean;
   pot: number;

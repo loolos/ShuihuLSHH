@@ -447,7 +447,12 @@ export const panelMethods = {
     if (s.jk && t.price) {
       const now = zoneOf(s, i), f = s.fronts?.[g.frontAt(i)];
       if (now === 'song') out.push(`宋区：宋廷通缉的照旧会被拿；金国 +${JIN_SPY} 以上算金国细作，也会被拿。`);
-      else if (now === 'jin') out.push(`金区：金国 -1 以下被金兵拿，宋廷 +${SONG_SPY} 以上算宋朝细作；金国 +2 以上过路银九折；商帮作用减半。`);
+      else if (now === 'jin') {
+        out.push(`金区：金国 -1 以下被金兵拿，宋廷 +${SONG_SPY} 以上算宋朝细作；金国 +2 以上过路银九折；商帮作用减半。`);
+        if (inStale(s)) out.push(`拉锯战里停在这里可以花金国声望：借道（+1 起花 1 点，别家的地过路银减半）${t.kind === 'town' ? '、封官（+3 起花 2 点，6 个月里别家在金区交的过路银抽一成）' : ''}、引金兵（+4 起花 3 点，打挨着金区的别家的宋区地）。`);
+        const off = g.officialNow();
+        if (off !== null) out.push(`现在的伪官是${s.players[off].name}，当到第 ${s.official!.until} 轮：别家在金区交的过路银他抽一成。`);
+      }
       else if (now === 'free') out.push(`无主区：没人拿人；绿林 +2 以上过路银九折${t.kind === 'camp' ? '（山寨照旧是减半）' : ''}；商帮作用减半。`);
       if (f) {
         out.push(`正在打仗：${frontText(f)}两边每月按兵力攒战功；哪个月金兵那边多，楼就塌一级。${inStale(s) ? '打完谁战功多谁赢' : '剩下的月数就是这处的血：金兵每月按战力条砍（金越强砍得越多），在这里比武赢了补血、带路砍血，砍完就沦陷'}。`);

@@ -6,7 +6,7 @@ import { ARREST_P, HERO_POWER, HEROES, REPORT_REWARD, BOUNTY_PER_STAR, BOUNTY_ST
 export type TipId =
   | 'basics' | 'heroes' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'
   | 'mission' | 'rob' | 'bounty' | 'raid' | 'festival'
-  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'jk' | 'jkWar' | 'jkAct' | 'jkEnd' | 'jkZone' | 'jkDecline' | 'jkHist' | 'jkConvoy' | 'breakout' | 'dodge' | 'hide' | 'water' | 'atone' | 'inns' | 'jiama' | 'willow';
+  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'jk' | 'jkWar' | 'jkAct' | 'jkEnd' | 'jkZone' | 'jkDecline' | 'jkHist' | 'jkConvoy' | 'jkJin' | 'breakout' | 'dodge' | 'hide' | 'water' | 'atone' | 'inns' | 'jiama' | 'willow';
 
 export interface Tip {
   id: TipId;
@@ -265,6 +265,15 @@ export const TIPS: Tip[] = [
     id: 'jkConvoy', title: '靖康以后：押纲',
     lines: [
       '押纲：花石纲、生辰纲停了；岁币纲送到了金国 +1、宋廷 -1；新开前线军饷（无为军送东京），送到了金国 -1、最急的那场战役宋 +3。',
+    ],
+  },
+  {
+    id: 'jkJin', title: '靖康以后：金营里的面子',
+    lines: [
+      '拉锯战里，金国声望可以花掉：',
+      '金牌借道（金国 +1 起，花 1 点）：停在别家的金区地上，这回过路银减半。',
+      '金营封官（金国 +3 起，花 2 点）：停在金区的州县，当 6 个月伪官，这期间别家在金区交的过路银，你从地主那份里抽一成。同一时间只有一个伪官。',
+      '引金兵来攻（金国 +4 起，花 3 点，宋廷 -2）：停在金区，挑一块挨着金区的别家的宋区地，金兵越过边境来打，开一场拉锯战，开头给金记 2 点在你名下。',
     ],
   },
   {
