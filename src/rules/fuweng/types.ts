@@ -96,6 +96,9 @@ export interface Fight {
   atk: number;
   defs: number[];
   atks: number[];
+  /** 劫纲站边是同时选的（负责人 2026-12-11）：选完先记在这里，开打时才亮出来并进 atks / defs */
+  joinAtks?: number[];
+  joinDefs?: number[];
   resume: number;
   at: number;
 }

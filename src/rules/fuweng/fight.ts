@@ -2,7 +2,7 @@
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
 import { ARRIVE_STEPS } from './arrive.ts';
 import { BOARD, MAX_LEVEL } from './board.ts';
-import { CARRIER_POWER, CARRIER_POWER_BIG, GUARD_POWER, HELP_FEE, HELP_POWER, JOIN_NEAR, JOIN_NEAR_FROM, LEADER_SHARE, leaderLulin, LOOT_SHARE, MISSION_FINE, MISSIONS, ROB_FINE, ROB_JAIL_DIFF } from './convoy.ts';
+import { CARRIER_POWER, CARRIER_POWER_BIG, GUARD_POWER, HELP_BONUS, HELP_FEE, HELP_POWER, JOIN_NEAR, JOIN_NEAR_FROM, LEADER_SHARE, leaderLulin, LOOT_SHARE, MISSION_FINE, MISSIONS, ROB_FINE, ROB_JAIL_DIFF } from './convoy.ts';
 import { REP_MAX, REP_TOP, TROOP_COST, TROOP_POWER, TROOP_REP } from './factions.ts';
 import type { Fuweng } from './game.ts';
 import { ARROW_POWER, ARROW_RANGE, AXE_FAIL, AXE_PCT, HERO_POWER, LU_HELP_POWER, RUAN_LAND_POWER, RUAN_NEAR, RUAN_ROB_POWER, RUAN_WATER, RUAN_WATER_POWER, REVENGE_FAIL, REVENGE_MUL } from './heroes.ts';
@@ -222,7 +222,7 @@ export const fightMethods = {
       s.queue!.push({
         kind: 'join', who: j, resume: ARRIVE_STEPS, at: -1,
         title: `${s.players[f.atk].name}劫${s.players[f.def].name}的${m.name}`,
-        text: `江湖上传开了：${s.players[f.atk].name}要劫${s.players[f.def].name}押的${m.name}（赏银 ${this.missionPay(m)} 两）。帮劫纲的：劫成了一起平分六成赏银、绿林 +1，官府只追主犯，帮手不扣官府和商帮（主犯另拿两成、绿林 +${leaderLulin(m.reward)}、官府 -1、商帮 -1）；没劫成每人赔押运的 ${this.inf(ROB_FINE)} 两、官府 -1（输 ${ROB_JAIL_DIFF} 点以上主犯坐牢，帮手不坐；主犯身上有通缉，护纲的几家平分悬赏，押运的官府 +1）。帮护送的：护住了得 ${this.inf(HELP_FEE)} 两谢银，官府或商帮随机 +1；被劫走也不受罚。每个帮手比武 +1（鲁智深再 +1），押纲的一方另有随纲官兵 +${s.players.length > 4 ? CARRIER_POWER_BIG : CARRIER_POWER}。`,
+        text: `江湖上传开了：${s.players[f.atk].name}要劫${s.players[f.def].name}押的${m.name}（赏银 ${this.missionPay(m)} 两）。帮劫纲的：劫成了一起平分六成赏银、绿林 +1，官府只追主犯，帮手不扣官府和商帮（主犯另拿两成、绿林 +${leaderLulin(m.reward)}、官府 -1、商帮 -1）；没劫成每人赔押运的 ${this.inf(ROB_FINE)} 两、官府 -1（输 ${ROB_JAIL_DIFF} 点以上主犯坐牢，帮手不坐；主犯身上有通缉，护纲的几家平分悬赏，押运的官府 +1）。帮护送的：护住了，押运的谢银 ${this.inf(HELP_FEE)} 两加官府赏 ${this.inf(HELP_BONUS)} 两，几个帮手平分（一个人帮就全拿），官府或商帮随机 +1；被劫走也不受罚。大家同时站边，开打时才知道别人站了哪边。每个帮手比武 +1（鲁智深再 +1），押纲的一方另有随纲官兵 +${s.players.length > 4 ? CARRIER_POWER_BIG : CARRIER_POWER}。`,
         // 李逵只帮劫、不帮护送（负责人 2026-12-06）
         options: [{ key: 'atk', label: '帮着劫纲' }, ...(q.hero === 'likui' ? [] : [{ key: 'def', label: '帮着护送' }]), { key: 'no', label: '袖手旁观' }],
       });
@@ -232,6 +232,10 @@ export const fightMethods = {
   resolveFight(this: Fuweng): void {
     const s = this.s, f = s.fight!, P = s.players;
     s.fight = null;
+    // 负责人 2026-12-11：站边同时揭晓
+    if (f.joinAtks) f.atks.push(...f.joinAtks);
+    if (f.joinDefs) f.defs.push(...f.joinDefs);
+    f.joinAtks = f.joinDefs = undefined;
     const { a, d, aParts, dParts } = this.fightPower(f);
     // 负责人 2026-12-06：醉意打一架就用完
     for (const k of [f.atk, f.def]) if (P[k].drunk) {
@@ -283,13 +287,16 @@ export const fightMethods = {
         this.grudge(f.def, f.atk, this.inf(MISSION_FINE), `劫了他押的${m.name}`);
       } else {
         const caught = y + d - (x + a) >= ROB_JAIL_DIFF;
-        this.event(f.def, `${m.name}保住了`, `${score}。${side(f.def, f.defs)}打退了劫纲的，劫匪每人赔 ${this.inf(ROB_FINE)} 两${caught ? `，主犯${P[f.atk].name}输了 ${ROB_JAIL_DIFF} 点以上，当场被拿住送了官` : ''}${f.defs.length ? `；${P[f.def].name}谢帮手${f.defs.map((k) => P[k].name).join('、')}每人 ${this.inf(HELP_FEE)} 两` : ''}。`);
+        // 负责人 2026-12-11：谢银、官府赏各一份，帮手平分，人越少拿得越多
+        const fee = f.defs.length ? Math.floor(this.inf(HELP_FEE) / f.defs.length) : 0, bonus = f.defs.length ? Math.floor(this.inf(HELP_BONUS) / f.defs.length) : 0;
+        this.event(f.def, `${m.name}保住了`, `${score}。${side(f.def, f.defs)}打退了劫纲的，劫匪每人赔 ${this.inf(ROB_FINE)} 两${caught ? `，主犯${P[f.atk].name}输了 ${ROB_JAIL_DIFF} 点以上，当场被拿住送了官` : ''}${f.defs.length ? `；${P[f.def].name}的谢银 ${this.inf(HELP_FEE)} 两和官府赏 ${this.inf(HELP_BONUS)} 两由帮手${f.defs.map((k) => P[k].name).join('、')}平分，每人谢银 ${fee} 两、官府赏 ${bonus} 两` : ''}。`);
         for (const k of [f.atk, ...f.atks]) {
           this.charge(k, this.inf(ROB_FINE), f.def);
           this.repFx(k, 'gov', -1);
         }
         for (const k of f.defs) {
-          this.charge(f.def, this.inf(HELP_FEE), k);
+          this.charge(f.def, fee, k);
+          if (bonus) this.cash(k, bonus);
           // 负责人 2026-12-11：鲁智深拔刀相助有回报——帮着护住了，他和押运的都官府 +1
           if (P[k].hero === 'luzhishen') {
             this.log(`${P[k].name}拔刀相助护住了${m.name}，官府记下了他和${P[f.def].name}的功劳。`, k);
