@@ -455,6 +455,14 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(f.credit[1]).toEqual([0, 2]);
   });
 
+  it('鲁智深抗金比武额外 +1', () => {
+    const { g } = jinGame();
+    const lu = g.s.players.findIndex((p) => p.hero === 'luzhishen'), lin = g.s.players.findIndex((p) => p.hero === 'linchong');
+    g.s.players[lu].rep.lulin = 0; g.s.players[lin].rep.lulin = 0;
+    expect(g.warBonus(lu).add).toBe(g.warBonus(lin).add + 1);
+    expect(g.warBonus(lu).parts).toContain('花和尚抗金 +1');
+  });
+
   it('沦陷战里不能封官、引金兵', () => {
     const { g, p } = jinGame();
     g.s.stale = false;
