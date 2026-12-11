@@ -4,7 +4,7 @@ import { BOARD, type Deck, levelName, maxLevelOf } from './board.ts';
 import { CARDS } from './cards.ts';
 import { ROBIN_SHARE } from './economy.ts';
 import { EVENTS, type Fx, type PlaceEvent } from './events.ts';
-import { FACTION_NAMES, REP_MAX, REP_MIN } from './factions.ts';
+import { REP_MAX, REP_MIN, repName } from './factions.ts';
 import type { Fuweng } from './game.ts';
 import { LAND_TAX_PCT, LAND_TAX_POT } from './estate.ts';
 import { CHAIJIN_GOV_MIN } from './heroes.ts';
@@ -105,7 +105,7 @@ export const fxMethods = {
         p.rep[fx.f] = Math.max(Math.min(min, old), Math.min(REP_MAX, old + fx.n));
         if (min !== REP_MIN && old + fx.n < min && old >= min) this.log(`${p.name}家有太祖御赐的丹书铁券，官府不敢再往上加罪（通缉最多 ${-min} 星）。`, who);
         const d = p.rep[fx.f] - old;
-        if (d) this.log(`${p.name}和${FACTION_NAMES[fx.f]}的关系 ${d > 0 ? '+' : ''}${d}（现在 ${p.rep[fx.f] > 0 ? '+' : ''}${p.rep[fx.f]}）${fx.f === 'gov' && p.rep.gov < 0 ? `，通缉${'★'.repeat(-p.rep.gov)}` : ''}。`, who);
+        if (d) this.log(`${p.name}和${repName(fx.f, this.s)}的关系 ${d > 0 ? '+' : ''}${d}（现在 ${p.rep[fx.f] > 0 ? '+' : ''}${p.rep[fx.f]}）${fx.f === 'gov' && p.rep.gov < 0 ? `，通缉${'★'.repeat(-p.rep.gov)}` : ''}。`, who);
         break;
       }
       case 'pot':

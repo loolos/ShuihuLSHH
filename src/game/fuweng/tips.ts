@@ -6,7 +6,7 @@ import { ARREST_P, HERO_POWER, HEROES, REPORT_REWARD, BOUNTY_PER_STAR, BOUNTY_ST
 export type TipId =
   | 'basics' | 'heroes' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'
   | 'mission' | 'rob' | 'bounty' | 'raid' | 'festival'
-  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'breakout' | 'dodge' | 'hide' | 'water' | 'atone' | 'inns' | 'jiama' | 'willow';
+  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'jk' | 'breakout' | 'dodge' | 'hide' | 'water' | 'atone' | 'inns' | 'jiama' | 'willow';
 
 export interface Tip {
   id: TipId;
@@ -211,6 +211,15 @@ export const TIPS: Tip[] = [
       '李逵停下的格子上有别家好汉（走过的不算），可以抡斧子打一架：两边各掷一颗骰子加本事，平手算挨打的赢。赢了抢走对方 5% 的现银，输了赔 60 两汤药钱（随物价）；打不打得赢都官府 -1。',
       '李逵掷出对子，斧劲上来，下一场比武（劫纲、拿人、抡斧子……）+1，打一架就用完。',
       '李逵只劫纲：不接押运，别人劫纲时也不帮护送。天杀星：李逵停在盖了楼的州县上（谁的都算，自己的也是），有五分之一的机会性起砍掉一级，不退钱；砍了别人的，按那一级盖楼钱的一半赔给楼主。',
+    ],
+  },
+  {
+    id: 'jk', title: '靖康以后',
+    lines: [
+      '第 97 轮（靖康二年正月）金兵攻破东京，从此进入靖康以后，打到第 192 轮（绍兴四年十二月）按身家定胜负；开局也可以直接从这里开始，玩 96 轮。只有大棋盘有。',
+      '能买的地分成宋、金、无主三区：地名牌右边挂红「宋」、黑底金字「金」，不挂的是无主。开头金国只占着北边几处，以后照历史一块一块往南扩（到建炎四年东京也失守），换的那个月会弹出来；点一块地能看它哪个月换归属。',
+      '官府改叫宋廷，另有一种金国声望（-6 到 +6）。各区的规矩、抗金和降金、由盛转衰的公共事件陆续加上。',
+      '物价不再上涨。',
     ],
   },
   {

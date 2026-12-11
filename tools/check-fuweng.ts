@@ -6,9 +6,11 @@ const issues = new Map<string, { n: number; ex: string }>();
 const bad = (k: string, ex: string) => { const e = issues.get(k); if (e) e.n++; else issues.set(k, { n: 1, ex }); };
 const ids = HEROES.map((h) => h.id);
 for (let seed = 1; seed <= games; seed++) {
+  // 大棋盘每三局一局打到绍兴四年、每五局一局从靖康以后开局（§15.43）
   const big = seed % 2 === 0, n = big ? 8 : 4, rounds = seed % 3 === 0 ? 0 : 30;
+  const jk = big && seed % 3 === 0 ? 'full' : big && seed % 5 === 0 ? 'late' : undefined;
   const pick = [...ids].sort((a, b) => ((a.charCodeAt(0) * seed) % 7) - ((b.charCodeAt(1) * seed) % 7)).slice(0, n);
-  const g = new Fuweng({ seats: pick.map((hero) => ({ hero, human: false })), rounds, seed, board: big ? 'big' : 'small' });
+  const g = new Fuweng({ seats: pick.map((hero) => ({ hero, human: false })), rounds: jk ? 0 : rounds, seed, board: big ? 'big' : 'small', ...(jk ? { jk } : {}) });
   let k = 0;
   while (g.s.phase !== 'over' && k++ < 80000) {
     const before = g.s.players.map((p) => p.cash);
@@ -25,8 +27,8 @@ for (let seed = 1; seed <= games; seed++) {
       if (!p.out && p.cash < 0) bad('negative cash alive', `${seed} ${p.hero} ${p.cash} phase ${s.phase}`);
       if (p.pos < 0 || p.pos >= BOARD.length || !Number.isInteger(p.pos)) bad('bad pos', `${seed} ${p.pos}`);
       if (p.jail && p.pos !== JAIL) bad('jailed off jail', `${seed} ${p.hero} pos ${p.pos}`);
-      for (const f of ['gov', 'lulin', 'shang'] as const) if (p.rep[f] < -6 || p.rep[f] > 6 || !Number.isInteger(p.rep[f])) bad('rep range', `${seed} ${f} ${p.rep[f]}`);
-      if (p.yin < 0 || p.yin > 6) bad('yin range', `${seed} ${p.yin}`);
+      for (const f of ['gov', 'lulin', 'shang', 'jin'] as const) if (p.rep[f] < -6 || p.rep[f] > 6 || !Number.isInteger(p.rep[f])) bad('rep range', `${seed} ${f} ${p.rep[f]}`);
+      if (p.yin < 0 || p.yin > g.yinMax(i)) bad('yin range', `${seed} ${p.yin}`);
       if (p.out && s.owner.some((o) => o === i)) bad('out still owns', `${seed} ${p.hero}`);
       
       if (p.convoy && p.convoy.left < 0) bad('convoy left<0', `${seed}`);

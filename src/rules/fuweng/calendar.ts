@@ -27,7 +27,8 @@ export const WATER_TILES = new Set(['梁山泊', '石碣村', '江州', '浔阳�
 
 const MONTHS = ['正月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '冬月', '腊月'];
 /** 宣和元年（1119）起；年号依次往下排 */
-const ERAS: [string, number][] = [['宣和', 7], ['靖康', 2], ['建炎', 4], ['绍兴', 32]];
+// 1127 年五月改元建炎：那一年正月到四月还是靖康二年（dateOf 里单独处理）
+const ERAS: [string, number][] = [['宣和', 7], ['靖康', 1], ['建炎', 4], ['绍兴', 32]];
 const NUM = ['', '元', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
 const yearName = (n: number) => (n <= 10 ? NUM[n] : n < 20 ? `十${NUM[n - 10]}` : `${NUM[Math.floor(n / 10)]}十${n % 10 ? NUM[n % 10] : ''}`).replace(/^元(?=十)/, '');
 
@@ -38,6 +39,7 @@ export const festivalOf = (round: number): Festival | undefined => FESTIVALS.fin
 /** 第几轮的年月，如「宣和元年 正月」 */
 export function dateOf(round: number): string {
   let y = Math.floor((Math.max(1, round) - 1) / 12);
+  if (y === 8 && monthOf(round) < 5) return `靖康二年 ${MONTHS[monthOf(round) - 1]}`;
   for (const [era, len] of ERAS) {
     if (y < len) return `${era}${yearName(y + 1)}年 ${MONTHS[monthOf(round) - 1]}`;
     y -= len;

@@ -132,8 +132,8 @@ export const HERO_REP: Partial<Record<HeroId, Partial<Record<'gov' | 'lulin' | '
   likui: { lulin: 1 },
   linchong: { lulin: 1 },
 };
-export function startRep(h: HeroId): { gov: number; lulin: number; shang: number } {
-  return { gov: 0, lulin: 0, shang: 0, ...HERO_REP[h] };
+export function startRep(h: HeroId): { gov: number; lulin: number; shang: number; jin: number } {
+  return { gov: 0, lulin: 0, shang: 0, jin: 0, ...HERO_REP[h] };
 }
 /** 时迁交过路银时溜走的机会（负责人 2026-12-06：本事改成 0 后增强技能，1/4 → 0.4） */
 export const SHIQIAN_DODGE = 0.4;

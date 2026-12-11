@@ -1,9 +1,9 @@
 // 水浒大富翁界面（§15.42）：画面各块：格子棋盘、中间的操作区、格子说明、各家面板、记录。
 // 这些方法装到 FuwengUI.prototype 上（ui.ts 末尾），this 就是界面；拆文件只是为了好找。
-import { ARREST_P, BOARD, OWN_RENT_SHARE, OWN_SALT_MIN, OWN_SALT_OFF, POT_NEED, POT_ROLL, POT_WANTED, BREAK_NEED, BRIBE_COST, DONATE_PLACES, EVENTS, INN_TRICK_P, LULIN_FOE_ROB, PASS_GO, RAID_COST, RAID_FEE, RAID_LEVEL, RAID_REP, REP_TOP, SEAL_COST, SEAL_REP, SEIZE_DEF, WUSONG_SEIZE, TIGER_LOSS, TIGER_NEED, TIGER_REWARD, ZHUGUI_GOV, ZHUGUI_MAX, ZHUGUI_PCT, SHANG_INN_BONUS, SHANG_PORTS, TAKEOVER_REP, WATER_TILES, inWater, BUILD_COST, CARDS, EXPAND_COST, EXPAND_NAMES, type Faction, FACTION_NAMES, FRAME_COST, FRAME_HIT, GROUP_COLORS, heroOf, LEVEL_NAMES, levelName, MAX_LEVEL, MISSIONS, missionOpen, missionTurns, SALT_BUY_AT, SALT_BUY_NOTE, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE } from '../../rules/fuweng/index.ts';
+import { ARREST_P, BOARD, dateOf, factionsOf, inJk, repName, zoneOf, ZONE_NAMES, ZONE_TIMELINE, OWN_RENT_SHARE, OWN_SALT_MIN, OWN_SALT_OFF, POT_NEED, POT_ROLL, POT_WANTED, BREAK_NEED, BRIBE_COST, DONATE_PLACES, EVENTS, INN_TRICK_P, LULIN_FOE_ROB, PASS_GO, RAID_COST, RAID_FEE, RAID_LEVEL, RAID_REP, REP_TOP, SEAL_COST, SEAL_REP, SEIZE_DEF, WUSONG_SEIZE, TIGER_LOSS, TIGER_NEED, TIGER_REWARD, ZHUGUI_GOV, ZHUGUI_MAX, ZHUGUI_PCT, SHANG_INN_BONUS, SHANG_PORTS, TAKEOVER_REP, WATER_TILES, inWater, BUILD_COST, CARDS, EXPAND_COST, EXPAND_NAMES, type Faction, FACTION_NAMES, FRAME_COST, FRAME_HIT, GROUP_COLORS, heroOf, LEVEL_NAMES, levelName, MAX_LEVEL, MISSIONS, missionOpen, missionTurns, SALT_BUY_AT, SALT_BUY_NOTE, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE } from '../../rules/fuweng/index.ts';
 import { music } from '../music.ts';
 import { boardSide, type RouteView, tileCell } from './board.ts';
-import { DICE, el, FACTION_SHORT, loadJson, type Prefs, PREFS_KEY, saveJson, SEAT_COLORS } from './common.ts';
+import { DICE, el, FACTION_SHORT, loadJson, type Prefs, PREFS_KEY, roundText, saveJson, SEAT_COLORS } from './common.ts';
 import { TIPS } from './tips.ts';
 import type { FuwengUI } from './ui.ts';
 
@@ -49,6 +49,9 @@ export const panelMethods = {
       if (t.group !== undefined) cell.style.setProperty('--grp', GROUP_COLORS[t.group]);
       // 玩家是阮氏三雄：标出水边（负责人 2026-12-09）
       if (s.players.some((p) => p.human && p.hero === 'ruan') && inWater(i)) cell.classList.add('fw-water');
+      // 靖康以后：宋、金区的格子角上标一个字（§15.43）
+      const zone = t.price ? zoneOf(s, i) : undefined;
+      if (zone === 'song' || zone === 'jin') cell.append(el('span', `fw-zone ${zone}`, zone === 'song' ? '宋' : '金'));
       cell.append(el('span', 'fw-name', t.name));
       // 押运路线：目的地挂牌（路线本身是棋盘上面一层的虚线，见下面 routeSvg）
       for (const r of routes) {
@@ -126,7 +129,7 @@ export const panelMethods = {
       this.moreOpen = !this.moreOpen;
       this.render();
     };
-    top.append(el('span', 'fw-round', s.rounds ? `第 ${Math.min(s.round, s.rounds)} / ${s.rounds} 轮` : `第 ${s.round} / 96 轮`), more);
+    top.append(el('span', 'fw-round', roundText(s)), more);
     box.append(top);
     if (this.moreOpen) {
       const tools = el('div', 'fw-tools');
@@ -394,7 +397,7 @@ export const panelMethods = {
     box.append(el('b', undefined, t.name));
     const lines: string[] = [];
     if (t.price) {
-      if (o === null) lines.push(`无主，地价 ${t.price} 两`);
+      if (o === null) lines.push(`还没人买，地价 ${t.price} 两`);
       else {
         lines.push(`主人：${s.players[o].name}${o === me ? '（自家）' : ''} · ${s.level[i] ? levelName(i, s.level[i], g.isAlt(i)) : t.kind === 'town' ? '空地' : t.kind === 'camp' ? '山寨' : '酒店'}`);
         if (g.isSealed(i)) lines.push('贴着封条，不收过路银');
@@ -403,6 +406,9 @@ export const panelMethods = {
       }
     } else if (t.kind === 'tax' && me >= 0) lines.push(`你停下要交课税 ${s.players[me].rep.gov >= 2 ? 0 : g.taxOf(i, me)} 两`);
     else lines.push(t.note.split('。')[0] + '。');
+    // 靖康以后：这块地归哪一区（§15.43）
+    const z = t.price ? zoneOf(s, i) : undefined;
+    if (z) lines.push(`属${ZONE_NAMES[z]}区`);
     const extra: string[] = [];
     for (const m of MISSIONS) if (m.from === t.name && missionOpen(m, g.s.round)) extra.push(`可接${m.name}`);
     if (SALT_BUY_AT.includes(t.name)) extra.push(`买盐引 ${g.saltPrice} 两一张`);
@@ -423,6 +429,11 @@ export const panelMethods = {
     const g = this.g!, s = g.s, t = BOARD[i], out: string[] = [];
     const meK = this.meSeat(), me = s.players[meK >= 0 ? meK : s.turn];
     const fest = g.open('fest'), power = g.open('power'), law = g.open('law');
+    if (s.jk && t.price) {
+      const z = ZONE_TIMELINE[t.name], d = s.jkDelay ?? 0;
+      const steps = z ? z.changes.map(([r, to]) => `${dateOf(r)}起归${ZONE_NAMES[to]}`) : [];
+      out.push(`靖康以后：开头归${ZONE_NAMES[z?.start ?? 'free']}${steps.length ? `，照历史${steps.join('，')}${d ? `（眼下战局${d > 0 ? '推迟' : '提前'} ${Math.abs(d)} 个月）` : ''}` : '，一直不变'}${s.zoneFlip?.[i] ? `；现在被好汉们改成归${ZONE_NAMES[s.zoneFlip[i]]}` : ''}。`);
+    }
     switch (t.kind) {
       case 'start':
         out.push(`每次经过或停下领 ${PASS_GO} 两（宋江多领，每过一轮再多 5 两）${fest ? '；八月中秋多领 100 两' : ''}。`);
@@ -551,9 +562,12 @@ export const panelMethods = {
   repLine(this: FuwengUI, r: Record<Faction, number>, stars: number) {
     const line = el('div', 'fw-rep');
     const fmt = (n: number) => (n > 0 ? `+${n}` : `${n}`);
-    for (const f of ['gov', 'lulin', 'shang'] as Faction[]) {
-      const sp = el('span', r[f] > 0 ? 'good' : r[f] < 0 ? 'bad' : undefined, `${FACTION_SHORT[f]}${fmt(r[f])}`);
-      sp.title = FACTION_NAMES[f];
+    const s = this.g!.s;
+    for (const f of factionsOf(s)) {
+      // 靖康以后官府改叫宋廷（§15.43）
+      const short = f === 'gov' && inJk(s) ? '宋' : FACTION_SHORT[f];
+      const sp = el('span', r[f] > 0 ? 'good' : r[f] < 0 ? 'bad' : undefined, `${short}${fmt(r[f] ?? 0)}`);
+      sp.title = repName(f, s);
       line.append(sp);
     }
     if (stars) line.append(el('span', 'wanted', `通缉${'★'.repeat(stars)}`));

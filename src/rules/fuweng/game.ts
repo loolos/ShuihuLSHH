@@ -4,6 +4,7 @@
 import { aiMethods } from './ai.ts';
 import { ARRIVE, ARRIVE_STEPS } from './arrive.ts';
 import { BOARD, JAIL, levelCost, useBoard } from './board.ts';
+import { advanceZones, JK_END, JK_START, lastRound, ZONE_NAMES } from './zones.ts';
 import { dateOf, festivalOf, JINGKANG_ROUND, UNLOCK, UNLOCK_NOTES, type UnlockId, WATER_TILES } from './calendar.ts';
 import { CARDS } from './cards.ts';
 import { CONVOY_LEAD_POW, convoyMethods, MISSION_FINE, MISSIONS } from './convoy.ts';
@@ -54,11 +55,12 @@ export class Fuweng {
     g.s.board = board;
     // 旧存档没有的字段
     for (const p of g.s.players) {
-      p.rep ??= { gov: 0, lulin: 0, shang: 0 };
+      p.rep ??= { gov: 0, lulin: 0, shang: 0, jin: 0 };
       // 2026-12-05 柴家庄换成商帮
       const old = p.rep as typeof p.rep & { chai?: number };
       if (old.chai !== undefined) delete old.chai;
       p.rep.shang ??= 0;
+      p.rep.jin ??= 0; // 2026-12-11 靖康以后加了金国声望
       p.convoy ??= null;
       p.yin ??= 0;
       // 2026-12-10 武松的仇改成各记一笔
@@ -86,6 +88,8 @@ export class Fuweng {
   constructor(o: GameOptions) {
     const seed = (o.seed ?? Math.floor(Math.random() * 2 ** 31)) >>> 0;
     useBoard(o.board ?? 'small');
+    // 靖康以后只有大棋盘（负责人 2026-12-11）
+    const jk = o.board === 'big' ? o.jk : undefined;
     this.s = {
       players: o.seats.map((x) => ({
         hero: x.hero,
@@ -109,8 +113,9 @@ export class Fuweng {
       owner: BOARD.map(() => null),
       level: BOARD.map(() => 0),
       turn: 0,
-      round: 1,
-      rounds: o.rounds,
+      round: jk === 'late' ? JK_START : 1,
+      rounds: jk ? 0 : o.rounds,
+      ...(jk ? { jk } : {}),
       pot: 0,
       phase: 'start',
       dice: [],
@@ -130,6 +135,29 @@ export class Fuweng {
     this.s.worth0 = this.s.players.reduce((a, _p, k) => a + this.worth(k), 0);
     this.s.decks.jinnang = this.shuffle(CARDS.jinnang.length);
     this.s.decks.chuanwen = this.shuffle(CARDS.chuanwen.length);
+    if (jk === 'late') this.jkIntro();
+  }
+
+  /** 按时间线这个月换了归属的地（金区一块一块扩张，§15.43） */
+  jkZoneNews() {
+    const s = this.s;
+    const ch = advanceZones(s).filter(([name]) => {
+      const i = BOARD.findIndex((t) => t.name === name);
+      return i >= 0 && s.zoneFlip?.[i] === undefined;
+    });
+    if (!ch.length) return;
+    const jin = ch.some(([, z]) => z === 'jin');
+    this.event(s.turn, `${this.date} · ${jin ? '金兵南下' : '兵荒马乱'}`, ch.map(([name, z, why]) => `${why}：${name}归${ZONE_NAMES[z]}。`).join(''));
+  }
+
+  /** 这一局打了几轮（直接从靖康以后开局的从第 97 轮算第 1 轮） */
+  get elapsed(): number {
+    return this.s.round - (this.s.jk === 'late' ? JK_START - 1 : 0);
+  }
+
+  /** 进入靖康以后（第 97 轮）：二帝北狩，地图分成宋、金、无主三区 */
+  jkIntro() {
+    this.event(this.s.turn, `${this.date} · 二帝北狩`, '金兵攻破东京，掳走徽、钦二帝。北边的州县归了金国，宋廷退守，各地还有不少无主之地。从此官府改叫宋廷，多了一种金国声望；格子分宋、金、无主三区，各区的规矩不一样。物价不再上涨。');
   }
 
   rand(): number {
@@ -405,7 +433,7 @@ export class Fuweng {
     const p = this.s.players[who];
     // 负责人 2026-12-06：梁山泊领钱也跟着物价涨（宋江每轮多的那份本来就随轮数涨，不再乘物价）
     // 负责人 2026-12-07：梁山泊领钱不跟物价涨（原先 2026-12-06 起跟着涨）
-    const base = (p.hero === 'songjiang' ? PASS_GO + SONGJIANG_BONUS : PASS_GO) + (this.isFest('zhongqiu') ? 100 : 0) + (p.hero === 'songjiang' ? SONGJIANG_PER_ROUND * this.s.round : 0);
+    const base = (p.hero === 'songjiang' ? PASS_GO + SONGJIANG_BONUS : PASS_GO) + (this.isFest('zhongqiu') ? 100 : 0) + (p.hero === 'songjiang' ? SONGJIANG_PER_ROUND * Math.min(JK_START - 1, this.elapsed) : 0);
     // 仗义疏财：第二年起，身家第一的少领、最后一名多领
     let n = base, aid = '';
     if (this.s.round >= AID_ROUND) {
@@ -680,8 +708,9 @@ export class Fuweng {
       s.turn = (s.turn + 1) % s.players.length;
       if (s.turn === 0) {
         s.round++;
-        if (s.round > (s.rounds || JINGKANG_ROUND)) return this.endByWorth();
-        if (s.round > 1 && (s.round - 1) % PRICE_YEARS === 0) {
+        if (s.round > lastRound(s)) return this.endByWorth();
+        // 靖康以后物价不再涨（§15.43「由盛转衰」）
+        if (s.round > 1 && s.round < JK_START && (s.round - 1) % PRICE_YEARS === 0) {
           const old = this.priceK;
           s.price = this.repriceByWorth();
           const d = s.price > old ? '涨了' : s.price < old ? '落了' : '没变';
@@ -725,6 +754,8 @@ export class Fuweng {
     s.salt = Math.max(SALT_MIN, Math.min(SALT_MAX, s.salt + drift));
     // 分批开放：到了那个月弹一张「新玩法」卡
     for (const u of UNLOCK_NOTES) if (u.round === s.round) this.event(s.turn, `${this.date} · 新玩法`, u.text);
+    if (s.jk && s.round === JK_START) this.jkIntro();
+    if (s.jk && s.round > JK_START) this.jkZoneNews();
     if (s.round > 12 && (s.round - 1) % 12 === 0) this.suixiu();
     const f = this.festival;
     if (!f) return;
@@ -763,7 +794,11 @@ export class Fuweng {
     const best = alive.sort((a, b) => this.worth(b) - this.worth(a))[0];
     s.winner = best;
     s.phase = 'over';
-    if (s.rounds) {
+    if (s.jk) {
+      s.round = JK_END;
+      this.event(best, '绍兴四年', '绍兴四年，岳飞收复襄阳六郡，宋金隔着淮河对峙，江湖上的好汉也各自散了。');
+      this.log(`${s.players[best].name}身家 ${this.worth(best)} 两，乱世里富甲一方！`, best);
+    } else if (s.rounds) {
       s.round = s.rounds;
       this.log(`${s.rounds} 轮打满，${s.players[best].name}身家 ${this.worth(best)} 两，富甲江湖！`, best);
     } else {

@@ -1,7 +1,7 @@
 // 水浒大富翁界面（§15.42）：开局页：挑好汉、对手、棋盘、轮数；开打 / 接着打。
 // 这些方法装到 FuwengUI.prototype 上（ui.ts 末尾），this 就是界面；拆文件只是为了好找。
 import { dateOf, FESTIVALS, Fuweng, type GameState, HERO_POWER, heroOf, HEROES, type HeroId, MAX_SEATS, MISSIONS } from '../../rules/fuweng/index.ts';
-import { el, loadJson, type Prefs, PREFS_KEY, SAVE_KEY, saveJson } from './common.ts';
+import { el, loadJson, type Prefs, PREFS_KEY, roundText, SAVE_KEY, saveJson } from './common.ts';
 import type { FuwengUI } from './ui.ts';
 
 export const setupMethods = {
@@ -24,7 +24,7 @@ export const setupMethods = {
       const cont = el('button', 'primary fw-continue');
       cont.type = 'button';
       const me = saved.players.filter((p) => p.human).map((p) => p.name).join('、');
-      cont.append(el('span', undefined, '继续上一局'), el('small', undefined, `${me} · 第 ${saved.round} 轮${saved.rounds ? ` / ${saved.rounds}` : ''} · ${dateOf(saved.round)}`));
+      cont.append(el('span', undefined, '继续上一局'), el('small', undefined, `${me} · ${roundText(saved)} · ${dateOf(saved.round)}`));
       cont.onclick = () => this.start(Fuweng.load(saved));
       page.append(cont);
     }
@@ -115,8 +115,15 @@ export const setupMethods = {
       prefs.rivals = v;
       sync();
     });
+    // 靖康以后只有大棋盘（负责人 2026-12-11，§15.43）：-1 = 打到绍兴四年（192 轮），-2 = 直接从靖康以后开局（96 轮）
+    const roundRow = row('轮数', [['20 轮', 20], ['30 轮', 30], ['打到靖康之变（96 轮）', 0], ['打到绍兴四年（192 轮）', -1], ['靖康以后开局（96 轮）', -2]], () => prefs.rounds, (v) => (prefs.rounds = v));
     const sync = () => {
       const max = MAX_SEATS.big;
+      if (prefs.board !== 'big' && prefs.rounds < 0) prefs.rounds = 0;
+      roundRow.querySelectorAll('button').forEach((b, i) => {
+        b.hidden = i >= 3 && prefs.board !== 'big';
+        b.classList.toggle('on', [20, 30, 0, -1, -2][i] === prefs.rounds);
+      });
       prefs.rivals = Math.min(Math.max(prefs.rivals, 2 - mine.length), max - mine.length);
       if (mine.length + prefs.rivals > MAX_SEATS.small) prefs.board = 'big';
       const on = (r: HTMLElement, v: number) => r.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === v));
@@ -131,7 +138,7 @@ export const setupMethods = {
       boardRow,
       humanRow,
       rivalRow,
-      row('轮数', [['20 轮', 20], ['30 轮', 30], ['打到靖康之变（96 轮）', 0]], () => prefs.rounds, (v) => (prefs.rounds = v)),
+      roundRow,
       // 负责人 2026-12-10：开局可选自己先走，或者随机排座位（自己可能排在后面）
       row('先手', [['玩家先走', 0], ['随机座位', 1]], () => (prefs.order === 'random' ? 1 : 0), (v) => (prefs.order = v ? 'random' : 'me')),
     );
@@ -150,7 +157,9 @@ export const setupMethods = {
           [seats[i], seats[j]] = [seats[j], seats[i]];
         }
       }
-      this.start(new Fuweng({ seats, rounds: prefs.rounds, board: prefs.board ?? 'small' }));
+      const big = prefs.board === 'big';
+      const jk = big && prefs.rounds === -1 ? 'full' : big && prefs.rounds === -2 ? 'late' : undefined;
+      this.start(new Fuweng({ seats, rounds: Math.max(0, prefs.rounds), board: prefs.board ?? 'small', ...(jk ? { jk } : {}) }));
     };
     page.append(go);
     this.root.replaceChildren(page);

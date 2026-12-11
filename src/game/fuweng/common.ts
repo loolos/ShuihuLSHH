@@ -1,9 +1,14 @@
 // 水浒大富翁界面（§15.42）：几处共用的常数和小工具。
-import type { BoardId, Faction, HeroId } from '../../rules/fuweng/index.ts';
+import { type BoardId, type Faction, type GameState, type HeroId, JK_START, lastRound } from '../../rules/fuweng/index.ts';
+/** 「第 N / 共 M 轮」；直接从靖康以后开局的从第 97 轮算第 1 轮 */
+export function roundText(s: GameState): string {
+  const base = s.jk === 'late' ? JK_START - 1 : 0, end = lastRound(s);
+  return `第 ${Math.min(s.round, end) - base} / ${end - base} 轮`;
+}
 export const SAVE_KEY = 'shuihu.fuweng';
 export const PREFS_KEY = 'shuihu.fuweng.prefs';
 /** 状态栏上的关系缩成一个字（负责人 2026-12-04） */
-export const FACTION_SHORT: Record<Faction, string> = { gov: '官', lulin: '绿', shang: '商' };
+export const FACTION_SHORT: Record<Faction, string> = { gov: '官', lulin: '绿', shang: '商', jin: '金' };
 /** 各家的颜色：地产的底色、棋子的边框（大棋盘最多八家） */
 export const SEAT_COLORS = ['#e0b04a', '#d0503e', '#4f9fd0', '#7cc06a', '#b07ad8', '#e08a3c', '#4fc4b8', '#d8d0c0'];
 export const DICE = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];

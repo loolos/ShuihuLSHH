@@ -505,6 +505,9 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 #fuweng .fw-tile.owned { background: color-mix(in srgb, var(--own) 55%, #2a2219); border: 2px solid var(--own); }
 #fuweng .fw-tile.fw-water { box-shadow: inset 0 0 0 3px #5ec2f2; }
 #fuweng .fw-tile.fw-water::after { content: '水'; position: absolute; right: 2px; top: 1px; font-size: 10px; color: #5ec2f2; font-weight: bold; }
+#fuweng .fw-zone { position: absolute; left: 2px; top: 1px; font-size: 10px; font-weight: bold; padding: 0 2px; border-radius: 3px; line-height: 1.3; }
+#fuweng .fw-zone.song { background: #b3261e; color: #fff; }
+#fuweng .fw-zone.jin { background: #22201c; color: #e9c25a; }
 #fuweng .fw-tile.sel { outline: 2px solid #fff; }
 #fuweng .fw-tile.target { outline: 3px dashed #ffe88c; outline-offset: -3px; animation: fw-target 0.9s ease-in-out infinite alternate; }
 @keyframes fw-target { from { outline-color: #ffe88c; } to { outline-color: #fff6; } }
