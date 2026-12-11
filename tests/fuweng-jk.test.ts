@@ -306,7 +306,7 @@ describe('水浒大富翁 · 抗金降金', () => {
     pick(g, 'donate');
     expect(f.song).toBe(1);
     expect(p.rep.gov).toBe(gov + 1);
-    expect(p.cash).toBe(c - g.inf(100));
+    expect(p.cash).toBe(c - g.inf(150));
     g.offerWar(1);
     pick(g, 'guide');
     expect(f.jin).toBe(2);

@@ -65,7 +65,7 @@ export const BINGHUO_P = 0.1;
 export const SOUSHAN_P = 0.35;
 
 /** 出手（银两跟着物价）：捐钱宋 +1；比武赢了宋 +2、得赏，输了金 +1、丢钱；带路金 +2、得赏；献粮金 +1 */
-export const WAR_DONATE = 100, WAR_GUIDE = 60, WAR_GRAIN = 80;
+export const WAR_DONATE = 150, WAR_GUIDE = 60, WAR_GRAIN = 80;
 /**
  * 好汉的心向（负责人 2026-12-11：选边除了利益还看性格）：正数向宋，负数投机。电脑估值时帮宋的选项每点 +WAR_HEART_PT、帮金的每点 -WAR_HEART_PT。
  * 推测（照小说性格定）：宋江一心招安报国，只能帮宋（真人也一样，没有带路、献粮）；武松、林冲、鲁智深、李逵、花荣恨金兵；阮氏三雄、戴宗偏宋；
@@ -80,7 +80,7 @@ export const SONG_ONLY: HeroId[] = ['songjiang'];
 
 /** 抗金比武：金兵兵力（第一、二、三段） */
 export const JIN_ARMY = [0, 2, 3, 2];
-export const WAR_FIGHT_WIN = 60, WAR_FIGHT_LOSS = 100;
+export const WAR_FIGHT_WIN = 60, WAR_FIGHT_LOSS = 150;
 
 /** 靖康以后的大事（照历史月份，§15.43）；bar 推战力条（正数往宋那边） */
 export interface JkEvent {
@@ -97,10 +97,17 @@ export interface JkEvent {
 }
 export const JK_EVENTS: JkEvent[] = [
   { round: 99, title: '宗泽留守东京', text: '老将宗泽留守东京，招抚河北义军，连上二十多道奏章请官家回銮。', bar: 2 },
+  // 负责人 2026-12-11：建炎年间多几件金势上升的史事
+  { round: 104, title: '李纲罢相', text: '主战的李纲只当了七十五天宰相就被罢官，官家听黄潜善、汪伯彦的，一路往南退。', bar: -1 },
   { round: 115, title: '宗泽病逝', text: '宗泽忧愤成疾，临终连呼三声「过河」而死。接替的杜充只会决黄河挡金兵，河北义军散了大半。', bar: -3 },
-  { round: 131, title: '搜山检海', text: '金兀术渡江南下，一路追着官家「搜山检海」，江南也遭了兵火：宋区盖了楼的地有的被烧塌一级（跟金人交好的不烧）。', soushan: true },
+  { round: 122, title: '维扬之变', text: '金兵奔袭扬州，官家披甲骑马仓皇渡江，扬州城里军民死伤无数，朝廷攒下的粮草军械丢了个干净。', bar: -1 },
+  { round: 123, title: '苗刘兵变', text: '杭州的苗傅、刘正彦兵变，逼官家让位，乱了一个多月才平定。', bar: -1 },
+  { round: 131, title: '搜山检海', bar: -1, text: '杜充降金，建康失守，金兀术渡江南下，一路追着官家「搜山检海」，江南也遭了兵火：宋区盖了楼的地有的被烧塌一级（跟金人交好的不烧）。', soushan: true },
   { round: 135, title: '黄天荡', text: '韩世忠在黄天荡以八千水军堵住金兀术十万大军四十八天，金兵从此不敢轻易渡江。', bar: 2, ruan: 200 },
   { round: 138, title: '岳飞收复建康', text: '岳飞在牛头山夜袭金营，收复建康，江南的人心稳了些。', bar: 1 },
+  { round: 141, title: '富平之败', text: '张浚在富平集合五路大军跟金兵决战，一败涂地，陕西从此丢了大半。', bar: -1 },
+  { round: 154, title: '和尚原大捷', text: '吴玠、吴璘兄弟在和尚原大破金兀术，金兵入川的路被堵住了。', bar: 2 },
+  { round: 182, title: '仙人关大捷', text: '吴玠在仙人关挡住金兀术十万大军，金兵从此不敢再打四川的主意。', bar: 2 },
   { round: 185, title: '收复襄阳六郡', text: '岳飞北伐，收复襄阳六郡。宋区各家都沾了光，各得赏银。', bar: 2, songGain: 150 },
 ];
 

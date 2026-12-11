@@ -165,7 +165,7 @@ export const playMethods = {
             if (mine && /被劫$|保住了$|^七星聚义$/.test(b.title)) this.tipsDue.add('rob');
             if (mine && b.title.startsWith('拿人')) this.tipsDue.add('bounty');
             if (mine && /^劫了|守住了$/.test(b.title)) this.tipsDue.add('raid');
-            const jkNews = /(二帝北狩|金兵来攻|金兵南下|兵荒马乱|宋军北伐|收复失地|守住了|北伐受挫|宋金对峙)$/.test(b.title);
+            const jkNews = /(二帝北狩|李纲罢相|维扬之变|苗刘兵变|富平之败|和尚原大捷|仙人关大捷|金兵来攻|金兵南下|兵荒马乱|宋军北伐|收复失地|守住了|北伐受挫|宋金对峙)$/.test(b.title);
             if (jkNews) this.tipsDue.add('jk'); // 靖康以后（§15.43）
             if (fest && !jkNews && !b.title.endsWith('新玩法')) this.tipsDue.add('festival'); // 到了节令的月份
             // 电脑碰上、又没牵扯到自己的事只记在日志里（负责人 2026-12-04）
