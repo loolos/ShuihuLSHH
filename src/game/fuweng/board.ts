@@ -625,6 +625,62 @@ export class FuwengBoard {
   }
 
   /** 画一帧：cssW = 画布在页面上的宽度（像素） */
+  /** 战区：地块一圈红光一明一暗，四角几簇火苗，中间一柱狼烟往上飘 */
+  private drawWarFx(ctx: CanvasRenderingContext2D, s: GameState, now: number) {
+    if (!s.fronts?.length) return;
+    const tiles = new Set(s.fronts.flatMap((f) => f.tiles));
+    for (const i of tiles) {
+      const sp = SPOTS[i];
+      if (!sp) continue;
+      const glow = 0.55 + 0.45 * Math.sin(now / 260 + i);
+      ctx.save();
+      this.diamond(ctx, sp.lot.x, sp.lot.y, 2, 2, 0.04);
+      ctx.fillStyle = `rgba(255,70,20,${0.16 + 0.12 * glow})`;
+      ctx.fill();
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = `rgba(255,${90 + Math.round(60 * glow)},30,${0.6 + 0.4 * glow})`;
+      ctx.stroke();
+      ctx.restore();
+      const c = this.world(sp.lot.x + 0.5, sp.lot.y + 0.5);
+      // 狼烟：几团灰烟从中间往上飘、慢慢变大变淡
+      for (let k = 0; k < 6; k++) {
+        const t = ((now / 2600 + k / 6 + i * 0.13) % 1);
+        const x = c.x + Math.sin(t * 5 + k + i) * 14 + t * 24;
+        const y = c.y - 40 - t * 190;
+        const r = 18 + t * 46;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${40 + k * 8},${36 + k * 7},${34 + k * 6},${0.78 * (1 - t) * Math.min(1, t * 6)})`;
+        ctx.fill();
+      }
+      // 火苗：地块四周几簇，忽高忽低
+      // 只放在地块靠后的半边，别挡住前面的地名牌
+      const spots = [this.world(sp.lot.x - 0.1, sp.lot.y + 0.6), this.world(sp.lot.x + 0.6, sp.lot.y - 0.1), this.world(sp.lot.x - 0.1, sp.lot.y - 0.1), this.world(sp.lot.x + 0.3, sp.lot.y + 0.3), c];
+      spots.forEach((w, k) => {
+        const h = 34 + 16 * Math.sin(now / 90 + k * 1.7 + i) + 8 * Math.sin(now / 37 + k);
+        this.flame(ctx, w.x, w.y, k === 4 ? 26 : 18, k === 4 ? h * 1.4 : h);
+      });
+    }
+  }
+
+  /** 一簇火苗：外红内黄的水滴形 */
+  private flame(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number) {
+    const layer = (ww: number, hh: number, color: string) => {
+      ctx.beginPath();
+      ctx.moveTo(x - ww, y);
+      ctx.quadraticCurveTo(x - ww, y - hh * 0.55, x, y - hh);
+      ctx.quadraticCurveTo(x + ww, y - hh * 0.55, x + ww, y);
+      ctx.quadraticCurveTo(x, y + ww * 0.5, x - ww, y);
+      ctx.fillStyle = color;
+      ctx.fill();
+    };
+    ctx.save();
+    layer(w, h, 'rgba(220,40,10,0.85)');
+    layer(w * 0.65, h * 0.72, 'rgba(255,140,20,0.95)');
+    layer(w * 0.35, h * 0.42, 'rgba(255,230,120,0.95)');
+    ctx.restore();
+  }
+
   draw(s: GameState, tokens: TokenView[], colors: string[], cssW: number, now: number, routes: RouteView[] = []) {
     if (!this.ready) return;
     this.relayout();
@@ -672,6 +728,8 @@ export class FuwengBoard {
       ctx.fillStyle = '#ffe066';
       ctx.fillText('▼ 落点', w.x, w.y - 70 - bob);
     }
+    // 满江红：正在打仗的地块冒火、起狼烟（负责人 2026-12-11：战火要更明显）
+    this.drawWarFx(ctx, s, now);
     // 同一块地上站几个人时错开
     this.drawRoutes(ctx, routes, now);
     const crowd = new Map<string, number>();

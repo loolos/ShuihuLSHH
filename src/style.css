@@ -708,7 +708,14 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 #fuweng .fw-choices button { text-align: left; white-space: normal; }
 .fw-side > .fw-center, .fw-side > .fw-players { flex: none; }
 /* 靖康以后：战区、战力条（§15.43） */
-.fw-tile.fw-front { box-shadow: inset 0 0 0 2px #ff5a2a; }
+#fuweng .fw-tile.fw-front { box-shadow: inset 0 0 0 3px #ff5a2a, inset 0 0 12px 4px rgba(255, 90, 30, 0.7); animation: fw-war-glow 1.2s ease-in-out infinite; }
+/* 满江红：格子界面的战区也冒火起烟（负责人 2026-12-11） */
+#fuweng .fw-tile.fw-front::after { content: '🔥'; position: absolute; right: 1px; bottom: 1px; top: auto; font-size: calc(var(--cell) * 0.28); line-height: 1; pointer-events: none; animation: fw-war-flame 0.5s ease-in-out infinite alternate; z-index: 2; }
+#fuweng .fw-tile.fw-front::before { content: ''; position: absolute; left: 35%; top: 40%; width: calc(var(--cell) * 0.3); height: calc(var(--cell) * 0.3); border-radius: 50%; background: radial-gradient(circle, rgba(90, 84, 78, 0.85), rgba(90, 84, 78, 0)); pointer-events: none; animation: fw-war-smoke 2.2s linear infinite; z-index: 2; }
+@keyframes fw-war-glow { 0%, 100% { box-shadow: inset 0 0 0 3px #ff5a2a, inset 0 0 8px 2px rgba(255, 90, 30, 0.5); } 50% { box-shadow: inset 0 0 0 3px #ffb02a, inset 0 0 16px 6px rgba(255, 90, 30, 0.95); } }
+@keyframes fw-war-flame { from { transform: scale(0.85) translateY(1px); } to { transform: scale(1.15) translateY(-2px); } }
+@keyframes fw-war-smoke { 0% { transform: translate(0, 0) scale(0.6); opacity: 0.9; } 100% { transform: translate(6px, calc(var(--cell) * -0.45)) scale(1.8); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #fuweng .fw-tile.fw-front, #fuweng .fw-tile.fw-front::after, #fuweng .fw-tile.fw-front::before { animation: none; } }
 .fw-bar { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; }
 .fw-bar b.song { color: #e0533d; }
 .fw-bar b.jin { color: #f2c94c; }
