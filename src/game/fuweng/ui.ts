@@ -82,6 +82,8 @@ export class FuwengUI {
 
   /** 正开着的说明弹窗：按回车 / Esc 关掉 */
   modalClose: (() => void) | null = null;
+  /** 刚在对决画面里选了动手，下一场对决自动掷骰 */
+  autoDuel = false;
 
   constructor(readonly face: (h: HeroDef) => string | null, assets: Assets) {
     this.board = new FuwengBoard(assets);
