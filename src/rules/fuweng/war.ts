@@ -91,7 +91,6 @@ export const JK_EVENTS: JkEvent[] = [
   { round: 131, title: '搜山检海', text: '金兀术渡江南下，一路追着官家「搜山检海」，江南也遭了兵火：宋区盖了楼的地有的被烧塌一级（跟金人交好的不烧）。', soushan: true },
   { round: 135, title: '黄天荡', text: '韩世忠在黄天荡以八千水军堵住金兀术十万大军四十八天，金兵从此不敢轻易渡江。', bar: 2, ruan: 200 },
   { round: 138, title: '岳飞收复建康', text: '岳飞在牛头山夜袭金营，收复建康，江南的人心稳了些。', bar: 1 },
-  { round: 145, title: '宋金对峙', text: '官家在临安站住了脚，金兵也打不动了，宋金隔着淮河对峙。从此两边在边境拉锯，交界处的地两边都会去打。' },
   { round: 185, title: '收复襄阳六郡', text: '岳飞北伐，收复襄阳六郡。宋区各家都沾了光，各得赏银。', bar: 2, songGain: 150 },
 ];
 
@@ -138,7 +137,7 @@ export const warMethods = {
 
   newFront(this: Fuweng, tiles: number[], att: 'jin' | 'song', to: Zone, why: string): Front {
     const stale = inStale(this.s), b = this.s.bar ?? BAR_START;
-    const left = stale ? STALE_LEN : 3 + (b >= 0 ? 1 : 0) + Math.floor(this.rand() * 3);
+    const left = stale ? STALE_LEN : 3 + (b >= 0 ? 1 : 0) + Math.floor(this.rand() * 2);
     return { tiles, att, to, why, left, song: 0, jin: 0, mSong: 0, mJin: 0, drag: 0, credit: {} };
   },
 
@@ -147,6 +146,11 @@ export const warMethods = {
     const s = this.s;
     s.fronts ??= [];
     const opened: Front[] = [];
+    // 沦陷表上的战役全打完，马上进入拉锯（负责人 2026-12-11：不用等第 145 轮）
+    if (!s.stale && s.fallQ && !s.fallQ.length && !s.fronts.length) {
+      s.stale = true;
+      this.event(s.turn, `${this.date} · 宋金对峙`, '官家在临安站住了脚，金兵也打不动了，宋金隔着淮河对峙。从此两边在边境拉锯：交界处的地两边都会去打，打完谁战功多就归谁。');
+    }
     while (s.fallQ?.length && s.fronts.length < (inStale(s) ? STALE_FRONTS : this.frontsMax())) {
       const o = FALL_ORDER[s.fallQ.shift()!];
       const tiles = o.names.map((n) => BOARD.findIndex((t) => t.name === n)).filter((i) => i >= 0 && lotZone(s, i) !== o.to && this.frontAt(i) < 0);
