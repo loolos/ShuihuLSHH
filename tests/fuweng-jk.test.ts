@@ -340,6 +340,13 @@ describe('水浒大富翁 · 抗金降金', () => {
     for (const { t } of towns) for (let k = 0; k < 8; k++) expect(g.groupTiles(t.group!).every((j) => g.s.owner[j] === k)).toBe(false);
   });
 
+  it('开局头一场要打的地空着', () => {
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const g = new Fuweng({ seats: seats(4), rounds: 0, seed, board: 'big', jk: 'late' });
+      for (const f of g.s.fronts ?? []) for (const i of f.tiles) expect(g.s.owner[i]).toBe(null);
+    }
+  });
+
   it('四家开局也是块数和楼层一样', () => {
     const g = new Fuweng({ seats: seats(4), rounds: 0, seed: 43, board: 'big', jk: 'late' });
     const towns = BIG_BOARD.map((t, i) => ({ t, i })).filter(({ t }) => t.kind === 'town');
