@@ -147,7 +147,7 @@ describe('水浒大富翁 · 靖康以后战役', () => {
     const g = mk(), zt = at('曾头市');
     const f = front(g, [zt], 2);
     f.len = 4;
-    f.song = 100;
+    f.song = 5;
     g.s.round = 100;
     g.s.bar = -10;
     g.frontMonth();
@@ -204,12 +204,12 @@ describe('水浒大富翁 · 靖康以后战役', () => {
     g.s.owner[zt] = 0; g.s.level[zt] = 0;
     g.s.players[0].rep.gov = 2; g.s.players[0].rep.jin = 0;
     const f = front(g, [zt], 1);
-    g.warAdd(f, 'song', 10, 1);
+    g.warAdd(f, 'song', 6, 1);
     const c0 = g.s.players[0].cash, c1 = g.s.players[1].cash, gov1 = g.s.players[1].rep.gov;
     g.s.bar = 0;
     g.frontMonth();
     expect(zoneOf(g.s, zt)).toBe('jin');
-    expect(g.s.players[1].cash).toBe(c1 + g.inf(300) + g.inf(150));
+    expect(g.s.players[1].cash).toBe(c1 + g.inf(180) + g.inf(150));
     expect(g.s.players[1].rep.gov).toBe(gov1 + 1);
     expect(g.s.bar).toBeCloseTo(0.5);
     const back = g.warSellValue(zt);
@@ -223,6 +223,14 @@ describe('水浒大富翁 · 靖康以后战役', () => {
     expect(g2.s.players[0].cash).toBeGreaterThanOrEqual(d0);
     // 金大胜：废墟直接赏给金这边的首功
     expect(g2.s.owner[zt]).toBe(3);
+  });
+
+  it('沦陷战宋领先很多：金兵占不住，成了无主之地', () => {
+    const g = mk(), zt = at('曾头市');
+    const f = front(g, [zt], 1);
+    g.warAdd(f, 'song', 30, 1);
+    g.frontMonth();
+    expect(zoneOf(g.s, zt)).toBe('free');
   });
 
   it('站边：宋廷 / 金国 +3 以上每月自动给那边 1 点；战力条有上下限', () => {

@@ -52,6 +52,8 @@ export const JIN_KEEP = 2, SONG_AID = 2, SONG_AID_PCT = 0.25, LULIN_KEEP = 2;
 export const MERIT_PAY = 150;
 /** 战役结算按战功分档（负责人 2026-12-11）：出过力的每点赏多少（乘物价）、算大胜的差距、宋领先时抚恤占地价几成 */
 export const WAR_PT_PAY = 30, WAR_PT_PAY_LOW = 20, BIG_WIN = 4, SONG_AID_HOLD_PCT = 0.5;
+/** 沦陷战宋领先这么多，金兵占不住，成了无主之地（负责人 2026-12-11：小概率） */
+export const FALL_FREE_LEAD = 14;
 /** 停在战区或前后几格以内能出手 */
 export const FRONT_NEAR = 2;
 /** 变卖家产拿回地价加楼钱的几成 */
@@ -295,6 +297,8 @@ export const warMethods = {
     // 沦陷战（前期金兵来攻）按战功差分三档：宋领先 / 金领先不到 BIG_WIN / 金大胜（负责人 2026-12-11）
     const d = f.song - f.jin, fall = !inStale(s) && f.att === 'jin';
     const tier = !fall ? null : d > 0 ? 'hold' : d > -BIG_WIN ? 'close' : 'rout';
+    const freed = fall && f.to === 'jin' && d >= FALL_FREE_LEAD;
+    if (freed) f.to = 'free';
     const aidPct = !fall ? SONG_AID_PCT : tier === 'hold' ? SONG_AID_HOLD_PCT : tier === 'close' ? SONG_AID_PCT : 0;
     const ruined: number[] = [];
     if (attWins) {
@@ -313,7 +317,7 @@ export const warMethods = {
         lines.push(lost + (back ? `，${p.name}趁早贱卖拿回 ${back} 两` : ''));
         if (back) this.cash(o, back);
         if (f.to === 'song') { lines.push(`${p.name}附逆，地被充公`); this.repFx(o, 'gov', -1); }
-        if (f.to === 'jin' && aidPct && p.rep.gov >= SONG_AID) {
+        if ((f.to === 'jin' || freed) && aidPct && p.rep.gov >= SONG_AID) {
           const n = Math.round((BOARD[i].price! * aidPct) / 5) * 5;
           lines.push(`朝廷抚恤${p.name} ${n} 两（宋廷 +${SONG_AID} 以上${aidPct > SONG_AID_PCT ? '，守军打得好，给地价一半' : ''}）`);
           this.cash(o, n);
@@ -363,7 +367,7 @@ export const warMethods = {
     }
     if (bar) this.barShift(bar, fall ? (tier === 'hold' ? `${names}的守军虽败犹荣` : `${names}一触即溃`) : `${names}一场大胜`);
     const title = attWins ? (f.att === 'song' ? '收复失地' : f.to === 'jin' ? '金兵南下' : '兵荒马乱') : f.att === 'jin' ? '守住了' : '北伐受挫';
-    const verdict = fall ? (tier === 'hold' ? '守军战功领先，虽败犹荣' : tier === 'close' ? '守军尽力了' : '一触即溃') : Math.abs(d) >= BIG_WIN ? '大胜' : '险胜';
+    const verdict = fall ? (freed ? `守军死战，领先 ${pts(d)} 点，金兵也占不住，成了无主之地` : tier === 'hold' ? '守军战功领先，虽败犹荣' : tier === 'close' ? '守军尽力了' : '一触即溃') : Math.abs(d) >= BIG_WIN ? '大胜' : '险胜';
     const head = attWins ? `${f.att === 'jin' ? f.why : '宋军打了回来'}（${score}，${verdict}）：${names}归${ZONE_NAMES[f.to]}。打过仗没人保的地方成了废墟。` : `${names}${f.att === 'jin' ? '的守军撑住了，金兵退兵' : '的金兵守住了，宋军退兵'}（${score}，${verdict}）。`;
     this.event(s.turn, `${this.date} · ${title}`, head + (lines.filter(Boolean).length ? lines.filter(Boolean).join('；') + '。' : ''));
   },
