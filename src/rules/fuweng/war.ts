@@ -32,6 +32,14 @@ export interface Front {
 export const BAR_MAX = 10, BAR_START = -4;
 /** 前 48 轮宋领先最多再拖几个月 */
 export const DRAG_MAX = 3;
+/** 好汉每出 1 点战功，战力条往那边走多少（负责人 2026-12-11：好汉做的事都推战力条） */
+export const BAR_PER_PT = 0.1;
+/** 战力条决定沦陷快慢：每月战役倒数走多少个月（金强 10 时 2 个月，宋强 10 时半个月） */
+export function warPace(bar: number): number {
+  return bar < 0 ? 1 + -bar / 10 : 1 - bar / 20;
+}
+/** 战功、月数显示一位小数 */
+export const pts = (x: number) => String(Math.round(x * 10) / 10);
 /** 拉锯时一场打几个月；每月有几成机会在边境开一场、最多同时几场 */
 export const STALE_LEN = 6, STALE_OPEN_P = 0.3, STALE_FRONTS = 2;
 /** 站边：宋廷 / 金国到几，每月自动给那边 1 点 */
@@ -108,7 +116,7 @@ export const warMethods = {
   /** 第 i 格在打仗、还剩几个月（不在战区 null） */
   warIn(this: Fuweng, i: number): number | null {
     const f = this.s.fronts?.[this.frontAt(i)];
-    return f && BOARD[i].price ? f.left : null;
+    return f && BOARD[i].price ? Math.ceil(f.left) : null;
   },
 
   /** 沦陷时自动变卖拿回多少（地价加剩下的楼钱的一半，不跟物价涨，和欠债变卖一样） */
@@ -170,7 +178,7 @@ export const warMethods = {
     for (const f of opened) {
       const names = f.tiles.map((i) => BOARD[i].name).join('、');
       const who = f.att === 'jin' ? (f.to === 'jin' ? '金兵' : '乱兵') : '宋军';
-      this.event(s.turn, `${this.date} · ${f.att === 'jin' ? (f.to === 'jin' ? '金兵来攻' : '兵荒马乱') : '宋军北伐'}`, `${who}打${names}，要打 ${f.left} 个月。两边每月按兵力和站边攒战功，好汉停在附近可以出手帮一边；哪个月${f.att === 'jin' ? '攻方' : '金兵'}战功多，楼就塌一级。${inStale(s) ? '打完谁战功多谁赢' : '打完宋军领先只能再拖一个月，迟早守不住'}。保不住的地沦陷时自动贱卖，拿回地价加剩下的楼钱的一半。`);
+      this.event(s.turn, `${this.date} · ${f.att === 'jin' ? (f.to === 'jin' ? '金兵来攻' : '兵荒马乱') : '宋军北伐'}`, `${who}打${names}，要打 ${f.left} 个月。两边每月按兵力和站边攒战功；好汉捐钱、献粮的战功平分给所有在打的战役，到战区附近真去打、带路的全归这一场，都会推战力条，战力条越偏金，这里沦陷得越快；哪个月${f.att === 'jin' ? '攻方' : '金兵'}战功多，楼就塌一级。${inStale(s) ? '打完谁战功多谁赢' : '打完宋军领先只能再拖一个月，迟早守不住'}。保不住的地沦陷时自动贱卖，拿回地价加剩下的楼钱的一半。`);
     }
   },
 
@@ -201,6 +209,16 @@ export const warMethods = {
     }
   },
 
+  /** 好汉出的力：推战力条；捐钱、献粮（at 不给）平分给所有在打的战役，真去打的（at）全归那一场（负责人 2026-12-11） */
+  heroWar(this: Fuweng, side: 'song' | 'jin', n: number, who: number, at?: Front): string {
+    const s = this.s, fs = at ? [at] : s.fronts ?? [];
+    for (const f of fs) this.warAdd(f, side, n / fs.length, who);
+    const old = s.bar ?? BAR_START;
+    s.bar = Math.max(-BAR_MAX, Math.min(BAR_MAX, old + (side === 'song' ? 1 : -1) * n * BAR_PER_PT));
+    const where = at ? '' : fs.length > 1 ? `，平分给 ${fs.length} 场战役各 ${pts(n / fs.length)}` : '';
+    return `${side === 'song' ? '宋' : '金'}战功 +${n}${where}，战力条往${side === 'song' ? '宋' : '金'}那边走了 ${pts(Math.abs(s.bar - old))}（${barText(s.bar)}）`;
+  },
+
   /** 每月：两边按兵力、站边攒战功；金多的月份楼塌一级；打完判胜负、结算 */
   frontMonth(this: Fuweng): void {
     const s = this.s, stale = inStale(s), base = this.frontBase();
@@ -223,13 +241,15 @@ export const warMethods = {
         if (razed.length) this.log(`这个月金兵占了上风（宋 ${f.mSong} : 金 ${f.mJin}），${razed.join('、')}塌了一级。`);
       }
       f.mSong = f.mJin = 0;
-      if (--f.left > 0) continue;
+      // 战力条越偏金，倒数走得越快（负责人 2026-12-11）
+      f.left -= warPace(s.bar ?? BAR_START);
+      if (f.left > 1e-9) continue;
       const names = f.tiles.map((i) => BOARD[i].name).join('、');
       if (!stale && f.att === 'jin') {
         if (f.song > f.jin && f.drag < DRAG_MAX) {
           f.drag++;
           f.left = 1;
-          this.log(`${names}的守军战功领先（宋 ${f.song} : 金 ${f.jin}），又拖住金兵一个月（拖了 ${f.drag} 个月，最多 ${DRAG_MAX}）。`);
+          this.log(`${names}的守军战功领先（宋 ${pts(f.song)} : 金 ${pts(f.jin)}），又拖住金兵一个月（拖了 ${f.drag} 个月，最多 ${DRAG_MAX}）。`);
           continue;
         }
         done.push(f);
@@ -255,7 +275,7 @@ export const warMethods = {
   /** 打完结算：攻方赢了换归属，按地主声望保住 / 抚恤 / 充公；赢的一方出力最多的立功 */
   settleFront(this: Fuweng, f: Front, attWins: boolean): void {
     const s = this.s, names = f.tiles.map((i) => BOARD[i].name).join('、');
-    const score = `宋 ${f.song} : 金 ${f.jin}`;
+    const score = `宋 ${pts(f.song)} : 金 ${pts(f.jin)}`;
     const lines: string[] = [];
     const ruined: number[] = [];
     if (attWins) {
@@ -466,7 +486,7 @@ export function barText(b: number): string {
 /** 一场战役的说法 */
 export function frontText(f: Front): string {
   const names = f.tiles.map((k) => BOARD[k].name).join('、');
-  return `${f.att === 'song' ? '宋军北伐' : f.to === 'jin' ? '金兵来攻' : '乱兵来攻'}${names}，战功宋 ${f.song} : 金 ${f.jin}，还要打 ${f.left} 个月。`;
+  return `${f.att === 'song' ? '宋军北伐' : f.to === 'jin' ? '金兵来攻' : '乱兵来攻'}${names}，战功宋 ${pts(f.song)} : 金 ${pts(f.jin)}，还要打大约 ${Math.ceil(f.left)} 个月。`;
 }
 
 export const warPrompts: PromptRules = {
@@ -478,22 +498,22 @@ export const warPrompts: PromptRules = {
       if (key === 'donate') {
         const n = this.inf(WAR_DONATE);
         this.charge(who, n, null, 0);
-        this.warAdd(f, 'song', 1, who);
-        this.event(who, '捐钱抗金', `${p.name}捐了 ${n} 两给${names}的官军买粮造甲，宋战功 +1（宋 ${f.song} : 金 ${f.jin}）。`);
+        const how = this.heroWar('song', 1, who);
+        this.event(who, '捐钱抗金', `${p.name}捐了 ${n} 两给前线的官军买粮造甲，${how}。`);
         this.repFx(who, 'gov', 1);
         this.repFx(who, 'jin', -1);
       } else if (key === 'guide') {
         const n = this.inf(WAR_GUIDE);
         this.cash(who, n);
-        this.warAdd(f, 'jin', 2, who);
-        this.event(who, '带路降金', `${p.name}给打${names}的金兵带路，指点宋军的虚实，金人赏了 ${n} 两，金战功 +2（宋 ${f.song} : 金 ${f.jin}）。`);
+        const how = this.heroWar('jin', 2, who, f);
+        this.event(who, '带路降金', `${p.name}给打${names}的金兵带路，指点宋军的虚实，金人赏了 ${n} 两，${how}（这一场宋 ${pts(f.song)} : 金 ${pts(f.jin)}）。`);
         this.repFx(who, 'jin', 2);
         this.repFx(who, 'gov', -2);
       } else if (key === 'grain') {
         const n = this.inf(WAR_GRAIN);
         this.charge(who, n, null, 0);
-        this.warAdd(f, 'jin', 1, who);
-        this.event(who, '献粮金营', `${p.name}给打${names}的金营送了 ${n} 两的粮草，金战功 +1（宋 ${f.song} : 金 ${f.jin}）。`);
+        const how = this.heroWar('jin', 1, who);
+        this.event(who, '献粮金营', `${p.name}给金营送了 ${n} 两的粮草，${how}。`);
         this.repFx(who, 'jin', 1);
       } else if (key === 'fight') {
         const x = this.die(), y = this.die(), { add, parts } = this.warBonus(who), army = this.warArmy();
@@ -503,15 +523,15 @@ export const warPrompts: PromptRules = {
         if (x + add > y + army) {
           const n = this.inf(WAR_FIGHT_WIN);
           this.cash(who, n);
-          this.warAdd(f, 'song', 2, who);
-          this.event(who, '抗金', `${p.name}在${names}带着义军杀退一路金兵（${how}），得赏 ${n} 两，宋战功 +2（宋 ${f.song} : 金 ${f.jin}）。`);
+          const got = this.heroWar('song', 2, who, f);
+          this.event(who, '抗金', `${p.name}在${names}带着义军杀退一路金兵（${how}），得赏 ${n} 两，${got}（这一场宋 ${pts(f.song)} : 金 ${pts(f.jin)}）。`);
           this.repFx(who, 'gov', 1);
           this.repFx(who, 'jin', -2);
         } else {
           const n = this.inf(WAR_FIGHT_LOSS);
           this.charge(who, n, null, 0);
           this.warAdd(f, 'jin', 1);
-          this.event(who, '抗金失利', `${p.name}在${names}跟金兵打了一仗（${how}），败下阵来，丢了 ${n} 两，金战功 +1（宋 ${f.song} : 金 ${f.jin}）。`);
+          this.event(who, '抗金失利', `${p.name}在${names}跟金兵打了一仗（${how}），败下阵来，丢了 ${n} 两，金战功 +1（这一场宋 ${pts(f.song)} : 金 ${pts(f.jin)}）。`);
           this.repFx(who, 'jin', -1);
         }
       }
@@ -520,11 +540,17 @@ export const warPrompts: PromptRules = {
       const s = this.s, f = s.fronts?.[this.frontAt(pr.ref!)];
       if (key === 'no' || !f) return 0;
       // 自家在这场战役里的地：宋这边赢（或拖）对自己有好处；能献地保产的反过来
-      let stake = 0;
-      for (const i of f.tiles) if (s.owner[i] === who) {
-        const keep = f.to === 'jin' ? p.rep.jin >= JIN_KEEP : f.to === 'free' ? p.rep.lulin >= LULIN_KEEP : p.rep.gov >= 0;
-        stake += (keep ? -1 : 1) * (40 + 30 * s.level[i]) * (f.att === 'jin' ? 1 : -1);
-      }
+      const stakeOf = (g: Front) => {
+        let v = 0;
+        for (const i of g.tiles) if (s.owner[i] === who) {
+          const keep = g.to === 'jin' ? p.rep.jin >= JIN_KEEP : g.to === 'free' ? p.rep.lulin >= LULIN_KEEP : p.rep.gov >= 0;
+          v += (keep ? -1 : 1) * (40 + 30 * s.level[i]) * (g.att === 'jin' ? 1 : -1);
+        }
+        return v;
+      };
+      // 捐钱、献粮平分给所有战役；真去打、带路只管这一场
+      const all = s.fronts ?? [f];
+      const stake = key === 'donate' || key === 'grain' ? all.reduce((a, g) => a + stakeOf(g), 0) / all.length : stakeOf(f);
       const poor = (n: number) => (p.cash < n * 4 ? 3 : 1);
       // 性格：向宋的帮宋加分、帮金减分
       const heart = (WAR_HEART[p.hero] ?? 0) * WAR_HEART_PT;
