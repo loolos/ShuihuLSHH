@@ -4,7 +4,7 @@
 // 第 145 轮起边境拉锯，谁战功多谁赢。换归属时按地主的声望结算（献地保产、抚恤、附逆），赢的一方出力最多的立功。
 import { BOARD, levelCost } from './board.ts';
 import type { Fuweng } from './game.ts';
-import { HERO_POWER } from './heroes.ts';
+import { HERO_POWER, type HeroId } from './heroes.ts';
 import type { Player, Prompt, PromptRules, StepResult } from './types.ts';
 import { FALL_ORDER, inJk, inStale, JK_PHASES, JK_START, lotZone, type Zone, ZONE_NAMES, zoneOf } from './zones.ts';
 
@@ -56,9 +56,21 @@ export const SOUSHAN_P = 0.35;
 
 /** 出手（银两跟着物价）：捐钱宋 +1；比武赢了宋 +2、得赏，输了金 +1、丢钱；带路金 +2、得赏；献粮金 +1 */
 export const WAR_DONATE = 100, WAR_GUIDE = 60, WAR_GRAIN = 80;
+/**
+ * 好汉的心向（负责人 2026-12-11：选边除了利益还看性格）：正数向宋，负数投机。电脑估值时帮宋的选项每点 +WAR_HEART_PT、帮金的每点 -WAR_HEART_PT。
+ * 推测（照小说性格定）：宋江一心招安报国，只能帮宋（真人也一样，没有带路、献粮）；武松、林冲、鲁智深、李逵、花荣恨金兵；阮氏三雄、戴宗偏宋；
+ * 吴用、柴进（后周柴家子孙）看利害；时迁只认钱。
+ */
+export const WAR_HEART: Partial<Record<HeroId, number>> = {
+  songjiang: 3, wusong: 2, linchong: 2, luzhishen: 2, likui: 2, huarong: 2, ruan: 1, daizong: 1, wuyong: 0, chaijin: 0, shiqian: -1,
+};
+export const WAR_HEART_PT = 60;
+/** 只能帮宋的好汉 */
+export const SONG_ONLY: HeroId[] = ['songjiang'];
+
 /** 抗金比武：金兵兵力（第一、二、三段） */
 export const JIN_ARMY = [0, 2, 3, 2];
-export const WAR_FIGHT_WIN = 100, WAR_FIGHT_LOSS = 100;
+export const WAR_FIGHT_WIN = 60, WAR_FIGHT_LOSS = 100;
 
 /** 靖康以后的大事（照历史月份，§15.43）；bar 推战力条（正数往宋那边） */
 export interface JkEvent {
@@ -365,6 +377,7 @@ export const warMethods = {
     const out: { key: string; label: string }[] = [];
     if (p.cash >= this.inf(WAR_DONATE)) out.push({ key: 'donate', label: `捐钱抗金（${this.inf(WAR_DONATE)} 两，宋战功 +1，宋廷 +1、金国 -1）` });
     out.push({ key: 'fight', label: `抗金比武（约 ${Math.round(this.warOdds(who) * 100)}% 赢；赢了宋战功 +2、得 ${this.inf(WAR_FIGHT_WIN)} 两，输了金战功 +1、丢 ${this.inf(WAR_FIGHT_LOSS)} 两）` });
+    if (SONG_ONLY.includes(p.hero)) return out;
     out.push({ key: 'guide', label: `给金兵带路（金战功 +2，得 ${this.inf(WAR_GUIDE)} 两，金国 +2、宋廷 -2）` });
     if (p.cash >= this.inf(WAR_GRAIN)) out.push({ key: 'grain', label: `献粮给金营（${this.inf(WAR_GRAIN)} 两，金战功 +1，金国 +1）` });
     return out;
@@ -470,7 +483,6 @@ export const warPrompts: PromptRules = {
           this.event(who, '抗金', `${p.name}在${names}带着义军杀退一路金兵（${how}），得赏 ${n} 两，宋战功 +2（宋 ${f.song} : 金 ${f.jin}）。`);
           this.repFx(who, 'gov', 1);
           this.repFx(who, 'jin', -2);
-          this.barShift(1, `${p.name}抗金得胜`);
         } else {
           const n = this.inf(WAR_FIGHT_LOSS);
           this.charge(who, n, null, 0);
@@ -490,11 +502,13 @@ export const warPrompts: PromptRules = {
         stake += (keep ? -1 : 1) * (40 + 30 * s.level[i]) * (f.att === 'jin' ? 1 : -1);
       }
       const poor = (n: number) => (p.cash < n * 4 ? 3 : 1);
-      if (key === 'donate') return -this.inf(WAR_DONATE) * poor(this.inf(WAR_DONATE)) + this.repValue(who, 'gov', 1) + this.repValue(who, 'jin', -1) + stake;
-      if (key === 'guide') return this.inf(WAR_GUIDE) + this.repValue(who, 'jin', 2) + this.repValue(who, 'gov', -2) - stake * 2;
-      if (key === 'grain') return -this.inf(WAR_GRAIN) * poor(this.inf(WAR_GRAIN)) + this.repValue(who, 'jin', 1) - stake;
+      // 性格：向宋的帮宋加分、帮金减分
+      const heart = (WAR_HEART[p.hero] ?? 0) * WAR_HEART_PT;
+      if (key === 'donate') return heart - this.inf(WAR_DONATE) * poor(this.inf(WAR_DONATE)) + this.repValue(who, 'gov', 1) + this.repValue(who, 'jin', -1) + stake;
+      if (key === 'guide') return -heart + this.inf(WAR_GUIDE) + this.repValue(who, 'jin', 2) + this.repValue(who, 'gov', -2) - stake * 2;
+      if (key === 'grain') return -heart - this.inf(WAR_GRAIN) * poor(this.inf(WAR_GRAIN)) + this.repValue(who, 'jin', 1) - stake;
       const w = this.warOdds(who);
-      return w * (this.inf(WAR_FIGHT_WIN) + this.repValue(who, 'gov', 1) + this.repValue(who, 'jin', -2) + stake * 2) - (1 - w) * (this.inf(WAR_FIGHT_LOSS) - this.repValue(who, 'jin', -1) + stake);
+      return heart + w * (this.inf(WAR_FIGHT_WIN) + this.repValue(who, 'gov', 1) + this.repValue(who, 'jin', -2) + stake * 2) - (1 - w) * (this.inf(WAR_FIGHT_LOSS) - this.repValue(who, 'jin', -1) + stake);
     },
   },
 };
