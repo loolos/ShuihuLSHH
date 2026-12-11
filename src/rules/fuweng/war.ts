@@ -22,6 +22,8 @@ export interface Front {
   mJin: number;
   /** 前 48 轮宋领先又拖了几个月 */
   drag: number;
+  /** 开战时要打几个月（打到一半开下一场） */
+  len?: number;
   /** 各家出的力：座位 → [宋, 金] */
   credit: Record<number, [number, number]>;
 }
@@ -125,8 +127,8 @@ export const warMethods = {
 
   /** 前 48 轮同时最多几场：金很强（-6 以下）两场，不然一场一场打（负责人：前 48 轮金区慢慢往前推） */
   frontsMax(this: Fuweng): number {
-    const b = this.s.bar ?? BAR_START;
-    return b <= -6 ? 2 : 1;
+    // 负责人 2026-12-11：同时打两场，头一场打到一半再开第二场
+    return 2;
   },
 
   /** 两边每月的兵力：看战力条 */
@@ -137,8 +139,8 @@ export const warMethods = {
 
   newFront(this: Fuweng, tiles: number[], att: 'jin' | 'song', to: Zone, why: string): Front {
     const stale = inStale(this.s), b = this.s.bar ?? BAR_START;
-    const left = stale ? STALE_LEN : 3 + (b >= 0 ? 1 : 0) + Math.floor(this.rand() * 2);
-    return { tiles, att, to, why, left, song: 0, jin: 0, mSong: 0, mJin: 0, drag: 0, credit: {} };
+    const left = stale ? STALE_LEN : 4 + (b >= 0 ? 1 : 0) + Math.floor(this.rand() * 2);
+    return { tiles, att, to, why, left, len: left, song: 0, jin: 0, mSong: 0, mJin: 0, drag: 0, credit: {} };
   },
 
   /** 开战役：前 48 轮照这局的先后补满；拉锯时偶尔在边境开一场 */
@@ -151,7 +153,9 @@ export const warMethods = {
       s.stale = true;
       this.event(s.turn, `${this.date} · 宋金对峙`, '官家在临安站住了脚，金兵也打不动了，宋金隔着淮河对峙。从此两边在边境拉锯：交界处的地两边都会去打，打完谁战功多就归谁。');
     }
-    while (s.fallQ?.length && s.fronts.length < (inStale(s) ? STALE_FRONTS : this.frontsMax())) {
+    // 前 48 轮：最新开的那场打到一半（剩下的月数不到开战时的一半）才开下一场
+    const half = () => { const l = s.fronts!.at(-1); return !l || l.left * 2 <= (l.len ?? 0); };
+    while (s.fallQ?.length && s.fronts.length < (inStale(s) ? STALE_FRONTS : this.frontsMax()) && (inStale(s) || half())) {
       const o = FALL_ORDER[s.fallQ.shift()!];
       const tiles = o.names.map((n) => BOARD.findIndex((t) => t.name === n)).filter((i) => i >= 0 && lotZone(s, i) !== o.to && this.frontAt(i) < 0);
       if (!tiles.length) continue;
@@ -372,14 +376,29 @@ export const warMethods = {
     return null;
   },
 
+  /** 停在这里能帮哪场战役：战区附近什么都能做；不在附近时（负责人 2026-12-11）
+   *  宋区的州县能捐钱给宋军最吃紧的那场，金区的格子能献粮给金兵最吃紧的那场 */
+  warTarget(this: Fuweng, who: number): { f: Front; remote: 'song' | 'jin' | null } | null {
+    const s = this.s, p = s.players[who];
+    if (!inJk(s) || p.jail || !s.fronts?.length) return null;
+    const f = this.frontNear(p.pos);
+    if (f) return { f, remote: null };
+    const worst = (side: 'song' | 'jin') => [...s.fronts!].sort((a, b) =>
+      (side === 'song' ? (b.jin - b.song) - (a.jin - a.song) : (b.song - b.jin) - (a.song - a.jin)) || a.left - b.left)[0];
+    if (BOARD[p.pos].kind === 'town' && lotZone(s, p.pos) === 'song') return { f: worst('song'), remote: 'song' };
+    if (zoneOf(s, p.pos) === 'jin' && !SONG_ONLY.includes(p.hero)) return { f: worst('jin'), remote: 'jin' };
+    return null;
+  },
+
   /** 停在这里能做的出手选项（§15.43） */
   warOptions(this: Fuweng, who: number): { key: string; label: string }[] {
     const s = this.s, p = s.players[who];
-    if (!inJk(s) || p.jail) return [];
-    const f = this.frontNear(p.pos);
-    if (!f) return [];
+    const t = this.warTarget(who);
+    if (!t) return [];
     const out: { key: string; label: string }[] = [];
-    if (p.cash >= this.inf(WAR_DONATE)) out.push({ key: 'donate', label: `捐钱抗金（${this.inf(WAR_DONATE)} 两，宋战功 +1，宋廷 +1、金国 -1）` });
+    if (t.remote !== 'jin' && p.cash >= this.inf(WAR_DONATE)) out.push({ key: 'donate', label: `捐钱抗金（${this.inf(WAR_DONATE)} 两，宋战功 +1，宋廷 +1、金国 -1）` });
+    if (t.remote === 'jin' && p.cash >= this.inf(WAR_GRAIN)) out.push({ key: 'grain', label: `献粮给金营（${this.inf(WAR_GRAIN)} 两，金战功 +1，金国 +1）` });
+    if (t.remote) return out;
     out.push({ key: 'fight', label: `抗金比武（约 ${Math.round(this.warOdds(who) * 100)}% 赢；赢了宋战功 +2、得 ${this.inf(WAR_FIGHT_WIN)} 两，输了金战功 +1、丢 ${this.inf(WAR_FIGHT_LOSS)} 两）` });
     if (SONG_ONLY.includes(p.hero)) return out;
     out.push({ key: 'guide', label: `给金兵带路（金战功 +2，得 ${this.inf(WAR_GUIDE)} 两，金国 +2、宋廷 -2）` });
@@ -411,10 +430,11 @@ export const warMethods = {
   offerWar(this: Fuweng, who: number): StepResult {
     const opts = this.warOptions(who);
     if (!opts.length) return 'go';
-    const s = this.s, i = s.players[who].pos, f = this.frontNear(i)!;
+    const s = this.s, { f, remote } = this.warTarget(who)!;
+    const far = remote === 'song' ? '这里离战场远，只能捐钱给宋军最吃紧的这一场。' : remote === 'jin' ? '这里是金区，离战场远，只能给金兵最吃紧的这一场送粮。' : '';
     return this.ask({
-      kind: 'war', who, ref: f.tiles[0], title: '帮宋还是帮金',
-      text: `${frontText(f)}战力条${barText(s.bar ?? BAR_START)}。`,
+      kind: 'war', who, ref: f.tiles[0], title: remote === 'song' ? '捐钱抗金' : remote === 'jin' ? '献粮金营' : '帮宋还是帮金',
+      text: `${far}${frontText(f)}战力条${barText(s.bar ?? BAR_START)}。`,
       options: [...opts, { key: 'no', label: '不管' }],
     });
   },

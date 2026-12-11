@@ -201,9 +201,20 @@ describe('水浒大富翁 · 靖康以后战役', () => {
     expect(f.credit[1]).toEqual([0, 1]);
     g.barShift(100, '测试');
     expect(g.s.bar).toBe(BAR_MAX);
-    expect(g.frontsMax()).toBe(1);
     g.barShift(-100, '测试');
-    expect(g.frontsMax()).toBe(2);
+    expect(g.s.bar).toBe(-BAR_MAX);
+  });
+
+  it('前 48 轮同时打两场：头一场打到一半才开第二场', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 33, board: 'big', jk: 'late' });
+    g.s.fronts = [];
+    g.s.fallQ = FALL_ORDER.map((_, k) => k);
+    g.openFronts();
+    expect(g.s.fronts.length).toBe(1);
+    const f = g.s.fronts[0];
+    f.left = Math.floor((f.len ?? 4) / 2);
+    g.openFronts();
+    expect(g.s.fronts.length).toBe(2);
   });
 
   it('打仗的地块上商帮不管用', () => {
@@ -262,8 +273,12 @@ describe('水浒大富翁 · 抗金降金', () => {
     g.s.fronts.push(f);
     const p = g.s.players[1];
     p.jail = 0; p.cash = 2000;
+    // 离得远：宋区州县只能捐钱，金区只能献粮，别的格子不能出手
     p.pos = at('江州');
-    expect(keys(g, 1)).toEqual([]);
+    expect(keys(g, 1)).toEqual(['donate']);
+    g.s.zone = { ...g.s.zone, [at('蓟州')]: 'jin' };
+    p.pos = at('蓟州');
+    expect(keys(g, 1)).toEqual(['grain']);
     p.pos = gt;
     expect(keys(g, 1)).toEqual(['donate', 'fight', 'guide', 'grain']);
     g.s.turn = 1;
