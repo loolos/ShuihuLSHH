@@ -1,5 +1,5 @@
 // 水浒大富翁·靖康以后（§15.43，负责人 2026-12-11）：战役和战力条。
-// 一处战区 = 一场打几个月的「大比武」：宋、金两边每月按兵力和站边（声望）攒战功，好汉停在附近可以出手帮一边；
+// 一处战区 = 一场打几个月的「大比武」：宋、金两边每月按兵力攒战功，好汉停在附近可以出手帮一边；
 // 哪个月金的战功多，战区里的楼就塌一级。打完：沦陷战（前期）战区是一条血，金兵按战力条砍完就沦陷，迟早沦陷；
 // 沦陷表打完以后是拉锯战，谁战功多谁赢。换归属时按地主的声望结算（献地保产、抚恤、附逆），赢的一方出力最多的立功。
 import { BOARD, levelCost } from './board.ts';
@@ -44,8 +44,6 @@ export function warPace(bar: number): number {
 export const pts = (x: number) => String(Math.round(x * 10) / 10);
 /** 拉锯时一场打几个月；每月有几成机会在边境开一场、最多同时几场 */
 export const STALE_LEN = 6, STALE_OPEN_P = 0.3, STALE_FRONTS = 2;
-/** 站边：宋廷 / 金国到几，每月自动给那边 1 点 */
-export const SIDE_REP = 3;
 /** 结算：金兵打下来金国到几保住所有权；宋廷到几朝廷抚恤地价几成；乱兵打下来绿林到几保住 */
 export const JIN_KEEP = 2, SONG_AID = 2, SONG_AID_PCT = 0.25, LULIN_KEEP = 2;
 /** 立功：赢的一方出力最多的得多少赏、半价买这场打出来的废墟 */
@@ -195,7 +193,7 @@ export const warMethods = {
     for (const f of opened) {
       const names = f.tiles.map((i) => BOARD[i].name).join('、');
       const who = f.att === 'jin' ? (f.to === 'jin' ? '金兵' : '乱兵') : '宋军';
-      this.event(s.turn, `${this.date} · ${f.att === 'jin' ? (f.to === 'jin' ? '金兵来攻' : '兵荒马乱') : '宋军北伐'}`, `${who}打${names}，要打 ${f.left} 个月。两边每月按兵力和站边攒战功；好汉捐钱、献粮的战功平分给所有在打的战役，到战区附近真去打、带路的全归这一场，都会推战力条，战力条越偏金，这里沦陷得越快；哪个月${f.att === 'jin' ? '攻方' : '金兵'}战功多，楼就塌一级。${inStale(s) ? '打完谁战功多谁赢' : '打完宋军领先只能再拖一个月，迟早守不住'}。保不住的地沦陷时自动贱卖，拿回地价加剩下的楼钱的一半。`);
+      this.event(s.turn, `${this.date} · ${f.att === 'jin' ? (f.to === 'jin' ? '金兵来攻' : '兵荒马乱') : '宋军北伐'}`, `${who}打${names}，要打 ${f.left} 个月。两边每月按兵力攒战功；好汉捐钱、献粮的战功平分给所有在打的战役，到战区附近真去打、带路的全归这一场，都会推战力条，战力条越偏金，这里沦陷得越快；哪个月${f.att === 'jin' ? '攻方' : '金兵'}战功多，楼就塌一级。${inStale(s) ? '打完谁战功多谁赢' : '剩下的月数就是血，金兵砍完就沦陷'}。保不住的地沦陷时自动贱卖，拿回地价加剩下的楼钱的一半。`);
     }
   },
 
@@ -240,21 +238,14 @@ export const warMethods = {
     return `${side === 'song' ? '宋' : '金'}战功 +${n}${where}，战力条往${side === 'song' ? '宋' : '金'}那边走了 ${pts(Math.abs(s.bar - old))}（${barText(s.bar)}）`;
   },
 
-  /** 每月：两边按兵力、站边攒战功；金多的月份楼塌一级；打完判胜负、结算 */
+  /** 每月：两边按兵力攒战功；金多的月份楼塌一级；打完判胜负、结算 */
   frontMonth(this: Fuweng): void {
     const s = this.s, stale = inStale(s), base = this.frontBase();
     const done: Front[] = [];
     for (const f of s.fronts ?? []) {
       this.warAdd(f, 'song', base.song);
       this.warAdd(f, 'jin', base.jin);
-      // 站边：只在前期算；拉锯时不算（负责人 2026-12-11：两边效率平衡些，金国 +3 的人远比宋廷 +3 的多）
-      const sides = { song: [] as number[], jin: [] as number[] };
-      s.players.forEach((p, k) => {
-        if (p.out || p.jail) return;
-        if (p.rep.gov >= SIDE_REP) sides.song.push(k);
-        if (p.rep.jin >= SIDE_REP) sides.jin.push(k);
-      });
-      if (!stale) for (const side of ['song', 'jin'] as const) for (const k of sides[side]) this.warAdd(f, side, 1, k);
+      // 负责人 2026-12-11：不再按声望自动「站边」加战功，只看兵力和好汉出手
       if (f.mJin > f.mSong) {
         const razed: string[] = [];
         for (const i of f.tiles) if (s.level[i] > 0) {
