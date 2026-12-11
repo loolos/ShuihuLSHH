@@ -1878,8 +1878,17 @@ describe('水浒大富翁 · 宋江回山、鲁智深帮手（负责人 2026-12-
     const g = new Fuweng({ seats: seats(['songjiang', 'wusong', 'luzhishen']), rounds: 0, seed: 1 });
     const fp = (atks: number[], atk = 0) => g.fightPower({ kind: 'convoy', def: 1, atk, atks, defs: [] } as any);
     expect(fp([2]).aParts.join()).toContain('鲁智深拔刀相助 +1');
-    expect(fp([2]).a - fp([]).a).toBe(3);
+    expect(fp([2]).a - fp([]).a).toBe(2) // 帮手 +1（负责人 2026-12-11 由 +2 改），鲁智深再 +1;
     expect(fp([], 2).aParts.join()).not.toContain('拔刀相助');
+  });
+
+  it('劫纲：押纲的一方随纲官兵四人局 +1、五人以上 +2；押运赏银跟着身家第一的涨（负责人 2026-12-11）', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wusong', 'luzhishen']), rounds: 0, seed: 1 });
+    expect(g.fightPower({ kind: 'convoy', def: 1, atk: 0, atks: [], defs: [] } as any).dParts.join()).toContain('随纲官兵 +1');
+    const m = { reward: 300 };
+    const base = g.missionPay(m);
+    g.s.players[0].cash += 20000;
+    expect(g.missionPay(m)).toBeGreaterThan(base);
   });
 });
 

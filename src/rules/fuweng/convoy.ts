@@ -74,6 +74,12 @@ export const ROB_JAIL_DIFF = 3;
 export const ROB_FINE = 80;
 /** 帮着护送赢了，押运的谢每位帮手 */
 export const HELP_FEE = 50;
+/** 每个帮手比武加几（负责人 2026-12-11：原先每人 +2，站边人数对胜负影响太大，改成每人 +1；鲁智深另 +1） */
+export const HELP_POWER = 1;
+/** 押运赏银除了物价，还跟身家第一那家比开局身家涨了多少走：× (第一名身家 ÷ 开局每家身家) ^ CONVOY_LEAD_POW（不低于 1；负责人 2026-12-11） */
+export const CONVOY_LEAD_POW = 0.3;
+/** 押纲的一方比武另加（负责人 2026-12-11：一趟要被劫好几回，太难送到；随纲的官兵）：四人以下 +1，五人以上路上劫匪多 +2。试下来送到和被劫的次数差不多 */
+export const CARRIER_POWER = 1, CARRIER_POWER_BIG = 2;
 /** 五家以上（八人局）劫纲时只问离押运队最近的几家帮哪边（负责人 2026-12-06：八人局只让最近的三家选） */
 export const JOIN_NEAR = 3, JOIN_NEAR_FROM = 5;
 /** 黄泥冈上七星聚义劫生辰纲的机会和力气 */
@@ -93,7 +99,7 @@ export const convoyMethods = {
     if (p.cash >= this.inf(GUARD_COST)) options.unshift({ key: 'guard', label: `雇镖师押运（${this.inf(GUARD_COST)} 两，比武 +${GUARD_POWER}）` });
     return this.ask({
       kind: 'mission', who, ref, title: `押运${m.name}`,
-      text: `${m.text}从${m.from}送到${m.to}${m.via ? `（要先取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${this.inf(m.reward)} 两${m.yin && this.open('salt') ? `、盐引 ${m.yin} 张` : ''}，官府 +1、商帮 +1。路上别家可能劫纲；纲被劫走或误了期限，都罚 ${this.inf(MISSION_FINE)} 两、官府 -1。`,
+      text: `${m.text}从${m.from}送到${m.to}${m.via ? `（要先取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${this.missionPay(m)} 两${m.yin && this.open('salt') ? `、盐引 ${m.yin} 张` : ''}，官府 +1、商帮 +1。路上别家可能劫纲；纲被劫走或误了期限，都罚 ${this.inf(MISSION_FINE)} 两、官府 -1。`,
       options,
     });
   },
@@ -163,8 +169,8 @@ export const convoyMethods = {
   deliver(this: Fuweng, who: number): void {
     const p = this.s.players[who], m = MISSIONS[p.convoy!.m];
     p.convoy = null;
-    const reward = Math.round(this.inf(m.reward) * (p.rep.gov >= REP_TOP ? 1.5 : 1));
-    this.event(who, `${m.name}送到`, `${p.name}把${m.name}平安送到${m.to}，领赏银 ${reward} 两${reward > this.inf(m.reward) ? '（朝中有人，多给五成）' : ''}${m.yin && this.open('salt') ? `，另给盐引 ${m.yin} 张` : ''}。`);
+    const reward = Math.round(this.missionPay(m) * (p.rep.gov >= REP_TOP ? 1.5 : 1));
+    this.event(who, `${m.name}送到`, `${p.name}把${m.name}平安送到${m.to}，领赏银 ${reward} 两${reward > this.missionPay(m) ? '（朝中有人，多给五成）' : ''}${m.yin && this.open('salt') ? `，另给盐引 ${m.yin} 张` : ''}。`);
     this.cash(who, reward);
     if (m.yin && this.open('salt')) p.yin = Math.min(this.yinMax(who), p.yin + m.yin);
     this.repFx(who, 'gov', 1);
@@ -183,7 +189,7 @@ export const convoyPrompts: PromptRules = {
       if (key === 'no') return 0;
       const m = MISSIONS[pr.ref!];
       const odds = 1 - (m.via ? 0.25 : 0.1);
-      const v = odds * (this.inf(m.reward) + (m.yin ?? 0) * this.saltPrice + 35) - (1 - odds) * (this.inf(MISSION_FINE) + 60) - 80;
+      const v = odds * (this.missionPay(m) + (m.yin ?? 0) * this.saltPrice + 35) - (1 - odds) * (this.inf(MISSION_FINE) + 60) - 80;
       return key === 'guard' ? v + 60 - this.inf(GUARD_COST) * (p.cash < 400 ? 2 : 1) : v;
     },
   },
@@ -200,7 +206,7 @@ export const convoyPrompts: PromptRules = {
       if (key === 'no') return 0;
       const m = MISSIONS[P[pr.other!].convoy!.m];
       const w = this.fightOdds({ kind: 'convoy', def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0, ranged: pr.ranged });
-      return w * this.inf(m.reward) * (LOOT_SHARE + LEADER_SHARE) - (1 - w) * this.inf(ROB_FINE) + this.repValue(who, 'gov', -1) + (w > 0.4 ? this.repValue(who, 'lulin', leaderLulin(m.reward)) : 0) - (1 - w) * 0.3 * 120;
+      return w * this.missionPay(m) * (LOOT_SHARE + LEADER_SHARE) - (1 - w) * this.inf(ROB_FINE) + this.repValue(who, 'gov', -1) + (w > 0.4 ? this.repValue(who, 'lulin', leaderLulin(m.reward)) : 0) - (1 - w) * 0.3 * 120;
     },
     target(this: Fuweng, pr: Prompt, key: string) {
       if (key !== 'no') return { who: pr.other! };
@@ -220,7 +226,7 @@ export const convoyPrompts: PromptRules = {
       const lean = JOIN_LEAN[p.hero] ?? 0;
       if (key === 'atk') {
         const w = this.fightOdds({ ...f, atks: [...f.atks, who] });
-        return (w * this.inf(m.reward) * LOOT_SHARE) / (f.atks.length + 2) - (1 - w) * (this.inf(ROB_FINE) - this.repValue(who, 'gov', -1)) + w * this.repValue(who, 'lulin', 1) + lean;
+        return (w * this.missionPay(m) * LOOT_SHARE) / (f.atks.length + 2) - (1 - w) * (this.inf(ROB_FINE) - this.repValue(who, 'gov', -1)) + w * this.repValue(who, 'lulin', 1) + lean;
       }
       const w = 1 - this.fightOdds({ ...f, defs: [...f.defs, who] });
       return w * (this.inf(HELP_FEE) + (this.repValue(who, 'gov', 1) + this.repValue(who, 'shang', 1)) / 2) - lean;
@@ -245,7 +251,7 @@ export const convoyPrompts: PromptRules = {
       if (key !== 'troops') return 0;
       const f = s.fight!, m = MISSIONS[p.convoy!.m];
       const dw = this.fightOdds(f) - this.fightOdds({ ...f, troops: true });
-      return dw * (this.inf(m.reward) + this.inf(MISSION_FINE) + 70) + this.repValue(who, 'gov', -TROOP_COST);
+      return dw * (this.missionPay(m) + this.inf(MISSION_FINE) + 70) + this.repValue(who, 'gov', -TROOP_COST);
     },
   },
 };
