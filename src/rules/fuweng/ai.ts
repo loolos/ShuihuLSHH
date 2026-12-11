@@ -27,8 +27,6 @@ export const aiMethods = {
       case 'start': {
         if (p.jail && (p.pardons || (p.cash > 250 + this.bailCost() && (s.round < 12 || p.jail >= 3)))) this.bail();
         if (p.jail && this.canBreakOut() && this.breakOdds() > 1 / 6) return this.breakOut();
-        // 靖康以后：下个月就要沦为战区的地趁早变卖（§15.43）
-        for (const i of this.warSellable(s.turn)) if ((this.warIn(i) ?? 9) <= 1) this.warSell(i);
         const tgt = this.aiFrameTarget();
         if (tgt >= 0) this.frame(tgt);
         const fix = this.aiFixRoll();
@@ -40,8 +38,8 @@ export const aiMethods = {
         return this.go();
       case 'buy': {
         // 第二级两路：酒店官府 +2 以上才开黑店（每麻翻一人掉一点官府）；山寨官府 +2 以上开剪径寨（每抢一次掉一点），不然投名状
-        // 战火将至的地不买、不盖（§15.43）
-        if (this.warSoon(p.pos)) return this.buy(false);
+        // 战区里的地不买、不盖（§15.43）
+        if (this.warIn(p.pos) !== null) return this.buy(false);
         if (this.offer === 'build') return this.buy(p.cash - this.buildCost(p.pos) >= 150, BOARD[p.pos].kind === 'camp' ? p.rep.gov < 2 : p.rep.gov >= 2);
         const reserve = 120 + Math.min(96, this.elapsed) * 8;
         return this.buy(p.cash - this.priceFor(p.pos) >= reserve || this.completesGroup(s.turn, p.pos));

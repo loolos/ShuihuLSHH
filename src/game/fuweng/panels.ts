@@ -1,8 +1,8 @@
 // 水浒大富翁界面（§15.42）：画面各块：格子棋盘、中间的操作区、格子说明、各家面板、记录。
 // 这些方法装到 FuwengUI.prototype 上（ui.ts 末尾），this 就是界面；拆文件只是为了好找。
-import { ARREST_P, BOARD, dateOf, JIN_SPY, SONG_SPY, WAR_WARN, factionsOf, inJk, repName, zoneOf, ZONE_NAMES, ZONE_TIMELINE, OWN_RENT_SHARE, OWN_SALT_MIN, OWN_SALT_OFF, POT_NEED, POT_ROLL, POT_WANTED, BREAK_NEED, BRIBE_COST, DONATE_PLACES, EVENTS, INN_TRICK_P, LULIN_FOE_ROB, PASS_GO, RAID_COST, RAID_FEE, RAID_LEVEL, RAID_REP, REP_TOP, SEAL_COST, SEAL_REP, SEIZE_DEF, WUSONG_SEIZE, TIGER_LOSS, TIGER_NEED, TIGER_REWARD, ZHUGUI_GOV, ZHUGUI_MAX, ZHUGUI_PCT, SHANG_INN_BONUS, SHANG_PORTS, TAKEOVER_REP, WATER_TILES, inWater, BUILD_COST, CARDS, EXPAND_COST, EXPAND_NAMES, type Faction, FACTION_NAMES, FRAME_COST, FRAME_HIT, GROUP_COLORS, heroOf, LEVEL_NAMES, levelName, MAX_LEVEL, MISSIONS, missionOpen, missionTurns, SALT_BUY_AT, SALT_BUY_NOTE, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE } from '../../rules/fuweng/index.ts';
+import { ARREST_P, BOARD, dateOf, JIN_SPY, SONG_SPY, BAR_MAX, BAR_START, barText, DRAG_MAX, frontText, JIN_KEEP, LULIN_KEEP, SIDE_REP, SONG_AID, SONG_AID_PCT, inStale, factionsOf, inJk, repName, zoneOf, ZONE_NAMES, OWN_RENT_SHARE, OWN_SALT_MIN, OWN_SALT_OFF, POT_NEED, POT_ROLL, POT_WANTED, BREAK_NEED, BRIBE_COST, DONATE_PLACES, EVENTS, INN_TRICK_P, LULIN_FOE_ROB, PASS_GO, RAID_COST, RAID_FEE, RAID_LEVEL, RAID_REP, REP_TOP, SEAL_COST, SEAL_REP, SEIZE_DEF, WUSONG_SEIZE, TIGER_LOSS, TIGER_NEED, TIGER_REWARD, ZHUGUI_GOV, ZHUGUI_MAX, ZHUGUI_PCT, SHANG_INN_BONUS, SHANG_PORTS, TAKEOVER_REP, WATER_TILES, inWater, BUILD_COST, CARDS, EXPAND_COST, EXPAND_NAMES, type Faction, FACTION_NAMES, FRAME_COST, FRAME_HIT, GROUP_COLORS, heroOf, LEVEL_NAMES, levelName, MAX_LEVEL, MISSIONS, missionOpen, missionTurns, SALT_BUY_AT, SALT_BUY_NOTE, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE } from '../../rules/fuweng/index.ts';
 import { music } from '../music.ts';
-import { boardSide, type RouteView, tileCell, warTag } from './board.ts';
+import { boardSide, inFront, type RouteView, tileCell, warTag } from './board.ts';
 import { DICE, el, FACTION_SHORT, loadJson, type Prefs, PREFS_KEY, roundText, saveJson, SEAT_COLORS } from './common.ts';
 import { TIPS } from './tips.ts';
 import type { FuwengUI } from './ui.ts';
@@ -54,6 +54,7 @@ export const panelMethods = {
       if (zone === 'song' || zone === 'jin') cell.append(el('span', `fw-zone ${zone}`, zone === 'song' ? '宋' : '金'));
       const wt = t.price ? warTag(s, i) : '';
       if (wt) cell.append(el('span', 'fw-lv fw-war', wt));
+      if (inFront(s, i)) cell.classList.add('fw-front');
       cell.append(el('span', 'fw-name', t.name));
       // 押运路线：目的地挂牌（路线本身是棋盘上面一层的虚线，见下面 routeSvg）
       for (const r of routes) {
@@ -131,7 +132,18 @@ export const panelMethods = {
       this.moreOpen = !this.moreOpen;
       this.render();
     };
-    top.append(el('span', 'fw-round', roundText(s)), more);
+    top.append(el('span', 'fw-round', roundText(s)));
+    // 靖康以后：战力条（§15.43），左宋右金
+    if (inJk(s)) {
+      const b = s.bar ?? BAR_START, bar = el('span', 'fw-bar');
+      bar.title = `战力条：${barText(b)}`;
+      const fill = el('i');
+      fill.style.width = `${((b + BAR_MAX) / (2 * BAR_MAX)) * 100}%`;
+      bar.append(el('b', 'song', '宋'), el('span', 'fw-bar-track'), el('b', 'jin', '金'));
+      bar.children[1].append(fill);
+      top.append(bar);
+    }
+    top.append(more);
     box.append(top);
     if (this.moreOpen) {
       const tools = el('div', 'fw-tools');
@@ -187,8 +199,6 @@ export const panelMethods = {
           acts.append(this.btn(`掷骰（${g.wanted(s.turn) > 1 ? `${g.wanted(s.turn)} 点以上的` : ''}对子出狱）`, () => this.rollNow(2), true));
           if (g.canBreakOut()) acts.append(this.btn(`砍出去（掷一颗骰子到 ${BREAK_NEED} 点，约 ${Math.round(g.breakOdds() * 100)}%，官府 -1、绿林 +1）`, () => g.breakOut()));
         } else {
-          // 靖康以后：战火将至的地可以变卖（§15.43）
-          for (const i of g.warSellable(s.turn)) acts.append(this.btn(`变卖${BOARD[i].name}（拿回 ${g.warSellValue(i)} 两，${g.warIn(i) ? `${g.warIn(i)} 个月后` : '这个月'}打到这里）`, () => g.warSell(i)));
           const ch = g.diceChoices();
           if (this.fixOpen && g.canFixRoll()) {
             // 绿林 +4：自己定这一步走几点
@@ -412,7 +422,7 @@ export const panelMethods = {
     else lines.push(t.note.split('。')[0] + '。');
     // 靖康以后：这块地归哪一区（§15.43）
     const z = t.price ? zoneOf(s, i) : undefined;
-    if (z) lines.push(`属${ZONE_NAMES[z]}区${g.warSoon(i) ? `，战火将至（${g.warIn(i) ? `${g.warIn(i)} 个月后` : '这个月'}沦为战区）` : s.ruin?.[i] && o === null ? '，废墟' : ''}`);
+    if (z) lines.push(`属${ZONE_NAMES[z]}区${g.warIn(i) !== null ? `，战区（还能撑 ${g.warIn(i)} 个月）` : s.ruin?.[i] && o === null ? '，废墟' : ''}`);
     const extra: string[] = [];
     for (const m of MISSIONS) if (m.from === t.name && missionOpen(m, g.s.round)) extra.push(`可接${m.name}`);
     if (SALT_BUY_AT.includes(t.name)) extra.push(`买盐引 ${g.saltPrice} 两一张`);
@@ -434,18 +444,15 @@ export const panelMethods = {
     const meK = this.meSeat(), me = s.players[meK >= 0 ? meK : s.turn];
     const fest = g.open('fest'), power = g.open('power'), law = g.open('law');
     if (s.jk && t.price) {
-      const z = ZONE_TIMELINE[t.name], d = s.jkDelay ?? 0;
-      const steps = z ? z.changes.map(([r, to]) => `${dateOf(r)}起归${ZONE_NAMES[to]}`) : [];
-      const now = zoneOf(s, i);
+      const now = zoneOf(s, i), f = s.fronts?.[g.frontAt(i)];
       if (now === 'song') out.push(`宋区：宋廷通缉的照旧会被拿；金国 +${JIN_SPY} 以上算金国细作，也会被拿。`);
       else if (now === 'jin') out.push(`金区：金国 -1 以下被金兵拿，宋廷 +${SONG_SPY} 以上算宋朝细作；金国 +2 以上过路银九折；商帮作用减半。`);
       else if (now === 'free') out.push(`无主区：没人拿人；绿林 +2 以上过路银九折${t.kind === 'camp' ? '（山寨照旧是减半）' : ''}；商帮作用减半。`);
-      const town = t.kind === 'town';
-      if (now === 'song') out.push(`停在这里可以捐钱抗金${town ? '；第 157 轮起也能降金献城' : ''}。`);
-      else if (now === 'jin') out.push('停在这里可以和金兵比武，挨着宋区的还能给金兵带路。');
-      else if (town) out.push('第 157 轮起停在这里可以收复（比武）或降金献城。');
-      out.push(`沦为战区那个月，不管上面盖了什么都成无主废墟（谁停下都能照地价重新买）；前 ${WAR_WARN} 个月战火将至，地主轮到自己时可以变卖家产，拿回地价加楼钱的一半。`);
-      out.push(`靖康以后：开头归${ZONE_NAMES[z?.start ?? 'free']}${steps.length ? `，照历史${steps.join('，')}${d ? `（眼下战局${d > 0 ? '推迟' : '提前'} ${Math.abs(d)} 个月）` : ''}` : '，一直不变'}${s.zoneFlip?.[i] ? `；现在被好汉们改成归${ZONE_NAMES[s.zoneFlip[i]]}` : ''}。`);
+      if (f) {
+        out.push(`正在打仗：${frontText(f)}两边每月按兵力和站边（宋廷 / 金国 +${SIDE_REP} 以上的各给一边 1 点）攒战功；哪个月金兵那边多，楼就塌一级。${inStale(s) ? '打完谁战功多谁赢' : `打完宋领先只能再拖一个月（最多 ${DRAG_MAX} 个月），迟早守不住`}。`);
+        out.push(`打下来归${ZONE_NAMES[f.to]}时：${f.to === 'jin' ? `地主金国 +${JIN_KEEP} 以上保住所有权（献地保产）；宋廷 +${SONG_AID} 以上的地没了但朝廷抚恤地价的 ${SONG_AID_PCT * 100}%；其他人的地成无主废墟` : f.to === 'free' ? `地主绿林 +${LULIN_KEEP} 以上保住；其他人的地成无主废墟` : `原地主宋廷 0 以上、金国不到 +${JIN_KEEP} 的保住；附逆的地充公`}。保不住的地沦陷时自动贱卖，拿回地价加剩下的楼钱的一半（附逆充公的不给）。赢的一方出力最多的得赏，还能半价买打出来的废墟。`);
+        out.push('停在战区或前后两格以内可以出手：捐钱、比武帮宋，带路、献粮帮金。打仗的地块上商帮不管用。');
+      }
     }
     switch (t.kind) {
       case 'start':
