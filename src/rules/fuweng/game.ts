@@ -137,7 +137,36 @@ export class Fuweng {
     this.s.worth0 = this.s.players.reduce((a, _p, k) => a + this.worth(k), 0);
     this.s.decks.jinnang = this.shuffle(CARDS.jinnang.length);
     this.s.decks.chuanwen = this.shuffle(CARDS.chuanwen.length);
-    if (jk === 'late') this.jkIntro();
+    if (jk === 'late') {
+      this.jkDeal();
+      this.s.worth0 = this.s.players.reduce((a, _p, k) => a + this.worth(k), 0);
+      this.jkIntro();
+    }
+  }
+
+  /**
+   * 直接从靖康以后开局：大约一半的州县事先分给各家（负责人 2026-12-11：不都是空地，适当平均分，但还有空地）。
+   * 每家块数一样；按地价从高到低蛇形轮着挑，地价总和接近；不让一家凑齐一整组；每家挑的第二、四……块盖一级。
+   */
+  jkDeal() {
+    const s = this.s, n = s.players.length;
+    const towns = BOARD.map((t, i) => ({ t, i })).filter(({ t }) => t.kind === 'town').sort((a, b) => b.t.price! - a.t.price! || this.rand() - 0.5);
+    const per = Math.max(1, Math.floor(towns.length / 2 / n));
+    const order = s.players.map((_, k) => k).sort(() => this.rand() - 0.5);
+    const got = s.players.map(() => 0);
+    for (let r = 0; r < per; r++) {
+      const seq = r % 2 ? [...order].reverse() : order;
+      for (const k of seq) {
+        const pick = towns.find(({ t, i }) => s.owner[i] === null && !this.groupTiles(t.group!).every((j) => j === i || s.owner[j] === k));
+        if (!pick) continue;
+        s.owner[pick.i] = k;
+        if (++got[k] % 2 === 0) s.level[pick.i] = 1;
+      }
+    }
+    // 地价不一样的差额用现银补齐（只补分到的地，柴进本来多带的钱照旧）
+    const top = Math.max(...s.players.map((_, k) => this.estateOf(k)));
+    s.players.forEach((p, k) => (p.cash += top - this.estateOf(k)));
+    this.log(`开局分了家产：每家 ${per} 块州县，${per > 1 ? '其中一半盖了一级，' : ''}地价少的多给现银补齐，其余的地还空着。`);
   }
 
   /** 按时间线这个月换了归属的地（金区一块一块扩张，§15.43） */

@@ -58,7 +58,7 @@ export interface Convoy {
   guard: boolean;
 }
 
-export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate' | 'steal' | 'revenge' | 'drink' | 'axe' | 'rescue' | 'dodge' | 'hide' | 'rigSalt' | 'atone' | 'boat' | 'willow';
+export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate' | 'steal' | 'revenge' | 'drink' | 'axe' | 'rescue' | 'dodge' | 'hide' | 'rigSalt' | 'atone' | 'boat' | 'willow' | 'war';
 
 /** 等人做的选择；who 不一定是当前回合的人（路过的押运队、被拿的人、帮哪一边） */
 export interface Prompt {
@@ -192,6 +192,9 @@ export interface GameState {
   black?: Record<number, boolean>;
   /** 靖康以后沦为战区成了废墟的地（重新买下就不算了，§15.43） */
   ruin?: Record<number, boolean>;
+  /** 第 157 轮起各格记的收复（正）/ 献城（负）点；全场已经翻了几格 */
+  recap?: Record<number, number>;
+  jkFlips?: number;
   /** 物价系数（每两年按场上总身家重算；旧档没有就按老算法） */
   price?: number;
   /** 开局时四家身家合计（算物价用） */
