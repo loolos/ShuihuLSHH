@@ -299,14 +299,17 @@ describe('水浒大富翁 · 抗金降金', () => {
     p.pos = at('蓟州');
     expect(keys(g, 1)).toEqual(['grain']);
     p.pos = gt;
-    expect(keys(g, 1)).toEqual(['donate', 'fight', 'guide', 'grain']);
+    // 战区附近只能真去打：比武、带路（负责人 2026-12-11）
+    expect(keys(g, 1)).toEqual(['fight', 'guide']);
     g.s.turn = 1;
+    p.pos = at('江州');
     g.offerWar(1);
     const gov = p.rep.gov, c = p.cash;
     pick(g, 'donate');
     expect(f.song).toBe(1);
     expect(p.rep.gov).toBe(gov + 1);
     expect(p.cash).toBe(c - g.inf(150));
+    p.pos = gt;
     g.offerWar(1);
     pick(g, 'guide');
     expect(f.jin).toBe(2);
@@ -319,7 +322,7 @@ describe('水浒大富翁 · 抗金降金', () => {
     g.s.fronts = [g.newFront([gt], 'jin', 'jin', '测试')];
     const k = g.s.players.findIndex((p) => p.hero === 'songjiang'), p = g.s.players[k];
     p.jail = 0; p.cash = 2000; p.pos = gt;
-    expect(keys(g, k)).toEqual(['donate', 'fight']);
+    expect(keys(g, k)).toEqual(['fight']);
   });
 
   it('靖康以后开局：大部分州县分给各家，块数和楼层一样、地产补齐，没人凑齐一组', () => {
