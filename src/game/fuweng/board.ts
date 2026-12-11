@@ -3,7 +3,7 @@
 import { mapFromJson, cropMap, type MapJson } from '../../formats/map.ts';
 import type { Frame } from '../../formats/image.ts';
 import { recolorLut, type RecolorGroup } from '../../packs/recolor.ts';
-import { BIG_BOARD, BIG_BOARD_V1, BOARD, GROUP_COLORS, inWater, RUAN_WATER, SMALL_BOARD_V1, levelName, monthsToChange, type GameState, type HeroId, WAR_WARN, zoneOf } from '../../rules/fuweng/index.ts';
+import { BIG_BOARD, BIG_BOARD_V1, BOARD, GROUP_COLORS, inWater, RUAN_WATER, SMALL_BOARD_V1, levelName, type GameState, type HeroId, zoneOf } from '../../rules/fuweng/index.ts';
 import { frameToCanvas, manClassOf, type Assets } from '../assets.ts';
 import { cellToWorld, worldToCell, HALF_H, HALF_W } from '../iso.ts';
 import { packFaceUrl } from '../packs.ts';
@@ -74,12 +74,15 @@ const span = (s: number): [number, number] => (s === 0 ? [0, 3] : s === SIDE ? [
  * 第 i 块地在 (SIDE + 1) × (SIDE + 1) 外圈上的行列（梁山泊在右下角，沿底边往左走）。
  * 按真实方位排的棋盘（2026-12-06 以后的小棋盘、大棋盘的格子图）要从南角往东（屏幕右边）走，行列对调（镜像）；旧存档的排法不对调。
  */
-/** 靖康以后地名牌上的「废墟」「战火将至」（§15.43） */
+/** 靖康以后地名牌上的「战区 N 月」「废墟」（§15.43） */
 export function warTag(s: GameState, i: number): string {
+  const f = s.fronts?.find((x) => x.tiles.includes(i));
+  if (f) return `战 宋${f.song}:金${f.jin} 剩${f.left}月`;
   if (s.owner[i] === null && s.ruin?.[i]) return '废墟';
-  const m = s.zoneFlip?.[i] === undefined ? monthsToChange(s, BOARD[i].name) : null;
-  return m !== null && m <= WAR_WARN && s.round >= 97 ? '战火将至' : '';
+  return '';
 }
+/** 在战区里（地名牌描战火色） */
+export const inFront = (s: GameState, i: number) => !!s.fronts?.some((f) => f.tiles.includes(i));
 
 export function tileCell(i: number): [row: number, col: number] {
   const S = BOARD.length / 4;
@@ -527,8 +530,9 @@ export class FuwengBoard {
       const own = s.owner[i];
       // 有主的地名牌也换成主人的颜色
       ctx.fillStyle = own !== null ? colors[own] : 'rgba(20,17,13,0.78)';
-      ctx.strokeStyle = this.selected === i ? '#fff' : own !== null ? '#1b1610' : '#7a6446';
-      ctx.lineWidth = this.selected === i ? 4 : 2;
+      const war = inFront(s, i);
+      ctx.strokeStyle = this.selected === i ? '#fff' : war ? '#ff5a2a' : own !== null ? '#1b1610' : '#7a6446';
+      ctx.lineWidth = this.selected === i || war ? 4 : 2;
       ctx.beginPath();
       ctx.roundRect(-tw / 2, -16, tw, h, 5);
       ctx.fill();

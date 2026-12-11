@@ -205,9 +205,13 @@ export const convoyMethods = {
     this.repFx(who, 'gov', 1);
     this.repFx(who, 'shang', 1); // 纲里也有商货，送到了商帮也认
     if (m.front) {
-      // 前线军饷送到：金国 -1，金兵南下推迟一个月（§15.43）
+      // 前线军饷送到：金国 -1，最急的战区宋军多撑 2 个月（§15.43）
       this.repFx(who, 'jin', -1);
-      this.shiftWar(1, `${p.name}送到的军饷让官军多守了些日子`);
+      const f = [...(this.s.fronts ?? [])].sort((a, b) => a.left - b.left)[0];
+      if (f) {
+        this.warAdd(f, 'song', 3, who);
+        this.log(`${p.name}送到的军饷到了${f.tiles.map((i: number) => BOARD[i].name).join('、')}的宋军手里，宋战功 +3（宋 ${f.song} : 金 ${f.jin}）。`);
+      }
     }
   },
 };

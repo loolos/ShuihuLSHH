@@ -215,7 +215,7 @@ export const estateMethods = {
   /** 这一家买 i 要花多少（柴进九折，清明九折，商帮 +2 九五折、-2 贵一成） */
   priceFor(this: Fuweng, i: number, who?: number): number {
     who ??= this.s.turn;
-    const p = (BOARD[i].price ?? 0) * (this.s.players[who].hero === 'chaijin' ? CHAIJIN_RATE : 1) * (this.isFest('qingming') ? 0.9 : 1) * this.shangRate(who);
+    const p = (BOARD[i].price ?? 0) * (this.s.players[who].hero === 'chaijin' ? CHAIJIN_RATE : 1) * (this.isFest('qingming') ? 0.9 : 1) * this.shangRate(who) * (this.s.merit?.[i] === who ? 0.5 : 1);
     return Math.round(p);
   },
 

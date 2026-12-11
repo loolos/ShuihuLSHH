@@ -161,12 +161,16 @@ export interface GameState {
   rounds: number;
   /** 靖康以后（§15.43）：有这一段就打到第 192 轮；late = 从第 97 轮开局 */
   jk?: 'full' | 'late';
-  /** 玩家抗金、降金翻过的格子（格号 → 归属），盖过时间线 */
-  zoneFlip?: Record<number, import('./zones.ts').Zone>;
-  /** 战局时钟：金兵南下推迟了几个月（负数 = 提前）；好汉捐钱抗金、带路降金等会改它（负责人 2026-12-11） */
-  jkDelay?: number;
-  /** 每块地按时间线已经换了几次归属（地名 → 次数） */
-  zoneStep?: Record<string, number>;
+  /** 打过仗换了归属的地（格号 → 归属），盖过开局的归属（§15.43） */
+  zone?: Record<number, import('./zones.ts').Zone>;
+  /** 战力条（§15.43）：-10 到 +10，正数宋强、负数金强 */
+  bar?: number;
+  /** 正在打的战区 */
+  fronts?: import('./war.ts').Front[];
+  /** 战役立功的人可以半价买的废墟：格号 → 座位 */
+  merit?: Record<number, number>;
+  /** 前 48 轮金兵还没打的（FALL_ORDER 序号，按这局的先后） */
+  fallQ?: number[];
   pot: number;
   phase: Phase;
   dice: number[];
@@ -192,9 +196,6 @@ export interface GameState {
   black?: Record<number, boolean>;
   /** 靖康以后沦为战区成了废墟的地（重新买下就不算了，§15.43） */
   ruin?: Record<number, boolean>;
-  /** 第 157 轮起各格记的收复（正）/ 献城（负）点；全场已经翻了几格 */
-  recap?: Record<number, number>;
-  jkFlips?: number;
   /** 物价系数（每两年按场上总身家重算；旧档没有就按老算法） */
   price?: number;
   /** 开局时四家身家合计（算物价用） */

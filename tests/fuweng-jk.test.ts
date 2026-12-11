@@ -1,6 +1,6 @@
 // 水浒大富翁·靖康以后（§15.43）
 import { describe, expect, it } from 'vitest';
-import { BIG_BOARD, dateOf, Fuweng, JK_DELAY_MAX, JK_DELAY_MIN, JK_END, JK_START, MISSIONS, missionOpen, tableZone, ZONE_TIMELINE, zoneOf } from '../src/rules/fuweng/index.ts';
+import { BAR_MAX, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, DRAG_MAX, Fuweng, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
 
 const seats = (n: number) => (['songjiang', 'wusong', 'linchong', 'luzhishen', 'wuyong', 'daizong', 'shiqian', 'chaijin'] as const).slice(0, n).map((hero) => ({ hero, human: false }));
 
@@ -12,16 +12,20 @@ describe('水浒大富翁 · 靖康以后', () => {
     expect(dateOf(JK_END)).toBe('绍兴四年 腊月');
   });
 
-  it('归属表的地名都在大棋盘上，金区只往外扩', () => {
+  it('沦陷表的地名都在大棋盘上；每局先后略有不同，同一块地先无主再归金', () => {
     const names = new Set(BIG_BOARD.map((t) => t.name));
-    for (const n of Object.keys(ZONE_TIMELINE)) expect(names.has(n), n).toBe(true);
-    const jinAt = (r: number) => Object.keys(ZONE_TIMELINE).filter((n) => tableZone(n, r) === 'jin').length;
-    let last = jinAt(JK_START);
-    expect(last).toBeLessThanOrEqual(3);
-    for (let r = JK_START + 1; r <= JK_END; r++) {
-      expect(jinAt(r)).toBeGreaterThanOrEqual(last);
-      last = jinAt(r);
+    for (const n of Object.keys(ZONE_START)) expect(names.has(n), n).toBe(true);
+    for (const o of FALL_ORDER) for (const n of o.names) expect(names.has(n), n).toBe(true);
+    let r = 1;
+    const rand = () => ((r = (r * 16807) % 2147483647) / 2147483647);
+    const seen = new Set<string>();
+    for (let k = 0; k < 30; k++) {
+      const o = fallOrder(rand);
+      expect([...o].sort((a, b) => a - b)).toEqual(FALL_ORDER.map((_, i) => i));
+      FALL_ORDER.forEach((f, i) => { if (f.after !== undefined) expect(o.indexOf(i)).toBeGreaterThan(o.indexOf(f.after)); });
+      seen.add(o.join(','));
     }
+    expect(seen.size).toBeGreaterThan(1);
   });
 
   it('只有大棋盘才有：小棋盘照旧打到第 96 轮', () => {
@@ -98,38 +102,119 @@ describe('水浒大富翁 · 靖康以后各区声望', () => {
   });
 });
 
-describe('水浒大富翁 · 靖康以后战火', () => {
+describe('水浒大富翁 · 靖康以后战役', () => {
   const at = (n: string) => BIG_BOARD.findIndex((t) => t.name === n);
-  it('战火将至可以变卖拿回一半；到月沦为无主废墟，楼拆光', () => {
+  const mk = () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
-    const zt = at('曾头市'), gt = at('高唐州');
-    g.s.owner[zt] = 0; g.s.level[zt] = 2;
-    g.s.owner[gt] = 0; g.s.level[gt] = 3;
-    expect(g.warIn(zt)).toBe(3);
-    expect(g.warSoon(zt)).toBe(true);
-    expect(g.warSoon(gt)).toBe(false);
-    g.s.turn = 0; g.s.phase = 'start';
-    const cash = g.s.players[0].cash, v = g.warSellValue(zt);
-    expect(g.warSell(zt)).toBe(true);
-    expect(g.s.players[0].cash).toBe(cash + v);
+    g.s.fronts = [];
+    g.s.fallQ = [];
+    g.s.players.forEach((p) => Object.assign(p.rep, { gov: 0, jin: 0, lulin: 0 }));
+    return g;
+  };
+  const front = (g: Fuweng, tiles: number[], left: number, att: 'jin' | 'song' = 'jin') => {
+    const f = g.newFront(tiles, att, att === 'jin' ? 'jin' : 'song', '测试');
+    f.left = left;
+    g.s.fronts!.push(f);
+    return f;
+  };
+
+  it('一开局就有战役；金战功多的月份楼塌一级；沦陷自动贱卖拿回一半', () => {
+    const g0 = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
+    expect(g0.s.fronts!.length).toBeGreaterThan(0);
+    const g = mk(), zt = at('曾头市');
+    g.s.owner[zt] = 0; g.s.level[zt] = 3;
+    g.s.bar = -6;
+    front(g, [zt], 2);
+    g.s.round = 100;
+    g.frontMonth();
+    expect(g.s.level[zt]).toBe(2);
+    const cash = g.s.players[0].cash, back = g.warSellValue(zt);
+    g.frontMonth();
     expect(g.s.owner[zt]).toBeNull();
-    g.s.round = 104;
-    g.jkZoneNews();
-    expect(g.s.owner[gt]).toBeNull();
-    expect(g.s.level[gt]).toBe(0);
-    expect(g.s.ruin?.[gt]).toBe(true);
-    expect(zoneOf(g.s, gt)).toBe('jin');
+    expect(g.s.ruin?.[zt]).toBe(true);
+    expect(zoneOf(g.s, zt)).toBe('jin');
+    // 剩一级楼：拿回地价加一级楼钱的一半，比全塌了多、比没塌少
+    const got = g.s.players[0].cash - cash;
+    expect(got).toBeGreaterThan(BIG_BOARD[zt].price! / 2);
+    expect(got).toBeLessThan(back);
+    expect(g.s.fronts!.length).toBe(0);
   });
 
-  it('战局推迟，沦陷也跟着推迟', () => {
-    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
-    g.s.jkDelay = 5;
+  it('前 48 轮宋领先只能再拖，最多拖 3 个月，然后沦陷', () => {
+    const g = mk(), zt = at('曾头市');
+    const f = front(g, [zt], 1);
+    f.song = 100;
     g.s.round = 100;
-    g.jkZoneNews();
-    expect(zoneOf(g.s, at('曾头市'))).toBe('song');
-    g.s.round = 105;
-    g.jkZoneNews();
-    expect(zoneOf(g.s, at('曾头市'))).toBe('jin');
+    for (let k = 0; k < DRAG_MAX; k++) { g.frontMonth(); expect(g.s.fronts!.length).toBe(1); }
+    g.frontMonth();
+    expect(g.s.fronts!.length).toBe(0);
+    expect(zoneOf(g.s, zt)).toBe('jin');
+  });
+
+  it('献地保产：地主金国 +2 以上保住所有权，塌了的楼不回来；宋廷 +2 以上得抚恤', () => {
+    const g = mk(), zt = at('曾头市'), gt = at('高唐州');
+    g.s.owner[zt] = 0; g.s.level[zt] = 2;
+    g.s.owner[gt] = 1; g.s.level[gt] = 3;
+    g.s.players[1].rep.jin = 2;
+    g.s.players[0].rep.gov = 2;
+    g.s.bar = -6;
+    front(g, [zt, gt], 1);
+    g.s.round = 100;
+    const c0 = g.s.players[0].cash;
+    g.frontMonth();
+    expect(zoneOf(g.s, gt)).toBe('jin');
+    expect(g.s.owner[gt]).toBe(1);
+    expect(g.s.level[gt]).toBe(2);
+    expect(g.s.owner[zt]).toBeNull();
+    expect(g.s.players[0].cash).toBeGreaterThan(c0);
+  });
+
+  it('拉锯：打完谁战功多谁赢；赢的一方出力最多的立功、半价买废墟', () => {
+    const g = mk(), i = at('江州'), j = at('无为军');
+    const f = front(g, [i], 1);
+    f.song = 50;
+    g.s.round = JK_STALE + 1;
+    g.frontMonth();
+    expect(zoneOf(g.s, i)).toBe('song');
+    const f2 = front(g, [j], 1);
+    g.warAdd(f2, 'jin', 30, 2);
+    const c2 = g.s.players[2].cash;
+    g.frontMonth();
+    expect(zoneOf(g.s, j)).toBe('jin');
+    expect(g.s.players[2].cash).toBe(c2 + g.inf(150));
+    expect(g.s.merit?.[j]).toBe(2);
+    expect(g.priceFor(j, 2)).toBeLessThan(g.priceFor(j, 3));
+  });
+
+  it('站边：宋廷 / 金国 +3 以上每月自动给那边 1 点；战力条有上下限', () => {
+    const g = mk(), zt = at('曾头市');
+    const f = front(g, [zt], 5);
+    g.s.players[0].rep.gov = 3;
+    g.s.players[1].rep.jin = 3;
+    g.s.round = 100;
+    g.frontMonth();
+    expect(f.credit[0]).toEqual([1, 0]);
+    expect(f.credit[1]).toEqual([0, 1]);
+    g.barShift(100, '测试');
+    expect(g.s.bar).toBe(BAR_MAX);
+    expect(g.frontsMax()).toBe(1);
+    g.barShift(-100, '测试');
+    expect(g.frontsMax()).toBe(2);
+  });
+
+  it('打仗的地块上商帮不管用', () => {
+    const g = mk(), zt = at('曾头市');
+    g.s.players[0].rep.shang = 4;
+    expect(g.shangAt(0, zt)).toBe(4);
+    front(g, [zt], 3);
+    expect(g.shangAt(0, zt)).toBe(0);
+  });
+
+  it('电脑对打：前 48 轮沦陷表基本打完', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 17, board: 'big', jk: 'late' });
+    let k = 0;
+    while (g.s.phase !== 'over' && g.s.round < JK_STALE && k++ < 200000) g.aiStep();
+    if (g.s.phase !== 'over') expect((g.s.fallQ?.length ?? 0) + (g.s.fronts?.length ?? 0)).toBeLessThanOrEqual(3);
   });
 });
 
@@ -154,14 +239,6 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     expect(open).not.toContain('生辰纲');
     expect(open).toContain('前线军饷');
   });
-
-  it('战局时钟有上下限', () => {
-    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 21, board: 'big', jk: 'late' });
-    g.shiftWar(100, '测试');
-    expect(g.s.jkDelay).toBe(JK_DELAY_MAX);
-    g.shiftWar(-100, '测试');
-    expect(g.s.jkDelay).toBe(JK_DELAY_MIN);
-  });
 });
 
 describe('水浒大富翁 · 抗金降金', () => {
@@ -169,50 +246,29 @@ describe('水浒大富翁 · 抗金降金', () => {
   const keys = (g: Fuweng, who: number) => g.warOptions(who).map((o) => o.key);
   const pick = (g: Fuweng, key: string) => (g.s.phase = 'choice') && g.choose(g.s.prompt!.options.findIndex((o) => o.key === key));
 
-  it('宋区能捐钱抗金，挨着宋区的金区能带路、抗金；分别推迟、提前战局', () => {
+  it('停在战区附近才能出手：捐钱宋 +1，带路金 +2，记下各家出的力', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 31, board: 'big', jk: 'late' });
+    g.s.fronts = [];
+    const gt = at('高唐州');
+    const f = g.newFront([gt], 'jin', 'jin', '测试');
+    g.s.fronts.push(f);
     const p = g.s.players[0];
     p.jail = 0; p.cash = 2000;
     p.pos = at('江州');
-    expect(keys(g, 0)).toEqual(['donate']);
+    expect(keys(g, 0)).toEqual([]);
+    p.pos = gt;
+    expect(keys(g, 0)).toEqual(['donate', 'fight', 'guide', 'grain']);
     g.s.turn = 0;
-    expect(g.offerWar(0)).not.toBe('go');
+    g.offerWar(0);
     const gov = p.rep.gov, c = p.cash;
     pick(g, 'donate');
-    expect(g.s.jkDelay).toBe(1);
+    expect(f.song).toBe(1);
     expect(p.rep.gov).toBe(gov + 1);
-    expect(p.rep.jin).toBe(-1);
-    expect(p.cash).toBe(c - g.inf(150));
-    p.pos = at('沧州');
-    const ks = keys(g, 0);
-    expect(ks).toContain('fight');
+    expect(p.cash).toBe(c - g.inf(100));
     g.offerWar(0);
-    if (ks.includes('guide')) {
-      pick(g, 'guide');
-      expect(g.s.jkDelay).toBe(0);
-      expect(p.rep.jin).toBe(1);
-    }
-  });
-
-  it('第 157 轮起收复攒够 3 点翻一级，地成废墟；全场最多翻 3 格', () => {
-    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 31, board: 'big', jk: 'late' });
-    g.s.round = 160;
-    const i = at('东京');
-    g.s.zoneStep = undefined;
-    g.jkZoneNews();
-    expect(zoneOf(g.s, i)).toBe('jin');
-    g.s.owner[i] = 2; g.s.level[i] = 2;
-    g.warPoint(i, 1); g.warPoint(i, 1);
-    expect(zoneOf(g.s, i)).toBe('jin');
-    g.warPoint(i, 1);
-    expect(zoneOf(g.s, i)).toBe('free');
-    expect(g.s.owner[i]).toBeNull();
-    expect(g.s.ruin?.[i]).toBe(true);
-    expect(g.s.jkFlips).toBe(1);
-    g.s.jkFlips = 3;
-    const j = at('江州');
-    for (let k = 0; k < 3; k++) g.warPoint(j, -1);
-    expect(zoneOf(g.s, j)).toBe('song');
+    pick(g, 'guide');
+    expect(f.jin).toBe(2);
+    expect(f.credit[0]).toEqual([1, 2]);
   });
 
   it('靖康以后开局：大约一半州县分给各家，块数一样、地产补齐，没人凑齐一组', () => {

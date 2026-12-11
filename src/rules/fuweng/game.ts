@@ -4,8 +4,8 @@
 import { aiMethods } from './ai.ts';
 import { ARRIVE, ARRIVE_STEPS } from './arrive.ts';
 import { BOARD, JAIL, levelCost, useBoard } from './board.ts';
-import { advanceZones, inJk, JK_END, JK_START, lastRound, zoneOf, ZONE_NAMES } from './zones.ts';
-import { JK_PASS_RATE } from './war.ts';
+import { fallOrder, inJk, JK_END, JK_START, lastRound, zoneOf, ZONE_NAMES } from './zones.ts';
+import { BAR_START, JK_PASS_RATE } from './war.ts';
 import { dateOf, festivalOf, JINGKANG_ROUND, UNLOCK, UNLOCK_NOTES, type UnlockId, WATER_TILES } from './calendar.ts';
 import { CARDS } from './cards.ts';
 import { CONVOY_LEAD_POW, convoyMethods, MISSION_FINE, MISSIONS } from './convoy.ts';
@@ -169,20 +169,6 @@ export class Fuweng {
     this.log(`开局分了家产：每家 ${per} 块州县，${per > 1 ? '其中一半盖了一级，' : ''}地价少的多给现银补齐，其余的地还空着。`);
   }
 
-  /** 按时间线这个月换了归属的地（金区一块一块扩张，§15.43） */
-  jkZoneNews() {
-    const s = this.s;
-    const ch = advanceZones(s).filter(([name]) => {
-      const i = BOARD.findIndex((t) => t.name === name);
-      return i >= 0 && s.zoneFlip?.[i] === undefined;
-    });
-    if (!ch.length) return;
-    const jin = ch.some(([, z]) => z === 'jin');
-    // 沦为战区：不管上面有什么都成了无主废墟（负责人 2026-12-11）
-    const lost = ch.map(([name]) => this.ruinLot(BOARD.findIndex((t) => t.name === name))).filter(Boolean);
-    this.event(s.turn, `${this.date} · ${jin ? '金兵南下' : '兵荒马乱'}`, ch.map(([name, z, why]) => `${why}：${name}归${ZONE_NAMES[z]}。`).join('') + `打过仗的地方都成了废墟${lost.length ? `：${lost.join('，')}` : ''}。`);
-  }
-
   /** 这一局打了几轮（直接从靖康以后开局的从第 97 轮算第 1 轮） */
   get elapsed(): number {
     return this.s.round - (this.s.jk === 'late' ? JK_START - 1 : 0);
@@ -190,7 +176,12 @@ export class Fuweng {
 
   /** 进入靖康以后（第 97 轮）：二帝北狩，地图分成宋、金、无主三区 */
   jkIntro() {
-    this.event(this.s.turn, `${this.date} · 二帝北狩`, '金兵攻破东京，掳走徽、钦二帝。北边的州县归了金国，宋廷退守，各地还有不少无主之地。从此官府改叫宋廷，多了一种金国声望；格子分宋、金、无主三区，各区的规矩不一样。物价不再上涨。');
+    const s = this.s;
+    s.bar ??= BAR_START;
+    s.fallQ ??= fallOrder(() => this.rand());
+    s.fronts ??= [];
+    this.event(this.s.turn, `${this.date} · 二帝北狩`, '金兵攻破东京，掳走徽、钦二帝。北边的州县归了金国，宋廷退守，各地还有不少无主之地。从此官府改叫宋廷，多了一种金国声望；格子分宋、金、无主三区，各区的规矩不一样。物价不再上涨。金兵还会一处处往南打，打到哪里哪里就成战区。');
+    this.openFronts();
   }
 
   rand(): number {
@@ -693,6 +684,7 @@ export class Fuweng {
       this.cash(s.turn, -price);
       s.owner[i] = s.turn;
       if (s.ruin?.[i]) delete s.ruin[i];
+      if (s.merit?.[i] !== undefined) delete s.merit[i];
       // 商埠：头一回在商埠置产才算入行，商帮 +1（只算一次，免得商帮涨得太容易）
       const join = SHANG_PORTS.includes(t.name) && !SHANG_PORTS.some((n) => n !== t.name && s.owner[BOARD.findIndex((b) => b.name === n)] === s.turn);
       this.log(`${p.name}花 ${price} 两买下${t.name}${join ? '，在商埠入了行' : ''}。`);
@@ -791,7 +783,6 @@ export class Fuweng {
     // 分批开放：到了那个月弹一张「新玩法」卡
     for (const u of UNLOCK_NOTES) if (u.round === s.round) this.event(s.turn, `${this.date} · 新玩法`, u.text);
     if (s.jk && s.round === JK_START) this.jkIntro();
-    if (s.jk && s.round > JK_START) this.jkZoneNews();
     if (inJk(s)) this.warMonth();
     if (s.round > 12 && (s.round - 1) % 12 === 0) this.suixiu();
     const f = this.festival;

@@ -49,6 +49,8 @@ export const factionMethods = {
   shangAt(this: Fuweng, who: number, i?: number): number {
     const p = this.s.players[who], r = p.rep.shang;
     const z = zoneOf(this.s, i ?? p.pos);
+    // 打仗的地块上商帮完全不管用（负责人 2026-12-11）
+    if (z && this.frontAt(i ?? p.pos) >= 0) return 0;
     return z && z !== 'song' ? Math.trunc(r / 2) : r;
   },
 
