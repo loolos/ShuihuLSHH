@@ -27,7 +27,7 @@ export const ARRIVE: ((this: Fuweng, who: number) => StepResult)[] = [
   /* 16 鲁智深倒拔垂杨柳 */ function (who) { return this.offerWillow(who); },
   /* 17 靖康以后：抗金、捐钱、带路、献城（§15.43） */ function (who) { return this.offerWar(who); },
   /* 18 靖康以后：停在废墟上碰上溃兵、瓦砾 */ function (who) { return this.ruinVisit(who); },
-  /* 19 靖康以后拉锯战：花金国声望借道、封官、引金兵 */ function (who) { return this.offerJin(who); },
+  /* 19 靖康以后：花金国声望掳掠；拉锯战封官、引金兵 */ function (who) { return this.offerJin(who); },
 ];
 /** 走完所有步骤（选完事以后不用再接着问了） */
 export const ARRIVE_STEPS = ARRIVE.length;

@@ -406,18 +406,21 @@ describe('水浒大富翁 · 抗金降金', () => {
     return { g, p, ji, gt };
   };
 
-  it('拉锯战金牌借道：花 1 点金国，别家的金区地过路银减半', () => {
-    const { g, p, ji } = jinGame();
-    g.s.owner[ji] = 2; g.s.level[ji] = 2;
-    g.s.dice = [3, 4];
+  it('金兵掳掠：花 1 点金国，拆别家宋区的一级楼拿一半楼钱，不交过路银（沦陷战也能用）', () => {
+    const { g, p, gt } = jinGame();
+    g.s.stale = false;
+    g.s.zone = { ...g.s.zone, [gt]: 'song' };
+    g.s.owner[gt] = 2; g.s.level[gt] = 2;
+    p.pos = gt;
     p.rep.jin = 1;
-    const full = g.rentDue(1, ji);
+    g.s.dice = [3, 4];
     expect(g.arrive(1, 19)).toBe(true);
-    expect(g.s.prompt!.options.map((o) => o.key)).toContain('pass');
-    const c = p.cash;
-    pick(g, 'pass');
+    const pay = g.lootPay(gt), c = p.cash, c2 = g.s.players[2].cash;
+    pick(g, 'loot');
     expect(p.rep.jin).toBe(0);
-    expect(c - p.cash).toBe(Math.ceil(full / 2));
+    expect(g.s.level[gt]).toBe(1);
+    expect(p.cash - c).toBe(pay);
+    expect(g.s.players[2].cash).toBe(c2);
   });
 
   it('拉锯战金营封官：别家在金区交的过路银抽一成', () => {
@@ -452,7 +455,7 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(f.credit[1]).toEqual([0, 2]);
   });
 
-  it('沦陷战里不能花金国声望', () => {
+  it('沦陷战里不能封官、引金兵', () => {
     const { g, p } = jinGame();
     g.s.stale = false;
     p.rep.jin = 5;

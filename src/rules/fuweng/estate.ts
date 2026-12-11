@@ -144,11 +144,6 @@ export const estateMethods = {
         if (up) this.repFx(o, 'lulin', 1);
       }
     }
-    if (this.jinPass === i) {
-      this.jinPass = -1;
-      n = Math.ceil(n / 2);
-      this.log(`${p.name}亮了金牌借道，过路银减半。`, who);
-    }
     if (p.hero === 'shiqian' && this.rand() < SHIQIAN_DODGE) {
       this.log(`${p.name}飞檐走壁，没交${owner.name} ${n} 两过路银就溜了。`, who);
       return;
