@@ -163,3 +163,69 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     expect(g.s.jkDelay).toBe(JK_DELAY_MIN);
   });
 });
+
+describe('水浒大富翁 · 抗金降金', () => {
+  const at = (n: string) => BIG_BOARD.findIndex((t) => t.name === n);
+  const keys = (g: Fuweng, who: number) => g.warOptions(who).map((o) => o.key);
+  const pick = (g: Fuweng, key: string) => (g.s.phase = 'choice') && g.choose(g.s.prompt!.options.findIndex((o) => o.key === key));
+
+  it('宋区能捐钱抗金，挨着宋区的金区能带路、抗金；分别推迟、提前战局', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 31, board: 'big', jk: 'late' });
+    const p = g.s.players[0];
+    p.jail = 0; p.cash = 2000;
+    p.pos = at('江州');
+    expect(keys(g, 0)).toEqual(['donate']);
+    g.s.turn = 0;
+    expect(g.offerWar(0)).not.toBe('go');
+    const gov = p.rep.gov, c = p.cash;
+    pick(g, 'donate');
+    expect(g.s.jkDelay).toBe(1);
+    expect(p.rep.gov).toBe(gov + 1);
+    expect(p.rep.jin).toBe(-1);
+    expect(p.cash).toBe(c - g.inf(150));
+    p.pos = at('沧州');
+    const ks = keys(g, 0);
+    expect(ks).toContain('fight');
+    g.offerWar(0);
+    if (ks.includes('guide')) {
+      pick(g, 'guide');
+      expect(g.s.jkDelay).toBe(0);
+      expect(p.rep.jin).toBe(1);
+    }
+  });
+
+  it('第 157 轮起收复攒够 3 点翻一级，地成废墟；全场最多翻 3 格', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 31, board: 'big', jk: 'late' });
+    g.s.round = 160;
+    const i = at('东京');
+    g.s.zoneStep = undefined;
+    g.jkZoneNews();
+    expect(zoneOf(g.s, i)).toBe('jin');
+    g.s.owner[i] = 2; g.s.level[i] = 2;
+    g.warPoint(i, 1); g.warPoint(i, 1);
+    expect(zoneOf(g.s, i)).toBe('jin');
+    g.warPoint(i, 1);
+    expect(zoneOf(g.s, i)).toBe('free');
+    expect(g.s.owner[i]).toBeNull();
+    expect(g.s.ruin?.[i]).toBe(true);
+    expect(g.s.jkFlips).toBe(1);
+    g.s.jkFlips = 3;
+    const j = at('江州');
+    for (let k = 0; k < 3; k++) g.warPoint(j, -1);
+    expect(zoneOf(g.s, j)).toBe('song');
+  });
+
+  it('靖康以后开局：大约一半州县分给各家，块数一样、地产补齐，没人凑齐一组', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 41, board: 'big', jk: 'late' });
+    const towns = BIG_BOARD.map((t, i) => ({ t, i })).filter(({ t }) => t.kind === 'town');
+    const owned = towns.filter(({ i }) => g.s.owner[i] !== null);
+    expect(owned.length).toBeGreaterThan(0);
+    expect(owned.length).toBeLessThanOrEqual(towns.length / 2);
+    const cnt = g.s.players.map((_, k) => owned.filter(({ i }) => g.s.owner[i] === k).length);
+    expect(new Set(cnt).size).toBe(1);
+    // 地价少的给现银补齐（柴进本来多带 300 两）
+    const tot = g.s.players.map((p, k) => g.estateOf(k) + p.cash - (p.hero === 'chaijin' ? 300 : 0));
+    expect(new Set(tot).size).toBe(1);
+    for (const { t } of towns) for (let k = 0; k < 8; k++) expect(g.groupTiles(t.group!).every((j) => g.s.owner[j] === k)).toBe(false);
+  });
+});

@@ -440,6 +440,10 @@ export const panelMethods = {
       if (now === 'song') out.push(`宋区：宋廷通缉的照旧会被拿；金国 +${JIN_SPY} 以上算金国细作，也会被拿。`);
       else if (now === 'jin') out.push(`金区：金国 -1 以下被金兵拿，宋廷 +${SONG_SPY} 以上算宋朝细作；金国 +2 以上过路银九折；商帮作用减半。`);
       else if (now === 'free') out.push(`无主区：没人拿人；绿林 +2 以上过路银九折${t.kind === 'camp' ? '（山寨照旧是减半）' : ''}；商帮作用减半。`);
+      const town = t.kind === 'town';
+      if (now === 'song') out.push(`停在这里可以捐钱抗金${town ? '；第 157 轮起也能降金献城' : ''}。`);
+      else if (now === 'jin') out.push('停在这里可以和金兵比武，挨着宋区的还能给金兵带路。');
+      else if (town) out.push('第 157 轮起停在这里可以收复（比武）或降金献城。');
       out.push(`沦为战区那个月，不管上面盖了什么都成无主废墟（谁停下都能照地价重新买）；前 ${WAR_WARN} 个月战火将至，地主轮到自己时可以变卖家产，拿回地价加楼钱的一半。`);
       out.push(`靖康以后：开头归${ZONE_NAMES[z?.start ?? 'free']}${steps.length ? `，照历史${steps.join('，')}${d ? `（眼下战局${d > 0 ? '推迟' : '提前'} ${Math.abs(d)} 个月）` : ''}` : '，一直不变'}${s.zoneFlip?.[i] ? `；现在被好汉们改成归${ZONE_NAMES[s.zoneFlip[i]]}` : ''}。`);
     }
