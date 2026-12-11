@@ -514,8 +514,9 @@ export const warMethods = {
     const put = (name: string, n: number) => { if (n) { add += n; parts.push(`${name} +${n}`); } };
     put('本事', HERO_POWER[p.hero] ?? 0);
     put('义军接应', p.rep.lulin >= 2 ? 1 : 0);
-    // 负责人 2026-12-11：鲁智深抗金比武额外 +1
+    // 负责人 2026-12-11：鲁智深、武松抗金比武额外 +1
     put('花和尚抗金', p.hero === 'luzhishen' ? 1 : 0);
+    put('行者抗金', p.hero === 'wusong' ? 1 : 0);
     put('醉意', p.drunk?.n ?? 0);
     return { add, parts };
   },
