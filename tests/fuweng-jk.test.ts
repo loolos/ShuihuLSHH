@@ -264,15 +264,15 @@ describe('水浒大富翁 · 靖康以后战役', () => {
     expect(q.cash).toBe(c1);
   });
 
-  it('站边：宋廷 / 金国 +3 以上每月自动给那边 1 点；战力条有上下限', () => {
+  it('声望高不自动加战功；战力条有上下限', () => {
     const g = mk(), zt = at('曾头市');
     const f = front(g, [zt], 5);
-    g.s.players[0].rep.gov = 3;
-    g.s.players[1].rep.jin = 3;
+    g.s.players[0].rep.gov = 5;
+    g.s.players[1].rep.jin = 5;
     g.s.round = 100;
     g.frontMonth();
-    expect(f.credit[0]).toEqual([1, 0]);
-    expect(f.credit[1]).toEqual([0, 1]);
+    expect(f.credit[0]).toBeUndefined();
+    expect(f.credit[1]).toBeUndefined();
     g.barShift(100, '测试');
     expect(g.s.bar).toBe(BAR_MAX);
     g.barShift(-100, '测试');
