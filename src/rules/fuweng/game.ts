@@ -4,7 +4,8 @@
 import { aiMethods } from './ai.ts';
 import { ARRIVE, ARRIVE_STEPS } from './arrive.ts';
 import { BOARD, JAIL, levelCost, useBoard } from './board.ts';
-import { advanceZones, JK_END, JK_START, lastRound, ZONE_NAMES } from './zones.ts';
+import { advanceZones, inJk, JK_END, JK_START, lastRound, zoneOf, ZONE_NAMES } from './zones.ts';
+import { JK_PASS_RATE } from './war.ts';
 import { dateOf, festivalOf, JINGKANG_ROUND, UNLOCK, UNLOCK_NOTES, type UnlockId, WATER_TILES } from './calendar.ts';
 import { CARDS } from './cards.ts';
 import { CONVOY_LEAD_POW, convoyMethods, MISSION_FINE, MISSIONS } from './convoy.ts';
@@ -438,18 +439,20 @@ export class Fuweng {
     // 负责人 2026-12-07：梁山泊领钱不跟物价涨（原先 2026-12-06 起跟着涨）
     const base = (p.hero === 'songjiang' ? PASS_GO + SONGJIANG_BONUS : PASS_GO) + (this.isFest('zhongqiu') ? 100 : 0) + (p.hero === 'songjiang' ? SONGJIANG_PER_ROUND * Math.min(JK_START - 1, this.elapsed) : 0);
     // 仗义疏财：第二年起，身家第一的少领、最后一名多领
-    let n = base, aid = '';
+    // 靖康以后梁山泊领钱减半（§15.43 由盛转衰）
+    let n = inJk(this.s) ? Math.round(base * JK_PASS_RATE / 5) * 5 : base, aid = '';
+    const full = n;
     if (this.s.round >= AID_ROUND) {
       if (who === this.leader()) {
-        n = Math.round((base * AID_LEAD) / 5) * 5;
-        aid = `（树大招风，山寨仗义疏财，身家第一少领 ${base - n} 两）`;
+        n = Math.round((full * AID_LEAD) / 5) * 5;
+        aid = `（树大招风，山寨仗义疏财，身家第一少领 ${full - n} 两）`;
       } else if (who === this.laggard()) {
-        n = Math.round((base * AID_LAST) / 5) * 5;
-        aid = `（山寨仗义疏财，周济身家最少的，多领 ${n - base} 两）`;
+        n = Math.round((full * AID_LAST) / 5) * 5;
+        aid = `（山寨仗义疏财，周济身家最少的，多领 ${n - full} 两）`;
       }
     }
     this.cash(who, n);
-    this.log(`${p.name}回到梁山泊，领 ${n} 两${this.isFest('zhongqiu') ? '（中秋分金多 100 两）' : ''}${aid}。`, who);
+    this.log(`${p.name}回到梁山泊，领 ${n} 两${this.isFest('zhongqiu') ? '（中秋分金多 100 两）' : ''}${inJk(this.s) ? '（兵荒马乱，山寨只分得出一半）' : ''}${aid}。`, who);
     // 负责人 2026-12-10：柴进仗义疏财，第二年起（AID_ROUND）经过梁山泊发钱（每份四人局 50、五人以上 25，跟着物价涨）：
     // 身家第一给其他每家一份，绿林 +1、商帮 +1；四人局第二、五人以上第二到第四，只给最后一名一份，声望不变
     if (p.hero === 'chaijin' && !p.out && this.s.round >= AID_ROUND) {
@@ -760,13 +763,16 @@ export class Fuweng {
     for (const u of UNLOCK_NOTES) if (u.round === s.round) this.event(s.turn, `${this.date} · 新玩法`, u.text);
     if (s.jk && s.round === JK_START) this.jkIntro();
     if (s.jk && s.round > JK_START) this.jkZoneNews();
+    if (inJk(s)) this.warMonth();
     if (s.round > 12 && (s.round - 1) % 12 === 0) this.suixiu();
     const f = this.festival;
     if (!f) return;
     this.event(s.turn, `${this.date} · ${f.name}`, `${f.text}本月：${f.rule}。`);
     if (f.id === 'nianguan') {
       s.players.forEach((p, k) => {
-        const n = p.out ? 0 : this.inf(p.rep.shang >= REP_TOP ? 40 : p.rep.shang >= 2 ? 30 : 20) * s.owner.filter((o) => o === k).length;
+        // 靖康以后金区的地年租减半（§15.43）
+        const per = this.inf(p.rep.shang >= REP_TOP ? 40 : p.rep.shang >= 2 ? 30 : 20);
+        const n = p.out ? 0 : s.owner.reduce<number>((a, o, i) => a + (o === k ? (zoneOf(s, i) === 'jin' ? Math.round(per / 2) : per) : 0), 0);
         if (n) {
           this.cash(k, n);
           this.log(`${p.name}收来年租 ${n} 两。`, k);
