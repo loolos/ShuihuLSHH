@@ -11,6 +11,8 @@ import type { Fight, Player, Prompt, PromptRules } from './types.ts';
 export const ZHUGUI_GOV = 2, ZHUGUI_PCT = 0.05, ZHUGUI_MAX = 400;
 /** 快活林夺店：店主护店 +2；夺下来付地价 + 一半建筑花费；输了赔两份汤药钱 */
 export const SEIZE_DEF = 2, SEIZE_BUILD_SHARE = 0.5;
+/** 武松来夺快活林，醉打蒋门神，比武再 +2（负责人 2026-12-11） */
+export const WUSONG_SEIZE = 2;
 /** 景阳冈打虎：掷一颗骰子 + 本事 + 醉意够 TIGER_NEED 就打死，赏 TIGER_REWARD 两、官府 +1；打不过照常往回跑，再丢 TIGER_LOSS 两 */
 export const TIGER_NEED = 6, TIGER_REWARD = 100, TIGER_LOSS = 60;
 export const TIGER_SURE: string[] = ['wusong', 'likui'];

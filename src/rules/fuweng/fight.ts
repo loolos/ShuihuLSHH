@@ -7,7 +7,7 @@ import { REP_MAX, REP_TOP, TROOP_COST, TROOP_POWER, TROOP_REP } from './factions
 import type { Fuweng } from './game.ts';
 import { ARROW_POWER, ARROW_RANGE, AXE_FAIL, AXE_PCT, HERO_POWER, LU_HELP_POWER, RUAN_LAND_POWER, RUAN_NEAR, RUAN_ROB_POWER, RUAN_WATER, RUAN_WATER_POWER, REVENGE_FAIL, REVENGE_MUL } from './heroes.ts';
 import { BOUNTY_FAIL, BOUNTY_PER_STAR } from './law.ts';
-import { SEIZE_DEF } from './inns.ts';
+import { SEIZE_DEF, WUSONG_SEIZE } from './inns.ts';
 import type { Fight } from './types.ts';
 
 /** 掷一颗骰子比武：进攻方 a 点本事、防守方 d 点本事，平手算防守方赢；返回进攻方赢的机会 */
@@ -167,6 +167,7 @@ export const fightMethods = {
       add(dParts, `自家水寨 ${this.fightCamps(f.def)} 座来援`, this.fightCamps(f.def));
     } else if (f.kind === 'seize') {
       add(dParts, '店主护店', SEIZE_DEF);
+      if (P[f.atk].hero === 'wusong') add(aParts, '醉打蒋门神', WUSONG_SEIZE);
     } else if (f.kind === 'convoy') {
       if (P[f.def].convoy?.guard) add(dParts, '镖师', GUARD_POWER);
       if (f.troops) add(dParts, '调兵护纲', TROOP_POWER);
