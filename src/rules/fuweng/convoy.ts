@@ -76,6 +76,8 @@ export const ROB_FINE = 80;
 export const HELP_FEE = 50;
 /** 每个帮手比武加几（负责人 2026-12-11：原先每人 +2，站边人数对胜负影响太大，改成每人 +1；鲁智深另 +1） */
 export const HELP_POWER = 1;
+/** 帮护纲的谢银（押运的出）和官府赏（凭空来）都是一份，几个帮手平分：人越少每人拿得越多（负责人 2026-12-11） */
+export const HELP_BONUS = 60;
 /** 押运赏银除了物价，还跟身家第一那家比开局身家涨了多少走：× (第一名身家 ÷ 开局每家身家) ^ CONVOY_LEAD_POW（不低于 1；负责人 2026-12-11） */
 export const CONVOY_LEAD_POW = 0.3;
 /** 押纲的一方比武另加（负责人 2026-12-11：一趟要被劫好几回，太难送到；随纲的官兵）：四人以下 +1，五人以上路上劫匪多 +2。试下来送到和被劫的次数差不多 */
@@ -216,8 +218,10 @@ export const convoyPrompts: PromptRules = {
   join: {
     choose(this: Fuweng, key: string, pr: Prompt, who: number, mover: number) {
       const s = this.s;
-      if (key === 'atk') s.fight?.atks.push(who);
-      else if (key === 'def') s.fight?.defs.push(who);
+      // 负责人 2026-12-11：同时站边，选了先不亮出来，开打时一起揭晓（后问的人看不到前面的人站哪边）
+      const f = s.fight;
+      if (f && key === 'atk') (f.joinAtks ??= []).push(who);
+      else if (f && key === 'def') (f.joinDefs ??= []).push(who);
     },
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
       const s = this.s, P = s.players;
@@ -229,7 +233,7 @@ export const convoyPrompts: PromptRules = {
         return (w * this.missionPay(m) * LOOT_SHARE) / (f.atks.length + 2) - (1 - w) * (this.inf(ROB_FINE) - this.repValue(who, 'gov', -1)) + w * this.repValue(who, 'lulin', 1) + lean;
       }
       const w = 1 - this.fightOdds({ ...f, defs: [...f.defs, who] });
-      return w * (this.inf(HELP_FEE) + (this.repValue(who, 'gov', 1) + this.repValue(who, 'shang', 1)) / 2) - lean;
+      return w * ((this.inf(HELP_FEE) + this.inf(HELP_BONUS)) / 2 + (this.repValue(who, 'gov', 1) + this.repValue(who, 'shang', 1)) / 2) - lean;
     },
     target(this: Fuweng, pr: Prompt, key: string) {
       if (key === 'atk') return { who: this.s.fight!.def };

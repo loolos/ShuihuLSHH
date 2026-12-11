@@ -826,13 +826,27 @@ describe('水浒大富翁 · 宋代玩法', () => {
       } else {
         // 主犯失手官府 0 → -1 成了 1 星通缉，被拿住送官：押运的和帮手平分 1 星悬赏，只有押运的加官府 +1
         const each = Math.round((g as any).starPay(BOUNTY_PER_STAR, 1) / 2);
-        expect(P[3].cash).toBe(cash[3] + 50 + each);
+        expect(P[3].cash).toBe(cash[3] + 50 + 60 + each);
         const d = P[3].rep.gov - rep[3].gov + P[3].rep.shang - rep[3].shang;
         expect(d).toBe(1); // 帮手只有谢银的随机 +1，送官的官府 +1 只给押运的
         expect(P[3].rep.lulin).toBe(rep[3].lulin);
         expect(P[1].jail).toBeGreaterThan(0); // 输了 3 点以上，主犯当场坐牢
       }
     }
+  });
+
+  it('劫纲站边同时选：选了先不进帮手名单，开打时才揭晓；护纲谢银和官府赏帮手平分（负责人 2026-12-11）', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wusong', 'linchong', 'wuyong']), rounds: 0, seed: 1 });
+    const P = g.s.players;
+    P[0].convoy = { m: 2, left: 4, via: false, guard: false };
+    g.s.fight = { kind: 'convoy', def: 0, atk: 1, atks: [], defs: [], resume: 0, at: 0 };
+    g.s.fight.joinDefs = [2, 3];
+    expect(g.s.fight.defs).toEqual([]);
+    const cash = P.map((p) => p.cash);
+    (g as any).die = (() => { let n = 0; return () => (n++ ? 6 : 1); })();
+    (g as any).resolveFight();
+    expect(P[2].cash - cash[2]).toBeGreaterThanOrEqual(25 + 30); // 两个帮手各分谢银 25、官府赏 30（另有悬赏分成）
+    expect(P[3].cash - cash[3]).toBe(P[2].cash - cash[2]);
   });
 
   it('劫纲输 3 点以上被拿住送官：主犯有通缉，押运的和帮手平分悬赏（负责人 2026-12-06）', () => {
@@ -849,7 +863,7 @@ describe('水浒大富翁 · 宋代玩法', () => {
       const stars = g.wanted(1); // 劫纲失手官府 -1 之后
       const each = gov < 0 ? Math.round((g as any).starPay(BOUNTY_PER_STAR, stars) / 2) : 0;
       if (gov < 0) expect(stars).toBeGreaterThan(0);
-      expect(P[3].cash).toBe(cash[3] + 50 + each);
+      expect(P[3].cash).toBe(cash[3] + 50 + 60 + each); // 一个帮手独拿谢银 50 和官府赏 60（负责人 2026-12-11）
       expect(P[0].cash).toBe(cash[0] + 80 - 50 + each);
       expect(P[0].rep.gov).toBe(gov < 0 ? 1 : 0);
     }
