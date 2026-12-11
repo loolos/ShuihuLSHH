@@ -79,7 +79,7 @@ export const HELP_POWER = 1;
 /** 帮护纲的谢银（押运的出）和官府赏（凭空来）都是一份，几个帮手平分：人越少每人拿得越多（负责人 2026-12-11） */
 export const HELP_BONUS = 60;
 /** 押运赏银除了物价，还跟身家第一那家比开局身家涨了多少走：× (第一名身家 ÷ 开局每家身家) ^ CONVOY_LEAD_POW（不低于 1；负责人 2026-12-11） */
-export const CONVOY_LEAD_POW = 0.3;
+export const CONVOY_LEAD_POW = 0.15;
 /** 押纲的一方比武另加（负责人 2026-12-11：一趟要被劫好几回，太难送到；随纲的官兵）：四人以下 +1，五人以上路上劫匪多 +2。试下来送到和被劫的次数差不多 */
 export const CARRIER_POWER = 1, CARRIER_POWER_BIG = 2;
 /** 五家以上（八人局）劫纲时只问离押运队最近的几家帮哪边（负责人 2026-12-06：八人局只让最近的三家选） */
