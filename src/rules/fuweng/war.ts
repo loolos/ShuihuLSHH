@@ -94,7 +94,7 @@ export const WAR_HEART_PT = 60;
 export const SONG_ONLY: HeroId[] = ['songjiang'];
 
 /** 抗金比武：金兵兵力（第一、二、三段） */
-export const JIN_ARMY = [0, 2, 3, 2];
+export const JIN_ARMY = [0, 1, 2, 1];
 export const WAR_FIGHT_WIN = 60, WAR_FIGHT_LOSS = 150;
 
 /** 靖康以后的大事（照历史月份，§15.43）；bar 推战力条（正数往宋那边） */
