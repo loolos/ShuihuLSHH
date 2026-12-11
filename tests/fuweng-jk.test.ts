@@ -393,6 +393,72 @@ describe('水浒大富翁 · 抗金降金', () => {
   const keys = (g: Fuweng, who: number) => g.warOptions(who).map((o) => o.key);
   const pick = (g: Fuweng, key: string) => (g.s.phase = 'choice') && g.choose(g.s.prompt!.options.findIndex((o) => o.key === key));
 
+  const jinGame = () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 41, board: 'big', jk: 'late' });
+    g.s.fronts = [];
+    g.s.stale = true;
+    g.s.fallQ = [];
+    const ji = BIG_BOARD.findIndex((t) => t.name === '蓟州'), gt = BIG_BOARD.findIndex((t) => t.name === '高唐州');
+    g.s.zone = { ...g.s.zone, [ji]: 'jin', [gt]: 'jin' };
+    g.s.turn = 1;
+    const p = g.s.players[1];
+    p.pos = ji; p.jail = 0;
+    return { g, p, ji, gt };
+  };
+
+  it('拉锯战金牌借道：花 1 点金国，别家的金区地过路银减半', () => {
+    const { g, p, ji } = jinGame();
+    g.s.owner[ji] = 2; g.s.level[ji] = 2;
+    g.s.dice = [3, 4];
+    p.rep.jin = 1;
+    const full = g.rentDue(1, ji);
+    expect(g.arrive(1, 19)).toBe(true);
+    expect(g.s.prompt!.options.map((o) => o.key)).toContain('pass');
+    const c = p.cash;
+    pick(g, 'pass');
+    expect(p.rep.jin).toBe(0);
+    expect(c - p.cash).toBe(Math.ceil(full / 2));
+  });
+
+  it('拉锯战金营封官：别家在金区交的过路银抽一成', () => {
+    const { g, p, ji } = jinGame();
+    g.s.owner[ji] = null;
+    p.rep.jin = 3;
+    g.arrive(1, 19);
+    pick(g, 'official');
+    expect(g.officialNow()).toBe(1);
+    expect(p.rep.jin).toBe(1);
+    g.s.owner[ji] = 2; g.s.level[ji] = 2;
+    const q = g.s.players[3]; q.pos = ji;
+    const c1 = p.cash, c2 = g.s.players[2].cash;
+    g.s.dice = [3, 4];
+    const n = g.rentDue(3, ji);
+    g.payRent(3, ji);
+    expect(p.cash - c1).toBe(Math.round(n * 0.1));
+    expect(g.s.players[2].cash - c2).toBe(n - Math.round(n * 0.1));
+  });
+
+  it('拉锯战引金兵：花 3 点金国，金兵来打别家挨着金区的宋区地', () => {
+    const { g, p } = jinGame();
+    p.rep.jin = 4;
+    const targets = g.lureTargets(1);
+    expect(targets.length).toBeGreaterThan(0);
+    g.arrive(1, 19);
+    const key = `lure:${targets[0]}`;
+    pick(g, key);
+    expect(p.rep.jin).toBe(1);
+    const f = g.s.fronts!.find((x) => x.tiles.includes(targets[0]))!;
+    expect(f.att).toBe('jin');
+    expect(f.credit[1]).toEqual([0, 2]);
+  });
+
+  it('沦陷战里不能花金国声望', () => {
+    const { g, p } = jinGame();
+    g.s.stale = false;
+    p.rep.jin = 5;
+    expect(g.arrive(1, 19)).toBe(false);
+  });
+
   it('停在战区附近才能出手：捐钱宋 +1，带路金 +2，记下各家出的力', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 31, board: 'big', jk: 'late' });
     g.s.fronts = [];
