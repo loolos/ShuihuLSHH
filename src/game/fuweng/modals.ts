@@ -159,6 +159,10 @@ export const modalMethods = {
       wrap.onclick = step;
       this.modalClose = step;
       this.root.append(wrap);
+      if (this.autoDuel) {
+        this.autoDuel = false;
+        step();
+      }
     });
   },
 
@@ -190,6 +194,8 @@ export const modalMethods = {
     };
     const pick = (k: number) => {
       close();
+      // 负责人 2026-12-11：选了拿人、劫纲或站边，接下来的对决直接掷骰，不用再点一下
+      if (ask.options[k].key !== 'no') this.autoDuel = true; // 后面别人选「不管」也不清掉
       this.act(() => g.choose(k));
     };
     const row = el('div', 'fw-duel-row');
