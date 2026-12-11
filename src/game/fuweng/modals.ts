@@ -1,6 +1,6 @@
 // 水浒大富翁界面（§15.42）：弹窗：比武对决、翻牌、玩法提示。
 // 这些方法装到 FuwengUI.prototype 上（ui.ts 末尾），this 就是界面；拆文件只是为了好找。
-import { AID_ROUND, type FightSide, heroOf } from '../../rules/fuweng/index.ts';
+import { AID_ROUND, type Fight, type FightSide, heroOf, type Prompt } from '../../rules/fuweng/index.ts';
 import { sound } from '../sound.ts';
 import { DICE, el, SEAT_COLORS } from './common.ts';
 import { setTipsOff, type TipId, tipOf, TIPS, tipsOff } from './tips.ts';
@@ -160,6 +160,67 @@ export const modalMethods = {
       this.modalClose = step;
       this.root.append(wrap);
     });
+  },
+
+  /** 比武前的选择（负责人 2026-12-11）：帮劫 / 帮护、悬赏拿人、劫纲都用对决画面，两边好汉和加成摆出来；
+   *  帮劫帮护的按钮放在各自那边下面，其余按钮（不管、拿人 / 劫纲、放弃）放在最下面。关掉后底下信息框里还能再打开 */
+  faceoff(this: FuwengUI, ask: Prompt): void {
+    const g = this.g!, s = g.s, P = s.players;
+    const f: Fight | null = ask.kind === 'join' ? s.fight ?? null : (ask.kind === 'bounty' || ask.kind === 'convoy') && ask.other !== undefined
+      ? { kind: ask.kind, def: ask.other, atk: ask.who, defs: [], atks: [], resume: 0, at: 0, ranged: ask.ranged } : null;
+    if (!f) return;
+    this.modalClose?.();
+    const { aParts, dParts } = g.fightPower(f);
+    const wrap = el('div', 'fw-modal fw-duelwrap fw-faceoff');
+    const box = el('div', 'fw-duel');
+    box.append(el('div', 'fw-duel-title', ask.title));
+    // 拿人、劫纲：只留头一句（谁、值多少），规则在提示里；再写胜算
+    const head = ask.text.split('。').find((t) => t && !t.startsWith('花荣')) ?? '';
+    const text = ask.kind === 'join' ? ask.text : `${ask.ranged ? '花荣隔空放箭射得着。' : ''}${head}。胜算约 ${Math.round(g.fightOdds(f) * 100)}%。`;
+    box.append(el('div', 'fw-faceoff-text', text));
+    const close = () => {
+      wrap.remove();
+      if (this.modalClose === close) this.modalClose = null;
+    };
+    const pick = (k: number) => {
+      close();
+      this.act(() => g.choose(k));
+    };
+    const row = el('div', 'fw-duel-row');
+    const sideKey = { atk: 'atk', def: 'def' } as const;
+    ([['atk', f.atk, ask.kind === 'bounty' ? '拿人' : '劫纲', aParts], ['def', f.def, ask.kind === 'bounty' ? '被通缉' : '押运', dParts]] as const).forEach(([side, k, label, parts]) => {
+      const col = el('div', 'fw-duel-side');
+      col.append(el('div', 'fw-duel-label', label));
+      const face = el('div', 'fw-duel-face');
+      face.append(this.faceImg(heroOf(P[k].hero)));
+      face.style.borderColor = SEAT_COLORS[k];
+      col.append(face, el('div', 'fw-duel-name', `${P[k].name}${this.youTag(k)}`));
+      const power = el('div', 'fw-duel-power');
+      for (const t of parts.length ? parts : ['没有加成']) power.append(el('div', undefined, t));
+      col.append(power);
+      const i = ask.options.findIndex((o) => o.key === sideKey[side]);
+      if (ask.kind === 'join' && i >= 0) {
+        const b = el('button', 'primary', ask.options[i].label);
+        b.type = 'button';
+        b.onclick = () => pick(i);
+        col.append(b);
+      }
+      row.append(col);
+      if (side === 'atk') row.append(el('div', 'fw-duel-vs', '对'));
+    });
+    box.append(row);
+    const acts = el('div', 'fw-actions fw-faceoff-acts');
+    ask.options.forEach((o, i) => {
+      if (ask.kind === 'join' && (o.key === 'atk' || o.key === 'def')) return;
+      const b = el('button', ask.kind !== 'join' && i === 0 ? 'primary' : undefined, o.label);
+      b.type = 'button';
+      b.onclick = () => pick(i);
+      acts.append(b);
+    });
+    box.append(acts);
+    wrap.append(box);
+    this.modalClose = close;
+    this.root.append(wrap);
   },
 
   /** 抽卡动画：合着的卡在当中，点一下（或按回车）翻开，再点一下收起 */

@@ -52,6 +52,8 @@ export const playMethods = {
         if (g.s.phase === 'over') {
           sound.play(g.s.players[g.s.winner!]?.human ? 'win' : 'lose');
         } else if ((g.cur.human && g.s.phase === 'start') || this.myPrompt()) sound.play('turn');
+        const ask = this.myPrompt();
+        if (ask && (ask.kind === 'join' || ask.kind === 'bounty' || ask.kind === 'convoy')) this.faceoff(ask);
       }
     }
   },
