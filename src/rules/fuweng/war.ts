@@ -423,13 +423,12 @@ export const warMethods = {
     const t = this.warTarget(who);
     if (!t) return [];
     const out: { key: string; label: string }[] = [];
-    if (t.remote !== 'jin' && p.cash >= this.inf(WAR_DONATE)) out.push({ key: 'donate', label: `捐钱抗金（${this.inf(WAR_DONATE)} 两，宋战功 +1，宋廷 +1、金国 -1）` });
+    if (t.remote === 'song' && p.cash >= this.inf(WAR_DONATE)) out.push({ key: 'donate', label: `捐钱抗金（${this.inf(WAR_DONATE)} 两，宋战功 +1，宋廷 +1、金国 -1）` });
     if (t.remote === 'jin' && p.cash >= this.inf(WAR_GRAIN)) out.push({ key: 'grain', label: `献粮给金营（${this.inf(WAR_GRAIN)} 两，金战功 +1，金国 +1）` });
     if (t.remote) return out;
     out.push({ key: 'fight', label: `抗金比武（约 ${Math.round(this.warOdds(who) * 100)}% 赢；赢了宋战功 +2、得 ${this.inf(WAR_FIGHT_WIN)} 两，输了金战功 +1、丢 ${this.inf(WAR_FIGHT_LOSS)} 两）` });
     if (SONG_ONLY.includes(p.hero)) return out;
     out.push({ key: 'guide', label: `给金兵带路（金战功 +2，得 ${this.inf(WAR_GUIDE)} 两，金国 +2、宋廷 -2）` });
-    if (p.cash >= this.inf(WAR_GRAIN)) out.push({ key: 'grain', label: `献粮给金营（${this.inf(WAR_GRAIN)} 两，金战功 +1，金国 +1）` });
     return out;
   },
 
