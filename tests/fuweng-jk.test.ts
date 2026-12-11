@@ -193,9 +193,36 @@ describe('水浒大富翁 · 靖康以后战役', () => {
     const c2 = g.s.players[2].cash;
     g.frontMonth();
     expect(zoneOf(g.s, j)).toBe('jin');
-    expect(g.s.players[2].cash).toBe(c2 + g.inf(150));
+    // 每点战功 30 两 + 首功 150；赢 4 点以上算大胜，各人金国 +1、战力条往金走 1
+    expect(g.s.players[2].cash).toBe(c2 + g.inf(30 * 30) + g.inf(150));
     expect(g.s.merit?.[j]).toBe(2);
     expect(g.priceFor(j, 2)).toBeLessThan(g.priceFor(j, 3));
+  });
+
+  it('沦陷战分档：宋领先虽败犹荣，宋方按战功领赏、宋廷 +2 以上抚恤一半；金大胜没有抚恤', () => {
+    const g = mk(), zt = at('曾头市');
+    g.s.owner[zt] = 0; g.s.level[zt] = 0;
+    g.s.players[0].rep.gov = 2; g.s.players[0].rep.jin = 0;
+    const f = front(g, [zt], 1);
+    g.warAdd(f, 'song', 10, 1);
+    const c0 = g.s.players[0].cash, c1 = g.s.players[1].cash, gov1 = g.s.players[1].rep.gov;
+    g.s.bar = 0;
+    g.frontMonth();
+    expect(zoneOf(g.s, zt)).toBe('jin');
+    expect(g.s.players[1].cash).toBe(c1 + g.inf(300) + g.inf(150));
+    expect(g.s.players[1].rep.gov).toBe(gov1 + 1);
+    expect(g.s.bar).toBeCloseTo(0.5);
+    const back = g.warSellValue(zt);
+    expect(g.s.players[0].cash).toBeGreaterThan(c0 + back);
+    const g2 = mk(), f2 = front(g2, [zt], 1);
+    g2.s.owner[zt] = 0; g2.s.level[zt] = 0;
+    g2.s.players[0].rep.gov = 5; g2.s.players[0].rep.jin = 0;
+    g2.warAdd(f2, 'jin', 20, 3);
+    const d0 = g2.s.players[0].cash;
+    g2.frontMonth();
+    expect(g2.s.players[0].cash).toBeGreaterThanOrEqual(d0);
+    // 金大胜：废墟直接赏给金这边的首功
+    expect(g2.s.owner[zt]).toBe(3);
   });
 
   it('站边：宋廷 / 金国 +3 以上每月自动给那边 1 点；战力条有上下限', () => {

@@ -1,7 +1,7 @@
 // 水浒大富翁·靖康以后（§15.43，负责人 2026-12-11）：战役和战力条。
 // 一处战区 = 一场打几个月的「大比武」：宋、金两边每月按兵力和站边（声望）攒战功，好汉停在附近可以出手帮一边；
-// 哪个月金的战功多，战区里的楼就塌一级。打完：前 48 轮宋领先只能再拖一个月（最多拖 3 个月），迟早沦陷；
-// 第 145 轮起边境拉锯，谁战功多谁赢。换归属时按地主的声望结算（献地保产、抚恤、附逆），赢的一方出力最多的立功。
+// 哪个月金的战功多，战区里的楼就塌一级。打完：沦陷战（前期）战区是一条血，金兵按战力条砍完就沦陷，迟早沦陷；
+// 沦陷表打完以后是拉锯战，谁战功多谁赢。换归属时按地主的声望结算（献地保产、抚恤、附逆），赢的一方出力最多的立功。
 import { BOARD, levelCost } from './board.ts';
 import type { Fuweng } from './game.ts';
 import { HERO_POWER, type HeroId } from './heroes.ts';
@@ -50,6 +50,8 @@ export const SIDE_REP = 3;
 export const JIN_KEEP = 2, SONG_AID = 2, SONG_AID_PCT = 0.25, LULIN_KEEP = 2;
 /** 立功：赢的一方出力最多的得多少赏、半价买这场打出来的废墟 */
 export const MERIT_PAY = 150;
+/** 战役结算按战功分档（负责人 2026-12-11）：出过力的每点赏多少（乘物价）、算大胜的差距、宋领先时抚恤占地价几成 */
+export const WAR_PT_PAY = 30, WAR_PT_PAY_LOW = 20, BIG_WIN = 4, SONG_AID_HOLD_PCT = 0.5;
 /** 停在战区或前后几格以内能出手 */
 export const FRONT_NEAR = 2;
 /** 变卖家产拿回地价加楼钱的几成 */
@@ -290,6 +292,10 @@ export const warMethods = {
     const s = this.s, names = f.tiles.map((i) => BOARD[i].name).join('、');
     const score = `宋 ${pts(f.song)} : 金 ${pts(f.jin)}`;
     const lines: string[] = [];
+    // 沦陷战（前期金兵来攻）按战功差分三档：宋领先 / 金领先不到 BIG_WIN / 金大胜（负责人 2026-12-11）
+    const d = f.song - f.jin, fall = !inStale(s) && f.att === 'jin';
+    const tier = !fall ? null : d > 0 ? 'hold' : d > -BIG_WIN ? 'close' : 'rout';
+    const aidPct = !fall ? SONG_AID_PCT : tier === 'hold' ? SONG_AID_HOLD_PCT : tier === 'close' ? SONG_AID_PCT : 0;
     const ruined: number[] = [];
     if (attWins) {
       for (const i of f.tiles) {
@@ -307,29 +313,58 @@ export const warMethods = {
         lines.push(lost + (back ? `，${p.name}趁早贱卖拿回 ${back} 两` : ''));
         if (back) this.cash(o, back);
         if (f.to === 'song') { lines.push(`${p.name}附逆，地被充公`); this.repFx(o, 'gov', -1); }
-        if (f.to === 'jin' && p.rep.gov >= SONG_AID) {
-          const n = Math.round((BOARD[i].price! * SONG_AID_PCT) / 5) * 5;
-          lines.push(`朝廷抚恤${p.name} ${n} 两（宋廷 +${SONG_AID} 以上）`);
+        if (f.to === 'jin' && aidPct && p.rep.gov >= SONG_AID) {
+          const n = Math.round((BOARD[i].price! * aidPct) / 5) * 5;
+          lines.push(`朝廷抚恤${p.name} ${n} 两（宋廷 +${SONG_AID} 以上${aidPct > SONG_AID_PCT ? '，守军打得好，给地价一半' : ''}）`);
           this.cash(o, n);
         }
       }
     }
     const winSide: 'song' | 'jin' = attWins === (f.att === 'jin') ? 'jin' : 'song';
-    // 立功：赢的一方出力最多的（要真出过力）
-    let best = -1, top = 0;
-    for (const [k, c] of Object.entries(f.credit)) {
-      const v = c[winSide === 'song' ? 0 : 1];
-      if (v > top && !s.players[+k].out) { top = v; best = +k; }
+    const loseSide = winSide === 'song' ? 'jin' : 'song';
+    const ix = (x: 'song' | 'jin') => (x === 'song' ? 0 : 1);
+    const repOf = (x: 'song' | 'jin') => (x === 'song' ? 'gov' : 'jin');
+    // 论功：哪一边的出力的好汉领赏、每点多少、首功有没有、推不推战力条
+    let side = winSide, per = WAR_PT_PAY, head1 = true, bar = 0, repAll = false, grudge = false;
+    if (fall) {
+      if (tier === 'hold') { side = 'song'; bar = 0.5; repAll = true; }
+      else if (tier === 'close') { side = 'jin'; per = WAR_PT_PAY_LOW; head1 = false; }
+      else { side = 'jin'; bar = -0.5; }
+    } else {
+      grudge = true;
+      if (Math.abs(d) >= BIG_WIN) { bar = winSide === 'song' ? 1 : -1; repAll = true; }
     }
-    if (best >= 0) {
-      const n = this.inf(MERIT_PAY), p = s.players[best];
-      lines.push(`${p.name}出力最多（${top} 点），${winSide === 'song' ? '朝廷' : '金人'}赏 ${n} 两${ruined.length ? `，打出来的废墟他可以半价买` : ''}`);
+    const who = Object.entries(f.credit).map(([k, c]) => ({ k: +k, v: c[ix(side)] })).filter((x) => x.v > 0 && !s.players[x.k].out).sort((a, b) => b.v - a.v);
+    const paid: string[] = [];
+    for (const { k, v } of who) {
+      const n = Math.round(this.inf(per * v) / 5) * 5;
+      if (n > 0) { this.cash(k, n); paid.push(`${s.players[k].name} ${n} 两`); }
+      if (repAll) this.repFx(k, repOf(side), 1);
+    }
+    if (paid.length) lines.push(`${side === 'song' ? '朝廷' : '金人'}按战功论赏（每点 ${this.inf(per)} 两${repAll ? `，各人${side === 'song' ? '宋廷' : '金国'} +1` : ''}）：${paid.join('、')}`);
+    if (head1 && who.length) {
+      const best = who[0].k, n = this.inf(MERIT_PAY), p = s.players[best];
+      // 沦陷战金大胜：打下来的废墟直接赏给金这边的首功（负责人 2026-12-11）；别的情况半价买
+      const gift = tier === 'rout' && ruined.length > 0;
+      lines.push(`${p.name}立了首功（${pts(who[0].v)} 点），另赏 ${n} 两${gift ? `，打下来的${ruined.map((i) => BOARD[i].name).join('、')}金人直接赏给了他` : ruined.length ? '，打出来的废墟他可以半价买' : ''}`);
       this.cash(best, n);
-      this.repFx(best, winSide === 'song' ? 'gov' : 'jin', 1);
-      for (const i of ruined) s.merit = { ...s.merit, [i]: best };
+      if (!repAll) this.repFx(best, repOf(side), 1);
+      for (const i of ruined) {
+        if (gift) {
+          s.owner[i] = best;
+          if (s.ruin) delete s.ruin[i];
+        } else s.merit = { ...s.merit, [i]: best };
+      }
     }
+    // 拉锯：输的一边出力最多的被对方记恨
+    if (grudge) {
+      const foe = Object.entries(f.credit).map(([k, c]) => ({ k: +k, v: c[ix(loseSide)] })).filter((x) => x.v > 0 && !s.players[x.k].out).sort((a, b) => b.v - a.v)[0];
+      if (foe) { lines.push(`${s.players[foe.k].name}给输的一边出力最多，被${winSide === 'song' ? '宋廷' : '金人'}记恨`); this.repFx(foe.k, repOf(winSide), -1); }
+    }
+    if (bar) this.barShift(bar, fall ? (tier === 'hold' ? `${names}的守军虽败犹荣` : `${names}一触即溃`) : `${names}一场大胜`);
     const title = attWins ? (f.att === 'song' ? '收复失地' : f.to === 'jin' ? '金兵南下' : '兵荒马乱') : f.att === 'jin' ? '守住了' : '北伐受挫';
-    const head = attWins ? `${f.att === 'jin' ? f.why : '宋军打了回来'}（${score}）：${names}归${ZONE_NAMES[f.to]}。打过仗没人保的地方成了废墟。` : `${names}${f.att === 'jin' ? '的守军撑住了，金兵退兵' : '的金兵守住了，宋军退兵'}（${score}）。`;
+    const verdict = fall ? (tier === 'hold' ? '守军战功领先，虽败犹荣' : tier === 'close' ? '守军尽力了' : '一触即溃') : Math.abs(d) >= BIG_WIN ? '大胜' : '险胜';
+    const head = attWins ? `${f.att === 'jin' ? f.why : '宋军打了回来'}（${score}，${verdict}）：${names}归${ZONE_NAMES[f.to]}。打过仗没人保的地方成了废墟。` : `${names}${f.att === 'jin' ? '的守军撑住了，金兵退兵' : '的金兵守住了，宋军退兵'}（${score}，${verdict}）。`;
     this.event(s.turn, `${this.date} · ${title}`, head + (lines.filter(Boolean).length ? lines.filter(Boolean).join('；') + '。' : ''));
   },
 
