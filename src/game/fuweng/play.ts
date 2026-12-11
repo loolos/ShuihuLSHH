@@ -165,8 +165,15 @@ export const playMethods = {
             if (mine && /被劫$|保住了$|^七星聚义$/.test(b.title)) this.tipsDue.add('rob');
             if (mine && b.title.startsWith('拿人')) this.tipsDue.add('bounty');
             if (mine && /^劫了|守住了$/.test(b.title)) this.tipsDue.add('raid');
-            const jkNews = /(二帝北狩|李纲罢相|维扬之变|苗刘兵变|富平之败|和尚原大捷|仙人关大捷|金兵来攻|金兵南下|兵荒马乱|宋军北伐|收复失地|守住了|北伐受挫|宋金对峙)$/.test(b.title);
-            if (jkNews) this.tipsDue.add('jk'); // 靖康以后（§15.43）
+            // 靖康以后（§15.43）：提示拆成几段，碰上相关的事才弹（负责人 2026-12-11）
+            const jkHist = /(二帝北狩|宗泽留守东京|李纲罢相|宗泽病逝|维扬之变|苗刘兵变|搜山检海|黄天荡|收复建康|富平之败|和尚原大捷|仙人关大捷|收复襄阳六郡|宋金对峙)$/.test(b.title);
+            const jkWar = /(金兵来攻|兵荒马乱|宋军北伐)$/.test(b.title);
+            const jkEnd = /(金兵南下|收复失地|守住了|北伐受挫)$/.test(b.title) && !!g.s.jk;
+            const jkNews = jkHist || jkWar || jkEnd || b.title === '金人括钱';
+            if (jkNews) this.tipsDue.add('jk');
+            if (jkHist && !b.title.endsWith('二帝北狩')) this.tipsDue.add('jkHist');
+            if (jkEnd) this.tipsDue.add('jkEnd');
+            if (b.title === '金人括钱') this.tipsDue.add('jkDecline');
             if (fest && !jkNews && !b.title.endsWith('新玩法')) this.tipsDue.add('festival'); // 到了节令的月份
             // 电脑碰上、又没牵扯到自己的事只记在日志里（负责人 2026-12-04）
             if (!mine && !fest) {

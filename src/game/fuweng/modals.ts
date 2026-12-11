@@ -1,6 +1,6 @@
 // 水浒大富翁界面（§15.42）：弹窗：比武对决、翻牌、玩法提示。
 // 这些方法装到 FuwengUI.prototype 上（ui.ts 末尾），this 就是界面；拆文件只是为了好找。
-import { AID_ROUND, type Fight, type FightSide, heroOf, type Prompt } from '../../rules/fuweng/index.ts';
+import { AID_ROUND, inJk, JK_START, zoneOf, type Fight, type FightSide, heroOf, type Prompt } from '../../rules/fuweng/index.ts';
 import { sound } from '../sound.ts';
 import { DICE, el, SEAT_COLORS } from './common.ts';
 import { setTipsOff, type TipId, tipOf, TIPS, tipsOff } from './tips.ts';
@@ -37,6 +37,14 @@ export const modalMethods = {
     this.repShown = rep;
     if (g.wanted(me)) due.add('wanted');
     if (ask?.kind === 'mission' || p.convoy) due.add('mission');
+    if (inJk(s)) {
+      due.add('jk');
+      // 开局只弹总说明；打过一个月再讲战役，免得一下弹好几条
+      if (s.fronts?.length && s.round > JK_START) due.add('jkWar');
+      if (ask?.kind === 'war') due.add('jkAct');
+      if (zoneOf(s, p.pos) !== 'song') due.add('jkZone');
+      if (ask?.kind === 'mission') due.add('jkConvoy');
+    }
     if (ask?.kind === 'convoy' || ask?.kind === 'join') due.add('rob');
     if (ask?.kind === 'bounty') due.add('bounty');
     if (ask?.kind === 'buySalt' || ask?.kind === 'sellSalt' || p.yin) due.add('salt');
@@ -95,7 +103,7 @@ export const modalMethods = {
         if (lead !== undefined) {
           face.append(this.faceImg(heroOf(P[lead].hero)));
           face.style.borderColor = SEAT_COLORS[lead];
-        } else face.append(el('span', 'fw-duel-npc', '七星'));
+        } else face.append(el('span', 'fw-duel-npc', side.npc === '金兵' ? '金兵' : '七星'));
         col.append(face, el('div', 'fw-duel-name', lead !== undefined ? `${P[lead].name}${this.youTag(lead)}` : side.npc ?? ''));
         if (side.ids.length > 1) col.append(el('div', 'fw-duel-help', `帮手：${side.ids.slice(1).map((k) => P[k].name).join('、')}`));
         const power = el('div', 'fw-duel-power');

@@ -1,6 +1,6 @@
 // 水浒大富翁界面（§15.42）：画面各块：格子棋盘、中间的操作区、格子说明、各家面板、记录。
 // 这些方法装到 FuwengUI.prototype 上（ui.ts 末尾），this 就是界面；拆文件只是为了好找。
-import { ARREST_P, BOARD, RUIN_PRICE, RUIN_EVENT_P, dateOf, JIN_SPY, SONG_SPY, BAR_MAX, BAR_START, barText, frontText, JIN_KEEP, LULIN_KEEP, SONG_AID, SONG_AID_PCT, inStale, factionsOf, inJk, repName, zoneOf, ZONE_NAMES, OWN_RENT_SHARE, OWN_SALT_MIN, OWN_SALT_OFF, POT_NEED, POT_ROLL, POT_WANTED, BREAK_NEED, BRIBE_COST, DONATE_PLACES, EVENTS, INN_TRICK_P, LULIN_FOE_ROB, PASS_GO, RAID_COST, RAID_FEE, RAID_LEVEL, RAID_REP, REP_TOP, SEAL_COST, SEAL_REP, SEIZE_DEF, WUSONG_SEIZE, TIGER_LOSS, TIGER_NEED, TIGER_REWARD, ZHUGUI_GOV, ZHUGUI_MAX, ZHUGUI_PCT, SHANG_INN_BONUS, SHANG_PORTS, TAKEOVER_REP, WATER_TILES, inWater, BUILD_COST, CARDS, EXPAND_COST, EXPAND_NAMES, type Faction, FACTION_NAMES, FRAME_COST, FRAME_HIT, GROUP_COLORS, heroOf, LEVEL_NAMES, levelName, MAX_LEVEL, MISSIONS, missionOpen, missionTurns, SALT_BUY_AT, SALT_BUY_NOTE, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE } from '../../rules/fuweng/index.ts';
+import { ARREST_P, BOARD, RUIN_PRICE, RUIN_EVENT_P, dateOf, JIN_SPY, SONG_SPY, BAR_MAX, BAR_START, barText, frontText, pts, JIN_KEEP, LULIN_KEEP, SONG_AID, SONG_AID_PCT, inStale, factionsOf, inJk, repName, zoneOf, ZONE_NAMES, OWN_RENT_SHARE, OWN_SALT_MIN, OWN_SALT_OFF, POT_NEED, POT_ROLL, POT_WANTED, BREAK_NEED, BRIBE_COST, DONATE_PLACES, EVENTS, INN_TRICK_P, LULIN_FOE_ROB, PASS_GO, RAID_COST, RAID_FEE, RAID_LEVEL, RAID_REP, REP_TOP, SEAL_COST, SEAL_REP, SEIZE_DEF, WUSONG_SEIZE, TIGER_LOSS, TIGER_NEED, TIGER_REWARD, ZHUGUI_GOV, ZHUGUI_MAX, ZHUGUI_PCT, SHANG_INN_BONUS, SHANG_PORTS, TAKEOVER_REP, WATER_TILES, inWater, BUILD_COST, CARDS, EXPAND_COST, EXPAND_NAMES, type Faction, FACTION_NAMES, FRAME_COST, FRAME_HIT, GROUP_COLORS, heroOf, LEVEL_NAMES, levelName, MAX_LEVEL, MISSIONS, missionOpen, missionTurns, SALT_BUY_AT, SALT_BUY_NOTE, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE } from '../../rules/fuweng/index.ts';
 import { music } from '../music.ts';
 import { boardSide, inFront, type RouteView, tileCell, warTag } from './board.ts';
 import { DICE, el, FACTION_SHORT, loadJson, type Prefs, PREFS_KEY, roundText, saveJson, SEAT_COLORS } from './common.ts';
@@ -452,7 +452,11 @@ export const panelMethods = {
       if (f) {
         out.push(`正在打仗：${frontText(f)}两边每月按兵力攒战功；哪个月金兵那边多，楼就塌一级。${inStale(s) ? '打完谁战功多谁赢' : '剩下的月数就是这处的血：金兵每月按战力条砍（金越强砍得越多），在这里比武赢了补血、带路砍血，砍完就沦陷'}。`);
         out.push(`打下来归${ZONE_NAMES[f.to]}时：${f.to === 'jin' ? `地主金国 +${JIN_KEEP} 以上保住所有权（献地保产）；宋廷 +${SONG_AID} 以上的地没了但朝廷抚恤地价的 ${SONG_AID_PCT * 100}%；其他人的地成无主废墟` : f.to === 'free' ? `地主绿林 +${LULIN_KEEP} 以上保住；其他人的地成无主废墟` : `原地主宋廷 0 以上、金国不到 +${JIN_KEEP} 的保住；附逆的地充公`}。保不住的地沦陷时自动贱卖，拿回地价加剩下的楼钱的一半（附逆充公的不给）。赢的一方出力最多的得赏，还能半价买打出来的废墟。`);
-        out.push('停在战区或前后两格以内可以出手：捐钱、比武帮宋，带路、献粮帮金。打仗的地块上商帮不管用。');
+        const rows = Object.entries(f.credit).map(([k, c]) => ({ p: s.players[+k], c })).filter((x) => x.p && (x.c[0] > 0.05 || x.c[1] > 0.05));
+        const list = (ix: 0 | 1) => rows.filter((x) => x.c[ix] > 0.05).sort((a, b) => b.c[ix] - a.c[ix]).map((x) => `${x.p.name} ${pts(x.c[ix])}`).join('、') || '还没有';
+        const base = pts(f.song - rows.reduce((a, x) => a + x.c[0], 0)), baseJ = pts(f.jin - rows.reduce((a, x) => a + x.c[1], 0));
+        out.push(`战况：宋 ${pts(f.song)} : 金 ${pts(f.jin)}（其中官军 ${base}、金兵 ${baseJ} 是兵力每月攒的）。帮宋的好汉：${list(0)}。帮金的好汉：${list(1)}。改帮另一边时，原来那边记在你名下的战功每加 1 点就扣 1 点。`);
+        out.push('停在战区或前后两格以内可以比武帮宋、带路帮金；捐钱（宋区的州县）、献粮（金区）不用到战区，战功平分给所有在打的战役。打仗的地块上商帮不管用。');
       }
     }
     switch (t.kind) {
