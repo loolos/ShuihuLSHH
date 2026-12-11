@@ -303,17 +303,30 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(keys(g, k)).toEqual(['donate', 'fight']);
   });
 
-  it('靖康以后开局：大约一半州县分给各家，块数一样、地产补齐，没人凑齐一组', () => {
+  it('靖康以后开局：大部分州县分给各家，块数和楼层一样、地产补齐，没人凑齐一组', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 41, board: 'big', jk: 'late' });
     const towns = BIG_BOARD.map((t, i) => ({ t, i })).filter(({ t }) => t.kind === 'town');
     const owned = towns.filter(({ i }) => g.s.owner[i] !== null);
     expect(owned.length).toBeGreaterThan(0);
-    expect(owned.length).toBeLessThanOrEqual(towns.length / 2);
+    expect(owned.length).toBeGreaterThanOrEqual(towns.length * 0.75);
     const cnt = g.s.players.map((_, k) => owned.filter(({ i }) => g.s.owner[i] === k).length);
     expect(new Set(cnt).size).toBe(1);
+    // 楼有高有低，每家的层数是同一组
+    const lvs = g.s.players.map((_, k) => owned.filter(({ i }) => g.s.owner[i] === k).map(({ i }) => g.s.level[i]).sort().join());
+    expect(new Set(lvs).size).toBe(1);
+    expect(new Set(owned.map(({ i }) => g.s.level[i])).size).toBeGreaterThan(1);
     // 地价少的给现银补齐（柴进本来多带 300 两）
     const tot = g.s.players.map((p, k) => g.estateOf(k) + p.cash - (p.hero === 'chaijin' ? 300 : 0));
     expect(new Set(tot).size).toBe(1);
     for (const { t } of towns) for (let k = 0; k < 8; k++) expect(g.groupTiles(t.group!).every((j) => g.s.owner[j] === k)).toBe(false);
+  });
+
+  it('四家开局也是块数和楼层一样', () => {
+    const g = new Fuweng({ seats: seats(4), rounds: 0, seed: 43, board: 'big', jk: 'late' });
+    const towns = BIG_BOARD.map((t, i) => ({ t, i })).filter(({ t }) => t.kind === 'town');
+    const lvs = g.s.players.map((_, k) => towns.filter(({ i }) => g.s.owner[i] === k).map(({ i }) => g.s.level[i]).sort().join());
+    expect(new Set(lvs).size).toBe(1);
+    expect(lvs[0].split(',').length).toBeGreaterThanOrEqual(4);
+    for (const { t } of towns) for (let k = 0; k < 4; k++) expect(g.groupTiles(t.group!).every((j) => g.s.owner[j] === k)).toBe(false);
   });
 });
