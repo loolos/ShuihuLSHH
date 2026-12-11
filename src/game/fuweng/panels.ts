@@ -1,6 +1,6 @@
 // 水浒大富翁界面（§15.42）：画面各块：格子棋盘、中间的操作区、格子说明、各家面板、记录。
 // 这些方法装到 FuwengUI.prototype 上（ui.ts 末尾），this 就是界面；拆文件只是为了好找。
-import { ARREST_P, BOARD, dateOf, JIN_SPY, SONG_SPY, BAR_MAX, BAR_START, barText, frontText, JIN_KEEP, LULIN_KEEP, SIDE_REP, SONG_AID, SONG_AID_PCT, inStale, factionsOf, inJk, repName, zoneOf, ZONE_NAMES, OWN_RENT_SHARE, OWN_SALT_MIN, OWN_SALT_OFF, POT_NEED, POT_ROLL, POT_WANTED, BREAK_NEED, BRIBE_COST, DONATE_PLACES, EVENTS, INN_TRICK_P, LULIN_FOE_ROB, PASS_GO, RAID_COST, RAID_FEE, RAID_LEVEL, RAID_REP, REP_TOP, SEAL_COST, SEAL_REP, SEIZE_DEF, WUSONG_SEIZE, TIGER_LOSS, TIGER_NEED, TIGER_REWARD, ZHUGUI_GOV, ZHUGUI_MAX, ZHUGUI_PCT, SHANG_INN_BONUS, SHANG_PORTS, TAKEOVER_REP, WATER_TILES, inWater, BUILD_COST, CARDS, EXPAND_COST, EXPAND_NAMES, type Faction, FACTION_NAMES, FRAME_COST, FRAME_HIT, GROUP_COLORS, heroOf, LEVEL_NAMES, levelName, MAX_LEVEL, MISSIONS, missionOpen, missionTurns, SALT_BUY_AT, SALT_BUY_NOTE, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE } from '../../rules/fuweng/index.ts';
+import { ARREST_P, BOARD, RUIN_PRICE, RUIN_EVENT_P, dateOf, JIN_SPY, SONG_SPY, BAR_MAX, BAR_START, barText, frontText, JIN_KEEP, LULIN_KEEP, SIDE_REP, SONG_AID, SONG_AID_PCT, inStale, factionsOf, inJk, repName, zoneOf, ZONE_NAMES, OWN_RENT_SHARE, OWN_SALT_MIN, OWN_SALT_OFF, POT_NEED, POT_ROLL, POT_WANTED, BREAK_NEED, BRIBE_COST, DONATE_PLACES, EVENTS, INN_TRICK_P, LULIN_FOE_ROB, PASS_GO, RAID_COST, RAID_FEE, RAID_LEVEL, RAID_REP, REP_TOP, SEAL_COST, SEAL_REP, SEIZE_DEF, WUSONG_SEIZE, TIGER_LOSS, TIGER_NEED, TIGER_REWARD, ZHUGUI_GOV, ZHUGUI_MAX, ZHUGUI_PCT, SHANG_INN_BONUS, SHANG_PORTS, TAKEOVER_REP, WATER_TILES, inWater, BUILD_COST, CARDS, EXPAND_COST, EXPAND_NAMES, type Faction, FACTION_NAMES, FRAME_COST, FRAME_HIT, GROUP_COLORS, heroOf, LEVEL_NAMES, levelName, MAX_LEVEL, MISSIONS, missionOpen, missionTurns, SALT_BUY_AT, SALT_BUY_NOTE, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE } from '../../rules/fuweng/index.ts';
 import { music } from '../music.ts';
 import { boardSide, inFront, type RouteView, tileCell, warTag } from './board.ts';
 import { DICE, el, FACTION_SHORT, loadJson, type Prefs, PREFS_KEY, roundText, saveJson, SEAT_COLORS } from './common.ts';
@@ -263,7 +263,8 @@ export const panelMethods = {
               this.btn(`立投名状（${g.buildCost(i)} 两，来客官府 -1，你绿林 +1）`, () => g.buy(true, true)),
               this.btn('不盖', () => g.buy(false)),
             );
-          } else acts.append(this.btn(`${t.kind === 'town' ? '盖' : '扩建'}${levelName(i, s.level[i] + 1)}（${g.buildCost(i)} 两）`, () => g.buy(true), true), this.btn('不盖', () => g.buy(false)));
+          } else if (s.ruin?.[i]) acts.append(this.btn(`清理废墟（${g.buildCost(i)} 两，清完成空地才能盖楼、收过路银）`, () => g.buy(true), true), this.btn('先不清理', () => g.buy(false)));
+          else acts.append(this.btn(`${t.kind === 'town' ? '盖' : '扩建'}${levelName(i, s.level[i] + 1)}（${g.buildCost(i)} 两）`, () => g.buy(true), true), this.btn('不盖', () => g.buy(false)));
         }
       }
     } else if (s.phase === 'choice' && s.prompt) {
@@ -422,7 +423,7 @@ export const panelMethods = {
     else lines.push(t.note.split('。')[0] + '。');
     // 靖康以后：这块地归哪一区（§15.43）
     const z = t.price ? zoneOf(s, i) : undefined;
-    if (z) lines.push(`属${ZONE_NAMES[z]}区${g.warIn(i) !== null ? `，战区（还能撑 ${g.warIn(i)} 个月）` : s.ruin?.[i] && o === null ? '，废墟' : ''}`);
+    if (z) lines.push(`属${ZONE_NAMES[z]}区${g.warIn(i) !== null ? `，战区（还能撑 ${g.warIn(i)} 个月）` : s.ruin?.[i] ? `，废墟（不收过路银；地价打 ${RUIN_PRICE * 10} 折；地主停下要先花一次盖楼的钱清理成空地；别家停下有 ${Math.round(RUIN_EVENT_P * 100)}% 会碰上溃兵抢钱或花钱雇人开路，钱有一份归地主）` : ''}`);
     const extra: string[] = [];
     for (const m of MISSIONS) if (m.from === t.name && missionOpen(m, g.s.round)) extra.push(`可接${m.name}`);
     if (SALT_BUY_AT.includes(t.name)) extra.push(`买盐引 ${g.saltPrice} 两一张`);

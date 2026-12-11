@@ -233,6 +233,37 @@ describe('水浒大富翁 · 靖康以后战役', () => {
     expect(zoneOf(g.s, zt)).toBe('free');
   });
 
+  it('废墟：比空地低一级，半价买、不收过路银，地主停下先清理成空地；别家可能碰上溃兵，钱分给地主', () => {
+    const g = mk(), zt = at('曾头市');
+    g.s.fronts = [];
+    g.s.owner[zt] = null; g.s.level[zt] = 0;
+    g.s.ruin = { [zt]: true };
+    expect(g.priceFor(zt, 1)).toBeLessThanOrEqual(Math.round(BIG_BOARD[zt].price! * 0.55));
+    g.s.owner[zt] = 0;
+    expect(g.rent(zt)).toBe(0);
+    g.s.turn = 0;
+    g.s.players[0].cash = 5000;
+    expect(g.canBuild(zt)).toBe(true);
+    g.build(zt);
+    expect(g.s.ruin[zt]).toBeUndefined();
+    expect(g.s.level[zt]).toBe(0);
+    expect(g.rent(zt)).toBeGreaterThan(0);
+    // 别家停在废墟上
+    g.s.ruin = { [zt]: true };
+    const p = g.s.players[1];
+    p.pos = zt; p.cash = 1000;
+    const c0 = g.s.players[0].cash;
+    let hit = false;
+    for (let k = 0; k < 40 && !hit; k++) { g.ruinVisit(1); hit = p.cash < 1000; }
+    expect(hit).toBe(true);
+    expect(g.s.players[0].cash).toBeGreaterThan(c0);
+    // 地主自己不会碰上
+    const q = g.s.players[0]; q.pos = zt;
+    const c1 = q.cash;
+    for (let k = 0; k < 40; k++) g.ruinVisit(0);
+    expect(q.cash).toBe(c1);
+  });
+
   it('站边：宋廷 / 金国 +3 以上每月自动给那边 1 点；战力条有上下限', () => {
     const g = mk(), zt = at('曾头市');
     const f = front(g, [zt], 5);

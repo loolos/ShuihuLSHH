@@ -78,7 +78,7 @@ const span = (s: number): [number, number] => (s === 0 ? [0, 3] : s === SIDE ? [
 export function warTag(s: GameState, i: number): string {
   const f = s.fronts?.find((x) => x.tiles.includes(i));
   if (f) return `战 宋${pts(f.song)}:金${pts(f.jin)} 剩${Math.ceil(f.left)}月`;
-  if (s.owner[i] === null && s.ruin?.[i]) return '废墟';
+  if (s.ruin?.[i]) return '废墟';
   return '';
 }
 /** 在战区里（地名牌描战火色） */

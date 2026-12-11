@@ -7,6 +7,8 @@ import type { GameState } from './types.ts';
 export const JK_START = 97, JK_END = 192;
 /** 第几轮起进入边境拉锯（前 48 轮金兵南下） */
 export const JK_STALE = 145;
+/** 废墟比空地低一级：买价打几折（负责人 2026-12-11）；地主停下要先花一次盖楼的钱清理成空地；不收过路银 */
+export const RUIN_PRICE = 0.5;
 /** 三段（金兵兵力、大事用）：第二段、第三段从第几轮起 */
 export const JK_PHASES = [JK_START, 121, JK_STALE] as const;
 
