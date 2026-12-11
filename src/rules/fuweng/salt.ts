@@ -51,7 +51,7 @@ export const saltMethods = {
 
   /** 这一家在盐场兑一张盐引得多少（行价 + 40，商帮 +2 以上再 +20） */
   saltSell(this: Fuweng, who: number): number {
-    return this.saltPrice + this.saltAt(SALT_PROFIT + (this.s.players[who].rep.shang >= 2 ? SHANG_SALT_BONUS : 0) + (this.ownsHere(who) ? OWN_SALT_OFF : 0) + (this.s.players[who].hero === 'ruan' ? RUAN_SALT_BONUS : 0));
+    return this.saltPrice + this.saltAt(SALT_PROFIT + (this.shangAt(who) >= 2 ? SHANG_SALT_BONUS : 0) + (this.ownsHere(who) ? OWN_SALT_OFF : 0) + (this.s.players[who].hero === 'ruan' ? RUAN_SALT_BONUS : 0));
   },
 
   /** 京城买盐引；盐场兑出 */
@@ -64,7 +64,7 @@ export const saltMethods = {
     if (ruan) {
       const up = Math.min(SALT_MAX, s.salt + RUAN_RIG), down = Math.max(SALT_MIN, s.salt - RUAN_SMUGGLE_DROP);
       const options: Prompt['options'] = [];
-      const barred = p.rep.shang <= -REP_TOP;
+      const barred = this.shangAt(who) <= -REP_TOP;
       const nb = barred ? 0 : Math.min(RUAN_LOT, this.yinMax(who) - p.yin, Math.floor(p.cash / buy)), ns = p.yin;
       if (nb > 0) options.push({ key: 'buy', label: `买 ${nb} 张盐引（${nb * buy} 两）` });
       if (ns > 0) options.push({ key: 'sell', label: `兑出 ${ns} 张盐引（每张 ${this.saltSell(who)} 两）` });
@@ -78,7 +78,7 @@ export const saltMethods = {
       });
     }
     const canBuy = SALT_BUY_AT.includes(name), canSell = SALT_SELL_AT.includes(name);
-    if (canBuy && p.rep.shang <= -REP_TOP && p.yin < this.yinMax(who)) {
+    if (canBuy && this.shangAt(who) <= -REP_TOP && p.yin < this.yinMax(who)) {
       this.log(`${p.name}被行会除了名，${SALT_BUY_NOTE[name] ?? name}不卖盐引给他。`, who);
     } else if (canBuy && p.yin < this.yinMax(who) && p.cash >= buy) {
       const options = [{ key: '1', label: `买 1 张（${buy} 两）` }];

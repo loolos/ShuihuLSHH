@@ -190,6 +190,8 @@ export interface GameState {
   sealed: Record<number, number>;
   /** 第二级选了第二路的地（负责人 2026-12-08）：酒店 = 黑店，山寨 = 投名状；地块序号 → true；旧档没有 */
   black?: Record<number, boolean>;
+  /** 靖康以后沦为战区成了废墟的地（重新买下就不算了，§15.43） */
+  ruin?: Record<number, boolean>;
   /** 物价系数（每两年按场上总身家重算；旧档没有就按老算法） */
   price?: number;
   /** 开局时四家身家合计（算物价用） */

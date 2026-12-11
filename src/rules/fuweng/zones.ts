@@ -82,6 +82,14 @@ export function advanceZones(s: GameState): [string, Zone, string][] {
   return out;
 }
 
+/** 这块地下一次换归属还有几个月（0 = 这个月就换；不会再换了 null） */
+export function monthsToChange(s: GameState, name: string): number | null {
+  const z = ZONE_TIMELINE[name];
+  const n = s.zoneStep?.[name] ?? 0;
+  if (!z || n >= z.changes.length || !s.jk) return null;
+  return Math.max(0, z.changes[n][0] + (s.jkDelay ?? 0) - s.round);
+}
+
 /** 下一块要换归属的地还有几个月（没有了就 null） */
 export function nextFall(s: GameState): { name: string; months: number } | null {
   const delay = s.jkDelay ?? 0;

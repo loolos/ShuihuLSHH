@@ -59,3 +59,76 @@ describe('水浒大富翁 · 靖康以后', () => {
     expect(g.s.price).toBe(1);
   });
 });
+
+describe('水浒大富翁 · 靖康以后各区声望', () => {
+  const mk = () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 9, board: 'big', jk: 'late' });
+    return g;
+  };
+  const at = (n: string) => BIG_BOARD.findIndex((t) => t.name === n);
+
+  it('谁来拿：宋区看宋廷和金国细作，金区看金国和宋朝细作，无主区没人拿', () => {
+    const g = mk(), r = g.s.players[0].rep;
+    Object.assign(r, { gov: -2, jin: 0 });
+    expect(g.lawAt(0, at('江州'))).toEqual({ stars: 2, by: 'song', spy: false });
+    expect(g.lawAt(0, at('蓟州')).stars).toBe(0);
+    Object.assign(r, { gov: 0, jin: 3 });
+    expect(g.lawAt(0, at('江州'))).toEqual({ stars: 2, by: 'song', spy: true });
+    Object.assign(r, { gov: 4, jin: -1 });
+    expect(g.lawAt(0, at('蓟州'))).toEqual({ stars: 2, by: 'jin', spy: true });
+    Object.assign(r, { gov: -5, jin: -5 });
+    expect(g.lawAt(0, at('石碣村')).stars).toBe(0);
+  });
+
+  it('金区金国 +2、无主区绿林 +2 过路银九折；出了宋区商帮减半', () => {
+    const g = mk(), p = g.s.players[0];
+    const ji = at('蓟州'), sj = at('石碣村'), jz = at('江州');
+    for (const i of [ji, sj, jz]) g.s.owner[i] = 1;
+    g.s.dice = [3, 4];
+    const base = (i: number) => g.rent(i, 7);
+    p.rep.jin = 2;
+    expect(g.rentDue(0, ji)).toBe(Math.ceil(base(ji) * 0.9));
+    expect(g.rentDue(0, jz)).toBe(base(jz));
+    p.rep.lulin = 2;
+    expect(g.rentDue(0, sj)).toBe(Math.ceil(base(sj) * 0.9));
+    p.rep.shang = 5;
+    expect(g.shangAt(0, jz)).toBe(5);
+    expect(g.shangAt(0, ji)).toBe(2);
+    expect(g.shangAt(0, sj)).toBe(2);
+  });
+});
+
+describe('水浒大富翁 · 靖康以后战火', () => {
+  const at = (n: string) => BIG_BOARD.findIndex((t) => t.name === n);
+  it('战火将至可以变卖拿回一半；到月沦为无主废墟，楼拆光', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
+    const zt = at('曾头市'), gt = at('高唐州');
+    g.s.owner[zt] = 0; g.s.level[zt] = 2;
+    g.s.owner[gt] = 0; g.s.level[gt] = 3;
+    expect(g.warIn(zt)).toBe(3);
+    expect(g.warSoon(zt)).toBe(true);
+    expect(g.warSoon(gt)).toBe(false);
+    g.s.turn = 0; g.s.phase = 'start';
+    const cash = g.s.players[0].cash, v = g.warSellValue(zt);
+    expect(g.warSell(zt)).toBe(true);
+    expect(g.s.players[0].cash).toBe(cash + v);
+    expect(g.s.owner[zt]).toBeNull();
+    g.s.round = 104;
+    g.jkZoneNews();
+    expect(g.s.owner[gt]).toBeNull();
+    expect(g.s.level[gt]).toBe(0);
+    expect(g.s.ruin?.[gt]).toBe(true);
+    expect(zoneOf(g.s, gt)).toBe('jin');
+  });
+
+  it('战局推迟，沦陷也跟着推迟', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
+    g.s.jkDelay = 5;
+    g.s.round = 100;
+    g.jkZoneNews();
+    expect(zoneOf(g.s, at('曾头市'))).toBe('song');
+    g.s.round = 105;
+    g.jkZoneNews();
+    expect(zoneOf(g.s, at('曾头市'))).toBe('jin');
+  });
+});

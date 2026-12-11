@@ -20,6 +20,7 @@ import { PROMPTS } from './prompts.ts';
 import { SALT_LATE, SALT_MAX, SALT_MIN, SALT_START, saltMethods, SHANG_INN_BONUS, SHANG_PORTS, YIN_DIVIDEND } from './salt.ts';
 import { skillMethods } from './skills.ts';
 import { innMethods } from './inns.ts';
+import { warMethods } from './war.ts';
 import type { Beat, GameOptions, GameState, Player, Prompt, StepResult } from './types.ts';
 
 export class Fuweng {
@@ -147,7 +148,9 @@ export class Fuweng {
     });
     if (!ch.length) return;
     const jin = ch.some(([, z]) => z === 'jin');
-    this.event(s.turn, `${this.date} · ${jin ? '金兵南下' : '兵荒马乱'}`, ch.map(([name, z, why]) => `${why}：${name}归${ZONE_NAMES[z]}。`).join(''));
+    // 沦为战区：不管上面有什么都成了无主废墟（负责人 2026-12-11）
+    const lost = ch.map(([name]) => this.ruinLot(BOARD.findIndex((t) => t.name === name))).filter(Boolean);
+    this.event(s.turn, `${this.date} · ${jin ? '金兵南下' : '兵荒马乱'}`, ch.map(([name, z, why]) => `${why}：${name}归${ZONE_NAMES[z]}。`).join('') + `打过仗的地方都成了废墟${lost.length ? `：${lost.join('，')}` : ''}。`);
   }
 
   /** 这一局打了几轮（直接从靖康以后开局的从第 97 轮算第 1 轮） */
@@ -593,7 +596,7 @@ export class Fuweng {
           // 停在自家山寨、酒店：照应兄弟、招呼客商，对应势力 +1（负责人 2026-12-05）
           if (t.kind === 'camp') this.repFx(who, 'lulin', 1);
           if (t.kind === 'inn') this.repFx(who, 'shang', 1);
-          if (t.kind === 'inn' && p.rep.shang >= 2) {
+          if (t.kind === 'inn' && this.shangAt(who) >= 2) {
             this.log(`商帮的客商都住进${p.name}的${t.name}，进账 ${this.inf(SHANG_INN_BONUS)} 两。`, who);
             this.cash(who, this.inf(SHANG_INN_BONUS));
           }
@@ -657,6 +660,7 @@ export class Fuweng {
     if (yes && p.cash >= price) {
       this.cash(s.turn, -price);
       s.owner[i] = s.turn;
+      if (s.ruin?.[i]) delete s.ruin[i];
       // 商埠：头一回在商埠置产才算入行，商帮 +1（只算一次，免得商帮涨得太容易）
       const join = SHANG_PORTS.includes(t.name) && !SHANG_PORTS.some((n) => n !== t.name && s.owner[BOARD.findIndex((b) => b.name === n)] === s.turn);
       this.log(`${p.name}花 ${price} 两买下${t.name}${join ? '，在商埠入了行' : ''}。`);
@@ -821,7 +825,7 @@ export class Fuweng {
 }
 
 // 按玩法拆出去的方法装回 Fuweng 上
-type Mixins = typeof lawMethods & typeof convoyMethods & typeof saltMethods & typeof factionMethods & typeof fightMethods & typeof skillMethods & typeof estateMethods & typeof fxMethods & typeof aiMethods & typeof innMethods;
+type Mixins = typeof lawMethods & typeof convoyMethods & typeof saltMethods & typeof factionMethods & typeof fightMethods & typeof skillMethods & typeof estateMethods & typeof fxMethods & typeof aiMethods & typeof innMethods & typeof warMethods;
 export interface Fuweng extends Mixins {}
-Object.assign(Fuweng.prototype, lawMethods, convoyMethods, saltMethods, factionMethods, fightMethods, skillMethods, estateMethods, fxMethods, aiMethods, innMethods);
+Object.assign(Fuweng.prototype, lawMethods, convoyMethods, saltMethods, factionMethods, fightMethods, skillMethods, estateMethods, fxMethods, aiMethods, innMethods, warMethods);
 
