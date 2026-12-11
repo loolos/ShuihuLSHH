@@ -2,7 +2,7 @@
 // 一处战区 = 一场打几个月的「大比武」：宋、金两边每月按兵力攒战功，好汉停在附近可以出手帮一边；
 // 哪个月金的战功多，战区里的楼就塌一级。打完：沦陷战（前期）战区是一条血，金兵按战力条砍完就沦陷，迟早沦陷；
 // 沦陷表打完以后是拉锯战，谁战功多谁赢。换归属时按地主的声望结算（献地保产、抚恤、附逆），赢的一方出力最多的立功。
-import { BOARD, levelCost } from './board.ts';
+import { BOARD, levelCost, levelName } from './board.ts';
 import type { Fuweng } from './game.ts';
 import { HERO_POWER, type HeroId } from './heroes.ts';
 import type { Player, Prompt, PromptRules, StepResult } from './types.ts';
@@ -54,11 +54,11 @@ export const WAR_PT_PAY = 30, WAR_PT_PAY_LOW = 20, BIG_WIN = 4, SONG_AID_HOLD_PC
 export const FALL_FREE_LEAD = 14;
 /**
  * 拉锯战里金国声望的用处（负责人 2026-12-11：后面用途要多些）：
- * 借道：金国 +1 起，花 1 点，在别家的金区地上过路银减半；
+ * 掳掠：金国 +1 起，花 1 点，停在别家盖了楼的宋区地上，拆一级楼拿一半的楼钱，这回不交过路银（整个靖康以后都能用）；
  * 封官：金国 +3 起，停在金区的州县花 2 点当 6 个月伪官，别家在金区交的过路银抽一成；
  * 引金兵：金国 +4 起，停在金区花 3 点，引金兵打挨着金区的别家的宋区地，开头给金记 2 点在你名下。
  */
-export const JIN_PASS_COST = 1;
+export const JIN_LOOT_COST = 1, JIN_LOOT_PAY = 0.5;
 export const JIN_OFFICIAL_REP = 3, JIN_OFFICIAL_COST = 2, JIN_OFFICIAL_MONTHS = 6, JIN_OFFICIAL_CUT = 0.1;
 export const JIN_LURE_REP = 4, JIN_LURE_COST = 3, JIN_LURE_PTS = 2;
 /** 别家停在废墟上碰上坏事的机会；溃兵抢走多少（地主分一半）、瓦砾里开路钱（归地主）（负责人 2026-12-11） */
@@ -569,6 +569,10 @@ export const warMethods = {
       && s.owner[i] !== null && s.owner[i] !== who && nearJin(i))
       .sort((a, b) => this.lotWorth(b) - this.lotWorth(a)).slice(0, 3);
   },
+  /** 掳掠拆一级楼拿多少 */
+  lootPay(this: Fuweng, i: number): number {
+    return Math.round((this.inf(levelCost(i)) * JIN_LOOT_PAY) / 5) * 5;
+  },
   lotWorth(this: Fuweng, i: number): number {
     return (BOARD[i].price ?? 0) + this.s.level[i] * levelCost(i);
   },
@@ -576,18 +580,18 @@ export const warMethods = {
   /** 停下第 19 步：拉锯战里花金国声望（负责人 2026-12-11） */
   offerJin(this: Fuweng, who: number): StepResult {
     const s = this.s, p = s.players[who], i = p.pos;
-    if (!inStale(s) || p.jail) return 'go';
+    if (!inJk(s) || p.jail) return 'go';
     const z = zoneOf(s, i), o = s.owner[i], opts: { key: string; label: string }[] = [];
-    const rent = this.rentDue(who, i);
-    if (z === 'jin' && o !== null && o !== who && rent > 0 && p.rep.jin >= JIN_PASS_COST && this.raided !== i)
-      opts.push({ key: 'pass', label: `金牌借道（金国 -${JIN_PASS_COST}，过路银减半，省 ${Math.floor(rent / 2)} 两）` });
-    if (z === 'jin' && BOARD[i].kind === 'town' && p.rep.jin >= JIN_OFFICIAL_REP && this.officialNow() === null)
+    const stale = inStale(s);
+    if (z === 'song' && o !== null && o !== who && s.level[i] > 0 && p.rep.jin >= JIN_LOOT_COST && this.raided !== i && !this.isSealed(i))
+      opts.push({ key: 'loot', label: `金兵掳掠（金国 -${JIN_LOOT_COST}，拆一级楼得 ${this.lootPay(i)} 两，免过路银 ${this.rentDue(who, i)} 两）` });
+    if (stale && z === 'jin' && BOARD[i].kind === 'town' && p.rep.jin >= JIN_OFFICIAL_REP && this.officialNow() === null)
       opts.push({ key: 'official', label: `金营封官（金国 -${JIN_OFFICIAL_COST}，${JIN_OFFICIAL_MONTHS} 个月）` });
-    if (z === 'jin' && p.rep.jin >= JIN_LURE_REP && (s.fronts?.length ?? 0) <= STALE_FRONTS)
+    if (stale && z === 'jin' && p.rep.jin >= JIN_LURE_REP && (s.fronts?.length ?? 0) <= STALE_FRONTS)
       for (const k of this.lureTargets(who)) opts.push({ key: `lure:${k}`, label: `引金兵打${s.players[s.owner[k]!].name}的${BOARD[k].name}（金国 -${JIN_LURE_COST}）` });
     if (!opts.length) return 'go';
     const text: string[] = [`你在金营里有面子（金国 ${p.rep.jin > 0 ? '+' : ''}${p.rep.jin}），可以花掉一些：`];
-    if (opts.some((x) => x.key === 'pass')) text.push(`借道：这回在${s.players[o!].name}的${BOARD[i].name}过路银减半。`);
+    if (opts.some((x) => x.key === 'loot')) text.push(`掳掠：引金兵把${s.players[o!].name}的${BOARD[i].name}拆掉一级，你拿一半的楼钱，这回也不交过路银。`);
     if (opts.some((x) => x.key === 'official')) text.push(`封官：当 ${JIN_OFFICIAL_MONTHS} 个月伪官，这期间别家在金区交的过路银，你抽一成（从地主那份里出）。`);
     if (opts.some((x) => x.key.startsWith('lure:'))) text.push(`引金兵：金兵来打挨着金区的一块宋区地，开一场拉锯战，开头给金记 ${JIN_LURE_PTS} 点在你名下；宋廷 -2。`);
     return this.ask({ kind: 'jin', who, ref: i, title: '金营', text: text.join(''), options: [...opts, { key: 'no', label: '不用' }] });
@@ -639,10 +643,13 @@ export const warPrompts: PromptRules = {
   jin: {
     choose(this: Fuweng, key: string, pr: Prompt, who: number) {
       const s = this.s, p = s.players[who], i = pr.ref!;
-      if (key === 'pass') {
-        this.repFx(who, 'jin', -JIN_PASS_COST);
-        this.jinPass = i;
-        this.log(`${p.name}亮出金人的牌子，在${BOARD[i].name}只交一半过路银。`, who);
+      if (key === 'loot') {
+        const o = s.owner[i]!, n = this.lootPay(i), saved = this.rentDue(who, i);
+        this.repFx(who, 'jin', -JIN_LOOT_COST);
+        s.level[i]--;
+        this.raided = i;
+        this.cash(who, n);
+        this.event(who, '金兵掳掠', `${p.name}引来一队金兵，把${s.players[o].name}的${BOARD[i].name}拆了一级（剩${levelName(i, s.level[i])}），抢得 ${n} 两，这回也不交过路银（免了 ${saved} 两）。`);
       } else if (key === 'official') {
         this.repFx(who, 'jin', -JIN_OFFICIAL_COST);
         s.official = { who, until: s.round + JIN_OFFICIAL_MONTHS - 1 };
@@ -662,7 +669,10 @@ export const warPrompts: PromptRules = {
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
       const s = this.s;
       if (key === 'no') return 0;
-      if (key === 'pass') return this.rentDue(who, pr.ref!) / 2 + this.repValue(who, 'jin', -JIN_PASS_COST);
+      if (key === 'loot') {
+        const i = pr.ref!, o = s.owner[i]!;
+        return this.lootPay(i) + this.rentDue(who, i) + (this.ranking()[0] === o ? 60 : 20) + this.repValue(who, 'jin', -JIN_LOOT_COST);
+      }
       if (key === 'official') {
         // 估一估：别家在金区停下的机会 × 过路银一成
         const jinLots = BOARD.filter((t, i) => t.price && lotZone(s, i) === 'jin' && s.owner[i] !== null && s.owner[i] !== who).length;
@@ -673,6 +683,7 @@ export const warPrompts: PromptRules = {
       return (this.lotWorth(k) * 0.15 + 30) * foe + this.repValue(who, 'jin', -JIN_LURE_COST) + this.repValue(who, 'gov', -2);
     },
     target(this: Fuweng, pr: Prompt, key: string) {
+      if (key === 'loot') { const o = this.s.owner[pr.ref!]; return o === null ? null : { who: o }; }
       if (!key.startsWith('lure:')) return null;
       const o = this.s.owner[Number(key.slice(5))];
       return o === null ? null : { who: o };
