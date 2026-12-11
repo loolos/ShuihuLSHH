@@ -116,7 +116,7 @@ export const setupMethods = {
       sync();
     });
     // 靖康以后只有大棋盘（负责人 2026-12-11，§15.43）：-1 = 打到绍兴四年（192 轮），-2 = 直接从靖康以后开局（96 轮）
-    const roundRow = row('轮数', [['20 轮', 20], ['30 轮', 30], ['打到靖康之变（96 轮）', 0], ['打到绍兴四年（192 轮）', -1], ['靖康以后开局（96 轮）', -2]], () => prefs.rounds, (v) => (prefs.rounds = v));
+    const roundRow = row('轮数', [['20 轮', 20], ['30 轮', 30], ['打到靖康之变（96 轮）', 0], ['打到绍兴四年·满江红（192 轮）', -1], ['满江红开局（靖康以后 96 轮）', -2]], () => prefs.rounds, (v) => (prefs.rounds = v));
     const sync = () => {
       const max = MAX_SEATS.big;
       if (prefs.board !== 'big' && prefs.rounds < 0) prefs.rounds = 0;
