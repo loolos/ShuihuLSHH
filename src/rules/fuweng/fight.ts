@@ -2,7 +2,7 @@
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
 import { ARRIVE_STEPS } from './arrive.ts';
 import { BOARD, MAX_LEVEL } from './board.ts';
-import { GUARD_POWER, HELP_FEE, JOIN_NEAR, JOIN_NEAR_FROM, LEADER_SHARE, leaderLulin, LOOT_SHARE, MISSION_FINE, MISSIONS, ROB_FINE, ROB_JAIL_DIFF } from './convoy.ts';
+import { CARRIER_POWER, CARRIER_POWER_BIG, GUARD_POWER, HELP_FEE, HELP_POWER, JOIN_NEAR, JOIN_NEAR_FROM, LEADER_SHARE, leaderLulin, LOOT_SHARE, MISSION_FINE, MISSIONS, ROB_FINE, ROB_JAIL_DIFF } from './convoy.ts';
 import { REP_MAX, REP_TOP, TROOP_COST, TROOP_POWER, TROOP_REP } from './factions.ts';
 import type { Fuweng } from './game.ts';
 import { ARROW_POWER, ARROW_RANGE, AXE_FAIL, AXE_PCT, HERO_POWER, LU_HELP_POWER, RUAN_LAND_POWER, RUAN_NEAR, RUAN_ROB_POWER, RUAN_WATER, RUAN_WATER_POWER, REVENGE_FAIL, REVENGE_MUL } from './heroes.ts';
@@ -75,7 +75,7 @@ export const fightMethods = {
         return this.ask({
           kind: 'convoy', who: robber, other: carrier, ranged,
           title: `撞上${m.name}`,
-          text: `${s.players[carrier].name}押着${m.name}（赏银 ${this.inf(m.reward)} 两${c.guard ? '，雇了镖师' : ''}）${ranged ? '就在前头，花荣隔空放箭射得着' : '从这里过'}。劫下来能分走 ${Math.round(this.inf(m.reward) * LOOT_SHARE)} 两，你是主犯再另拿 ${Math.round(this.inf(m.reward) * LEADER_SHARE)} 两、绿林 +${leaderLulin(m.reward)}，但官府 -1、商帮 -1；没劫成赔 ${this.inf(ROB_FINE)} 两、官府 -1，输 ${ROB_JAIL_DIFF} 点以上当场被拿住坐牢；别家会选边站，帮着劫或帮着护送（每个帮手 +2）。比武各掷一颗骰子再加：${this.powerText(fc)}。眼下胜算约 ${pc}%。`,
+          text: `${s.players[carrier].name}押着${m.name}（赏银 ${this.missionPay(m)} 两${c.guard ? '，雇了镖师' : ''}）${ranged ? '就在前头，花荣隔空放箭射得着' : '从这里过'}。劫下来能分走 ${Math.round(this.missionPay(m) * LOOT_SHARE)} 两，你是主犯再另拿 ${Math.round(this.missionPay(m) * LEADER_SHARE)} 两、绿林 +${leaderLulin(m.reward)}，但官府 -1、商帮 -1；没劫成赔 ${this.inf(ROB_FINE)} 两、官府 -1，输 ${ROB_JAIL_DIFF} 点以上当场被拿住坐牢；别家会选边站，帮着劫或帮着护送（每个帮手 +1，押纲的有随纲官兵）。比武各掷一颗骰子再加：${this.powerText(fc)}。眼下胜算约 ${pc}%。`,
           options: [{ key: 'rob', label: '劫纲（官府 -1，绿林 +1）' }, { key: 'no', label: '不理，走自己的路' }],
         });
       }
@@ -127,7 +127,7 @@ export const fightMethods = {
     return inWater(i);
   },
 
-  /** 架两边的力气：一颗骰子 + 本事 + 帮手各 +2 + 镖师 + 关系 */
+  /** 架两边的力气：一颗骰子 + 本事 + 帮手各 +1 + 镖师 + 关系 */
   fightPower(this: Fuweng, f: Fight): { a: number; d: number; aParts: string[]; dParts: string[] } {
     const P = this.s.players;
     const aParts: string[] = [], dParts: string[] = [];
@@ -136,12 +136,13 @@ export const fightMethods = {
       add(parts, '本事', HERO_POWER[P[lead].hero] ?? 0);
       add(parts, '醉意', P[lead].drunk?.n ?? 0);
       add(parts, '斧劲', P[lead].fury ? 1 : 0);
-      add(parts, `帮手 ${helpers.length} 人`, 2 * helpers.length);
+      add(parts, `帮手 ${helpers.length} 人`, HELP_POWER * helpers.length);
       // 负责人 2026-12-09：鲁智深最爱路见不平、拔刀相助，当帮手再 +1
       add(parts, '鲁智深拔刀相助', helpers.some((k) => P[k].hero === 'luzhishen') ? LU_HELP_POWER : 0);
     };
     base(aParts, f.atk, f.atks);
     base(dParts, f.def, f.defs);
+    if (f.kind === 'convoy') add(dParts, '随纲官兵', P.length > 4 ? CARRIER_POWER_BIG : CARRIER_POWER);
     // 负责人 2026-12-09：阮氏三雄（带头或帮手）在水边比武 +2，劫纲再 +2；在哪里打看被劫、被拿的那家（劫寨看那块地）
     const at = f.tile ?? P[f.def].pos;
     if (this.waterZone(at)) {
@@ -221,7 +222,7 @@ export const fightMethods = {
       s.queue!.push({
         kind: 'join', who: j, resume: ARRIVE_STEPS, at: -1,
         title: `${s.players[f.atk].name}劫${s.players[f.def].name}的${m.name}`,
-        text: `江湖上传开了：${s.players[f.atk].name}要劫${s.players[f.def].name}押的${m.name}（赏银 ${this.inf(m.reward)} 两）。帮劫纲的：劫成了一起平分六成赏银、绿林 +1，官府只追主犯，帮手不扣官府和商帮（主犯另拿两成、绿林 +${leaderLulin(m.reward)}、官府 -1、商帮 -1）；没劫成每人赔押运的 ${this.inf(ROB_FINE)} 两、官府 -1（输 ${ROB_JAIL_DIFF} 点以上主犯坐牢，帮手不坐；主犯身上有通缉，护纲的几家平分悬赏，押运的官府 +1）。帮护送的：护住了得 ${this.inf(HELP_FEE)} 两谢银，官府或商帮随机 +1；被劫走也不受罚。每个帮手比武 +2。`,
+        text: `江湖上传开了：${s.players[f.atk].name}要劫${s.players[f.def].name}押的${m.name}（赏银 ${this.missionPay(m)} 两）。帮劫纲的：劫成了一起平分六成赏银、绿林 +1，官府只追主犯，帮手不扣官府和商帮（主犯另拿两成、绿林 +${leaderLulin(m.reward)}、官府 -1、商帮 -1）；没劫成每人赔押运的 ${this.inf(ROB_FINE)} 两、官府 -1（输 ${ROB_JAIL_DIFF} 点以上主犯坐牢，帮手不坐；主犯身上有通缉，护纲的几家平分悬赏，押运的官府 +1）。帮护送的：护住了得 ${this.inf(HELP_FEE)} 两谢银，官府或商帮随机 +1；被劫走也不受罚。每个帮手比武 +1（鲁智深再 +1），押纲的一方另有随纲官兵 +${s.players.length > 4 ? CARRIER_POWER_BIG : CARRIER_POWER}。`,
         // 李逵只帮劫、不帮护送（负责人 2026-12-06）
         options: [{ key: 'atk', label: '帮着劫纲' }, ...(q.hero === 'likui' ? [] : [{ key: 'def', label: '帮着护送' }]), { key: 'no', label: '袖手旁观' }],
       });
@@ -258,8 +259,8 @@ export const fightMethods = {
     if (f.kind === 'convoy') {
       const c = P[f.def].convoy!, m = MISSIONS[c.m];
       if (atkWin) {
-        const robbers = [f.atk, ...f.atks], loot = Math.round(this.inf(m.reward) * LOOT_SHARE), share = Math.floor(loot / robbers.length);
-        const extra = Math.round(this.inf(m.reward) * LEADER_SHARE);
+        const robbers = [f.atk, ...f.atks], loot = Math.round(this.missionPay(m) * LOOT_SHARE), share = Math.floor(loot / robbers.length);
+        const extra = Math.round(this.missionPay(m) * LEADER_SHARE);
         this.event(f.atk, `${m.name}被劫`, `${score}。${side(f.atk, f.atks)}劫走了${P[f.def].name}的${m.name}，${robbers.length > 1 ? `每人分得 ${share} 两，主犯${P[f.atk].name}另拿 ${extra} 两、共 ${share + extra} 两` : `得 ${share + extra} 两`}。`);
         P[f.def].convoy = null;
         for (const k of robbers) {

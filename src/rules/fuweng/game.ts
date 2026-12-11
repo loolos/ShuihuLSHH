@@ -6,7 +6,7 @@ import { ARRIVE, ARRIVE_STEPS } from './arrive.ts';
 import { BOARD, JAIL, levelCost, useBoard } from './board.ts';
 import { dateOf, festivalOf, JINGKANG_ROUND, UNLOCK, UNLOCK_NOTES, type UnlockId, WATER_TILES } from './calendar.ts';
 import { CARDS } from './cards.ts';
-import { convoyMethods, MISSION_FINE, MISSIONS } from './convoy.ts';
+import { CONVOY_LEAD_POW, convoyMethods, MISSION_FINE, MISSIONS } from './convoy.ts';
 import { AID_LAST, AID_LEAD, AID_ROUND, BUILD_PER_STOP, PASS_GO, PRICE_POW, PRICE_STEP, PRICE_YEARS, START_CASH } from './economy.ts';
 import { estateMethods } from './estate.ts';
 import { EVENTS, type Fx } from './events.ts';
@@ -203,6 +203,13 @@ export class Fuweng {
   /** 按物价折算的银两（事件、卡、押运、悬赏、罚银……） */
   inf(n: number): number {
     return Math.round(n * this.priceK);
+  }
+
+  /** 押运赏银：物价 × 身家第一那家比开局每家身家涨了几倍的 CONVOY_LEAD_POW 次方（负责人 2026-12-11） */
+  missionPay(m: { reward: number }): number {
+    const s = this.s, n = s.players.length, w0 = (s.worth0 ?? n * START_CASH) / n;
+    const top = Math.max(...s.players.map((p, k) => (p.out ? 0 : this.worth(k))));
+    return Math.round(this.inf(m.reward) * Math.pow(Math.max(1, top / w0), CONVOY_LEAD_POW) / 5) * 5;
   }
 
   /** 把说明里的「N 两」按物价改写 */
