@@ -225,6 +225,30 @@ describe('水浒大富翁 · 靖康以后战役', () => {
     expect(g2.s.owner[zt]).toBe(3);
   });
 
+  it('沦陷战金兵赢了：两边紧挨着的地变无主，地主照旧', () => {
+    const g = mk(), zt = at('曾头市');
+    g.s.fronts = [];
+    const f = front(g, [zt], 1);
+    const near = g.fallNeighbors(f);
+    expect(near.length).toBeGreaterThan(0);
+    const o = g.s.owner[near[0]];
+    g.warAdd(f, 'jin', 10, 1);
+    g.frontMonth();
+    expect(zoneOf(g.s, zt)).toBe('jin');
+    for (const i of near) expect(zoneOf(g.s, i)).toBe('free');
+    expect(g.s.owner[near[0]]).toBe(o);
+  });
+
+  it('沦陷战宋领先：两边的地不变', () => {
+    const g = mk(), zt = at('曾头市');
+    g.s.fronts = [];
+    const f = front(g, [zt], 1);
+    const near = g.fallNeighbors(f);
+    g.warAdd(f, 'song', 3, 1);
+    g.frontMonth();
+    for (const i of near) expect(zoneOf(g.s, i)).toBe('song');
+  });
+
   it('沦陷战宋领先很多：金兵占不住，成了无主之地', () => {
     const g = mk(), zt = at('曾头市');
     const f = front(g, [zt], 1);

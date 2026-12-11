@@ -282,6 +282,23 @@ export const warMethods = {
     return f.to === 'jin' ? r.jin >= JIN_KEEP : f.to === 'free' ? r.lulin >= LULIN_KEEP : r.jin < JIN_KEEP && r.gov >= 0;
   },
 
+  /** 战区两边紧挨着的地（各取最近一块能买的），只算还归宋、不在打仗的 */
+  fallNeighbors(this: Fuweng, f: Front): number[] {
+    const s = this.s, n = BOARD.length, out: number[] = [];
+    const busy = new Set((s.fronts ?? []).filter((x) => x !== f).flatMap((x) => x.tiles));
+    for (const dir of [-1, 1]) {
+      const from = dir < 0 ? Math.min(...f.tiles) : Math.max(...f.tiles);
+      for (let d = 1; d < n; d++) {
+        const k = (((from + dir * d) % n) + n) % n;
+        if (f.tiles.includes(k)) continue;
+        if (!BOARD[k].price) continue;
+        if (lotZone(s, k) === 'song' && !busy.has(k) && !out.includes(k)) out.push(k);
+        break;
+      }
+    }
+    return out;
+  },
+
   /** 打完结算：攻方赢了换归属，按地主声望保住 / 抚恤 / 充公；赢的一方出力最多的立功 */
   settleFront(this: Fuweng, f: Front, attWins: boolean): void {
     const s = this.s, names = f.tiles.map((i) => BOARD[i].name).join('、');
@@ -316,6 +333,12 @@ export const warMethods = {
           this.cash(o, n);
         }
       }
+    }
+    // 沦陷战金兵赢了（战功金不落后）：两边紧挨着的地也乱了，变成无主区（负责人 2026-12-11）；地主照旧，只换归属
+    if (fall && attWins && f.to === 'jin' && tier !== 'hold') {
+      const near = this.fallNeighbors(f);
+      for (const i of near) s.zone = { ...s.zone, [i]: 'free' };
+      if (near.length) lines.push(`金兵过处，${near.map((i) => BOARD[i].name).join('、')}也乱了，成了无主之地`);
     }
     const winSide: 'song' | 'jin' = attWins === (f.att === 'jin') ? 'jin' : 'song';
     const loseSide = winSide === 'song' ? 'jin' : 'song';
