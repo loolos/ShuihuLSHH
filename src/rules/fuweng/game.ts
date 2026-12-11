@@ -4,7 +4,7 @@
 import { aiMethods } from './ai.ts';
 import { ARRIVE, ARRIVE_STEPS } from './arrive.ts';
 import { BOARD, JAIL, LEVEL_NAMES, levelCost, maxLevelOf, useBoard } from './board.ts';
-import { fallOrder, inJk, JK_END, JK_START, lastRound, zoneOf, ZONE_NAMES } from './zones.ts';
+import { FALL_ORDER, fallOrder, inJk, JK_END, JK_START, lastRound, zoneOf, ZONE_NAMES } from './zones.ts';
 import { BAR_START, JK_PASS_RATE } from './war.ts';
 import { dateOf, festivalOf, JINGKANG_ROUND, UNLOCK, UNLOCK_NOTES, type UnlockId, WATER_TILES } from './calendar.ts';
 import { CARDS } from './cards.ts';
@@ -155,8 +155,12 @@ export class Fuweng {
     // 负责人 2026-12-11：直接从靖康以后开局时，大部分州县（约八成五）都已经有主，楼高高低低；
     // 每家分到的块数一样、楼的层数是同一组（0 到 4 级打散），地价和楼钱的差额用现银补齐
     const s = this.s, n = s.players.length;
-    const towns = BOARD.map((t, i) => ({ t, i })).filter(({ t }) => t.kind === 'town').sort((a, b) => b.t.price! - a.t.price! || this.rand() - 0.5);
-    const per = Math.max(1, Math.floor((towns.length * JK_DEAL_SHARE) / n));
+    const all = BOARD.map((t, i) => ({ t, i })).filter(({ t }) => t.kind === 'town');
+    const per = Math.max(1, Math.floor((all.length * JK_DEAL_SHARE) / n));
+    // 开局头一场要打的地空着不分（负责人 2026-12-11）
+    s.fallQ ??= fallOrder(() => this.rand());
+    const first = new Set(FALL_ORDER[s.fallQ[0]]?.names ?? []);
+    const towns = all.filter(({ t }) => !first.has(t.name)).sort((a, b) => b.t.price! - a.t.price! || this.rand() - 0.5);
     const order = s.players.map((_, k) => k).sort(() => this.rand() - 0.5);
     const mine: number[][] = s.players.map(() => []);
     for (let r = 0; r < per; r++) {
@@ -178,7 +182,7 @@ export class Fuweng {
     // 地价不一样的差额用现银补齐（只补分到的地，柴进本来多带的钱照旧）
     const top = Math.max(...s.players.map((_, k) => this.estateOf(k)));
     s.players.forEach((p, k) => (p.cash += top - this.estateOf(k)));
-    this.log(`开局分了家产：每家 ${per} 块州县，楼从空地到${LEVEL_NAMES[JK_DEAL_TOP]}高高低低，每家的层数一样；地价和楼钱少的多给现银补齐，剩下 ${towns.length - per * n} 块还空着。`);
+    this.log(`开局分了家产：每家 ${per} 块州县，楼从空地到${LEVEL_NAMES[JK_DEAL_TOP]}高高低低，每家的层数一样；地价和楼钱少的多给现银补齐，剩下 ${all.length - per * n} 块还空着（${[...first].join('、')}马上要打仗，没人要）。`);
   }
 
   /** 这一局打了几轮（直接从靖康以后开局的从第 97 轮算第 1 轮） */
