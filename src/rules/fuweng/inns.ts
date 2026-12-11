@@ -124,7 +124,11 @@ export const innMethods = {
     return this.ask({
       kind: 'boat', who, title: '号箭送船',
       text: `朱贵在水亭上射出一支响箭，对港芦苇里摇出一只快船。可以坐船顺水去一处水边（一路往前走，经过梁山泊照领银子，到了照常买地、交过路银），也可以留在店里照应。`,
-      options: [...dests.map((k) => ({ key: String(k), label: `坐船去${BOARD[k].name}（${(k - i + n) % n} 步）` })), { key: 'no', label: '留在店里' }],
+      // 负责人 2026-12-11：每个去处写明是谁的地
+      options: [...dests.map((k) => {
+        const o = this.s.owner[k], whose = o === who ? '，自家的' : o !== null && o !== undefined ? `，${this.s.players[o].name}的` : BOARD[k].price ? '，没主' : '';
+        return { key: String(k), label: `坐船去${BOARD[k].name}（${(k - i + n) % n} 步${whose}）` };
+      }), { key: 'no', label: '留在店里' }],
     });
   },
 };
