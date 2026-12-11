@@ -1,6 +1,6 @@
 // 水浒大富翁·靖康以后（§15.43）
 import { describe, expect, it } from 'vitest';
-import { BAR_MAX, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, DRAG_MAX, Fuweng, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
+import { BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, DRAG_MAX, Fuweng, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
 
 const seats = (n: number) => (['songjiang', 'wusong', 'linchong', 'luzhishen', 'wuyong', 'daizong', 'shiqian', 'chaijin'] as const).slice(0, n).map((hero) => ({ hero, human: false }));
 
@@ -205,6 +205,25 @@ describe('水浒大富翁 · 靖康以后战役', () => {
     expect(g.s.bar).toBe(-BAR_MAX);
   });
 
+  it('捐钱平分给所有战役，真去打的全归这一场；都推战力条；战力条越偏金倒数越快', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 35, board: 'big', jk: 'late' });
+    g.s.fronts = [];
+    const a = g.newFront([BIG_BOARD.findIndex((t) => t.name === '青州')], 'jin', 'jin', '测试'), b = g.newFront([BIG_BOARD.findIndex((t) => t.name === '登州')], 'jin', 'jin', '测试');
+    g.s.fronts.push(a, b);
+    g.s.bar = 0;
+    g.heroWar('song', 1, 1);
+    expect(a.song).toBeCloseTo(0.5);
+    expect(b.song).toBeCloseTo(0.5);
+    expect(a.credit[1][0]).toBeCloseTo(0.5);
+    expect(g.s.bar).toBeCloseTo(BAR_PER_PT);
+    g.heroWar('jin', 2, 2, a);
+    expect(a.jin).toBe(2);
+    expect(b.jin).toBe(0);
+    expect(warPace(-10)).toBe(2);
+    expect(warPace(0)).toBe(1);
+    expect(warPace(10)).toBe(0.5);
+  });
+
   it('前 48 轮同时打两场：头一场打到一半才开第二场', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 33, board: 'big', jk: 'late' });
     g.s.fronts = [];
@@ -230,7 +249,7 @@ describe('水浒大富翁 · 靖康以后战役', () => {
     let k = 0;
     while (g.s.phase !== 'over' && !g.s.stale && k++ < 200000) g.aiStep();
     expect(g.s.stale).toBe(true);
-    expect(g.s.round).toBeLessThan(JK_STALE + 12);
+    expect(g.s.round).toBeLessThan(JK_STALE + 24);
     expect(g.s.fallQ?.length).toBe(0);
   });
 });

@@ -207,11 +207,7 @@ export const convoyMethods = {
     if (m.front) {
       // 前线军饷送到：金国 -1，最急的战区宋军多撑 2 个月（§15.43）
       this.repFx(who, 'jin', -1);
-      const f = [...(this.s.fronts ?? [])].sort((a, b) => a.left - b.left)[0];
-      if (f) {
-        this.warAdd(f, 'song', 3, who);
-        this.log(`${p.name}送到的军饷到了${f.tiles.map((i: number) => BOARD[i].name).join('、')}的宋军手里，宋战功 +3（宋 ${f.song} : 金 ${f.jin}）。`);
-      }
+      if (this.s.fronts?.length) this.log(`${p.name}送到的军饷到了前线宋军手里，${this.heroWar('song', 3, who)}。`);
     }
   },
 };

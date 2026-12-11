@@ -3,7 +3,7 @@
 import { mapFromJson, cropMap, type MapJson } from '../../formats/map.ts';
 import type { Frame } from '../../formats/image.ts';
 import { recolorLut, type RecolorGroup } from '../../packs/recolor.ts';
-import { BIG_BOARD, BIG_BOARD_V1, BOARD, GROUP_COLORS, inWater, RUAN_WATER, SMALL_BOARD_V1, levelName, type GameState, type HeroId, zoneOf } from '../../rules/fuweng/index.ts';
+import { BIG_BOARD, BIG_BOARD_V1, BOARD, GROUP_COLORS, inWater, RUAN_WATER, SMALL_BOARD_V1, levelName, pts, type GameState, type HeroId, zoneOf } from '../../rules/fuweng/index.ts';
 import { frameToCanvas, manClassOf, type Assets } from '../assets.ts';
 import { cellToWorld, worldToCell, HALF_H, HALF_W } from '../iso.ts';
 import { packFaceUrl } from '../packs.ts';
@@ -77,7 +77,7 @@ const span = (s: number): [number, number] => (s === 0 ? [0, 3] : s === SIDE ? [
 /** 靖康以后地名牌上的「战区 N 月」「废墟」（§15.43） */
 export function warTag(s: GameState, i: number): string {
   const f = s.fronts?.find((x) => x.tiles.includes(i));
-  if (f) return `战 宋${f.song}:金${f.jin} 剩${f.left}月`;
+  if (f) return `战 宋${pts(f.song)}:金${pts(f.jin)} 剩${Math.ceil(f.left)}月`;
   if (s.owner[i] === null && s.ruin?.[i]) return '废墟';
   return '';
 }
