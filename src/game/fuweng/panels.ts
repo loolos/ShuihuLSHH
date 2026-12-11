@@ -1,6 +1,6 @@
 // 水浒大富翁界面（§15.42）：画面各块：格子棋盘、中间的操作区、格子说明、各家面板、记录。
 // 这些方法装到 FuwengUI.prototype 上（ui.ts 末尾），this 就是界面；拆文件只是为了好找。
-import { ARREST_P, BOARD, OWN_RENT_SHARE, OWN_SALT_MIN, OWN_SALT_OFF, POT_NEED, POT_ROLL, POT_WANTED, BREAK_NEED, BRIBE_COST, DONATE_PLACES, EVENTS, INN_TRICK_P, LULIN_FOE_ROB, PASS_GO, RAID_COST, RAID_FEE, RAID_LEVEL, RAID_REP, REP_TOP, SEAL_COST, SEAL_REP, SEIZE_DEF, TIGER_LOSS, TIGER_NEED, TIGER_REWARD, ZHUGUI_GOV, ZHUGUI_MAX, ZHUGUI_PCT, SHANG_INN_BONUS, SHANG_PORTS, TAKEOVER_REP, WATER_TILES, inWater, BUILD_COST, CARDS, EXPAND_COST, EXPAND_NAMES, type Faction, FACTION_NAMES, FRAME_COST, FRAME_HIT, GROUP_COLORS, heroOf, LEVEL_NAMES, levelName, MAX_LEVEL, MISSIONS, missionTurns, SALT_BUY_AT, SALT_BUY_NOTE, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE } from '../../rules/fuweng/index.ts';
+import { ARREST_P, BOARD, OWN_RENT_SHARE, OWN_SALT_MIN, OWN_SALT_OFF, POT_NEED, POT_ROLL, POT_WANTED, BREAK_NEED, BRIBE_COST, DONATE_PLACES, EVENTS, INN_TRICK_P, LULIN_FOE_ROB, PASS_GO, RAID_COST, RAID_FEE, RAID_LEVEL, RAID_REP, REP_TOP, SEAL_COST, SEAL_REP, SEIZE_DEF, TIGER_LOSS, TIGER_NEED, TIGER_REWARD, ZHUGUI_GOV, ZHUGUI_MAX, ZHUGUI_PCT, SHANG_INN_BONUS, SHANG_PORTS, TAKEOVER_REP, WATER_TILES, inWater, BUILD_COST, CARDS, EXPAND_COST, EXPAND_NAMES, type Faction, FACTION_NAMES, FRAME_COST, FRAME_HIT, GROUP_COLORS, heroOf, LEVEL_NAMES, levelName, MAX_LEVEL, MISSIONS, missionOpen, missionTurns, SALT_BUY_AT, SALT_BUY_NOTE, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE } from '../../rules/fuweng/index.ts';
 import { music } from '../music.ts';
 import { boardSide, type RouteView, tileCell } from './board.ts';
 import { DICE, el, FACTION_SHORT, loadJson, type Prefs, PREFS_KEY, saveJson, SEAT_COLORS } from './common.ts';
@@ -351,7 +351,7 @@ export const panelMethods = {
     }
     if (t.kind === 'card') box.append(el('div', 'fw-rent', `共 ${CARDS[t.deck!].length} 张，抽完重洗`));
     for (const m of MISSIONS) {
-      if (m.from === t.name) box.append(el('div', 'fw-rent', `接镖：${m.name}，送到${m.to}${m.via ? `（取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${g.missionPay(m)} 两${m.yin ? `、盐引 ${m.yin} 张` : ''}`));
+      if (m.from === t.name && missionOpen(m, g.s.round)) box.append(el('div', 'fw-rent', `接镖：${m.name}，送到${m.to}${m.via ? `（取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${g.missionPay(m)} 两${m.yin ? `、盐引 ${m.yin} 张` : ''}`));
     }
     if (SALT_BUY_AT.includes(t.name)) box.append(el('div', 'fw-rent', `${SALT_BUY_NOTE[t.name]}：买盐引，每张 ${g.saltPrice} 两（地主自己买每张便宜 ${g.saltAt(OWN_SALT_OFF)} 两，最低 ${g.saltAt(OWN_SALT_MIN)} 两）`));
     if (SALT_SELL_AT.includes(t.name)) box.append(el('div', 'fw-rent', `${SALT_SELL_NOTE[t.name]}：盐引兑出每张 ${g.saltPrice + g.saltAt(SALT_PROFIT)} 两（商帮 +2 以上再多 ${g.saltAt(20)} 两；地主自己兑再多 ${g.saltAt(OWN_SALT_OFF)} 两）`));
@@ -404,7 +404,7 @@ export const panelMethods = {
     } else if (t.kind === 'tax' && me >= 0) lines.push(`你停下要交课税 ${s.players[me].rep.gov >= 2 ? 0 : g.taxOf(i, me)} 两`);
     else lines.push(t.note.split('。')[0] + '。');
     const extra: string[] = [];
-    for (const m of MISSIONS) if (m.from === t.name) extra.push(`可接${m.name}`);
+    for (const m of MISSIONS) if (m.from === t.name && missionOpen(m, g.s.round)) extra.push(`可接${m.name}`);
     if (SALT_BUY_AT.includes(t.name)) extra.push(`买盐引 ${g.saltPrice} 两一张`);
     if (SALT_SELL_AT.includes(t.name)) extra.push(`兑盐引 ${g.saltPrice + g.saltAt(SALT_PROFIT)} 两一张`);
     if (DONATE_PLACES[t.name] && g.open('power')) extra.push(`可结交${FACTION_NAMES[DONATE_PLACES[t.name].f]}`);

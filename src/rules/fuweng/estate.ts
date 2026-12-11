@@ -16,6 +16,9 @@ export const SAVE_PAYERS = 3;
 export const POT_SHARE = 0.5, POT_ROLL = 400, POT_NEED = 4, POT_WANTED = 1;
 /** 传闻「方田均税」（负责人 2026-12-07）：每家按地产（地价 + 建筑花费）交 LAND_TAX_PCT，其中 LAND_TAX_POT 进黄泥冈 */
 export const LAND_TAX_PCT = 0.05, LAND_TAX_POT = 0.25;
+/** 岁修（负责人 2026-12-11：让钱流出去）：从第二年起每年正月，二级以上的楼按「盖楼钱（跟物价）× 级数」的 SUIXIU_PCT 交修缮钱，
+ *  银子交给官府、不进黄泥冈；现银不够修的那处塌一级（不卖地凑钱） */
+export const SUIXIU_PCT = 0.05, SUIXIU_LEVEL = 2;
 /** 停在自家盖满的州县：佃户交租，收这块地过路银的 OWN_RENT_SHARE（负责人 2026-12-07） */
 export const OWN_RENT_SHARE = 0.25;
 
@@ -274,6 +277,40 @@ export const estateMethods = {
     if (got < n) this.log(`${this.s.players[who].name}只凑出 ${got} 两${to === null ? '' : `给${this.s.players[to].name}`}。`, who);
     if (to === null) this.potIn(got, share);
     else this.cash(to, got);
+  },
+
+  /** 每年正月岁修，见 SUIXIU_PCT */
+  suixiu(this: Fuweng): void {
+    const s = this.s;
+    let any = false;
+    s.players.forEach((p, k) => {
+      if (p.out) return;
+      const lots = BOARD.map((_, i) => i).filter((i) => s.owner[i] === k && s.level[i] >= SUIXIU_LEVEL);
+      if (!lots.length) return;
+      any = true;
+      let paid = 0;
+      const fixed: string[] = [], fell: string[] = [];
+      for (const i of lots) {
+        const n = this.suixiuOf(i);
+        if (p.cash >= n) {
+          this.cash(k, -n);
+          paid += n;
+          fixed.push(`${BOARD[i].name} ${n} 两`);
+        } else {
+          const from = levelName(i, s.level[i], this.isAlt(i));
+          s.level[i]--;
+          fell.push(`${BOARD[i].name}的${from}`);
+        }
+      }
+      if (paid) this.log(`${p.name}岁修 ${fixed.length} 处楼宇，交修缮钱共 ${paid} 两（${fixed.join('、')}）。`, k);
+      if (fell.length) this.log(`${p.name}现银不够修，${fell.join('、')}年久失修塌了一级。`, k);
+    });
+    if (any) this.event(s.turn, '正月岁修', `新年开春，各家二级以上的楼要修缮：按盖楼钱 × 级数的 ${Math.round(SUIXIU_PCT * 100)}% 交给官府，现银不够修的塌一级。`);
+  },
+
+  /** 这处楼今年岁修要交多少 */
+  suixiuOf(this: Fuweng, i: number): number {
+    return Math.max(5, Math.round((this.inf(levelCost(i)) * this.s.level[i] * SUIXIU_PCT) / 5) * 5);
   },
 
   /** 拆光建筑、典当全部地产能换回多少（照 settleDebt 的退价） */

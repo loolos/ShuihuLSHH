@@ -725,6 +725,7 @@ export class Fuweng {
     s.salt = Math.max(SALT_MIN, Math.min(SALT_MAX, s.salt + drift));
     // 分批开放：到了那个月弹一张「新玩法」卡
     for (const u of UNLOCK_NOTES) if (u.round === s.round) this.event(s.turn, `${this.date} · 新玩法`, u.text);
+    if (s.round > 12 && (s.round - 1) % 12 === 0) this.suixiu();
     const f = this.festival;
     if (!f) return;
     this.event(s.turn, `${this.date} · ${f.name}`, `${f.text}本月：${f.rule}。`);
