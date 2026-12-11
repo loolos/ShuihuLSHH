@@ -14,9 +14,9 @@ export type Zone = 'song' | 'jin' | 'free';
 export const ZONE_NAMES: Record<Zone, string> = { song: '宋', jin: '金', free: '无主' };
 
 const S = 'song', J = 'jin', F = 'free';
-/** 第 97 轮每块地的归属；表里没有的（山寨等）永远无主 */
+/** 第 97 轮每块地的归属（负责人 2026-12-11：一开始没有金区，北边也要先打成战区才归金）；表里没有的（山寨等）永远无主 */
 export const ZONE_START: Record<string, Zone> = {
-  蓟州: J, 沧州: J,
+  蓟州: S, 沧州: S,
   曾头市: S, 高唐州: S, 孟州: S, 十字坡酒店: S, 快活林: S, 登州: S, 青州: S, 清风寨: S, 大名府: S,
   阳谷县: S, 景阳冈: S, 史家村: S, 华州: S, 东京: S, 揭阳镇: S, 江州: S, 无为军: S, 浔阳楼: S,
 };
@@ -27,6 +27,8 @@ export const ZONE_START: Record<string, Zone> = {
  * after：必须排在第几项后面（同一块地先成无主、再归金）。
  */
 export const FALL_ORDER: { names: string[]; to: Zone; why: string; after?: number }[] = [
+  { names: ['蓟州'], to: J, why: '金兵北撤，先占了燕山府路的蓟州' },
+  { names: ['沧州'], to: J, why: '河北东路告急，沧州失守' },
   { names: ['曾头市'], to: J, why: '金兵北撤，顺手占了曾头市' },
   { names: ['高唐州'], to: J, why: '金兵渡河，高唐州失守' },
   { names: ['孟州', '十字坡酒店', '快活林'], to: F, why: '河南大乱，孟州一带官府跑散了' },
@@ -36,7 +38,7 @@ export const FALL_ORDER: { names: string[]; to: Zone; why: string; after?: numbe
   { names: ['阳谷县', '景阳冈'], to: J, why: '金兵南下，阳谷县一带失守' },
   { names: ['史家村', '华州'], to: F, why: '陕西战乱，华州官府逃散' },
   { names: ['东京'], to: J, why: '宗泽死后东京守不住，金兵进了城' },
-  { names: ['史家村', '华州'], to: J, why: '富平一败，陕西归金', after: 7 },
+  { names: ['史家村', '华州'], to: J, why: '富平一败，陕西归金', after: 9 },
 ];
 
 /** 这一局金兵进攻的先后：照历史，相邻的各有一半机会对调（不破坏 after） */
@@ -56,7 +58,8 @@ export const hasJk = (s: GameState) => !!s.jk;
 /** 已经进入靖康以后 */
 export const inJk = (s: GameState) => !!s.jk && s.round >= JK_START;
 /** 进入边境拉锯了 */
-export const inStale = (s: GameState) => !!s.jk && s.round >= JK_STALE;
+/** 拉锯开始了没有：沦陷表上的战役全打完就开始（负责人 2026-12-11），不看回合 */
+export const inStale = (s: GameState) => !!s.jk && !!s.stale;
 /** 这一局最后一轮 */
 export const lastRound = (s: GameState) => s.rounds || (s.jk ? JK_END : JK_START - 1);
 /** 第几段（1–3；靖康以前 0） */

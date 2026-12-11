@@ -171,6 +171,8 @@ export interface GameState {
   merit?: Record<number, number>;
   /** 前 48 轮金兵还没打的（FALL_ORDER 序号，按这局的先后） */
   fallQ?: number[];
+  /** 沦陷表打完，进入宋金拉锯（§15.43，负责人 2026-12-11：不等第 145 轮） */
+  stale?: boolean;
   pot: number;
   phase: Phase;
   dice: number[];

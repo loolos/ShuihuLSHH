@@ -42,7 +42,7 @@ describe('水浒大富翁 · 靖康以后', () => {
       g.aiStep();
       if (g.s.round === JK_START && !sawJk) {
         sawJk = true;
-        expect(zoneOf(g.s, at('蓟州'))).toBe('jin');
+        expect(zoneOf(g.s, at('蓟州'))).toBe('song');
         expect(zoneOf(g.s, at('东京'))).toBe('song');
         expect(zoneOf(g.s, at('梁山泊'))).toBeDefined();
       }
@@ -65,8 +65,11 @@ describe('水浒大富翁 · 靖康以后', () => {
 });
 
 describe('水浒大富翁 · 靖康以后各区声望', () => {
+  const at0 = (n: string) => BIG_BOARD.findIndex((t) => t.name === n);
   const mk = () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 9, board: 'big', jk: 'late' });
+    g.s.fronts = [];
+    g.s.zone = { [at0('蓟州')]: 'jin' };
     return g;
   };
   const at = (n: string) => BIG_BOARD.findIndex((t) => t.name === n);
@@ -174,6 +177,7 @@ describe('水浒大富翁 · 靖康以后战役', () => {
     const f = front(g, [i], 1);
     f.song = 50;
     g.s.round = JK_STALE + 1;
+    g.s.stale = true;
     g.frontMonth();
     expect(zoneOf(g.s, i)).toBe('song');
     const f2 = front(g, [j], 1);
@@ -210,11 +214,13 @@ describe('水浒大富翁 · 靖康以后战役', () => {
     expect(g.shangAt(0, zt)).toBe(0);
   });
 
-  it('电脑对打：前 48 轮沦陷表基本打完', () => {
+  it('电脑对打：沦陷表打完马上进入拉锯，弹「宋金对峙」', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 17, board: 'big', jk: 'late' });
     let k = 0;
-    while (g.s.phase !== 'over' && g.s.round < JK_STALE && k++ < 200000) g.aiStep();
-    if (g.s.phase !== 'over') expect((g.s.fallQ?.length ?? 0) + (g.s.fronts?.length ?? 0)).toBeLessThanOrEqual(3);
+    while (g.s.phase !== 'over' && !g.s.stale && k++ < 200000) g.aiStep();
+    expect(g.s.stale).toBe(true);
+    expect(g.s.round).toBeLessThan(JK_STALE + 12);
+    expect(g.s.fallQ?.length).toBe(0);
   });
 });
 
@@ -223,6 +229,8 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
   it('括钱按金区地产收、金国 +2 减半；花石纲停了、开前线军饷', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 21, board: 'big', jk: 'late' });
     const i = at('蓟州');
+    g.s.fronts = [];
+    g.s.zone = { [i]: 'jin' };
     g.s.owner[i] = 0;
     g.s.owner[at('江州')] = 1;
     const c0 = g.s.players[0].cash, c1 = g.s.players[1].cash;
