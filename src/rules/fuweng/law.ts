@@ -2,6 +2,7 @@
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
 import { BOARD, JAIL } from './board.ts';
 import { REP_TOP } from './factions.ts';
+import { inJk, zoneOf } from './zones.ts';
 import type { Fuweng } from './game.ts';
 import type { Player, Prompt, PromptRules, StepResult } from './types.ts';
 
@@ -11,6 +12,8 @@ export const BOUNTY_PER_STAR = 80;
 export const BOUNTY_STAR_K = [0, 1, 2.5, 4.5, 7, 10, 13.5];
 /** 被通缉的停在别人州县上，每颗星被官差认出来押进牢城营的机会（原 12%，负责人 2026-12-05 嫌坐牢太多） */
 export const ARREST_P = 0.06;
+/** 靖康以后（§15.43）：宋区里金国声望几点起算金国细作、金区里宋廷声望几点起算宋朝细作（到这一点算一星，每多一点多一星） */
+export const JIN_SPY = 2, SONG_SPY = 3;
 /** 官差在谁的州县上拿住人，地主每颗星领的举报赏（官府出钱；负责人 2026-12-05） */
 export const REPORT_REWARD = 50;
 /** 窝藏逃犯（负责人 2026-12-08）：通缉几星以上的人停在别家州县，地主可以窝藏；窝主钱是过路银的几倍、最少多少（随物价） */
@@ -82,6 +85,23 @@ export const lawMethods = {
   /** 通缉 星级 */
   wanted(this: Fuweng, who: number): number {
     return Math.max(0, -this.s.players[who].rep.gov);
+  },
+
+  /**
+   * 停在 i 时谁会来拿、按几星算（§15.43 各区声望作用不同）：靖康以前就是官府通缉。
+   * 宋区：宋廷通缉，金国 +2 以上算金国细作（金国每多 1 多一星）；金区：金国 -1 以下被金兵拿，宋廷 +3 以上算宋朝细作；无主区没人拿。
+   */
+  lawAt(this: Fuweng, who: number, i: number): { stars: number; by: 'song' | 'jin'; spy: boolean } {
+    const r = this.s.players[who].rep, z = zoneOf(this.s, i);
+    if (!z || z === 'song') {
+      const spy = z ? Math.max(0, r.jin - JIN_SPY + 1) : 0, base = this.wanted(who);
+      return { stars: Math.max(base, spy), by: 'song', spy: spy > base };
+    }
+    if (z === 'jin') {
+      const spy = Math.max(0, r.gov - SONG_SPY + 1), base = Math.max(0, -r.jin);
+      return { stars: Math.max(base, spy), by: 'jin', spy: spy > base };
+    }
+    return { stars: 0, by: 'song', spy: false };
   },
 
   /** 打点出狱要多少（负责人 2026-12-06：官府 -4 不再另外翻倍，星数倍数已经够了） */
@@ -172,7 +192,7 @@ export const lawMethods = {
   /** 停下第 1 步：被通缉的停在别人买下的州县上，可能被地主举报、官差拿人 */
   arrestStep(this: Fuweng, who: number): StepResult {
     const s = this.s, p = s.players[who], t = BOARD[p.pos];
-    const stars = this.wanted(who), owner = s.owner[p.pos];
+    const stars = this.lawAt(who, p.pos).stars, owner = s.owner[p.pos];
     if (!stars || !this.open('law') || this.isFest('yuanxiao') || t.kind !== 'town' || owner === null || owner === who) return 'go';
     // 负责人 2026-12-08：通缉 5、6 星的要犯可以求地主窝藏（多交窝主钱代替过路银，官差这回不拿）；问的是逃犯自己，地主绿林 +1、不扣官府
     const o = s.players[owner];
@@ -222,10 +242,13 @@ export const lawMethods = {
   arrestRoll(this: Fuweng, who: number): StepResult {
     const s = this.s, p = s.players[who], t = BOARD[p.pos];
     // 通缉：停在别人买下的州县上（没主的不拿，负责人 2026-12-05），每颗星 ARREST_P 的机会被地主举报、官差拿人；元宵金吾不禁
-    const stars = this.wanted(who), owner = s.owner[p.pos]!;
+    const { stars, by, spy } = this.lawAt(who, p.pos), owner = s.owner[p.pos]!;
     if (this.rand() >= ARREST_P * Math.min(3, stars)) return 'go';
-    this.event(who, '官差拿人', `${p.name}是通缉${'★'.repeat(stars)}的要犯，停在${s.players[owner].name}的${t.name}，被${s.players[owner].name}对着官府张贴的海捕文书（通缉告示）认了出来，报了官。`);
-    if (p.shield) {
+    const on = s.players[owner].name;
+    if (by === 'jin') this.event(who, '金兵拿人', spy ? `${p.name}在宋廷那边名声太响，停在${on}的${t.name}，被${on}当成宋朝细作报给了金营。` : `${p.name}得罪了金人（金国声望 ${p.rep.jin}），停在${on}的${t.name}，被${on}报给了金营。`);
+    else if (spy) this.event(who, '拿金国细作', `${p.name}跟金人走得太近（金国声望 +${p.rep.jin}），停在${on}的${t.name}，被${on}当成金国细作报了官。`);
+    else this.event(who, '官差拿人', `${p.name}是通缉${'★'.repeat(stars)}的要犯，停在${on}的${t.name}，被${on}对着官府张贴的海捕文书（通缉告示）认了出来，报了官。`);
+    if (p.shield && by === 'song') {
       p.shield = 0;
       this.log(`高知府打过招呼，官差收了文书没拿${p.name}。`, who);
       return 'go';
@@ -236,7 +259,7 @@ export const lawMethods = {
     }
     // 地主领举报赏（官府出钱）
     const reward = this.starPay(REPORT_REWARD, stars);
-    this.log(`${s.players[owner].name}举报有功，官府赏 ${reward} 两。`, owner);
+    this.log(`${s.players[owner].name}举报有功，${by === 'jin' ? '金营' : inJk(s) ? '宋廷' : '官府'}赏 ${reward} 两。`, owner);
     this.cash(owner, reward);
     this.grudge(who, owner, reward, '举报他让官差拿人');
     // 负责人 2026-12-06：被拿也得先交过路银（原先这回不交）

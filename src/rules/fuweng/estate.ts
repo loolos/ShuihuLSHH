@@ -2,6 +2,7 @@
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
 import { BIG_INN_MULT, BOARD, CAMP_ROB_PCT, INN_TRICK_P, LEVEL_MULT, levelCost, levelName, maxLevelOf, type TileKind } from './board.ts';
 import { REP_TOP } from './factions.ts';
+import { zoneOf } from './zones.ts';
 import type { Fuweng } from './game.ts';
 import { CHAIJIN_RATE, SHIQIAN_DODGE, SONGJIANG_AID_LULIN_CAP } from './heroes.ts';
 
@@ -21,6 +22,9 @@ export const LAND_TAX_PCT = 0.05, LAND_TAX_POT = 0.25;
 export const SUIXIU_PCT = 0.05, SUIXIU_LEVEL = 2;
 /** 停在自家盖满的州县：佃户交租，收这块地过路银的 OWN_RENT_SHARE（负责人 2026-12-07） */
 export const OWN_RENT_SHARE = 0.25;
+
+/** 靖康以后各区声望够了过路银打几折（§15.43） */
+export const ZONE_RENT_RATE = 0.9;
 
 export const estateMethods = {
   /** 某组的格子 */
@@ -81,7 +85,7 @@ export const estateMethods = {
       return this.s.players[o].hero === 'luzhishen' ? r * 2 : r;
     }
     // 商帮 -2 以下：客商绕着走，酒店过路银减半（负责人 2026-12-05）
-    if (t.kind === 'inn') return Math.round(roll * (this.countKind(o, 'inn') >= 2 ? 12 : 5) * (this.isFest('yuanxiao') ? 2 : 1) * ex * (this.s.players[o].rep.shang <= -REP_TOP ? 0 : this.s.players[o].rep.shang <= -2 ? 0.5 : 1));
+    if (t.kind === 'inn') return Math.round(roll * (this.countKind(o, 'inn') >= 2 ? 12 : 5) * (this.isFest('yuanxiao') ? 2 : 1) * ex * (this.shangAt(o, i) <= -REP_TOP ? 0 : this.shangAt(o, i) <= -2 ? 0.5 : 1));
     return 0;
   },
 
@@ -92,7 +96,17 @@ export const estateMethods = {
     let n = this.rent(i, s.dice.reduce((a, b) => a + b, 0) || 7);
     if (t.kind === 'camp' && p.rep.lulin >= 2) n = Math.ceil(n / 2);
     if (s.players[o].jail) n = Math.ceil(n / 2);
+    const zr = this.zoneRent(who, i);
+    if (zr) n = Math.ceil(n * ZONE_RENT_RATE);
     return n;
+  },
+
+  /** 靖康以后（§15.43）：金区金国 +2 以上、无主区（山寨除外，山寨另有绿林减半）绿林 +2 以上过路银九折；返回说法，不打折返回空串 */
+  zoneRent(this: Fuweng, who: number, i: number): string {
+    const p = this.s.players[who], z = zoneOf(this.s, i);
+    if (z === 'jin' && p.rep.jin >= 2) return `金人认得${p.name}，过路银打九折。`;
+    if (z === 'free' && BOARD[i].kind !== 'camp' && p.rep.lulin >= 2) return `无主之地绿林说了算，${p.name}过路银打九折。`;
+    return '';
   },
 
   payRent(this: Fuweng, who: number, i: number): void {
@@ -112,6 +126,11 @@ export const estateMethods = {
       // 负责人 2026-12-05：地主坐牢，没人张罗，过路银减半
       n = Math.ceil(n / 2);
       this.log(`${owner.name}还在牢城营里，${t.name}没人张罗，过路银减半。`, who);
+    }
+    const zr = this.zoneRent(who, i);
+    if (zr) {
+      n = Math.ceil(n * ZONE_RENT_RATE);
+      this.log(zr, who);
     }
     // 负责人 2026-12-10：宋江及时雨，济困免租——四人局最后一名、五人以上最后两名停在宋江的地上，过路银减半，宋江绿林 +1（加到 +3 为止）
     if (owner.hero === 'songjiang' && !owner.out && o !== who) {
@@ -184,12 +203,12 @@ export const estateMethods = {
   /** 这一家在 i 加盖一级要花多少（柴进九折） */
   buildCost(this: Fuweng, i: number, who?: number): number {
     who ??= this.s.turn;
-    return Math.round(this.inf(levelCost(i)) * (this.s.players[who].hero === 'chaijin' ? CHAIJIN_RATE : 1) * (this.s.players[who].rep.shang >= REP_TOP ? 0.9 : 1));
+    return Math.round(this.inf(levelCost(i)) * (this.s.players[who].hero === 'chaijin' ? CHAIJIN_RATE : 1) * (this.shangAt(who, i) >= REP_TOP ? 0.9 : 1));
   },
 
   /** 商帮关系折扣：+4 以上九折，+2 以上九五折，-2 以下贵一成 */
   shangRate(this: Fuweng, who: number): number {
-    const r = this.s.players[who].rep.shang;
+    const r = this.shangAt(who);
     return r >= REP_TOP ? 0.9 : r >= 2 ? 0.95 : r <= -2 ? 1.1 : 1;
   },
 

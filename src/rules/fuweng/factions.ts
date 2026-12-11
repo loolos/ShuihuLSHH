@@ -5,7 +5,7 @@ import { JINGKANG_ROUND } from './calendar.ts';
 import type { Fuweng } from './game.ts';
 import { seizeValue } from './inns.ts';
 import type { Fight, GameState, Player, Prompt, PromptRules } from './types.ts';
-import { inJk } from './zones.ts';
+import { inJk, zoneOf } from './zones.ts';
 
 /** 三方势力：官府（负数 = 通缉星级）、绿林（各山头）、商帮（负责人 2026-12-05 换掉了柴家庄：买地、盐引、年租） */
 export type Faction = 'gov' | 'lulin' | 'shang' | 'jin';
@@ -45,6 +45,13 @@ export const TAKEOVER_RENTS = 3;
 export const LULIN_FOE_ROB = 100;
 
 export const factionMethods = {
+  /** 商帮在 i 管多大用（§15.43）：靖康以后出了宋区作用减半（只剩榷场），不在 i 就看人站在哪 */
+  shangAt(this: Fuweng, who: number, i?: number): number {
+    const p = this.s.players[who], r = p.rep.shang;
+    const z = zoneOf(this.s, i ?? p.pos);
+    return z && z !== 'song' ? Math.trunc(r / 2) : r;
+  },
+
   /** 绿林 +4 以上：用掉 1 点绿林，江湖眼线指路，这一步走几点自己定（2–12，负责人 2026-12-05）；不算对子 */
   canFixRoll(this: Fuweng): boolean {
     const s = this.s, p = this.cur;
@@ -108,7 +115,7 @@ export const factionMethods = {
 
   offerTakeover(this: Fuweng, who: number): 'go' | 'ask' {
     const s = this.s, p = s.players[who], i = p.pos, t = BOARD[i], o = s.owner[i];
-    if (!this.open('power') || p.rep.shang < TAKEOVER_REP || o === null || o === who || !['town', 'camp', 'inn'].includes(t.kind)) return 'go';
+    if (!this.open('power') || this.shangAt(who, i) < TAKEOVER_REP || o === null || o === who || !['town', 'camp', 'inn'].includes(t.kind)) return 'go';
     const cost = this.takeoverCost(i), rent = this.rentDue(who, i);
     if (p.cash < cost) return 'go';
     return this.ask({

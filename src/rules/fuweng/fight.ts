@@ -173,7 +173,7 @@ export const fightMethods = {
       if (f.troops) add(dParts, '调兵护纲', TROOP_POWER);
       if (P[f.def].rep.gov >= 2) add(dParts, '官府派兵接应', 1);
       // 负责人 2026-12-06：押运的商帮 +4 以上也 +1（纲里也有商货，客商盼世道太平）
-      if (P[f.def].rep.shang >= REP_TOP) add(dParts, '商帮雇人护纲', 1);
+      if (this.shangAt(f.def) >= REP_TOP) add(dParts, '商帮雇人护纲', 1);
       if (P[f.atk].rep.lulin >= 2) add(aParts, '绿林兄弟助阵', 1);
       // 负责人 2026-12-05：自己每有一座山寨，劫纲、劫寨时 +1；2026-12-10 改成扩成水寨（2 级）的才算
       add(aParts, `自家水寨 ${this.fightCamps(f.atk)} 座出人`, this.fightCamps(f.atk));
@@ -181,7 +181,7 @@ export const fightMethods = {
       if (P[f.def].rep.lulin >= 2) add(dParts, '绿林兄弟相助', 1);
       if (P[f.atk].rep.gov >= 2) add(aParts, '官府派人', 1);
       // 负责人 2026-12-06：商帮 +4 以上也 +1，客商盼着世道太平
-      if (P[f.atk].rep.shang >= REP_TOP) add(aParts, '商帮出资悬赏', 1);
+      if (this.shangAt(f.atk) >= REP_TOP) add(aParts, '商帮出资悬赏', 1);
     }
     const sum = (parts: string[]) => parts.reduce((t, x) => t + Number(x.split(' ').pop()), 0);
     return { a: sum(aParts), d: sum(dParts), aParts, dParts };

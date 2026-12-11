@@ -18,4 +18,5 @@ export * from './ai.ts';
 export * from './prompts.ts';
 export * from './inns.ts';
 export * from './zones.ts';
+export * from './war.ts';
 export { Fuweng } from './game.ts';

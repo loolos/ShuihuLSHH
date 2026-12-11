@@ -3,7 +3,7 @@
 import { mapFromJson, cropMap, type MapJson } from '../../formats/map.ts';
 import type { Frame } from '../../formats/image.ts';
 import { recolorLut, type RecolorGroup } from '../../packs/recolor.ts';
-import { BIG_BOARD, BIG_BOARD_V1, BOARD, GROUP_COLORS, inWater, RUAN_WATER, SMALL_BOARD_V1, levelName, type GameState, type HeroId, zoneOf } from '../../rules/fuweng/index.ts';
+import { BIG_BOARD, BIG_BOARD_V1, BOARD, GROUP_COLORS, inWater, RUAN_WATER, SMALL_BOARD_V1, levelName, monthsToChange, type GameState, type HeroId, WAR_WARN, zoneOf } from '../../rules/fuweng/index.ts';
 import { frameToCanvas, manClassOf, type Assets } from '../assets.ts';
 import { cellToWorld, worldToCell, HALF_H, HALF_W } from '../iso.ts';
 import { packFaceUrl } from '../packs.ts';
@@ -74,6 +74,13 @@ const span = (s: number): [number, number] => (s === 0 ? [0, 3] : s === SIDE ? [
  * 第 i 块地在 (SIDE + 1) × (SIDE + 1) 外圈上的行列（梁山泊在右下角，沿底边往左走）。
  * 按真实方位排的棋盘（2026-12-06 以后的小棋盘、大棋盘的格子图）要从南角往东（屏幕右边）走，行列对调（镜像）；旧存档的排法不对调。
  */
+/** 靖康以后地名牌上的「废墟」「战火将至」（§15.43） */
+export function warTag(s: GameState, i: number): string {
+  if (s.owner[i] === null && s.ruin?.[i]) return '废墟';
+  const m = s.zoneFlip?.[i] === undefined ? monthsToChange(s, BOARD[i].name) : null;
+  return m !== null && m <= WAR_WARN && s.round >= 97 ? '战火将至' : '';
+}
+
 export function tileCell(i: number): [row: number, col: number] {
   const S = BOARD.length / 4;
   const rc: [number, number] = i < S ? [S, S - i] : i < 2 * S ? [S - (i - S), 0] : i < 3 * S ? [0, i - 2 * S] : [i - 3 * S, S];
@@ -398,7 +405,7 @@ export class FuwengBoard {
     // 玩家是阮氏三雄：标出水边（负责人 2026-12-09）
     const water = s.players.some((p) => p.human && p.hero === 'ruan');
     // 靖康以后的宋、金归属（§15.43）
-    const zones = BOARD.map((t, i) => (t.price ? (zoneOf(s, i) ?? '') : '')).join(',');
+    const zones = BOARD.map((t, i) => (t.price ? `${zoneOf(s, i) ?? ''}${warTag(s, i)}` : '')).join(',');
     const key = `${s.owner.join(',')}|${s.level.join(',')}|${s.pot}|${this.selected}|${sealedNow}|${water}|${zones}`;
     if (this.layer && key === this.layerKey) return this.layer;
     const c = this.layer ?? document.createElement('canvas');
@@ -507,6 +514,9 @@ export class FuwengBoard {
       const sealed = (s.sealed?.[i] ?? 0) >= s.round;
       let sub = t.price ? (s.level[i] ? levelName(i, s.level[i], !!s.black?.[i]) : s.owner[i] === null ? `${t.price}` : '') : t.kind === 'pot' && s.pot ? `${s.pot} 两` : '';
       if (sealed) sub = `封到第 ${s.sealed[i]} 轮${sub ? ` · ${sub}` : ''}`;
+      // 靖康以后：废墟、战火将至（§15.43）
+      const wt = t.price ? warTag(s, i) : '';
+      if (wt) sub = `${wt}${sub ? ` · ${sub}` : ''}`;
       // 地理大地图比正方形棋盘大得多，地名牌放大一些
       ctx.save();
       ctx.translate(w.x, y);
