@@ -4,11 +4,16 @@ import { BOARD, LEVEL_NAMES, levelCost, levelName } from './board.ts';
 import { JINGKANG_ROUND } from './calendar.ts';
 import type { Fuweng } from './game.ts';
 import { seizeValue } from './inns.ts';
-import type { Fight, Player, Prompt, PromptRules } from './types.ts';
+import type { Fight, GameState, Player, Prompt, PromptRules } from './types.ts';
+import { inJk } from './zones.ts';
 
 /** 三方势力：官府（负数 = 通缉星级）、绿林（各山头）、商帮（负责人 2026-12-05 换掉了柴家庄：买地、盐引、年租） */
-export type Faction = 'gov' | 'lulin' | 'shang';
-export const FACTION_NAMES: Record<Faction, string> = { gov: '官府', lulin: '绿林', shang: '商帮' };
+export type Faction = 'gov' | 'lulin' | 'shang' | 'jin';
+export const FACTION_NAMES: Record<Faction, string> = { gov: '官府', lulin: '绿林', shang: '商帮', jin: '金国' };
+/** 靖康以后（§15.43）官府改叫宋廷；金国声望也从那时才有 */
+export const repName = (f: Faction, s: GameState) => (f === 'gov' && inJk(s) ? '宋廷' : FACTION_NAMES[f]);
+/** 这一局现在用得上的几种声望（界面、检查都按这个列） */
+export const factionsOf = (s: GameState): Faction[] => (inJk(s) ? ['gov', 'lulin', 'shang', 'jin'] : ['gov', 'lulin', 'shang']);
 /** 关系上下限（负责人 2026-12-05：±3 改成 ±5；2026-12-08 改成 ±6）；到 ±REP_TOP 有额外效果 */
 export const REP_MIN = -6, REP_MAX = 6, REP_TOP = 4;
 

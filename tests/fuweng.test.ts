@@ -35,8 +35,8 @@ describe('水浒大富翁 · 好汉开局关系（负责人 2026-12-07）', () =
     realHeroRep();
     try {
       const g = new Fuweng({ seats: seats(['songjiang', 'wusong']), rounds: 0, seed: 1 });
-      expect(g.s.players[0].rep).toEqual({ gov: 1, lulin: 1, shang: 1 });
-      expect(g.s.players[1].rep).toEqual({ gov: 0, lulin: 0, shang: 0 });
+      expect(g.s.players[0].rep).toEqual({ gov: 1, lulin: 1, shang: 1, jin: 0 });
+      expect(g.s.players[1].rep).toEqual({ gov: 0, lulin: 0, shang: 0, jin: 0 });
       for (const r of Object.values(HERO_REP)) for (const v of Object.values(r!)) expect(Math.abs(v!)).toBeLessThanOrEqual(1);
     } finally {
       neutralRep();
@@ -585,7 +585,7 @@ describe('水浒大富翁 · 江湖关系', () => {
     const old = structuredClone(g.s);
     (old.players[1].rep as Record<string, number>) = { gov: 0, lulin: 0, chai: 2 };
     const h = Fuweng.load(old);
-    expect(h.s.players[1].rep).toEqual({ gov: 0, lulin: 0, shang: 0 });
+    expect(h.s.players[1].rep).toEqual({ gov: 0, lulin: 0, shang: 0, jin: 0 });
   });
 });
 

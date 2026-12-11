@@ -148,6 +148,8 @@ export interface GameOptions {
   seed?: number;
   /** 棋盘大小，默认小棋盘 */
   board?: BoardId;
+  /** 靖康以后（§15.43，只有大棋盘）：full = 从第 1 轮打到第 192 轮；late = 直接从第 97 轮开局 */
+  jk?: 'full' | 'late';
 }
 
 export interface GameState {
@@ -157,6 +159,14 @@ export interface GameState {
   turn: number;
   round: number;
   rounds: number;
+  /** 靖康以后（§15.43）：有这一段就打到第 192 轮；late = 从第 97 轮开局 */
+  jk?: 'full' | 'late';
+  /** 玩家抗金、降金翻过的格子（格号 → 归属），盖过时间线 */
+  zoneFlip?: Record<number, import('./zones.ts').Zone>;
+  /** 战局时钟：金兵南下推迟了几个月（负数 = 提前）；好汉捐钱抗金、带路降金等会改它（负责人 2026-12-11） */
+  jkDelay?: number;
+  /** 每块地按时间线已经换了几次归属（地名 → 次数） */
+  zoneStep?: Record<string, number>;
   pot: number;
   phase: Phase;
   dice: number[];

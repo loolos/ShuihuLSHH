@@ -1,5 +1,5 @@
 // 水浒大富翁好汉平衡：电脑对打（从全部好汉里随机挑），打印每位好汉的平均名次、胜率、进前一半、平均身家、破产率（§15.42「平衡调整流程」）
-// 用法：node --experimental-transform-types tools/sim-fuweng.ts [局数] [轮数（0 = 打到靖康之变）] [big（40 格大棋盘、八家）] [-j 进程数]
+// 用法：node --experimental-transform-types tools/sim-fuweng.ts [局数] [轮数（0 = 打到靖康之变；192 = 打到绍兴四年、late = 从靖康以后开局，这两种只有大棋盘，§15.43）] [big（40 格大棋盘、八家）] [-j 进程数]
 // 名次：赢家第 1，其余没出局的按身家排，出局的按出局先后排在最后（越晚出局越靠前）。校准看平均名次（四家中间值 2.5、八家 4.5）
 import { fork } from 'node:child_process';
 import { availableParallelism } from 'node:os';
@@ -15,7 +15,8 @@ function run(from: number, to: number, rounds: number, board: 'small' | 'big'): 
     let r = seed * 7919 + 17;
     const rnd = () => ((r = (r * 1103515245 + 12345) % 2147483648) / 2147483648);
     const pick = [...ids].sort(() => rnd() - 0.5).slice(0, seats);
-    const g = new Fuweng({ seats: pick.map((hero) => ({ hero, human: false })), rounds, seed, board });
+    const jk = rounds === -1 ? 'full' : rounds === -2 ? 'late' : undefined;
+    const g = new Fuweng({ seats: pick.map((hero) => ({ hero, human: false })), rounds: Math.max(0, rounds), seed, board, ...(jk ? { jk } : {}) });
     const outAt = pick.map(() => Infinity);
     let k = 0;
     while (g.s.phase !== 'over' && k++ < 60000) {
@@ -40,7 +41,7 @@ if (args[0] === '--worker') {
   process.send!(run(Number(a), Number(b), Number(rr), bb === 'big' ? 'big' : 'small'));
   process.exit(0);
 }
-const games = Number(args[0] ?? 800), rounds = Number(args[1] ?? 30), board = args[2] === 'big' ? 'big' : 'small', seats = board === 'big' ? 8 : 4;
+const games = Number(args[0] ?? 800), rounds = args[1] === '192' ? -1 : args[1] === 'late' ? -2 : Number(args[1] ?? 30), board = args[2] === 'big' ? 'big' : 'small', seats = board === 'big' ? 8 : 4;
 const per = Math.ceil(games / jobs);
 const parts = await Promise.all(Array.from({ length: Math.min(jobs, games) }, (_, i) => new Promise<Record<string, Row>>((res) => {
   const a = i * per + 1, b = Math.min(games, (i + 1) * per);

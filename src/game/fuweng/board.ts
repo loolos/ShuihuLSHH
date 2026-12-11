@@ -3,7 +3,7 @@
 import { mapFromJson, cropMap, type MapJson } from '../../formats/map.ts';
 import type { Frame } from '../../formats/image.ts';
 import { recolorLut, type RecolorGroup } from '../../packs/recolor.ts';
-import { BIG_BOARD, BIG_BOARD_V1, BOARD, GROUP_COLORS, inWater, RUAN_WATER, SMALL_BOARD_V1, levelName, type GameState, type HeroId } from '../../rules/fuweng/index.ts';
+import { BIG_BOARD, BIG_BOARD_V1, BOARD, GROUP_COLORS, inWater, RUAN_WATER, SMALL_BOARD_V1, levelName, type GameState, type HeroId, zoneOf } from '../../rules/fuweng/index.ts';
 import { frameToCanvas, manClassOf, type Assets } from '../assets.ts';
 import { cellToWorld, worldToCell, HALF_H, HALF_W } from '../iso.ts';
 import { packFaceUrl } from '../packs.ts';
@@ -397,7 +397,9 @@ export class FuwengBoard {
     const sealedNow = BOARD.map((_, i) => ((s.sealed?.[i] ?? 0) >= s.round ? 1 : 0)).join('');
     // 玩家是阮氏三雄：标出水边（负责人 2026-12-09）
     const water = s.players.some((p) => p.human && p.hero === 'ruan');
-    const key = `${s.owner.join(',')}|${s.level.join(',')}|${s.pot}|${this.selected}|${sealedNow}|${water}`;
+    // 靖康以后的宋、金归属（§15.43）
+    const zones = BOARD.map((t, i) => (t.price ? (zoneOf(s, i) ?? '') : '')).join(',');
+    const key = `${s.owner.join(',')}|${s.level.join(',')}|${s.pot}|${this.selected}|${sealedNow}|${water}|${zones}`;
     if (this.layer && key === this.layerKey) return this.layer;
     const c = this.layer ?? document.createElement('canvas');
     c.width = WORLD_W;
@@ -540,6 +542,20 @@ export class FuwengBoard {
         ctx.fillStyle = '#fff';
         ctx.font = 'bold 19px "Noto Serif SC", "Songti SC", serif';
         ctx.fillText('水', -tw / 2 - 16, -1);
+      }
+      // 靖康以后：地名牌右边挂宋（红）、金（黑底金字）；无主不挂
+      const z = t.price ? zoneOf(s, i) : undefined;
+      if (z === 'song' || z === 'jin') {
+        ctx.beginPath();
+        ctx.arc(tw / 2 + 16, -2, 15, 0, Math.PI * 2);
+        ctx.fillStyle = z === 'song' ? '#b3261e' : '#22201c';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = z === 'song' ? '#f6d2c8' : '#e9c25a';
+        ctx.stroke();
+        ctx.fillStyle = z === 'song' ? '#fff' : '#e9c25a';
+        ctx.font = 'bold 19px "Noto Serif SC", "Songti SC", serif';
+        ctx.fillText(z === 'song' ? '宋' : '金', tw / 2 + 16, -1);
       }
       ctx.restore();
     });
