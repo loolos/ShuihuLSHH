@@ -239,6 +239,17 @@ describe('水浒大富翁 · 靖康以后战役', () => {
     expect(g.s.owner[near[0]]).toBe(o);
   });
 
+  it('改帮另一边：新的一边每加 1，原来那边记在他名下的扣 1', () => {
+    const g = mk(), zt = at('曾头市');
+    g.s.fronts = [];
+    const f = front(g, [zt], 5);
+    g.warAdd(f, 'jin', 2, 1);
+    const jin0 = f.jin;
+    g.warAdd(f, 'song', 3, 1);
+    expect(f.credit[1]).toEqual([3, 0]);
+    expect(f.jin).toBe(jin0 - 2);
+  });
+
   it('沦陷战宋领先：两边的地不变', () => {
     const g = mk(), zt = at('曾头市');
     g.s.fronts = [];
@@ -411,7 +422,9 @@ describe('水浒大富翁 · 抗金降金', () => {
     g.offerWar(1);
     pick(g, 'guide');
     expect(f.jin).toBe(2);
-    expect(f.credit[1]).toEqual([1, 2]);
+    // 改帮金：原来帮宋的 1 点扣掉
+    expect(f.song).toBe(0);
+    expect(f.credit[1]).toEqual([0, 2]);
   });
 
   it('宋江只能帮宋', () => {

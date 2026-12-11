@@ -143,7 +143,7 @@ export const warMethods = {
     const s = this.s, old = s.bar ?? BAR_START, now = Math.max(-BAR_MAX, Math.min(BAR_MAX, old + n));
     if (now === old) return;
     s.bar = now;
-    this.log(`${why}，战力条往${now > old ? '宋' : '金'}那边走了 ${Math.abs(now - old)}（现在${barText(now)}）。`);
+    this.log(`${why}，战力条往${now > old ? '宋' : '金'}那边走了 ${bar2(Math.abs(now - old))}（现在${barText(now)}）。`);
   },
 
   /** 前 48 轮同时最多几场：金很强（-6 以下）两场，不然一场一场打（负责人：前 48 轮金区慢慢往前推） */
@@ -220,7 +220,14 @@ export const warMethods = {
     if (side === 'song') { f.song += n; f.mSong += n; } else { f.jin += n; f.mJin += n; }
     if (who !== undefined) {
       const c = (f.credit[who] ??= [0, 0]);
-      c[side === 'song' ? 0 : 1] += n;
+      const me = side === 'song' ? 0 : 1, other = 1 - me;
+      c[me] += n;
+      // 改帮另一边：这个人原来给那边的战功每加 1 就扣 1，扣到 0 为止（负责人 2026-12-11）
+      const back = Math.min(n, c[other]);
+      if (back > 0) {
+        c[other] -= back;
+        if (side === 'song') { f.jin -= back; f.mJin = Math.max(0, f.mJin - back); } else { f.song -= back; f.mSong = Math.max(0, f.mSong - back); }
+      }
     }
   },
 
@@ -562,8 +569,11 @@ export const warMethods = {
 };
 
 /** 战力条的说法 */
+/** 战力条最多两位小数（负责人 2026-12-11） */
+export const bar2 = (x: number) => String(Math.round(x * 100) / 100);
 export function barText(b: number): string {
-  return b > 0 ? `宋强 ${b}` : b < 0 ? `金强 ${-b}` : '两边相持';
+  const r = Math.round(b * 100) / 100;
+  return r > 0 ? `宋强 ${bar2(r)}` : r < 0 ? `金强 ${bar2(-r)}` : '两边相持';
 }
 
 /** 一场战役的说法 */
@@ -600,7 +610,12 @@ export const warPrompts: PromptRules = {
         this.repFx(who, 'jin', 1);
       } else if (key === 'fight') {
         const x = this.die(), y = this.die(), { add, parts } = this.warBonus(who), army = this.warArmy();
-        this.beats.push({ t: 'dice', who, dice: [x, y] });
+        // 跟金兵比武也用对决画面（负责人 2026-12-11）
+        this.beats.push({
+          t: 'fight', who, title: `抗金 · ${names}`, atkWin: x + add > y + army,
+          atk: { ids: [who], label: '抗金', roll: x, power: add, parts },
+          def: { ids: [], npc: '金兵', label: '金兵', roll: y, power: army, parts: [`兵力 +${army}`] },
+        });
         p.drunk = undefined;
         const how = `${p.name}掷 ${x}${parts.map((q) => `，${q}`).join('')}，共 ${x + add}；金兵掷 ${y}，兵力 +${army}，共 ${y + army}`;
         if (x + add > y + army) {
