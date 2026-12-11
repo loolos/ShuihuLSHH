@@ -174,6 +174,12 @@ export const modalMethods = {
     const wrap = el('div', 'fw-modal fw-duelwrap fw-faceoff');
     const box = el('div', 'fw-duel');
     box.append(el('div', 'fw-duel-title', ask.title));
+    // 几个真人轮流：写明现在该谁选（负责人 2026-12-11：先是要劫纲 / 拿人的人，再是其余真人选帮哪边）
+    if (this.multi()) {
+      const who = el('div', 'fw-faceoff-who', `现在请玩家 ${this.playerNo(ask.who)} · ${P[ask.who].name}选${ask.kind === 'join' ? '帮哪边' : ask.kind === 'bounty' ? '拿不拿' : '劫不劫'}`);
+      who.style.borderColor = SEAT_COLORS[ask.who];
+      box.append(who);
+    }
     // 拿人、劫纲：只留头一句（谁、值多少），规则在提示里；再写胜算
     const head = ask.text.split('。').find((t) => t && !t.startsWith('花荣')) ?? '';
     const text = ask.kind === 'join' ? ask.text : `${ask.ranged ? '花荣隔空放箭射得着。' : ''}${head}。胜算约 ${Math.round(g.fightOdds(f) * 100)}%。`;
