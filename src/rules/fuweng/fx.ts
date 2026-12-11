@@ -5,6 +5,8 @@ import { CARDS } from './cards.ts';
 import { ROBIN_SHARE } from './economy.ts';
 import { EVENTS, type Fx, type PlaceEvent } from './events.ts';
 import { REP_MAX, REP_MIN, repName } from './factions.ts';
+import { JK_GAIN_RATE } from './war.ts';
+import { inJk } from './zones.ts';
 import type { Fuweng } from './game.ts';
 import { LAND_TAX_PCT, LAND_TAX_POT } from './estate.ts';
 import { CHAIJIN_GOV_MIN } from './heroes.ts';
@@ -65,7 +67,8 @@ export const fxMethods = {
     const others = s.players.map((_, k) => k).filter((k) => k !== who && !s.players[k].out);
     switch (fx.t) {
       case 'gain':
-        this.cash(who, this.inf(fx.n));
+        // 靖康以后兵荒马乱，事件、锦囊、传闻里得的钱打折（§15.43 由盛转衰）
+        this.cash(who, inJk(this.s) ? Math.round((this.inf(fx.n) * JK_GAIN_RATE) / 5) * 5 : this.inf(fx.n));
         break;
       case 'pay':
         this.charge(who, this.inf(fx.n), null);

@@ -5,6 +5,7 @@ import { REP_TOP, TROOP_COST } from './factions.ts';
 import type { Fuweng } from './game.ts';
 import { HERO_POWER, JOIN_LEAN } from './heroes.ts';
 import type { Player, Prompt, PromptRules } from './types.ts';
+import { inJk, JK_START } from './zones.ts';
 
 export interface Mission {
   name: string;
@@ -22,6 +23,8 @@ export interface Mission {
   fromRound?: number;
   /** 到第几轮为止（负责人 2026-12-11：后期身家大了，小纲换成大纲） */
   untilRound?: number;
+  /** 送去前线（靖康以后）：送到了金国 -1，金兵南下推迟一个月 */
+  front?: boolean;
   text: string;
 }
 
@@ -34,7 +37,7 @@ export const HUASHI_ROUND = 37;
 // 负责人 2026-12-06：劫纲好处要多些，纲的额度整体上调约四成（劫纲分的、押到的赏银都按这个算）：花石 800 → 1100、茶 250 → 350、生辰 500 → 700、军饷 200 → 280
 export const MISSIONS: Mission[] = [
   {
-    name: '花石纲', from: '无为军', to: '东京', reward: 1100, turns: 2, fromRound: HUASHI_ROUND,
+    name: '花石纲', from: '无为军', to: '东京', reward: 1100, turns: 2, fromRound: HUASHI_ROUND, untilRound: JK_START - 1,
     text: '朱勔在苏杭设应奉局，搜罗太湖石、奇花异木，用纲船运往东京给官家修艮岳；这几年越运越多，是天下第一等的大纲。',
   },
   {
@@ -42,7 +45,7 @@ export const MISSIONS: Mission[] = [
     text: '江南的茶凭茶引运往河北，宋朝拿茶和边地换战马（茶马互市）。',
   },
   {
-    name: '生辰纲', from: '大名府', to: '东京', via: '黄泥冈', reward: 700, turns: 5,
+    name: '生辰纲', from: '大名府', to: '东京', via: '黄泥冈', reward: 700, turns: 5, untilRound: JK_START - 1,
     text: '梁中书给岳父蔡太师贺寿的十万贯金珠宝贝，要取道黄泥冈送到东京。',
   },
   {
@@ -56,7 +59,12 @@ export const MISSIONS: Mission[] = [
   },
   {
     name: '岁币纲', from: '东京', to: '沧州', reward: 800, turns: 4, fromRound: HUASHI_ROUND,
-    text: '每年送给北边的岁币银绢，从东京押往边关交割；如今辽、金都要，一年比一年多。',
+    text: '每年送给北边的岁币银绢，从东京押往边关交割；如今辽、金都要，一年比一年多。靖康以后是送给金人的，送到了金国 +1、宋廷 -1。',
+  },
+  // 靖康以后（§15.43）：花石纲、生辰纲停了，改送前线军饷，送到了金国 -1、金兵南下推迟一个月
+  {
+    name: '前线军饷', from: '无为军', to: '东京', reward: 500, turns: 3, fromRound: JK_START, front: true,
+    text: '江南的粮饷钱帛运去东京前线，宗泽、岳飞这些守将就指望它守住城池。',
   },
 ];
 
@@ -188,8 +196,19 @@ export const convoyMethods = {
     this.event(who, `${m.name}送到`, `${p.name}把${m.name}平安送到${m.to}，领赏银 ${reward} 两${reward > this.missionPay(m) ? '（朝中有人，多给五成）' : ''}${m.yin && this.open('salt') ? `，另给盐引 ${m.yin} 张` : ''}。`);
     this.cash(who, reward);
     if (m.yin && this.open('salt')) p.yin = Math.min(this.yinMax(who), p.yin + m.yin);
+    if (inJk(this.s) && m.name === '岁币纲') {
+      // 靖康以后岁币是送给金人的（§15.43）：金国 +1、宋廷 -1
+      this.repFx(who, 'jin', 1);
+      this.repFx(who, 'gov', -1);
+      return;
+    }
     this.repFx(who, 'gov', 1);
     this.repFx(who, 'shang', 1); // 纲里也有商货，送到了商帮也认
+    if (m.front) {
+      // 前线军饷送到：金国 -1，金兵南下推迟一个月（§15.43）
+      this.repFx(who, 'jin', -1);
+      this.shiftWar(1, `${p.name}送到的军饷让官军多守了些日子`);
+    }
   },
 };
 

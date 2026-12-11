@@ -1,6 +1,6 @@
 // 水浒大富翁·靖康以后（§15.43）
 import { describe, expect, it } from 'vitest';
-import { BIG_BOARD, dateOf, Fuweng, JK_END, JK_START, tableZone, ZONE_TIMELINE, zoneOf } from '../src/rules/fuweng/index.ts';
+import { BIG_BOARD, dateOf, Fuweng, JK_DELAY_MAX, JK_DELAY_MIN, JK_END, JK_START, MISSIONS, missionOpen, tableZone, ZONE_TIMELINE, zoneOf } from '../src/rules/fuweng/index.ts';
 
 const seats = (n: number) => (['songjiang', 'wusong', 'linchong', 'luzhishen', 'wuyong', 'daizong', 'shiqian', 'chaijin'] as const).slice(0, n).map((hero) => ({ hero, human: false }));
 
@@ -130,5 +130,36 @@ describe('水浒大富翁 · 靖康以后战火', () => {
     g.s.round = 105;
     g.jkZoneNews();
     expect(zoneOf(g.s, at('曾头市'))).toBe('jin');
+  });
+});
+
+describe('水浒大富翁 · 靖康以后由盛转衰', () => {
+  const at = (n: string) => BIG_BOARD.findIndex((t) => t.name === n);
+  it('括钱按金区地产收、金国 +2 减半；花石纲停了、开前线军饷', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 21, board: 'big', jk: 'late' });
+    const i = at('蓟州');
+    g.s.owner[i] = 0;
+    g.s.owner[at('江州')] = 1;
+    const c0 = g.s.players[0].cash, c1 = g.s.players[1].cash;
+    g.kuoqian();
+    expect(g.s.players[0].cash).toBeLessThan(c0);
+    expect(g.s.players[1].cash).toBe(c1);
+    const paid = c0 - g.s.players[0].cash;
+    g.s.players[0].rep.jin = 2;
+    const c2 = g.s.players[0].cash;
+    g.kuoqian();
+    expect(c2 - g.s.players[0].cash).toBeLessThan(paid);
+    const open = MISSIONS.filter((m) => missionOpen(m, JK_START)).map((m) => m.name);
+    expect(open).not.toContain('花石纲');
+    expect(open).not.toContain('生辰纲');
+    expect(open).toContain('前线军饷');
+  });
+
+  it('战局时钟有上下限', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 21, board: 'big', jk: 'late' });
+    g.shiftWar(100, '测试');
+    expect(g.s.jkDelay).toBe(JK_DELAY_MAX);
+    g.shiftWar(-100, '测试');
+    expect(g.s.jkDelay).toBe(JK_DELAY_MIN);
   });
 });
