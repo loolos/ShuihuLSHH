@@ -217,12 +217,14 @@ export const fightMethods = {
     const dist = (j: number) => { const d = Math.abs(s.players[j].pos - at) % n; return Math.min(d, n - d); };
     let asked = s.players.map((_, j) => j).filter((j) => j !== f.atk && j !== f.def && !s.players[j].out && !s.players[j].jail);
     if (s.players.length >= JOIN_NEAR_FROM) asked = [...asked].sort((x, y) => dist(x) - dist(y)).slice(0, JOIN_NEAR).sort((x, y) => x - y);
+    const { a, d } = this.fightPower(f);
     for (const j of asked) {
       const q = s.players[j];
       s.queue!.push({
         kind: 'join', who: j, resume: ARRIVE_STEPS, at: -1,
         title: `${s.players[f.atk].name}劫${s.players[f.def].name}的${m.name}`,
-        text: `江湖上传开了：${s.players[f.atk].name}要劫${s.players[f.def].name}押的${m.name}（赏银 ${this.missionPay(m)} 两）。帮劫纲的：劫成了一起平分六成赏银、绿林 +1，官府只追主犯，帮手不扣官府和商帮（主犯另拿两成、绿林 +${leaderLulin(m.reward)}、官府 -1、商帮 -1）；没劫成每人赔押运的 ${this.inf(ROB_FINE)} 两、官府 -1（输 ${ROB_JAIL_DIFF} 点以上主犯坐牢，帮手不坐；主犯身上有通缉，护纲的几家平分悬赏，押运的官府 +1）。帮护送的：护住了，押运的谢银 ${this.inf(HELP_FEE)} 两加官府赏 ${this.inf(HELP_BONUS)} 两，几个帮手平分（一个人帮就全拿），官府或商帮随机 +1；被劫走也不受罚。大家同时站边，开打时才知道别人站了哪边。每个帮手比武 +1（鲁智深再 +1），押纲的一方另有随纲官兵 +${s.players.length > 4 ? CARRIER_POWER_BIG : CARRIER_POWER}。`,
+        // 负责人 2026-12-11：提问只说谁劫谁、纲值多少、两边眼下多少点，规则放在「劫纲」提示里
+        text: `${s.players[f.atk].name}要劫${s.players[f.def].name}押的${m.name}，这纲值 ${this.missionPay(m)} 两。眼下比武劫纲的 +${a}、押运的 +${d}，每个帮手再 +1。`,
         // 李逵只帮劫、不帮护送（负责人 2026-12-06）
         options: [{ key: 'atk', label: '帮着劫纲' }, ...(q.hero === 'likui' ? [] : [{ key: 'def', label: '帮着护送' }]), { key: 'no', label: '袖手旁观' }],
       });
