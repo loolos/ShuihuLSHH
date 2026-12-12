@@ -82,7 +82,7 @@ export const RUIN_EVENT_P = 0.35, RUIN_ROB = 60, RUIN_TOLL = 40;
 /** 停在战区或前后几格以内能出手 */
 export const FRONT_NEAR = 2;
 /** 帮宋好汉的实利（负责人 2026-12-12）：花荣城头放箭能打几格外的战役、斩金将另赏多少；林冲操练禁军的战功、饷银；宋江呼保义分给同场帮宋的人每人多少 */
-export const ARROW_WAR_RANGE = 5, ARROW_WAR_PAY = 100, DRILL_PTS = 2, DRILL_PAY = 80, SONGJIANG_SHARE = 30;
+export const ARROW_WAR_RANGE = 5, ARROW_WAR_PAY = 150, DRILL_PTS = 2, DRILL_PAY = 150, SONGJIANG_SHARE = 30;
 /** 变卖家产拿回地价加楼钱的几成 */
 export const WAR_SELL_RATE = 0.5;
 
