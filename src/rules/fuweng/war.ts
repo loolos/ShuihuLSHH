@@ -97,6 +97,8 @@ export function behind(f: Front, side: 'song' | 'jin'): number {
 export function catchUp(f: Front, side: 'song' | 'jin'): boolean {
   return behind(f, side) >= CATCH_GAP;
 }
+/** 整体局势（负责人 2026-12-12）：全图宋区、金区能买的地相比，少 MAP_GAP 块以上的那边，比武赢了、捐钱、带路、献粮的战功各多 1 点 */
+export const MAP_GAP = 3;
 /** 停在正在打仗的格子上金宋都不帮，强征军费：身家的 2%（负责人 2026-12-12） */
 export const WAR_TAX_PCT = 0.02;
 /**
@@ -527,10 +529,10 @@ export const warMethods = {
     if (!t) return [];
     const out: { key: string; label: string }[] = [];
     const dc = this.warCost(t.f, 'donate'), gc = this.warCost(t.f, 'grain'), cut = '，这一场落后半价';
-    if (t.remote === 'song' && p.cash >= dc) out.push({ key: 'donate', label: `捐钱抗金（${dc} 两${catchUp(t.f, 'song') ? cut : ''}，宋战功 +1，宋廷 +1、金国 -1）` });
-    if (t.remote === 'jin' && p.cash >= gc) out.push({ key: 'grain', label: `献粮给金营（${gc} 两${catchUp(t.f, 'jin') ? cut : ''}，金战功 +1，金国 +1）` });
+    if (t.remote === 'song' && p.cash >= dc) out.push({ key: 'donate', label: `捐钱抗金（${dc} 两${catchUp(t.f, 'song') ? cut : ''}，宋战功 +${1 + this.mapBehind('song')}，宋廷 +1、金国 -1）` });
+    if (t.remote === 'jin' && p.cash >= gc) out.push({ key: 'grain', label: `献粮给金营（${gc} 两${catchUp(t.f, 'jin') ? cut : ''}，金战功 +${1 + this.mapBehind('jin')}，金国 +1）` });
     if (t.remote) return out;
-    out.push({ key: 'fight', label: `抗金比武（约 ${Math.round(this.warOdds(who) * 100)}% 赢；赢了宋战功 +2、得 ${this.inf(WAR_FIGHT_WIN)} 两，输了金战功 +1、丢 ${this.inf(WAR_FIGHT_LOSS)} 两）` });
+    out.push({ key: 'fight', label: `抗金比武（约 ${Math.round(this.warOdds(who) * 100)}% 赢；赢了宋战功 +${2 + this.mapBehind('song')}、得 ${this.inf(WAR_FIGHT_WIN)} 两，输了金战功 +1、丢 ${this.inf(WAR_FIGHT_LOSS)} 两）` });
     if (SONG_ONLY.includes(p.hero)) return out;
     out.push({ key: 'guide', label: `给金兵带路（金战功 +${this.guidePts(t.f)}${catchUp(t.f, 'jin') ? '，金兵落后多 1 点' : ''}，得 ${this.inf(WAR_GUIDE)} 两，金国 +2、宋廷 -2）` });
     return out;
@@ -557,7 +559,22 @@ export const warMethods = {
     return catchUp(f, side) ? Math.round((n * CATCH_PRICE) / 5) * 5 : n;
   },
   guidePts(this: Fuweng, f: Front): number {
-    return catchUp(f, 'jin') ? 3 : 2;
+    return (catchUp(f, 'jin') ? 3 : 2) + this.mapBehind('jin');
+  },
+  /** 全图宋区、金区各有几块能买的地 */
+  zoneLots(this: Fuweng): { song: number; jin: number } {
+    const out = { song: 0, jin: 0 };
+    BOARD.forEach((t, i) => { if (t.price) { const z = lotZone(this.s, i); if (z === 'song' || z === 'jin') out[z]++; } });
+    return out;
+  },
+  mapNote(this: Fuweng): string {
+    const n = this.zoneLots(), side = this.mapBehind('song') ? '宋' : this.mapBehind('jin') ? '金' : '';
+    return side ? `全图宋区 ${n.song} 块、金区 ${n.jin} 块，${side}这边地少，出手战功多 1 点。` : '';
+  },
+  /** 这一边全图的地比对方少 MAP_GAP 块以上：出手战功 +1 */
+  mapBehind(this: Fuweng, side: 'song' | 'jin'): number {
+    const n = this.zoneLots();
+    return (side === 'song' ? n.jin - n.song : n.song - n.jin) >= MAP_GAP ? 1 : 0;
   },
   warArmy(this: Fuweng): number {
     return JIN_ARMY[Math.max(1, Math.min(3, JK_PHASES.filter((r) => this.s.round >= r).length))];
@@ -577,7 +594,7 @@ export const warMethods = {
     const far = remote === 'song' ? '这里离战场远，只能捐钱给宋军最吃紧的这一场。' : remote === 'jin' ? '这里是金区，离战场远，只能给金兵最吃紧的这一场送粮。' : '';
     return this.ask({
       kind: 'war', who, ref: f.tiles[0], title: remote === 'song' ? '捐钱抗金' : remote === 'jin' ? '献粮金营' : '帮宋还是帮金',
-      text: `${far}${frontText(f)}战力条${barText(s.bar ?? BAR_START)}。`,
+      text: `${far}${frontText(f)}战力条${barText(s.bar ?? BAR_START)}。${this.mapNote()}`,
       options: [...opts, { key: 'no', label: this.warTax(who) ? `都不帮（强征军费 ${this.warTax(who)} 两）` : '不管' }],
     });
   },
@@ -806,7 +823,7 @@ export const warPrompts: PromptRules = {
       if (key === 'donate') {
         const n = this.warCost(f, 'donate');
         this.charge(who, n, null, 0);
-        const how = this.heroWar('song', 1, who);
+        const how = this.heroWar('song', 1 + this.mapBehind('song'), who);
         this.event(who, '捐钱抗金', `${p.name}捐了 ${n} 两给前线的官军买粮造甲，${how}。`);
         this.repFx(who, 'gov', 1);
         this.repFx(who, 'jin', -1);
@@ -820,7 +837,7 @@ export const warPrompts: PromptRules = {
       } else if (key === 'grain') {
         const n = this.warCost(f, 'grain');
         this.charge(who, n, null, 0);
-        const how = this.heroWar('jin', 1, who);
+        const how = this.heroWar('jin', 1 + this.mapBehind('jin'), who);
         this.event(who, '献粮金营', `${p.name}给金营送了 ${n} 两的粮草，${how}。`);
         this.repFx(who, 'jin', 1);
       } else if (key === 'fight') {
@@ -836,7 +853,7 @@ export const warPrompts: PromptRules = {
         if (x + add > y + army) {
           const n = this.inf(WAR_FIGHT_WIN);
           this.cash(who, n);
-          const got = this.heroWar('song', 2, who, f);
+          const got = this.heroWar('song', 2 + this.mapBehind('song'), who, f);
           this.event(who, '抗金', `${p.name}在${names}带着义军杀退一路金兵（${how}），得赏 ${n} 两，${got}（这一场宋 ${pts(f.song)} : 金 ${pts(f.jin)}）。`);
           this.repFx(who, 'gov', 1);
           this.repFx(who, 'jin', -2);

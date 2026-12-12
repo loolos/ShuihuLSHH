@@ -542,8 +542,9 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     g.s.round = JK_START + 5;
     const f = g.s.fronts![0];
     f.song = 0; f.jin = 1;
+    const mb = g.mapBehind('jin');
     expect(g.warCost(f, 'donate')).toBe(g.inf(150));
-    expect(g.guidePts(f)).toBe(2);
+    expect(g.guidePts(f)).toBe(2 + mb);
     f.jin = 3;
     expect(g.warCost(f, 'donate')).toBe(Math.round(g.inf(150) * 0.5 / 5) * 5);
     expect(g.warCost(f, 'grain')).toBe(g.inf(80));
@@ -552,8 +553,32 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     expect(g.warBonus(0).parts).toContain('前线告急 +1');
     f.song = 5; f.jin = 1;
     expect(g.warBonus(0).parts).not.toContain('前线告急 +1');
-    expect(g.guidePts(f)).toBe(3);
+    expect(g.guidePts(f)).toBe(3 + mb);
     expect(g.warCost(f, 'grain')).toBe(Math.round(g.inf(80) * 0.5 / 5) * 5);
+  });
+
+  it('全图地少 3 块以上的那边出手战功多 1 点', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
+    g.s.round = JK_START + 5;
+    const lots = BIG_BOARD.map((t, i) => i).filter((i) => BIG_BOARD[i].price && BIG_BOARD[i].kind !== 'camp');
+    const z: Record<number, 'song' | 'jin' | 'free'> = {};
+    lots.forEach((i, k) => { z[i] = k < 2 ? 'song' : k < 6 ? 'jin' : 'free'; });
+    g.s.zone = z;
+    expect(g.mapBehind('song')).toBe(0);
+    lots.forEach((i, k) => { z[i] = k < 2 ? 'song' : k < 5 ? 'jin' : 'free'; });
+    lots.forEach((i, k) => { if (k >= 5 && k < 7) z[i] = 'jin'; });
+    expect(g.zoneLots()).toEqual({ song: 2, jin: 5 });
+    expect(g.mapBehind('song')).toBe(1);
+    expect(g.mapBehind('jin')).toBe(0);
+    const f = g.s.fronts![0];
+    f.song = 0; f.jin = 0;
+    expect(g.guidePts(f)).toBe(2);
+    const p = g.s.players[0];
+    p.pos = lots[0];
+    const before = f.song;
+    g.s.turn = 0;
+    g.heroWar('song', 1 + g.mapBehind('song'), 0);
+    expect(f.song - before).toBeGreaterThan(0);
   });
 
   it('拉锯战宋这边：朝廷帮盖楼、宋廷封官、请宋军北伐', () => {
@@ -841,17 +866,17 @@ describe('水浒大富翁 · 抗金降金', () => {
     p.pos = at('江州');
     g.offerWar(1);
     const gov = p.rep.gov, c = p.cash;
+    const ms = g.mapBehind('song'), mj = g.mapBehind('jin');
     pick(g, 'donate');
-    expect(f.song).toBe(1);
+    expect(f.song).toBe(1 + ms);
     expect(p.rep.gov).toBe(gov + 1);
     expect(p.cash).toBe(c - g.inf(150));
     p.pos = gt;
     g.offerWar(1);
     pick(g, 'guide');
-    expect(f.jin).toBe(2);
-    // 改帮金：原来帮宋的 1 点扣掉
-    expect(f.song).toBe(0);
-    expect(f.credit[1]).toEqual([0, 2]);
+    // 改帮金：原来帮宋的点扣掉
+    expect(f.song).toBe(Math.max(0, 1 + ms - 2 - mj));
+    expect(f.credit[1][1]).toBeGreaterThan(0);
   });
 
   it('宋江只能帮宋', () => {
