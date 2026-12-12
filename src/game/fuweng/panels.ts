@@ -375,7 +375,7 @@ export const panelMethods = {
     }
     if (t.kind === 'card') box.append(el('div', 'fw-rent', `共 ${CARDS[t.deck!].length} 张，抽完重洗`));
     for (const m of MISSIONS) {
-      if (m.from === t.name && missionOpen(m, g.s.round, g.s)) box.append(el('div', 'fw-rent', `接镖：${m.name}，送到${m.to}${m.via ? `（取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${g.missionPay(m)} 两${m.yin ? `、盐引 ${m.yin} 张` : ''}`));
+      if (m.from === t.name && missionOpen(m, g.s.round, g.s)) box.append(el('div', 'fw-rent', `接镖：${g.mName(m)}，送到${m.to}${m.via ? `（取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${g.missionPay(m)} 两${m.yin ? `、盐引 ${m.yin} 张` : ''}`));
     }
     if (SALT_BUY_AT.includes(t.name) && g.open('salt')) box.append(el('div', 'fw-rent', `${SALT_BUY_NOTE[t.name]}：买盐引，每张 ${g.saltPrice} 两（地主自己买每张便宜 ${g.saltAt(OWN_SALT_OFF)} 两，最低 ${g.saltAt(OWN_SALT_MIN)} 两）`));
     if (SALT_SELL_AT.includes(t.name) && g.open('salt')) box.append(el('div', 'fw-rent', `${SALT_SELL_NOTE[t.name]}：盐引兑出每张 ${g.saltPrice + g.saltAt(SALT_PROFIT)} 两（商帮 +2 以上再多 ${g.saltAt(20)} 两；地主自己兑再多 ${g.saltAt(OWN_SALT_OFF)} 两）`));
@@ -437,7 +437,7 @@ export const panelMethods = {
     const fb = z ? s.fronts?.[g.frontAt(i)] : undefined;
     if (z) lines.push(`属${ZONE_NAMES[z]}区${fb ? `，正在打仗（还能撑 ${g.warIn(i)} 个月），战功 宋 ${pts(fb.song)} : 金 ${pts(fb.jin)}；打仗时不能买、不能盖、不收过路银，别家停下金宋都不帮要交身家 2% 的军费（地主自己不用）；展开看每位好汉的战功` : s.ruin?.[i] ? `，废墟（不收过路银；地价打 ${RUIN_PRICE * 10} 折；地主停下要先花一次盖楼的钱清理成空地；别家停下有 ${Math.round(RUIN_EVENT_P * 100)}% 会碰上溃兵抢钱或花钱雇人开路，钱有一份归地主）` : ''}`);
     const extra: string[] = [];
-    for (const m of MISSIONS) if (m.from === t.name && missionOpen(m, g.s.round, g.s)) extra.push(`可接${m.name}`);
+    for (const m of MISSIONS) if (m.from === t.name && missionOpen(m, g.s.round, g.s)) extra.push(`可接${g.mName(m)}`);
     if (SALT_BUY_AT.includes(t.name) && g.open('salt')) extra.push(`买盐引 ${g.saltPrice} 两一张`);
     if (SALT_SELL_AT.includes(t.name) && g.open('salt')) extra.push(`兑盐引 ${g.saltPrice + g.saltAt(SALT_PROFIT)} 两一张`);
     if (DONATE_PLACES[t.name] && g.open('power') && g.donateRep(t.name)) extra.push(`可结交${FACTION_NAMES[DONATE_PLACES[t.name].f]}`);
@@ -581,7 +581,7 @@ export const panelMethods = {
       txt.append(el('div', undefined, `${h.name} `), el('div', 'fw-cash', p.out ? '出局' : `${this.shownCash[k]} 两`), news);
       // 押纲是大家都看得见的：收起来也显示，押什么、送到哪、还剩几回合（负责人 2026-12-10：从大消息栏挪到好汉栏）
       if (cv && !p.out) {
-        const line = el('div', 'fw-convoy', `🚩 押${cv.name}→${cv.via && !p.convoy!.via ? `${cv.via}→` : ''}${cv.to} 剩 ${g.convoyLeft(k)} 回合${p.convoy!.guard ? ' · 镖师' : ''}`);
+        const line = el('div', 'fw-convoy', `🚩 押${g.mName(cv)}→${cv.via && !p.convoy!.via ? `${cv.via}→` : ''}${cv.to} 剩 ${g.convoyLeft(k)} 回合${p.convoy!.guard ? ' · 镖师' : ''}`);
         line.style.borderLeftColor = SEAT_COLORS[k];
         txt.append(line);
       }

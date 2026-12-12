@@ -1110,6 +1110,15 @@ describe('水浒大富翁 · 抗金降金', () => {
     }
   });
 
+  it('满江红里纲名标明宋纲、金纲', () => {
+    const g = new Fuweng({ seats: seats(4), rounds: 0, seed: 3, board: 'big', jk: 'late' });
+    const sui = MISSIONS.find((m) => m.jin)!, song = MISSIONS.find((m) => !m.jin)!;
+    expect(g.mName(sui)).toBe(`${sui.name}（金纲）`);
+    expect(g.mName(song)).toBe(`${song.name}（宋纲）`);
+    const g0 = new Fuweng({ seats: seats(4), rounds: 30, seed: 3, board: 'big' });
+    expect(g0.mName(song)).toBe(song.name);
+  });
+
   it('鲁智深募化：同一家一年只化一次', () => {
     const g = new Fuweng({ seats: [{ hero: 'luzhishen', human: false }, { hero: 'chaijin', human: false }, { hero: 'wusong', human: false }], rounds: 0, seed: 5, board: 'big', jk: 'late' });
     g.s.players[1].cash = 9000;

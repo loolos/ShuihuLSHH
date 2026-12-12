@@ -321,6 +321,11 @@ export class Fuweng {
     return Math.round(n * this.priceK);
   }
 
+  /** 纲的名字：满江红里标上是宋纲还是金纲（负责人 2026-12-12：要说清楚是哪边的） */
+  mName(m: { name: string; jin?: boolean }): string {
+    return inJk(this.s) ? `${m.name}（${m.jin ? '金纲' : '宋纲'}）` : m.name;
+  }
+
   /** 押运赏银：物价 × 身家第一那家比开局每家身家涨了几倍的 CONVOY_LEAD_POW 次方（负责人 2026-12-11） */
   missionPay(m: { reward: number }): number {
     const s = this.s, n = s.players.length, w0 = (s.worth0 ?? n * START_CASH) / n;
@@ -842,7 +847,7 @@ export class Fuweng {
       const m = MISSIONS[c.m];
       this.cur.convoy = null;
       const cr = convoyRep(s, m);
-      this.event(s.turn, '误了期限', `${this.cur.name}没能按期把${m.name}送到${m.to}，罚银 ${this.inf(MISSION_FINE)} 两，${cr === 'jin' ? '金国' : '官府'} -1。`);
+      this.event(s.turn, '误了期限', `${this.cur.name}没能按期把${this.mName(m)}送到${m.to}，罚银 ${this.inf(MISSION_FINE)} 两，${cr === 'jin' ? '金国' : '官府'} -1。`);
       this.repFx(s.turn, cr, -1);
       this.charge(s.turn, this.inf(MISSION_FINE), null);
       if (s.winner !== null) {
