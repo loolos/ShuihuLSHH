@@ -603,6 +603,28 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     expect(g.warOdds(0)).toBeGreaterThan(g.warOdds(1));
   });
 
+  it('花荣抗金比武输了不丢钱；阮氏水边凿船劫粮', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
+    g.s.round = JK_START + 5;
+    g.s.players[0].hero = 'huarong';
+    g.s.players[1].hero = 'wuyong';
+    expect(g.fightLoss(0)).toBe(0);
+    expect(g.fightLoss(1)).toBe(g.inf(150));
+    g.s.players[2].hero = 'ruan';
+    const r = g.s.players[2];
+    r.pos = BIG_BOARD.findIndex((t) => t.name === '江州');
+    r.rep.jin = 0;
+    g.s.turn = 2;
+    expect(g.offerJin(2)).toBe('ask');
+    g.s.phase = 'choice';
+    const c = r.cash, f = g.s.fronts![0], before = f.song;
+    g.choose(g.s.prompt!.options.findIndex((x) => x.key === 'sink'));
+    expect(r.cash).toBe(c + g.inf(100));
+    expect(f.song).toBeGreaterThan(before);
+    r.rep.jin = 2;
+    expect(g.s.prompt?.options.some((x) => x.key === 'sink') ?? false).toBe(false);
+  });
+
   it('全图地少 3 块以上的那边出手战功多 1 点', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
     g.s.round = JK_START + 5;
