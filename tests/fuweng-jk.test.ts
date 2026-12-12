@@ -455,7 +455,7 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     expect(seen.has('劫富济贫')).toBe(true);
   });
 
-  it('通缉星看所在区，拿人要该区声望为正', () => {
+  it('通缉星看所在区，拿人要该区声望不为负', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
     g.s.round = JK_START + 3;
     const song = BIG_BOARD.findIndex((t, i) => t.kind === 'town' && zoneOf(g.s, i) === 'song');
@@ -469,11 +469,11 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     expect(g.wanted(1, jin)).toBe(1);
     if (free >= 0) expect(g.wanted(1, free)).toBe(0);
     const h = g.s.players[0];
-    h.rep.gov = 0;
-    h.rep.jin = 1;
+    h.rep.gov = -1;
+    h.rep.jin = 0;
     expect(g.canHunt(0, song)).toBe(false);
     expect(g.canHunt(0, jin)).toBe(true);
-    h.rep.gov = 1;
+    h.rep.gov = 0;
     expect(g.canHunt(0, song)).toBe(true);
     if (free >= 0) expect(g.canHunt(0, free)).toBe(false);
   });
