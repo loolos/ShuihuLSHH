@@ -32,7 +32,7 @@ export const modalMethods = {
     if (ask?.kind === 'drink') due.add('drink');
     if (ask?.kind === 'axe') due.add('axe');
     if (ask?.kind === 'rescue') due.add('rescue');
-    if (p.human && p.jail && g.canBreakOut()) due.add('breakout');
+    if (p.human && p.jail && (g.canBreakOut() || (p.hero === 'huarong' && g.jailSide(g.s.turn) === 'jin'))) due.add('breakout');
     if (ask?.ranged) due.add('arrow');
     if (p.hero === 'daizong' && g.cur === p && g.diceChoices().includes(4)) due.add('jiama');
     const rep = `${me}:${JSON.stringify(p.rep)}`;
