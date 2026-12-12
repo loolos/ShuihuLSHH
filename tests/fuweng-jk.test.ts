@@ -260,6 +260,8 @@ describe('水浒大富翁 · 靖康以后战役', () => {
     expect(g.s.players[1].cash).toBe(c1 + g.inf(180) + g.inf(150));
     expect(g.s.players[1].rep.gov).toBe(gov1 + 1);
     expect(g.s.bar).toBeCloseTo(0.5);
+    // 宋首功不能半价买归金的废墟
+    expect(g.s.merit?.[zt]).toBeUndefined();
     const back = g.warSellValue(zt);
     expect(g.s.players[0].cash).toBeGreaterThan(c0 + back);
     const g2 = mk(), f2 = front(g2, [zt], 1);
