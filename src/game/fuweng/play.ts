@@ -162,7 +162,11 @@ export const playMethods = {
             const mine = g.s.players[b.who]?.human || g.s.players.some((q) => q.human && b.text.includes(q.name));
             const fest = b.title.includes(' · ');
             if (mine && b.title === '官差拿人') this.tipsDue.add('arrest');
-            if (mine && /被劫$|保住了$|^七星聚义$/.test(b.title)) this.tipsDue.add('rob');
+            if (mine && /被劫$|保住了$|^七星聚义$/.test(b.title)) this.tipsDue.add('robResult');
+            if (mine && b.title === '黑旋风性起') this.tipsDue.add('raze');
+            if (mine && b.title === '正月岁修') this.tipsDue.add('repair');
+            if (mine && b.title === '劫牢') this.tipsDue.add('jailRaid');
+            if (mine && /麻翻|朱贵/.test(b.title)) this.tipsDue.add('inns');
             if (mine && b.title.startsWith('拿人')) this.tipsDue.add('bounty');
             if (mine && /^劫了|守住了$/.test(b.title)) this.tipsDue.add('raid');
             // 靖康以后（§15.43）：提示拆成几段，碰上相关的事才弹（负责人 2026-12-11）

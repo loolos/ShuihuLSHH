@@ -1,6 +1,6 @@
 // 水浒大富翁界面（§15.42）：弹窗：比武对决、翻牌、玩法提示。
 // 这些方法装到 FuwengUI.prototype 上（ui.ts 末尾），this 就是界面；拆文件只是为了好找。
-import { AID_ROUND, inJk, JK_START, zoneOf, type Fight, type FightSide, heroOf, type Prompt } from '../../rules/fuweng/index.ts';
+import { AID_ROUND, BOARD, MAX_LEVEL, inJk, JK_START, zoneOf, type Fight, type FightSide, heroOf, type Prompt } from '../../rules/fuweng/index.ts';
 import { sound } from '../sound.ts';
 import { DICE, el, SEAT_COLORS } from './common.ts';
 import { setTipsOff, type TipId, tipOf, TIPS, tipsOff } from './tips.ts';
@@ -16,8 +16,15 @@ export const modalMethods = {
     const p = s.players[me], ask = this.myPrompt();
     const due = this.tipsDue;
     // 只看自己碰上的事（负责人 2026-12-04：碰到这件事才弹，不要一开局全弹）；「怎么玩」只在「玩法」里看
-    if (g.cur.human && s.phase === 'buy' && g.offer === 'build') due.add('build');
-    if (p.jail || ask?.kind === 'bribe') due.add('jail');
+    // 负责人 2026-12-12：提示要短、拆细，碰上哪样弹哪条
+    if (g.cur === p && s.phase === 'buy' && g.offer === 'build') due.add(BOARD[p.pos].kind === 'town' ? 'build' : 'buildExpand');
+    if (g.cur === p && BOARD[p.pos].kind === 'town' && s.owner[p.pos] === me && s.level[p.pos] >= MAX_LEVEL) due.add('buildTop');
+    if (['十字坡酒店', '浔阳楼'].includes(BOARD[p.pos].name) && s.owner[p.pos] !== null && s.owner[p.pos] !== me) due.add('innTrick');
+    if (p.jail) due.add('jail');
+    if (p.jail && p.rep.lulin >= 3 && g.open('power')) due.add('jailRaid');
+    if (ask?.kind === 'bribe') due.add('bribe');
+    if (g.cur === p && BOARD[p.pos].kind === 'gojail') due.add('charge');
+    if (ask?.kind === 'event' && ask.title === '贩私盐') due.add('smuggle');
     if (ask?.kind === 'event') due.add('choice');
     if (ask?.kind === 'steal') due.add('steal');
     if (ask?.kind === 'willow') due.add('willow');
@@ -77,9 +84,10 @@ export const modalMethods = {
     if (ask?.kind === 'raid') {
       if (ask.options.some((o) => o.key === 'raid')) due.add('raid');
       if (ask.options.some((o) => o.key === 'seal')) due.add('gov3');
-      if (ask.options.some((o) => o.key === 'seize')) due.add('inns');
+      if (ask.options.some((o) => o.key === 'seize')) due.add('kuaihuolin');
     }
-    if (ask?.kind === 'boat' || (ask?.kind === 'event' && ask.title === '冈上有大虫')) due.add('inns');
+    if (ask?.kind === 'boat') due.add('inns');
+    if (ask?.kind === 'event' && ask.title === '冈上有大虫') due.add('tiger');
     if (ask?.kind === 'troops') due.add('gov2');
     if (ask?.kind === 'donate') due.add('donate');
     if (ask?.kind === 'dodge') due.add('dodge');
