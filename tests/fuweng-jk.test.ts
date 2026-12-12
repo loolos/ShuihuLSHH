@@ -275,6 +275,26 @@ describe('水浒大富翁 · 靖康以后战役', () => {
     expect(g2.s.owner[zt]).toBe(3);
   });
 
+  it('沦陷战打平算宋（虽败犹荣）；金小胜没有抚恤', () => {
+    const g = mk(), zt = at('曾头市');
+    g.s.owner[zt] = 0; g.s.level[zt] = 0;
+    g.s.players[0].rep.gov = 3; g.s.players[0].rep.jin = 0;
+    const f = front(g, [zt], 1);
+    g.warAdd(f, 'song', 2, 1);
+    f.jin = f.song;
+    g.s.bar = 0;
+    g.frontMonth();
+    expect(g.s.bar).toBeCloseTo(0.5);
+    const g2 = mk(), f2 = front(g2, [zt], 1);
+    g2.s.owner[zt] = 0; g2.s.level[zt] = 0;
+    g2.s.players[0].rep.gov = 3; g2.s.players[0].rep.jin = 0;
+    g2.warAdd(f2, 'jin', 2, 3);
+    f2.song = f2.jin - 1;
+    const c0 = g2.s.players[0].cash, back = g2.warSellValue(zt);
+    g2.frontMonth();
+    expect(g2.s.players[0].cash).toBe(c0 + back);
+  });
+
   it('金大胜时献地保产的地主给首功送地价四分之一的献礼', () => {
     const g = mk(), zt = at('曾头市'), f = front(g, [zt], 1);
     g.s.owner[zt] = 0;
