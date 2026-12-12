@@ -19,4 +19,4 @@ export * from './prompts.ts';
 export * from './inns.ts';
 export * from './zones.ts';
 export * from './war.ts';
-export { Fuweng, JK_CASH_BONUS } from './game.ts';
+export { Fuweng, JK_CASH_BONUS, JK_HERO_START } from './game.ts';

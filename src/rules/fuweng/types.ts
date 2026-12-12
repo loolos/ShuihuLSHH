@@ -21,6 +21,8 @@ export interface Player {
   jail: number;
   /** 满江红：谁关的（金区被拿的归金兵，别处归宋廷；负责人 2026-12-12） */
   jailBy?: 'song' | 'jin';
+  /** 上回被鲁智深募化是第几轮（一年最多一次） */
+  almsAt?: number;
   out: boolean;
   /** 吴用剩下的重掷次数 */
   rerolls: number;
