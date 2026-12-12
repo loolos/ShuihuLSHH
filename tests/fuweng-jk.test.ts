@@ -1,6 +1,6 @@
 // 水浒大富翁·靖康以后（§15.43）
 import { describe, expect, it } from 'vitest';
-import { BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
+import { DRILL_PAY, DRILL_PTS, SONGJIANG_SHARE, BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
 
 const seats = (n: number) => (['songjiang', 'wusong', 'linchong', 'luzhishen', 'wuyong', 'daizong', 'shiqian', 'chaijin'] as const).slice(0, n).map((hero) => ({ hero, human: false }));
 
@@ -1130,5 +1130,50 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(new Set(lvs).size).toBe(1);
     expect(lvs[0].split(',').length).toBeGreaterThanOrEqual(4);
     for (const { t } of towns) for (let k = 0; k < 4; k++) expect(g.groupTiles(t.group!).every((j) => g.s.owner[j] === k)).toBe(false);
+  });
+
+  it('帮宋好汉的实利：花荣城头放箭、林冲操练禁军、鲁智深募化、宋江呼保义', () => {
+    const hs = ['huarong', 'linchong', 'luzhishen', 'songjiang', 'wuyong', 'shiqian', 'chaijin', 'daizong'] as const;
+    const g = new Fuweng({ seats: hs.map((hero) => ({ hero, human: false })) as any, rounds: 0, seed: 51, board: 'big', jk: 'late' });
+    g.s.fronts = [];
+    const gt = at('高唐州'), n = BIG_BOARD.length;
+    const f = g.newFront([gt], 'jin', 'jin', '测试');
+    g.s.fronts.push(f);
+    for (const p of g.s.players) { p.jail = 0; p.cash = 2000; }
+    // 花荣：4 格外也能比武，不能带路
+    const far = (gt + 4) % n;
+    g.s.players[0].pos = far;
+    g.s.players[4].pos = far;
+    expect(keys(g, 4)).not.toContain('fight');
+    expect(keys(g, 0)).toEqual(['fight']);
+    // 林冲：路过军需所能操练禁军，每场一次
+    g.s.turn = 1;
+    g.s.players[1].pos = at('江州');
+    g.passedDepots = [at('江州')];
+    expect(keys(g, 1)).toContain('drill');
+    g.offerWar(1);
+    const c1 = g.s.players[1].cash;
+    pick(g, 'drill');
+    expect(g.s.players[1].cash).toBe(c1 + g.inf(DRILL_PAY));
+    expect(f.credit[1][0]).toBe(DRILL_PTS);
+    g.passedDepots = [at('江州')];
+    expect(keys(g, 1)).not.toContain('drill');
+    // 鲁智深：钱由最有钱的那家出
+    g.s.turn = 2;
+    g.s.players[5].cash = 5000;
+    const lu = g.s.players[2], rich = g.s.players[5], shang = rich.rep.shang;
+    lu.pos = at('江州');
+    g.passedDepots = [at('江州')];
+    g.offerWar(2);
+    const c2 = lu.cash;
+    pick(g, 'donate');
+    expect(lu.cash).toBe(c2);
+    expect(rich.cash).toBe(5000 - g.warCost(f, 'donate', 2));
+    expect(rich.rep.shang).toBe(shang + 1);
+    // 宋江：添宋战功时同场帮过宋的别家每人 30 两，宋江宋廷 +1
+    const c0 = g.s.players[1].cash, gov = g.s.players[3].rep.gov;
+    g.heroWar('song', 1, 3, f);
+    expect(g.s.players[1].cash).toBe(c0 + g.inf(SONGJIANG_SHARE));
+    expect(g.s.players[3].rep.gov).toBe(gov + 1);
   });
 });

@@ -26,6 +26,9 @@ export interface Front {
   len?: number;
   /** 各家出的力：座位 → [宋, 金] */
   credit: Record<number, [number, number]>;
+  /** 林冲在这场战役里操练过禁军、鲁智深募化过（每场一次） */
+  drill?: number[];
+  alms?: number[];
 }
 
 /** 战力条上下限、开局值（金强） */
@@ -78,6 +81,8 @@ export const LOYAL_PTS = 4, LOYAL_DONATE = 0.7;
 export const RUIN_EVENT_P = 0.35, RUIN_ROB = 60, RUIN_TOLL = 40;
 /** 停在战区或前后几格以内能出手 */
 export const FRONT_NEAR = 2;
+/** 帮宋好汉的实利（负责人 2026-12-12）：花荣城头放箭能打几格外的战役、斩金将另赏多少；林冲操练禁军的战功、饷银；宋江呼保义分给同场帮宋的人每人多少 */
+export const ARROW_WAR_RANGE = 5, ARROW_WAR_PAY = 100, DRILL_PTS = 2, DRILL_PAY = 80, SONGJIANG_SHARE = 30;
 /** 变卖家产拿回地价加楼钱的几成 */
 export const WAR_SELL_RATE = 0.5;
 
@@ -290,10 +295,22 @@ export const warMethods = {
       // 前期真去打的：每点战功补 / 砍这处的血 HP_PER_PT 个月，补不过开战时的血（负责人 2026-12-11：战区像一条血槽）
       if (at && !inStale(s) && f.att === 'jin') f.left = Math.max(0, Math.min(f.len ?? f.left, f.left + (side === 'song' ? 1 : -1) * n * HP_PER_PT));
     }
+    if (side === 'song' && n > 0 && s.players[who]?.hero === 'songjiang') this.huBaoyi(who, fs);
     const old = s.bar ?? BAR_START;
     s.bar = Math.max(-BAR_MAX, Math.min(BAR_MAX, old + (side === 'song' ? 1 : -1) * n * BAR_PER_PT));
     const where = at ? '' : fs.length > 1 ? `，平分给 ${fs.length} 场战役各 ${pts(n / fs.length)}` : '';
     return `${side === 'song' ? '宋' : '金'}战功 +${n}${where}，战力条往${side === 'song' ? '宋' : '金'}那边走了 ${pts(Math.abs(s.bar - old))}（${barText(s.bar)}）`;
+  },
+
+  /** 宋江呼保义（负责人 2026-12-12）：宋江帮宋得战功时，同场战役里帮过宋的别家每人得宋廷 SONGJIANG_SHARE 两，宋江宋廷 +1 */
+  huBaoyi(this: Fuweng, who: number, fs: Front[]): void {
+    const P = this.s.players, n = this.inf(SONGJIANG_SHARE);
+    const got = [...new Set(fs.flatMap((f) => Object.entries(f.credit).filter(([k, c]) => +k !== who && c[0] > 0 && !P[+k].out).map(([k]) => +k)))];
+    if (got.length) {
+      this.event(who, '呼保义', `${P[who].name}在前线振臂一呼，四方好汉都来相投。同场帮过宋的${got.map((k) => P[k].name).join('、')}每人领了宋廷 ${n} 两，${P[who].name}宋廷 +1。`);
+      for (const k of got) this.cash(k, n);
+    } else this.log(`${P[who].name}在前线振臂一呼，宋廷 +1（呼保义）。`, who);
+    this.repFx(who, 'gov', 1);
   },
 
   /** 每月：两边按兵力攒战功；金多的月份楼塌一级；打完判胜负、结算 */
@@ -520,10 +537,26 @@ export const warMethods = {
     if (paid.length) this.event(s.turn, '金人括钱', `金人在占下的州县挨家括钱，金区有地产的按地价加楼钱交 ${KUOQIAN_PCT * 100}%（金国 +2 以上减半）：${paid.join('、')}。`);
   },
 
+  /** 鲁智深募化军粮：最有钱、钱够的别家（没有就是 null；不是鲁智深就是自己） */
+  almsFrom(this: Fuweng, who: number, n: number): number | null {
+    const P = this.s.players;
+    if (P[who].hero !== 'luzhishen') return who;
+    // 每场战役只化一次缘（看最吃紧的那场；化过就自己掏钱）
+    const t = this.warTarget(who);
+    if (t?.f.alms?.includes(who)) return P[who].cash >= n ? who : null;
+    const rich = P.map((q, k) => k).filter((k) => k !== who && !P[k].out && P[k].cash >= n).sort((a, b) => P[b].cash - P[a].cash)[0];
+    return rich ?? (P[who].cash >= n ? who : null);
+  },
+
+  /** 林冲能不能在这场战役操练禁军（每场一次） */
+  canDrill(this: Fuweng, who: number, f: Front): boolean {
+    return this.s.players[who].hero === 'linchong' && !f.drill?.includes(who);
+  },
+
   /** 停在第 i 格能帮的战役：在战区里，或前后 FRONT_NEAR 格以内（最近的那场） */
-  frontNear(this: Fuweng, i: number): Front | null {
+  frontNear(this: Fuweng, i: number, range = FRONT_NEAR): Front | null {
     const s = this.s, n = BOARD.length;
-    for (let d = 0; d <= FRONT_NEAR; d++) for (const k of d ? [(i + d) % n, (i - d + n) % n] : [i]) {
+    for (let d = 0; d <= range; d++) for (const k of d ? [(i + d) % n, (i - d + n) % n] : [i]) {
       const f = s.fronts?.find((x) => x.tiles.includes(k));
       if (f) return f;
     }
@@ -532,11 +565,14 @@ export const warMethods = {
 
   /** 停在这里能帮哪场战役：战区附近什么都能做；不在附近时（负责人 2026-12-11）
    *  宋区的州县能捐钱给宋军最吃紧的那场，金区的格子能献粮给金兵最吃紧的那场 */
-  warTarget(this: Fuweng, who: number): { f: Front; remote: 'song' | 'jin' | null; depot?: number } | null {
+  warTarget(this: Fuweng, who: number): { f: Front; remote: 'song' | 'jin' | null; depot?: number; arrow?: boolean } | null {
     const s = this.s, p = s.players[who];
     if (!inJk(s) || p.jail || !s.fronts?.length) return null;
     const f = this.frontNear(p.pos);
     if (f) return { f, remote: null };
+    // 花荣城头放箭（负责人 2026-12-12）：战区前后 ARROW_WAR_RANGE 格内也能抗金比武
+    const af = p.hero === 'huarong' ? this.frontNear(p.pos, ARROW_WAR_RANGE) : null;
+    if (af) return { f: af, remote: null, arrow: true };
     // 远程捐钱 / 献粮只在路过或停在军需所时问（负责人 2026-12-12：原来停在哪块宋区都问，太频繁）
     const dep = who === s.turn ? this.passedDepots : [];
     const worst = (side: 'song' | 'jin') => [...s.fronts!].sort((a, b) =>
@@ -555,11 +591,14 @@ export const warMethods = {
     if (!t) return [];
     const out: { key: string; label: string }[] = [];
     const dc = this.warCost(t.f, 'donate', who), gc = this.warCost(t.f, 'grain', who), cut = '，这一场落后半价';
-    if (t.remote === 'song' && p.cash >= dc) out.push({ key: 'donate', label: `捐钱抗金（${dc} 两${catchUp(t.f, 'song') ? cut : ''}${this.loyal(who) ? '，精忠报国七折' : ''}，宋战功 +${1 + this.mapBehind('song')}，宋廷 +1、金国 -1）` });
+    const alms = this.almsFrom(who, dc);
+    if (t.remote === 'song' && alms !== null && alms !== who) out.push({ key: 'donate', label: `募化军粮（${s.players[alms].name}出 ${dc} 两，他商帮 +1；宋战功 +${1 + this.mapBehind('song')}，宋廷 +1、金国 -1）` });
+    else if (t.remote === 'song' && p.cash >= dc) out.push({ key: 'donate', label: `捐钱抗金（${dc} 两${catchUp(t.f, 'song') ? cut : ''}${this.loyal(who) ? '，精忠报国七折' : ''}，宋战功 +${1 + this.mapBehind('song')}，宋廷 +1、金国 -1）` });
+    if (t.remote === 'song' && this.canDrill(who, t.f)) out.push({ key: 'drill', label: `操练禁军（不花钱，宋战功 +${DRILL_PTS}，宋廷发饷 ${this.inf(DRILL_PAY)} 两；每场战役一次）` });
     if (t.remote === 'jin' && p.cash >= gc) out.push({ key: 'grain', label: `献粮给金营（${gc} 两${catchUp(t.f, 'jin') ? cut : ''}，金战功 +${1 + this.mapBehind('jin')}，金国 +1）` });
     if (t.remote) return out;
-    out.push({ key: 'fight', label: `抗金比武（约 ${Math.round(this.warOdds(who) * 100)}% 赢；赢了宋战功 +${2 + this.mapBehind('song')}、得 ${this.inf(WAR_FIGHT_WIN)} 两，输了金战功 +1${this.fightLoss(who) ? `、丢 ${this.fightLoss(who)} 两` : '、不丢钱'}）` });
-    if (SONG_ONLY.includes(p.hero)) return out;
+    out.push({ key: 'fight', label: `${t.arrow ? '城头放箭，' : ''}抗金比武（约 ${Math.round(this.warOdds(who) * 100)}% 赢；赢了宋战功 +${2 + this.mapBehind('song')}、得 ${this.inf(WAR_FIGHT_WIN) + (p.hero === 'huarong' ? this.inf(ARROW_WAR_PAY) : 0)} 两，输了金战功 +1${this.fightLoss(who) ? `、丢 ${this.fightLoss(who)} 两` : '、不丢钱'}）` });
+    if (SONG_ONLY.includes(p.hero) || t.arrow) return out;
     out.push({ key: 'guide', label: `给金兵带路（金战功 +${this.guidePts(t.f)}${catchUp(t.f, 'jin') ? '，金兵落后多 1 点' : ''}，得 ${this.inf(WAR_GUIDE)} 两，金国 +2、宋廷 -2）` });
     return out;
   },
@@ -873,12 +912,28 @@ export const warPrompts: PromptRules = {
       }
       const names = f.tiles.map((k) => BOARD[k].name).join('、');
       if (key === 'donate') {
-        const n = this.warCost(f, 'donate', who);
-        this.charge(who, n, null, 0);
-        const how = this.heroWar('song', 1 + this.mapBehind('song'), who);
-        this.event(who, '捐钱抗金', `${p.name}捐了 ${n} 两给前线的官军买粮造甲，${how}。`);
+        const n = this.warCost(f, 'donate', who), alms = this.almsFrom(who, n);
+        if (alms !== null && alms !== who) {
+          // 鲁智深募化军粮（负责人 2026-12-12）：钱由最有钱的那家出，那家商帮 +1，战功算鲁智深的
+          const q = s.players[alms];
+          for (const g of s.fronts ?? []) (g.alms ??= []).push(who);
+          this.charge(alms, n, null, 0);
+          this.repFx(alms, 'shang', 1);
+          const how = this.heroWar('song', 1 + this.mapBehind('song'), who);
+          this.event(who, '募化军粮', `${p.name}托着钵盂上门，硬是从${q.name}那里化来 ${n} 两给前线买粮造甲（${q.name}商帮 +1），${how}。`);
+        } else {
+          this.charge(who, n, null, 0);
+          const how = this.heroWar('song', 1 + this.mapBehind('song'), who);
+          this.event(who, '捐钱抗金', `${p.name}捐了 ${n} 两给前线的官军买粮造甲，${how}。`);
+        }
         this.repFx(who, 'gov', 1);
         this.repFx(who, 'jin', -1);
+      } else if (key === 'drill') {
+        const n = this.inf(DRILL_PAY);
+        for (const g of s.fronts ?? []) (g.drill ??= []).push(who);
+        this.cash(who, n);
+        const how = this.heroWar('song', DRILL_PTS, who);
+        this.event(who, '操练禁军', `${p.name}在${BOARD[p.pos].name}的校场操练禁军，八十万禁军教头的枪棒一传，新兵都像了样子。宋廷发饷 ${n} 两，${how}。`);
       } else if (key === 'guide') {
         const n = this.inf(WAR_GUIDE);
         this.cash(who, n);
@@ -905,10 +960,11 @@ export const warPrompts: PromptRules = {
         p.drunk = undefined;
         const how = `${p.name}掷 ${x}${parts.map((q) => `，${q}`).join('')}，共 ${x + add}；金兵掷 ${y}，兵力 +${army}，共 ${y + army}`;
         if (x + add > y + army) {
-          const n = this.inf(WAR_FIGHT_WIN);
+          // 花荣射杀金将，首级另赏（负责人 2026-12-12）
+          const head = p.hero === 'huarong' ? this.inf(ARROW_WAR_PAY) : 0, n = this.inf(WAR_FIGHT_WIN) + head;
           this.cash(who, n);
           const got = this.heroWar('song', 2 + this.mapBehind('song'), who, f);
-          this.event(who, '抗金', `${p.name}在${names}带着义军杀退一路金兵（${how}），得赏 ${n} 两，${got}（这一场宋 ${pts(f.song)} : 金 ${pts(f.jin)}）。`);
+          this.event(who, '抗金', `${p.name}在${names}${p.hero === 'huarong' ? '城头张弓，一箭射落金将' : '带着义军杀退一路金兵'}（${how}），得赏 ${n} 两${head ? `（其中金将首级 ${head} 两）` : ''}，${got}（这一场宋 ${pts(f.song)} : 金 ${pts(f.jin)}）。`);
           this.repFx(who, 'gov', 1);
           this.repFx(who, 'jin', -2);
         } else {
@@ -939,12 +995,14 @@ export const warPrompts: PromptRules = {
       const poor = (n: number) => (p.cash < n * 4 ? 3 : 1);
       // 性格：向宋的帮宋加分、帮金减分
       const heart = (WAR_HEART[p.hero] ?? 0) * WAR_HEART_PT;
-      const dc = this.warCost(f, 'donate', who), gc = this.warCost(f, 'grain', who);
+      const dc = this.warCost(f, 'donate', who), gc = this.warCost(f, 'grain', who), alms = this.almsFrom(who, dc);
+      if (key === 'drill') return heart + this.inf(DRILL_PAY) + 40 + stake;
+      if (key === 'donate' && alms !== null && alms !== who) return heart + 30 + this.repValue(who, 'gov', 1) + this.repValue(who, 'jin', -1) + stake;
       if (key === 'donate') return heart - dc * poor(dc) + this.repValue(who, 'gov', 1) + this.repValue(who, 'jin', -1) + stake;
       if (key === 'guide') return -heart + this.inf(WAR_GUIDE) + this.repValue(who, 'jin', 2) + this.repValue(who, 'gov', -2) - stake * 2;
       if (key === 'grain') return -heart - gc * poor(gc) + this.repValue(who, 'jin', 1) - stake;
       const w = this.warOdds(who);
-      return heart + w * (this.inf(WAR_FIGHT_WIN) + this.repValue(who, 'gov', 1) + this.repValue(who, 'jin', -2) + stake * 2) - (1 - w) * (this.fightLoss(who) - this.repValue(who, 'jin', -1) + stake);
+      return heart + w * (this.inf(WAR_FIGHT_WIN) + (p.hero === 'huarong' ? this.inf(ARROW_WAR_PAY) : 0) + this.repValue(who, 'gov', 1) + this.repValue(who, 'jin', -2) + stake * 2) - (1 - w) * (this.fightLoss(who) - this.repValue(who, 'jin', -1) + stake);
     },
   },
 };
