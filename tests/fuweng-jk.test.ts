@@ -1,6 +1,6 @@
 // 水浒大富翁·靖康以后（§15.43）
 import { describe, expect, it } from 'vitest';
-import { BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
+import { BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
 
 const seats = (n: number) => (['songjiang', 'wusong', 'linchong', 'luzhishen', 'wuyong', 'daizong', 'shiqian', 'chaijin'] as const).slice(0, n).map((hero) => ({ hero, human: false }));
 
@@ -978,6 +978,19 @@ describe('水浒大富翁 · 抗金降金', () => {
     for (const seed of [1, 2, 3, 4, 5]) {
       const g = new Fuweng({ seats: seats(4), rounds: 0, seed, board: 'big', jk: 'late' });
       for (const f of g.s.fronts ?? []) for (const i of f.tiles) expect(g.s.owner[i]).toBe(null);
+    }
+  });
+
+  it('酒店山寨也分，每家一样多；现银多给', () => {
+    for (const n of [4, 8]) {
+      const g = new Fuweng({ seats: seats(n), rounds: 0, seed: 45, board: 'big', jk: 'late' });
+      const spots = BIG_BOARD.map((t, i) => ({ t, i })).filter(({ t }) => t.kind === 'inn' || t.kind === 'camp');
+      const cnt = g.s.players.map((_, k) => spots.filter(({ i }) => g.s.owner[i] === k).length);
+      expect(new Set(cnt).size).toBe(1);
+      expect(cnt[0]).toBe(Math.floor(9 / n));
+      const tot = g.s.players.map((p, k) => g.estateOf(k) + p.cash - (p.hero === 'chaijin' ? 300 : 0));
+      expect(new Set(tot).size).toBe(1);
+      expect(Math.min(...g.s.players.map((p) => p.cash))).toBeGreaterThanOrEqual(1500 + JK_CASH_BONUS);
     }
   });
 
