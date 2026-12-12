@@ -382,6 +382,11 @@ export const panelMethods = {
       }
     }
     if (!compact) box.append(this.tileActs(closable));
+    // 满江红里不说「官府」，说宋廷（负责人 2026-12-12）
+    if (g.s.jk && inJk(g.s)) {
+      const w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+      for (let n = w.nextNode(); n; n = w.nextNode()) if (n.nodeValue?.includes('官府')) n.nodeValue = n.nodeValue.replace(/官府/g, '宋廷');
+    }
     return box;
   },
 

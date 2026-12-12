@@ -57,7 +57,7 @@ export const fxMethods = {
     if (!s.decks[deck].some(ok)) s.decks[deck] = this.shuffle(CARDS[deck].length);
     while (!ok(s.decks[deck][0])) s.decks[deck].push(s.decks[deck].shift()!);
     const c = CARDS[deck][s.decks[deck].shift()!];
-    this.beats.push({ t: 'card', who, deck, card: { ...c, text: this.infText(c.text) } });
+    this.beats.push({ t: 'card', who, deck, card: { ...c, title: this.era(c.title), text: this.era(this.infText(c.text)) } });
     for (const f of c.also ?? []) this.applyFx(who, f);
     this.applyFx(who, c.fx);
     // 挪到地方以后的小插曲（到了那里照常结算之后）
