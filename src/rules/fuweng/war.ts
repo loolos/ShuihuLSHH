@@ -122,13 +122,18 @@ export const WAR_TAX_PCT = 0.02;
  * 吴用、柴进（后周柴家子孙）看利害；时迁只认钱。
  */
 export const WAR_HEART: Partial<Record<HeroId, number>> = {
-  songjiang: 3, wusong: 2, linchong: 2, luzhishen: 2, likui: 2, huarong: 2, ruan: 1, daizong: 1, wuyong: 0, chaijin: 0, shiqian: -1,
+  songjiang: 3, wusong: 1, linchong: 1, luzhishen: 1, likui: 1, huarong: 1, ruan: 0, daizong: 0, wuyong: 0, chaijin: 0, shiqian: -1,
 };
 export const WAR_HEART_PT = 60;
+/**
+ * 看局势（负责人 2026-12-12：不要都帮宋，更多人看情况站边）：电脑估值时战力条每偏一点，向强的那边 +WAR_TREND_PT；
+ * 人在金区帮金、在宋区帮宋各 +WAR_ZONE_PT（就近靠拢）。
+ */
+export const WAR_TREND_PT = 8, WAR_ZONE_PT = 25;
 /** 鲁智深募化：同一家几个月内只化一次 */
 export const ALMS_GAP = 12;
-/** 心向宋到几点起，拿金国 +2 以上的人「锄奸」+1（负责人 2026-12-12） */
-export const TRAITOR_HEART = 2;
+/** 心向宋到几点起，拿金国 +2 以上的人「锄奸」+1（负责人 2026-12-12；同日心向调淡后门槛从 2 改 1，名单不变） */
+export const TRAITOR_HEART = 1;
 /** 只能帮宋的好汉 */
 export const SONG_ONLY: HeroId[] = ['songjiang'];
 
@@ -998,7 +1003,8 @@ export const warPrompts: PromptRules = {
       const stake = key === 'donate' || key === 'grain' ? all.reduce((a, g) => a + stakeOf(g), 0) / all.length : stakeOf(f);
       const poor = (n: number) => (p.cash < n * 4 ? 3 : 1);
       // 性格：向宋的帮宋加分、帮金减分
-      const heart = (WAR_HEART[p.hero] ?? 0) * WAR_HEART_PT;
+      const zoneHere = zoneOf(s, p.pos);
+      const heart = (WAR_HEART[p.hero] ?? 0) * WAR_HEART_PT + (s.bar ?? 0) * WAR_TREND_PT + (zoneHere === 'song' ? WAR_ZONE_PT : zoneHere === 'jin' ? -WAR_ZONE_PT : 0);
       const dc = this.warCost(f, 'donate', who), gc = this.warCost(f, 'grain', who), alms = this.almsFrom(who, dc);
       if (key === 'drill') return heart + this.inf(DRILL_PAY) + 40 + stake;
       if (key === 'donate' && alms !== null && alms !== who) return heart + 30 + this.repValue(who, 'gov', 1) + this.repValue(who, 'jin', -1) + stake;
