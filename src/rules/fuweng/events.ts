@@ -255,7 +255,8 @@ export const EVENTS: PlaceEvent[] = [
     ],
   },
   {
-    at: ['官府课税'], p: 1, when: ['govLow'], title: '衙门打点', text: '押司在衙门口候着：多使几两银子，公文上好说话。',
+    // 满江红里不再花钱买宋廷声望（负责人 2026-12-12）
+    at: ['官府课税'], p: 1, when: ['govLow'], until: JK_END_OLD, title: '衙门打点', text: '押司在衙门口候着：多使几两银子，公文上好说话。',
     options: [
       { label: '多使 100 两打点（官府 +1）', fx: [{ t: 'pay', n: 100 }, rep('gov', 1)] },
       { label: '照章交税就走', fx: [] },
