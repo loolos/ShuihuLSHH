@@ -70,13 +70,19 @@ export const lawMethods = {
       this.event(who, `吃官司 · ${c.title}`, `${c.text}无罪开释，当堂放了。`);
       return;
     }
-    if (p.rep.gov >= REP_TOP) {
+    // 满江红（负责人 2026-12-12）：金区的吃官司是金兵问罪（扣金国、金兵关押），无主区没人问罪
+    const f = inJk(this.s) ? this.localRep(p.pos) : 'gov';
+    if (!f) {
+      this.event(who, `吃官司 · ${c.title}`, `${c.text}可这一带兵荒马乱，没有衙门管事，不了了之。`);
+      return;
+    }
+    if (p.rep[f] >= REP_TOP) {
       // 官府 +4 朝中有人：先说情，罪名不落下来（不扣官府）
       this.event(who, `吃官司 · ${c.title}`, `${c.text}${p.name}朝中有人，衙门里说了句情，当堂开释。`);
       return;
     }
-    this.event(who, `吃官司 · ${c.title}`, `${c.text}官府 -${c.gov}，发配牢城营。`);
-    this.repFx(who, 'gov', -c.gov);
+    this.event(who, `吃官司 · ${c.title}`, `${c.text}${f === 'jin' ? '金国' : '官府'} -${c.gov}，${f === 'jin' ? '金兵押进' : '发配'}牢城营。`);
+    this.repFx(who, f, -c.gov);
     if (this.rescued(who)) {
       this.log(`绿林兄弟半路劫了囚车，把${p.name}救走了！（绿林 -1）`, who);
       return;
@@ -97,6 +103,7 @@ export const lawMethods = {
    *  宋区金国细作、金区宋朝细作也算星；靖康以前就是官府通缉 */
   stars(this: Fuweng, who: number): number {
     if (!inJk(this.s)) return this.wanted(who);
+    if (this.s.players[who].jail) return this.jailStars(who);
     return this.lawAt(who, this.s.players[who].pos).stars;
   },
 
@@ -124,6 +131,57 @@ export const lawMethods = {
     return { stars: 0, by: 'song', spy: false };
   },
 
+  /** 满江红里是谁关的（负责人 2026-12-12）：在金区拿的归金兵管，别处归宋廷；靖康以前都是官府 */
+  jailSide(this: Fuweng, who: number): 'song' | 'jin' {
+    return inJk(this.s) && this.s.players[who].jailBy === 'jin' ? 'jin' : 'song';
+  },
+
+  /** 关押那一方算的声望：宋廷关的看宋廷，金兵关的看金国 */
+  jailRep(this: Fuweng, who: number): 'gov' | 'jin' {
+    return this.jailSide(who) === 'jin' ? 'jin' : 'gov';
+  },
+
+  /** 坐牢时按几星算（对子点数、打点价钱、降星都看它；负责人 2026-12-12）：靖康以前就是官府通缉；
+   *  满江红里看是谁关的——宋廷关的：宋廷负几点、金国细作几星，取大的；金兵关的：金国负几点、宋朝细作几星 */
+  jailStars(this: Fuweng, who: number): number {
+    if (!inJk(this.s)) return this.wanted(who);
+    return this.sideCharge(who, this.jailSide(who)).stars;
+  },
+
+  /** 某一方通缉几星（负责人 2026-12-12：满江红里通缉分宋廷、金兵两份，不看人站在哪）：
+   *  宋廷——宋廷负几点、金国细作几星取大的；金兵——金国负几点、宋朝细作几星取大的；spy = 大的那份是细作 */
+  sideCharge(this: Fuweng, who: number, side: 'song' | 'jin'): { stars: number; spy: boolean } {
+    const r = this.s.players[who].rep;
+    if (!inJk(this.s)) return { stars: Math.max(0, -r.gov), spy: false };
+    const jin = side === 'jin';
+    const base = Math.max(0, -(jin ? r.jin : r.gov));
+    const spy = jin ? Math.max(0, r.gov - SONG_SPY + 1) : Math.max(0, r.jin - JIN_SPY + 1);
+    return { stars: Math.max(base, spy), spy: spy > base };
+  },
+
+  /** 罪减一等：通缉的本方声望 +1，细作的对方声望 -1（靖康以前就是官府 +1） */
+  sideEase(this: Fuweng, who: number, side: 'song' | 'jin', k = 1): void {
+    for (let n = 0; n < k; n++) {
+      const c = this.sideCharge(who, side), jin = side === 'jin';
+      if (!c.stars) return;
+      if (c.spy) this.repFx(who, jin ? 'gov' : 'jin', -1);
+      else this.repFx(who, jin ? 'jin' : 'gov', 1);
+    }
+  },
+
+  /** 坐牢时罪减一等（出狱、坐满两回合）：看是谁关的 */
+  jailEase(this: Fuweng, who: number): void {
+    if (!inJk(this.s)) return this.repFx(who, 'gov', 1);
+    this.sideEase(who, this.jailSide(who));
+  },
+
+  /** 在 i 这块地归谁管：靖康以前、宋区算宋廷，金区算金兵，无主区没人管 */
+  sideAt(this: Fuweng, i: number): 'song' | 'jin' | null {
+    if (!inJk(this.s)) return 'song';
+    const f = this.localRep(i);
+    return f === 'jin' ? 'jin' : f ? 'song' : null;
+  },
+
   /** 打点出狱要多少（负责人 2026-12-06：官府 -4 不再另外翻倍，星数倍数已经够了） */
   /** 打点出狱的价钱（负责人 2026-12-05：随通缉星数、官府、绿林关系浮动）：
    *  底价 50 × 星数倍数（1–6 星 1/3/6/10/15/21 倍）；官府每 +1 少一成；绿林只在负数时算，每 -1 多一成（同伙出卖）；
@@ -132,8 +190,9 @@ export const lawMethods = {
     who ??= this.s.turn;
     const r = this.s.players[who].rep;
     // 负责人 2026-12-05：打点钱也跟着物价涨
-    let n = BAIL * BAIL_STAR_K[Math.min(MAX_STARS, this.wanted(who))] * this.priceK;
-    n *= 1 - 0.1 * Math.max(0, r.gov);
+    let n = BAIL * BAIL_STAR_K[Math.min(MAX_STARS, this.jailStars(who))] * this.priceK;
+    // 满江红：打点的是关你的那一方，宋廷关的看宋廷、金兵关的看金国，每 +1 少一成
+    n *= 1 - 0.1 * Math.max(0, r[this.jailRep(who)]);
     n *= 1 + 0.1 * Math.max(0, -r.lulin);
     return Math.max(20, Math.round(n / 5) * 5);
   },
@@ -164,7 +223,7 @@ export const lawMethods = {
 
   /** 打点或掷对子出狱：通缉降一星（负责人 2026-12-05；进牢时不再降；坐满三回合也不再强制交钱） */
   leaveJail(this: Fuweng, who: number): void {
-    if (this.wanted(who)) this.repFx(who, 'gov', 1);
+    if (this.jailStars(who)) this.jailEase(who);
   },
 
   /**
@@ -172,24 +231,30 @@ export const lawMethods = {
    * 拿人的一方领官府赏银，和「拿人领赏」一样多（starPay）；守方有帮手就几人平分；主防的另加官府 +1，帮手不加（负责人同日追加）。朝中有人当堂开释的不算。
    */
   caughtBounty(this: Fuweng, captors: number[], who: number): void {
-    const P = this.s.players, stars = this.wanted(who), got = captors.filter((k) => !P[k].out);
-    if (!stars || P[who].rep.gov >= REP_TOP || !got.length) return;
+    // 满江红（负责人 2026-12-12）：按在哪一区拿的算哪一方的通缉、哪一方出赏银
+    const P = this.s.players, side = this.sideAt(P[who].pos), got = captors.filter((k) => !P[k].out);
+    if (!side) return;
+    const stars = this.sideCharge(who, side).stars, f = side === 'jin' ? 'jin' : 'gov';
+    if (!stars || P[who].rep[f] >= REP_TOP || !got.length) return;
     const n = this.starPay(BOUNTY_PER_STAR, stars), each = Math.round(n / got.length);
     const names = got.map((k) => P[k].name).join('、');
-    this.log(`${P[who].name}身上有通缉${'★'.repeat(stars)}，${names}拿他送官，官府赏银 ${n} 两${got.length > 1 ? `，每人分 ${each} 两` : ''}。`, got[0]);
+    this.log(`${P[who].name}身上有${side === 'jin' ? '金兵' : ''}通缉${'★'.repeat(stars)}，${names}拿他送${side === 'jin' ? '金营' : '官'}，${side === 'jin' ? '金营' : '官府'}赏银 ${n} 两${got.length > 1 ? `，每人分 ${each} 两` : ''}。`, got[0]);
     for (const k of got) {
       this.cash(k, each);
       this.grudge(who, k, each, '拿他送官领赏');
     }
-    this.repFx(got[0], 'gov', 1); // 负责人同日追加：送官有功，只给主防的官府 +1（帮手只分钱）
+    this.repFx(got[0], f, 1); // 负责人同日追加：送官有功，只给主防的官府 +1（帮手只分钱）
   },
 
   sendToJail(this: Fuweng, who: number): void {
     const p = this.s.players[who];
-    if (p.rep.gov >= REP_TOP) {
-      this.log(`${p.name}朝中有人，衙门里说了句情，当堂开释，不用去牢城营。`, who);
+    // 满江红（负责人 2026-12-12）：在金区被拿的归金兵关押，别处归宋廷；出狱的价钱、对子、降星都看这一方
+    const by: 'song' | 'jin' = inJk(this.s) && zoneOf(this.s, p.pos) === 'jin' ? 'jin' : 'song';
+    if (p.rep[by === 'jin' ? 'jin' : 'gov'] >= REP_TOP) {
+      this.log(by === 'jin' ? `${p.name}在金营里有人，说了句情，当场放了，不用去牢城营。` : `${p.name}朝中有人，衙门里说了句情，当堂开释，不用去牢城营。`, who);
       return;
     }
+    if (inJk(this.s)) p.jailBy = by;
     p.pos = JAIL;
     p.jail = 1;
     p.doubles = 0;
@@ -220,7 +285,7 @@ export const lawMethods = {
       const fee = this.hideFee(who, p.pos), rent = this.rentDue(who, p.pos);
       return this.ask({
         kind: 'hide', who, other: owner, ref: p.pos, title: '窝藏逃犯',
-        text: `你是通缉${'★'.repeat(stars)}的要犯，停在了${o.name}在${t.name}的地方。求他窝藏：多交窝主钱 ${fee} 两（代替过路银 ${rent} 两），官差这回不拿你，${o.name}绿林 +1。不求：照交过路银，还可能被官差认出来拿去牢城营。`,
+        text: `你是通缉${'★'.repeat(stars)}的要犯，停在了${o.name}在${t.name}的地方。求他窝藏：多交窝主钱 ${fee} 两（代替过路银 ${rent} 两），${this.sideAt(p.pos) === 'jin' ? '金兵' : '官差'}这回不拿你，${o.name}绿林 +1。不求：照交过路银，还可能被认出来拿去牢城营。`,
         options: [{ key: 'hide', label: `求窝藏（交 ${fee} 两）` }, { key: 'no', label: '不求' }],
       });
     }
@@ -247,13 +312,16 @@ export const lawMethods = {
 
   /** 停在吃官司：被通缉的可以花钱消灾（负责人 2026-12-10）——交自己的悬赏银子，消掉最多 2 颗星，这回不抽罪名；不交就照常抽罪名 */
   offerAtone(this: Fuweng, who: number): StepResult {
-    const p = this.s.players[who], i = p.pos, stars = this.wanted(who);
+    const p = this.s.players[who], i = p.pos, side = this.sideAt(i);
+    // 满江红（负责人 2026-12-12）：金区的吃官司打点金营、消金兵的星；无主区没人问罪
+    const stars = side ? this.sideCharge(who, side).stars : 0;
     if (BOARD[i].kind !== 'gojail' || !stars || !this.open('law')) return 'go';
     const n = this.starPay(BOUNTY_PER_STAR, stars), k = Math.min(ATONE_STARS, stars);
     if (p.cash < n) return 'go';
+    const who2 = side === 'jin' ? '金营' : '官府';
     return this.ask({
       kind: 'atone', who, ref: i, title: '花钱消灾',
-      text: `你身上有通缉${'★'.repeat(stars)}，官府悬赏 ${n} 两。花这笔银子上下打点：消掉 ${k} 颗星（官府 +${k}），这回不抽罪名。不花：照常抽罪名，有罪扣官府、发配牢城营。`,
+      text: `你身上有${side === 'jin' ? '金兵' : ''}通缉${'★'.repeat(stars)}，${who2}悬赏 ${n} 两。花这笔银子上下打点：消掉 ${k} 颗星，这回不抽罪名。不花：照常抽罪名，有罪${side === 'jin' ? '扣金国、押进' : '扣官府、发配'}牢城营。`,
       options: [{ key: 'pay', label: `花钱消灾（${n} 两）` }, { key: 'no', label: '听天由命' }],
     });
   },
@@ -315,15 +383,16 @@ export const lawPrompts: PromptRules = {
   atone: {
     choose(this: Fuweng, key: string, pr: Prompt, who: number, mover: number) {
       if (key !== 'pay') return;
-      const p = this.s.players[who], stars = this.wanted(who), n = this.starPay(BOUNTY_PER_STAR, stars), k = Math.min(ATONE_STARS, stars);
+      const p = this.s.players[who], side = this.sideAt(pr.ref!) ?? 'song', stars = this.sideCharge(who, side).stars;
+      const n = this.starPay(BOUNTY_PER_STAR, stars), k = Math.min(ATONE_STARS, stars);
       this.atoned = pr.ref!;
-      this.event(who, '花钱消灾', `${p.name}把 ${n} 两银子送进衙门，上下打点，海捕文书撤了 ${k} 道（官府 +${k}），这回没抽罪名。`);
+      this.event(who, '花钱消灾', `${p.name}把 ${n} 两银子送进${side === 'jin' ? '金营' : '衙门'}，上下打点，海捕文书撤了 ${k} 道，这回没抽罪名。`);
       this.charge(who, n, null);
-      this.repFx(who, 'gov', k);
+      this.sideEase(who, side, k);
     },
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
-      const stars = this.wanted(who);
-      if (key === 'pay') return -this.starPay(BOUNTY_PER_STAR, stars) + this.repValue(who, 'gov', Math.min(ATONE_STARS, stars));
+      const side = this.sideAt(pr.ref!) ?? 'song', stars = this.sideCharge(who, side).stars;
+      if (key === 'pay') return -this.starPay(BOUNTY_PER_STAR, stars) + Math.min(ATONE_STARS, stars) * 80;
       // 不花：照常抽罪名（有罪的机会、平均扣几点官府；坐牢折 HIDE_JAIL_VALUE 两）
       const jail = CHARGES.filter((c) => c.gov).length / CHARGES.length, gov = CHARGES.reduce((a, c) => a + c.gov, 0) / CHARGES.length;
       return -jail * this.inf(HIDE_JAIL_VALUE) + this.repValue(who, 'gov', -Math.round(gov));

@@ -158,8 +158,8 @@ export const skillMethods = {
     const how = `掷 ${x}${parts.map((t) => `，${t}`).join('')}，共 ${x + add}（要 ${BREAK_NEED}）`;
     if (x + add >= BREAK_NEED) {
       p.jail = 0;
-      this.event(s.turn, '越狱', `${p.name}在牢里发起性来，扭断枷锁，抡起板斧砍翻牢子，杀出了牢城营（${how}）。官府又记下一桩罪，绿林好汉却都叫好。`);
-      this.repFx(s.turn, 'gov', -1);
+      this.event(s.turn, '越狱', `${p.name}在牢里发起性来，扭断枷锁，抡起板斧砍翻牢子，杀出了牢城营（${how}）。${this.jailSide(s.turn) === 'jin' ? '金兵' : '官府'}又记下一桩罪，绿林好汉却都叫好。`);
+      this.repFx(s.turn, this.jailRep(s.turn), -1);
       // 负责人 2026-12-06：越狱成了绿林 +1
       this.repFx(s.turn, 'lulin', 1);
       s.dice = [];
@@ -167,9 +167,9 @@ export const skillMethods = {
     }
     p.jail++;
     this.log(`${p.name}想砍出牢城营（${how}），被众牢子死死按住，又挨一回合。`);
-    if ((p.jail - 1) % 2 === 0 && this.wanted(s.turn) > 1) {
+    if ((p.jail - 1) % 2 === 0 && this.jailStars(s.turn) > 1) {
       this.log(`${p.name}在牢里吃了两回合官司，罪减一等。`);
-      this.repFx(s.turn, 'gov', 1);
+      this.jailEase(s.turn);
     }
     s.phase = 'done';
     s.again = false;
