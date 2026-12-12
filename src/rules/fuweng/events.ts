@@ -83,9 +83,10 @@ export interface PlaceEvent {
   /**
    * 条件：unowned = 这块地没主；others = 这块地不是自己的；pot = 黄泥冈有生辰纲；wanted = 被官府通缉；
    * notFriend = 和绿林关系不到 +1；govLow = 和官府关系不到 +2；
-   * ahead = 身家排在前一半（负责人 2026-12-09：柴进落后时那几条花大钱的事不来）
+   * ahead = 身家排在前一半（负责人 2026-12-09：柴进落后时那几条花大钱的事不来）；
+   * jinFriend = 金国 +2 以上（满江红投金的）；loyal = 精忠报国（整局没帮过金、宋战功够了）
    */
-  when?: ('unowned' | 'owned' | 'others' | 'pot' | 'wanted' | 'notFriend' | 'govLow' | 'ahead')[];
+  when?: ('unowned' | 'owned' | 'others' | 'pot' | 'wanted' | 'notFriend' | 'govLow' | 'ahead' | 'jinFriend' | 'loyal')[];
   /** 从第几轮起才会碰上 / 到第几轮为止（负责人 2026-12-06：用好汉的特殊事件调长短局的强弱） */
   from?: number;
   until?: number;
@@ -197,6 +198,17 @@ export const EVENTS: PlaceEvent[] = [
   { at: ['揭阳镇'], hero: 'songjiang', p: 0.6, title: '揭阳岭遇三霸', text: '宋江刺配江州路过揭阳镇，穆弘、李俊、张横这些好汉听说是及时雨，都来拜见，凑了 160 两盘缠。绿林 +1。', fx: [{ t: 'gain', n: 160 }, rep('lulin', 1)] },
   { at: ['曾头市'], hero: 'shiqian', p: 0.15, title: '夜探曾头市', text: '时迁扮作伏路小军混进曾头市，摸清了陷坑和寨栅，顺手从曾家库房摸出 120 两。', fx: [{ t: 'gain', n: 120 }] },
   { at: ['祝家庄'], hero: 'shiqian', p: 0.9, title: '祝家店偷鸡', text: '时迁在祝家店偷了报晓的公鸡吃，被庄客拿住吊了一夜，赔了 300 两才放出来，歇一回合。官府 -1。', fx: [{ t: 'pay', n: 300 }, rep('gov', -1), { t: 'skip' }] },
+  // 满江红好汉事件（负责人 2026-12-12：时迁、吴用投金偏强，花荣、鲁智深、阮氏帮宋偏弱，用好汉事件调）
+  { at: ['东京', '大名府', '江州'], hero: 'shiqian', p: 0.8, from: JK_END_OLD + 1, board: 'big', when: ['jinFriend'], title: '金营探子露了馅', text: '时迁替金营打探宋军虚实，被城里的军校认了出来，满城张贴他的图形，他东躲西藏，花了 300 两才脱身，歇一回合。金国 -1。', fx: [{ t: 'pay', n: 300 }, rep('jin', -1), { t: 'skip' }] },
+  { at: ['梁山泊', '石碣村', '东溪村'], hero: 'shiqian', p: 0.8, from: JK_END_OLD + 1, board: 'big', title: '旧兄弟翻脸', text: '梁山旧日兄弟听说时迁给金兵带路，聚起来把他堵在村口，抢走 250 两。绿林 -1。', fx: [{ t: 'pay', n: 250 }, rep('lulin', -1)] },
+  { at: ['东京', '江州', '大名府'], hero: 'wuyong', p: 0.55, from: JK_END_OLD + 1, board: 'big', when: ['jinFriend'], title: '献策反被疑', text: '吴用给金人献了几条计，金将反倒疑他是宋朝派来的，把他软禁了一阵，花了 300 两才放出来。金国 -1。', fx: [{ t: 'pay', n: 300 }, rep('jin', -1)] },
+  { at: ['梁山泊', '石碣村'], hero: 'wuyong', p: 0.5, from: JK_END_OLD + 1, board: 'big', title: '聚义厅冷了', text: '梁山旧部散的散、降的降，吴用回到山上，只剩几个老兄弟，还得掏 250 两周济他们。', fx: [{ t: 'pay', n: 250 }] },
+  { at: ['清风寨', '青州', '登州'], hero: 'huarong', p: 0.8, from: JK_END_OLD + 1, board: 'big', title: '神箭退金骑', text: '一队金骑冲到城下，花荣在城头连发数箭，射倒了领头的金将，金兵退去，州里犒赏 300 两。宋廷 +1。', fx: [{ t: 'gain', n: 300 }, rep('gov', 1)] },
+  { at: ['东京', '江州', '高唐州'], hero: 'huarong', p: 0.5, from: JK_END_OLD + 1, board: 'big', when: ['loyal'], title: '小李广教射', text: '朝廷请花荣教新募的弓手射箭，赏他 250 两。', fx: [{ t: 'gain', n: 250 }] },
+  { at: ['东京', '江州', '大名府'], hero: 'daizong', p: 0.5, from: JK_END_OLD + 1, board: 'big', title: '神行报捷', text: '前线打了胜仗，戴宗作起神行法，一日八百里把捷报送进行在，赏 250 两。宋廷 +1。', fx: [{ t: 'gain', n: 250 }, rep('gov', 1)] },
+  { at: ['二龙山', '桃花山', '少华山'], hero: 'luzhishen', p: 0.6, from: JK_END_OLD + 1, board: 'big', title: '义军上山', text: '北边逃来的乡兵听说花和尚在山上，纷纷来投，一起抗金，带来 300 两的粮草。绿林 +1。', fx: [{ t: 'gain', n: 300 }, rep('lulin', 1)] },
+  { at: ['东京', '大名府', '孟州'], hero: 'luzhishen', p: 0.5, from: JK_END_OLD + 1, board: 'big', when: ['loyal'], title: '禅杖打金兵', text: '鲁智深抡起禅杖，把城里抢掠的一伙金兵打得四散，百姓凑了 250 两谢他。宋廷 +1。', fx: [{ t: 'gain', n: 250 }, rep('gov', 1)] },
+  { at: ['江州', '无为军', '揭阳镇'], hero: 'ruan', p: 0.6, from: JK_END_OLD + 1, board: 'big', title: '黄天荡', text: '金兵北撤到江上，阮家兄弟驾小船在芦苇荡里截住几条粮船，夺下 300 两的财货。宋廷 +1。', fx: [{ t: 'gain', n: 300 }, rep('gov', 1)] },
   { at: ['东京', '大名府'], hero: 'shiqian', p: 0.6, from: 37, board: 'big', title: '雁翎甲事发', text: '徐宁家丢雁翎甲的案子追到了时迁头上，官府四处画影图形，他躲了几个月，花了 300 两打点。官府 -1。', fx: [{ t: 'pay', n: 300 }, rep('gov', -1)] },
   { at: ['祝家庄'], hero: 'likui', p: 0.05, title: '扈家庄滥杀', text: '李逵杀得性起，连已经归顺的扈家庄一门老小也砍了，宋江大怒，罚他赔 120 两，官府 -1。', fx: [{ t: 'pay', n: 120 }, rep('gov', -1)] },
   // 阮氏三雄（负责人 2026-12-09）

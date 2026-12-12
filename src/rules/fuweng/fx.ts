@@ -39,6 +39,8 @@ export const fxMethods = {
       if (w === 'notFriend' && p.rep.lulin >= 1) return false;
       if (w === 'govLow' && p.rep.gov >= 2) return false;
       if (w === 'ahead' && !this.ahead(who)) return false;
+      if (w === 'jinFriend' && p.rep.jin < 2) return false;
+      if (w === 'loyal' && !this.loyal(who)) return false;
     }
     return true;
   },
