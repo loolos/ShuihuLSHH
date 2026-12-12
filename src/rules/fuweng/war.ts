@@ -6,7 +6,7 @@ import { BOARD, levelCost, levelName, MAX_LEVEL } from './board.ts';
 import type { Fuweng } from './game.ts';
 import { HERO_POWER, type HeroId } from './heroes.ts';
 import type { Player, Prompt, PromptRules, StepResult } from './types.ts';
-import { FALL_ORDER, inJk, inStale, JK_PHASES, JK_START, lotZone, type Zone, ZONE_NAMES, zoneOf } from './zones.ts';
+import { FALL_ORDER, inJk, inStale, JK_PHASES, JK_START, lastRound, lotZone, type Zone, ZONE_NAMES, zoneOf } from './zones.ts';
 
 /** 一场战役：att 打赢了这几块地归 to；left = 还剩几个月；song / jin = 两边攒的战功 */
 export interface Front {
@@ -125,6 +125,11 @@ export const WAR_HEART: Partial<Record<HeroId, number>> = {
   songjiang: 3, wusong: 1, linchong: 1, luzhishen: 1, likui: 1, huarong: 1, ruan: 0, daizong: 0, wuyong: 0, chaijin: 0, shiqian: -1,
 };
 export const WAR_HEART_PT = 60;
+/**
+ * 招抚无主地（负责人 2026-12-12）：停在无主区的州县、酒店、山寨（正在打仗的不行），花 ZHAOFU_COST 点宋廷 / 金国，
+ * 这块地归宋 / 归金；地是别家的，还可以顺手强买下来：地价 × ZHAOFU_BUY_RATE + 楼钱 + ZHAOFU_BUY_RENTS 次过路银（比商帮强买略低）。
+ */
+export const ZHAOFU_COST = 4, ZHAOFU_BUY_RATE = 1.3, ZHAOFU_BUY_RENTS = 2;
 /**
  * 看局势（负责人 2026-12-12：不要都帮宋，更多人看情况站边）：电脑估值时战力条每偏一点，向强的那边 +WAR_TREND_PT；
  * 人在金区帮金、在宋区帮宋各 +WAR_ZONE_PT（就近靠拢）。
@@ -257,11 +262,11 @@ export const warMethods = {
     const near = (i: number, z: Zone) => {
       for (let d = -3; d <= 3; d++) {
         const k = (i + d + n) % n;
-        if (d && BOARD[k].price && BOARD[k].kind !== 'camp' && lotZone(s, k) === z) return true;
+        if (d && BOARD[k].price && lotZone(s, k) === z) return true;
       }
       return false;
     };
-    const cand = BOARD.map((t, i) => ({ t, i })).filter(({ t, i }) => t.price && t.kind !== 'camp' && this.frontAt(i) < 0
+    const cand = BOARD.map((t, i) => ({ t, i })).filter(({ t, i }) => t.price && this.frontAt(i) < 0
       && (jinAtt ? lotZone(s, i) === 'song' && near(i, 'jin') : lotZone(s, i) === 'jin' && near(i, 'song')));
     if (!cand.length) return null;
     const { i } = cand[Math.floor(this.rand() * cand.length)];
@@ -368,16 +373,20 @@ export const warMethods = {
   fallNeighbors(this: Fuweng, f: Front): number[] {
     const s = this.s, n = BOARD.length, out: number[] = [];
     const busy = new Set((s.fronts ?? []).filter((x) => x !== f).flatMap((x) => x.tiles));
+    // 负责人 2026-12-12：只乱离战区最近的一块（原来两边各一块）；一样近的随机挑
+    const cand: { k: number; d: number }[] = [];
     for (const dir of [-1, 1]) {
       const from = dir < 0 ? Math.min(...f.tiles) : Math.max(...f.tiles);
       for (let d = 1; d < n; d++) {
         const k = (((from + dir * d) % n) + n) % n;
         if (f.tiles.includes(k)) continue;
         if (!BOARD[k].price) continue;
-        if (lotZone(s, k) === 'song' && !busy.has(k) && !out.includes(k)) out.push(k);
+        if (lotZone(s, k) === 'song' && !busy.has(k)) cand.push({ k, d });
         break;
       }
     }
+    cand.sort((a, b) => a.d - b.d || this.rand() - 0.5);
+    if (cand.length) out.push(cand[0].k);
     return out;
   },
 
@@ -418,8 +427,8 @@ export const warMethods = {
         }
       }
     }
-    // 沦陷战金兵赢了（战功金不落后）：两边紧挨着的地也乱了，变成无主区（负责人 2026-12-11）；地主照旧，只换归属
-    if (fall && attWins && f.to === 'jin' && tier !== 'hold') {
+    // 沦陷战金兵大胜（领先 BIG_WIN 以上，负责人 2026-12-12；原来金不落后就算）：离战区最近的一块宋区地也乱了，变成无主区（负责人 2026-12-11）；地主照旧，只换归属
+    if (fall && attWins && f.to === 'jin' && tier === 'rout') {
       const near = this.fallNeighbors(f);
       for (const i of near) s.zone = { ...s.zone, [i]: 'free' };
       if (near.length) lines.push(`金兵过处，${near.map((i) => BOARD[i].name).join('、')}也乱了，成了无主之地`);
@@ -719,7 +728,7 @@ export const warMethods = {
       }
       return false;
     };
-    return BOARD.map((t, i) => i).filter((i) => BOARD[i].price && BOARD[i].kind !== 'camp' && lotZone(s, i) === theirs && this.frontAt(i) < 0
+    return BOARD.map((t, i) => i).filter((i) => BOARD[i].price && lotZone(s, i) === theirs && this.frontAt(i) < 0
       && s.owner[i] !== null && s.owner[i] !== who && nearJin(i))
       .sort((a, b) => this.lotWorth(b) - this.lotWorth(a)).slice(0, 3);
   },
@@ -732,6 +741,11 @@ export const warMethods = {
   },
 
   /** 停下第 19 步：拉锯战里花金国声望（负责人 2026-12-11） */
+  /** 招抚以后强买别家无主地的价钱 */
+  zhaofuCost(this: Fuweng, i: number): number {
+    return Math.round((BOARD[i].price ?? 0) * ZHAOFU_BUY_RATE) + this.s.level[i] * this.inf(levelCost(i)) + ZHAOFU_BUY_RENTS * this.rent(i);
+  },
+
   offerJin(this: Fuweng, who: number): StepResult {
     const s = this.s, p = s.players[who], i = p.pos;
     if (!inJk(s) || p.jail) return 'go';
@@ -755,11 +769,23 @@ export const warMethods = {
       opts.push({ key: 'official', label: `金营封官（金国 -${JIN_OFFICIAL_COST}，${JIN_OFFICIAL_MONTHS} 个月）` });
     if (stale && z === 'jin' && p.rep.jin >= JIN_LURE_REP && (s.fronts?.length ?? 0) <= STALE_FRONTS)
       for (const k of this.lureTargets(who)) opts.push({ key: `lure:${k}`, label: `引金兵打${s.players[s.owner[k]!].name}的${BOARD[k].name}（金国 -${JIN_LURE_COST}）` });
+    // 山寨开局算无主，但也能被招抚、在拉锯战里被打（负责人 2026-12-12）
+    if (z === 'free' && ['town', 'inn', 'camp'].includes(BOARD[i].kind) && this.warIn(i) === null) {
+      const buy = o !== null && o !== who ? this.zhaofuCost(i) : 0;
+      for (const [side, rf, nm] of [['song', 'gov', '宋廷'], ['jin', 'jin', '金国']] as const) {
+        if (p.rep[rf] < ZHAOFU_COST) continue;
+        const to = side === 'song' ? '宋区' : '金区';
+        opts.push({ key: `z${side}`, label: `招抚归${to}（${nm} -${ZHAOFU_COST}）` });
+        if (buy && p.cash >= buy) opts.push({ key: `z${side}:buy`, label: `招抚归${to}，再把${s.players[o!].name}的地强买下来（${nm} -${ZHAOFU_COST}，付他 ${buy} 两）` });
+      }
+    }
     if (p.hero === 'ruan' && this.waterZone(i) && s.fronts?.length && p.rep.jin < JIN_KEEP)
       opts.push({ key: 'sink', label: `凿船劫粮（得 ${this.inf(SINK_PAY)} 两，宋战功 +1）` });
     if (!opts.length) return 'go';
-    const onlySong = opts.every((x) => x.key.startsWith('s'));
-    const text: string[] = opts.every((x) => x.key === 'sink') ? [] : [onlySong ? `你在宋廷有面子（宋廷 +${p.rep.gov}），可以花掉一些：` : `你在金营里有面子（金国 ${p.rep.jin > 0 ? '+' : ''}${p.rep.jin}），可以花掉一些：`];
+    const isSong = (k: string) => k.startsWith('s') || k.startsWith('zsong');
+    const onlySong = opts.every((x) => isSong(x.key)), both = !onlySong && opts.some((x) => isSong(x.key) && x.key !== 'sink');
+    const text: string[] = opts.every((x) => x.key === 'sink') ? [] : [both ? `你在宋廷、金营都有面子（宋廷 ${p.rep.gov > 0 ? '+' : ''}${p.rep.gov}、金国 ${p.rep.jin > 0 ? '+' : ''}${p.rep.jin}），可以花掉一些：` : onlySong ? `你在宋廷有面子（宋廷 +${p.rep.gov}），可以花掉一些：` : `你在金营里有面子（金国 ${p.rep.jin > 0 ? '+' : ''}${p.rep.jin}），可以花掉一些：`];
+    if (opts.some((x) => x.key.startsWith('z'))) text.push(`招抚：${BOARD[i].name}是无主之地，花 ${ZHAOFU_COST} 点声望请${opts.some((x) => x.key.startsWith('zsong')) ? '宋廷' : ''}${opts.some((x) => x.key.startsWith('zsong')) && opts.some((x) => x.key.startsWith('zjin')) ? '或' : ''}${opts.some((x) => x.key.startsWith('zjin')) ? '金营' : ''}派官来管，这块地就归过去，地主照收过路银、不再遭抢${o !== null && o !== who ? `；还可以按地价 ${ZHAOFU_BUY_RATE} 倍加楼钱、两次过路银把地从${s.players[o].name}手里强买下来` : ''}。`);
     if (opts.some((x) => x.key === 'sbuild')) text.push(`盖楼：朝廷拨来工匠，在${BOARD[i].name}白盖一级楼，不用花钱。`);
     if (opts.some((x) => x.key === 'sofficial')) text.push(`封官：做 ${JIN_OFFICIAL_MONTHS} 个月宋官，这期间别家在宋区交的过路银，你抽一成（从地主那份里出）。`);
     if (opts.some((x) => x.key.startsWith('slure:'))) text.push(`北伐：宋军去打挨着宋区的一块金区地，开一场拉锯战，开头给宋记 ${JIN_LURE_PTS} 点在你名下；金国 -2。`);
@@ -769,7 +795,7 @@ export const warMethods = {
     if (opts.some((x) => x.key === 'build')) text.push(`盖楼：金人派工匠来，在${BOARD[i].name}白盖一级楼，不用花钱。`);
     if (opts.some((x) => x.key === 'official')) text.push(`封官：当 ${JIN_OFFICIAL_MONTHS} 个月伪官，这期间别家在金区交的过路银，你抽一成（从地主那份里出）。`);
     if (opts.some((x) => x.key.startsWith('lure:'))) text.push(`引金兵：金兵来打挨着金区的一块宋区地，开一场拉锯战，开头给金记 ${JIN_LURE_PTS} 点在你名下；宋廷 -2。`);
-    return this.ask({ kind: 'jin', who, ref: i, title: onlySong ? '宋营' : '金营', text: text.join(''), options: [...opts, { key: 'no', label: '不用' }] });
+    return this.ask({ kind: 'jin', who, ref: i, title: both ? '宋营、金营' : onlySong ? '宋营' : '金营', text: text.join(''), options: [...opts, { key: 'no', label: '不用' }] });
   },
 
   /** 停在废墟上：别家可能碰上溃兵、瓦砾（地主自己不会碰上，还能分到钱；负责人 2026-12-11） */
@@ -823,6 +849,25 @@ export const warPrompts: PromptRules = {
         this.cash(who, n);
         const how = this.heroWar('song', 1, who);
         this.event(who, '凿船劫粮', `${p.name}潜到${BOARD[i].name}的水底，凿沉了金营的运粮船，捞起 ${n} 两的财货，${how}。`);
+        return;
+      }
+      if (key.startsWith('z')) {
+        const song = key.startsWith('zsong'), rf = song ? 'gov' : 'jin', o = s.owner[i];
+        if (zoneOf(s, i) !== 'free' || p.rep[rf] < ZHAOFU_COST) return;
+        this.repFx(who, rf, -ZHAOFU_COST);
+        s.zone = { ...s.zone, [i]: song ? 'song' : 'jin' };
+        let bought = '';
+        if (key.endsWith(':buy') && o !== null && o !== who) {
+          const cost = this.zhaofuCost(i);
+          if (p.cash >= cost) {
+            this.cash(who, -cost);
+            this.cash(o, cost);
+            s.owner[i] = who;
+            delete s.sealed[i];
+            bought = `，又付给${s.players[o].name} ${cost} 两把地强买了下来`;
+          }
+        }
+        this.event(who, song ? '宋廷招抚' : '金营招抚', `${p.name}花了 ${ZHAOFU_COST} 点${song ? '宋廷' : '金国'}声望，请${song ? '宋廷' : '金营'}派官来管${BOARD[i].name}，这块无主之地归了${song ? '宋区' : '金区'}${bought}。`);
         return;
       }
       if (key === 'loot' || key === 'sloot') {
@@ -882,6 +927,20 @@ export const warPrompts: PromptRules = {
       const s = this.s;
       if (key === 'no') return 0;
       if (key === 'sink') return this.inf(SINK_PAY) + 15;
+      if (key.startsWith('z')) {
+        const i = pr.ref!, o = s.owner[i], song = key.startsWith('zsong');
+        const left = Math.max(0, lastRound(s) - s.round), others = s.players.filter((q, k) => k !== who && !q.out).length;
+        const flow = (left * others * this.rent(i)) / 28;
+        const cost = this.repValue(who, song ? 'gov' : 'jin', -ZHAOFU_COST);
+        if (key.endsWith(':buy')) {
+          const c = this.zhaofuCost(i);
+          if (p.cash - c < 300) return -1000;
+          return flow - (c - (BOARD[i].price ?? 0)) + (this.completesGroup(who, i) ? 250 : 0) + cost;
+        }
+        if (o === who) return flow + cost;
+        if (o === null) return 20 + cost;
+        return -50 + cost;
+      }
       if (key === 'loot' || key === 'sloot') {
         const i = pr.ref!, o = s.owner[i]!;
         return this.lootPay(i) + this.rentDue(who, i) + (this.ranking()[0] === o ? 60 : 20) + this.repValue(who, key === 'sloot' ? 'gov' : 'jin', -JIN_LOOT_COST) + this.repValue(who, key === 'sloot' ? 'jin' : 'gov', -1) + (s.fronts?.length ? 15 : 0);
