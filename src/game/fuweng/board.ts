@@ -214,6 +214,8 @@ export interface TokenView {
   out: boolean;
   /** 通缉星级（头顶画红星） */
   stars: number;
+  /** 金区的通缉（金兵拿人）用黄星，宋区红星（负责人 2026-12-12） */
+  jinStars?: boolean;
   /** 押运的纲（旗上写一个字，如「花」） */
   flag?: string;
 }
@@ -814,7 +816,7 @@ export class FuwengBoard {
         ctx.strokeStyle = '#1b1610';
         const txt = '★'.repeat(t.stars);
         ctx.strokeText(txt, w.x + ox, w.y + oy - 100);
-        ctx.fillStyle = '#f2c94c';
+        ctx.fillStyle = t.jinStars ? '#f2c94c' : '#ff4a3a';
         ctx.fillText(txt, w.x + ox, w.y + oy - 100);
       }
       if (t.current) {

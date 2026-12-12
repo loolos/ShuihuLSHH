@@ -75,7 +75,7 @@ export const panelMethods = {
         tok.style.borderColor = SEAT_COLORS[k];
         tok.append(this.faceImg(heroOf(p.hero), 'fw-token-face'));
         const stars = g.wanted(k);
-        if (stars) tok.append(el('span', 'fw-token-star', '★'.repeat(stars)));
+        if (stars) tok.append(el('span', `fw-token-star${g.localRep(p.pos) === 'jin' ? ' jin' : ''}`, '★'.repeat(stars)));
         if (p.convoy) tok.append(el('span', 'fw-token-flag', MISSIONS[p.convoy.m].name[0]));
         toks.append(tok);
       });
@@ -575,7 +575,7 @@ export const panelMethods = {
       if (open) {
         txt.append(
           el('div', 'fw-tags', `${tags}${p.out ? '' : ` · 身家 ${g.worth(k)}`}`),
-          this.repLine(p.rep, g.wanted(k)),
+          this.repLine(p.rep, g.wanted(k), g.localRep(p.pos) === 'jin'),
           el('div', 'fw-skill', `【${h.skill}】${h.text}`),
         );
       }
@@ -595,7 +595,7 @@ export const panelMethods = {
   },
 
   /** 三方关系：官府为负显示成通缉星 */
-  repLine(this: FuwengUI, r: Record<Faction, number>, stars: number) {
+  repLine(this: FuwengUI, r: Record<Faction, number>, stars: number, jin = false) {
     const line = el('div', 'fw-rep');
     const fmt = (n: number) => (n > 0 ? `+${n}` : `${n}`);
     const s = this.g!.s;
@@ -606,7 +606,7 @@ export const panelMethods = {
       sp.title = repName(f, s);
       line.append(sp);
     }
-    if (stars) line.append(el('span', 'wanted', `通缉${'★'.repeat(stars)}`));
+    if (stars) line.append(el('span', jin ? 'wanted jin' : 'wanted', `${jin ? '金兵' : ''}通缉${'★'.repeat(stars)}`));
     return line;
   },
 
