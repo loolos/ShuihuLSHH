@@ -437,7 +437,7 @@ describe('水浒大富翁 · 靖康以后战役', () => {
   });
 
   it('电脑对打：沦陷表打完马上进入拉锯，弹「宋金对峙」', () => {
-    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 17, board: 'big', jk: 'late' });
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 17, board: 'big', jk: 'full' });
     let k = 0;
     while (g.s.phase !== 'over' && !g.s.stale && k++ < 200000) g.aiStep();
     expect(g.s.stale).toBe(true);
