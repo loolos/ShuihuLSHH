@@ -83,8 +83,19 @@ export const lawMethods = {
   },
 
   /** 通缉 星级 */
-  wanted(this: Fuweng, who: number): number {
-    return Math.max(0, -this.s.players[who].rep.gov);
+  /** 满江红里看人在哪一区（负责人 2026-12-12）：宋区看宋廷的负值，金区看金国的负值，无主区没人通缉；at 默认人站的格子 */
+  wanted(this: Fuweng, who: number, at?: number): number {
+    const p = this.s.players[who];
+    if (!inJk(this.s)) return Math.max(0, -p.rep.gov);
+    const f = this.localRep(at ?? p.pos);
+    return f ? Math.max(0, -p.rep[f]) : 0;
+  },
+
+  /** 能不能在 i 拿人（负责人 2026-12-12）：满江红里要在该区的声望为正（宋区宋廷、金区金国），无主区谁也不能拿 */
+  canHunt(this: Fuweng, who: number, i: number): boolean {
+    if (!inJk(this.s)) return true;
+    const f = this.localRep(i);
+    return !!f && this.s.players[who].rep[f] > 0;
   },
 
   /**
@@ -94,11 +105,11 @@ export const lawMethods = {
   lawAt(this: Fuweng, who: number, i: number): { stars: number; by: 'song' | 'jin'; spy: boolean } {
     const r = this.s.players[who].rep, z = zoneOf(this.s, i);
     if (!z || z === 'song') {
-      const spy = z ? Math.max(0, r.jin - JIN_SPY + 1) : 0, base = this.wanted(who);
+      const spy = z ? Math.max(0, r.jin - JIN_SPY + 1) : 0, base = this.wanted(who, i);
       return { stars: Math.max(base, spy), by: 'song', spy: spy > base };
     }
     if (z === 'jin') {
-      const spy = Math.max(0, r.gov - SONG_SPY + 1), base = Math.max(0, -r.jin);
+      const spy = Math.max(0, r.gov - SONG_SPY + 1), base = this.wanted(who, i);
       return { stars: Math.max(base, spy), by: 'jin', spy: spy > base };
     }
     return { stars: 0, by: 'song', spy: false };
@@ -334,7 +345,7 @@ export const lawPrompts: PromptRules = {
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
       if (key === 'no') return 0;
       const w = this.fightOdds({ kind: 'bounty', def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0, ranged: pr.ranged });
-      return w * (this.starPay(BOUNTY_PER_STAR, this.wanted(pr.other!)) + this.repValue(who, 'gov', 1) + this.repValue(who, 'lulin', -1)) - (1 - w) * this.inf(BOUNTY_FAIL);
+      return w * (this.starPay(BOUNTY_PER_STAR, this.wanted(pr.other!)) + this.localValue(who, 1, this.s.players[pr.other!].pos) + this.repValue(who, 'lulin', -1)) - (1 - w) * this.inf(BOUNTY_FAIL);
     },
     target(this: Fuweng, pr: Prompt, key: string) {
       if (key !== 'no') return { who: pr.other! };
