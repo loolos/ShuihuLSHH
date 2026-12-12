@@ -557,6 +557,23 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     expect(g.warCost(f, 'grain')).toBe(Math.round(g.inf(80) * 0.5 / 5) * 5);
   });
 
+  it('精忠报国：没帮过金、宋战功 4 点以上，捐钱七折、比武 +1', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
+    g.s.round = JK_START + 5;
+    const f = g.s.fronts![0];
+    f.song = 10; f.jin = 10;
+    const full = g.warCost(f, 'donate', 0);
+    g.warAdd(f, 'song', 3, 0);
+    expect(g.loyal(0)).toBe(false);
+    g.warAdd(f, 'song', 1, 0);
+    expect(g.loyal(0)).toBe(true);
+    f.song = 10; f.jin = 10;
+    expect(g.warCost(f, 'donate', 0)).toBe(Math.round(full * 0.7 / 5) * 5);
+    expect(g.warBonus(0).parts).toContain('精忠报国 +1');
+    g.warAdd(f, 'jin', 1, 0);
+    expect(g.loyal(0)).toBe(false);
+  });
+
   it('全图地少 3 块以上的那边出手战功多 1 点', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
     g.s.round = JK_START + 5;
