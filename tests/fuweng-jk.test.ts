@@ -537,6 +537,25 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     expect(g.offerJin(0)).toBe('go');
   });
 
+  it('落后的一边好追：捐钱半价、比武 +1、带路多 1 点', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
+    g.s.round = JK_START + 5;
+    const f = g.s.fronts![0];
+    f.song = 0; f.jin = 1;
+    expect(g.warCost(f, 'donate')).toBe(g.inf(150));
+    expect(g.guidePts(f)).toBe(2);
+    f.jin = 3;
+    expect(g.warCost(f, 'donate')).toBe(Math.round(g.inf(150) * 0.5 / 5) * 5);
+    expect(g.warCost(f, 'grain')).toBe(g.inf(80));
+    const p = g.s.players[0];
+    p.pos = f.tiles[0];
+    expect(g.warBonus(0).parts).toContain('前线告急 +1');
+    f.song = 5; f.jin = 1;
+    expect(g.warBonus(0).parts).not.toContain('前线告急 +1');
+    expect(g.guidePts(f)).toBe(3);
+    expect(g.warCost(f, 'grain')).toBe(Math.round(g.inf(80) * 0.5 / 5) * 5);
+  });
+
   it('拉锯战宋这边：朝廷帮盖楼、宋廷封官、请宋军北伐', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
     g.s.round = JK_START + 60;
