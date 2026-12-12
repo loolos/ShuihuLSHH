@@ -130,6 +130,24 @@ describe('水浒大富翁 · 靖康以后战役', () => {
     return f;
   };
 
+  it('正在打仗的地不能买、不能盖', () => {
+    const g = mk(), zt = at('曾头市'), gt = at('高唐州');
+    g.s.owner[zt] = null; g.s.level[zt] = 0;
+    g.s.owner[gt] = 0; g.s.level[gt] = 1;
+    front(g, [zt, gt], 4);
+    const p = g.s.players[0];
+    p.cash = 99999; g.s.turn = 0; g.s.phase = 'start';
+    p.pos = zt; g.settle(0, false);
+    expect(g.s.phase).not.toBe('buy');
+    g.s.phase = 'start';
+    p.pos = gt; g.settle(0, false);
+    expect(g.s.phase).not.toBe('buy');
+    g.s.fronts = [];
+    g.s.phase = 'start';
+    g.settle(0, false);
+    expect(g.s.phase).toBe('buy');
+  });
+
   it('一开局就有战役；金战功多的月份楼塌一级；沦陷自动贱卖拿回一半', () => {
     const g0 = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
     expect(g0.s.fronts!.length).toBeGreaterThan(0);
