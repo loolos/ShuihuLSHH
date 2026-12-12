@@ -2,7 +2,7 @@
 // 一处战区 = 一场打几个月的「大比武」：宋、金两边每月按兵力攒战功，好汉停在附近可以出手帮一边；
 // 哪个月金的战功多，战区里的楼就塌一级。打完：沦陷战（前期）战区是一条血，金兵按战力条砍完就沦陷，迟早沦陷；
 // 沦陷表打完以后是拉锯战，谁战功多谁赢。换归属时按地主的声望结算（献地保产、抚恤、附逆），赢的一方出力最多的立功。
-import { BOARD, levelCost, levelName } from './board.ts';
+import { BOARD, levelCost, levelName, MAX_LEVEL } from './board.ts';
 import type { Fuweng } from './game.ts';
 import { HERO_POWER, type HeroId } from './heroes.ts';
 import type { Player, Prompt, PromptRules, StepResult } from './types.ts';
@@ -61,6 +61,8 @@ export const FALL_FREE_LEAD = 14;
  * 引金兵：金国 +4 起，停在金区花 3 点，引金兵打挨着金区的别家的宋区地，开头给金记 2 点在你名下。
  */
 export const JIN_LOOT_COST = 1, JIN_LOOT_PAY = 0.5;
+/** 金人帮盖楼（负责人 2026-12-12）：停在金区自家的州县，花这么多金国声望白盖一级 */
+export const JIN_BUILD_COST = 1;
 /** 掳掠一次算的金战功（平分给在打的战役；负责人 2026-12-12） */
 export const JIN_LOOT_PTS = 1;
 export const JIN_OFFICIAL_REP = 3, JIN_OFFICIAL_COST = 2, JIN_OFFICIAL_MONTHS = 6, JIN_OFFICIAL_CUT = 0.1;
@@ -611,6 +613,8 @@ export const warMethods = {
     const stale = inStale(s);
     if (z === 'song' && o !== null && o !== who && s.level[i] > 0 && p.rep.jin >= JIN_LOOT_COST && this.raided !== i && !this.isSealed(i))
       opts.push({ key: 'loot', label: `金兵掳掠（金国 -${JIN_LOOT_COST}，拆一级楼得 ${this.lootPay(i)} 两，免过路银 ${this.rentDue(who, i)} 两）` });
+    if (z === 'jin' && o === who && BOARD[i].kind === 'town' && !s.ruin?.[i] && s.level[i] < MAX_LEVEL && this.warIn(i) === null && p.rep.jin >= JIN_BUILD_COST)
+      opts.push({ key: 'build', label: `金人帮盖楼（金国 -${JIN_BUILD_COST}，白盖到${levelName(i, s.level[i] + 1)}，省 ${this.buildCost(i, who)} 两）` });
     if (stale && z === 'jin' && BOARD[i].kind === 'town' && p.rep.jin >= JIN_OFFICIAL_REP && this.officialNow() === null)
       opts.push({ key: 'official', label: `金营封官（金国 -${JIN_OFFICIAL_COST}，${JIN_OFFICIAL_MONTHS} 个月）` });
     if (stale && z === 'jin' && p.rep.jin >= JIN_LURE_REP && (s.fronts?.length ?? 0) <= STALE_FRONTS)
@@ -618,6 +622,7 @@ export const warMethods = {
     if (!opts.length) return 'go';
     const text: string[] = [`你在金营里有面子（金国 ${p.rep.jin > 0 ? '+' : ''}${p.rep.jin}），可以花掉一些：`];
     if (opts.some((x) => x.key === 'loot')) text.push(`掳掠：引金兵把${s.players[o!].name}的${BOARD[i].name}拆掉一级，你拿一半的楼钱，这回也不交过路银${s.fronts?.length ? `，还算金战功 +${JIN_LOOT_PTS}（平分给在打的战役）` : ''}。`);
+    if (opts.some((x) => x.key === 'build')) text.push(`盖楼：金人派工匠来，在${BOARD[i].name}白盖一级楼，不用花钱。`);
     if (opts.some((x) => x.key === 'official')) text.push(`封官：当 ${JIN_OFFICIAL_MONTHS} 个月伪官，这期间别家在金区交的过路银，你抽一成（从地主那份里出）。`);
     if (opts.some((x) => x.key.startsWith('lure:'))) text.push(`引金兵：金兵来打挨着金区的一块宋区地，开一场拉锯战，开头给金记 ${JIN_LURE_PTS} 点在你名下；宋廷 -2。`);
     return this.ask({ kind: 'jin', who, ref: i, title: '金营', text: text.join(''), options: [...opts, { key: 'no', label: '不用' }] });
@@ -678,6 +683,12 @@ export const warPrompts: PromptRules = {
         // 负责人 2026-12-12：沦陷战里也帮金打仗——金战功 +1，平分给在打的战役
         const how = s.fronts?.length ? `；${this.heroWar('jin', JIN_LOOT_PTS, who)}` : '';
         this.event(who, '金兵掳掠', `${p.name}引来一队金兵，把${s.players[o].name}的${BOARD[i].name}拆了一级（剩${levelName(i, s.level[i])}），抢得 ${n} 两，这回也不交过路银（免了 ${saved} 两）${how}。`);
+      } else if (key === 'build') {
+        if (s.owner[i] !== who || s.level[i] >= MAX_LEVEL) return;
+        this.repFx(who, 'jin', -JIN_BUILD_COST);
+        s.level[i]++;
+        this.event(who, '金人帮盖楼', `${p.name}请金营派来工匠，在${BOARD[i].name}白盖起${levelName(i, s.level[i])}，一文没花。`);
+        if (s.level[i] === 3 || s.level[i] === 5) this.repFx(who, 'shang', 1);
       } else if (key === 'official') {
         this.repFx(who, 'jin', -JIN_OFFICIAL_COST);
         s.official = { who, until: s.round + JIN_OFFICIAL_MONTHS - 1 };
@@ -701,6 +712,7 @@ export const warPrompts: PromptRules = {
         const i = pr.ref!, o = s.owner[i]!;
         return this.lootPay(i) + this.rentDue(who, i) + (this.ranking()[0] === o ? 60 : 20) + this.repValue(who, 'jin', -JIN_LOOT_COST) + (s.fronts?.length ? 15 : 0);
       }
+      if (key === 'build') return this.buildCost(pr.ref!, who) * 1.2 + this.repValue(who, 'jin', -JIN_BUILD_COST);
       if (key === 'official') {
         // 估一估：别家在金区停下的机会 × 过路银一成
         const jinLots = BOARD.filter((t, i) => t.price && lotZone(s, i) === 'jin' && s.owner[i] !== null && s.owner[i] !== who).length;
