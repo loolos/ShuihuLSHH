@@ -6,7 +6,7 @@ import { HERO_POWER, HEROES } from '../../rules/fuweng/index.ts';
 export type TipId =
   | 'basics' | 'heroes' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'
   | 'mission' | 'rob' | 'robResult' | 'bounty' | 'raid' | 'jailRaid' | 'festival' | 'buildTop' | 'buildExpand' | 'repair' | 'innTrick' | 'kuaihuolin' | 'tiger' | 'charge' | 'bribe' | 'raze' | 'smuggle'
-  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'jk' | 'jkWar' | 'jkBar' | 'jkFight' | 'jkDonate' | 'jkCatch' | 'jkSwitch' | 'jkLoyal' | 'jkTax' | 'jkFall' | 'jkStale' | 'jkKeep' | 'jkReward' | 'jkRuin' | 'jkJail' | 'jkSpy' | 'jkStars' | 'jkLocal' | 'jkJinZone' | 'jkFree' | 'jkDecline' | 'jkKuo' | 'jkFire' | 'jkHist' | 'jkConvoy' | 'jkSalt' | 'jkJin' | 'jkHuarong' | 'jkRuan' | 'breakout' | 'dodge' | 'hide' | 'water' | 'atone' | 'inns' | 'jiama' | 'willow';
+  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'jk' | 'jkWar' | 'jkBar' | 'jkFight' | 'jkDonate' | 'jkCatch' | 'jkSwitch' | 'jkLoyal' | 'jkTax' | 'jkFall' | 'jkStale' | 'jkKeep' | 'jkReward' | 'jkRuin' | 'jkJail' | 'jkSpy' | 'jkStars' | 'jkLocal' | 'jkJinZone' | 'jkFree' | 'jkDecline' | 'jkKuo' | 'jkFire' | 'jkHist' | 'jkConvoy' | 'jkSalt' | 'jkJin' | 'jkHuarong' | 'jkRuan' | 'jkLinchong' | 'jkLu' | 'jkSong' | 'breakout' | 'dodge' | 'hide' | 'water' | 'atone' | 'inns' | 'jiama' | 'willow';
 
 export interface Tip {
   id: TipId;
@@ -414,7 +414,19 @@ export const TIPS: Tip[] = [
   },
   {
     id: 'jkHuarong', title: '花荣：城头放箭',
-    lines: ['抗金比武也是百发百中（掷两颗取大），输了不丢钱。'],
+    lines: ['抗金比武也是百发百中（掷两颗取大），输了不丢钱。', '战区前后 5 格内都能抗金比武；赢了金将首级另赏 100 两。'],
+  },
+  {
+    id: 'jkLinchong', title: '林冲：教头领饷',
+    lines: ['路过宋军军需所可以操练禁军：不花钱，宋战功 +2，宋廷发饷 80 两。每场战役一次。'],
+  },
+  {
+    id: 'jkLu', title: '鲁智深：募化军粮',
+    lines: ['每场战役有一次捐钱抗金，钱由最有钱的那家出（他商帮 +1），战功算你的。'],
+  },
+  {
+    id: 'jkSong', title: '宋江：呼保义',
+    lines: ['你每次给宋这边添战功，宋廷 +1；同场帮过宋的别家每人领宋廷 30 两。'],
   },
   {
     id: 'jkRuan', title: '阮氏三雄：凿船劫粮',

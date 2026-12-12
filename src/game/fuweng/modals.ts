@@ -59,6 +59,9 @@ export const modalMethods = {
         if (ask.options.some((o) => /半价|告急|多 1 点/.test(o.label)) || g.mapBehind('song') || g.mapBehind('jin')) due.add('jkCatch');
         if (ask.options.some((o) => o.label.includes('强征军费'))) due.add('jkTax');
         if (p.hero === 'huarong' && keys.includes('fight')) due.add('jkHuarong');
+        if (keys.includes('drill')) due.add('jkLinchong');
+        if (p.hero === 'luzhishen' && keys.includes('donate')) due.add('jkLu');
+        if (p.hero === 'songjiang' && (keys.includes('donate') || keys.includes('fight'))) due.add('jkSong');
       }
       if (ask?.kind === 'jin') {
         if (ask.options.some((o) => o.key === 'sink')) due.add('jkRuan');
