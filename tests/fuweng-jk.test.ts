@@ -513,6 +513,22 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     if (free >= 0) expect(g.canHunt(0, free)).toBe(false);
   });
 
+  it('金纲要金国声望不为负才接得到', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
+    g.s.round = JK_START + 10;
+    const ji = BIG_BOARD.findIndex((t) => t.name === '蓟州'), zt = BIG_BOARD.findIndex((t) => t.name === '曾头市');
+    g.s.zone = { ...(g.s.zone ?? {}), [ji]: 'jin', [zt]: 'jin' };
+    const p = g.s.players[0];
+    p.pos = ji;
+    p.rep.jin = -1;
+    let asked = 0;
+    for (let k = 0; k < 40; k++) if (g.offerMission(0) === 'ask') { asked++; g.s.prompt = undefined; g.s.phase = 'start'; }
+    expect(asked).toBe(0);
+    p.rep.jin = 0;
+    for (let k = 0; k < 40; k++) if (g.offerMission(0) === 'ask') { asked++; g.s.prompt = undefined; g.s.phase = 'start'; }
+    expect(asked).toBeGreaterThan(0);
+  });
+
   it('盐引 24 个月贬到 0，然后作废、退出', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
     g.s.round = JK_START;
