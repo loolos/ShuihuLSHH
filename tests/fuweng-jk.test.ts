@@ -594,6 +594,15 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     expect(g.fightPower(fb).aParts).not.toContain('锄奸 +1');
   });
 
+  it('花荣抗金比武也百发百中', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
+    g.s.round = JK_START + 5;
+    g.s.players[0].hero = 'huarong';
+    g.s.players[1].hero = 'wuyong';
+    for (const p of g.s.players.slice(0, 2)) { p.rep.lulin = 0; p.drunk = undefined; p.warPts = undefined; p.pos = 0; }
+    expect(g.warOdds(0)).toBeGreaterThan(g.warOdds(1));
+  });
+
   it('全图地少 3 块以上的那边出手战功多 1 点', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
     g.s.round = JK_START + 5;
