@@ -16,6 +16,8 @@ export const SALT_PROFIT = 40;
 export const SALT_LATE = 0.5;
 /** 六月「盐池晒成」每张盐引分得行价的比例（负责人 2026-12-06：手持盐引每年特定时期按行价百分比分成） */
 export const YIN_DIVIDEND = 0.15;
+/** 满江红：盐引从第 97 轮起多少个月贬到 0、然后作废（负责人 2026-12-12：沦陷战期间 24 回合） */
+export const SALT_FADE = 24;
 /** 商帮 +2 以上兑盐引每张再多给的 */
 export const SHANG_SALT_BONUS = 20;
 /** 商帮 +2 以上停在自己的酒店多收的 */

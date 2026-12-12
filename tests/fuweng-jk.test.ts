@@ -434,6 +434,41 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     expect(open).not.toContain('生辰纲');
     expect(open).toContain('前线军饷');
   });
+
+  it('盐引 24 个月贬到 0，然后作废、退出', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
+    g.s.round = JK_START;
+    const p0 = g.saltPrice;
+    expect(p0).toBeGreaterThan(0);
+    g.s.round = JK_START + 12;
+    expect(g.saltPrice).toBeLessThan(p0);
+    expect(g.open('salt')).toBe(true);
+    g.s.players[0].yin = 3;
+    g.s.round = JK_START + 24;
+    g.saltEnd();
+    expect(g.saltPrice).toBe(0);
+    expect(g.open('salt')).toBe(false);
+    expect(g.s.players[0].yin).toBe(0);
+    expect(MISSIONS.filter((m) => missionOpen(m, g.s.round, g.s)).map((m) => m.name)).not.toContain('盐纲');
+  });
+
+  it('满江红的纲看归属：宋纲起止不在金区，金纲送到金区', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
+    g.s.round = JK_START;
+    const name = (n: string) => MISSIONS.find((m) => m.name === n)!;
+    const at = (n: string) => BIG_BOARD.findIndex((t) => t.name === n);
+    g.s.zone = { ...g.s.zone, [at('东京')]: 'song', [at('沧州')]: 'song', [at('大名府')]: 'song', [at('蓟州')]: 'song' };
+    expect(missionOpen(name('南渡辎重'), g.s.round, g.s)).toBe(true);
+    expect(missionOpen(name('岁币纲'), g.s.round, g.s)).toBe(false);
+    expect(missionOpen(name('北运金帛'), g.s.round, g.s)).toBe(false);
+    g.s.zone = { ...g.s.zone, [at('沧州')]: 'jin', [at('大名府')]: 'jin', [at('蓟州')]: 'jin' };
+    expect(missionOpen(name('岁币纲'), g.s.round, g.s)).toBe(true);
+    expect(missionOpen(name('北运金帛'), g.s.round, g.s)).toBe(true);
+    g.s.zone = { ...g.s.zone, [at('东京')]: 'jin' };
+    expect(missionOpen(name('南渡辎重'), g.s.round, g.s)).toBe(false);
+    expect(missionOpen(name('前线军饷'), g.s.round, g.s)).toBe(false);
+    expect(missionOpen(name('江防军需'), g.s.round, g.s)).toBe(true);
+  });
 });
 
 describe('水浒大富翁 · 抗金降金', () => {
