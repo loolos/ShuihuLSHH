@@ -8,6 +8,7 @@ import type { Fuweng } from './game.ts';
 import { JOIN_NOISE } from './heroes.ts';
 import { PROMPTS } from './prompts.ts';
 import type { Player, Prompt } from './types.ts';
+import { zoneOf } from './zones.ts';
 
 /** 吃官司：判下来的机会和平均扣几点官府 */
 const CHARGE_JAIL_P = CHARGES.filter((c) => c.gov).length / CHARGES.length;
@@ -40,6 +41,8 @@ export const aiMethods = {
         // 第二级两路：酒店官府 +2 以上才开黑店（每麻翻一人掉一点官府）；山寨官府 +2 以上开剪径寨（每抢一次掉一点），不然投名状
         // 战区里的地不买、不盖（§15.43）
         if (this.warIn(p.pos) !== null) return this.buy(false);
+        // 满江红·无主区（山寨除外）的地收不到过路银，不买不盖
+        if (zoneOf(s, p.pos) === 'free' && BOARD[p.pos].kind !== 'camp') return this.buy(false);
         if (this.offer === 'build') return this.buy(p.cash - this.buildCost(p.pos) >= 150, BOARD[p.pos].kind === 'camp' ? p.rep.gov < 2 : p.rep.gov >= 2);
         const reserve = 120 + Math.min(96, this.elapsed) * 8;
         return this.buy(p.cash - this.priceFor(p.pos) >= reserve || this.completesGroup(s.turn, p.pos));
