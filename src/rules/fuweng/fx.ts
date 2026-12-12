@@ -102,6 +102,15 @@ export const fxMethods = {
         break;
       }
       case 'rep': {
+        // 满江红（负责人 2026-12-12）：事件、锦囊和在某地犯事、立功动「官府」的，按所在区算——宋区宋廷，金区金国，无主区谁也不管
+        if (fx.f === 'gov' && !fx.fixed) {
+          const f = this.localRep(fx.at ?? p.pos);
+          if (f === null) {
+            this.log(`${BOARD[fx.at ?? p.pos].name}是无主之地，没有官府管，声望不变。`, who);
+            break;
+          }
+          if (f !== 'gov') return this.applyFx(who, { ...fx, f, fixed: true });
+        }
         const old = p.rep[fx.f];
         // 负责人 2026-12-06：柴进有丹书铁券，通缉不超过 2 星
         const min = fx.f === 'gov' && p.hero === 'chaijin' ? CHAIJIN_GOV_MIN : REP_MIN;
@@ -342,7 +351,10 @@ export const fxPrompts: PromptRules = {
         else if (fx.t === 'skip') v -= 100;
         else if (fx.t === 'tiger') v += this.tigerValue(who, !!fx.flee);
         else if (fx.t === 'rep') {
-          if (fx.f === 'gov') {
+          const lf = fx.f === 'gov' && !fx.fixed ? this.localRep(fx.at ?? p.pos) : fx.f;
+          if (lf === null) continue;
+          if (lf === 'jin') v += this.repValue(who, 'jin', fx.n);
+          else if (fx.f === 'gov') {
             const after = Math.max(REP_MIN, Math.min(REP_MAX, gov + fx.n));
             v += (after - gov) * (Math.min(gov, after) < 0 ? 80 + 20 * Math.max(0, -gov) : 35);
             gov = after;
