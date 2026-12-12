@@ -513,6 +513,26 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     if (free >= 0) expect(g.canHunt(0, free)).toBe(false);
   });
 
+  it('金区自家州县花 1 点金国白盖一级楼', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
+    g.s.round = JK_START + 10;
+    g.s.fronts = [];
+    const i = BIG_BOARD.findIndex((t) => t.name === '大名府');
+    g.s.zone = { ...(g.s.zone ?? {}), [i]: 'jin' };
+    g.s.owner[i] = 0; g.s.level[i] = 1;
+    delete g.s.ruin?.[i];
+    const p = g.s.players[0];
+    p.pos = i; p.rep.jin = 2;
+    const c = p.cash;
+    g.s.turn = 0;
+    expect(g.offerJin(0)).toBe('ask');
+    g.s.phase = 'choice';
+    g.choose(g.s.prompt!.options.findIndex((x) => x.key === 'build'));
+    expect(g.s.level[i]).toBe(2);
+    expect(p.rep.jin).toBe(1);
+    expect(p.cash).toBe(c);
+  });
+
   it('金纲要金国声望不为负才接得到', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
     g.s.round = JK_START + 10;
