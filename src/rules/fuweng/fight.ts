@@ -6,10 +6,11 @@ import { CARRIER_POWER, CARRIER_POWER_BIG, GUARD_POWER, HELP_BONUS, HELP_FEE, HE
 import { REP_MAX, REP_TOP, TROOP_COST, TROOP_POWER, TROOP_REP } from './factions.ts';
 import type { Fuweng } from './game.ts';
 import { ARROW_POWER, ARROW_RANGE, AXE_FAIL, AXE_PCT, HERO_POWER, LU_HELP_POWER, RUAN_LAND_POWER, RUAN_NEAR, RUAN_ROB_POWER, RUAN_WATER, RUAN_WATER_POWER, REVENGE_FAIL, REVENGE_MUL } from './heroes.ts';
-import { BOUNTY_FAIL, BOUNTY_PER_STAR } from './law.ts';
+import { BOUNTY_FAIL, BOUNTY_PER_STAR, JIN_SPY } from './law.ts';
 import { SEIZE_DEF, WUSONG_SEIZE } from './inns.ts';
 import type { Fight } from './types.ts';
 import { inJk } from './zones.ts';
+import { TRAITOR_HEART, WAR_HEART } from './war.ts';
 
 /** 掷一颗骰子比武：进攻方 a 点本事、防守方 d 点本事，平手算防守方赢；返回进攻方赢的机会 */
 /** 花荣百发百中（负责人 2026-12-06 改：比武掷两颗骰子取大的；原先掷出 1、2 重掷一次） */
@@ -44,9 +45,9 @@ export const fightMethods = {
     // 负责人 2026-12-10：一路上碰到好几个通缉犯，拿通缉星最多的那个（一样多按座次）
     const reach = (j: number) => { const q = s.players[j]; return !q.out && !q.jail && (path.has(q.pos) || ahead.has(q.pos)); };
     let mostWanted = -1;
-    if (!this.wanted(who)) for (let d = 1; d < s.players.length; d++) {
+    if (!this.stars(who)) for (let d = 1; d < s.players.length; d++) {
       const j = (who + d) % s.players.length;
-      if (reach(j) && this.canHunt(who, s.players[j].pos) && !(me.hero === 'huarong' && path.has(s.players[j].pos)) && this.wanted(j) > (mostWanted < 0 ? 0 : this.wanted(mostWanted))) mostWanted = j;
+      if (reach(j) && this.canHunt(who, s.players[j].pos) && !(me.hero === 'huarong' && path.has(s.players[j].pos)) && this.stars(j) > (mostWanted < 0 ? 0 : this.stars(mostWanted))) mostWanted = j;
     }
     for (let d = 1; d < s.players.length; d++) {
       const j = (who + d) % s.players.length, q = s.players[j];
@@ -81,7 +82,7 @@ export const fightMethods = {
         });
       }
       // 负责人 2026-12-05：只有拿人的一方走动、路过被通缉的人时才能拿；被通缉的自己走过别人身边不算
-      const wm = this.wanted(who), wj = this.wanted(j);
+      const wm = this.stars(who), wj = this.stars(j);
       if (!wm && wj && j === mostWanted && this.open('law') && !arrowOnly) {
         const hunter = who, target = j, stars = wj;
         const fb: Fight = { kind: 'bounty', def: target, atk: hunter, defs: [], atks: [], resume: 0, at: 0, ranged };
@@ -89,7 +90,7 @@ export const fightMethods = {
         return this.ask({
           kind: 'bounty', who: hunter, other: target, ranged,
           title: '悬赏拿人',
-          text: `${ranged ? '花荣看见前头有个要犯，隔空一箭就能射倒。' : ''}${s.players[target].name}是通缉${'★'.repeat(stars)}的要犯，${this.localRep(q.pos) === 'jin' ? '金营' : '官府'}悬赏 ${this.starPay(BOUNTY_PER_STAR, stars)} 两。拿住送官：${this.localRep(q.pos) === 'jin' ? '金国' : inJk(s) ? '宋廷' : '官府'} +1、绿林 -1；拿不住要赔 ${this.inf(BOUNTY_FAIL)} 两汤药钱。比武各掷一颗骰子再加：${this.powerText(fb)}。胜算约 ${pc}%。`,
+          text: `${ranged ? '花荣看见前头有个要犯，隔空一箭就能射倒。' : ''}${s.players[target].name}是${this.lawAt(target, q.pos).spy ? (this.localRep(q.pos) === 'jin' ? '宋朝细作' : '金国细作') : '要犯'}（${'★'.repeat(stars)}），${this.localRep(q.pos) === 'jin' ? '金营' : '官府'}悬赏 ${this.starPay(BOUNTY_PER_STAR, stars)} 两。拿住送官：${this.localRep(q.pos) === 'jin' ? '金国' : inJk(s) ? '宋廷' : '官府'} +1、绿林 -1；拿不住要赔 ${this.inf(BOUNTY_FAIL)} 两汤药钱。比武各掷一颗骰子再加：${this.powerText(fb)}。胜算约 ${pc}%。`,
           options: [{ key: 'hunt', label: `拿人领赏（${this.starPay(BOUNTY_PER_STAR, stars)} 两）` }, { key: 'no', label: '放他一马' }],
         });
       }
@@ -184,6 +185,8 @@ export const fightMethods = {
       if (auth && P[f.atk].rep[auth] >= 2) add(aParts, auth === 'jin' ? '金兵派人' : '官府派人', 1);
       // 负责人 2026-12-06：商帮 +4 以上也 +1，客商盼着世道太平
       if (this.shangAt(f.atk) >= REP_TOP) add(aParts, '商帮出资悬赏', 1);
+      // 负责人 2026-12-12：心向宋的好汉（WAR_HEART 2 以上）拿金国 +2 以上的人 +1，天生多一份好处
+      if (inJk(this.s) && (WAR_HEART[P[f.atk].hero] ?? 0) >= TRAITOR_HEART && P[f.def].rep.jin >= JIN_SPY) add(aParts, '锄奸', 1);
     }
     const sum = (parts: string[]) => parts.reduce((t, x) => t + Number(x.split(' ').pop()), 0);
     return { a: sum(aParts), d: sum(dParts), aParts, dParts };
@@ -338,7 +341,7 @@ export const fightMethods = {
         this.charge(f.atk, this.inf(REVENGE_FAIL), f.def);
       }
     } else {
-      const stars = this.wanted(f.def);
+      const stars = this.stars(f.def), spy = inJk(s) && this.lawAt(f.def, P[f.def].pos).spy;
       if (atkWin) {
         const n = this.starPay(BOUNTY_PER_STAR, stars);
         this.event(f.atk, '拿人领赏', `${score}。${P[f.atk].name}拿住了${P[f.def].name}，押送官府，领赏 ${n} 两。`);
@@ -346,6 +349,8 @@ export const fightMethods = {
         this.localFx(f.atk, 1, P[f.def].pos);
         this.repFx(f.atk, 'lulin', -1);
         this.grudge(f.def, f.atk, n, '拿他送官领赏');
+        // 拿住的是细作：那边的门路也断了一些（负责人 2026-12-12，让投金的声望有个去处）
+        if (spy) this.repFx(f.def, this.localRep(P[f.def].pos) === 'jin' ? 'gov' : 'jin', -1);
         // 负责人 2026-12-05：路上被拿住照样坐牢；和官差拿人一样，可能被绿林兄弟劫了囚车（rescued）
         if (this.rescued(f.def)) {
           this.log(`绿林兄弟半路劫了囚车，把${P[f.def].name}救走了！（绿林 -1）`, f.def);

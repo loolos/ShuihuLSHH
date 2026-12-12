@@ -91,6 +91,13 @@ export const lawMethods = {
     return f ? Math.max(0, -p.rep[f]) : 0;
   },
 
+  /** 头上显示几颗星、悬赏按几星拿（负责人 2026-12-12：投金的在宋区常被通缉）：满江红里按站的格子算，
+   *  宋区金国细作、金区宋朝细作也算星；靖康以前就是官府通缉 */
+  stars(this: Fuweng, who: number): number {
+    if (!inJk(this.s)) return this.wanted(who);
+    return this.lawAt(who, this.s.players[who].pos).stars;
+  },
+
   /** 能不能在 i 拿人（负责人 2026-12-12）：满江红里要在该区的声望不为负（0 或以上；宋区宋廷、金区金国），无主区谁也不能拿 */
   canHunt(this: Fuweng, who: number, i: number): boolean {
     if (!inJk(this.s)) return true;
