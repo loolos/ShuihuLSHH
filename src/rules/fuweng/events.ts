@@ -205,7 +205,7 @@ export const EVENTS: PlaceEvent[] = [
   { at: ['梁山泊', '石碣村'], hero: 'wuyong', p: 0.5, from: JK_END_OLD + 1, board: 'big', title: '聚义厅冷了', text: '梁山旧部散的散、降的降，吴用回到山上，只剩几个老兄弟，还得掏 250 两周济他们。', fx: [{ t: 'pay', n: 250 }] },
   { at: ['清风寨', '青州', '登州'], hero: 'huarong', p: 0.8, from: JK_END_OLD + 1, board: 'big', title: '神箭退金骑', text: '一队金骑冲到城下，花荣在城头连发数箭，射倒了领头的金将，金兵退去，州里犒赏 300 两。宋廷 +1。', fx: [{ t: 'gain', n: 300 }, rep('gov', 1)] },
   { at: ['东京', '江州', '高唐州'], hero: 'huarong', p: 0.5, from: JK_END_OLD + 1, board: 'big', when: ['loyal'], title: '小李广教射', text: '朝廷请花荣教新募的弓手射箭，赏他 250 两。', fx: [{ t: 'gain', n: 250 }] },
-  { at: ['东京', '江州', '大名府'], hero: 'daizong', p: 0.5, from: JK_END_OLD + 1, board: 'big', title: '神行报捷', text: '前线打了胜仗，戴宗作起神行法，一日八百里把捷报送进行在，赏 250 两。宋廷 +1。', fx: [{ t: 'gain', n: 250 }, rep('gov', 1)] },
+  { at: ['东京', '江州', '大名府'], hero: 'daizong', p: 0.5, from: JK_END_OLD + 1, board: 'big', when: ['loyal'], title: '神行报捷', text: '前线打了胜仗，戴宗作起神行法，一日八百里把捷报送进行在，赏 250 两。宋廷 +1。', fx: [{ t: 'gain', n: 250 }, rep('gov', 1)] },
   { at: ['二龙山', '桃花山', '少华山'], hero: 'luzhishen', p: 0.6, from: JK_END_OLD + 1, board: 'big', title: '义军上山', text: '北边逃来的乡兵听说花和尚在山上，纷纷来投，一起抗金，带来 300 两的粮草。绿林 +1。', fx: [{ t: 'gain', n: 300 }, rep('lulin', 1)] },
   { at: ['东京', '大名府', '孟州'], hero: 'luzhishen', p: 0.5, from: JK_END_OLD + 1, board: 'big', when: ['loyal'], title: '禅杖打金兵', text: '鲁智深抡起禅杖，把城里抢掠的一伙金兵打得四散，百姓凑了 250 两谢他。宋廷 +1。', fx: [{ t: 'gain', n: 250 }, rep('gov', 1)] },
   { at: ['江州', '无为军', '揭阳镇'], hero: 'ruan', p: 0.6, from: JK_END_OLD + 1, board: 'big', title: '黄天荡', text: '金兵北撤到江上，阮家兄弟驾小船在芦苇荡里截住几条粮船，夺下 300 两的财货。宋廷 +1。', fx: [{ t: 'gain', n: 300 }, rep('gov', 1)] },
