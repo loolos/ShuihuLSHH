@@ -93,7 +93,10 @@ export const BINGHUO_P = 0.1;
 export const SOUSHAN_P = 0.35;
 
 /** 出手（银两跟着物价）：捐钱宋 +1；比武赢了宋 +2、得赏，输了金 +1、丢钱；带路金 +2、得赏；献粮金 +1 */
-export const WAR_DONATE = 150, WAR_GUIDE = 60, WAR_GRAIN = 80;
+/** 军需所（满江红）：路过或停在这几座城时，宋军军需所（还在宋区时）可以捐钱抗金，金营粮台（已归金时）可以献粮（负责人 2026-12-12） */
+export const SONG_DEPOTS = ['大名府', '东京', '江州'], JIN_DEPOTS = ['蓟州', '沧州'];
+export const WAR_DEPOTS = [...SONG_DEPOTS, ...JIN_DEPOTS];
+export const WAR_DONATE = 250, WAR_GUIDE = 60, WAR_GRAIN = 80;
 /** 追赶（负责人 2026-12-12：哪边战功低有额外优势）：这一场落后 CATCH_GAP 点以上的那边，
  *  捐钱、献粮半价（CATCH_PRICE），比武 +1「前线告急」，带路金战功多 1 点 */
 export const CATCH_GAP = 2, CATCH_PRICE = 0.5;
@@ -529,15 +532,19 @@ export const warMethods = {
 
   /** 停在这里能帮哪场战役：战区附近什么都能做；不在附近时（负责人 2026-12-11）
    *  宋区的州县能捐钱给宋军最吃紧的那场，金区的格子能献粮给金兵最吃紧的那场 */
-  warTarget(this: Fuweng, who: number): { f: Front; remote: 'song' | 'jin' | null } | null {
+  warTarget(this: Fuweng, who: number): { f: Front; remote: 'song' | 'jin' | null; depot?: number } | null {
     const s = this.s, p = s.players[who];
     if (!inJk(s) || p.jail || !s.fronts?.length) return null;
     const f = this.frontNear(p.pos);
     if (f) return { f, remote: null };
+    // 远程捐钱 / 献粮只在路过或停在军需所时问（负责人 2026-12-12：原来停在哪块宋区都问，太频繁）
+    const dep = who === s.turn ? this.passedDepots : [];
     const worst = (side: 'song' | 'jin') => [...s.fronts!].sort((a, b) =>
       (side === 'song' ? (b.jin - b.song) - (a.jin - a.song) : (b.song - b.jin) - (a.song - a.jin)) || a.left - b.left)[0];
-    if (BOARD[p.pos].kind === 'town' && lotZone(s, p.pos) === 'song') return { f: worst('song'), remote: 'song' };
-    if (zoneOf(s, p.pos) === 'jin' && !SONG_ONLY.includes(p.hero)) return { f: worst('jin'), remote: 'jin' };
+    const sd = dep.find((i) => SONG_DEPOTS.includes(BOARD[i].name) && lotZone(s, i) === 'song');
+    if (sd !== undefined) return { f: worst('song'), remote: 'song', depot: sd };
+    const jd = dep.find((i) => JIN_DEPOTS.includes(BOARD[i].name) && lotZone(s, i) === 'jin');
+    if (jd !== undefined && !SONG_ONLY.includes(p.hero)) return { f: worst('jin'), remote: 'jin', depot: jd };
     return null;
   },
 
@@ -620,8 +627,10 @@ export const warMethods = {
   offerWar(this: Fuweng, who: number): StepResult {
     const opts = this.warOptions(who);
     if (!opts.length) return 'go';
-    const s = this.s, { f, remote } = this.warTarget(who)!;
-    const far = remote === 'song' ? '这里离战场远，只能捐钱给宋军最吃紧的这一场。' : remote === 'jin' ? '这里是金区，离战场远，只能给金兵最吃紧的这一场送粮。' : '';
+    const s = this.s, { f, remote, depot } = this.warTarget(who)!;
+    this.passedDepots = [];
+    const at = depot !== undefined ? BOARD[depot].name : '';
+    const far = remote === 'song' ? `路过${at}的宋军军需所，可以捐钱给宋军最吃紧的这一场。` : remote === 'jin' ? `路过${at}的金营粮台，可以给金兵最吃紧的这一场送粮。` : '';
     return this.ask({
       kind: 'war', who, ref: f.tiles[0], title: remote === 'song' ? '捐钱抗金' : remote === 'jin' ? '献粮金营' : '帮宋还是帮金',
       text: `${far}${frontText(f)}战力条${barText(s.bar ?? BAR_START)}。${this.mapNote()}`,

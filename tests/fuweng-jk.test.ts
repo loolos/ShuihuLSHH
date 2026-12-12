@@ -1,6 +1,6 @@
 // 水浒大富翁·靖康以后（§15.43）
 import { describe, expect, it } from 'vitest';
-import { BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
+import { BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, WAR_DONATE, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
 
 const seats = (n: number) => (['songjiang', 'wusong', 'linchong', 'luzhishen', 'wuyong', 'daizong', 'shiqian', 'chaijin'] as const).slice(0, n).map((hero) => ({ hero, human: false }));
 
@@ -544,10 +544,10 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     const f = g.s.fronts![0];
     f.song = 0; f.jin = 1;
     const mb = g.mapBehind('jin');
-    expect(g.warCost(f, 'donate')).toBe(g.inf(150));
+    expect(g.warCost(f, 'donate')).toBe(g.inf(WAR_DONATE));
     expect(g.guidePts(f)).toBe(2 + mb);
     f.jin = 3;
-    expect(g.warCost(f, 'donate')).toBe(Math.round(g.inf(150) * 0.5 / 5) * 5);
+    expect(g.warCost(f, 'donate')).toBe(Math.round(g.inf(WAR_DONATE) * 0.5 / 5) * 5);
     expect(g.warCost(f, 'grain')).toBe(g.inf(80));
     const p = g.s.players[0];
     p.pos = f.tiles[0];
@@ -921,24 +921,29 @@ describe('水浒大富翁 · 抗金降金', () => {
     g.s.fronts.push(f);
     const p = g.s.players[1];
     p.jail = 0; p.cash = 2000;
-    // 离得远：宋区州县只能捐钱，金区只能献粮，别的格子不能出手
+    g.s.turn = 1;
+    // 离得远：只有路过或停在军需所才能出手，宋区的捐钱、金区的献粮；别的宋区州县不问（负责人 2026-12-12）
     p.pos = at('江州');
+    expect(keys(g, 1)).toEqual([]);
+    g.passedDepots = [at('江州')];
     expect(keys(g, 1)).toEqual(['donate']);
     g.s.zone = { ...g.s.zone, [at('蓟州')]: 'jin' };
-    p.pos = at('蓟州');
+    g.passedDepots = [at('蓟州')];
+    p.pos = at('揭阳镇');
     expect(keys(g, 1)).toEqual(['grain']);
+    g.passedDepots = [];
     p.pos = gt;
     // 战区附近只能真去打：比武、带路（负责人 2026-12-11）
     expect(keys(g, 1)).toEqual(['fight', 'guide']);
-    g.s.turn = 1;
     p.pos = at('江州');
+    g.passedDepots = [at('江州')];
     g.offerWar(1);
     const gov = p.rep.gov, c = p.cash;
     const ms = g.mapBehind('song'), mj = g.mapBehind('jin');
     pick(g, 'donate');
     expect(f.song).toBe(1 + ms);
     expect(p.rep.gov).toBe(gov + 1);
-    expect(p.cash).toBe(c - g.inf(150));
+    expect(p.cash).toBe(c - g.inf(WAR_DONATE));
     p.pos = gt;
     g.offerWar(1);
     pick(g, 'guide');
