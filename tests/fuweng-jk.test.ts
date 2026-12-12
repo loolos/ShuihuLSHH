@@ -537,6 +537,47 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     expect(g.offerJin(0)).toBe('go');
   });
 
+  it('拉锯战宋这边：朝廷帮盖楼、宋廷封官、请宋军北伐', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
+    g.s.round = JK_START + 60;
+    g.s.fronts = [];
+    g.s.stale = true;
+    const n = BIG_BOARD.length;
+    const i = BIG_BOARD.findIndex((t) => t.name === '东京');
+    const k = BIG_BOARD.findIndex((t, j) => j !== i && t.kind === 'town' && Math.abs(j - i) <= 3);
+    const z: Record<number, 'song' | 'jin' | 'free'> = {};
+    for (let j = 0; j < n; j++) if (BIG_BOARD[j].price) z[j] = 'free';
+    z[i] = 'song'; z[k] = 'jin';
+    g.s.zone = z;
+    g.s.ruin = {};
+    g.s.owner[i] = 0; g.s.level[i] = 1;
+    g.s.owner[k] = 2; g.s.level[k] = 1;
+    const p = g.s.players[0];
+    p.pos = i; p.rep.gov = 5; p.rep.jin = 0;
+    g.s.turn = 0;
+    const pick = (key: string) => {
+      expect(g.offerJin(0)).toBe('ask');
+      g.s.phase = 'choice';
+      const at = g.s.prompt!.options.findIndex((x) => x.key === key);
+      expect(at).toBeGreaterThanOrEqual(0);
+      g.choose(at);
+    };
+    pick('sbuild');
+    expect(g.s.level[i]).toBe(2);
+    expect(p.rep.gov).toBe(4);
+    pick('sofficial');
+    expect(g.s.songOfficial?.who).toBe(0);
+    expect(g.officialNow('song')).toBe(0);
+    expect(p.rep.gov).toBe(2);
+    p.rep.gov = 5;
+    pick(`slure:${k}`);
+    expect(p.rep.gov).toBe(2);
+    expect(p.rep.jin).toBe(-2);
+    const f = g.s.fronts!.find((x) => x.tiles.includes(k))!;
+    expect(f.att).toBe('song');
+    expect(f.credit[0][0]).toBeGreaterThan(0);
+  });
+
   it('金区自家州县花 1 点金国白盖一级楼', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
     g.s.round = JK_START + 10;

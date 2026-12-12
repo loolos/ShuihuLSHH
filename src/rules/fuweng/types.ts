@@ -173,6 +173,8 @@ export interface GameState {
   fallQ?: number[];
   /** 金营伪官（§15.43，负责人 2026-12-11）：谁当、当到第几轮；别家在金区交的过路银他抽一成 */
   official?: { who: number; until: number };
+  /** 拉锯战里宋廷封的官（宋区过路银抽一成） */
+  songOfficial?: { who: number; until: number };
   /** 沦陷表打完，进入宋金拉锯（§15.43，负责人 2026-12-11：不等第 145 轮） */
   stale?: boolean;
   pot: number;

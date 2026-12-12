@@ -578,22 +578,24 @@ export const warMethods = {
   },
 
   /** 现在的伪官（没有或过期了是 null） */
-  officialNow(this: Fuweng): number | null {
-    const o = this.s.official;
+  /** 现在的伪官（金区）/ 宋官（宋区，拉锯战里宋廷封的；负责人 2026-12-12 两边对称） */
+  officialNow(this: Fuweng, side: 'jin' | 'song' = 'jin'): number | null {
+    const o = side === 'jin' ? this.s.official : this.s.songOfficial;
     return o && o.until >= this.s.round && !this.s.players[o.who]?.out ? o.who : null;
   },
 
   /** 引金兵能打的：挨着金区（前后 3 格）、还归宋、没在打仗、别家的地 */
-  lureTargets(this: Fuweng, who: number): number[] {
-    const s = this.s, n = BOARD.length;
+  /** side = 'song'：宋廷北伐能打的，挨着宋区、归金、别家的地（负责人 2026-12-12 两边对称） */
+  lureTargets(this: Fuweng, who: number, side: 'jin' | 'song' = 'jin'): number[] {
+    const s = this.s, n = BOARD.length, mine = side, theirs = side === 'jin' ? 'song' : 'jin';
     const nearJin = (i: number) => {
       for (let d = -3; d <= 3; d++) {
         const k = (i + d + n) % n;
-        if (d && BOARD[k].price && lotZone(s, k) === 'jin') return true;
+        if (d && BOARD[k].price && lotZone(s, k) === mine) return true;
       }
       return false;
     };
-    return BOARD.map((t, i) => i).filter((i) => BOARD[i].price && BOARD[i].kind !== 'camp' && lotZone(s, i) === 'song' && this.frontAt(i) < 0
+    return BOARD.map((t, i) => i).filter((i) => BOARD[i].price && BOARD[i].kind !== 'camp' && lotZone(s, i) === theirs && this.frontAt(i) < 0
       && s.owner[i] !== null && s.owner[i] !== who && nearJin(i))
       .sort((a, b) => this.lotWorth(b) - this.lotWorth(a)).slice(0, 3);
   },
@@ -618,13 +620,23 @@ export const warMethods = {
       opts.push({ key: 'sloot', label: `宋军袭扰（宋廷 -${JIN_LOOT_COST}，拆一级楼得 ${this.lootPay(i)} 两，免过路银 ${this.rentDue(who, i)} 两）` });
     if (z === 'jin' && o === who && BOARD[i].kind === 'town' && !s.ruin?.[i] && s.level[i] < MAX_LEVEL && this.warIn(i) === null && p.rep.jin >= JIN_BUILD_COST)
       opts.push({ key: 'build', label: `金人帮盖楼（金国 -${JIN_BUILD_COST}，白盖到${levelName(i, s.level[i] + 1)}，省 ${this.buildCost(i, who)} 两）` });
+    // 拉锯战里宋这边对称的三样：宋廷帮盖楼、宋廷封官、北伐（负责人 2026-12-12）
+    if (stale && z === 'song' && o === who && BOARD[i].kind === 'town' && !s.ruin?.[i] && s.level[i] < MAX_LEVEL && this.warIn(i) === null && p.rep.gov >= JIN_BUILD_COST)
+      opts.push({ key: 'sbuild', label: `朝廷帮盖楼（宋廷 -${JIN_BUILD_COST}，白盖到${levelName(i, s.level[i] + 1)}，省 ${this.buildCost(i, who)} 两）` });
+    if (stale && z === 'song' && BOARD[i].kind === 'town' && p.rep.gov >= JIN_OFFICIAL_REP && this.officialNow('song') === null)
+      opts.push({ key: 'sofficial', label: `宋廷封官（宋廷 -${JIN_OFFICIAL_COST}，${JIN_OFFICIAL_MONTHS} 个月）` });
+    if (stale && z === 'song' && p.rep.gov >= JIN_LURE_REP && (s.fronts?.length ?? 0) <= STALE_FRONTS)
+      for (const k of this.lureTargets(who, 'song')) opts.push({ key: `slure:${k}`, label: `请宋军北伐${s.players[s.owner[k]!].name}的${BOARD[k].name}（宋廷 -${JIN_LURE_COST}）` });
     if (stale && z === 'jin' && BOARD[i].kind === 'town' && p.rep.jin >= JIN_OFFICIAL_REP && this.officialNow() === null)
       opts.push({ key: 'official', label: `金营封官（金国 -${JIN_OFFICIAL_COST}，${JIN_OFFICIAL_MONTHS} 个月）` });
     if (stale && z === 'jin' && p.rep.jin >= JIN_LURE_REP && (s.fronts?.length ?? 0) <= STALE_FRONTS)
       for (const k of this.lureTargets(who)) opts.push({ key: `lure:${k}`, label: `引金兵打${s.players[s.owner[k]!].name}的${BOARD[k].name}（金国 -${JIN_LURE_COST}）` });
     if (!opts.length) return 'go';
-    const onlySong = opts.every((x) => x.key === 'sloot');
+    const onlySong = opts.every((x) => x.key.startsWith('s'));
     const text: string[] = [onlySong ? `你在宋廷有面子（宋廷 +${p.rep.gov}），可以花掉一些：` : `你在金营里有面子（金国 ${p.rep.jin > 0 ? '+' : ''}${p.rep.jin}），可以花掉一些：`];
+    if (opts.some((x) => x.key === 'sbuild')) text.push(`盖楼：朝廷拨来工匠，在${BOARD[i].name}白盖一级楼，不用花钱。`);
+    if (opts.some((x) => x.key === 'sofficial')) text.push(`封官：做 ${JIN_OFFICIAL_MONTHS} 个月宋官，这期间别家在宋区交的过路银，你抽一成（从地主那份里出）。`);
+    if (opts.some((x) => x.key.startsWith('slure:'))) text.push(`北伐：宋军去打挨着宋区的一块金区地，开一场拉锯战，开头给宋记 ${JIN_LURE_PTS} 点在你名下；金国 -2。`);
     if (opts.some((x) => x.key === 'sloot')) text.push(`袭扰：引宋军把${s.players[o!].name}的${BOARD[i].name}拆掉一级，你拿一半的楼钱，这回也不交过路银${s.fronts?.length ? `，还算宋战功 +${JIN_LOOT_PTS}（平分给在打的战役）` : ''}。`);
     if (opts.some((x) => x.key === 'loot')) text.push(`掳掠：引金兵把${s.players[o!].name}的${BOARD[i].name}拆掉一级，你拿一半的楼钱，这回也不交过路银${s.fronts?.length ? `，还算金战功 +${JIN_LOOT_PTS}（平分给在打的战役）` : ''}。`);
     if (opts.some((x) => x.key === 'build')) text.push(`盖楼：金人派工匠来，在${BOARD[i].name}白盖一级楼，不用花钱。`);
@@ -689,6 +701,25 @@ export const warPrompts: PromptRules = {
         // 负责人 2026-12-12：沦陷战里也帮金打仗——金战功 +1，平分给在打的战役
         const how = s.fronts?.length ? `；${this.heroWar(song ? 'song' : 'jin', JIN_LOOT_PTS, who)}` : '';
         this.event(who, song ? '宋军袭扰' : '金兵掳掠', `${p.name}引来一队${song ? '宋军' : '金兵'}，把${s.players[o].name}的${BOARD[i].name}拆了一级（剩${levelName(i, s.level[i])}），抢得 ${n} 两，这回也不交过路银（免了 ${saved} 两）${how}。`);
+      } else if (key === 'sbuild') {
+        if (s.owner[i] !== who || s.level[i] >= MAX_LEVEL) return;
+        this.repFx(who, 'gov', -JIN_BUILD_COST);
+        s.level[i]++;
+        this.event(who, '朝廷帮盖楼', `${p.name}请朝廷拨来工匠，在${BOARD[i].name}白盖起${levelName(i, s.level[i])}，一文没花。`);
+        if (s.level[i] === 3 || s.level[i] === 5) this.repFx(who, 'shang', 1);
+      } else if (key === 'sofficial') {
+        this.repFx(who, 'gov', -JIN_OFFICIAL_COST);
+        s.songOfficial = { who, until: s.round + JIN_OFFICIAL_MONTHS - 1 };
+        this.event(who, '宋廷封官', `${p.name}在${BOARD[i].name}受了朝廷的官，${JIN_OFFICIAL_MONTHS} 个月里别家在宋区交的过路银，他抽一成。`);
+      } else if (key.startsWith('slure:')) {
+        const k = Number(key.slice(6)), o = s.owner[k];
+        if (lotZone(s, k) !== 'jin' || this.frontAt(k) >= 0) return;
+        this.repFx(who, 'gov', -JIN_LURE_COST);
+        this.repFx(who, 'jin', -2);
+        const f = this.newFront([k], 'song', 'song', `${p.name}请宋军北伐`);
+        this.warAdd(f, 'song', JIN_LURE_PTS, who);
+        (s.fronts ??= []).push(f);
+        this.event(who, '请宋军北伐', `${p.name}上书请战，宋军越过边境来打${o === null ? '' : `${s.players[o].name}的`}${BOARD[k].name}，要打 ${f.left} 个月（宋 ${pts(f.song)} : 金 ${pts(f.jin)}）。`);
       } else if (key === 'build') {
         if (s.owner[i] !== who || s.level[i] >= MAX_LEVEL) return;
         this.repFx(who, 'jin', -JIN_BUILD_COST);
@@ -718,20 +749,22 @@ export const warPrompts: PromptRules = {
         const i = pr.ref!, o = s.owner[i]!;
         return this.lootPay(i) + this.rentDue(who, i) + (this.ranking()[0] === o ? 60 : 20) + this.repValue(who, key === 'sloot' ? 'gov' : 'jin', -JIN_LOOT_COST) + (s.fronts?.length ? 15 : 0);
       }
-      if (key === 'build') return this.buildCost(pr.ref!, who) * 1.2 + this.repValue(who, 'jin', -JIN_BUILD_COST);
-      if (key === 'official') {
-        // 估一估：别家在金区停下的机会 × 过路银一成
-        const jinLots = BOARD.filter((t, i) => t.price && lotZone(s, i) === 'jin' && s.owner[i] !== null && s.owner[i] !== who).length;
-        return jinLots * 12 * JIN_OFFICIAL_MONTHS * JIN_OFFICIAL_CUT * (s.players.length - 1) / 2 + this.repValue(who, 'jin', -JIN_OFFICIAL_COST);
+      if (key === 'build' || key === 'sbuild') return this.buildCost(pr.ref!, who) * 1.2 + this.repValue(who, key === 'sbuild' ? 'gov' : 'jin', -JIN_BUILD_COST);
+      if (key === 'official' || key === 'sofficial') {
+        // 估一估：别家在那一区停下的机会 × 过路银一成
+        const zz = key === 'official' ? 'jin' : 'song', rf = key === 'official' ? 'jin' : 'gov';
+        const lots = BOARD.filter((t, i) => t.price && lotZone(s, i) === zz && s.owner[i] !== null && s.owner[i] !== who).length;
+        return lots * 12 * JIN_OFFICIAL_MONTHS * JIN_OFFICIAL_CUT * (s.players.length - 1) / 2 + this.repValue(who, rf, -JIN_OFFICIAL_COST);
       }
-      const k = Number(key.slice(5)), o = s.owner[k]!;
+      const song = key.startsWith('slure:');
+      const k = Number(key.slice(song ? 6 : 5)), o = s.owner[k]!;
       const foe = this.ranking()[0] === o ? 2 : 1;
-      return (this.lotWorth(k) * 0.15 + 30) * foe + this.repValue(who, 'jin', -JIN_LURE_COST) + this.repValue(who, 'gov', -2);
+      return (this.lotWorth(k) * 0.15 + 30) * foe + this.repValue(who, song ? 'gov' : 'jin', -JIN_LURE_COST) + this.repValue(who, song ? 'jin' : 'gov', -2);
     },
     target(this: Fuweng, pr: Prompt, key: string) {
       if (key === 'loot' || key === 'sloot') { const o = this.s.owner[pr.ref!]; return o === null ? null : { who: o }; }
-      if (!key.startsWith('lure:')) return null;
-      const o = this.s.owner[Number(key.slice(5))];
+      if (!key.startsWith('lure:') && !key.startsWith('slure:')) return null;
+      const o = this.s.owner[Number(key.slice(key.startsWith('s') ? 6 : 5))];
       return o === null ? null : { who: o };
     },
   },
