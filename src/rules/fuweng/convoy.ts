@@ -91,6 +91,11 @@ export const MISSIONS: Mission[] = [
     text: '金兵搜山检海以后，朝廷沿江设防，韩世忠、岳飞的水陆兵马等着这批军器粮草。',
   },
   {
+    // 负责人 2026-12-12：加一趟短的金纲，北边头几处一丢就有
+    name: '燕山军需', from: '蓟州', to: '曾头市', reward: 300, turns: 1, fromRound: JK_START, jin: true, fromJin: true,
+    text: '金兵从燕山府往南边的营寨运粮草、军械，路不远，金人肯出赏钱雇人押送。是「金纲」：送到了金国 +1、宋廷 -1；劫纲、护纲、误期动的都是金国声望。',
+  },
+  {
     name: '北运金帛', from: '大名府', to: '蓟州', reward: 900, turns: 4, fromRound: JK_START, jin: true, fromJin: true,
     text: '金兵把从中原掳掠来的金银、绢帛、工匠一车车押回北边，沿路要人护送。是「金纲」：送到了金国 +1、宋廷 -1；劫纲、护纲、误期动的都是金国声望。',
   },
@@ -148,6 +153,8 @@ export const convoyMethods = {
     // 负责人 2026-12-06：李逵不押运，只劫纲
     if (!this.open('convoy') || ref < 0 || p.convoy || p.hero === 'likui' || this.wanted(who) || this.rand() >= 0.5) return 'go';
     const m = MISSIONS[ref];
+    // 金纲要金国声望不为负才肯托付（负责人 2026-12-12）
+    if (convoyRep(this.s, m) === 'jin' && p.rep.jin < 0) return 'go';
     const options = [{ key: 'self', label: '自己押运' }, { key: 'no', label: '不接' }];
     if (p.cash >= this.inf(GUARD_COST)) options.unshift({ key: 'guard', label: `雇镖师押运（${this.inf(GUARD_COST)} 两，比武 +${GUARD_POWER}）` });
     return this.ask({
