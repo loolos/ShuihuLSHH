@@ -538,6 +538,8 @@ html[lang="en"] .title-logo { font-size: clamp(40px, 10vw, 84px); }
 .fw-token-me { position: absolute; left: 50%; bottom: -0.15em; transform: translateX(-50%); background: #fff; color: #1b1610; border: 2px solid var(--seat, #fff); border-radius: 4px; font-size: 0.7em; font-weight: bold; line-height: 1.1; padding: 0 2px; white-space: nowrap; }
 @keyframes fw-cur { 0%, 100% { box-shadow: 0 0 3px 1px #fff6c8; } 50% { box-shadow: 0 0 10px 4px #ffe066; } }
 .fw-token-star { position: absolute; left: 50%; top: -0.9em; transform: translateX(-50%); color: #ff4a3a; font-size: 0.8em; white-space: nowrap; text-shadow: 0 0 2px #000; }
+.fw-token-jail { position: absolute; left: -0.3em; top: 0.1em; background: #c0392b; color: #fff; font-size: 0.55em; line-height: 1.2; padding: 0 0.2em; border-radius: 3px; border: 1px solid #1b1610; white-space: nowrap; z-index: 2; }
+.fw-token-jail.jin { background: #f2c94c; color: #1b1610; }
 .fw-token-flag { position: absolute; right: -0.5em; top: -0.4em; background: #f2c94c; color: #b3261e; font-size: 0.75em; font-weight: bold; padding: 0 2px; border: 1px solid #b3261e; }
 
 /* 自己抽卡：合着的卡翻开 */
