@@ -245,8 +245,13 @@ export class Fuweng {
     return b;
   }
 
+  /** 满江红里不说「官府」，说宋廷（负责人 2026-12-12） */
+  era(text: string): string {
+    return inJk(this.s) ? text.replace(/官府/g, '宋廷') : text;
+  }
+
   log(text: string, who = this.s.turn) {
-    this.beats.push({ t: 'log', text, who });
+    this.beats.push({ t: 'log', text: this.era(text), who });
   }
 
   cash(who: number, delta: number) {
@@ -615,11 +620,13 @@ export class Fuweng {
   }
 
   ask(pr: Omit<Prompt, 'resume' | 'at'>): 'ask' {
-    this.s.prompt = { ...pr, resume: ARRIVE_STEPS, at: -1 };
+    this.s.prompt = { ...pr, title: pr.title && this.era(pr.title), text: pr.text && this.era(pr.text), options: pr.options.map((o) => ({ ...o, label: this.era(o.label) })), resume: ARRIVE_STEPS, at: -1 };
     return 'ask';
   }
 
   event(who: number, title: string, text: string) {
+    title = this.era(title);
+    text = this.era(text);
     this.beats.push({ t: 'event', who, title, text });
     this.log(`【${title}】${text}`, who);
   }

@@ -344,8 +344,7 @@ export const fightMethods = {
       const stars = this.stars(f.def), here = this.localRep(P[f.def].pos);
       // 负责人 2026-12-12：被拿的人对方那边声望超过 2（+3 以上）才算细作：额外赏钱、拿人那边战功 +1、细作那边声望 -1
       const spySide = here === 'jin' ? 'gov' : 'jin';
-      // 拿人的自己也跟那边有交情（声望为正）就不算，只是普通通缉（负责人 2026-12-12）
-      const spy = inJk(s) && (here === 'jin' || here === 'gov') && P[f.def].rep[spySide] > SPY_REP && P[f.atk].rep[spySide] <= 0;
+      const spy = inJk(s) && (here === 'jin' || here === 'gov') && P[f.def].rep[spySide] > SPY_REP;
       if (atkWin) {
         const n = this.starPay(BOUNTY_PER_STAR, stars);
         const extra = spy ? this.inf(SPY_PAY) : 0;

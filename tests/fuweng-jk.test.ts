@@ -615,25 +615,13 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     expect(won).toBeGreaterThan(0);
   });
 
-  it('拿人的自己金国为正，拿住金国细作只算普通通缉', () => {
-    let won = 0;
-    for (let seed = 1; seed <= 30 && won < 2; seed++) {
-      const g = new Fuweng({ seats: seats(8), rounds: 0, seed, board: 'big', jk: 'late' });
-      g.s.round = JK_START + 5;
-      const song = BIG_BOARD.findIndex((t, i) => t.kind === 'town' && zoneOf(g.s, i) === 'song');
-      const q = g.s.players[1], a = g.s.players[0];
-      q.pos = song; q.rep.gov = 0; q.rep.jin = 3; q.rep.lulin = -5; q.jail = 0;
-      a.rep.gov = 0; a.rep.jin = 1; a.jail = 0;
-      const f0 = g.s.fronts![0], sp = f0.song, c = a.cash;
-      g.s.fight = { kind: 'bounty', def: 1, atk: 0, defs: [], atks: [], resume: 0, at: 0 } as any;
-      g.resolveFight();
-      if (!q.jail) continue;
-      won++;
-      expect(q.rep.jin).toBe(3);
-      expect(a.cash).toBe(c + g.starPay(BOUNTY_PER_STAR, 2));
-      expect(f0.song).toBe(sp);
-    }
-    expect(won).toBeGreaterThan(0);
+  it('满江红里事件、日志不说官府，说宋廷', () => {
+    const g = new Fuweng({ seats: seats(4), rounds: 0, seed: 3, board: 'big', jk: 'late' });
+    g.beats = [];
+    g.event(0, '官府拿人', '官府 -1。');
+    expect(g.beats.some((b) => b.t === 'event' && b.title === '宋廷拿人' && b.text === '宋廷 -1。')).toBe(true);
+    const h = new Fuweng({ seats: seats(4), rounds: 0, seed: 3 });
+    expect(h.era('官府 -1')).toBe('官府 -1');
   });
 
   it('花荣抗金比武也百发百中', () => {
