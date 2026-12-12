@@ -1275,9 +1275,9 @@ describe('水浒大富翁 · 八人大棋盘（负责人 2026-12-06）', () => {
     expect(towns.length).toBe(19);
     for (let g = 0; g < 8; g++) expect([2, 3]).toContain(towns.filter((t) => t.group === g).length);
     // 押运限期按路程算（每 7 格 1 回合再宽限 1 回合）；旧小棋盘这样算正好是原来的限期
-    expect(MISSIONS.map(missionTurns)).toEqual([6, 5, 8, 4, 5, 4, 6]);
+    expect(MISSIONS.map(missionTurns)).toEqual([6, 5, 8, 4, 5, 4, 6, 2, 1, 6]);
     useBoard('small');
-    expect(MISSIONS.map(missionTurns)).toEqual([4, 4, 6, 3, 4, 3, 4]);
+    expect(MISSIONS.map(missionTurns)).toEqual([4, 4, 6, 3, 4, 3, 4, 2, 2, 2]);
     useBoard('small1');
     expect(MISSIONS.map(missionTurns)).toEqual(MISSIONS.map((m) => m.turns));
   });

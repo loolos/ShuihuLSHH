@@ -369,10 +369,10 @@ export const panelMethods = {
     }
     if (t.kind === 'card') box.append(el('div', 'fw-rent', `共 ${CARDS[t.deck!].length} 张，抽完重洗`));
     for (const m of MISSIONS) {
-      if (m.from === t.name && missionOpen(m, g.s.round)) box.append(el('div', 'fw-rent', `接镖：${m.name}，送到${m.to}${m.via ? `（取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${g.missionPay(m)} 两${m.yin ? `、盐引 ${m.yin} 张` : ''}`));
+      if (m.from === t.name && missionOpen(m, g.s.round, g.s)) box.append(el('div', 'fw-rent', `接镖：${m.name}，送到${m.to}${m.via ? `（取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${g.missionPay(m)} 两${m.yin ? `、盐引 ${m.yin} 张` : ''}`));
     }
-    if (SALT_BUY_AT.includes(t.name)) box.append(el('div', 'fw-rent', `${SALT_BUY_NOTE[t.name]}：买盐引，每张 ${g.saltPrice} 两（地主自己买每张便宜 ${g.saltAt(OWN_SALT_OFF)} 两，最低 ${g.saltAt(OWN_SALT_MIN)} 两）`));
-    if (SALT_SELL_AT.includes(t.name)) box.append(el('div', 'fw-rent', `${SALT_SELL_NOTE[t.name]}：盐引兑出每张 ${g.saltPrice + g.saltAt(SALT_PROFIT)} 两（商帮 +2 以上再多 ${g.saltAt(20)} 两；地主自己兑再多 ${g.saltAt(OWN_SALT_OFF)} 两）`));
+    if (SALT_BUY_AT.includes(t.name) && g.open('salt')) box.append(el('div', 'fw-rent', `${SALT_BUY_NOTE[t.name]}：买盐引，每张 ${g.saltPrice} 两（地主自己买每张便宜 ${g.saltAt(OWN_SALT_OFF)} 两，最低 ${g.saltAt(OWN_SALT_MIN)} 两）`));
+    if (SALT_SELL_AT.includes(t.name) && g.open('salt')) box.append(el('div', 'fw-rent', `${SALT_SELL_NOTE[t.name]}：盐引兑出每张 ${g.saltPrice + g.saltAt(SALT_PROFIT)} 两（商帮 +2 以上再多 ${g.saltAt(20)} 两；地主自己兑再多 ${g.saltAt(OWN_SALT_OFF)} 两）`));
     if (!compact) {
       const rules = this.tileRules(i);
       if (rules.length) {
@@ -426,9 +426,9 @@ export const panelMethods = {
     const fb = z ? s.fronts?.[g.frontAt(i)] : undefined;
     if (z) lines.push(`属${ZONE_NAMES[z]}区${fb ? `，正在打仗（还能撑 ${g.warIn(i)} 个月），战功 宋 ${pts(fb.song)} : 金 ${pts(fb.jin)}；打仗时不能买、不能盖、不收过路银，别家停下金宋都不帮要交身家 2% 的军费（地主自己不用）；展开看每位好汉的战功` : s.ruin?.[i] ? `，废墟（不收过路银；地价打 ${RUIN_PRICE * 10} 折；地主停下要先花一次盖楼的钱清理成空地；别家停下有 ${Math.round(RUIN_EVENT_P * 100)}% 会碰上溃兵抢钱或花钱雇人开路，钱有一份归地主）` : ''}`);
     const extra: string[] = [];
-    for (const m of MISSIONS) if (m.from === t.name && missionOpen(m, g.s.round)) extra.push(`可接${m.name}`);
-    if (SALT_BUY_AT.includes(t.name)) extra.push(`买盐引 ${g.saltPrice} 两一张`);
-    if (SALT_SELL_AT.includes(t.name)) extra.push(`兑盐引 ${g.saltPrice + g.saltAt(SALT_PROFIT)} 两一张`);
+    for (const m of MISSIONS) if (m.from === t.name && missionOpen(m, g.s.round, g.s)) extra.push(`可接${m.name}`);
+    if (SALT_BUY_AT.includes(t.name) && g.open('salt')) extra.push(`买盐引 ${g.saltPrice} 两一张`);
+    if (SALT_SELL_AT.includes(t.name) && g.open('salt')) extra.push(`兑盐引 ${g.saltPrice + g.saltAt(SALT_PROFIT)} 两一张`);
     if (DONATE_PLACES[t.name] && g.open('power')) extra.push(`可结交${FACTION_NAMES[DONATE_PLACES[t.name].f]}`);
     if (s.players.some((p) => p.hero === 'ruan') && g.waterZone(i)) extra.push('阮氏三雄的水边');
     if (extra.length) lines.push(extra.join('；'));
@@ -555,7 +555,7 @@ export const panelMethods = {
       const tags = [
         p.human ? (this.multi() ? `玩家 ${this.playerNo(k)}` : '你') : '电脑',
         p.jail ? '坐牢' : '',
-        p.out ? '' : `盐引 ${p.yin} 张`,
+        p.out || g.saltGone() ? '' : `盐引 ${p.yin} 张`,
         p.pardons ? `书信 ×${p.pardons}` : '',
         p.rerolls ? `重掷 ×${p.rerolls}` : '',
         p.skip ? '昏睡' : '',

@@ -20,7 +20,7 @@ import { fxMethods } from './fx.ts';
 import { CHAIJIN_BUILD_PER_STOP, CHAIJIN_GIFT, CHAIJIN_GIFT_BIG, heroOf, SONGJIANG_BONUS, SONGJIANG_LULIN_CAP, SONGJIANG_PER_ROUND, startRep, JIAMA_MAX, WILLOW_MAX, WUYONG_MAX, WUYONG_REFILL_LAPS, WUYONG_REROLLS } from './heroes.ts';
 import { BAIL, JAILBREAK_P, lawMethods } from './law.ts';
 import { PROMPTS } from './prompts.ts';
-import { SALT_LATE, SALT_MAX, SALT_MIN, SALT_START, saltMethods, SHANG_INN_BONUS, SHANG_PORTS, YIN_DIVIDEND } from './salt.ts';
+import { SALT_FADE, SALT_LATE, SALT_MAX, SALT_MIN, SALT_START, saltMethods, SHANG_INN_BONUS, SHANG_PORTS, YIN_DIVIDEND } from './salt.ts';
 import { skillMethods } from './skills.ts';
 import { innMethods } from './inns.ts';
 import { warMethods } from './war.ts';
@@ -250,7 +250,7 @@ export class Fuweng {
   /** 盐引的物价系数（负责人 2026-12-10：盐引跟着物价涨，物价越高涨得越多）：物价 × (1 + SALT_LATE × (物价 − 1)) */
   get saltK(): number {
     const k = this.priceK;
-    return k * (1 + SALT_LATE * (k - 1));
+    return k * (1 + SALT_LATE * (k - 1)) * this.saltFade;
   }
 
   /** 盐引基价换成现在的行价 */
@@ -288,12 +288,25 @@ export class Fuweng {
   }
 
   get festival() {
-    return this.open('fest') ? festivalOf(this.s.round) : undefined;
+    const f = this.open('fest') ? festivalOf(this.s.round) : undefined;
+    // 盐引退出以后没有「盐池晒成」
+    return f?.id === 'yanli' && !this.open('salt') ? undefined : f;
   }
 
   /** 这个机制开放了没有（UNLOCK） */
   open(id: UnlockId): boolean {
+    if (id === 'salt' && this.saltGone()) return false;
     return this.s.round >= UNLOCK[id];
+  }
+
+  /** 满江红：盐引从第 97 轮起 SALT_FADE 个月贬到 0，之后彻底退出（负责人 2026-12-12） */
+  saltGone(): boolean {
+    return inJk(this.s) && this.s.round >= JK_START + SALT_FADE;
+  }
+
+  /** 盐引还剩几成价（靖康以前 1；第 97 轮 1，往后每月少 1/SALT_FADE） */
+  get saltFade(): number {
+    return inJk(this.s) ? Math.max(0, Math.min(1, (JK_START + SALT_FADE - this.s.round) / SALT_FADE)) : 1;
   }
 
   /** 这一轮的年月 */
@@ -824,6 +837,13 @@ export class Fuweng {
     return true;
   }
 
+  /** 盐引彻底退出：手里的盐引作废 */
+  saltEnd() {
+    const held = this.s.players.filter((p) => !p.out && p.yin).map((p) => `${p.name} ${p.yin} 张`);
+    this.event(this.s.turn, `${this.date} · 盐引作废`, `兵荒马乱，盐场、榷货务都散了，盐引成了废纸，再也买不到、兑不出。${held.length ? `作废的：${held.join('、')}。` : ''}`);
+    for (const p of this.s.players) p.yin = 0;
+  }
+
   /** 满江红沦陷战期间（靖康以后、还没到拉锯战） */
   fallWar(): boolean {
     return inJk(this.s) && !inStale(this.s);
@@ -837,6 +857,7 @@ export class Fuweng {
     // 分批开放：到了那个月弹一张「新玩法」卡
     for (const u of UNLOCK_NOTES) if (u.round === s.round) this.event(s.turn, `${this.date} · 新玩法`, u.text);
     if (s.jk && s.round === JK_START) this.jkIntro();
+    if (s.jk && s.round === JK_START + SALT_FADE) this.saltEnd();
     if (inJk(s)) this.warMonth();
     if (s.round > 12 && (s.round - 1) % 12 === 0) this.suixiu();
     const f = this.festival;
@@ -853,7 +874,7 @@ export class Fuweng {
         }
       });
     }
-    if (f.id === 'yanli') {
+    if (f.id === 'yanli' && this.open('salt')) {
       const each = Math.round(this.saltPrice * YIN_DIVIDEND);
       s.players.forEach((p, k) => {
         if (p.out || !p.yin) return;

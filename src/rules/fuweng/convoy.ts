@@ -5,7 +5,8 @@ import { type Faction, REP_TOP, TROOP_COST } from './factions.ts';
 import type { Fuweng } from './game.ts';
 import { HERO_POWER, JOIN_LEAN } from './heroes.ts';
 import type { GameState, Player, Prompt, PromptRules } from './types.ts';
-import { inJk, JK_START } from './zones.ts';
+import { inJk, JK_START, lotZone } from './zones.ts';
+import { SALT_FADE } from './salt.ts';
 
 export interface Mission {
   name: string;
@@ -27,13 +28,23 @@ export interface Mission {
   front?: boolean;
   /** 靖康以后是金人的纲（岁币纲） */
   jin?: boolean;
+  /** 金纲从金区起运（北运金帛） */
+  fromJin?: boolean;
   text: string;
 }
 
 /** 满江红（§15.43，负责人 2026-12-12）：靖康以后岁币纲是送给金人的「金纲」，劫、护、误期动金国声望；其余是宋纲，动宋廷（官府） */
 export const convoyRep = (s: GameState, m: Mission): Faction => (inJk(s) && m.jin ? 'jin' : 'gov');
 /** 这一轮有没有人托这趟纲 */
-export const missionOpen = (m: Mission, round: number) => (!m.fromRound || round >= m.fromRound) && (!m.untilRound || round <= m.untilRound);
+export const missionOpen = (m: Mission, round: number, s?: GameState) => (!m.fromRound || round >= m.fromRound) && (!m.untilRound || round <= m.untilRound) && (!s || missionZoneOk(s, m));
+
+/** 满江红：宋纲起止都不在金区；金纲送到金区（北运金帛还要从金区起运）（负责人 2026-12-12） */
+function missionZoneOk(s: GameState, m: Mission): boolean {
+  if (!inJk(s)) return true;
+  const z = (name: string) => lotZone(s, BOARD.findIndex((t) => t.name === name));
+  if (m.jin) return z(m.to) === 'jin' && (!m.fromJin || z(m.from) === 'jin');
+  return z(m.from) !== 'jin' && z(m.to) !== 'jin';
+}
 
 /** 超大纲花石纲第几轮起有（第四年正月） */
 export const HUASHI_ROUND = 37;
@@ -58,7 +69,7 @@ export const MISSIONS: Mission[] = [
   },
   // 负责人 2026-12-11：第四年起茶纲、军饷这样的小纲对身家上万的人无关紧要，换成大纲（同一起点、终点；加在末尾，旧存档的编号不变）
   {
-    name: '盐纲', from: '江州', to: '大名府', reward: 600, turns: 2, fromRound: HUASHI_ROUND,
+    name: '盐纲', from: '江州', to: '大名府', reward: 600, turns: 2, fromRound: HUASHI_ROUND, untilRound: JK_START + SALT_FADE - 1,
     text: '淮南、江南的官盐装上纲船运往河北，盐利是朝廷的命根子，押运的油水也大。',
   },
   {
@@ -69,6 +80,19 @@ export const MISSIONS: Mission[] = [
   {
     name: '前线军饷', from: '无为军', to: '东京', reward: 500, turns: 3, fromRound: JK_START, front: true,
     text: '江南的粮饷钱帛运去东京前线，宗泽、岳飞这些守将就指望它守住城池。',
+  },
+  // 满江红（负责人 2026-12-12：纲的种类跟着变）：宋纲起止都不能在金区，金纲送到金区；东京丢了就换江防的纲
+  {
+    name: '南渡辎重', from: '东京', to: '江州', reward: 600, turns: 2, fromRound: JK_START, untilRound: JK_START + 23,
+    text: '建炎南渡，朝廷的府库、档册、宗室家眷装车南下，从东京一路护送到江南。',
+  },
+  {
+    name: '江防军需', from: '揭阳镇', to: '无为军', reward: 500, turns: 2, fromRound: JK_START, front: true,
+    text: '金兵搜山检海以后，朝廷沿江设防，韩世忠、岳飞的水陆兵马等着这批军器粮草。',
+  },
+  {
+    name: '北运金帛', from: '大名府', to: '蓟州', reward: 900, turns: 4, fromRound: JK_START, jin: true, fromJin: true,
+    text: '金兵把从中原掳掠来的金银、绢帛、工匠一车车押回北边，沿路要人护送。是「金纲」：送到了金国 +1、宋廷 -1；劫纲、护纲、误期动的都是金国声望。',
   },
 ];
 
@@ -118,7 +142,9 @@ export const convoyMethods = {
   /** 在接镖的地方：没押着纲、没被通缉，七成机会有人托你押运 */
   offerMission(this: Fuweng, who: number): 'go' | 'ask' {
     const p = this.s.players[who], name = BOARD[p.pos].name;
-    const ref = MISSIONS.findIndex((m) => m.from === name && missionOpen(m, this.s.round));
+    // 同一地有几趟纲能接时随机挑一趟
+    const refs = MISSIONS.map((m, k) => k).filter((k) => MISSIONS[k].from === name && missionOpen(MISSIONS[k], this.s.round, this.s));
+    const ref = refs.length ? refs[Math.floor(this.rand() * refs.length)] : -1;
     // 负责人 2026-12-06：李逵不押运，只劫纲
     if (!this.open('convoy') || ref < 0 || p.convoy || p.hero === 'likui' || this.wanted(who) || this.rand() >= 0.5) return 'go';
     const m = MISSIONS[ref];
@@ -126,7 +152,7 @@ export const convoyMethods = {
     if (p.cash >= this.inf(GUARD_COST)) options.unshift({ key: 'guard', label: `雇镖师押运（${this.inf(GUARD_COST)} 两，比武 +${GUARD_POWER}）` });
     return this.ask({
       kind: 'mission', who, ref, title: `押运${m.name}`,
-      text: `${m.text}从${m.from}送到${m.to}${m.via ? `（要先取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${this.missionPay(m)} 两${m.yin && this.open('salt') ? `、盐引 ${m.yin} 张` : ''}，官府 +1、商帮 +1。路上别家可能劫纲；纲被劫走或误了期限，都罚 ${this.inf(MISSION_FINE)} 两、官府 -1。`,
+      text: `${m.text}从${m.from}送到${m.to}${m.via ? `（要先取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${this.missionPay(m)} 两${m.yin && this.open('salt') ? `、盐引 ${m.yin} 张` : ''}，${convoyRep(this.s, m) === 'jin' ? '金国 +1、宋廷 -1' : '官府 +1、商帮 +1'}。路上别家可能劫纲；纲被劫走或误了期限，都罚 ${this.inf(MISSION_FINE)} 两、${convoyRep(this.s, m) === 'jin' ? '金国' : '官府'} -1。`,
       options,
     });
   },
@@ -200,8 +226,8 @@ export const convoyMethods = {
     this.event(who, `${m.name}送到`, `${p.name}把${m.name}平安送到${m.to}，领赏银 ${reward} 两${reward > this.missionPay(m) ? '（朝中有人，多给五成）' : ''}${m.yin && this.open('salt') ? `，另给盐引 ${m.yin} 张` : ''}。`);
     this.cash(who, reward);
     if (m.yin && this.open('salt')) p.yin = Math.min(this.yinMax(who), p.yin + m.yin);
-    if (inJk(this.s) && m.name === '岁币纲') {
-      // 靖康以后岁币是送给金人的（§15.43）：金国 +1、宋廷 -1
+    if (inJk(this.s) && m.jin) {
+      // 靖康以后金纲（岁币纲、北运金帛）是给金人的（§15.43）：金国 +1、宋廷 -1
       this.repFx(who, 'jin', 1);
       this.repFx(who, 'gov', -1);
       return;
