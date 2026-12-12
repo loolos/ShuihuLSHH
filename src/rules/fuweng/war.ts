@@ -673,10 +673,10 @@ export const warMethods = {
     const z = zoneOf(s, i), o = s.owner[i], opts: { key: string; label: string }[] = [];
     const stale = inStale(s);
     if (z === 'song' && o !== null && o !== who && s.level[i] > 0 && p.rep.jin >= JIN_LOOT_COST && this.raided !== i && !this.isSealed(i))
-      opts.push({ key: 'loot', label: `金兵掳掠（金国 -${JIN_LOOT_COST}，拆一级楼得 ${this.lootPay(i)} 两，免过路银 ${this.rentDue(who, i)} 两）` });
+      opts.push({ key: 'loot', label: `金兵掳掠（金国 -${JIN_LOOT_COST}、宋廷 -1，拆一级楼得 ${this.lootPay(i)} 两，免过路银 ${this.rentDue(who, i)} 两）` });
     // 拉锯战里宋这边也能掳掠：花 1 点宋廷，拆别家金区的一级楼（负责人 2026-12-12）
     if (stale && z === 'jin' && o !== null && o !== who && s.level[i] > 0 && p.rep.gov >= JIN_LOOT_COST && this.raided !== i && !this.isSealed(i))
-      opts.push({ key: 'sloot', label: `宋军袭扰（宋廷 -${JIN_LOOT_COST}，拆一级楼得 ${this.lootPay(i)} 两，免过路银 ${this.rentDue(who, i)} 两）` });
+      opts.push({ key: 'sloot', label: `宋军袭扰（宋廷 -${JIN_LOOT_COST}、金国 -1，拆一级楼得 ${this.lootPay(i)} 两，免过路银 ${this.rentDue(who, i)} 两）` });
     if (z === 'jin' && o === who && BOARD[i].kind === 'town' && !s.ruin?.[i] && s.level[i] < MAX_LEVEL && this.warIn(i) === null && p.rep.jin >= JIN_BUILD_COST)
       opts.push({ key: 'build', label: `金人帮盖楼（金国 -${JIN_BUILD_COST}，白盖到${levelName(i, s.level[i] + 1)}，省 ${this.buildCost(i, who)} 两）` });
     // 拉锯战里宋这边对称的三样：宋廷帮盖楼、宋廷封官、北伐（负责人 2026-12-12）
@@ -754,6 +754,8 @@ export const warPrompts: PromptRules = {
         const song = key === 'sloot';
         const o = s.owner[i]!, n = this.lootPay(i), saved = this.rentDue(who, i);
         this.repFx(who, song ? 'gov' : 'jin', -JIN_LOOT_COST);
+        // 负责人 2026-12-12：引兵掳掠，那一边的声望也掉（金兵掳掠宋廷 -1，宋军袭扰金国 -1）
+        this.repFx(who, song ? 'jin' : 'gov', -1);
         s.level[i]--;
         this.raided = i;
         this.cash(who, n);
@@ -806,7 +808,7 @@ export const warPrompts: PromptRules = {
       if (key === 'no') return 0;
       if (key === 'loot' || key === 'sloot') {
         const i = pr.ref!, o = s.owner[i]!;
-        return this.lootPay(i) + this.rentDue(who, i) + (this.ranking()[0] === o ? 60 : 20) + this.repValue(who, key === 'sloot' ? 'gov' : 'jin', -JIN_LOOT_COST) + (s.fronts?.length ? 15 : 0);
+        return this.lootPay(i) + this.rentDue(who, i) + (this.ranking()[0] === o ? 60 : 20) + this.repValue(who, key === 'sloot' ? 'gov' : 'jin', -JIN_LOOT_COST) + this.repValue(who, key === 'sloot' ? 'jin' : 'gov', -1) + (s.fronts?.length ? 15 : 0);
       }
       if (key === 'build' || key === 'sbuild') return this.buildCost(pr.ref!, who) * 1.2 + this.repValue(who, key === 'sbuild' ? 'gov' : 'jin', -JIN_BUILD_COST);
       if (key === 'official' || key === 'sofficial') {

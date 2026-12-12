@@ -532,6 +532,7 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     expect(g.s.level[i]).toBe(1);
     expect(p.rep.gov).toBe(1);
     expect(p.cash).toBe(c + pay);
+    expect(p.rep.jin).toBe(-1);
     g.s.stale = false;
     p.rep.gov = 3;
     expect(g.offerJin(0)).toBe('go');
