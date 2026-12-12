@@ -423,7 +423,8 @@ export const panelMethods = {
     else lines.push(t.note.split('。')[0] + '。');
     // 靖康以后：这块地归哪一区（§15.43）
     const z = t.price ? zoneOf(s, i) : undefined;
-    if (z) lines.push(`属${ZONE_NAMES[z]}区${g.warIn(i) !== null ? `，战区（还能撑 ${g.warIn(i)} 个月）` : s.ruin?.[i] ? `，废墟（不收过路银；地价打 ${RUIN_PRICE * 10} 折；地主停下要先花一次盖楼的钱清理成空地；别家停下有 ${Math.round(RUIN_EVENT_P * 100)}% 会碰上溃兵抢钱或花钱雇人开路，钱有一份归地主）` : ''}`);
+    const fb = z ? s.fronts?.[g.frontAt(i)] : undefined;
+    if (z) lines.push(`属${ZONE_NAMES[z]}区${fb ? `，正在打仗（还能撑 ${g.warIn(i)} 个月），战功 宋 ${pts(fb.song)} : 金 ${pts(fb.jin)}；展开看每位好汉的战功` : s.ruin?.[i] ? `，废墟（不收过路银；地价打 ${RUIN_PRICE * 10} 折；地主停下要先花一次盖楼的钱清理成空地；别家停下有 ${Math.round(RUIN_EVENT_P * 100)}% 会碰上溃兵抢钱或花钱雇人开路，钱有一份归地主）` : ''}`);
     const extra: string[] = [];
     for (const m of MISSIONS) if (m.from === t.name && missionOpen(m, g.s.round)) extra.push(`可接${m.name}`);
     if (SALT_BUY_AT.includes(t.name)) extra.push(`买盐引 ${g.saltPrice} 两一张`);
@@ -458,9 +459,12 @@ export const panelMethods = {
         out.push(`正在打仗：${frontText(f)}两边每月按兵力攒战功；哪个月金兵那边多，楼就塌一级。${inStale(s) ? '打完谁战功多谁赢' : '剩下的月数就是这处的血：金兵每月按战力条砍（金越强砍得越多），在这里比武赢了补血、带路砍血，砍完就沦陷'}。`);
         out.push(`打下来归${ZONE_NAMES[f.to]}时：${f.to === 'jin' ? `地主金国 +${JIN_KEEP} 以上保住所有权（献地保产）；宋廷 +${SONG_AID} 以上的地没了但朝廷抚恤地价的 ${SONG_AID_PCT * 100}%；其他人的地成无主废墟` : f.to === 'free' ? `地主绿林 +${LULIN_KEEP} 以上保住；其他人的地成无主废墟` : `原地主宋廷 0 以上、金国不到 +${JIN_KEEP} 的保住；附逆的地充公`}。保不住的地沦陷时自动贱卖，拿回地价加剩下的楼钱的一半（附逆充公的不给）。赢的一方出力最多的得赏，还能半价买打出来的废墟。`);
         const rows = Object.entries(f.credit).map(([k, c]) => ({ p: s.players[+k], c })).filter((x) => x.p && (x.c[0] > 0.05 || x.c[1] > 0.05));
-        const list = (ix: 0 | 1) => rows.filter((x) => x.c[ix] > 0.05).sort((a, b) => b.c[ix] - a.c[ix]).map((x) => `${x.p.name} ${pts(x.c[ix])}`).join('、') || '还没有';
         const base = pts(f.song - rows.reduce((a, x) => a + x.c[0], 0)), baseJ = pts(f.jin - rows.reduce((a, x) => a + x.c[1], 0));
-        out.push(`战况：宋 ${pts(f.song)} : 金 ${pts(f.jin)}（其中官军 ${base}、金兵 ${baseJ} 是兵力每月攒的）。帮宋的好汉：${list(0)}。帮金的好汉：${list(1)}。改帮另一边时，原来那边记在你名下的战功每加 1 点就扣 1 点。`);
+        out.push(`战功：宋 ${pts(f.song)} : 金 ${pts(f.jin)}。其中官军 ${base}、金兵 ${baseJ} 是兵力每月攒的，其余是好汉出的力：`);
+        rows.sort((a, b) => b.c[0] + b.c[1] - a.c[0] - a.c[1]);
+        for (const x of rows) out.push(`　${x.p.name}：宋 ${pts(x.c[0])} · 金 ${pts(x.c[1])}`);
+        if (!rows.length) out.push('　还没有好汉出过力。');
+        out.push('改帮另一边时，原来那边记在你名下的战功每加 1 点就扣 1 点。');
         out.push('停在战区或前后两格以内可以比武帮宋、带路帮金；捐钱（宋区的州县）、献粮（金区）不用到战区，战功平分给所有在打的战役。打仗的地块上商帮不管用。');
       }
     }
