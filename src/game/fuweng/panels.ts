@@ -516,6 +516,7 @@ export const panelMethods = {
         break;
       case 'jail':
         if (power) out.push(`没坐牢时停在这里，可以花 ${g.inf(BRIBE_COST)} 两买通差拨，给牢里的一家官府 -1。`);
+        if (g.fallWar()) out.push('沦陷战期间兵荒马乱，坐牢的逃出去的机会翻倍：没掷出对子也有一样大的机会趁乱跑掉，山寨兄弟劫牢的机会也翻倍。');
         if (s.players.some((p) => p.hero === 'likui')) out.push(`李逵走过或停下可以劫法场；李逵坐牢时可以掷到 ${BREAK_NEED} 点砍出去。`);
         break;
       default:
