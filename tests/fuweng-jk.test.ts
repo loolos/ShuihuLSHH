@@ -1,6 +1,6 @@
 // 水浒大富翁·靖康以后（§15.43）
 import { describe, expect, it } from 'vitest';
-import { BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
+import { BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
 
 const seats = (n: number) => (['songjiang', 'wusong', 'linchong', 'luzhishen', 'wuyong', 'daizong', 'shiqian', 'chaijin'] as const).slice(0, n).map((hero) => ({ hero, human: false }));
 
@@ -433,6 +433,26 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     expect(open).not.toContain('花石纲');
     expect(open).not.toContain('生辰纲');
     expect(open).toContain('前线军饷');
+  });
+
+  it('靖康以前的事（高俅、招安、征方腊、方田均税……）满江红里不再碰上', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
+    g.s.round = JK_START + 3;
+    const p = g.s.players[0];
+    p.pos = BIG_BOARD.findIndex((t) => t.name === '东京');
+    const ev = EVENTS.find((e) => e.title === '太尉府')!;
+    expect(g.eventOk(ev, 0)).toBe(false);
+    g.s.round = 50;
+    expect(g.eventOk(ev, 0)).toBe(true);
+    g.s.round = JK_START + 3;
+    const seen = new Set<string>();
+    for (let k = 0; k < 60; k++) {
+      g.beats = [];
+      g.drawCard(0, 'chuanwen');
+      for (const b of g.beats) if (b.t === 'card') seen.add(b.card.title);
+    }
+    for (const t of ['方腊起事', '征辽括钱', '方田均税', '蔡京改钞法', '西夏用兵']) expect(seen.has(t)).toBe(false);
+    expect(seen.has('劫富济贫')).toBe(true);
   });
 
   it('盐引 24 个月贬到 0，然后作废、退出', () => {
