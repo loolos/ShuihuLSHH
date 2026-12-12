@@ -9,6 +9,8 @@ import type { Player, Prompt, PromptRules } from './types.ts';
 
 /** 满江红：坐金牢能砸牢出去的（负责人 2026-12-12；李逵哪个牢都能砍） */
 export const JIN_BREAKERS: HeroId[] = ['luzhishen', 'wusong'];
+/** 宋江坐金牢花几点绿林让梁山弟兄劫出来（负责人 2026-12-12） */
+export const SONGJIANG_OUT = 2;
 
 export const skillMethods = {
   /** 武松（avenger）这会儿记着 foe 的仇 */
@@ -147,6 +149,22 @@ export const skillMethods = {
     if (s.phase !== 'start' || !(p.jail > 0)) return false;
     // 满江红（负责人 2026-12-12）：鲁智深、武松坐金牢也能砸牢出去
     return p.hero === 'likui' || (JIN_BREAKERS.includes(p.hero) && this.jailSide(s.turn) === 'jin');
+  },
+
+  /** 宋江坐金牢（负责人 2026-12-12）：花 SONGJIANG_OUT 点绿林，梁山弟兄劫出金牢，出狱照常降一星，接着照常掷骰 */
+  canLulinOut(this: Fuweng): boolean {
+    const s = this.s, p = this.cur;
+    return s.phase === 'start' && p.jail > 0 && p.hero === 'songjiang' && this.jailSide(s.turn) === 'jin' && p.rep.lulin >= SONGJIANG_OUT;
+  },
+
+  lulinOut(this: Fuweng): boolean {
+    if (!this.canLulinOut()) return false;
+    const s = this.s, p = this.cur;
+    this.repFx(s.turn, 'lulin', -SONGJIANG_OUT);
+    p.jail = 0;
+    this.event(s.turn, '梁山劫牢', `梁山弟兄听说哥哥陷在金营，连夜杀进牢里，把${p.name}救了出来（绿林 -${SONGJIANG_OUT}）。`);
+    this.leaveJail(s.turn);
+    return true;
   },
 
   breakOdds(this: Fuweng, who?: number): number {

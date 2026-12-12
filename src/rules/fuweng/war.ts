@@ -130,6 +130,8 @@ export const WAR_HEART_PT = 60;
  * 这块地归宋 / 归金；地是别家的，还可以顺手强买下来：地价 × ZHAOFU_BUY_RATE + 楼钱 + ZHAOFU_BUY_RENTS 次过路银（比商帮强买略低）。
  */
 export const ZHAOFU_COST = 4, ZHAOFU_BUY_RATE = 1.3, ZHAOFU_BUY_RENTS = 2;
+/** 宋江「招安」（负责人 2026-12-12）：招抚可以改花绿林声望，只要这么多点，地一定归宋 */
+export const SONGJIANG_ZHAOFU = 2;
 /**
  * 看局势（负责人 2026-12-12：不要都帮宋，更多人看情况站边）：电脑估值时战力条每偏一点，向强的那边 +WAR_TREND_PT；
  * 人在金区帮金、在宋区帮宋各 +WAR_ZONE_PT（就近靠拢）。
@@ -778,6 +780,10 @@ export const warMethods = {
         opts.push({ key: `z${side}`, label: `招抚归${to}（${nm} -${ZHAOFU_COST}）` });
         if (buy && p.cash >= buy) opts.push({ key: `z${side}:buy`, label: `招抚归${to}，再把${s.players[o!].name}的地强买下来（${nm} -${ZHAOFU_COST}，付他 ${buy} 两）` });
       }
+      if (p.hero === 'songjiang' && p.rep.lulin >= SONGJIANG_ZHAOFU) {
+        opts.push({ key: 'zsongL', label: `招安归宋区（绿林 -${SONGJIANG_ZHAOFU}）` });
+        if (buy && p.cash >= buy) opts.push({ key: 'zsongL:buy', label: `招安归宋区，再把${s.players[o!].name}的地强买下来（绿林 -${SONGJIANG_ZHAOFU}，付他 ${buy} 两）` });
+      }
     }
     if (p.hero === 'ruan' && this.waterZone(i) && s.fronts?.length && p.rep.jin < JIN_KEEP)
       opts.push({ key: 'sink', label: `凿船劫粮（得 ${this.inf(SINK_PAY)} 两，宋战功 +1）` });
@@ -785,7 +791,8 @@ export const warMethods = {
     const isSong = (k: string) => k.startsWith('s') || k.startsWith('zsong');
     const onlySong = opts.every((x) => isSong(x.key)), both = !onlySong && opts.some((x) => isSong(x.key) && x.key !== 'sink');
     const text: string[] = opts.every((x) => x.key === 'sink') ? [] : [both ? `你在宋廷、金营都有面子（宋廷 ${p.rep.gov > 0 ? '+' : ''}${p.rep.gov}、金国 ${p.rep.jin > 0 ? '+' : ''}${p.rep.jin}），可以花掉一些：` : onlySong ? `你在宋廷有面子（宋廷 +${p.rep.gov}），可以花掉一些：` : `你在金营里有面子（金国 ${p.rep.jin > 0 ? '+' : ''}${p.rep.jin}），可以花掉一些：`];
-    if (opts.some((x) => x.key.startsWith('z'))) text.push(`招抚：${BOARD[i].name}是无主之地，花 ${ZHAOFU_COST} 点声望请${opts.some((x) => x.key.startsWith('zsong')) ? '宋廷' : ''}${opts.some((x) => x.key.startsWith('zsong')) && opts.some((x) => x.key.startsWith('zjin')) ? '或' : ''}${opts.some((x) => x.key.startsWith('zjin')) ? '金营' : ''}派官来管，这块地就归过去，地主照收过路银、不再遭抢${o !== null && o !== who ? `；还可以按地价 ${ZHAOFU_BUY_RATE} 倍加楼钱、两次过路银把地从${s.players[o].name}手里强买下来` : ''}。`);
+    if (opts.some((x) => x.key.startsWith('zsongL'))) text.push(`招安：宋江花 ${SONGJIANG_ZHAOFU} 点绿林，说动这一带的绿林人马受朝廷招安，这块无主之地就归宋区。`);
+    if (opts.some((x) => x.key.startsWith('z') && !x.key.startsWith('zsongL'))) text.push(`招抚：${BOARD[i].name}是无主之地，花 ${ZHAOFU_COST} 点声望请${opts.some((x) => /^zsong(:|$)/.test(x.key)) ? '宋廷' : ''}${opts.some((x) => /^zsong(:|$)/.test(x.key)) && opts.some((x) => x.key.startsWith('zjin')) ? '或' : ''}${opts.some((x) => x.key.startsWith('zjin')) ? '金营' : ''}派官来管，这块地就归过去，地主照收过路银、不再遭抢${o !== null && o !== who ? `；还可以按地价 ${ZHAOFU_BUY_RATE} 倍加楼钱、两次过路银把地从${s.players[o].name}手里强买下来` : ''}。`);
     if (opts.some((x) => x.key === 'sbuild')) text.push(`盖楼：朝廷拨来工匠，在${BOARD[i].name}白盖一级楼，不用花钱。`);
     if (opts.some((x) => x.key === 'sofficial')) text.push(`封官：做 ${JIN_OFFICIAL_MONTHS} 个月宋官，这期间别家在宋区交的过路银，你抽一成（从地主那份里出）。`);
     if (opts.some((x) => x.key.startsWith('slure:'))) text.push(`北伐：宋军去打挨着宋区的一块金区地，开一场拉锯战，开头给宋记 ${JIN_LURE_PTS} 点在你名下；金国 -2。`);
@@ -852,9 +859,10 @@ export const warPrompts: PromptRules = {
         return;
       }
       if (key.startsWith('z')) {
-        const song = key.startsWith('zsong'), rf = song ? 'gov' : 'jin', o = s.owner[i];
-        if (zoneOf(s, i) !== 'free' || p.rep[rf] < ZHAOFU_COST) return;
-        this.repFx(who, rf, -ZHAOFU_COST);
+        const song = key.startsWith('zsong'), flag = key.startsWith('zsongL'), o = s.owner[i];
+        const rf = flag ? 'lulin' : song ? 'gov' : 'jin', need = flag ? SONGJIANG_ZHAOFU : ZHAOFU_COST;
+        if (zoneOf(s, i) !== 'free' || p.rep[rf] < need) return;
+        this.repFx(who, rf, -need);
         s.zone = { ...s.zone, [i]: song ? 'song' : 'jin' };
         let bought = '';
         if (key.endsWith(':buy') && o !== null && o !== who) {
@@ -867,7 +875,8 @@ export const warPrompts: PromptRules = {
             bought = `，又付给${s.players[o].name} ${cost} 两把地强买了下来`;
           }
         }
-        this.event(who, song ? '宋廷招抚' : '金营招抚', `${p.name}花了 ${ZHAOFU_COST} 点${song ? '宋廷' : '金国'}声望，请${song ? '宋廷' : '金营'}派官来管${BOARD[i].name}，这块无主之地归了${song ? '宋区' : '金区'}${bought}。`);
+        if (flag) this.event(who, '招安', `${p.name}说动${BOARD[i].name}一带的绿林人马受了招安（绿林 -${need}），这块无主之地归顺宋廷，归了宋区${bought}。`);
+        else this.event(who, song ? '宋廷招抚' : '金营招抚', `${p.name}花了 ${ZHAOFU_COST} 点${song ? '宋廷' : '金国'}声望，请${song ? '宋廷' : '金营'}派官来管${BOARD[i].name}，这块无主之地归了${song ? '宋区' : '金区'}${bought}。`);
         return;
       }
       if (key === 'loot' || key === 'sloot') {
@@ -931,7 +940,7 @@ export const warPrompts: PromptRules = {
         const i = pr.ref!, o = s.owner[i], song = key.startsWith('zsong');
         const left = Math.max(0, lastRound(s) - s.round), others = s.players.filter((q, k) => k !== who && !q.out).length;
         const flow = (left * others * this.rent(i)) / 28;
-        const cost = this.repValue(who, song ? 'gov' : 'jin', -ZHAOFU_COST);
+        const cost = key.startsWith('zsongL') ? this.repValue(who, 'lulin', -SONGJIANG_ZHAOFU) : this.repValue(who, song ? 'gov' : 'jin', -ZHAOFU_COST);
         if (key.endsWith(':buy')) {
           const c = this.zhaofuCost(i);
           if (p.cash - c < 300) return -1000;

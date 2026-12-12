@@ -1138,6 +1138,36 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(zoneOf(g.s, camp)).toBe('song');
   });
 
+  it('宋江招安：花 2 点绿林招抚归宋；坐金牢花 2 点绿林出狱', () => {
+    const g = new Fuweng({ seats: [{ hero: 'songjiang', human: false }, ...seats(8).filter((x: { hero: string }) => x.hero !== 'songjiang').slice(0, 7)] as any, rounds: 0, seed: 9, board: 'big', jk: 'late' });
+    const at = (n: string) => BIG_BOARD.findIndex((t) => t.name === n);
+    const cz = at('祝家庄'), p = g.s.players[0];
+    g.s.fronts = [];
+    p.pos = cz; p.rep.gov = 0; p.rep.jin = 0; p.rep.lulin = 2;
+    g.s.owner[cz] = null;
+    expect(g.offerJin(0)).toBe('ask');
+    const keys = g.s.prompt!.options.map((o: { key: string }) => o.key);
+    expect(keys).toContain('zsongL');
+    expect(keys).not.toContain('zsong');
+    g.s.phase = 'choice';
+    g.choose(keys.indexOf('zsongL'));
+    expect(zoneOf(g.s, cz)).toBe('song');
+    expect(p.rep.lulin).toBe(0);
+    // 坐金牢
+    const jz = at('蓟州');
+    g.s.zone = { ...g.s.zone, [jz]: 'jin' };
+    g.s.prompt = null; g.s.turn = 0; g.s.phase = 'start';
+    p.rep.jin = -2; p.pos = jz;
+    g.sendToJail(0);
+    expect(g.jailSide(0)).toBe('jin');
+    expect(g.canLulinOut()).toBe(false);
+    p.rep.lulin = 3;
+    expect(g.canLulinOut()).toBe(true);
+    expect(g.lulinOut()).toBe(true);
+    expect(p.jail).toBe(0);
+    expect(p.rep.lulin).toBe(1);
+  });
+
   it('满江红里纲名标明宋纲、金纲', () => {
     const g = new Fuweng({ seats: seats(4), rounds: 0, seed: 3, board: 'big', jk: 'late' });
     const sui = MISSIONS.find((m) => m.jin)!, song = MISSIONS.find((m) => !m.jin)!;
