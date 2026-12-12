@@ -160,7 +160,7 @@ export const convoyMethods = {
     const options = [{ key: 'self', label: '自己押运' }, { key: 'no', label: '不接' }];
     if (p.cash >= this.inf(GUARD_COST)) options.unshift({ key: 'guard', label: `雇镖师押运（${this.inf(GUARD_COST)} 两，比武 +${GUARD_POWER}）` });
     return this.ask({
-      kind: 'mission', who, ref, title: `押运${m.name}`,
+      kind: 'mission', who, ref, title: `押运${this.mName(m)}`,
       text: `${m.text}从${m.from}送到${m.to}${m.via ? `（要先取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${this.missionPay(m)} 两${m.yin && this.open('salt') ? `、盐引 ${m.yin} 张` : ''}，${convoyRep(this.s, m) === 'jin' ? '金国 +1、宋廷 -1' : '官府 +1、商帮 +1'}。路上别家可能劫纲；纲被劫走或误了期限，都罚 ${this.inf(MISSION_FINE)} 两、${convoyRep(this.s, m) === 'jin' ? '金国' : '官府'} -1。`,
       options,
     });
@@ -171,7 +171,7 @@ export const convoyMethods = {
     if (guard && p.cash >= this.inf(GUARD_COST)) this.cash(who, -this.inf(GUARD_COST));
     else guard = false;
     p.convoy = { m: ref, left: missionTurns(m) + 1, via: false, guard };
-    this.log(`${p.name}接下${m.name}${guard ? `，花 ${this.inf(GUARD_COST)} 两雇了镖师` : ''}，限 ${missionTurns(m)} 回合送到${m.to}。`, who);
+    this.log(`${p.name}接下${this.mName(m)}${guard ? `，花 ${this.inf(GUARD_COST)} 两雇了镖师` : ''}，限 ${missionTurns(m)} 回合送到${m.to}。`, who);
   },
 
   /** 押运还剩几回合（显示用） */
@@ -215,24 +215,24 @@ export const convoyMethods = {
     this.shots.clear();
     const x = this.die(), y = this.sureShot(who, this.die());
     this.beats.push({
-      t: 'fight', who, title: `七星聚义 · 劫${m.name}`, atkWin: x + NPC_ROB_POWER > y + d,
+      t: 'fight', who, title: `七星聚义 · 劫${this.mName(m)}`, atkWin: x + NPC_ROB_POWER > y + d,
       atk: { ids: [], npc: '晁盖等七星', label: '劫纲', roll: x, power: NPC_ROB_POWER, parts: [`七条好汉 +${NPC_ROB_POWER}`] },
       def: { ids: [who], label: '押运', roll: y, power: d, parts, ...this.shotOf(who) },
     });
-    this.event(who, '七星聚义', `晁盖、吴用七条好汉扮作贩枣客人，在${m.via}上拿蒙汗药酒等着${p.name}的${m.name}。比武：好汉们掷 ${x}，七条好汉 +${NPC_ROB_POWER}，共 ${x + NPC_ROB_POWER}；${p.name}掷 ${y}${parts.map((t) => `，${t}`).join('')}，共 ${y + d}。`);
+    this.event(who, '七星聚义', `晁盖、吴用七条好汉扮作贩枣客人，在${m.via}上拿蒙汗药酒等着${p.name}的${this.mName(m)}。比武：好汉们掷 ${x}，七条好汉 +${NPC_ROB_POWER}，共 ${x + NPC_ROB_POWER}；${p.name}掷 ${y}${parts.map((t) => `，${t}`).join('')}，共 ${y + d}。`);
     if (x + NPC_ROB_POWER > y + d) {
       p.convoy = null;
-      this.log(`${m.name}被劫走了！${p.name}失陷官物，和误期一样罚银 ${this.inf(MISSION_FINE)} 两。`, who);
+      this.log(`${this.mName(m)}被劫走了！${p.name}失陷官物，和误期一样罚银 ${this.inf(MISSION_FINE)} 两。`, who);
       this.charge(who, this.inf(MISSION_FINE), null);
       this.repFx(who, 'gov', -1);
-    } else this.log(`${p.name}识破了蒙汗药，${m.name}保住了。`, who);
+    } else this.log(`${p.name}识破了蒙汗药，${this.mName(m)}保住了。`, who);
   },
 
   deliver(this: Fuweng, who: number): void {
     const p = this.s.players[who], m = MISSIONS[p.convoy!.m];
     p.convoy = null;
     const reward = Math.round(this.missionPay(m) * (p.rep.gov >= REP_TOP ? 1.5 : 1));
-    this.event(who, `${m.name}送到`, `${p.name}把${m.name}平安送到${m.to}，领赏银 ${reward} 两${reward > this.missionPay(m) ? '（朝中有人，多给五成）' : ''}${m.yin && this.open('salt') ? `，另给盐引 ${m.yin} 张` : ''}。`);
+    this.event(who, `${this.mName(m)}送到`, `${p.name}把${this.mName(m)}平安送到${m.to}，领赏银 ${reward} 两${reward > this.missionPay(m) ? '（朝中有人，多给五成）' : ''}${m.yin && this.open('salt') ? `，另给盐引 ${m.yin} 张` : ''}。`);
     this.cash(who, reward);
     if (m.yin && this.open('salt')) p.yin = Math.min(this.yinMax(who), p.yin + m.yin);
     if (inJk(this.s) && m.jin) {

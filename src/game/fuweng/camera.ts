@@ -105,7 +105,7 @@ export const cameraMethods = {
           path.push(i);
         }
       }
-      out.push({ color: SEAT_COLORS[k], path, via, dest, label: `${p.name}·${m.name}终点` });
+      out.push({ color: SEAT_COLORS[k], path, via, dest, label: `${p.name}·${this.g!.mName(m)}终点` });
     });
     return out;
   },
