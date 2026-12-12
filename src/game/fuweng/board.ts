@@ -216,6 +216,8 @@ export interface TokenView {
   stars: number;
   /** 金区的通缉（金兵拿人）用黄星，宋区红星（负责人 2026-12-12） */
   jinStars?: boolean;
+  /** 满江红坐牢的：星前面写「宋牢」或「金牢」（负责人 2026-12-12） */
+  jailTag?: string;
   /** 押运的纲（旗上写一个字，如「花」） */
   flag?: string;
   /** 真人玩家的好汉：头顶挂的字（「你」或玩家号），脚下白圈（负责人 2026-12-12：高亮再明显些） */
@@ -752,6 +754,9 @@ export class FuwengBoard {
       const n = slot.get(t)!;
       const w = this.world(t.x, t.y);
       const ox = [0, 26, -26, 0][n % 4], oy = [0, -8, -8, -16][n % 4];
+      // 同一格站好几个人时，头顶的星、牢牌一人一行往上错开，免得字叠在一起
+      const cnt = crowd.get(`${Math.round(t.x * 2)},${Math.round(t.y * 2)}`) ?? 1;
+      const lift = cnt > 1 ? n * 24 : 0, topLift = cnt > 1 ? (cnt - 1) * 24 : 0;
       const p = this.heroFrame(t.hero, t.facing, t.walking, now);
       if (t.current) {
         // 正在行动的人（负责人 2026-12-06 要高亮）：脚下一圈一圈往外扩的光环 + 一道淡淡的光柱
@@ -820,20 +825,21 @@ export class FuwengBoard {
         ctx.fillText(t.flag, fx + 14, fy - 75);
       }
       if (p) ctx.drawImage(p.c, w.x + ox - p.ax * TOKEN_K, w.y + oy - p.ay * TOKEN_K, p.c.width * TOKEN_K, p.c.height * TOKEN_K);
-      if (t.stars) {
+      if (t.stars || t.jailTag) {
         ctx.font = 'bold 22px sans-serif';
         ctx.textAlign = 'center';
         ctx.lineWidth = 4;
         ctx.strokeStyle = '#1b1610';
-        const txt = '★'.repeat(t.stars);
-        ctx.strokeText(txt, w.x + ox, w.y + oy - 100);
+        // 满江红坐牢的：星前面写「宋牢」「金牢」，颜色跟关押方（负责人 2026-12-12）
+        const txt = (t.jailTag ?? '') + '★'.repeat(t.stars);
+        ctx.strokeText(txt, w.x + ox, w.y + oy - 100 - lift);
         ctx.fillStyle = t.jinStars ? '#f2c94c' : '#ff4a3a';
-        ctx.fillText(txt, w.x + ox, w.y + oy - 100);
+        ctx.fillText(txt, w.x + ox, w.y + oy - 100 - lift);
       }
       if (t.me) {
         // 真人玩家：头顶一块「你」字牌，轮到他时上下跳
         const bob = t.current ? Math.sin(now / 180) * 5 : 0;
-        const cy = w.y + oy - 128 + bob - (t.stars ? 22 : 0);
+        const cy = w.y + oy - 128 + bob - (t.stars || t.jailTag || cnt > 1 ? 22 + topLift : 0);
         ctx.font = 'bold 32px sans-serif';
         const tw = Math.max(44, ctx.measureText(t.me).width + 18);
         ctx.beginPath();
@@ -858,7 +864,7 @@ export class FuwengBoard {
       } else if (t.current) {
         // 头顶一个上下跳的小三角
         const bob = Math.sin(now / 180) * 5;
-        const top = w.y + oy - 112 + bob - (t.stars ? 22 : 0);
+        const top = w.y + oy - 112 + bob - (t.stars || t.jailTag || cnt > 1 ? 22 + topLift : 0);
         ctx.beginPath();
         ctx.moveTo(w.x + ox - 12, top);
         ctx.lineTo(w.x + ox + 12, top);

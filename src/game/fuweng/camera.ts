@@ -65,7 +65,8 @@ export const cameraMethods = {
         current: k === focus,
         out: p.out,
         stars: g.stars(k),
-        jinStars: g.localRep(p.pos) === 'jin',
+        jinStars: g.jinStars(k),
+        jailTag: g.jailTag(k),
         flag: p.convoy ? MISSIONS[p.convoy.m].name[0] : undefined,
         me: p.human && !p.out ? this.meLabel(k) : undefined,
       };

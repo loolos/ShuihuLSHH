@@ -136,6 +136,20 @@ export const lawMethods = {
     return inJk(this.s) && this.s.players[who].jailBy === 'jin' ? 'jin' : 'song';
   },
 
+  /** 头顶的星画成金兵的黄星还是宋廷的红星：坐牢的看是谁关的（负责人 2026-12-12：地点一样、关的人不一样），别的看站在哪一区 */
+  jinStars(this: Fuweng, who: number): boolean {
+    const p = this.s.players[who];
+    if (!inJk(this.s)) return false;
+    return p.jail ? this.jailSide(who) === 'jin' : this.localRep(p.pos) === 'jin';
+  },
+
+  /** 坐牢的人头上挂的牌：满江红里写「宋牢」「金牢」，靖康以前不挂 */
+  jailTag(this: Fuweng, who: number): string | undefined {
+    const p = this.s.players[who];
+    if (!p.jail || p.out || !inJk(this.s)) return undefined;
+    return this.jailSide(who) === 'jin' ? '金牢' : '宋牢';
+  },
+
   /** 关押那一方算的声望：宋廷关的看宋廷，金兵关的看金国 */
   jailRep(this: Fuweng, who: number): 'gov' | 'jin' {
     return this.jailSide(who) === 'jin' ? 'jin' : 'gov';
