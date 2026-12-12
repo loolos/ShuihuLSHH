@@ -96,7 +96,7 @@ export const estateMethods = {
   /** 这回停下要交多少过路银（不算时迁溜单这种碰运气的）：给查封、强买、劫寨的询问写「能免多少」用 */
   rentDue(this: Fuweng, who: number, i: number): number {
     const s = this.s, p = s.players[who], o = s.owner[i], t = BOARD[i];
-    if (o === null || o === who || this.isSealed(i)) return 0;
+    if (o === null || o === who || this.isSealed(i) || this.warIn(i) !== null) return 0;
     let n = this.rent(i, s.dice.reduce((a, b) => a + b, 0) || 7);
     if (t.kind === 'camp' && p.rep.lulin >= 2) n = Math.ceil(n / 2);
     if (s.players[o].jail) n = Math.ceil(n / 2);
