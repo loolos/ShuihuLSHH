@@ -27,6 +27,7 @@ export const aiMethods = {
     switch (s.phase) {
       case 'start': {
         if (p.jail && (p.pardons || (p.cash > 250 + this.bailCost() && (s.round < 12 || p.jail >= 3)))) this.bail();
+        if (p.jail && this.canLulinOut() && (p.jail >= 2 || this.jailStars(s.turn) >= 2)) this.lulinOut();
         if (p.jail && this.canBreakOut() && this.breakOdds() > 1 / 6) return this.breakOut();
         const tgt = this.aiFrameTarget();
         if (tgt >= 0) this.frame(tgt);

@@ -1,6 +1,6 @@
 // 水浒大富翁界面（§15.42）：画面各块：格子棋盘、中间的操作区、格子说明、各家面板、记录。
 // 这些方法装到 FuwengUI.prototype 上（ui.ts 末尾），this 就是界面；拆文件只是为了好找。
-import { ARREST_P, BOARD, RUIN_PRICE, RUIN_EVENT_P, dateOf, JIN_SPY, SONG_SPY, BAR_MAX, BAR_START, barText, frontText, pts, WAR_TAX_PCT, ZHAOFU_COST, JIN_KEEP, LULIN_KEEP, SONG_AID, SONG_AID_PCT, inStale, factionsOf, inJk, repName, zoneOf, ZONE_NAMES, OWN_RENT_SHARE, OWN_SALT_MIN, OWN_SALT_OFF, POT_NEED, POT_ROLL, POT_WANTED, BREAK_NEED, BRIBE_COST, DONATE_PLACES, EVENTS, INN_TRICK_P, LULIN_FOE_ROB, PASS_GO, RAID_COST, RAID_FEE, RAID_LEVEL, RAID_REP, REP_TOP, SEAL_COST, SEAL_REP, SEIZE_DEF, WUSONG_SEIZE, TIGER_LOSS, TIGER_NEED, TIGER_REWARD, ZHUGUI_GOV, ZHUGUI_MAX, ZHUGUI_PCT, SHANG_INN_BONUS, SHANG_PORTS, TAKEOVER_REP, WATER_TILES, inWater, BUILD_COST, CARDS, EXPAND_COST, EXPAND_NAMES, type Faction, FACTION_NAMES, FRAME_COST, FRAME_HIT, GROUP_COLORS, heroOf, LEVEL_NAMES, levelName, MAX_LEVEL, MISSIONS, missionOpen, missionTurns, SALT_BUY_AT, SALT_BUY_NOTE, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE } from '../../rules/fuweng/index.ts';
+import { ARREST_P, BOARD, RUIN_PRICE, RUIN_EVENT_P, dateOf, JIN_SPY, SONG_SPY, BAR_MAX, BAR_START, barText, frontText, pts, WAR_TAX_PCT, ZHAOFU_COST, SONGJIANG_OUT, JIN_KEEP, LULIN_KEEP, SONG_AID, SONG_AID_PCT, inStale, factionsOf, inJk, repName, zoneOf, ZONE_NAMES, OWN_RENT_SHARE, OWN_SALT_MIN, OWN_SALT_OFF, POT_NEED, POT_ROLL, POT_WANTED, BREAK_NEED, BRIBE_COST, DONATE_PLACES, EVENTS, INN_TRICK_P, LULIN_FOE_ROB, PASS_GO, RAID_COST, RAID_FEE, RAID_LEVEL, RAID_REP, REP_TOP, SEAL_COST, SEAL_REP, SEIZE_DEF, WUSONG_SEIZE, TIGER_LOSS, TIGER_NEED, TIGER_REWARD, ZHUGUI_GOV, ZHUGUI_MAX, ZHUGUI_PCT, SHANG_INN_BONUS, SHANG_PORTS, TAKEOVER_REP, WATER_TILES, inWater, BUILD_COST, CARDS, EXPAND_COST, EXPAND_NAMES, type Faction, FACTION_NAMES, FRAME_COST, FRAME_HIT, GROUP_COLORS, heroOf, LEVEL_NAMES, levelName, MAX_LEVEL, MISSIONS, missionOpen, missionTurns, SALT_BUY_AT, SALT_BUY_NOTE, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE } from '../../rules/fuweng/index.ts';
 import { music } from '../music.ts';
 import { boardSide, inFront, type RouteView, tileCell, warTag } from './board.ts';
 import { DICE, el, FACTION_SHORT, loadJson, type Prefs, PREFS_KEY, roundText, saveJson, SEAT_COLORS } from './common.ts';
@@ -202,6 +202,7 @@ export const panelMethods = {
           if (p.pardons) acts.append(this.btn('拿出柴大官人的书信出狱', () => g.bail()));
           else acts.append(this.btn(`打点差拨出狱（${g.bailCost()} 两）`, () => g.bail(), false, p.cash < g.bailCost()));
           acts.append(this.btn(`掷骰（${g.jailStars(s.turn) > 1 ? `${g.jailStars(s.turn)} 点以上的` : ''}对子出狱）`, () => this.rollNow(2), true));
+          if (g.canLulinOut()) acts.append(this.btn(`请梁山弟兄劫牢（绿林 -${SONGJIANG_OUT}，直接出狱）`, () => g.lulinOut()));
           if (g.canBreakOut() && p.hero !== 'likui') acts.append(this.btn(`砸开金牢（掷一颗骰子到 ${BREAK_NEED} 点，约 ${Math.round(g.breakOdds() * 100)}%，金国 -1、宋战功 +1）`, () => g.breakOut()));
           else if (g.canBreakOut()) acts.append(this.btn(`砍出去（掷一颗骰子到 ${BREAK_NEED} 点，约 ${Math.round(g.breakOdds() * 100)}%，${g.jailSide(s.turn) === 'jin' ? '金国' : '官府'} -1、绿林 +1）`, () => g.breakOut()));
         } else {
