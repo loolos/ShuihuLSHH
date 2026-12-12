@@ -91,11 +91,11 @@ export const lawMethods = {
     return f ? Math.max(0, -p.rep[f]) : 0;
   },
 
-  /** 能不能在 i 拿人（负责人 2026-12-12）：满江红里要在该区的声望为正（宋区宋廷、金区金国），无主区谁也不能拿 */
+  /** 能不能在 i 拿人（负责人 2026-12-12）：满江红里要在该区的声望不为负（0 或以上；宋区宋廷、金区金国），无主区谁也不能拿 */
   canHunt(this: Fuweng, who: number, i: number): boolean {
     if (!inJk(this.s)) return true;
     const f = this.localRep(i);
-    return !!f && this.s.players[who].rep[f] > 0;
+    return !!f && this.s.players[who].rep[f] >= 0;
   },
 
   /**
