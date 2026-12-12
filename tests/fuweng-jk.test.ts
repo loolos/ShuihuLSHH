@@ -1,6 +1,6 @@
 // 水浒大富翁·靖康以后（§15.43）
 import { describe, expect, it } from 'vitest';
-import { BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, WAR_DONATE, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
+import { BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
 
 const seats = (n: number) => (['songjiang', 'wusong', 'linchong', 'luzhishen', 'wuyong', 'daizong', 'shiqian', 'chaijin'] as const).slice(0, n).map((hero) => ({ hero, human: false }));
 
@@ -592,6 +592,48 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     expect(g.fightPower(fb).aParts).toContain('锄奸 +1');
     g.s.players[0].hero = 'shiqian';
     expect(g.fightPower(fb).aParts).not.toContain('锄奸 +1');
+  });
+
+  it('拿住细作（对方声望 +3 以上）：额外赏钱、战功 +1、细作那边 -1', () => {
+    let won = 0;
+    for (let seed = 1; seed <= 30 && won < 2; seed++) {
+      const g = new Fuweng({ seats: seats(8), rounds: 0, seed, board: 'big', jk: 'late' });
+      g.s.round = JK_START + 5;
+      const song = BIG_BOARD.findIndex((t, i) => t.kind === 'town' && zoneOf(g.s, i) === 'song');
+      const q = g.s.players[1], a = g.s.players[0];
+      q.pos = song; q.rep.gov = 0; q.rep.jin = 3; q.rep.lulin = -5; q.jail = 0;
+      a.rep.gov = 0; a.jail = 0;
+      const f0 = g.s.fronts![0], sp = f0.song, c = a.cash;
+      g.s.fight = { kind: 'bounty', def: 1, atk: 0, defs: [], atks: [], resume: 0, at: 0 } as any;
+      g.resolveFight();
+      if (!q.jail) continue;
+      won++;
+      expect(q.rep.jin).toBe(2);
+      expect(a.cash).toBe(c + g.starPay(BOUNTY_PER_STAR, 2) + g.inf(SPY_PAY));
+      expect(f0.song).toBeGreaterThan(sp);
+    }
+    expect(won).toBeGreaterThan(0);
+  });
+
+  it('拿人的自己金国为正，拿住金国细作只算普通通缉', () => {
+    let won = 0;
+    for (let seed = 1; seed <= 30 && won < 2; seed++) {
+      const g = new Fuweng({ seats: seats(8), rounds: 0, seed, board: 'big', jk: 'late' });
+      g.s.round = JK_START + 5;
+      const song = BIG_BOARD.findIndex((t, i) => t.kind === 'town' && zoneOf(g.s, i) === 'song');
+      const q = g.s.players[1], a = g.s.players[0];
+      q.pos = song; q.rep.gov = 0; q.rep.jin = 3; q.rep.lulin = -5; q.jail = 0;
+      a.rep.gov = 0; a.rep.jin = 1; a.jail = 0;
+      const f0 = g.s.fronts![0], sp = f0.song, c = a.cash;
+      g.s.fight = { kind: 'bounty', def: 1, atk: 0, defs: [], atks: [], resume: 0, at: 0 } as any;
+      g.resolveFight();
+      if (!q.jail) continue;
+      won++;
+      expect(q.rep.jin).toBe(3);
+      expect(a.cash).toBe(c + g.starPay(BOUNTY_PER_STAR, 2));
+      expect(f0.song).toBe(sp);
+    }
+    expect(won).toBeGreaterThan(0);
   });
 
   it('花荣抗金比武也百发百中', () => {

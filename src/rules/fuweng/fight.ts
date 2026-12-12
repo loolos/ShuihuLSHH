@@ -6,7 +6,7 @@ import { CARRIER_POWER, CARRIER_POWER_BIG, GUARD_POWER, HELP_BONUS, HELP_FEE, HE
 import { REP_MAX, REP_TOP, TROOP_COST, TROOP_POWER, TROOP_REP } from './factions.ts';
 import type { Fuweng } from './game.ts';
 import { ARROW_POWER, ARROW_RANGE, AXE_FAIL, AXE_PCT, HERO_POWER, LU_HELP_POWER, RUAN_LAND_POWER, RUAN_NEAR, RUAN_ROB_POWER, RUAN_WATER, RUAN_WATER_POWER, REVENGE_FAIL, REVENGE_MUL } from './heroes.ts';
-import { BOUNTY_FAIL, BOUNTY_PER_STAR, JIN_SPY } from './law.ts';
+import { BOUNTY_FAIL, BOUNTY_PER_STAR, JIN_SPY, SPY_PAY, SPY_REP } from './law.ts';
 import { SEIZE_DEF, WUSONG_SEIZE } from './inns.ts';
 import type { Fight } from './types.ts';
 import { inJk } from './zones.ts';
@@ -341,16 +341,27 @@ export const fightMethods = {
         this.charge(f.atk, this.inf(REVENGE_FAIL), f.def);
       }
     } else {
-      const stars = this.stars(f.def), spy = inJk(s) && this.lawAt(f.def, P[f.def].pos).spy;
+      const stars = this.stars(f.def), here = this.localRep(P[f.def].pos);
+      // 负责人 2026-12-12：被拿的人对方那边声望超过 2（+3 以上）才算细作：额外赏钱、拿人那边战功 +1、细作那边声望 -1
+      const spySide = here === 'jin' ? 'gov' : 'jin';
+      // 拿人的自己也跟那边有交情（声望为正）就不算，只是普通通缉（负责人 2026-12-12）
+      const spy = inJk(s) && (here === 'jin' || here === 'gov') && P[f.def].rep[spySide] > SPY_REP && P[f.atk].rep[spySide] <= 0;
       if (atkWin) {
         const n = this.starPay(BOUNTY_PER_STAR, stars);
+        const extra = spy ? this.inf(SPY_PAY) : 0;
         this.event(f.atk, '拿人领赏', `${score}。${P[f.atk].name}拿住了${P[f.def].name}，押送官府，领赏 ${n} 两。`);
         this.cash(f.atk, n);
+        if (spy) {
+          const side = here === 'jin' ? 'jin' : 'song';
+          const how = s.fronts?.length ? `，${this.heroWar(side, 1, f.atk)}` : '';
+          this.event(f.atk, '拿住细作', `${P[f.def].name}是${side === 'jin' ? '宋朝' : '金国'}细作，${P[f.atk].name}另得 ${extra} 两赏钱${how}；${P[f.def].name}${side === 'jin' ? '宋廷' : '金国'} -1。`);
+          this.cash(f.atk, extra);
+        }
         this.localFx(f.atk, 1, P[f.def].pos);
         this.repFx(f.atk, 'lulin', -1);
         this.grudge(f.def, f.atk, n, '拿他送官领赏');
         // 拿住的是细作：那边的门路也断了一些（负责人 2026-12-12，让投金的声望有个去处）
-        if (spy) this.repFx(f.def, this.localRep(P[f.def].pos) === 'jin' ? 'gov' : 'jin', -1);
+        if (spy) this.repFx(f.def, spySide, -1);
         // 负责人 2026-12-05：路上被拿住照样坐牢；和官差拿人一样，可能被绿林兄弟劫了囚车（rescued）
         if (this.rescued(f.def)) {
           this.log(`绿林兄弟半路劫了囚车，把${P[f.def].name}救走了！（绿林 -1）`, f.def);
