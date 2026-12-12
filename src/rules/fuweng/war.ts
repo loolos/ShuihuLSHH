@@ -48,6 +48,8 @@ export const STALE_LEN = 6, STALE_OPEN_P = 0.3, STALE_FRONTS = 2;
 export const JIN_KEEP = 2, SONG_AID = 2, SONG_AID_PCT = 0.25, LULIN_KEEP = 2;
 /** 立功：赢的一方出力最多的得多少赏、半价买这场打出来的废墟 */
 export const MERIT_PAY = 150;
+/** 沦陷战金大胜：献地保产的地主每保住一块，按地价这么多给金这边的首功送献礼（负责人 2026-12-12） */
+export const KEEP_TRIBUTE = 0.25;
 /** 战役结算按战功分档（负责人 2026-12-11）：出过力的每点赏多少（乘物价）、算大胜的差距、宋领先时抚恤占地价几成 */
 export const WAR_PT_PAY = 30, WAR_PT_PAY_LOW = 20, BIG_WIN = 4, SONG_AID_HOLD_PCT = 0.5;
 /** 沦陷战宋领先这么多，金兵占不住，成了无主之地（负责人 2026-12-11：小概率） */
@@ -330,14 +332,14 @@ export const warMethods = {
     const freed = fall && f.to === 'jin' && d >= FALL_FREE_LEAD;
     if (freed) f.to = 'free';
     const aidPct = !fall ? SONG_AID_PCT : tier === 'hold' ? SONG_AID_HOLD_PCT : tier === 'close' ? SONG_AID_PCT : 0;
-    const ruined: number[] = [];
+    const ruined: number[] = [], kept: number[] = [];
     if (attWins) {
       for (const i of f.tiles) {
         const o = s.owner[i], p = o === null ? null : s.players[o];
         s.zone = { ...s.zone, [i]: f.to };
         if (o === null || !p) { this.ruinLot(i); ruined.push(i); continue; }
         const keep = this.keepsLot(f, i);
-        if (keep && f.to === 'jin') { lines.push(`${p.name}早跟金人交好（金国 +${JIN_KEEP} 以上），${BOARD[i].name}献地保产，地还是他的`); continue; }
+        if (keep && f.to === 'jin') { kept.push(i); lines.push(`${p.name}早跟金人交好（金国 +${JIN_KEEP} 以上），${BOARD[i].name}献地保产，地还是他的`); continue; }
         if (keep && f.to === 'free') { lines.push(`${p.name}有山寨兄弟护着（绿林 +${LULIN_KEEP} 以上），${BOARD[i].name}保住了`); continue; }
         if (keep) { lines.push(`${p.name}的${BOARD[i].name}回到宋区，地还是他的`); continue; }
         // 保不住的自动变卖：拿回地价加剩下的楼钱的一半（负责人 2026-12-11）；附逆的充公不给
@@ -392,6 +394,14 @@ export const warMethods = {
       for (const i of ruined) {
         if (gift) s.owner[i] = best;
         else s.merit = { ...s.merit, [i]: best };
+      }
+      // 金大胜时献地保产的地主给首功送献礼（首功本人不送）
+      if (tier === 'rout') for (const i of kept) {
+        const o = s.owner[i];
+        if (o === null || o === best) continue;
+        const t = Math.round(this.inf(BOARD[i].price! * KEEP_TRIBUTE) / 5) * 5;
+        lines.push(`${s.players[o].name}献地保产，给首功${p.name}送了 ${t} 两献礼`);
+        this.charge(o, t, best);
       }
     }
     // 拉锯：输的一边出力最多的被对方记恨

@@ -273,6 +273,19 @@ describe('水浒大富翁 · 靖康以后战役', () => {
     expect(g2.s.owner[zt]).toBe(3);
   });
 
+  it('金大胜时献地保产的地主给首功送地价四分之一的献礼', () => {
+    const g = mk(), zt = at('曾头市'), f = front(g, [zt], 1);
+    g.s.owner[zt] = 0;
+    g.s.players[0].rep.jin = 3;
+    g.warAdd(f, 'jin', 20, 3);
+    const c0 = g.s.players[0].cash, c3 = g.s.players[3].cash;
+    g.frontMonth();
+    expect(g.s.owner[zt]).toBe(0);
+    const t = Math.round(g.inf(BIG_BOARD[zt].price! * 0.25) / 5) * 5;
+    expect(g.s.players[0].cash).toBeLessThanOrEqual(c0 - t);
+    expect(g.s.players[3].cash).toBeGreaterThanOrEqual(c3 + t);
+  });
+
   it('沦陷战金兵赢了：两边紧挨着的地变无主，地主照旧', () => {
     const g = mk(), zt = at('曾头市');
     g.s.fronts = [];
