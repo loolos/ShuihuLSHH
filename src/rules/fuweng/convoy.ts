@@ -1,10 +1,10 @@
 // 水浒大富翁（§15.42）：押运纲运——接镖、限期、七星劫生辰纲、劫纲和帮哪一边。
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
 import { BOARD, SMALL_BOARD_V1 } from './board.ts';
-import { REP_TOP, TROOP_COST } from './factions.ts';
+import { type Faction, REP_TOP, TROOP_COST } from './factions.ts';
 import type { Fuweng } from './game.ts';
 import { HERO_POWER, JOIN_LEAN } from './heroes.ts';
-import type { Player, Prompt, PromptRules } from './types.ts';
+import type { GameState, Player, Prompt, PromptRules } from './types.ts';
 import { inJk, JK_START } from './zones.ts';
 
 export interface Mission {
@@ -25,9 +25,13 @@ export interface Mission {
   untilRound?: number;
   /** 送去前线（靖康以后）：送到了金国 -1，金兵南下推迟一个月 */
   front?: boolean;
+  /** 靖康以后是金人的纲（岁币纲） */
+  jin?: boolean;
   text: string;
 }
 
+/** 满江红（§15.43，负责人 2026-12-12）：靖康以后岁币纲是送给金人的「金纲」，劫、护、误期动金国声望；其余是宋纲，动宋廷（官府） */
+export const convoyRep = (s: GameState, m: Mission): Faction => (inJk(s) && m.jin ? 'jin' : 'gov');
 /** 这一轮有没有人托这趟纲 */
 export const missionOpen = (m: Mission, round: number) => (!m.fromRound || round >= m.fromRound) && (!m.untilRound || round <= m.untilRound);
 
@@ -58,8 +62,8 @@ export const MISSIONS: Mission[] = [
     text: '淮南、江南的官盐装上纲船运往河北，盐利是朝廷的命根子，押运的油水也大。',
   },
   {
-    name: '岁币纲', from: '东京', to: '沧州', reward: 800, turns: 4, fromRound: HUASHI_ROUND,
-    text: '每年送给北边的岁币银绢，从东京押往边关交割；如今辽、金都要，一年比一年多。靖康以后是送给金人的，送到了金国 +1、宋廷 -1。',
+    name: '岁币纲', from: '东京', to: '沧州', reward: 800, turns: 4, fromRound: HUASHI_ROUND, jin: true,
+    text: '每年送给北边的岁币银绢，从东京押往边关交割；如今辽、金都要，一年比一年多。靖康以后是送给金人的「金纲」：送到了金国 +1、宋廷 -1；劫纲、护纲、误期动的都是金国声望。',
   },
   // 靖康以后（§15.43）：花石纲、生辰纲停了，改送前线军饷，送到了金国 -1、金兵南下推迟一个月
   {
@@ -240,7 +244,7 @@ export const convoyPrompts: PromptRules = {
       if (key === 'no') return 0;
       const m = MISSIONS[P[pr.other!].convoy!.m];
       const w = this.fightOdds({ kind: 'convoy', def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0, ranged: pr.ranged });
-      return w * this.missionPay(m) * (LOOT_SHARE + LEADER_SHARE) - (1 - w) * this.inf(ROB_FINE) + this.repValue(who, 'gov', -1) + (w > 0.4 ? this.repValue(who, 'lulin', leaderLulin(m.reward)) : 0) - (1 - w) * 0.3 * 120;
+      return w * this.missionPay(m) * (LOOT_SHARE + LEADER_SHARE) - (1 - w) * this.inf(ROB_FINE) + this.repValue(who, convoyRep(this.s, m), -1) + (w > 0.4 ? this.repValue(who, 'lulin', leaderLulin(m.reward)) : 0) - (1 - w) * 0.3 * 120;
     },
     target(this: Fuweng, pr: Prompt, key: string) {
       if (key !== 'no') return { who: pr.other! };
@@ -262,10 +266,10 @@ export const convoyPrompts: PromptRules = {
       const lean = JOIN_LEAN[p.hero] ?? 0;
       if (key === 'atk') {
         const w = this.fightOdds({ ...f, atks: [...f.atks, who] });
-        return (w * this.missionPay(m) * LOOT_SHARE) / (f.atks.length + 2) - (1 - w) * (this.inf(ROB_FINE) - this.repValue(who, 'gov', -1)) + w * this.repValue(who, 'lulin', 1) + lean;
+        return (w * this.missionPay(m) * LOOT_SHARE) / (f.atks.length + 2) - (1 - w) * (this.inf(ROB_FINE) - this.repValue(who, convoyRep(s, m), -1)) + w * this.repValue(who, 'lulin', 1) + lean;
       }
       const w = 1 - this.fightOdds({ ...f, defs: [...f.defs, who] });
-      return w * ((this.inf(HELP_FEE) + this.inf(HELP_BONUS)) / 2 + (this.repValue(who, 'gov', 1) + this.repValue(who, 'shang', 1)) / 2) - lean;
+      return w * ((this.inf(HELP_FEE) + this.inf(HELP_BONUS)) / 2 + (this.repValue(who, convoyRep(s, m), 1) + this.repValue(who, 'shang', 1)) / 2) - lean;
     },
     target(this: Fuweng, pr: Prompt, key: string) {
       if (key === 'atk') return { who: this.s.fight!.def };
@@ -278,8 +282,9 @@ export const convoyPrompts: PromptRules = {
       const s = this.s, P = s.players;
       if (key === 'troops' && s.fight) {
         s.fight.troops = true;
-        this.log(`${P[who].name}托官府调兵接应押运。`, who);
-        this.repFx(who, 'gov', -TROOP_COST);
+        const f = convoyRep(s, MISSIONS[P[who].convoy!.m]);
+        this.log(`${P[who].name}托${f === 'jin' ? '金营派兵' : '官府调兵'}接应押运。`, who);
+        this.repFx(who, f, -TROOP_COST);
       }
     },
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
@@ -287,7 +292,7 @@ export const convoyPrompts: PromptRules = {
       if (key !== 'troops') return 0;
       const f = s.fight!, m = MISSIONS[p.convoy!.m];
       const dw = this.fightOdds(f) - this.fightOdds({ ...f, troops: true });
-      return dw * (this.missionPay(m) + this.inf(MISSION_FINE) + 70) + this.repValue(who, 'gov', -TROOP_COST);
+      return dw * (this.missionPay(m) + this.inf(MISSION_FINE) + 70) + this.repValue(who, convoyRep(s, m), -TROOP_COST);
     },
   },
 };

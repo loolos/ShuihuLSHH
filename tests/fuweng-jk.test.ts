@@ -1,6 +1,6 @@
 // 水浒大富翁·靖康以后（§15.43）
 import { describe, expect, it } from 'vitest';
-import { BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
+import { BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
 
 const seats = (n: number) => (['songjiang', 'wusong', 'linchong', 'luzhishen', 'wuyong', 'daizong', 'shiqian', 'chaijin'] as const).slice(0, n).map((hero) => ({ hero, human: false }));
 
@@ -469,6 +469,36 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(g.s.level[gt]).toBe(1);
     expect(p.cash - c).toBe(pay);
     expect(g.s.players[2].cash).toBe(c2);
+  });
+
+  it('掳掠时有战役在打，算金战功 +1 平分', () => {
+    const { g, p, gt } = jinGame();
+    g.s.stale = false;
+    g.s.zone = { ...g.s.zone, [gt]: 'song' };
+    g.s.owner[gt] = 2; g.s.level[gt] = 2;
+    const a = g.newFront([BIG_BOARD.findIndex((t) => t.name === '青州')], 'jin', 'jin', '测试'), b = g.newFront([BIG_BOARD.findIndex((t) => t.name === '登州')], 'jin', 'jin', '测试');
+    g.s.fronts = [a, b];
+    const j0 = a.jin + b.jin, bar0 = g.s.bar!;
+    p.pos = gt; p.rep.jin = 1;
+    g.arrive(1, 19);
+    pick(g, 'loot');
+    expect(a.jin + b.jin - j0).toBeCloseTo(1);
+    expect(g.s.bar!).toBeLessThan(bar0);
+  });
+
+  it('岁币纲是金纲：误期、劫纲动金国声望，宋纲照旧动宋廷', () => {
+    const { g, p } = jinGame();
+    const sui = MISSIONS.findIndex((m) => m.name === '岁币纲'), yan = MISSIONS.findIndex((m) => m.name === '盐纲');
+    expect(convoyRep(g.s, MISSIONS[sui])).toBe('jin');
+    expect(convoyRep(g.s, MISSIONS[yan])).toBe('gov');
+    const pre = new Fuweng({ seats: seats(4), rounds: 0, seed: 1 });
+    expect(convoyRep(pre.s, MISSIONS[sui])).toBe('gov');
+    Object.assign(p.rep, { gov: 0, jin: 0 });
+    p.convoy = { m: sui, left: 1, via: true, guard: false };
+    g.s.turn = 1;
+    g.finishTurn();
+    expect(p.rep.jin).toBe(-1);
+    expect(p.rep.gov).toBe(0);
   });
 
   it('拉锯战金营封官：别家在金区交的过路银抽一成', () => {
