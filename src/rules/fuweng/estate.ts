@@ -174,11 +174,12 @@ export const estateMethods = {
     this.charge(who, n, o);
     this.grudge(who, o, n, `在${t.name}收了他的过路银`);
     // 金营伪官抽一成（§15.43，负责人 2026-12-11）
-    const off = this.officialNow();
-    if (off !== null && off !== who && off !== o && zoneOf(s, i) === 'jin') {
+    // 拉锯战里宋廷封的官在宋区抽一成（负责人 2026-12-12 两边对称）
+    const zi = zoneOf(s, i), off = zi === 'jin' ? this.officialNow() : zi === 'song' ? this.officialNow('song') : null;
+    if (off !== null && off !== who && off !== o) {
       const cut = Math.round(n * JIN_OFFICIAL_CUT);
       if (cut > 0 && !owner.out) {
-        this.log(`伪官${s.players[off].name}从${owner.name}收的过路银里抽了 ${cut} 两。`, o);
+        this.log(`${zi === 'jin' ? '伪官' : '宋官'}${s.players[off].name}从${owner.name}收的过路银里抽了 ${cut} 两。`, o);
         this.charge(o, cut, off);
       }
     }
