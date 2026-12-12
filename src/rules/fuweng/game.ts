@@ -7,7 +7,7 @@ import { BOARD, JAIL, LEVEL_NAMES, levelCost, maxLevelOf, useBoard } from './boa
 import { FALL_ORDER, fallOrder, inJk, inStale, JK_END, JK_START, lastRound, zoneOf, ZONE_NAMES } from './zones.ts';
 /** 满江红沦陷战期间兵荒马乱，逃狱的机会翻倍（负责人 2026-12-12）：掷对子之外再碰一次同样的运气，劫牢的机会也 ×2 */
 export const FALL_JAIL_MUL = 2;
-import { BAR_START, JK_PASS_RATE } from './war.ts';
+import { BAR_START, JK_PASS_RATE, WAR_DEPOTS } from './war.ts';
 import { dateOf, festivalOf, JINGKANG_ROUND, UNLOCK, UNLOCK_NOTES, type UnlockId, WATER_TILES } from './calendar.ts';
 import { CARDS } from './cards.ts';
 import { CONVOY_LEAD_POW, convoyMethods, convoyRep, MISSION_FINE, MISSIONS } from './convoy.ts';
@@ -37,6 +37,8 @@ export class Fuweng {
   // 一回合里的临时记号（不进存档）
   /** 这回合走过或停在牢城营（李逵劫法场用） */
   passedJail = false;
+  /** 这一步路过或停下的军需所（满江红捐钱 / 献粮，§15.43） */
+  passedDepots: number[] = [];
   /** 这回合掷骰走过的格子（含停下的），路上碰见别家用 */
   lastPath: number[] = [];
   /** 这一停已经连盖了几级 */
@@ -467,6 +469,7 @@ export class Fuweng {
     const steps = s.dice.reduce((a, b) => a + b, 0);
     this.lastPath = this.advance(s.turn, steps);
     this.passedJail = this.lastPath.includes(JAIL);
+    this.passedDepots = this.lastPath.filter((i) => WAR_DEPOTS.includes(BOARD[i].name));
     this.land(s.turn);
     return true;
   }
