@@ -171,9 +171,13 @@ export const playMethods = {
             const jkEnd = /(金兵南下|收复失地|守住了|北伐受挫)$/.test(b.title) && !!g.s.jk;
             const jkNews = jkHist || jkWar || jkEnd || b.title === '金人括钱';
             if (jkNews) this.tipsDue.add('jk');
-            if (jkHist && !b.title.endsWith('二帝北狩')) this.tipsDue.add('jkHist');
-            if (jkEnd) this.tipsDue.add('jkEnd');
-            if (b.title === '金人括钱') this.tipsDue.add('jkDecline');
+            if (jkHist && !b.title.endsWith('二帝北狩') && !b.title.endsWith('宋金对峙')) this.tipsDue.add('jkHist');
+            if (b.title.endsWith('宋金对峙')) this.tipsDue.add('jkStale');
+            if (jkEnd && !g.s.stale) this.tipsDue.add('jkFall');
+            if (jkEnd && mine) this.tipsDue.add('jkReward');
+            if (b.title === '金人括钱') this.tipsDue.add('jkKuo');
+            if (mine && b.title === '兵火') this.tipsDue.add('jkFire');
+            if (mine && /^(废墟里的溃兵|瓦砾挡路)$/.test(b.title)) this.tipsDue.add('jkRuin');
             if (fest && !jkNews && !b.title.endsWith('新玩法')) this.tipsDue.add('festival'); // 到了节令的月份
             // 电脑碰上、又没牵扯到自己的事只记在日志里（负责人 2026-12-04）
             if (!mine && !fest) {

@@ -32,6 +32,7 @@ export const modalMethods = {
     if (this.repShown !== null && this.repShown.startsWith(`${me}:`) && rep !== this.repShown) {
       due.add('rep');
       // 关系升（降）到哪一级才弹那一级的说明（负责人 2026-12-05：不一下全给）；开局就有的等关系头一回变动时再说
+      if (inJk(s)) due.add('jkLocal');
       for (const t of TIPS) if (t.rep && (t.rep[1] > 0 ? p.rep[t.rep[0]] >= t.rep[1] : p.rep[t.rep[0]] <= t.rep[1])) due.add(t.id);
     }
     this.repShown = rep;
@@ -40,11 +41,34 @@ export const modalMethods = {
     if (inJk(s)) {
       due.add('jk');
       // 开局只弹总说明；打过一个月再讲战役，免得一下弹好几条
+      // 负责人 2026-12-12：提示要短、拆细，碰上哪样弹哪条
       if (s.fronts?.length && s.round > JK_START) due.add('jkWar');
-      if (ask?.kind === 'war') due.add('jkAct');
-      if (ask?.kind === 'jin') due.add('jkJin');
-      if (zoneOf(s, p.pos) !== 'song') due.add('jkZone');
+      if (s.fronts?.length && s.round >= JK_START + 4) due.add('jkBar');
+      if (s.round >= JK_START + 6) due.add('jkDecline');
+      if (ask?.kind === 'war') {
+        const keys = ask.options.map((o) => o.key);
+        if (keys.includes('fight') || keys.includes('guide')) due.add('jkFight');
+        if (keys.includes('donate') || keys.includes('grain')) due.add('jkDonate');
+        if (ask.options.some((o) => /半价|告急|多 1 点/.test(o.label)) || g.mapBehind('song') || g.mapBehind('jin')) due.add('jkCatch');
+        if (ask.options.some((o) => o.label.includes('强征军费'))) due.add('jkTax');
+        if (p.hero === 'huarong' && keys.includes('fight')) due.add('jkHuarong');
+      }
+      if (ask?.kind === 'jin') {
+        if (ask.options.some((o) => o.key === 'sink')) due.add('jkRuan');
+        if (ask.options.some((o) => o.key !== 'sink' && o.key !== 'no')) due.add('jkJin');
+      }
+      if (p.warPts && p.warPts[0] + p.warPts[1] > 0) due.add('jkSwitch');
+      if (g.loyal(me)) due.add('jkLoyal');
+      if (s.fronts?.some((f) => f.tiles.some((i) => s.owner[i] === me))) due.add('jkKeep');
+      if (s.ruin?.[p.pos]) due.add('jkRuin');
+      if (p.jail && g.fallWar()) due.add('jkJail');
+      const z = zoneOf(s, p.pos);
+      if ((z === 'song' && p.rep.jin >= 2) || (z === 'jin' && p.rep.gov >= 3)) due.add('jkSpy');
+      if (g.stars(me) > 0) due.add('jkStars');
+      if (z === 'jin') due.add('jkJinZone');
+      if (z === 'free') due.add('jkFree');
       if (ask?.kind === 'mission') due.add('jkConvoy');
+      if (p.yin) due.add('jkSalt');
     }
     if (ask?.kind === 'convoy' || ask?.kind === 'join') due.add('rob');
     if (ask?.kind === 'bounty') due.add('bounty');
