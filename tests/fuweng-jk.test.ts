@@ -615,6 +615,13 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     expect(won).toBeGreaterThan(0);
   });
 
+  it('满江红里不能花钱买宋廷声望：高唐州不收礼、衙门打点停了', () => {
+    const g = new Fuweng({ seats: seats(4), rounds: 0, seed: 3, board: 'big', jk: 'late' });
+    expect(g.donateRep('高唐州')).toBe(null);
+    expect(g.donateRep('江州')).toBe('shang');
+    expect(EVENTS.find((e) => e.title === '衙门打点')!.until).toBeLessThan(JK_START);
+  });
+
   it('满江红里事件、日志不说官府，说宋廷', () => {
     const g = new Fuweng({ seats: seats(4), rounds: 0, seed: 3, board: 'big', jk: 'late' });
     g.beats = [];

@@ -84,7 +84,9 @@ export const factionMethods = {
   /** 结交的是哪一方：高唐州送礼按所在区——宋区宋廷、金区金国，无主区没人收（null；负责人 2026-12-12） */
   donateRep(this: Fuweng, name: string): Faction | null {
     const d = DONATE_PLACES[name];
-    return d.f === 'gov' ? this.localRep(BOARD.findIndex((t) => t.name === name)) : d.f;
+    // 满江红里高唐州不再收礼（负责人 2026-12-12：开战以后不用花钱买宋廷声望，要出力）
+    if (d.f === 'gov' && inJk(this.s)) return null;
+    return d.f;
   },
 
   offerDonate(this: Fuweng, who: number): 'go' | 'ask' {
