@@ -631,6 +631,7 @@ export class Fuweng {
           else this.log(`${p.name}来到${t.name}，可惜银子不够 ${this.priceFor(i, who)} 两，买不下。`, who);
         } else if (o !== who) {
           if (this.raided === i) this.raided = -1;
+          else if (atWar) this.log(`${t.name}正在打仗，${s.players[o].name}收不上过路银。`, who);
           else this.payRent(who, i);
         }
         else {

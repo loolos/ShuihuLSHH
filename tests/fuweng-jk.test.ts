@@ -148,6 +148,27 @@ describe('水浒大富翁 · 靖康以后战役', () => {
     expect(g.s.phase).toBe('buy');
   });
 
+  it('正在打仗的地不收过路银；金宋都不帮强征身家 2% 军费，不给地主', () => {
+    const g = mk(), gt = at('高唐州');
+    g.s.owner[gt] = 1; g.s.level[gt] = 2;
+    front(g, [gt], 4);
+    const p = g.s.players[0], o = g.s.players[1];
+    p.pos = gt; g.s.turn = 0; g.s.phase = 'start';
+    expect(g.rentDue(0, gt)).toBe(0);
+    const c0 = p.cash, c1 = o.cash;
+    g.settle(0, false);
+    expect(p.cash).toBe(c0);
+    expect(o.cash).toBe(c1);
+    const tax = g.warTax(0);
+    expect(tax).toBe(Math.round((g.worth(0) * 0.02) / 5) * 5);
+    g.offerWar(0);
+    (g.s.phase = 'choice') && g.choose(g.s.prompt!.options.findIndex((x) => x.key === 'no'));
+    expect(p.cash).toBe(c0 - tax);
+    expect(o.cash).toBe(c1);
+    o.pos = gt;
+    expect(g.warTax(1)).toBe(0);
+  });
+
   it('一开局就有战役；金战功多的月份楼塌一级；沦陷自动贱卖拿回一半', () => {
     const g0 = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
     expect(g0.s.fronts!.length).toBeGreaterThan(0);

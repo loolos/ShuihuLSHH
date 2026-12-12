@@ -81,6 +81,8 @@ export const SOUSHAN_P = 0.35;
 
 /** 出手（银两跟着物价）：捐钱宋 +1；比武赢了宋 +2、得赏，输了金 +1、丢钱；带路金 +2、得赏；献粮金 +1 */
 export const WAR_DONATE = 150, WAR_GUIDE = 60, WAR_GRAIN = 80;
+/** 停在正在打仗的格子上金宋都不帮，强征军费：身家的 2%（负责人 2026-12-12） */
+export const WAR_TAX_PCT = 0.02;
 /**
  * 好汉的心向（负责人 2026-12-11：选边除了利益还看性格）：正数向宋，负数投机。电脑估值时帮宋的选项每点 +WAR_HEART_PT、帮金的每点 -WAR_HEART_PT。
  * 推测（照小说性格定）：宋江一心招安报国，只能帮宋（真人也一样，没有带路、献粮）；武松、林冲、鲁智深、李逵、花荣恨金兵；阮氏三雄、戴宗偏宋；
@@ -539,8 +541,15 @@ export const warMethods = {
     return this.ask({
       kind: 'war', who, ref: f.tiles[0], title: remote === 'song' ? '捐钱抗金' : remote === 'jin' ? '献粮金营' : '帮宋还是帮金',
       text: `${far}${frontText(f)}战力条${barText(s.bar ?? BAR_START)}。`,
-      options: [...opts, { key: 'no', label: '不管' }],
+      options: [...opts, { key: 'no', label: this.warTax(who) ? `都不帮（强征军费 ${this.warTax(who)} 两）` : '不管' }],
     });
+  },
+
+  /** 停在正在打仗的格子上金宋都不帮要交的军费（不在战区的远处出手不收；地主停在自家的地上可以跳过，不收） */
+  warTax(this: Fuweng, who: number): number {
+    const i = this.s.players[who].pos;
+    if (this.frontAt(i) < 0 || this.s.owner[i] === who) return 0;
+    return Math.max(0, Math.round((this.worth(who) * WAR_TAX_PCT) / 5) * 5);
   },
 
   /** 地上清空：没主、楼拆光、黑店剪径寨、封条都没了 */
@@ -696,7 +705,15 @@ export const warPrompts: PromptRules = {
   war: {
     choose(this: Fuweng, key: string, pr: Prompt, who: number) {
       const s = this.s, p = s.players[who], i = pr.ref!, f = s.fronts?.[this.frontAt(i)];
-      if (!f || key === 'no') return;
+      if (!f) return;
+      if (key === 'no') {
+        const n = this.warTax(who);
+        if (n > 0) {
+          this.charge(who, n, null, 0);
+          this.event(who, '强征军费', `${p.name}在${BOARD[p.pos].name}金宋都不帮，被两边的兵丁强征军费 ${n} 两（身家的 ${WAR_TAX_PCT * 100}%）。`);
+        }
+        return;
+      }
       const names = f.tiles.map((k) => BOARD[k].name).join('、');
       if (key === 'donate') {
         const n = this.inf(WAR_DONATE);
@@ -746,7 +763,8 @@ export const warPrompts: PromptRules = {
     },
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
       const s = this.s, f = s.fronts?.[this.frontAt(pr.ref!)];
-      if (key === 'no' || !f) return 0;
+      if (!f) return 0;
+      if (key === 'no') return -this.warTax(who);
       // 自家在这场战役里的地：宋这边赢（或拖）对自己有好处；能献地保产的反过来
       const stakeOf = (g: Front) => {
         let v = 0;
