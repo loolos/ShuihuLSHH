@@ -582,6 +582,12 @@ export const panelMethods = {
           el('div', 'fw-skill', `【${h.skill}】${h.text}`),
         );
       }
+      // 精忠报国（负责人 2026-12-12）：名字旁边一个「忠」
+      if (!p.out && g.loyal(k)) {
+        const z = el('span', 'fw-loyal', '忠');
+        z.title = '精忠报国：捐钱七折、抗金比武 +1';
+        txt.firstChild!.appendChild(z);
+      }
       if (!p.out) {
         const r = el('span', `fw-rank${rank(k) === 1 ? ' top' : ''}`, `第${rank(k)}`);
         r.title = `身家 ${worth[k]} 两，排第 ${rank(k)}`;
