@@ -623,7 +623,10 @@ export class Fuweng {
           this.charge(who, this.inf(LULIN_FOE_ROB), o);
           if (p.out) break;
         }
-        if (o === null) {
+        // 满江红：正在打仗的地不能买、不能盖（负责人 2026-12-12）
+        const atWar = this.warIn(i) !== null;
+        if (o === null && atWar) this.log(`${t.name}正在打仗，兵荒马乱，没人敢买卖。`, who);
+        else if (o === null) {
           if (p.cash >= this.priceFor(i, who)) s.phase = 'buy';
           else this.log(`${p.name}来到${t.name}，可惜银子不够 ${this.priceFor(i, who)} 两，买不下。`, who);
         } else if (o !== who) {
@@ -645,7 +648,8 @@ export class Fuweng {
             this.log(`${p.name}回到自家的${t.name}，佃户、店家交上租子 ${own} 两。`, who);
             this.cash(who, own);
           }
-          if (this.canBuild(i)) s.phase = 'buy';
+          if (this.canBuild(i) && atWar) this.log(`${t.name}正在打仗，${p.name}盖不了楼。`, who);
+          else if (this.canBuild(i)) s.phase = 'buy';
         }
         break;
       }

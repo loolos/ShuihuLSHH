@@ -424,7 +424,7 @@ export const panelMethods = {
     // 靖康以后：这块地归哪一区（§15.43）
     const z = t.price ? zoneOf(s, i) : undefined;
     const fb = z ? s.fronts?.[g.frontAt(i)] : undefined;
-    if (z) lines.push(`属${ZONE_NAMES[z]}区${fb ? `，正在打仗（还能撑 ${g.warIn(i)} 个月），战功 宋 ${pts(fb.song)} : 金 ${pts(fb.jin)}；展开看每位好汉的战功` : s.ruin?.[i] ? `，废墟（不收过路银；地价打 ${RUIN_PRICE * 10} 折；地主停下要先花一次盖楼的钱清理成空地；别家停下有 ${Math.round(RUIN_EVENT_P * 100)}% 会碰上溃兵抢钱或花钱雇人开路，钱有一份归地主）` : ''}`);
+    if (z) lines.push(`属${ZONE_NAMES[z]}区${fb ? `，正在打仗（还能撑 ${g.warIn(i)} 个月），战功 宋 ${pts(fb.song)} : 金 ${pts(fb.jin)}；打仗时不能买、不能盖；展开看每位好汉的战功` : s.ruin?.[i] ? `，废墟（不收过路银；地价打 ${RUIN_PRICE * 10} 折；地主停下要先花一次盖楼的钱清理成空地；别家停下有 ${Math.round(RUIN_EVENT_P * 100)}% 会碰上溃兵抢钱或花钱雇人开路，钱有一份归地主）` : ''}`);
     const extra: string[] = [];
     for (const m of MISSIONS) if (m.from === t.name && missionOpen(m, g.s.round)) extra.push(`可接${m.name}`);
     if (SALT_BUY_AT.includes(t.name)) extra.push(`买盐引 ${g.saltPrice} 两一张`);
@@ -465,6 +465,7 @@ export const panelMethods = {
         for (const x of rows) out.push(`　${x.p.name}：宋 ${pts(x.c[0])} · 金 ${pts(x.c[1])}`);
         if (!rows.length) out.push('　还没有好汉出过力。');
         out.push('改帮另一边时，原来那边记在你名下的战功每加 1 点就扣 1 点。');
+        out.push('正在打仗的地不能买、不能盖楼。');
         out.push('停在战区或前后两格以内可以比武帮宋、带路帮金；捐钱（宋区的州县）、献粮（金区）不用到战区，战功平分给所有在打的战役。打仗的地块上商帮不管用。');
       }
     }
