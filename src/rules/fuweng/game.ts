@@ -395,7 +395,7 @@ export class Fuweng {
     }
     s.dice = Array.from({ length: n }, this.die);
     this.beats.push({ t: 'dice', who: s.turn, dice: s.dice });
-    const dbl = n === 2 && s.dice[0] === s.dice[1];
+    let dbl = n === 2 && s.dice[0] === s.dice[1];
     if (p.jail) {
       // 负责人 2026-12-05：被通缉的，对子的点数还得不小于通缉星数才出得去
       const stars = this.jailStars(s.turn);
@@ -407,6 +407,13 @@ export class Fuweng {
         this.leaveJail(s.turn);
         s.phase = 'rolled';
         return this.go(false);
+      }
+      if (!(dbl && s.dice[0] >= stars) && n === 2 && p.hero === 'huarong' && this.jailSide(s.turn) === 'jin') {
+        // 满江红（负责人 2026-12-12）：花荣坐金牢，百发百中，射断枷锁的对子每回合掷两次
+        this.log(`${p.name}没掷出够格的对子，再瞄一箭（坐金牢掷两次）。`);
+        s.dice = Array.from({ length: n }, this.die);
+        this.beats.push({ t: 'dice', who: s.turn, dice: s.dice });
+        dbl = s.dice[0] === s.dice[1];
       }
       if (dbl && s.dice[0] >= stars) {
         p.jail = 0;

@@ -4,7 +4,11 @@
 import { BOARD, levelCost, levelName } from './board.ts';
 import type { Fuweng } from './game.ts';
 import { AXE_FAIL, AXE_PCT, BREAK_NEED, DRINK_COST, DRUNK_MAX, GRUDGE_MAX, GRUDGE_ROUNDS, HERO_POWER, RAZE_P, RAZE_PAY, RESCUE_FEE, RESCUE_NEED, RESCUE_NEED_EACH, REVENGE_FAIL, REVENGE_MUL, STEAL_FRONT_PCT, STEAL_PCT, WILLOW_NEED } from './heroes.ts';
+import type { HeroId } from './heroes.ts';
 import type { Player, Prompt, PromptRules } from './types.ts';
+
+/** 满江红：坐金牢能砸牢出去的（负责人 2026-12-12；李逵哪个牢都能砍） */
+export const JIN_BREAKERS: HeroId[] = ['luzhishen', 'wusong'];
 
 export const skillMethods = {
   /** 武松（avenger）这会儿记着 foe 的仇 */
@@ -117,6 +121,7 @@ export const skillMethods = {
     if (HERO_POWER[p.hero]) parts.push(`本事 +${HERO_POWER[p.hero]}`);
     if (p.fury) parts.push('斧劲 +1');
     if (p.rep.lulin >= 2) parts.push('绿林兄弟接应 +1');
+    if (p.drunk?.n) parts.push(`醉意 +${p.drunk.n}`);
     return { add: parts.reduce((t, x) => t + Number(x.split('+').pop()), 0), parts };
   },
 
@@ -139,7 +144,9 @@ export const skillMethods = {
   /** 李逵坐牢时可以不掷对子，抡斧子砍出去 */
   canBreakOut(this: Fuweng): boolean {
     const s = this.s, p = this.cur;
-    return s.phase === 'start' && p.jail > 0 && p.hero === 'likui';
+    if (s.phase !== 'start' || !(p.jail > 0)) return false;
+    // 满江红（负责人 2026-12-12）：鲁智深、武松坐金牢也能砸牢出去
+    return p.hero === 'likui' || (JIN_BREAKERS.includes(p.hero) && this.jailSide(s.turn) === 'jin');
   },
 
   breakOdds(this: Fuweng, who?: number): number {
@@ -154,10 +161,20 @@ export const skillMethods = {
     const s = this.s, p = this.cur, x = this.die();
     const { add, parts } = this.rescueBonus(s.turn);
     p.fury = undefined;
+    p.drunk = undefined;
     this.beats.push({ t: 'dice', who: s.turn, dice: [x] });
     const how = `掷 ${x}${parts.map((t) => `，${t}`).join('')}，共 ${x + add}（要 ${BREAK_NEED}）`;
     if (x + add >= BREAK_NEED) {
       p.jail = 0;
+      if (p.hero !== 'likui') {
+        // 鲁智深、武松砸金牢：金国 -1，宋这边战功 +1（有战役在打时）
+        const what = p.hero === 'luzhishen' ? '抡起禅杖砸断牢门，一路打出金营' : '一拳打翻看守的金兵，夺了腰刀杀出金营';
+        this.event(s.turn, '砸金牢', `${p.name}${what}（${how}）。金国 -1${this.s.fronts?.length ? '，宋这边战功 +1' : ''}。`);
+        this.repFx(s.turn, 'jin', -1);
+        if (this.s.fronts?.length) this.heroWar('song', 1, s.turn);
+        s.dice = [];
+        return true;
+      }
       this.event(s.turn, '越狱', `${p.name}在牢里发起性来，扭断枷锁，抡起板斧砍翻牢子，杀出了牢城营（${how}）。${this.jailSide(s.turn) === 'jin' ? '金兵' : '官府'}又记下一桩罪，绿林好汉却都叫好。`);
       this.repFx(s.turn, this.jailRep(s.turn), -1);
       // 负责人 2026-12-06：越狱成了绿林 +1
@@ -166,7 +183,7 @@ export const skillMethods = {
       return true;
     }
     p.jail++;
-    this.log(`${p.name}想砍出牢城营（${how}），被众牢子死死按住，又挨一回合。`);
+    this.log(`${p.name}想${p.hero === 'likui' ? '砍出牢城营' : '砸开金牢'}（${how}），被众牢子死死按住，又挨一回合。`);
     if ((p.jail - 1) % 2 === 0 && this.jailStars(s.turn) > 1) {
       this.log(`${p.name}在牢里吃了两回合官司，罪减一等。`);
       this.jailEase(s.turn);

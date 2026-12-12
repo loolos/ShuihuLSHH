@@ -493,6 +493,31 @@ describe('水浒大富翁 · 满江红坐牢看是谁关的', () => {
     expect(g.sideAt(at('江州'))).toBe('song');
   });
 
+  it('鲁智深坐金牢能砸牢，坐宋牢不能', () => {
+    const g = new Fuweng({ seats: [{ hero: 'luzhishen', human: false }, ...seats(7).slice(1)] as any, rounds: 0, seed: 34, board: 'big', jk: 'late' });
+    const i = at('蓟州'), p = g.s.players[0];
+    g.s.fronts = [];
+    g.s.zone = { [i]: 'jin' };
+    g.s.turn = 0;
+    g.s.phase = 'start';
+    p.rep.jin = -2;
+    p.pos = at('江州');
+    p.rep.gov = -2;
+    g.sendToJail(0);
+    expect(g.canBreakOut()).toBe(false);
+    p.jail = 0;
+    p.pos = i;
+    g.sendToJail(0);
+    expect(g.canBreakOut()).toBe(true);
+    const jin = p.rep.jin;
+    for (let k = 0; k < 40 && p.jail; k++) {
+      g.s.phase = 'start';
+      g.breakOut();
+    }
+    expect(p.jail).toBe(0);
+    expect(p.rep.jin).toBe(jin - 1);
+  });
+
   it('宋区关押的金国细作：降星扣金国', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 32, board: 'big', jk: 'late' });
     const p = g.s.players[0];
