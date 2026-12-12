@@ -601,10 +601,13 @@ export const warMethods = {
     return JIN_ARMY[Math.max(1, Math.min(3, JK_PHASES.filter((r) => this.s.round >= r).length))];
   },
   warOdds(this: Fuweng, who: number): number {
-    const d = this.warBonus(who).add - this.warArmy();
-    let w = 0;
-    for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) if (a + d > b) w++;
-    return w / 36;
+    const d = this.warBonus(who).add - this.warArmy(), two = this.s.players[who].hero === 'huarong';
+    let w = 0, n = 0;
+    for (let a = 1; a <= 6; a++) for (let a2 = 1; a2 <= (two ? 6 : 1); a2++) for (let b = 1; b <= 6; b++) {
+      n++;
+      if (Math.max(a, two ? a2 : 0) + d > b) w++;
+    }
+    return w / n;
   },
 
   /** 停下第 17 步：帮宋还是帮金 */
@@ -864,13 +867,15 @@ export const warPrompts: PromptRules = {
         this.event(who, '献粮金营', `${p.name}给金营送了 ${n} 两的粮草，${how}。`);
         this.repFx(who, 'jin', 1);
       } else if (key === 'fight') {
-        const x = this.die(), y = this.die(), { add, parts } = this.warBonus(who), army = this.warArmy();
+        // 负责人 2026-12-12：花荣抗金比武也百发百中（掷两颗取大的）
+        const x = this.sureShot(who, this.die()), y = this.die(), { add, parts } = this.warBonus(who), army = this.warArmy();
         // 跟金兵比武也用对决画面（负责人 2026-12-11）
         this.beats.push({
           t: 'fight', who, title: `抗金 · ${names}`, atkWin: x + add > y + army,
-          atk: { ids: [who], label: '抗金', roll: x, power: add, parts },
+          atk: { ids: [who], label: '抗金', roll: x, power: add, parts, ...this.shotOf(who) },
           def: { ids: [], npc: '金兵', label: '金兵', roll: y, power: army, parts: [`兵力 +${army}`] },
         });
+        this.shots.clear();
         p.drunk = undefined;
         const how = `${p.name}掷 ${x}${parts.map((q) => `，${q}`).join('')}，共 ${x + add}；金兵掷 ${y}，兵力 +${army}，共 ${y + army}`;
         if (x + add > y + army) {
