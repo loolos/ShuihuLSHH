@@ -328,10 +328,12 @@ export const warMethods = {
     const lines: string[] = [];
     // 沦陷战（前期金兵来攻）按战功差分三档：宋领先 / 金领先不到 BIG_WIN / 金大胜（负责人 2026-12-11）
     const d = f.song - f.jin, fall = !inStale(s) && f.att === 'jin';
-    const tier = !fall ? null : d > 0 ? 'hold' : d > -BIG_WIN ? 'close' : 'rout';
+    // 平手算守方（宋）的（负责人 2026-12-12）
+    const tier = !fall ? null : d >= 0 ? 'hold' : d > -BIG_WIN ? 'close' : 'rout';
     const freed = fall && f.to === 'jin' && d >= FALL_FREE_LEAD;
     if (freed) f.to = 'free';
-    const aidPct = !fall ? SONG_AID_PCT : tier === 'hold' ? SONG_AID_HOLD_PCT : tier === 'close' ? SONG_AID_PCT : 0;
+    // 抚恤只在宋这边战功领先（或打平）时给（负责人 2026-12-12）：拉锯战被攻下、沦陷战金领先都没有
+    const aidPct = tier === 'hold' ? SONG_AID_HOLD_PCT : 0;
     const ruined: number[] = [], kept: number[] = [];
     if (attWins) {
       for (const i of f.tiles) {
@@ -351,7 +353,7 @@ export const warMethods = {
         if (f.to === 'song') { lines.push(`${p.name}附逆，地被充公`); this.repFx(o, 'gov', -1); }
         if ((f.to === 'jin' || freed) && aidPct && p.rep.gov >= SONG_AID) {
           const n = Math.round((BOARD[i].price! * aidPct) / 5) * 5;
-          lines.push(`朝廷抚恤${p.name} ${n} 两（宋廷 +${SONG_AID} 以上${aidPct > SONG_AID_PCT ? '，守军打得好，给地价一半' : ''}）`);
+          lines.push(`朝廷抚恤${p.name} ${n} 两（宋廷 +${SONG_AID} 以上，守军战功领先，给地价一半）`);
           this.cash(o, n);
         }
       }
