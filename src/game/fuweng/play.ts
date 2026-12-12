@@ -81,6 +81,11 @@ export const playMethods = {
   },
 
   /** 第几位真人（从 1 数，按开局设置的顺序） */
+  /** 棋子上挂的字：一个真人是「你」，几个真人是「P1」「P2」 */
+  meLabel(this: FuwengUI, k: number): string {
+    return this.multi() ? `P${this.playerNo(k)}` : '你';
+  },
+
   playerNo(this: FuwengUI, k: number): number {
     const P = this.g!.s.players;
     return P[k].player ?? P.slice(0, k + 1).filter((p) => p.human).length;

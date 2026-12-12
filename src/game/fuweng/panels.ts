@@ -71,8 +71,11 @@ export const panelMethods = {
       const toks = el('span', 'fw-tokens');
       s.players.forEach((p, k) => {
         if (p.out || this.shownPos[k] !== i) return;
-        const tok = el('span', `fw-token${k === focus ? ' cur' : ''}`);
+        const tok = el('span', `fw-token${k === focus ? ' cur' : ''}${p.human ? ' me' : ''}`);
         tok.style.borderColor = SEAT_COLORS[k];
+        tok.style.setProperty('--seat', SEAT_COLORS[k]);
+        // 真人玩家的好汉（负责人 2026-12-12：高亮再明显些）：白边加本家颜色外圈，底下挂「你」
+        if (p.human) tok.append(el('span', 'fw-token-me', this.meLabel(k)));
         tok.append(this.faceImg(heroOf(p.hero), 'fw-token-face'));
         const stars = g.stars(k);
         if (stars) tok.append(el('span', `fw-token-star${g.localRep(p.pos) === 'jin' ? ' jin' : ''}`, '★'.repeat(stars)));

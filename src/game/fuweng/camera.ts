@@ -67,6 +67,7 @@ export const cameraMethods = {
         stars: g.stars(k),
         jinStars: g.localRep(p.pos) === 'jin',
         flag: p.convoy ? MISSIONS[p.convoy.m].name[0] : undefined,
+        me: p.human && !p.out ? this.meLabel(k) : undefined,
       };
     });
     const cssW = this.boardWidth();

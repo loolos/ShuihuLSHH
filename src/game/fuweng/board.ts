@@ -218,6 +218,8 @@ export interface TokenView {
   jinStars?: boolean;
   /** 押运的纲（旗上写一个字，如「花」） */
   flag?: string;
+  /** 真人玩家的好汉：头顶挂的字（「你」或玩家号），脚下白圈（负责人 2026-12-12：高亮再明显些） */
+  me?: string;
 }
 
 export class FuwengBoard {
@@ -777,9 +779,18 @@ export class FuwengBoard {
       // 脚下一圈本家的颜色
       ctx.beginPath();
       ctx.ellipse(w.x + ox, w.y + oy, 26, 13, 0, 0, Math.PI * 2);
-      ctx.fillStyle = t.color + (t.current ? 'cc' : '88');
+      ctx.fillStyle = t.color + (t.current || t.me ? 'dd' : '88');
       ctx.fill();
-      if (t.current) {
+      if (t.me) {
+        ctx.lineWidth = 7;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = t.color;
+        ctx.beginPath();
+        ctx.ellipse(w.x + ox, w.y + oy, 32, 16, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (t.current) {
         ctx.lineWidth = 4;
         ctx.strokeStyle = '#fff6c8';
         ctx.stroke();
@@ -819,7 +830,32 @@ export class FuwengBoard {
         ctx.fillStyle = t.jinStars ? '#f2c94c' : '#ff4a3a';
         ctx.fillText(txt, w.x + ox, w.y + oy - 100);
       }
-      if (t.current) {
+      if (t.me) {
+        // 真人玩家：头顶一块「你」字牌，轮到他时上下跳
+        const bob = t.current ? Math.sin(now / 180) * 5 : 0;
+        const cy = w.y + oy - 128 + bob - (t.stars ? 22 : 0);
+        ctx.font = 'bold 32px sans-serif';
+        const tw = Math.max(44, ctx.measureText(t.me).width + 18);
+        ctx.beginPath();
+        ctx.roundRect(w.x + ox - tw / 2, cy - 20, tw, 38, 9);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = t.color;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(w.x + ox - 10, cy + 18);
+        ctx.lineTo(w.x + ox + 10, cy + 18);
+        ctx.lineTo(w.x + ox, cy + 30);
+        ctx.closePath();
+        ctx.fillStyle = t.color;
+        ctx.fill();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#1b1610';
+        ctx.fillText(t.me, w.x + ox, cy);
+        ctx.textBaseline = 'alphabetic';
+      } else if (t.current) {
         // 头顶一个上下跳的小三角
         const bob = Math.sin(now / 180) * 5;
         const top = w.y + oy - 112 + bob - (t.stars ? 22 : 0);
