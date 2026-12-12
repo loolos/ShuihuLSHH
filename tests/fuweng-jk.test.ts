@@ -136,14 +136,14 @@ describe('水浒大富翁 · 靖康以后战役', () => {
     g.s.owner[gt] = 0; g.s.level[gt] = 1;
     front(g, [zt, gt], 4);
     const p = g.s.players[0];
-    p.cash = 99999; g.s.turn = 0; g.s.phase = 'roll';
+    p.cash = 99999; g.s.turn = 0; g.s.phase = 'start';
     p.pos = zt; g.settle(0, false);
     expect(g.s.phase).not.toBe('buy');
-    g.s.phase = 'roll';
+    g.s.phase = 'start';
     p.pos = gt; g.settle(0, false);
     expect(g.s.phase).not.toBe('buy');
     g.s.fronts = [];
-    g.s.phase = 'roll';
+    g.s.phase = 'start';
     g.settle(0, false);
     expect(g.s.phase).toBe('buy');
   });
