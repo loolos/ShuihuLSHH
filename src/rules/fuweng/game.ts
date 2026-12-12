@@ -17,7 +17,7 @@ import { EVENTS, type Fx } from './events.ts';
 import { type Faction, factionMethods, LULIN_FOE_ROB, REP_TOP } from './factions.ts';
 import { fightMethods } from './fight.ts';
 import { fxMethods } from './fx.ts';
-import { CHAIJIN_BUILD_PER_STOP, CHAIJIN_GIFT, CHAIJIN_GIFT_BIG, heroOf, SONGJIANG_BONUS, SONGJIANG_LULIN_CAP, SONGJIANG_PER_ROUND, startRep, JIAMA_MAX, WILLOW_MAX, WUYONG_MAX, WUYONG_REFILL_LAPS, WUYONG_REROLLS } from './heroes.ts';
+import { CHAIJIN_BUILD_PER_STOP, CHAIJIN_GIFT, CHAIJIN_GIFT_BIG, heroOf, type HeroId, SONGJIANG_BONUS, SONGJIANG_LULIN_CAP, SONGJIANG_PER_ROUND, startRep, JIAMA_MAX, WILLOW_MAX, WUYONG_MAX, WUYONG_REFILL_LAPS, WUYONG_REROLLS } from './heroes.ts';
 import { BAIL, JAILBREAK_P, lawMethods } from './law.ts';
 import { PROMPTS } from './prompts.ts';
 import { SALT_FADE, SALT_LATE, SALT_MAX, SALT_MIN, SALT_START, saltMethods, SHANG_INN_BONUS, SHANG_PORTS, YIN_DIVIDEND } from './salt.ts';
@@ -28,6 +28,26 @@ import type { Beat, GameOptions, GameState, Player, Prompt, StepResult } from '.
 
 /** 直接从靖康以后开局：分出去的州县占几成、楼最高几级（负责人 2026-12-11） */
 export const JK_DEAL_SHARE = 0.85, JK_DEAL_TOP = 4, JK_CASH_BONUS = 1000;
+/**
+ * 满江红开局（直接从第 97 轮开局）各人的身家、声望加减（负责人 2026-12-12：要符合人物身份）。
+ * 鲁智深、武松六和寺出家，李逵粗莽不存钱，花荣、林冲做官的俸禄有限：少带现银；
+ * 柴进大周皇族、家大业大、庄上养着江湖好汉：多带现银，商帮、绿林 +1；
+ * 吴用招安后做过官、又是梁山军师：宋廷、绿林 +1，多带现银；戴宗两院节级出身、梁山总探声息：宋廷、绿林 +1，多带现银；
+ * 时迁梁山旧部、江湖人头熟：绿林 +1、多带现银；阮氏打鱼为生、水上人缘好：绿林 +1、多带现银。
+ * 宋江本来开局三样各 +1，林冲、时迁、李逵、戴宗绿林 +1（HERO_REP），这里是在那之上再加。
+ */
+export const JK_HERO_START: Partial<Record<HeroId, { cash?: number; gov?: number; lulin?: number; shang?: number; jin?: number }>> = {
+  luzhishen: { cash: -800 },
+  wusong: { cash: -500 },
+  likui: { cash: -500 },
+  huarong: { cash: -300 },
+  linchong: { cash: -200 },
+  chaijin: { cash: 1500, lulin: 1, shang: 1 },
+  wuyong: { cash: 800, gov: 1, lulin: 1 },
+  daizong: { cash: 800, gov: 1, lulin: 1 },
+  shiqian: { cash: 500, lulin: 1 },
+  ruan: { cash: 400, lulin: 1 },
+};
 
 export class Fuweng {
   s: GameState;
@@ -194,7 +214,14 @@ export class Fuweng {
       }
     }
     // 开局现银多给（负责人 2026-12-12）
-    s.players.forEach((p) => (p.cash += JK_CASH_BONUS));
+    s.players.forEach((p) => {
+      p.cash += JK_CASH_BONUS;
+      // 各人开局的身家、声望照身份调（负责人 2026-12-12：满江红开局用银两和势力调平衡）
+      const d = JK_HERO_START[p.hero];
+      if (!d) return;
+      p.cash += d.cash ?? 0;
+      for (const f of ['gov', 'lulin', 'shang', 'jin'] as const) if (d[f]) p.rep[f] += d[f]!;
+    });
     // 地价不一样的差额用现银补齐（只补分到的地，柴进本来多带的钱照旧）
     const top = Math.max(...s.players.map((_, k) => this.estateOf(k)));
     s.players.forEach((p, k) => (p.cash += top - this.estateOf(k)));

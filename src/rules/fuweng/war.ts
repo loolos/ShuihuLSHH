@@ -125,6 +125,8 @@ export const WAR_HEART: Partial<Record<HeroId, number>> = {
   songjiang: 3, wusong: 2, linchong: 2, luzhishen: 2, likui: 2, huarong: 2, ruan: 1, daizong: 1, wuyong: 0, chaijin: 0, shiqian: -1,
 };
 export const WAR_HEART_PT = 60;
+/** 鲁智深募化：同一家几个月内只化一次 */
+export const ALMS_GAP = 12;
 /** 心向宋到几点起，拿金国 +2 以上的人「锄奸」+1（负责人 2026-12-12） */
 export const TRAITOR_HEART = 2;
 /** 只能帮宋的好汉 */
@@ -544,7 +546,8 @@ export const warMethods = {
     // 每场战役只化一次缘（看最吃紧的那场；化过就自己掏钱）
     const t = this.warTarget(who);
     if (t?.f.alms?.includes(who)) return P[who].cash >= n ? who : null;
-    const rich = P.map((q, k) => k).filter((k) => k !== who && !P[k].out && P[k].cash >= n).sort((a, b) => P[b].cash - P[a].cash)[0];
+    // 同一家 ALMS_GAP 个月内只化一次（负责人 2026-12-12）
+    const rich = P.map((q, k) => k).filter((k) => k !== who && !P[k].out && P[k].cash >= n && (P[k].almsAt ?? -99) + ALMS_GAP <= this.s.round).sort((a, b) => P[b].cash - P[a].cash)[0];
     return rich ?? (P[who].cash >= n ? who : null);
   },
 
@@ -918,6 +921,7 @@ export const warPrompts: PromptRules = {
           const q = s.players[alms];
           for (const g of s.fronts ?? []) (g.alms ??= []).push(who);
           this.charge(alms, n, null, 0);
+          q.almsAt = s.round;
           this.repFx(alms, 'shang', 1);
           const how = this.heroWar('song', 1 + this.mapBehind('song'), who);
           this.event(who, '募化军粮', `${p.name}托着钵盂上门，硬是从${q.name}那里化来 ${n} 两给前线买粮造甲（${q.name}商帮 +1），${how}。`);
