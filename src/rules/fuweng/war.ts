@@ -59,6 +59,8 @@ export const FALL_FREE_LEAD = 14;
  * 引金兵：金国 +4 起，停在金区花 3 点，引金兵打挨着金区的别家的宋区地，开头给金记 2 点在你名下。
  */
 export const JIN_LOOT_COST = 1, JIN_LOOT_PAY = 0.5;
+/** 掳掠一次算的金战功（平分给在打的战役；负责人 2026-12-12） */
+export const JIN_LOOT_PTS = 1;
 export const JIN_OFFICIAL_REP = 3, JIN_OFFICIAL_COST = 2, JIN_OFFICIAL_MONTHS = 6, JIN_OFFICIAL_CUT = 0.1;
 export const JIN_LURE_REP = 4, JIN_LURE_COST = 3, JIN_LURE_PTS = 2;
 /** 别家停在废墟上碰上坏事的机会；溃兵抢走多少（地主分一半）、瓦砾里开路钱（归地主）（负责人 2026-12-11） */
@@ -603,7 +605,7 @@ export const warMethods = {
       for (const k of this.lureTargets(who)) opts.push({ key: `lure:${k}`, label: `引金兵打${s.players[s.owner[k]!].name}的${BOARD[k].name}（金国 -${JIN_LURE_COST}）` });
     if (!opts.length) return 'go';
     const text: string[] = [`你在金营里有面子（金国 ${p.rep.jin > 0 ? '+' : ''}${p.rep.jin}），可以花掉一些：`];
-    if (opts.some((x) => x.key === 'loot')) text.push(`掳掠：引金兵把${s.players[o!].name}的${BOARD[i].name}拆掉一级，你拿一半的楼钱，这回也不交过路银。`);
+    if (opts.some((x) => x.key === 'loot')) text.push(`掳掠：引金兵把${s.players[o!].name}的${BOARD[i].name}拆掉一级，你拿一半的楼钱，这回也不交过路银${s.fronts?.length ? `，还算金战功 +${JIN_LOOT_PTS}（平分给在打的战役）` : ''}。`);
     if (opts.some((x) => x.key === 'official')) text.push(`封官：当 ${JIN_OFFICIAL_MONTHS} 个月伪官，这期间别家在金区交的过路银，你抽一成（从地主那份里出）。`);
     if (opts.some((x) => x.key.startsWith('lure:'))) text.push(`引金兵：金兵来打挨着金区的一块宋区地，开一场拉锯战，开头给金记 ${JIN_LURE_PTS} 点在你名下；宋廷 -2。`);
     return this.ask({ kind: 'jin', who, ref: i, title: '金营', text: text.join(''), options: [...opts, { key: 'no', label: '不用' }] });
@@ -661,7 +663,9 @@ export const warPrompts: PromptRules = {
         s.level[i]--;
         this.raided = i;
         this.cash(who, n);
-        this.event(who, '金兵掳掠', `${p.name}引来一队金兵，把${s.players[o].name}的${BOARD[i].name}拆了一级（剩${levelName(i, s.level[i])}），抢得 ${n} 两，这回也不交过路银（免了 ${saved} 两）。`);
+        // 负责人 2026-12-12：沦陷战里也帮金打仗——金战功 +1，平分给在打的战役
+        const how = s.fronts?.length ? `；${this.heroWar('jin', JIN_LOOT_PTS, who)}` : '';
+        this.event(who, '金兵掳掠', `${p.name}引来一队金兵，把${s.players[o].name}的${BOARD[i].name}拆了一级（剩${levelName(i, s.level[i])}），抢得 ${n} 两，这回也不交过路银（免了 ${saved} 两）${how}。`);
       } else if (key === 'official') {
         this.repFx(who, 'jin', -JIN_OFFICIAL_COST);
         s.official = { who, until: s.round + JIN_OFFICIAL_MONTHS - 1 };
@@ -683,7 +687,7 @@ export const warPrompts: PromptRules = {
       if (key === 'no') return 0;
       if (key === 'loot') {
         const i = pr.ref!, o = s.owner[i]!;
-        return this.lootPay(i) + this.rentDue(who, i) + (this.ranking()[0] === o ? 60 : 20) + this.repValue(who, 'jin', -JIN_LOOT_COST);
+        return this.lootPay(i) + this.rentDue(who, i) + (this.ranking()[0] === o ? 60 : 20) + this.repValue(who, 'jin', -JIN_LOOT_COST) + (s.fronts?.length ? 15 : 0);
       }
       if (key === 'official') {
         // 估一估：别家在金区停下的机会 × 过路银一成

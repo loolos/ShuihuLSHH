@@ -2,7 +2,7 @@
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
 import { ARRIVE_STEPS } from './arrive.ts';
 import { BOARD, MAX_LEVEL } from './board.ts';
-import { CARRIER_POWER, CARRIER_POWER_BIG, GUARD_POWER, HELP_BONUS, HELP_FEE, HELP_POWER, JOIN_NEAR, JOIN_NEAR_FROM, LEADER_SHARE, leaderLulin, LOOT_SHARE, MISSION_FINE, MISSIONS, ROB_FINE, ROB_JAIL_DIFF } from './convoy.ts';
+import { CARRIER_POWER, CARRIER_POWER_BIG, GUARD_POWER, HELP_BONUS, HELP_FEE, HELP_POWER, JOIN_NEAR, JOIN_NEAR_FROM, LEADER_SHARE, leaderLulin, LOOT_SHARE, convoyRep, MISSION_FINE, MISSIONS, ROB_FINE, ROB_JAIL_DIFF } from './convoy.ts';
 import { REP_MAX, REP_TOP, TROOP_COST, TROOP_POWER, TROOP_REP } from './factions.ts';
 import type { Fuweng } from './game.ts';
 import { ARROW_POWER, ARROW_RANGE, AXE_FAIL, AXE_PCT, HERO_POWER, LU_HELP_POWER, RUAN_LAND_POWER, RUAN_NEAR, RUAN_ROB_POWER, RUAN_WATER, RUAN_WATER_POWER, REVENGE_FAIL, REVENGE_MUL } from './heroes.ts';
@@ -204,13 +204,13 @@ export const fightMethods = {
   queueJoin(this: Fuweng): void {
     const s = this.s, f = s.fight!, m = MISSIONS[s.players[f.def].convoy!.m];
     // 官府 +2 以上：押运的可以用掉 1 点官府人情调兵护纲（负责人 2026-12-05；先定 +1，嫌电脑次次都用改 +2）
-    const D = s.players[f.def];
-    if (D.rep.gov >= TROOP_REP && !D.out && this.open('power')) {
+    const D = s.players[f.def], cr = convoyRep(s, m), jinC = cr === 'jin';
+    if (D.rep[cr] >= TROOP_REP && !D.out && this.open('power')) {
       s.queue!.push({
         kind: 'troops', who: f.def, other: f.atk, resume: ARRIVE_STEPS, at: -1,
         title: `${s.players[f.atk].name}要劫你的${m.name}`,
-        text: `${s.players[f.atk].name}要劫你押的${m.name}。你在官府里说得上话，可以用掉 ${TROOP_COST} 点官府人情调兵护纲，比武 +${TROOP_POWER}。眼下：${this.powerText(f)}。`,
-        options: [{ key: 'troops', label: `调兵护纲（官府 -${TROOP_COST}）` }, { key: 'no', label: '不调兵' }],
+        text: `${s.players[f.atk].name}要劫你押的${m.name}。你在${jinC ? '金营' : '官府'}里说得上话，可以用掉 ${TROOP_COST} 点${jinC ? '金国' : '官府'}人情调兵护纲，比武 +${TROOP_POWER}。眼下：${this.powerText(f)}。`,
+        options: [{ key: 'troops', label: `调兵护纲（${jinC ? '金国' : '官府'} -${TROOP_COST}）` }, { key: 'no', label: '不调兵' }],
       });
     }
     // 五家以上只问离押运的最近的 JOIN_NEAR 家（沿路前后都算，一样近的按座次）
@@ -264,7 +264,7 @@ export const fightMethods = {
     const sum = (parts: string[]) => parts.reduce((t, x) => t + Number(x.split(' ').pop()), 0);
     const score = `${side(f.atk, f.atks)}${how(x, aParts)}；${side(f.def, f.defs)}${how(y, dParts)}`;
     if (f.kind === 'convoy') {
-      const c = P[f.def].convoy!, m = MISSIONS[c.m];
+      const c = P[f.def].convoy!, m = MISSIONS[c.m], cr = convoyRep(s, m);
       if (atkWin) {
         const robbers = [f.atk, ...f.atks], loot = Math.round(this.missionPay(m) * LOOT_SHARE), share = Math.floor(loot / robbers.length);
         const extra = Math.round(this.missionPay(m) * LEADER_SHARE);
@@ -274,7 +274,7 @@ export const fightMethods = {
           this.cash(k, k === f.atk ? share + extra : share);
           // 负责人 2026-12-06：劫成了官府只追主犯，帮手不扣官府、商帮
           if (k === f.atk) {
-            this.repFx(k, 'gov', -1);
+            this.repFx(k, cr, -1);
             this.repFx(k, 'shang', -1); // 纲里也有商货
           }
           this.repFx(k, 'lulin', k === f.atk ? leaderLulin(m.reward) : 1); // 主犯在绿林里出了名，劫大纲名气更大
@@ -286,7 +286,7 @@ export const fightMethods = {
         }
         this.log(`${P[f.def].name}失陷官物，和误期一样罚银 ${this.inf(MISSION_FINE)} 两。`, f.def);
         this.charge(f.def, this.inf(MISSION_FINE), null);
-        this.repFx(f.def, 'gov', -1);
+        this.repFx(f.def, cr, -1);
         this.grudge(f.def, f.atk, this.inf(MISSION_FINE), `劫了他押的${m.name}`);
       } else {
         const caught = y + d - (x + a) >= ROB_JAIL_DIFF;
@@ -295,7 +295,7 @@ export const fightMethods = {
         this.event(f.def, `${m.name}保住了`, `${score}。${side(f.def, f.defs)}打退了劫纲的，劫匪每人赔 ${this.inf(ROB_FINE)} 两${caught ? `，主犯${P[f.atk].name}输了 ${ROB_JAIL_DIFF} 点以上，当场被拿住送了官` : ''}${f.defs.length ? `；${P[f.def].name}的谢银 ${this.inf(HELP_FEE)} 两和官府赏 ${this.inf(HELP_BONUS)} 两由帮手${f.defs.map((k) => P[k].name).join('、')}平分，每人谢银 ${fee} 两、官府赏 ${bonus} 两` : ''}。`);
         for (const k of [f.atk, ...f.atks]) {
           this.charge(k, this.inf(ROB_FINE), f.def);
-          this.repFx(k, 'gov', -1);
+          this.repFx(k, cr, -1);
         }
         for (const k of f.defs) {
           this.charge(f.def, fee, k);
@@ -303,9 +303,9 @@ export const fightMethods = {
           // 负责人 2026-12-11：鲁智深拔刀相助有回报——帮着护住了，他和押运的都官府 +1
           if (P[k].hero === 'luzhishen') {
             this.log(`${P[k].name}拔刀相助护住了${m.name}，官府记下了他和${P[f.def].name}的功劳。`, k);
-            this.repFx(k, 'gov', 1);
-            this.repFx(f.def, 'gov', 1);
-          } else this.repFx(k, this.rand() < 0.5 ? 'gov' : 'shang', 1); // 负责人 2026-12-06：谢银之外官府或商帮随机 +1（原先不加声望，电脑八成五都帮劫）
+            this.repFx(k, cr, 1);
+            this.repFx(f.def, cr, 1);
+          } else this.repFx(k, this.rand() < 0.5 ? cr : 'shang', 1); // 负责人 2026-12-06：谢银之外官府或商帮随机 +1（原先不加声望，电脑八成五都帮劫）
         }
         // 负责人 2026-12-06：骰子输得多，主犯直接坐牢（帮手不坐）
         if (caught && !P[f.atk].out) {

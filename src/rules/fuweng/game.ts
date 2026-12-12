@@ -8,7 +8,7 @@ import { FALL_ORDER, fallOrder, inJk, JK_END, JK_START, lastRound, zoneOf, ZONE_
 import { BAR_START, JK_PASS_RATE } from './war.ts';
 import { dateOf, festivalOf, JINGKANG_ROUND, UNLOCK, UNLOCK_NOTES, type UnlockId, WATER_TILES } from './calendar.ts';
 import { CARDS } from './cards.ts';
-import { CONVOY_LEAD_POW, convoyMethods, MISSION_FINE, MISSIONS } from './convoy.ts';
+import { CONVOY_LEAD_POW, convoyMethods, convoyRep, MISSION_FINE, MISSIONS } from './convoy.ts';
 import { AID_LAST, AID_LEAD, AID_ROUND, BUILD_PER_STOP, PASS_GO, PRICE_POW, PRICE_STEP, PRICE_YEARS, START_CASH } from './economy.ts';
 import { estateMethods } from './estate.ts';
 import { EVENTS, type Fx } from './events.ts';
@@ -744,8 +744,9 @@ export class Fuweng {
     if (c && !this.cur.out && --c.left <= 0) {
       const m = MISSIONS[c.m];
       this.cur.convoy = null;
-      this.event(s.turn, '误了期限', `${this.cur.name}没能按期把${m.name}送到${m.to}，罚银 ${this.inf(MISSION_FINE)} 两，官府 -1。`);
-      this.repFx(s.turn, 'gov', -1);
+      const cr = convoyRep(s, m);
+      this.event(s.turn, '误了期限', `${this.cur.name}没能按期把${m.name}送到${m.to}，罚银 ${this.inf(MISSION_FINE)} 两，${cr === 'jin' ? '金国' : '官府'} -1。`);
+      this.repFx(s.turn, cr, -1);
       this.charge(s.turn, this.inf(MISSION_FINE), null);
       if (s.winner !== null) {
         s.phase = 'over';
