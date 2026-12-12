@@ -814,7 +814,7 @@ export class FuwengBoard {
         ctx.strokeStyle = '#1b1610';
         const txt = '★'.repeat(t.stars);
         ctx.strokeText(txt, w.x + ox, w.y + oy - 100);
-        ctx.fillStyle = '#ff4a3a';
+        ctx.fillStyle = '#f2c94c';
         ctx.fillText(txt, w.x + ox, w.y + oy - 100);
       }
       if (t.current) {
