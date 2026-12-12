@@ -446,6 +446,68 @@ describe('水浒大富翁 · 靖康以后战役', () => {
   });
 });
 
+describe('水浒大富翁 · 满江红坐牢看是谁关的', () => {
+  const at = (n: string) => BIG_BOARD.findIndex((t) => t.name === n);
+  it('金区被拿归金兵关：星数、打点、降星都看金国；宋区被拿看宋廷', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 31, board: 'big', jk: 'late' });
+    const i = at('蓟州'), p = g.s.players[0];
+    g.s.fronts = [];
+    g.s.zone = { [i]: 'jin' };
+    p.rep.gov = 3;
+    p.rep.jin = -3;
+    p.pos = i;
+    g.sendToJail(0);
+    expect(p.jailBy).toBe('jin');
+    expect(g.jailStars(0)).toBe(3);
+    expect(g.stars(0)).toBe(3);
+    const bailJin = g.bailCost(0);
+    g.jailEase(0);
+    expect(p.rep.jin).toBe(-2);
+    expect(p.rep.gov).toBe(3);
+    // 同样的声望，在宋区被拿：宋廷 +3 不算通缉，金国 -3 也不算细作，零星
+    const q = g.s.players[1];
+    q.rep.gov = 3;
+    q.rep.jin = -3;
+    q.pos = at('江州');
+    g.sendToJail(1);
+    expect(q.jailBy).toBe('song');
+    expect(g.jailStars(1)).toBe(0);
+    expect(g.bailCost(1)).toBeLessThan(bailJin);
+  });
+
+  it('通缉分宋廷、金兵两份：押纲、送官、花钱消灾各看各的', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 33, board: 'big', jk: 'late' });
+    const p = g.s.players[0];
+    g.s.fronts = [];
+    p.rep.gov = 1;
+    p.rep.jin = -2;
+    expect(g.sideCharge(0, 'song').stars).toBe(0);
+    expect(g.sideCharge(0, 'jin').stars).toBe(2);
+    g.sideEase(0, 'jin', 2);
+    expect(p.rep.jin).toBe(0);
+    expect(p.rep.gov).toBe(1);
+    p.rep.gov = 4;
+    expect(g.sideCharge(0, 'jin')).toEqual({ stars: 2, spy: true });
+    g.sideEase(0, 'jin');
+    expect(p.rep.gov).toBe(3);
+    expect(g.sideAt(at('江州'))).toBe('song');
+  });
+
+  it('宋区关押的金国细作：降星扣金国', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 32, board: 'big', jk: 'late' });
+    const p = g.s.players[0];
+    g.s.fronts = [];
+    p.rep.gov = 0;
+    p.rep.jin = 4;
+    p.pos = at('江州');
+    g.sendToJail(0);
+    expect(g.jailStars(0)).toBe(3);
+    g.jailEase(0);
+    expect(p.rep.jin).toBe(3);
+    expect(p.rep.gov).toBe(0);
+  });
+});
+
 describe('水浒大富翁 · 靖康以后由盛转衰', () => {
   const at = (n: string) => BIG_BOARD.findIndex((t) => t.name === n);
   it('括钱按金区地产收、金国 +2 减半；花石纲停了、开前线军饷', () => {

@@ -151,8 +151,10 @@ export const convoyMethods = {
     const refs = MISSIONS.map((m, k) => k).filter((k) => MISSIONS[k].from === name && missionOpen(MISSIONS[k], this.s.round, this.s));
     const ref = refs.length ? refs[Math.floor(this.rand() * refs.length)] : -1;
     // 负责人 2026-12-06：李逵不押运，只劫纲
-    if (!this.open('convoy') || ref < 0 || p.convoy || p.hero === 'likui' || this.wanted(who) || this.rand() >= 0.5) return 'go';
+    if (!this.open('convoy') || ref < 0 || p.convoy || p.hero === 'likui' || this.rand() >= 0.5) return 'go';
     const m = MISSIONS[ref];
+    // 被通缉的不托付（负责人 2026-12-12：满江红里宋纲看宋廷的通缉，金纲看金兵的通缉）
+    if (this.sideCharge(who, convoyRep(this.s, m) === 'jin' ? 'jin' : 'song').stars) return 'go';
     // 金纲要金国声望不为负才肯托付（负责人 2026-12-12）
     if (convoyRep(this.s, m) === 'jin' && p.rep.jin < 0) return 'go';
     const options = [{ key: 'self', label: '自己押运' }, { key: 'no', label: '不接' }];

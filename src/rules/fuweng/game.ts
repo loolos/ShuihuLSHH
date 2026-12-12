@@ -398,7 +398,7 @@ export class Fuweng {
     const dbl = n === 2 && s.dice[0] === s.dice[1];
     if (p.jail) {
       // 负责人 2026-12-05：被通缉的，对子的点数还得不小于通缉星数才出得去
-      const stars = this.wanted(s.turn);
+      const stars = this.jailStars(s.turn);
       // 沦陷战期间：没掷出够格的对子，还有一样大的机会趁乱跑出去（对子够格的机会 (7 − 星数) / 36）
       const chaos = this.fallWar() && !(dbl && s.dice[0] >= stars) && this.rand() < (7 - Math.max(1, stars)) / 36 * (FALL_JAIL_MUL - 1);
       if (chaos) {
@@ -420,7 +420,7 @@ export class Fuweng {
       // 负责人 2026-12-05：每坐满两回合牢，通缉降一星（最多降到一星）
       if ((p.jail - 1) % 2 === 0 && stars > 1) {
         this.log(`${p.name}在牢里吃了两回合官司，罪减一等。`);
-        this.repFx(s.turn, 'gov', 1);
+        this.jailEase(s.turn);
       }
       s.phase = 'done';
       s.again = false;
@@ -851,8 +851,8 @@ export class Fuweng {
     } else if (p.jail && this.open('power') && this.rand() < (JAILBREAK_P[p.rep.lulin] ?? 0) * (this.fallWar() ? FALL_JAIL_MUL : 1)) {
       // 绿林 +3 以上：山寨兄弟劫牢，出狱照常掷骰，通缉加一星（负责人 2026-12-05）
       p.jail = 0;
-      this.event(s.turn, '劫牢', `${p.name}的山寨兄弟夜里打进牢城营，把他劫了出来。官府又记下一桩罪。`);
-      this.repFx(s.turn, 'gov', -1);
+      this.event(s.turn, '劫牢', `${p.name}的山寨兄弟夜里打进牢城营，把他劫了出来。${this.jailSide(s.turn) === 'jin' ? '金兵' : '官府'}又记下一桩罪。`);
+      this.repFx(s.turn, this.jailRep(s.turn), -1);
     }
     s.phase = 'start';
     s.dice = [];

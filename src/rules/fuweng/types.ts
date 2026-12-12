@@ -19,6 +19,8 @@ export interface Player {
   pos: number;
   /** 0 = 自由；>0 = 在牢城营，已坐了几回合（1 起） */
   jail: number;
+  /** 满江红：谁关的（金区被拿的归金兵，别处归宋廷；负责人 2026-12-12） */
+  jailBy?: 'song' | 'jin';
   out: boolean;
   /** 吴用剩下的重掷次数 */
   rerolls: number;
