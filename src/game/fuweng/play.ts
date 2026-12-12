@@ -110,6 +110,22 @@ export const playMethods = {
 
   /** 播放一串事件：骰子、走棋、抽卡、记录 */
   async play(this: FuwengUI, beats: Beat[], epoch: number) {
+    // 画面出了错也接着往下走，不能把整局卡死（负责人 2026-12-12：卡住了没有掷骰按钮）
+    try {
+      await this.playBeats(beats, epoch);
+    } catch (e) {
+      console.error(e);
+      const g = this.g;
+      this.walk = null;
+      if (g && epoch === this.epoch) {
+        this.shownPos = g.s.players.map((p) => p.pos);
+        this.shownCash = g.s.players.map((p) => p.cash);
+        this.render();
+      }
+    }
+  },
+
+  async playBeats(this: FuwengUI, beats: Beat[], epoch: number) {
     const g = this.g!;
     for (const b of beats) {
       if (epoch !== this.epoch) return;

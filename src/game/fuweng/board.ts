@@ -953,7 +953,10 @@ export class FuwengBoard {
 
 /** 两块地之间走一步时的朝向（同 battle 的约定：x 增 3、x 减 1、y 增 2、y 减 0） */
 export function facingBetween(a: number, b: number): number {
-  const p = SPOTS[a].stand, q = SPOTS[b].stand;
+  // 格子棋盘读档接着玩时地图还没画过，SPOTS 还是开局默认的小棋盘（28 格）：朝向只有地图用得上，找不到就随便给一个
+  // （负责人 2026-12-12：大棋盘走到 28 格以后卡住，没有掷骰按钮）
+  const p = SPOTS[a]?.stand, q = SPOTS[b]?.stand;
+  if (!p || !q) return 2;
   const dx = q.x - p.x, dy = q.y - p.y;
   if (Math.abs(dx) >= Math.abs(dy)) return dx > 0 ? 3 : 1;
   return dy > 0 ? 2 : 0;
