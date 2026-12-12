@@ -115,6 +115,8 @@ export const WAR_HEART: Partial<Record<HeroId, number>> = {
   songjiang: 3, wusong: 2, linchong: 2, luzhishen: 2, likui: 2, huarong: 2, ruan: 1, daizong: 1, wuyong: 0, chaijin: 0, shiqian: -1,
 };
 export const WAR_HEART_PT = 60;
+/** 心向宋到几点起，拿金国 +2 以上的人「锄奸」+1（负责人 2026-12-12） */
+export const TRAITOR_HEART = 2;
 /** 只能帮宋的好汉 */
 export const SONG_ONLY: HeroId[] = ['songjiang'];
 

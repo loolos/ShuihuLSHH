@@ -574,6 +574,25 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     expect(g.loyal(0)).toBe(false);
   });
 
+  it('细作也算通缉星，心向宋的好汉锄奸 +1', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
+    g.s.round = JK_START + 5;
+    const song = BIG_BOARD.findIndex((t, i) => t.kind === 'town' && zoneOf(g.s, i) === 'song');
+    expect(song).toBeGreaterThanOrEqual(0);
+    const q = g.s.players[1];
+    q.pos = song; q.rep.gov = 0; q.rep.jin = 3;
+    expect(g.wanted(1)).toBe(0);
+    expect(g.stars(1)).toBe(2);
+    q.rep.jin = 1;
+    expect(g.stars(1)).toBe(0);
+    q.rep.jin = 2;
+    g.s.players[0].hero = 'linchong';
+    const fb = { kind: 'bounty', def: 1, atk: 0, defs: [], atks: [], resume: 0, at: 0 } as any;
+    expect(g.fightPower(fb).aParts).toContain('锄奸 +1');
+    g.s.players[0].hero = 'shiqian';
+    expect(g.fightPower(fb).aParts).not.toContain('锄奸 +1');
+  });
+
   it('全图地少 3 块以上的那边出手战功多 1 点', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
     g.s.round = JK_START + 5;

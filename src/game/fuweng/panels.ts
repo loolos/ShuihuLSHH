@@ -74,7 +74,7 @@ export const panelMethods = {
         const tok = el('span', `fw-token${k === focus ? ' cur' : ''}`);
         tok.style.borderColor = SEAT_COLORS[k];
         tok.append(this.faceImg(heroOf(p.hero), 'fw-token-face'));
-        const stars = g.wanted(k);
+        const stars = g.stars(k);
         if (stars) tok.append(el('span', `fw-token-star${g.localRep(p.pos) === 'jin' ? ' jin' : ''}`, '★'.repeat(stars)));
         if (p.convoy) tok.append(el('span', 'fw-token-flag', MISSIONS[p.convoy.m].name[0]));
         toks.append(tok);
@@ -578,7 +578,7 @@ export const panelMethods = {
       if (open) {
         txt.append(
           el('div', 'fw-tags', `${tags}${p.out ? '' : ` · 身家 ${g.worth(k)}`}`),
-          this.repLine(p.rep, g.wanted(k), g.localRep(p.pos) === 'jin'),
+          this.repLine(p.rep, g.stars(k), g.localRep(p.pos) === 'jin'),
           el('div', 'fw-skill', `【${h.skill}】${h.text}`),
         );
       }
