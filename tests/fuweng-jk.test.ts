@@ -513,6 +513,30 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     if (free >= 0) expect(g.canHunt(0, free)).toBe(false);
   });
 
+  it('拉锯战宋军袭扰：花 1 点宋廷，拆别家金区的一级楼拿一半楼钱', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
+    g.s.round = JK_START + 60;
+    g.s.fronts = [];
+    g.s.stale = true;
+    const i = BIG_BOARD.findIndex((t) => t.name === '大名府');
+    g.s.zone = { ...(g.s.zone ?? {}), [i]: 'jin' };
+    g.s.owner[i] = 2; g.s.level[i] = 2;
+    delete g.s.ruin?.[i];
+    const p = g.s.players[0];
+    p.pos = i; p.rep.gov = 2; p.rep.jin = 0;
+    g.s.turn = 0;
+    const c = p.cash, pay = g.lootPay(i);
+    expect(g.offerJin(0)).toBe('ask');
+    g.s.phase = 'choice';
+    g.choose(g.s.prompt!.options.findIndex((x) => x.key === 'sloot'));
+    expect(g.s.level[i]).toBe(1);
+    expect(p.rep.gov).toBe(1);
+    expect(p.cash).toBe(c + pay);
+    g.s.stale = false;
+    p.rep.gov = 3;
+    expect(g.offerJin(0)).toBe('go');
+  });
+
   it('金区自家州县花 1 点金国白盖一级楼', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
     g.s.round = JK_START + 10;
