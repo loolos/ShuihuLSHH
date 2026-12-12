@@ -6,7 +6,7 @@ import { HERO_POWER, HEROES } from '../../rules/fuweng/index.ts';
 export type TipId =
   | 'basics' | 'heroes' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'
   | 'mission' | 'rob' | 'robResult' | 'bounty' | 'raid' | 'jailRaid' | 'festival' | 'buildTop' | 'buildExpand' | 'repair' | 'innTrick' | 'kuaihuolin' | 'tiger' | 'charge' | 'bribe' | 'raze' | 'smuggle'
-  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'jk' | 'jkWar' | 'jkBar' | 'jkFight' | 'jkDonate' | 'jkCatch' | 'jkSwitch' | 'jkLoyal' | 'jkTax' | 'jkFall' | 'jkStale' | 'jkKeep' | 'jkReward' | 'jkRuin' | 'jkJail' | 'jkSpy' | 'jkStars' | 'jkLocal' | 'jkJinZone' | 'jkFree' | 'jkDecline' | 'jkKuo' | 'jkFire' | 'jkHist' | 'jkConvoy' | 'jkSalt' | 'jkJin' | 'jkHuarong' | 'jkRuan' | 'jkLinchong' | 'jkLu' | 'jkSong' | 'breakout' | 'dodge' | 'hide' | 'water' | 'atone' | 'inns' | 'jiama' | 'willow';
+  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'jk' | 'jkWar' | 'jkBar' | 'jkFight' | 'jkDonate' | 'jkCatch' | 'jkSwitch' | 'jkLoyal' | 'jkTax' | 'jkFall' | 'jkStale' | 'jkKeep' | 'jkReward' | 'jkRuin' | 'jkJail' | 'jkSpy' | 'jkStars' | 'jkLocal' | 'jkJinZone' | 'jkFree' | 'jkDecline' | 'jkKuo' | 'jkFire' | 'jkHist' | 'jkConvoy' | 'jkZhaofu' | 'jkSalt' | 'jkJin' | 'jkHuarong' | 'jkRuan' | 'jkLinchong' | 'jkLu' | 'jkSong' | 'breakout' | 'dodge' | 'hide' | 'water' | 'atone' | 'inns' | 'jiama' | 'willow';
 
 export interface Tip {
   id: TipId;
@@ -392,6 +392,13 @@ export const TIPS: Tip[] = [
     lines: [
       '大事照历史月份来，会推战力条，有的还给钱或烧楼。',
       '靖康以前的事件、锦囊、传闻（高俅、招安、征方腊……）都停了。',
+    ],
+  },
+  {
+    id: 'jkZhaofu', title: '满江红：招抚无主地',
+    lines: [
+      '停在无主之地（山寨也算），宋廷或金国 +4 以上可以花 4 点招抚，这块地归宋区或金区。',
+      '地是别家的，还能同时按地价 1.3 倍加楼钱、两次过路银强买下来。',
     ],
   },
   {

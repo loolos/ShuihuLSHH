@@ -1,6 +1,6 @@
 // 水浒大富翁·靖康以后（§15.43）
 import { describe, expect, it } from 'vitest';
-import { DRILL_PAY, DRILL_PTS, SONGJIANG_SHARE, BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, JK_HERO_START, ALMS_GAP, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
+import { DRILL_PAY, DRILL_PTS, SONGJIANG_SHARE, BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, JK_HERO_START, ALMS_GAP, ZHAOFU_COST, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
 
 const seats = (n: number) => (['songjiang', 'wusong', 'linchong', 'luzhishen', 'wuyong', 'daizong', 'shiqian', 'chaijin'] as const).slice(0, n).map((hero) => ({ hero, human: false }));
 
@@ -1108,6 +1108,34 @@ describe('水浒大富翁 · 抗金降金', () => {
       const g = new Fuweng({ seats: seats(4), rounds: 0, seed, board: 'big', jk: 'late' });
       for (const f of g.s.fronts ?? []) for (const i of f.tiles) expect(g.s.owner[i]).toBe(null);
     }
+  });
+
+  it('招抚无主地：花 4 点归宋 / 归金，别家的地还能强买；山寨也行', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 9, board: 'big', jk: 'late' });
+    const at = (n: string) => BIG_BOARD.findIndex((t) => t.name === n);
+    const cz = at('祝家庄'), camp = BIG_BOARD.findIndex((t) => t.kind === 'camp');
+    const p = g.s.players[0];
+    g.s.fronts = [];
+    p.pos = cz; p.rep.gov = 4; p.rep.jin = 4; p.cash = 9000;
+    g.s.owner[cz] = 1; g.s.level[cz] = 2;
+    expect(zoneOf(g.s, cz)).toBe('free');
+    expect(g.offerJin(0)).toBe('ask');
+    const keys = g.s.prompt!.options.map((o: { key: string }) => o.key);
+    expect(keys).toEqual(expect.arrayContaining(['zsong', 'zsong:buy', 'zjin', 'zjin:buy']));
+    const cost = g.zhaofuCost(cz), c1 = g.s.players[1].cash;
+    g.s.phase = 'choice';
+    g.choose(keys.indexOf('zjin:buy'));
+    expect(zoneOf(g.s, cz)).toBe('jin');
+    expect(g.s.owner[cz]).toBe(0);
+    expect(p.rep.jin).toBe(4 - ZHAOFU_COST);
+    expect(g.s.players[1].cash).toBe(c1 + cost);
+    // 山寨也能招抚
+    g.s.phase = 'start'; g.s.prompt = null;
+    p.pos = camp;
+    expect(g.offerJin(0)).toBe('ask');
+    g.s.phase = 'choice';
+    g.choose(g.s.prompt!.options.findIndex((o: { key: string }) => o.key === 'zsong'));
+    expect(zoneOf(g.s, camp)).toBe('song');
   });
 
   it('满江红里纲名标明宋纲、金纲', () => {

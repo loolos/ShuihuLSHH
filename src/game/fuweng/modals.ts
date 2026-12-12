@@ -65,7 +65,8 @@ export const modalMethods = {
       }
       if (ask?.kind === 'jin') {
         if (ask.options.some((o) => o.key === 'sink')) due.add('jkRuan');
-        if (ask.options.some((o) => o.key !== 'sink' && o.key !== 'no')) due.add('jkJin');
+        if (ask.options.some((o) => o.key.startsWith('z'))) due.add('jkZhaofu');
+        if (ask.options.some((o) => o.key !== 'sink' && o.key !== 'no' && !o.key.startsWith('z'))) due.add('jkJin');
       }
       if (p.warPts && p.warPts[0] + p.warPts[1] > 0) due.add('jkSwitch');
       if (g.loyal(me)) due.add('jkLoyal');
