@@ -27,7 +27,7 @@ import { warMethods } from './war.ts';
 import type { Beat, GameOptions, GameState, Player, Prompt, StepResult } from './types.ts';
 
 /** 直接从靖康以后开局：分出去的州县占几成、楼最高几级（负责人 2026-12-11） */
-export const JK_DEAL_SHARE = 0.85, JK_DEAL_TOP = 4;
+export const JK_DEAL_SHARE = 0.85, JK_DEAL_TOP = 4, JK_CASH_BONUS = 1000;
 
 export class Fuweng {
   s: GameState;
@@ -181,10 +181,22 @@ export class Fuweng {
       const ls = [...lv].sort(() => this.rand() - 0.5);
       tiles.forEach((i, j) => (s.level[i] = Math.min(ls[j] ?? 0, maxLevelOf(i))));
     });
+    // 酒店、山寨也分（负责人 2026-12-12）：每家 ⌊总数 ÷ 人数⌋ 处，随机蛇形，空地
+    const spots = BOARD.map((t, i) => ({ t, i })).filter(({ t }) => (t.kind === 'inn' || t.kind === 'camp') && !first.has(t.name)).sort(() => this.rand() - 0.5);
+    const per2 = Math.floor(spots.length / n);
+    for (let r = 0; r < per2; r++) {
+      const seq = r % 2 ? [...order].reverse() : order;
+      for (const k of seq) {
+        const pick = spots.find(({ i }) => s.owner[i] === null);
+        if (pick) s.owner[pick.i] = k;
+      }
+    }
+    // 开局现银多给（负责人 2026-12-12）
+    s.players.forEach((p) => (p.cash += JK_CASH_BONUS));
     // 地价不一样的差额用现银补齐（只补分到的地，柴进本来多带的钱照旧）
     const top = Math.max(...s.players.map((_, k) => this.estateOf(k)));
     s.players.forEach((p, k) => (p.cash += top - this.estateOf(k)));
-    this.log(`开局分了家产：每家 ${per} 块州县，楼从空地到${LEVEL_NAMES[JK_DEAL_TOP]}高高低低，每家的层数一样；地价和楼钱少的多给现银补齐，剩下 ${all.length - per * n} 块还空着（${[...first].join('、')}马上要打仗，没人要）。`);
+    this.log(`开局分了家产：每家 ${per} 块州县、${per2} 处酒店山寨，楼从空地到${LEVEL_NAMES[JK_DEAL_TOP]}高高低低，每家的层数一样；地价和楼钱少的多给现银补齐，剩下 ${all.length - per * n} 块还空着（${[...first].join('、')}马上要打仗，没人要）。`);
   }
 
   /** 这一局打了几轮（直接从靖康以后开局的从第 97 轮算第 1 轮） */
