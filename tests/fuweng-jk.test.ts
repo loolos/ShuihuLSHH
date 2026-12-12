@@ -87,7 +87,7 @@ describe('水浒大富翁 · 靖康以后各区声望', () => {
     expect(g.lawAt(0, at('石碣村')).stars).toBe(0);
   });
 
-  it('金区金国 +2、无主区绿林 +2 过路银九折；出了宋区商帮减半', () => {
+  it('金区金国 +2 过路银九折；无主区被乱兵劫、钱不归地主，绿林高劫得少；出了宋区商帮减半', () => {
     const g = mk(), p = g.s.players[0];
     const ji = at('蓟州'), sj = at('石碣村'), jz = at('江州');
     for (const i of [ji, sj, jz]) g.s.owner[i] = 1;
@@ -96,8 +96,17 @@ describe('水浒大富翁 · 靖康以后各区声望', () => {
     p.rep.jin = 2;
     expect(g.rentDue(0, ji)).toBe(Math.ceil(base(ji) * 0.9));
     expect(g.rentDue(0, jz)).toBe(base(jz));
+    p.rep.lulin = 0;
+    expect(g.rentDue(0, sj)).toBe(base(sj));
     p.rep.lulin = 2;
-    expect(g.rentDue(0, sj)).toBe(Math.ceil(base(sj) * 0.9));
+    expect(g.rentDue(0, sj)).toBe(Math.ceil(base(sj) * 0.7));
+    p.rep.lulin = 5;
+    expect(g.rentDue(0, sj)).toBe(Math.ceil(base(sj) * 0.25));
+    p.hero = 'songjiang';
+    const c0 = p.cash, c1 = g.s.players[1].cash;
+    g.payRent(0, sj);
+    expect(p.cash).toBe(c0 - Math.ceil(base(sj) * 0.25));
+    expect(g.s.players[1].cash).toBe(c1);
     p.rep.shang = 5;
     expect(g.shangAt(0, jz)).toBe(5);
     expect(g.shangAt(0, ji)).toBe(2);

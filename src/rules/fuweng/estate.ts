@@ -26,6 +26,8 @@ export const OWN_RENT_SHARE = 0.25;
 
 /** 靖康以后各区声望够了过路银打几折（§15.43） */
 export const ZONE_RENT_RATE = 0.9;
+/** 满江红·无主区（负责人 2026-12-12）：山寨以外别人的地，停下的人被乱兵劫走过路银那么多，钱不归地主；绿林每 +1 少劫 15%，最少劫两成半 */
+export const FREE_ROB_PER_LULIN = 0.15, FREE_ROB_MIN = 0.25;
 
 export const estateMethods = {
   /** 某组的格子 */
@@ -98,16 +100,24 @@ export const estateMethods = {
     let n = this.rent(i, s.dice.reduce((a, b) => a + b, 0) || 7);
     if (t.kind === 'camp' && p.rep.lulin >= 2) n = Math.ceil(n / 2);
     if (s.players[o].jail) n = Math.ceil(n / 2);
+    const fr = this.freeRob(who, i);
+    if (fr) return Math.ceil(this.rent(i, s.dice.reduce((a, b) => a + b, 0) || 7) * fr);
     const zr = this.zoneRent(who, i);
     if (zr) n = Math.ceil(n * ZONE_RENT_RATE);
     return n;
+  },
+
+  /** 满江红·无主区（山寨除外）：停在别人的地上被乱兵劫，返回劫走过路银的几成；不是这种地返回 0 */
+  freeRob(this: Fuweng, who: number, i: number): number {
+    const s = this.s, o = s.owner[i];
+    if (o === null || o === who || BOARD[i].kind === 'camp' || zoneOf(s, i) !== 'free') return 0;
+    return Math.max(FREE_ROB_MIN, 1 - FREE_ROB_PER_LULIN * Math.max(0, s.players[who].rep.lulin));
   },
 
   /** 靖康以后（§15.43）：金区金国 +2 以上、无主区（山寨除外，山寨另有绿林减半）绿林 +2 以上过路银九折；返回说法，不打折返回空串 */
   zoneRent(this: Fuweng, who: number, i: number): string {
     const p = this.s.players[who], z = zoneOf(this.s, i);
     if (z === 'jin' && p.rep.jin >= 2) return `金人认得${p.name}，过路银打九折。`;
-    if (z === 'free' && BOARD[i].kind !== 'camp' && p.rep.lulin >= 2) return `无主之地绿林说了算，${p.name}过路银打九折。`;
     return '';
   },
 
@@ -120,6 +130,18 @@ export const estateMethods = {
     }
     const roll = s.dice.reduce((a, b) => a + b, 0);
     let n = this.rent(i, roll);
+    const fr = this.freeRob(who, i);
+    if (fr) {
+      n = Math.ceil(n * fr);
+      if (p.hero === 'shiqian' && this.rand() < SHIQIAN_DODGE) {
+        this.log(`无主之地乱兵横行，${p.name}飞檐走壁躲过去了，一文没丢。`, who);
+        return;
+      }
+      const cut = p.rep.lulin > 0 ? `（绿林 +${p.rep.lulin}，乱兵认得几分，少劫了些）` : '';
+      this.log(`${t.name}是无主之地，乱兵横行，${p.name}被劫走 ${n} 两${cut}，${owner.name}一文也收不到。`, who);
+      this.charge(who, n, null, 0);
+      return;
+    }
     if (t.kind === 'camp' && p.rep.lulin >= 2) {
       n = Math.ceil(n / 2);
       this.log(`山上认得${p.name}是绿林兄弟，过路银减半。`, who);
