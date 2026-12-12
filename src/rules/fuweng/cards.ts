@@ -1,6 +1,6 @@
 // 水浒大富翁（§15.42）：锦囊、江湖传闻两副牌（效果在 fx.ts 的 applyFx）。
 import type { Deck } from './board.ts';
-import type { Fx } from './events.ts';
+import { JK_END_OLD, type Fx } from './events.ts';
 
 export interface Card {
   title: string;
@@ -12,6 +12,8 @@ export interface Card {
   then?: Fx[];
   /** 从第几轮起才会抽到（之前放回牌底） */
   from?: number;
+  /** 到第几轮为止（靖康以前才有的事，满江红里不再抽到） */
+  until?: number;
 }
 
 export const CARDS: Record<Deck, Card[]> = {
@@ -22,15 +24,15 @@ export const CARDS: Record<Deck, Card[]> = {
     { title: '柴大官人的书信', text: '柴进修书给牢城管营，留着可免一次牢狱。', fx: { t: 'pardon' } },
     { title: '风雪山神庙', text: '草料场起火，连夜往回奔。后退 3 步。', fx: { t: 'back', n: 3 } },
     { title: '清风寨赏灯', text: '元宵节到清风寨看灯。前往清风寨。掷 1、2 点被刘高的老婆认出来，官府 -1；掷 6 点花荣请酒，绿林 +1。', fx: { t: 'goto', name: '清风寨' }, then: [{ t: 'roll', title: '清风寨看灯', outcomes: [{ min: 1, max: 2, notHero: 'huarong', text: '刘高的老婆在灯下认出了你，一声喊叫，刘知寨的军汉把你拿去吃了一顿打。官府 -1。', fx: [{ t: 'rep', f: 'gov', n: -1 }] }, { min: 6, max: 6, text: '花知寨请到寨里吃酒叙旧。绿林 +1。', fx: [{ t: 'rep', f: 'lulin', n: 1 }] }] }] },
-    { title: '高太尉陷害', text: '误入白虎节堂。罚银 150 两（堆到黄泥冈）。', fx: { t: 'pay', n: 150 } },
+    { until: JK_END_OLD, title: '高太尉陷害', text: '误入白虎节堂。罚银 150 两（堆到黄泥冈）。', fx: { t: 'pay', n: 150 } },
     { title: '大闹五台山', text: '醉打山门，要赔修缮钱。每一级建筑付 25 两。', fx: { t: 'repair', n: 25 } },
     { title: '浪里白条', text: '张顺在浔阳江上等你。前往浔阳楼，和他比比水性：掷 1、2 点被按进江里，歇一回合；掷 5、6 点不打不相识，绿林 +1。', fx: { t: 'goto', name: '浔阳楼' }, then: [{ t: 'roll', title: '江上比水性', outcomes: [{ min: 0, max: 0, hero: 'likui', text: '李逵抢了渔船的鱼，被张顺引下江去按在水里灌了一肚子水；宋江、戴宗赶来劝住，两人倒成了兄弟。歇一回合，绿林 +1。', fx: [{ t: 'skip' }, { t: 'rep', f: 'lulin', n: 1 }] }, { min: 1, max: 2, text: '张顺把你引下江去，按在水里灌了一肚子江水。歇一回合。', fx: [{ t: 'skip' }] }, { min: 5, max: 6, text: '水里斗了个平手，不打不相识，张顺请你到琵琶亭吃鱼。绿林 +1。', fx: [{ t: 'rep', f: 'lulin', n: 1 }] }] }] },
     { title: '七星聚义', text: '晁盖、吴用聚齐好汉。每位好汉送你 50 两。', fx: { t: 'collectEach', n: 50 } },
     { title: '梁山招兵', text: '投奔山寨入伙。前往前方最近的山寨，不是自家的就拜山头，绿林 +1。', fx: { t: 'nearestCamp' } },
-    { title: '东京献艺', text: '御街卖艺得了 30 两赏钱。前往东京。掷 6 点像高俅那样被端王看中，官府 +1。', fx: { t: 'goto', name: '东京' }, then: [{ t: 'gain', n: 30 }, { t: 'roll', title: '御街献艺', outcomes: [{ min: 6, max: 6, text: '一脚气毬踢得好，被端王府的人看中，荐到了衙门里。官府 +1。', fx: [{ t: 'rep', f: 'gov', n: 1 }] }] }] },
+    { until: JK_END_OLD, title: '东京献艺', text: '御街卖艺得了 30 两赏钱。前往东京。掷 6 点像高俅那样被端王看中，官府 +1。', fx: { t: 'goto', name: '东京' }, then: [{ t: 'gain', n: 30 }, { t: 'roll', title: '御街献艺', outcomes: [{ min: 6, max: 6, text: '一脚气毬踢得好，被端王府的人看中，荐到了衙门里。官府 +1。', fx: [{ t: 'rep', f: 'gov', n: 1 }] }] }] },
     { title: '汴河纲船', text: '搭上汴河的纲船贩货进京，沿路客商都认得你了。前往东京，商帮 +1。', fx: { t: 'goto', name: '东京' }, also: [{ t: 'rep', f: 'shang', n: 1 }] },
     { title: '抢了行市', text: '压价抢了同行的大主顾，行会里都说你不讲规矩。商帮 -1。', fx: { t: 'rep', f: 'shang', n: -1 } },
-    { title: '入中粮草', text: '替朝廷往边地运了一批粮草，官府拿盐引抵价。得盐引 2 张。', fx: { t: 'yin', n: 2 } },
+    { until: JK_END_OLD, title: '入中粮草', text: '替朝廷往边地运了一批粮草，官府拿盐引抵价。得盐引 2 张。', fx: { t: 'yin', n: 2 } },
   ],
   chuanwen: [
     { title: '景阳冈打虎', text: '阳谷县悬赏捕虎，你也分得赏银 120 两。', fx: { t: 'gain', n: 120 } },
@@ -46,13 +48,13 @@ export const CARDS: Record<Deck, Card[]> = {
     { title: '江湖救急', text: '路上救了一位好汉，他送你一张柴大官人的书信。', fx: { t: 'pardon' } },
     { title: '卖枣贩子', text: '跟着枣贩子把一车枣子卖完了，同行都认了你。得 50 两，商帮 +1。', fx: { t: 'gain', n: 50 }, also: [{ t: 'rep', f: 'shang', n: 1 }] },
     { title: '赊欠货款', text: '赊了客商的货迟迟没还，被告到了行会。商帮 -1。', fx: { t: 'rep', f: 'shang', n: -1 } },
-    { title: '蔡京改钞法', text: '蔡太师又改了盐钞法，旧盐引只认一半。各家的盐引作废一半。', fx: { t: 'saltCut' } },
+    { until: JK_END_OLD, title: '蔡京改钞法', text: '蔡太师又改了盐钞法，旧盐引只认一半。各家的盐引作废一半。', fx: { t: 'saltCut' } },
     { title: '劫富济贫', text: '梁山好汉替天行道，从身家最多的那家取走一成现银，平分给身家最少的两家。', fx: { t: 'robin' } },
-    { title: '方田均税', text: '蔡太师推行方田均税法，派人丈量各家田产。每家按地产（地价加建筑）交五分税，其中四分之一运往黄泥冈。', fx: { t: 'landTax' } },
+    { until: JK_END_OLD, title: '方田均税', text: '蔡太师推行方田均税法，派人丈量各家田产。每家按地产（地价加建筑）交五分税，其中四分之一运往黄泥冈。', fx: { t: 'landTax' } },
     // 兵灾摊派（负责人 2026-12-11：让钱流出去，越到靖康越重）
-    { title: '方腊起事', text: '方腊在睦州造反，朝廷调兵南征，向各家摊派军饷：每家交身家的一成。', fx: { t: 'levy', pct: 0.1 }, from: 37 },
-    { title: '征辽括钱', text: '童贯联金伐辽，户部括天下钱粮：每家交身家的一成。', fx: { t: 'levy', pct: 0.1 }, from: 49 },
+    { until: JK_END_OLD, title: '方腊起事', text: '方腊在睦州造反，朝廷调兵南征，向各家摊派军饷：每家交身家的一成。', fx: { t: 'levy', pct: 0.1 }, from: 37 },
+    { until: JK_END_OLD, title: '征辽括钱', text: '童贯联金伐辽，户部括天下钱粮：每家交身家的一成。', fx: { t: 'levy', pct: 0.1 }, from: 49 },
     { title: '金兵南下', text: '金兵铁骑南下，京城告急，各路勤王都要钱粮：每家交身家的一成半。', fx: { t: 'levy', pct: 0.15 }, from: 61 },
-    { title: '西夏用兵', text: '西边打仗，边地缺粮，盐引行价涨 40 两。', fx: { t: 'saltPrice', n: 40 } },
+    { until: JK_END_OLD, title: '西夏用兵', text: '西边打仗，边地缺粮，盐引行价涨 40 两。', fx: { t: 'saltPrice', n: 40 } },
   ],
 };

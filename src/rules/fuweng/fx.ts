@@ -45,14 +45,15 @@ export const fxMethods = {
 
   drawCard(this: Fuweng, who: number, deck: Deck): void {
     const s = this.s;
-    if (!s.decks[deck].length) s.decks[deck] = this.shuffle(CARDS[deck].length);
-    // 盐引还没开放：跟盐有关的卡放回牌底，换下一张
-    // 还没到年份的卡（兵灾摊派）也一样放回牌底
-    for (let k = 0; k < s.decks[deck].length; k++) {
-      const c = CARDS[deck][s.decks[deck][0]];
-      if (!(c.from && s.round < c.from) && (this.open('salt') || ![c.fx, ...(c.also ?? [])].some(isSaltFx))) break;
-      s.decks[deck].push(s.decks[deck].shift()!);
-    }
+    // 盐引还没开放（或已作废）：跟盐有关的卡放回牌底，换下一张
+    // 还没到年份的卡（兵灾摊派）、已经过时的卡（靖康以前的事）也一样放回牌底
+    const ok = (k: number) => {
+      const c = CARDS[deck][k];
+      return !(c.from && s.round < c.from) && !(c.until && s.round > c.until) && (this.open('salt') || ![c.fx, ...(c.also ?? [])].some(isSaltFx));
+    };
+    // 剩下的牌都抽不得，就重新洗一副
+    if (!s.decks[deck].some(ok)) s.decks[deck] = this.shuffle(CARDS[deck].length);
+    while (!ok(s.decks[deck][0])) s.decks[deck].push(s.decks[deck].shift()!);
     const c = CARDS[deck][s.decks[deck].shift()!];
     this.beats.push({ t: 'card', who, deck, card: { ...c, text: this.infText(c.text) } });
     for (const f of c.also ?? []) this.applyFx(who, f);
