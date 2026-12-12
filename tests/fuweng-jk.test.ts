@@ -501,6 +501,27 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(g.fallWar()).toBe(false);
   });
 
+  it('在某地犯事、立功按所在区：宋区宋廷、金区金国、无主区不动', () => {
+    const { g, p, ji, gt } = jinGame();
+    const song = BIG_BOARD.findIndex((t) => t.name === '江州'), free = BIG_BOARD.findIndex((t) => t.name === '石碣村');
+    g.s.zone = { ...g.s.zone, [song]: 'song', [free]: 'free' };
+    expect(g.localRep(ji)).toBe('jin');
+    expect(g.localRep(song)).toBe('gov');
+    expect(g.localRep(free)).toBe(null);
+    Object.assign(p.rep, { gov: 0, jin: 0 });
+    p.pos = ji; g.applyFx(1, { t: 'rep', f: 'gov', n: -1 });
+    expect(p.rep).toMatchObject({ gov: 0, jin: -1 });
+    p.pos = free; g.applyFx(1, { t: 'rep', f: 'gov', n: -1 });
+    expect(p.rep).toMatchObject({ gov: 0, jin: -1 });
+    p.pos = song; g.localFx(1, -1);
+    expect(p.rep).toMatchObject({ gov: -1, jin: -1 });
+    g.repFx(1, 'gov', 1);
+    expect(p.rep.gov).toBe(0);
+    void gt;
+    const pre = new Fuweng({ seats: seats(4), rounds: 0, seed: 1 });
+    expect(pre.localRep(3)).toBe('gov');
+  });
+
   it('岁币纲是金纲：误期、劫纲动金国声望，宋纲照旧动宋廷', () => {
     const { g, p } = jinGame();
     const sui = MISSIONS.findIndex((m) => m.name === '岁币纲'), yan = MISSIONS.findIndex((m) => m.name === '盐纲');

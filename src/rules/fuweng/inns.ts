@@ -48,7 +48,7 @@ export const innMethods = {
         const n = this.inf(TIGER_REWARD);
         this.log(`阳谷县赏 ${p.name} ${n} 两打虎的赏银。`, who);
         this.cash(who, n);
-        this.repFx(who, 'gov', 1);
+        this.localFx(who, 1);
         return;
       }
     }

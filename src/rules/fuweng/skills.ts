@@ -189,7 +189,7 @@ export const skillPrompts: PromptRules = {
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
       if (key === 'no') return 0;
       const g = this.grudgeOf(who, pr.other!)!, w = this.fightOdds({ kind: 'revenge', def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0 });
-      return w * (Math.round(g.amt * REVENGE_MUL) + this.repValue(who, 'gov', -1)) - (1 - w) * this.inf(REVENGE_FAIL);
+      return w * (Math.round(g.amt * REVENGE_MUL) + this.localValue(who, -1)) - (1 - w) * this.inf(REVENGE_FAIL);
     },
     target(this: Fuweng, pr: Prompt, key: string) {
       if (key === 'go') return { who: pr.other! };
@@ -205,7 +205,7 @@ export const skillPrompts: PromptRules = {
       const P = this.s.players;
       if (key === 'no') return 0;
       const w = this.fightOdds({ kind: 'axe', def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0 });
-      return w * P[pr.other!].cash * AXE_PCT - (1 - w) * this.inf(AXE_FAIL) + this.repValue(who, 'gov', -1);
+      return w * P[pr.other!].cash * AXE_PCT - (1 - w) * this.inf(AXE_FAIL) + this.localValue(who, -1);
     },
     target(this: Fuweng, pr: Prompt, key: string) {
       if (key === 'go') return { who: pr.other! };
@@ -250,7 +250,7 @@ export const skillPrompts: PromptRules = {
       const from = levelName(i, s.level[i]);
       s.level[i]--;
       this.event(who, '倒拔垂杨柳', `${p.name}掷 ${d} 点，抱住${s.players[o].name}在${t.name}的${from}，连根拔起，掀掉了一层${s.level[i] ? `，只剩${levelName(i, s.level[i])}` : '，成了空地'}。官府 -1。`);
-      this.repFx(who, 'gov', -1);
+      this.localFx(who, -1);
       this.grudge(o, who, this.inf(levelCost(i)), '拆了他家的楼');
     },
     ai(this: Fuweng, pr: Prompt, key: string, who: number) {
@@ -258,7 +258,7 @@ export const skillPrompts: PromptRules = {
       // 电脑只拆身家在前一半的人家，自己官府不到 +1 不拆（免得被通缉）
       if (!this.ahead(pr.other!) || this.s.players[who].rep.gov < 1) return -1000;
       const i = this.s.players[who].pos, odds = (7 - WILLOW_NEED) / 6;
-      return odds * (this.inf(levelCost(i)) * 1.5 + this.repValue(who, 'gov', -1));
+      return odds * (this.inf(levelCost(i)) * 1.5 + this.localValue(who, -1));
     },
   },
   steal: {
@@ -270,7 +270,7 @@ export const skillPrompts: PromptRules = {
         this.event(who, '鼓上蚤', `${P[who].name}夜里摸进${P[k].name}的住处，掷 ${d} 点，偷走他现银的 ${+(pct * 100 * d).toFixed(1)}%，共 ${n} 两。${near ? '官府 -1。' : '神不知鬼不觉，官府没察觉。'}`);
         if (n > 0) this.charge(k, n, who);
         this.grudge(k, who, n, '偷了他的钱');
-        if (near) this.repFx(who, 'gov', -1); // 负责人 2026-12-06：偷钱扣官府；2026-12-10 偷前一格的不扣
+        if (near) this.localFx(who, -1); // 负责人 2026-12-06：偷钱扣官府；2026-12-10 偷前一格的不扣
       }
     },
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
@@ -278,7 +278,7 @@ export const skillPrompts: PromptRules = {
       const k = Number(key);
       if (key === 'no') return 0;
       const near = P[k].pos === p.pos;
-      return P[k].cash * (near ? STEAL_PCT : STEAL_FRONT_PCT) * 3.5 + (near ? this.repValue(who, 'gov', -1) : 0);
+      return P[k].cash * (near ? STEAL_PCT : STEAL_FRONT_PCT) * 3.5 + (near ? this.localValue(who, -1) : 0);
     },
     target(this: Fuweng, pr: Prompt, key: string) {
       if (key !== 'no') return { who: Number(key) };

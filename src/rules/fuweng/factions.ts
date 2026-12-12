@@ -76,14 +76,22 @@ export const factionMethods = {
 
   /** 拿钱换声望要花多少；这块地是自己的减半（负责人 2026-12-08） */
   donateCost(this: Fuweng, who: number, name: string): number {
-    const d = DONATE_PLACES[name], r = this.s.players[who].rep[d.f];
+    const d = DONATE_PLACES[name], r = this.s.players[who].rep[this.donateRep(name) ?? d.f];
     const own = this.s.owner[BOARD.findIndex((t) => t.name === name)] === who;
     return Math.max(5, Math.round((this.inf(d.base) * Math.max(1, 1 + r / 2) * (own ? DONATE_OWN_RATE : 1)) / 5) * 5);
   },
 
+  /** 结交的是哪一方：高唐州送礼按所在区——宋区宋廷、金区金国，无主区没人收（null；负责人 2026-12-12） */
+  donateRep(this: Fuweng, name: string): Faction | null {
+    const d = DONATE_PLACES[name];
+    return d.f === 'gov' ? this.localRep(BOARD.findIndex((t) => t.name === name)) : d.f;
+  },
+
   offerDonate(this: Fuweng, who: number): 'go' | 'ask' {
-    const s = this.s, p = s.players[who], t = BOARD[p.pos], d = DONATE_PLACES[t.name];
-    if (!d || !this.open('power') || p.rep[d.f] >= REP_MAX) return 'go';
+    const s = this.s, p = s.players[who], t = BOARD[p.pos], d0 = DONATE_PLACES[t.name];
+    const df = d0 ? this.donateRep(t.name) : null;
+    if (!d0 || df === null || !this.open('power') || p.rep[df] >= REP_MAX) return 'go';
+    const d = { ...d0, f: df };
     const cost = this.donateCost(who, t.name);
     if (p.cash < cost) return 'go';
     const o = s.owner[p.pos], toOwner = d.f === 'lulin' && o !== null && o !== who;
@@ -137,13 +145,15 @@ export const factionMethods = {
     const canSeize = t.name === '快活林' && p.cash >= this.seizeCost(i) + 100;
     const canRaid = t.kind === 'town' && s.level[i] >= RAID_LEVEL && p.rep.lulin >= RAID_REP;
     const rent = this.rentDue(who, i), O = s.players[o];
-    const canSeal = ['town', 'camp', 'inn'].includes(t.kind) && p.rep.gov >= SEAL_REP && rent > 0;
+    // 满江红：查封找的是这一区的官府——宋区宋廷、金区金国，无主区没人能查封（负责人 2026-12-12）
+    const sf = this.localRep(i), sn = sf === 'jin' ? '金国' : '官府';
+    const canSeal = ['town', 'camp', 'inn'].includes(t.kind) && sf !== null && p.rep[sf] >= SEAL_REP && rent > 0;
     if (!canRaid && !canSeal && !canSeize) return 'go';
     const options = [{ key: 'pay', label: `照常交过路银（${rent} 两）` }];
     const text: string[] = [`${O.name}的${t.name}${s.level[i] ? `盖到了${levelName(i, s.level[i], this.isAlt(i))}` : ''}，要交过路银 ${rent} 两。`];
     if (canSeal) {
-      options.unshift({ key: 'seal', label: `告官查封（官府 -${SEAL_COST}，免 ${rent} 两）` });
-      text.push(`你在官府里有人，可以用掉 ${SEAL_COST} 点官府人情告官查封：这回不交过路银（免 ${rent} 两），再掷一颗骰子，掷几点${t.name}就贴几回合封条，谁来都不收过路银；楼不拆。`);
+      options.unshift({ key: 'seal', label: `告官查封（${sn} -${SEAL_COST}，免 ${rent} 两）` });
+      text.push(`你在${sf === 'jin' ? '金营' : '官府'}里有人，可以用掉 ${SEAL_COST} 点${sn}人情告官查封：这回不交过路银（免 ${rent} 两），再掷一颗骰子，掷几点${t.name}就贴几回合封条，谁来都不收过路银；楼不拆。`);
     }
     if (canRaid) {
       const f: Fight = { kind: 'raid', tile: i, def: o, atk: who, defs: [], atks: [], resume: 0, at: 0 };
@@ -183,13 +193,13 @@ export const factionMethods = {
       this.log(`${D.name}被劫走 ${loot} 两。`, f.def);
       this.charge(f.def, loot, f.atk);
       this.raided = i;
-      this.repFx(f.atk, 'gov', -1);
+      this.localFx(f.atk, -1, i);
     } else {
       const fee = this.inf(RAID_FEE) * (2 - diff);
       const caught = -diff >= RAID_JAIL_DIFF;
       this.event(f.def, `${t.name}守住了`, `${score}。${D.name}的庄客打退了${A.name}，${A.name}赔汤药钱 ${fee} 两，过路银照交${caught ? '，还被庄客拿住送了官' : ''}。`);
       this.charge(f.atk, fee, f.def);
-      this.repFx(f.atk, 'gov', -1);
+      this.localFx(f.atk, -1, i);
       if (caught && !A.out) {
         // 负责人 2026-12-05：送牢城营之前过路银也照交
         this.payRent(f.atk, i);
@@ -263,7 +273,7 @@ export const factionPrompts: PromptRules = {
         this.raided = i;
         this.beats.push({ t: 'dice', who, dice: [n] });
         this.event(who, `查封${BOARD[i].name}`, `${P[who].name}告到官府，掷了 ${n} 点：${P[o].name}的${BOARD[i].name}贴上封条，${n} 回合里不收过路银；这回免了 ${saved} 两。`);
-        this.repFx(who, 'gov', -SEAL_COST);
+        this.repFx(who, this.localRep(i) ?? 'gov', -SEAL_COST);
       }
     },
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
@@ -279,11 +289,11 @@ export const factionPrompts: PromptRules = {
         // 省下这回的过路银 + 地主几回合收不到（对手越富越值）
         const others = P.filter((q, k) => k !== pr.other && !q.out).length;
         const lead = this.worth(pr.other!) > this.worth(who) ? 1 : 0.5;
-        return rent + lead * (rent * others * 3.5) / 28 * 4 + this.repValue(who, 'gov', -SEAL_COST) - 40;
+        return rent + lead * (rent * others * 3.5) / 28 * 4 + this.repValue(who, this.localRep(i) ?? 'gov', -SEAL_COST) - 40;
       }
       const f: Fight = { kind: 'raid', tile: i, def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0 };
       const w = this.fightOdds(f);
-      return w * rent * 1.6 - (1 - w) * (this.inf(RAID_FEE) * 3 + 60) + this.repValue(who, 'gov', -1) + this.repValue(who, 'lulin', -RAID_COST) - (p.cash < rent + 200 ? 0 : 50);
+      return w * rent * 1.6 - (1 - w) * (this.inf(RAID_FEE) * 3 + 60) + this.localValue(who, -1, i) + this.repValue(who, 'lulin', -RAID_COST) - (p.cash < rent + 200 ? 0 : 50);
     },
     target(this: Fuweng, pr: Prompt, key: string) {
       if (key === 'raid' || key === 'seal' || key === 'seize') return { who: pr.other! };
@@ -294,7 +304,7 @@ export const factionPrompts: PromptRules = {
     choose(this: Fuweng, key: string, pr: Prompt, who: number, mover: number) {
       const s = this.s, P = s.players;
       if (key === 'pay') {
-        const i = pr.ref!, name = BOARD[i].name, d = DONATE_PLACES[name], cost = this.donateCost(who, name);
+        const i = pr.ref!, name = BOARD[i].name, d = { ...DONATE_PLACES[name], f: this.donateRep(name) ?? DONATE_PLACES[name].f }, cost = this.donateCost(who, name);
         const o = s.owner[i], to = d.f === 'lulin' && o !== null && o !== who ? o : null;
         this.log(`${P[who].name}在${name}${d.label}，花了 ${cost} 两${to !== null ? `（进了${P[to].name}的腰包）` : ''}。`, who);
         this.charge(who, cost, to);
@@ -307,7 +317,7 @@ export const factionPrompts: PromptRules = {
     },
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
       if (key === 'no') return 0;
-      const name = BOARD[pr.ref!].name, d = DONATE_PLACES[name], cost = this.donateCost(who, name);
+      const name = BOARD[pr.ref!].name, d = { ...DONATE_PLACES[name], f: this.donateRep(name) ?? DONATE_PLACES[name].f }, cost = this.donateCost(who, name);
       if (p.cash < cost * 3) return -100;
       return this.repValue(who, d.f, 1) + (d.f === 'gov' && this.wanted(who) ? 60 : 0) - cost * 0.8;
     },

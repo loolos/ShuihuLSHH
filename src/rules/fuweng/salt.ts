@@ -123,7 +123,7 @@ export const saltPrompts: PromptRules = {
       if (got) this.cash(who, got);
       const what = key === 'up' ? '扣下盐船、囤着不放' : `贩了一船私盐，得 ${got} 两`;
       this.log(`${p.name}${what}，盐引行价${this.saltPrice === was ? `还是 ${was} 两` : `从 ${was} 两${this.saltPrice > was ? '涨' : '跌'}到 ${this.saltPrice} 两`}。`, who);
-      this.repFx(who, 'gov', -RUAN_RIG_GOV);
+      this.localFx(who, -RUAN_RIG_GOV);
     },
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
       if (key === 'buy') return saltPrompts.buySalt!.ai.call(this, pr, String(Math.min(RUAN_LOT, this.yinMax(who) - p.yin)), who, p);
@@ -132,7 +132,7 @@ export const saltPrompts: PromptRules = {
       if (key === 'no') return 0;
       // 犯禁要挨官差：电脑只在官府 +1 以上（扣了也不至于被通缉）才干。抬价是给下回兑铺路，按一半算
       if (p.rep.gov < 1) return -1000;
-      const gov = this.repValue(who, 'gov', -RUAN_RIG_GOV);
+      const gov = this.localValue(who, -RUAN_RIG_GOV);
       if (key === 'smuggle') return this.inf(RUAN_SMUGGLE) + gov;
       return p.yin * (this.saltAt(Math.min(SALT_MAX, this.s.salt + RUAN_RIG)) - this.saltPrice) * 0.5 + gov;
     },

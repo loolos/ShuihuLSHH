@@ -324,13 +324,13 @@ export const fightMethods = {
         this.event(f.def, '黑旋风吃了亏', `${score}。${P[f.def].name}打退了${P[f.atk].name}，${P[f.atk].name}赔 ${this.inf(AXE_FAIL)} 两汤药钱。官府 -1。`);
         this.charge(f.atk, this.inf(AXE_FAIL), f.def);
       }
-      this.repFx(f.atk, 'gov', -1);
+      this.localFx(f.atk, -1);
     } else if (f.kind === 'revenge') {
       const amt = f.amt ?? 0;
       if (atkWin) {
         this.event(f.atk, '有仇必报', `${score}。${P[f.atk].name}打翻了${P[f.def].name}，讨回 ${Math.round(amt * REVENGE_MUL)} 两。官府 -1。`);
         this.charge(f.def, Math.round(amt * REVENGE_MUL), f.atk);
-        this.repFx(f.atk, 'gov', -1);
+        this.localFx(f.atk, -1);
       } else {
         this.event(f.def, '寻仇不成', `${score}。${P[f.def].name}挡住了${P[f.atk].name}，${P[f.atk].name}赔 ${this.inf(REVENGE_FAIL)} 两汤药钱。`);
         this.charge(f.atk, this.inf(REVENGE_FAIL), f.def);

@@ -472,7 +472,24 @@ export class Fuweng {
   }
 
   repFx(who: number, f: Faction, n: number) {
-    this.applyFx(who, { t: 'rep', f, n });
+    this.applyFx(who, { t: 'rep', f, n, fixed: true });
+  }
+
+  /** 第 i 格归谁管（满江红）：宋区宋廷 'gov'、金区金国 'jin'、无主区没人管 null；靖康以前都是官府 */
+  localRep(i: number): Faction | null {
+    const z = zoneOf(this.s, i);
+    return z === undefined || z === 'song' ? 'gov' : z === 'jin' ? 'jin' : null;
+  }
+
+  /** 在某地犯事、立功动「官府」：按所在区换成宋廷 / 金国，无主区不动（负责人 2026-12-12）；at 默认人站的格子 */
+  localFx(who: number, n: number, at?: number) {
+    this.applyFx(who, { t: 'rep', f: 'gov', n, at });
+  }
+
+  /** localFx 的估值（给电脑用） */
+  localValue(who: number, n: number, at?: number): number {
+    const f = this.localRep(at ?? this.s.players[who].pos);
+    return f === null ? 0 : this.repValue(who, f, n);
   }
 
   moveTo(who: number, tile: number) {

@@ -192,21 +192,21 @@ export const estateMethods = {
     if (t.kind === 'inn' && this.isBlack(i) && p.hero !== 'wusong' && !p.skip) {
       this.log(`${owner.name}的${t.name}是家黑店，${p.name}吃了下过蒙汗药的酒，被麻翻在地，歇一回合。`, who);
       p.skip = true;
-      // 负责人 2026-12-08：每麻翻一个人，店主官府 -1（开店时不扣）
-      this.repFx(o, 'gov', -1);
+      // 负责人 2026-12-08：每麻翻一个人，店主官府 -1（开店时不扣）；满江红按所在区
+      this.localFx(o, -1, i);
     }
     // 山寨第二级（负责人 2026-12-08）：剪径寨再抢一笔现银，寨主官府 -1；投名状逼来客纳投名状，来客官府 -1、寨主绿林 +1（寨主不扣官府）
     if (t.kind === 'camp' && this.s.level[i] >= 2) {
       if (this.isAlt(i)) {
         this.log(`${owner.name}的${t.name}要${p.name}纳投名状，逼他下山做了一桩案子，官府记下了他。`, who);
-        this.repFx(who, 'gov', -1);
+        this.localFx(who, -1, i);
         this.repFx(o, 'lulin', 1);
       } else {
         const take = Math.round(p.cash * CAMP_ROB_PCT);
         if (take > 0) {
           this.log(`${owner.name}的${t.name}喽啰拦路剪径，又从${p.name}身上抢走 ${take} 两。`, who);
           this.charge(who, take, o);
-          this.repFx(o, 'gov', -1);
+          this.localFx(o, -1, i);
           if (p.out) return;
         }
       }
@@ -215,7 +215,7 @@ export const estateMethods = {
     if (p.out) return;
     if (t.name === '浔阳楼' && this.rand() < INN_TRICK_P) {
       this.log(`${p.name}在${owner.name}的浔阳楼上喝多了，在粉壁上题了几句歪诗，被人告到官府。`, who);
-      this.repFx(who, 'gov', -1);
+      this.localFx(who, -1, i);
     }
   },
 
