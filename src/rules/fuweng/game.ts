@@ -4,7 +4,9 @@
 import { aiMethods } from './ai.ts';
 import { ARRIVE, ARRIVE_STEPS } from './arrive.ts';
 import { BOARD, JAIL, LEVEL_NAMES, levelCost, maxLevelOf, useBoard } from './board.ts';
-import { FALL_ORDER, fallOrder, inJk, JK_END, JK_START, lastRound, zoneOf, ZONE_NAMES } from './zones.ts';
+import { FALL_ORDER, fallOrder, inJk, inStale, JK_END, JK_START, lastRound, zoneOf, ZONE_NAMES } from './zones.ts';
+/** 满江红沦陷战期间兵荒马乱，逃狱的机会翻倍（负责人 2026-12-12）：掷对子之外再碰一次同样的运气，劫牢的机会也 ×2 */
+export const FALL_JAIL_MUL = 2;
 import { BAR_START, JK_PASS_RATE } from './war.ts';
 import { dateOf, festivalOf, JINGKANG_ROUND, UNLOCK, UNLOCK_NOTES, type UnlockId, WATER_TILES } from './calendar.ts';
 import { CARDS } from './cards.ts';
@@ -365,6 +367,15 @@ export class Fuweng {
     if (p.jail) {
       // 负责人 2026-12-05：被通缉的，对子的点数还得不小于通缉星数才出得去
       const stars = this.wanted(s.turn);
+      // 沦陷战期间：没掷出够格的对子，还有一样大的机会趁乱跑出去（对子够格的机会 (7 − 星数) / 36）
+      const chaos = this.fallWar() && !(dbl && s.dice[0] >= stars) && this.rand() < (7 - Math.max(1, stars)) / 36 * (FALL_JAIL_MUL - 1);
+      if (chaos) {
+        p.jail = 0;
+        this.log(`金兵逼近，牢城营兵荒马乱，看守都跑了，${p.name}趁乱逃了出来。`);
+        this.leaveJail(s.turn);
+        s.phase = 'rolled';
+        return this.go(false);
+      }
       if (dbl && s.dice[0] >= stars) {
         p.jail = 0;
         this.log(`${p.name}掷出对子，趁乱出了牢城营。`);
@@ -785,7 +796,7 @@ export class Fuweng {
       p.jail = 0;
       this.log(`${p.name}刺配惯了，管营不为难，交了 ${fee} 两常例钱，直接出了牢城营。`);
       this.charge(s.turn, fee, null);
-    } else if (p.jail && this.open('power') && this.rand() < (JAILBREAK_P[p.rep.lulin] ?? 0)) {
+    } else if (p.jail && this.open('power') && this.rand() < (JAILBREAK_P[p.rep.lulin] ?? 0) * (this.fallWar() ? FALL_JAIL_MUL : 1)) {
       // 绿林 +3 以上：山寨兄弟劫牢，出狱照常掷骰，通缉加一星（负责人 2026-12-05）
       p.jail = 0;
       this.event(s.turn, '劫牢', `${p.name}的山寨兄弟夜里打进牢城营，把他劫了出来。官府又记下一桩罪。`);
@@ -794,6 +805,11 @@ export class Fuweng {
     s.phase = 'start';
     s.dice = [];
     return true;
+  }
+
+  /** 满江红沦陷战期间（靖康以后、还没到拉锯战） */
+  fallWar(): boolean {
+    return inJk(this.s) && !inStale(this.s);
   }
 
   /** 新的一个月：盐引行价涨落，报节令，年关收租 */

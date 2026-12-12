@@ -486,6 +486,21 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(g.s.bar!).toBeLessThan(bar0);
   });
 
+  it('沦陷战期间逃狱翻倍：没掷出对子也可能趁乱逃出', () => {
+    const { g, p } = jinGame();
+    g.s.stale = false;
+    expect(g.fallWar()).toBe(true);
+    p.jail = 1; p.rep.gov = 0;
+    g.s.turn = 1; g.s.phase = 'start';
+    let k = 0;
+    (g as any).die = () => (k++ % 2 ? 2 : 1);
+    (g as any).rand = () => 0;
+    g.roll();
+    expect(p.jail).toBe(0);
+    g.s.stale = true;
+    expect(g.fallWar()).toBe(false);
+  });
+
   it('岁币纲是金纲：误期、劫纲动金国声望，宋纲照旧动宋廷', () => {
     const { g, p } = jinGame();
     const sui = MISSIONS.findIndex((m) => m.name === '岁币纲'), yan = MISSIONS.findIndex((m) => m.name === '盐纲');
