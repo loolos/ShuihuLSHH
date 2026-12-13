@@ -1268,6 +1268,20 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(rate(true)).toBeCloseTo(0.09, 2);
   });
 
+  it('拉锯战弱的一边捐钱献粮能加倍；宋强时助金比武 +1', () => {
+    const g = new Fuweng({ seats: [{ hero: 'shiqian', human: false }, { hero: 'wusong', human: false }], rounds: 0, seed: 9, board: 'big', jk: 'late' });
+    g.s.stale = true;
+    g.s.bar = -3;
+    expect(g.weakSide()).toBe('song');
+    g.s.bar = 5;
+    expect(g.weakSide()).toBe('jin');
+    expect(g.jinBonus(0).parts.join()).toContain('金兵告急');
+    g.s.bar = 2;
+    expect(g.jinBonus(0).parts.join()).not.toContain('金兵告急');
+    g.s.stale = false;
+    expect(g.weakSide()).toBe(null);
+  });
+
   it('阮氏凿船两边都能用', () => {
     const g = new Fuweng({ seats: [{ hero: 'ruan', human: false }, { hero: 'wusong', human: false }], rounds: 0, seed: 9, board: 'big', jk: 'late' });
     const w = BIG_BOARD.findIndex((t, i) => g.waterZone(i) && t.price);

@@ -55,7 +55,7 @@ export const modalMethods = {
       if (ask?.kind === 'war') {
         const keys = ask.options.map((o) => o.key);
         if (keys.includes('fight') || keys.includes('guide') || keys.includes('jfight')) due.add('jkFight');
-        if (keys.includes('donate') || keys.includes('grain')) due.add('jkDonate');
+        if (keys.includes('donate') || keys.includes('grain') || keys.includes('donate2') || keys.includes('grain2')) due.add('jkDonate');
         if (ask.options.some((o) => /半价|告急|多 1 点/.test(o.label)) || g.mapBehind('song') || g.mapBehind('jin')) due.add('jkCatch');
         if (ask.options.some((o) => o.label.includes('强征军费'))) due.add('jkTax');
         if (p.hero === 'huarong' && keys.includes('fight')) due.add('jkHuarong');
