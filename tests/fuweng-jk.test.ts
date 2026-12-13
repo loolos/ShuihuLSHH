@@ -1412,20 +1412,20 @@ describe('水浒大富翁 · 抗金降金', () => {
     p.rep.jin = 0; p.pos = jin;
     const c = p.cash;
     g.borderToll(0, song);
-    expect(p.cash).toBe(c - g.inf(35));
+    expect(p.cash).toBe(c - g.inf(50));
     p.rep.jin = 2;
     g.borderToll(0, song);
-    expect(p.cash).toBe(c - g.inf(35));
+    expect(p.cash).toBe(c - g.inf(50));
     g.borderToll(0, jin);
-    expect(p.cash).toBe(c - g.inf(35));
+    expect(p.cash).toBe(c - g.inf(50));
     // 从无主区进宋区也交，进无主区不交
     const free = BIG_BOARD.findIndex((t, i) => zoneOf(g.s, i) === 'free');
     p.rep.gov = 0; p.pos = song;
     g.borderToll(0, free);
-    expect(p.cash).toBe(c - 2 * g.inf(35));
+    expect(p.cash).toBe(c - 2 * g.inf(50));
     p.pos = free;
     g.borderToll(0, song);
-    expect(p.cash).toBe(c - 2 * g.inf(35));
+    expect(p.cash).toBe(c - 2 * g.inf(50));
   });
 
   it('逃难盘缠：沦陷战新开战役，战区旁的人花钱逃难，绿林 +3 减半', () => {
@@ -1518,5 +1518,21 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(g.s.players[1].cash).toBe(c0 + share);
     expect(g.s.players[3].cash).toBe(c3 + 2 * share);
     expect(g.s.players[3].rep.gov).toBe(gov + 1);
+  });
+});
+
+describe('满江红拿人领赏', () => {
+  it('普通通缉犯赏银减半，细作照原价', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 7, board: 'big', jk: 'late' });
+    const song = BIG_BOARD.findIndex((t) => t.name === '东京');
+    g.s.zone = { ...(g.s.zone ?? {}), [song]: 'song' };
+    const p = g.s.players[1];
+    p.rep.gov = -2; p.rep.jin = 0;
+    const full = g.starPay(BOUNTY_PER_STAR, 2);
+    expect(g.bountyPay(1, song, 2)).toBe(Math.round(full * 0.5 / 5) * 5);
+    p.rep.gov = 0; p.rep.jin = 3;
+    const st = g.lawAt(1, song).stars;
+    expect(g.lawAt(1, song).spy).toBe(true);
+    expect(g.bountyPay(1, song, st)).toBe(g.starPay(BOUNTY_PER_STAR, st));
   });
 });

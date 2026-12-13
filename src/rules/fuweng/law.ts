@@ -8,6 +8,8 @@ import type { Player, Prompt, PromptRules, StepResult } from './types.ts';
 
 /** 每颗通缉星的赏银 */
 export const BOUNTY_PER_STAR = 80;
+/** 满江红里拿人领赏打几折（负责人 2026-12-14：拿人领赏是后期最大的一笔凭空进账；拿细作照原价） */
+export const JK_BOUNTY_RATE = 0.5;
 /** 悬赏、举报赏按星数的倍数（负责人 2026-12-06：随星数非线性涨）：1–6 星（6 星负责人 2026-12-08 加） */
 export const BOUNTY_STAR_K = [0, 1, 2.5, 4.5, 7, 10, 13.5];
 /** 被通缉的停在别人州县上，每颗星被官差认出来押进牢城营的机会（原 12%，负责人 2026-12-05 嫌坐牢太多） */
@@ -218,6 +220,12 @@ export const lawMethods = {
     return Math.round((this.inf(base) * BOUNTY_STAR_K[Math.min(MAX_STARS, stars)]) / 5) * 5;
   },
 
+  /** 拿住 who（在 at 拿的、按 stars 颗星算）领多少赏：满江红里只有细作照原价，别的减半 */
+  bountyPay(this: Fuweng, who: number, at: number, stars: number): number {
+    const n = this.starPay(BOUNTY_PER_STAR, stars);
+    return !inJk(this.s) || this.lawAt(who, at).spy ? n : Math.round((n * JK_BOUNTY_RATE) / 5) * 5;
+  },
+
   /** 坐牢时花银子打点出狱（之后照常掷骰） */
   bail(this: Fuweng): boolean {
     const p = this.cur;
@@ -252,7 +260,7 @@ export const lawMethods = {
     if (!side) return;
     const stars = this.sideCharge(who, side).stars, f = side === 'jin' ? 'jin' : 'gov';
     if (!stars || P[who].rep[f] >= REP_TOP || !got.length) return;
-    const n = this.starPay(BOUNTY_PER_STAR, stars), each = Math.round(n / got.length);
+    const n = this.bountyPay(who, P[who].pos, stars), each = Math.round(n / got.length);
     const names = got.map((k) => P[k].name).join('、');
     this.log(`${P[who].name}身上有${side === 'jin' ? '金兵' : ''}通缉${'★'.repeat(stars)}，${names}拿他送${side === 'jin' ? '金营' : '官'}，${side === 'jin' ? '金营' : '官府'}赏银 ${n} 两${got.length > 1 ? `，每人分 ${each} 两` : ''}。`, got[0]);
     for (const k of got) {
@@ -441,7 +449,7 @@ export const lawPrompts: PromptRules = {
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
       if (key === 'no') return 0;
       const w = this.fightOdds({ kind: 'bounty', def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0, ranged: pr.ranged });
-      return w * (this.starPay(BOUNTY_PER_STAR, this.wanted(pr.other!)) + this.localValue(who, 1, this.s.players[pr.other!].pos) + this.repValue(who, 'lulin', -1)) - (1 - w) * this.inf(BOUNTY_FAIL);
+      return w * (this.bountyPay(pr.other!, this.s.players[pr.other!].pos, this.wanted(pr.other!)) + this.localValue(who, 1, this.s.players[pr.other!].pos) + this.repValue(who, 'lulin', -1)) - (1 - w) * this.inf(BOUNTY_FAIL);
     },
     target(this: Fuweng, pr: Prompt, key: string) {
       if (key !== 'no') return { who: pr.other! };
