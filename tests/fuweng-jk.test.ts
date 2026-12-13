@@ -54,13 +54,14 @@ describe('水浒大富翁 · 靖康以后', () => {
     }
   });
 
-  it('靖康以后开局：从第 97 轮开始，物价不再涨，宋江经过梁山泊不按第 97 轮多领', () => {
+  it('靖康以后开局：从第 97 轮开始，物价照样每两年重算', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 7, board: 'big', jk: 'late' });
     expect(g.s.round).toBe(JK_START);
     expect(g.elapsed).toBe(1);
     let k = 0;
-    while (g.s.phase !== 'over' && k++ < 200000) g.aiStep();
-    expect(g.s.price).toBe(1);
+    const seen = new Set<number>();
+    while (g.s.phase !== 'over' && k++ < 200000) { g.aiStep(); seen.add(g.s.price ?? 1); }
+    expect(seen.size).toBeGreaterThan(1);
   });
 });
 

@@ -860,8 +860,8 @@ export class Fuweng {
       if (s.turn === 0) {
         s.round++;
         if (s.round > lastRound(s)) return this.endByWorth();
-        // 靖康以后物价不再涨（§15.43「由盛转衰」）
-        if (s.round > 1 && s.round < JK_START && (s.round - 1) % PRICE_YEARS === 0) {
+        // 负责人 2026-12-13：满江红里物价照样每两年按身家重算（原来靖康以后冻住）
+        if (s.round > 1 && (s.round - 1) % PRICE_YEARS === 0) {
           const old = this.priceK;
           s.price = this.repriceByWorth();
           const d = s.price > old ? '涨了' : s.price < old ? '落了' : '没变';

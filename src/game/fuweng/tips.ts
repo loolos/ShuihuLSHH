@@ -380,7 +380,7 @@ export const TIPS: Tip[] = [
   },
   {
     id: 'jkDecline', title: '满江红：由盛转衰',
-    lines: ['物价不再涨；经过梁山泊领钱减半；事件里得的钱打六折。'],
+    lines: ['经过梁山泊领钱减半；事件里得的钱打六折。'],
   },
   {
     id: 'jkKuo', title: '满江红：括钱',
