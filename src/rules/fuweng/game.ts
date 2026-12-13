@@ -7,7 +7,8 @@ import { BOARD, JAIL, LEVEL_NAMES, levelCost, maxLevelOf, useBoard } from './boa
 import { FALL_ORDER, fallOrder, inJk, inStale, JK_END, JK_START, lastRound, zoneOf, ZONE_NAMES } from './zones.ts';
 /** 满江红沦陷战期间兵荒马乱，逃狱的机会翻倍（负责人 2026-12-12）：掷对子之外再碰一次同样的运气，劫牢的机会也 ×2 */
 export const FALL_JAIL_MUL = 2;
-import { BAR_START, BORDER_FREE, BORDER_TOLL, JK_PASS_RATE, WAR_DEPOTS } from './war.ts';
+import { BAR_START, BORDER_FREE, BORDER_TOLL, JK_PASS_RATE } from './war.ts';
+import { WAR_DEPOTS } from './war-help.ts';
 import { dateOf, festivalOf, JINGKANG_ROUND, UNLOCK, UNLOCK_NOTES, type UnlockId, WATER_TILES } from './calendar.ts';
 import { CARDS } from './cards.ts';
 import { CONVOY_LEAD_POW, convoyMethods, convoyRep, MISSION_FINE, MISSIONS } from './convoy.ts';
@@ -23,7 +24,9 @@ import { PROMPTS } from './prompts.ts';
 import { SALT_FADE, SALT_LATE, SALT_MAX, SALT_MIN, SALT_START, saltMethods, SHANG_INN_BONUS, SHANG_PORTS, YIN_DIVIDEND } from './salt.ts';
 import { skillMethods } from './skills.ts';
 import { innMethods } from './inns.ts';
-import { warMethods } from './war.ts';
+import { frontMethods } from './war.ts';
+import { helpMethods } from './war-help.ts';
+import { repMethods } from './war-rep.ts';
 import type { Beat, GameOptions, GameState, Player, Prompt, StepResult } from './types.ts';
 
 /** 直接从靖康以后开局：分出去的州县占几成、楼最高几级（负责人 2026-12-11） */
@@ -1006,7 +1009,7 @@ export class Fuweng {
 }
 
 // 按玩法拆出去的方法装回 Fuweng 上
-type Mixins = typeof lawMethods & typeof convoyMethods & typeof saltMethods & typeof factionMethods & typeof fightMethods & typeof skillMethods & typeof estateMethods & typeof fxMethods & typeof aiMethods & typeof innMethods & typeof warMethods;
+type Mixins = typeof lawMethods & typeof convoyMethods & typeof saltMethods & typeof factionMethods & typeof fightMethods & typeof skillMethods & typeof estateMethods & typeof fxMethods & typeof aiMethods & typeof innMethods & typeof frontMethods & typeof helpMethods & typeof repMethods;
 export interface Fuweng extends Mixins {}
-Object.assign(Fuweng.prototype, lawMethods, convoyMethods, saltMethods, factionMethods, fightMethods, skillMethods, estateMethods, fxMethods, aiMethods, innMethods, warMethods);
+Object.assign(Fuweng.prototype, lawMethods, convoyMethods, saltMethods, factionMethods, fightMethods, skillMethods, estateMethods, fxMethods, aiMethods, innMethods, frontMethods, helpMethods, repMethods);
 
