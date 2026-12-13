@@ -12,6 +12,8 @@ export const BOUNTY_PER_STAR = 80;
 export const BOUNTY_STAR_K = [0, 1, 2.5, 4.5, 7, 10, 13.5];
 /** 被通缉的停在别人州县上，每颗星被官差认出来押进牢城营的机会（原 12%，负责人 2026-12-05 嫌坐牢太多） */
 export const ARREST_P = 0.06;
+/** 精忠报国的人在金区被金兵官差拿人的机会乘这么多（负责人 2026-12-13） */
+export const LOYAL_HIDE = 0.5;
 /** 靖康以后（§15.43）：宋区里金国声望几点起算金国细作、金区里宋廷声望几点起算宋朝细作（到这一点算一星，每多一点多一星） */
 export const JIN_SPY = 2, SONG_SPY = 3;
 /** 拿住细作（负责人 2026-12-12）：被拿的人对方那边声望超过 SPY_REP 才算，额外赏 SPY_PAY 两（随物价）、拿人那边战功 +1 */
@@ -345,7 +347,9 @@ export const lawMethods = {
     const s = this.s, p = s.players[who], t = BOARD[p.pos];
     // 通缉：停在别人买下的州县上（没主的不拿，负责人 2026-12-05），每颗星 ARREST_P 的机会被地主举报、官差拿人；元宵金吾不禁
     const { stars, by, spy } = this.lawAt(who, p.pos), owner = s.owner[p.pos]!;
-    if (this.rand() >= ARREST_P * Math.min(3, stars)) return 'go';
+    // 负责人 2026-12-13：精忠报国的人有百姓暗中护着，金兵拿人的机会减半
+    const hide = by === 'jin' && this.loyal(who) ? LOYAL_HIDE : 1;
+    if (this.rand() >= ARREST_P * Math.min(3, stars) * hide) return 'go';
     const on = s.players[owner].name;
     if (by === 'jin') this.event(who, '金兵拿人', spy ? `${p.name}在宋廷那边名声太响，停在${on}的${t.name}，被${on}当成宋朝细作报给了金营。` : `${p.name}得罪了金人（金国声望 ${p.rep.jin}），停在${on}的${t.name}，被${on}报给了金营。`);
     else if (spy) this.event(who, '拿金国细作', `${p.name}跟金人走得太近（金国声望 +${p.rep.jin}），停在${on}的${t.name}，被${on}当成金国细作报了官。`);
