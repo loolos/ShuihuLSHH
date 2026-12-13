@@ -30,6 +30,8 @@ export const ZONE_RENT_RATE = 0.9;
 export const FAVOR_REP = 4;
 /** 满江红·无主区（负责人 2026-12-12）：山寨以外别人的地，停下的人被乱兵劫走过路银那么多，钱不归地主；绿林每 +1 少劫 15%，最少劫两成半 */
 export const FREE_ROB_PER_LULIN = 0.15, FREE_ROB_MIN = 0.25;
+/** 无主区地主绿林每高 1 点，从乱兵劫的钱里分到过路银的一成（负责人 2026-12-13） */
+export const FREE_OWNER_CUT = 0.1;
 
 export const estateMethods = {
   /** 某组的格子 */
@@ -152,8 +154,15 @@ export const estateMethods = {
         return;
       }
       const cut = p.rep.lulin > 0 ? `（绿林 +${p.rep.lulin}，乱兵认得几分，少劫了些）` : '';
-      this.log(`${t.name}是无主之地，乱兵横行，${p.name}被劫走 ${n} 两${cut}，${owner.name}一文也收不到。`, who);
-      this.charge(who, n, null, 0);
+      const share = Math.min(n, Math.ceil(this.rent(i, roll) * FREE_OWNER_CUT * Math.max(0, owner.rep.lulin)));
+      if (share > 0) {
+        this.log(`${t.name}是无主之地，乱兵横行，${p.name}被劫走 ${n} 两${cut}；${owner.name}绿林 +${owner.rep.lulin}，山上弟兄分给他 ${share} 两，其余归了乱兵。`, who);
+        this.charge(who, n, null, 0);
+        this.cash(o, share);
+      } else {
+        this.log(`${t.name}是无主之地，乱兵横行，${p.name}被劫走 ${n} 两${cut}，${owner.name}一文也收不到。`, who);
+        this.charge(who, n, null, 0);
+      }
       return;
     }
     if (t.kind === 'camp' && p.rep.lulin >= 2) {
