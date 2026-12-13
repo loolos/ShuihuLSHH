@@ -9,6 +9,8 @@ export interface Player {
   hero: HeroId;
   /** 满江红：这一局累计给宋、给金出的战功（负责人 2026-12-12：铁杆帮宋的有额外好处） */
   warPts?: [number, number];
+  /** 满江红：劫过宋纲、押过或护过金纲（负责人 2026-12-13：劫纲里帮金也算帮过金，不能精忠报国） */
+  jinAid?: boolean;
   /** 柴进：头一回要破产时好汉代付过了（负责人 2026-12-09） */
   saved?: boolean;
   name: string;

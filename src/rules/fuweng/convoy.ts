@@ -171,6 +171,7 @@ export const convoyMethods = {
     if (guard && p.cash >= this.inf(GUARD_COST)) this.cash(who, -this.inf(GUARD_COST));
     else guard = false;
     p.convoy = { m: ref, left: missionTurns(m) + 1, via: false, guard };
+    if (m.jin) this.markJinAid(who, `接下了${m.name}`);
     this.log(`${p.name}接下${this.mName(m)}${guard ? `，花 ${this.inf(GUARD_COST)} 两雇了镖师` : ''}，限 ${missionTurns(m)} 回合送到${m.to}。`, who);
   },
 

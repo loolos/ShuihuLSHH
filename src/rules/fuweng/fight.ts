@@ -263,6 +263,11 @@ export const fightMethods = {
     const atkWin = x + a > y + d;
     const convoy = f.kind === 'convoy';
     this.raidLulin = null;
+    if (convoy && inJk(s)) {
+      // 劫纲里站到金这边的（劫宋纲、护金纲），不管输赢都算帮过金（负责人 2026-12-13）
+      const jinM = !!MISSIONS[P[f.def].convoy!.m].jin;
+      for (const k of jinM ? [f.def, ...f.defs] : [f.atk, ...f.atks]) this.markJinAid(k, jinM ? '帮着护送金纲' : '劫了宋纲');
+    }
     if (f.kind === 'seize') return this.resolveSeize(f, x + a - (y + d), x, y, a, d, aParts, dParts);
     if (f.kind === 'raid') return this.resolveRaid(f, x + a - (y + d), x, y, a, d, aParts, dParts);
     this.beats.push({

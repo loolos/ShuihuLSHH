@@ -1168,6 +1168,17 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(p.rep.lulin).toBe(1);
   });
 
+  it('劫纲里帮金（接金纲、劫宋纲）就不能精忠报国', () => {
+    const g = new Fuweng({ seats: seats(4), rounds: 0, seed: 3, board: 'big', jk: 'late' });
+    const p = g.s.players[0];
+    p.warPts = [5, 0];
+    expect(g.loyal(0)).toBe(true);
+    const k = MISSIONS.findIndex((m) => m.jin);
+    g.takeMission(0, k, false);
+    expect(p.jinAid).toBe(true);
+    expect(g.loyal(0)).toBe(false);
+  });
+
   it('满江红里纲名标明宋纲、金纲', () => {
     const g = new Fuweng({ seats: seats(4), rounds: 0, seed: 3, board: 'big', jk: 'late' });
     const sui = MISSIONS.find((m) => m.jin)!, song = MISSIONS.find((m) => !m.jin)!;

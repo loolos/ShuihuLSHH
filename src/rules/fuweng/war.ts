@@ -297,8 +297,17 @@ export const warMethods = {
 
   /** 精忠报国：整局没帮过金、累计宋战功够了 */
   loyal(this: Fuweng, who: number): boolean {
-    const w = this.s.players[who].warPts;
-    return !!w && w[1] === 0 && w[0] >= LOYAL_PTS;
+    const p = this.s.players[who], w = p.warPts;
+    return !!w && !p.jinAid && w[1] === 0 && w[0] >= LOYAL_PTS;
+  },
+
+  /** 劫纲里帮了金（劫宋纲、押金纲、帮护金纲）：记下，从此不能精忠报国 */
+  markJinAid(this: Fuweng, who: number, what: string): void {
+    const p = this.s.players[who];
+    if (p.jinAid || !inJk(this.s)) return;
+    const was = this.loyal(who);
+    p.jinAid = true;
+    if (was) this.event(who, '晚节不保', `${p.name}${what}，帮了金人，从此算不得精忠报国。`);
   },
 
   /** 好汉出的力：推战力条；捐钱、献粮（at 不给）平分给所有在打的战役，真去打的（at）全归那一场（负责人 2026-12-11） */
@@ -417,16 +426,13 @@ export const warMethods = {
         if (keep) { lines.push(`${p.name}的${BOARD[i].name}回到宋区，地还是他的`); continue; }
         // 保不住的自动变卖：拿回地价加剩下的楼钱的一半（负责人 2026-12-11）；附逆的充公不给
         const back = f.to === 'song' ? 0 : this.warSellValue(i);
+        // 抚恤：虽败犹荣时宋廷 +2 以上的地主另给地价一半；和贱卖合成一笔「朝廷照价收购」（负责人 2026-12-13，钱数不变）
+        const aid = (f.to === 'jin' || freed) && aidPct && p.rep.gov >= SONG_AID ? Math.round((BOARD[i].price! * aidPct) / 5) * 5 : 0;
         const lost = this.ruinLot(i);
         ruined.push(i);
-        lines.push(lost + (back ? `，${p.name}趁早贱卖拿回 ${back} 两` : ''));
-        if (back) this.cash(o, back);
+        lines.push(lost + (aid ? `，朝廷照价收购，付给${p.name} ${back + aid} 两（宋廷 +${SONG_AID} 以上、守军战功领先：地价全额加楼钱一半）` : back ? `，${p.name}趁早贱卖拿回 ${back} 两` : ''));
+        if (back + aid) this.cash(o, back + aid);
         if (f.to === 'song') { lines.push(`${p.name}附逆，地被充公`); this.repFx(o, 'gov', -1); }
-        if ((f.to === 'jin' || freed) && aidPct && p.rep.gov >= SONG_AID) {
-          const n = Math.round((BOARD[i].price! * aidPct) / 5) * 5;
-          lines.push(`朝廷抚恤${p.name} ${n} 两（宋廷 +${SONG_AID} 以上，守军战功领先，给地价一半）`);
-          this.cash(o, n);
-        }
       }
     }
     // 沦陷战金兵大胜（领先 BIG_WIN 以上，负责人 2026-12-12；原来金不落后就算）：离战区最近的一块宋区地也乱了，变成无主区（负责人 2026-12-11）；地主照旧，只换归属
