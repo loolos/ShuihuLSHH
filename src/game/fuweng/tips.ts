@@ -526,8 +526,31 @@ export const tipOf = (id: TipId) => TIPS.find((t) => t.id === id)!;
 
 const TIPS_KEY = 'shuihu.fuweng.tips';
 
-/** 勾了「不再显示」的提示 */
+const TIPS_ALL_KEY = 'shuihu.fuweng.tips.all';
+
+/** 开局设置里选了「教程提示：全部关掉」（负责人 2026-12-13）：以后加的新提示也不弹 */
+export function tipsAllOff(): boolean {
+  try {
+    return localStorage.getItem(TIPS_ALL_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+export function setTipsAllOff(on: boolean) {
+  try {
+    if (on) localStorage.setItem(TIPS_ALL_KEY, '1');
+    else {
+      localStorage.removeItem(TIPS_ALL_KEY);
+      localStorage.removeItem(TIPS_KEY); // 重新打开就从头弹
+    }
+  } catch {
+    /* 存不下就算了 */
+  }
+}
+
+/** 勾了「不再显示」的提示（全部关掉时是全部） */
 export function tipsOff(): Set<TipId> {
+  if (tipsAllOff()) return new Set(TIPS.map((t) => t.id));
   try {
     return new Set(JSON.parse(localStorage.getItem(TIPS_KEY) ?? '[]') as TipId[]);
   } catch {

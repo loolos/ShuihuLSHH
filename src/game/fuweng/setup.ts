@@ -2,6 +2,7 @@
 // 这些方法装到 FuwengUI.prototype 上（ui.ts 末尾），this 就是界面；拆文件只是为了好找。
 import { dateOf, FESTIVALS, Fuweng, type GameState, HERO_POWER, heroOf, HEROES, type HeroId, MAX_SEATS, MISSIONS } from '../../rules/fuweng/index.ts';
 import { el, loadJson, type Prefs, PREFS_KEY, roundText, SAVE_KEY, saveJson } from './common.ts';
+import { setTipsAllOff, tipsAllOff } from './tips.ts';
 import type { FuwengUI } from './ui.ts';
 
 export const setupMethods = {
@@ -141,6 +142,8 @@ export const setupMethods = {
       roundRow,
       // 负责人 2026-12-10：开局可选自己先走，或者随机排座位（自己可能排在后面）
       row('先手', [['玩家先走', 0], ['随机座位', 1]], () => (prefs.order === 'random' ? 1 : 0), (v) => (prefs.order = v ? 'random' : 'me')),
+      // 负责人 2026-12-13：开局可以把教程提示一次全关掉（「更多 → 玩法」里照样能看）
+      row('教程提示', [['碰上就弹', 0], ['全部关掉', 1]], () => (tipsAllOff() ? 1 : 0), (v) => setTipsAllOff(!!v)),
     );
     const go = el('button', 'primary fw-go', saved && saved.phase !== 'over' ? '开新局（覆盖上一局）' : '开局');
     go.type = 'button';

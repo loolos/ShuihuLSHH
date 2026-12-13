@@ -3,7 +3,7 @@
 import { AID_ROUND, BOARD, MAX_LEVEL, inJk, JK_START, zoneOf, type Fight, type FightSide, heroOf, type Prompt } from '../../rules/fuweng/index.ts';
 import { sound } from '../sound.ts';
 import { DICE, el, SEAT_COLORS } from './common.ts';
-import { setTipsOff, type TipId, tipOf, TIPS, tipsOff } from './tips.ts';
+import { setTipsAllOff, setTipsOff, type TipId, tipOf, TIPS, tipsOff } from './tips.ts';
 import type { FuwengUI } from './ui.ts';
 
 export const modalMethods = {
@@ -377,6 +377,7 @@ export const modalMethods = {
         reset.type = 'button';
         reset.disabled = !n;
         reset.onclick = () => {
+          setTipsAllOff(false);
           setTipsOff(new Set());
           reset.textContent = '已重新打开所有提示';
           reset.disabled = true;
