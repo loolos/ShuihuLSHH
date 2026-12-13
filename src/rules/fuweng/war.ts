@@ -321,9 +321,11 @@ export const warMethods = {
       if (at && !inStale(s) && f.att === 'jin') f.left = Math.max(0, Math.min(f.len ?? f.left, f.left + (side === 'song' ? 1 : -1) * n * HP_PER_PT));
     }
     if (side === 'song' && n > 0 && s.players[who]?.hero === 'songjiang') this.huBaoyi(who, fs);
+    const where = at ? '' : fs.length > 1 ? `，平分给 ${fs.length} 场战役各 ${pts(n / fs.length)}` : '';
+    // 沦陷战里宋的战功不推战力条，只有金的推（负责人 2026-12-13）
+    if (side === 'song' && !inStale(s)) return `宋战功 +${n}${where}`;
     const old = s.bar ?? BAR_START;
     s.bar = Math.max(-BAR_MAX, Math.min(BAR_MAX, old + (side === 'song' ? 1 : -1) * n * BAR_PER_PT));
-    const where = at ? '' : fs.length > 1 ? `，平分给 ${fs.length} 场战役各 ${pts(n / fs.length)}` : '';
     return `${side === 'song' ? '宋' : '金'}战功 +${n}${where}，战力条往${side === 'song' ? '宋' : '金'}那边走了 ${pts(Math.abs(s.bar - old))}（${barText(s.bar)}）`;
   },
 
