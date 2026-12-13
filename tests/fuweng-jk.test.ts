@@ -1378,6 +1378,28 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(sum()).toBeCloseTo(j0 + 2);
   });
 
+  it('劫纲得手：主犯记帮的那边战功和声望', () => {
+    let won = 0;
+    for (let seed = 1; seed <= 30 && won < 3; seed++) {
+      const g = new Fuweng({ seats: seats(4), rounds: 0, seed, board: 'big', jk: 'late' });
+      g.s.round = JK_START + 5;
+      const a = g.s.players[0], d = g.s.players[1];
+      a.hero = 'linchong';
+      Object.assign(a.rep, { gov: 0, jin: 0, lulin: 0, shang: 0 });
+      const m = MISSIONS.findIndex((x) => x.name === '南渡辎重');
+      d.convoy = { m, left: 3, via: true, guard: false };
+      const sum = () => g.s.fronts!.reduce((k, f) => k + f.jin, 0), j0 = sum();
+      g.s.fight = { kind: 'convoy', def: 1, atk: 0, atks: [], defs: [], resume: 0, at: 0 } as any;
+      g.resolveFight();
+      if (d.convoy) continue;
+      won++;
+      expect(a.rep.jin).toBe(1);
+      expect(a.rep.gov).toBe(-1);
+      expect(sum()).toBeCloseTo(j0 + 1);
+    }
+    expect(won).toBeGreaterThan(0);
+  });
+
   it('柴大官人：捐钱、献粮都六折', () => {
     const g = new Fuweng({ seats: [{ hero: 'chaijin', human: false }, { hero: 'wusong', human: false }], rounds: 0, seed: 5, board: 'big', jk: 'late' });
     g.s.round = JK_START + 5;
