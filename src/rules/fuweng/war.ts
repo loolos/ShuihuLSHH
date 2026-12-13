@@ -652,6 +652,11 @@ export const warMethods = {
     if (t.remote) return out;
     out.push({ key: 'fight', label: `${t.arrow ? '城头放箭，' : ''}抗金比武（约 ${Math.round(this.warOdds(who) * 100)}% 赢；赢了宋战功 +${2 + this.mapBehind('song')}、得 ${this.inf(WAR_FIGHT_WIN) + (p.hero === 'huarong' ? this.inf(ARROW_WAR_PAY) : 0)} 两，输了金战功 +1${this.fightLoss(who) ? `、丢 ${this.fightLoss(who)} 两` : '、不丢钱'}）` });
     if (SONG_ONLY.includes(p.hero) || t.arrow) return out;
+    // 拉锯战里两边都靠比武攒战功，不再带路（负责人 2026-12-13）
+    if (inStale(s)) {
+      out.push({ key: 'jfight', label: `助金比武（约 ${Math.round(this.warOdds(who, 'jin') * 100)}% 赢；赢了金战功 +${2 + this.mapBehind('jin')}、金人赏 ${this.inf(WAR_FIGHT_WIN)} 两，输了宋战功 +1、丢 ${this.inf(WAR_FIGHT_LOSS)} 两）` });
+      return out;
+    }
     out.push({ key: 'guide', label: `给金兵带路（金战功 +${this.guidePts(t.f)}${catchUp(t.f, 'jin') ? '，金兵落后多 1 点' : ''}，得 ${this.inf(WAR_GUIDE)} 两，金国 +2、宋廷 -2）` });
     return out;
   },
@@ -670,6 +675,18 @@ export const warMethods = {
     const t = this.warTarget(who);
     put('前线告急', t && !t.remote && catchUp(t.f, 'song') ? 1 : 0);
     put('精忠报国', this.loyal(who) ? 1 : 0);
+    return { add, parts };
+  },
+  /** 拉锯战助金比武（负责人 2026-12-13）：自己一颗骰子 + 本事 + 金国 +2 金营接应 + 醉意 + 金这边落后「前线告急」，对宋军一颗骰子 + 兵力 */
+  jinBonus(this: Fuweng, who: number): { add: number; parts: string[] } {
+    const p = this.s.players[who], parts: string[] = [];
+    let add = 0;
+    const put = (name: string, n: number) => { if (n) { add += n; parts.push(`${name} +${n}`); } };
+    put('本事', HERO_POWER[p.hero] ?? 0);
+    put('金营接应', p.rep.jin >= 2 ? 1 : 0);
+    put('醉意', p.drunk?.n ?? 0);
+    const t = this.warTarget(who);
+    put('前线告急', t && !t.remote && catchUp(t.f, 'jin') ? 1 : 0);
     return { add, parts };
   },
   /** 抗金比武输了丢多少：花荣城头放箭，输了退得回来，不丢钱（负责人 2026-12-12） */
@@ -705,8 +722,8 @@ export const warMethods = {
   warArmy(this: Fuweng): number {
     return JIN_ARMY[Math.max(1, Math.min(3, JK_PHASES.filter((r) => this.s.round >= r).length))];
   },
-  warOdds(this: Fuweng, who: number): number {
-    const d = this.warBonus(who).add - this.warArmy(), two = this.s.players[who].hero === 'huarong';
+  warOdds(this: Fuweng, who: number, side: 'song' | 'jin' = 'song'): number {
+    const d = (side === 'song' ? this.warBonus(who) : this.jinBonus(who)).add - this.warArmy(), two = this.s.players[who].hero === 'huarong';
     let w = 0, n = 0;
     for (let a = 1; a <= 6; a++) for (let a2 = 1; a2 <= (two ? 6 : 1); a2++) for (let b = 1; b <= 6; b++) {
       n++;
@@ -819,12 +836,15 @@ export const warMethods = {
         if (buy && p.cash >= buy) opts.push({ key: 'zsongL:buy', label: `招安归宋区，再把${s.players[o!].name}的地强买下来（绿林 -${SONGJIANG_ZHAOFU}，付他 ${buy} 两）` });
       }
     }
-    if (p.hero === 'ruan' && this.waterZone(i) && s.fronts?.length && p.rep.jin < JIN_KEEP)
-      opts.push({ key: 'sink', label: `凿船劫粮（得 ${this.inf(SINK_PAY)} 两，宋战功 +1）` });
+    // 两边都能凿（负责人 2026-12-13）：凿金营粮船帮宋，凿宋军粮船帮金
+    if (p.hero === 'ruan' && this.waterZone(i) && s.fronts?.length) {
+      opts.push({ key: 'sink', label: `凿金营粮船（得 ${this.inf(SINK_PAY)} 两，宋战功 +1）` });
+      opts.push({ key: 'jsink', label: `凿宋军粮船（得 ${this.inf(SINK_PAY)} 两，金战功 +1）` });
+    }
     if (!opts.length) return 'go';
     const isSong = (k: string) => k.startsWith('s') || k.startsWith('zsong');
     const onlySong = opts.every((x) => isSong(x.key)), both = !onlySong && opts.some((x) => isSong(x.key) && x.key !== 'sink');
-    const text: string[] = opts.every((x) => x.key === 'sink') ? [] : [both ? `你在宋廷、金营都有面子（宋廷 ${p.rep.gov > 0 ? '+' : ''}${p.rep.gov}、金国 ${p.rep.jin > 0 ? '+' : ''}${p.rep.jin}），可以花掉一些：` : onlySong ? `你在宋廷有面子（宋廷 +${p.rep.gov}），可以花掉一些：` : `你在金营里有面子（金国 ${p.rep.jin > 0 ? '+' : ''}${p.rep.jin}），可以花掉一些：`];
+    const text: string[] = opts.every((x) => x.key === 'sink' || x.key === 'jsink') ? [] : [both ? `你在宋廷、金营都有面子（宋廷 ${p.rep.gov > 0 ? '+' : ''}${p.rep.gov}、金国 ${p.rep.jin > 0 ? '+' : ''}${p.rep.jin}），可以花掉一些：` : onlySong ? `你在宋廷有面子（宋廷 +${p.rep.gov}），可以花掉一些：` : `你在金营里有面子（金国 ${p.rep.jin > 0 ? '+' : ''}${p.rep.jin}），可以花掉一些：`];
     if (opts.some((x) => x.key.startsWith('zsongL'))) text.push(`招安：宋江花 ${SONGJIANG_ZHAOFU} 点绿林，说动这一带的绿林人马受朝廷招安，这块无主之地就归宋区。`);
     if (opts.some((x) => x.key.startsWith('z') && !x.key.startsWith('zsongL'))) text.push(`招抚：${BOARD[i].name}是无主之地，花 ${ZHAOFU_COST} 点声望请${opts.some((x) => /^zsong(:|$)/.test(x.key)) ? '宋廷' : ''}${opts.some((x) => /^zsong(:|$)/.test(x.key)) && opts.some((x) => x.key.startsWith('zjin')) ? '或' : ''}${opts.some((x) => x.key.startsWith('zjin')) ? '金营' : ''}派官来管，这块地就归过去，地主照收过路银、不再遭抢${o !== null && o !== who ? `；还可以按地价 ${ZHAOFU_BUY_RATE} 倍加楼钱、两次过路银把地从${s.players[o].name}手里强买下来` : ''}。`);
     if (opts.some((x) => x.key === 'sbuild')) text.push(`盖楼：朝廷拨来工匠，在${BOARD[i].name}白盖一级楼，不用花钱。`);
@@ -832,7 +852,7 @@ export const warMethods = {
     if (opts.some((x) => x.key.startsWith('slure:'))) text.push(`北伐：宋军去打挨着宋区的一块金区地，开一场拉锯战，开头给宋记 ${JIN_LURE_PTS} 点在你名下；金国 -2。`);
     if (opts.some((x) => x.key === 'sloot')) text.push(`袭扰：引宋军把${s.players[o!].name}的${BOARD[i].name}拆掉一级，你拿一半的楼钱，这回也不交过路银${s.fronts?.length ? `，还算宋战功 +${JIN_LOOT_PTS}（平分给在打的战役）` : ''}。`);
     if (opts.some((x) => x.key === 'loot')) text.push(`掳掠：引金兵把${s.players[o!].name}的${BOARD[i].name}拆掉一级，你拿一半的楼钱，这回也不交过路银${s.fronts?.length ? `，还算金战功 +${JIN_LOOT_PTS}（平分给在打的战役）` : ''}。`);
-    if (opts.some((x) => x.key === 'sink')) text.push(`凿船劫粮：阮家兄弟潜到水底，凿沉金营运粮的船，捞起 ${this.inf(SINK_PAY)} 两的财货，宋战功 +1（平分给在打的战役）。`);
+    if (opts.some((x) => x.key === 'sink')) text.push(`凿船劫粮：阮家兄弟潜到水底，凿沉金营或宋军运粮的船，捞起 ${this.inf(SINK_PAY)} 两的财货；凿哪边的船，另一边战功 +1（平分给在打的战役）。`);
     if (opts.some((x) => x.key === 'build')) text.push(`盖楼：金人派工匠来，在${BOARD[i].name}白盖一级楼，不用花钱。`);
     if (opts.some((x) => x.key === 'official')) text.push(`封官：当 ${JIN_OFFICIAL_MONTHS} 个月伪官，这期间别家在金区交的过路银，你抽一成（从地主那份里出）。`);
     if (opts.some((x) => x.key.startsWith('lure:'))) text.push(`引金兵：金兵来打挨着金区的一块宋区地，开一场拉锯战，开头给金记 ${JIN_LURE_PTS} 点在你名下；宋廷 -2。`);
@@ -885,11 +905,11 @@ export const warPrompts: PromptRules = {
   jin: {
     choose(this: Fuweng, key: string, pr: Prompt, who: number) {
       const s = this.s, p = s.players[who], i = pr.ref!;
-      if (key === 'sink') {
-        const n = this.inf(SINK_PAY);
+      if (key === 'sink' || key === 'jsink') {
+        const n = this.inf(SINK_PAY), song = key === 'sink';
         this.cash(who, n);
-        const how = this.heroWar('song', 1, who);
-        this.event(who, '凿船劫粮', `${p.name}潜到${BOARD[i].name}的水底，凿沉了金营的运粮船，捞起 ${n} 两的财货，${how}。`);
+        const how = this.heroWar(song ? 'song' : 'jin', 1, who);
+        this.event(who, '凿船劫粮', `${p.name}潜到${BOARD[i].name}的水底，凿沉了${song ? '金营' : '宋军'}的运粮船，捞起 ${n} 两的财货，${how}。`);
         return;
       }
       if (key.startsWith('z')) {
@@ -969,7 +989,12 @@ export const warPrompts: PromptRules = {
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
       const s = this.s;
       if (key === 'no') return 0;
-      if (key === 'sink') return this.inf(SINK_PAY) + 15;
+      if (key === 'sink' || key === 'jsink') {
+        // 看性格和局势挑凿哪边的船，跟上阵选边一样
+        const z = zoneOf(s, p.pos);
+        const heart = (WAR_HEART[p.hero] ?? 0) * WAR_HEART_PT + (s.bar ?? 0) * WAR_TREND_PT + (z === 'song' ? WAR_ZONE_PT : z === 'jin' ? -WAR_ZONE_PT : 0);
+        return this.inf(SINK_PAY) + 15 + (key === 'sink' ? heart : -heart);
+      }
       if (key.startsWith('z')) {
         const i = pr.ref!, o = s.owner[i], song = key.startsWith('zsong');
         const left = Math.max(0, lastRound(s) - s.round), others = s.players.filter((q, k) => k !== who && !q.out).length;
@@ -1061,6 +1086,30 @@ export const warPrompts: PromptRules = {
         const how = this.heroWar('jin', 1 + this.mapBehind('jin'), who);
         this.event(who, '献粮金营', `${p.name}给金营送了 ${n} 两的粮草，${how}。`);
         this.repFx(who, 'jin', 1);
+      } else if (key === 'jfight') {
+        const x = this.sureShot(who, this.die()), y = this.die(), { add, parts } = this.jinBonus(who), army = this.warArmy();
+        this.beats.push({
+          t: 'fight', who, title: `助金 · ${names}`, atkWin: x + add > y + army,
+          atk: { ids: [who], label: '助金', roll: x, power: add, parts, ...this.shotOf(who) },
+          def: { ids: [], npc: '宋军', label: '宋军', roll: y, power: army, parts: [`兵力 +${army}`] },
+        });
+        this.shots.clear();
+        p.drunk = undefined;
+        const how = `${p.name}掷 ${x}${parts.map((q) => `，${q}`).join('')}，共 ${x + add}；宋军掷 ${y}，兵力 +${army}，共 ${y + army}`;
+        if (x + add > y + army) {
+          const n = this.inf(WAR_FIGHT_WIN);
+          this.cash(who, n);
+          const got = this.heroWar('jin', 2 + this.mapBehind('jin'), who, f);
+          this.event(who, '助金', `${p.name}在${names}替金兵冲阵，杀退一路宋军（${how}），金人赏了 ${n} 两，${got}（这一场宋 ${pts(f.song)} : 金 ${pts(f.jin)}）。`);
+          this.repFx(who, 'jin', 1);
+          this.repFx(who, 'gov', -2);
+        } else {
+          const n = this.inf(WAR_FIGHT_LOSS);
+          this.charge(who, n, null, 0);
+          this.warAdd(f, 'song', 1);
+          this.event(who, '助金失利', `${p.name}在${names}替金兵冲阵（${how}），被宋军打了回来，丢了 ${n} 两，宋战功 +1（这一场宋 ${pts(f.song)} : 金 ${pts(f.jin)}）。`);
+          this.repFx(who, 'gov', -1);
+        }
       } else if (key === 'fight') {
         // 负责人 2026-12-12：花荣抗金比武也百发百中（掷两颗取大的）
         const x = this.sureShot(who, this.die()), y = this.die(), { add, parts } = this.warBonus(who), army = this.warArmy();
@@ -1116,6 +1165,10 @@ export const warPrompts: PromptRules = {
       if (key === 'donate') return heart - this.sjDonate(who, dc)[0] * poor(this.sjDonate(who, dc)[0]) + this.repValue(who, 'gov', 1) + this.repValue(who, 'jin', -1) + stake;
       if (key === 'guide') return -heart + this.inf(WAR_GUIDE) + this.repValue(who, 'jin', 2) + this.repValue(who, 'gov', -2) - stake * 2;
       if (key === 'grain') return -heart - gc * poor(gc) + this.repValue(who, 'jin', 1) - stake;
+      if (key === 'jfight') {
+        const wj = this.warOdds(who, 'jin');
+        return -heart + wj * (this.inf(WAR_FIGHT_WIN) + this.repValue(who, 'jin', 1) + this.repValue(who, 'gov', -2) - stake * 2) - (1 - wj) * (this.inf(WAR_FIGHT_LOSS) - this.repValue(who, 'gov', -1) - stake);
+      }
       const w = this.warOdds(who);
       return heart + w * (this.inf(WAR_FIGHT_WIN) + (p.hero === 'huarong' ? this.inf(ARROW_WAR_PAY) : 0) + this.repValue(who, 'gov', 1) + this.repValue(who, 'jin', -2) + stake * 2) - (1 - w) * (this.fightLoss(who) - this.repValue(who, 'jin', -1) + stake);
     },

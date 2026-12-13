@@ -1242,6 +1242,37 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(g.favorRent(0, i)).toBe('');
   });
 
+  it('阮氏凿船两边都能用', () => {
+    const g = new Fuweng({ seats: [{ hero: 'ruan', human: false }, { hero: 'wusong', human: false }], rounds: 0, seed: 9, board: 'big', jk: 'late' });
+    const w = BIG_BOARD.findIndex((t, i) => g.waterZone(i) && t.price);
+    g.s.fronts = [g.newFront([BIG_BOARD.findIndex((t) => t.name === '青州')], 'jin', 'jin', '测试')];
+    g.s.players[0].pos = w;
+    g.s.players[0].rep.jin = 3;
+    g.offerJin(0);
+    const keys = g.s.prompt?.options.map((o) => o.key) ?? [];
+    expect(keys).toContain('sink');
+    expect(keys).toContain('jsink');
+    const j0 = g.s.fronts[0].jin;
+    g.s.phase = 'choice';
+    g.choose(keys.indexOf('jsink'));
+    expect(g.s.fronts[0].jin).toBeCloseTo(j0 + 1);
+  });
+
+  it('拉锯战没有带路，改成助金比武', () => {
+    const g = new Fuweng({ seats: [{ hero: 'shiqian', human: false }, { hero: 'wusong', human: false }], rounds: 0, seed: 9, board: 'big', jk: 'late' });
+    const i = BIG_BOARD.findIndex((t) => t.name === '青州');
+    g.s.fronts = [g.newFront([i], 'jin', 'jin', '测试')];
+    g.s.players[0].pos = i;
+    let keys = g.warOptions(0).map((o) => o.key);
+    expect(keys).toContain('guide');
+    g.s.stale = true;
+    keys = g.warOptions(0).map((o) => o.key);
+    expect(keys).not.toContain('guide');
+    expect(keys).toContain('jfight');
+    expect(keys).toContain('fight');
+    expect(g.warOdds(0, 'jin')).toBeGreaterThan(0);
+  });
+
   it('宋江捐钱一半由身家前一半的别家平摊', () => {
     const g = new Fuweng({ seats: [{ hero: 'songjiang', human: false }, { hero: 'chaijin', human: false }, { hero: 'wusong', human: false }, { hero: 'linchong', human: false }, { hero: 'likui', human: false }], rounds: 0, seed: 5, board: 'big', jk: 'late' });
     g.s.players[1].cash = 90000;
