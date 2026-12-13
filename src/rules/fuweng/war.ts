@@ -467,9 +467,13 @@ export const warMethods = {
     }
     // 沦陷战金兵大胜（领先 BIG_WIN 以上，负责人 2026-12-12；原来金不落后就算）：离战区最近的一块宋区地也乱了，变成无主区（负责人 2026-12-11）；地主照旧，只换归属
     if (fall && attWins && f.to === 'jin' && tier === 'rout') {
-      const near = this.fallNeighbors(f);
+      // 负责人 2026-12-13：地主金国 +2 以上，金兵不伤他的地，旁边那块照旧
+      const all = this.fallNeighbors(f);
+      const spared = all.filter((i) => { const o = s.owner[i]; return o !== null && s.players[o].rep.jin >= JIN_KEEP; });
+      const near = all.filter((i) => !spared.includes(i));
       for (const i of near) s.zone = { ...s.zone, [i]: 'free' };
       if (near.length) lines.push(`金兵过处，${near.map((i) => BOARD[i].name).join('、')}也乱了，成了无主之地`);
+      for (const i of spared) lines.push(`金兵过处，${BOARD[i].name}的地主${s.players[s.owner[i]!].name}跟金人有交情（金国 +${s.players[s.owner[i]!].rep.jin}），金兵秋毫无犯，那里照旧`);
     }
     const winSide: 'song' | 'jin' = attWins === (f.att === 'jin') ? 'jin' : 'song';
     const loseSide = winSide === 'song' ? 'jin' : 'song';
