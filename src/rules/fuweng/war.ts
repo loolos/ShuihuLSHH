@@ -88,11 +88,11 @@ export const FRONT_NEAR = 2;
 /** 帮宋好汉的实利（负责人 2026-12-12）：花荣城头放箭能打几格外的战役、斩金将另赏多少；林冲操练禁军的战功、饷银；宋江呼保义分给同场帮宋的人每人多少 */
 export const ARROW_WAR_RANGE = 5, ARROW_WAR_PAY = 150, DRILL_PTS = 2, DRILL_PAY = 150;
 /** 宋江呼保义：每次一笔宋廷赏银，宋江和同场帮过宋的别家平分（负责人 2026-12-13：原来别家每人固定 30、宋江没有） */
-export const SONGJIANG_POT = Number(globalThis.process?.env?.SJ_POT ?? 200);
+export const SONGJIANG_POT = 120;
 /** 宋江捐钱由富户摊派的份额（负责人 2026-12-13 从一半改三成） */
 export const SJ_SHARE = 0.3;
 /** 柴进「柴大官人」（负责人 2026-12-13）：帮哪边都行，捐钱、献粮打折 */
-export const CHAIJIN_WAR = Number(globalThis.process?.env?.CJ_WAR ?? 0.6);
+export const CHAIJIN_WAR = 0.6;
 /** 变卖家产拿回地价加楼钱的几成 */
 export const WAR_SELL_RATE = 0.5;
 

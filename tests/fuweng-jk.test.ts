@@ -107,6 +107,12 @@ describe('水浒大富翁 · 靖康以后各区声望', () => {
     g.payRent(0, sj);
     expect(p.cash).toBe(c0 - Math.ceil(base(sj) * 0.25));
     expect(g.s.players[1].cash).toBe(c1);
+    // 地主绿林每 +1 分到过路银一成
+    g.s.players[1].rep.lulin = 2;
+    const c2 = p.cash, c3 = g.s.players[1].cash;
+    g.payRent(0, sj);
+    expect(p.cash).toBe(c2 - Math.ceil(base(sj) * 0.25));
+    expect(g.s.players[1].cash).toBe(c3 + Math.min(Math.ceil(base(sj) * 0.25), Math.ceil(base(sj) * 0.2)));
     p.rep.shang = 5;
     expect(g.shangAt(0, jz)).toBe(5);
     expect(g.shangAt(0, ji)).toBe(2);
@@ -1324,15 +1330,25 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(g.warOdds(0, 'jin')).toBeGreaterThan(0);
   });
 
-  it('宋江捐钱一半由身家前一半的别家平摊', () => {
+  it('宋江捐钱三成由身家前一半的别家平摊', () => {
     const g = new Fuweng({ seats: [{ hero: 'songjiang', human: false }, { hero: 'chaijin', human: false }, { hero: 'wusong', human: false }, { hero: 'linchong', human: false }, { hero: 'likui', human: false }], rounds: 0, seed: 5, board: 'big', jk: 'late' });
     g.s.players[1].cash = 90000;
     g.s.players[3].cash = 50000;
     const [own, top, each] = g.sjDonate(0, 200);
     expect(top.sort()).toEqual([1, 3]);
-    expect(each).toBe(50);
-    expect(own).toBe(100);
+    expect(each).toBe(30);
+    expect(own).toBe(140);
     expect(g.sjDonate(2, 200)).toEqual([200, [], 0]);
+  });
+
+  it('柴大官人：捐钱、献粮都六折', () => {
+    const g = new Fuweng({ seats: [{ hero: 'chaijin', human: false }, { hero: 'wusong', human: false }], rounds: 0, seed: 5, board: 'big', jk: 'late' });
+    g.s.round = JK_START + 5;
+    const f = g.s.fronts![0];
+    f.song = 0; f.jin = 0;
+    expect(g.warCost(f, 'donate', 0)).toBe(Math.round(g.inf(WAR_DONATE) * 0.6 / 5) * 5);
+    expect(g.warCost(f, 'donate', 1)).toBe(g.inf(WAR_DONATE));
+    expect(g.warCost(f, 'grain', 0)).toBe(Math.round(g.inf(80) * 0.6 / 5) * 5);
   });
 
   it('酒店山寨也分，每家一样多；现银多给', () => {
