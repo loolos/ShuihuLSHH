@@ -23,7 +23,7 @@ export const JIN_LURE_REP = 4, JIN_LURE_COST = 3, JIN_LURE_PTS = 2;
 /** 请宋军北伐的门槛（负责人 2026-12-12 从 +4 降到 +3） */
 export const SONG_LURE_REP = 3;
 /** 阮氏凿船劫粮（负责人 2026-12-12）：停在水边、有战役在打时，不花钱抢金营粮船 SINK_PAY 两，宋战功 +1；金国 +2 以上的不干（试过另扣金国 1 点：阮氏常在金区的水边被金兵拿，反倒更弱） */
-export const SINK_PAY = 100;
+export const SINK_PAY = 60;
 /** 别家停在废墟上碰上坏事的机会；溃兵抢走多少（地主分一半）、瓦砾里开路钱（归地主）（负责人 2026-12-11） */
 export const RUIN_EVENT_P = 0.35, RUIN_ROB = 60, RUIN_TOLL = 40;
 /**

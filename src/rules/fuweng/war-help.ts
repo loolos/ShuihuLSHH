@@ -21,7 +21,7 @@ export const FRONT_NEAR = 2;
 /** 帮宋好汉的实利（负责人 2026-12-12）：花荣城头放箭能打几格外的战役、斩金将另赏多少；林冲操练禁军的战功、饷银；宋江呼保义分给同场帮宋的人每人多少 */
 export const ARROW_WAR_RANGE = 5, ARROW_WAR_PAY = 150, DRILL_PTS = 2, DRILL_PAY = 150;
 /** 宋江呼保义：每次一笔宋廷赏银，宋江和同场帮过宋的别家平分（负责人 2026-12-13：原来别家每人固定 30、宋江没有） */
-export const SONGJIANG_POT = 120;
+export const SONGJIANG_POT = 70;
 /** 宋江捐钱由富户摊派的份额（负责人 2026-12-13 从一半改三成） */
 export const SJ_SHARE = 0.3;
 /** 柴进「柴大官人」（负责人 2026-12-13）：帮哪边都行，捐钱、献粮打折 */
@@ -30,7 +30,7 @@ export const CHAIJIN_WAR = 0.6;
 export const SONG_DEPOTS = ['大名府', '东京', '江州'], JIN_DEPOTS = ['蓟州', '沧州'];
 export const WAR_DEPOTS = [...SONG_DEPOTS, ...JIN_DEPOTS];
 /** 出手（银两跟着物价）：捐钱宋 +1；比武赢了宋 +2、得赏，输了金 +1、丢钱；带路金 +2、得赏；献粮金 +1 */
-export const WAR_DONATE = 250, WAR_GUIDE = 60, WAR_GRAIN = 80;
+export const WAR_DONATE = 250, WAR_GUIDE = 90, WAR_GRAIN = 50;
 /** 追赶（负责人 2026-12-12：哪边战功低有额外优势）：这一场落后 CATCH_GAP 点以上的那边，
  *  捐钱、献粮打折（catchPrice），比武 +1「前线告急」，带路金战功多 1 点 */
 export const CATCH_GAP = 2, CATCH_PRICE = 0.5;

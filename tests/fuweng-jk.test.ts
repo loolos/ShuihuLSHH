@@ -1,6 +1,6 @@
 // 水浒大富翁·靖康以后（§15.43）
 import { describe, expect, it } from 'vitest';
-import { STALE_DOUBLE_BAR, DRILL_PAY, DRILL_PTS, SONGJIANG_POT, BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, JK_HERO_START, ALMS_GAP, ZHAOFU_COST, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
+import { STALE_DOUBLE_BAR, WAR_GRAIN, SINK_PAY, DRILL_PAY, DRILL_PTS, SONGJIANG_POT, BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, JK_HERO_START, ALMS_GAP, ZHAOFU_COST, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
 
 const seats = (n: number) => (['songjiang', 'wusong', 'linchong', 'luzhishen', 'wuyong', 'daizong', 'shiqian', 'chaijin'] as const).slice(0, n).map((hero) => ({ hero, human: false }));
 
@@ -665,16 +665,16 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     expect(g.guidePts(f)).toBe(2 + mb);
     f.jin = 3;
     expect(g.warCost(f, 'donate')).toBe(Math.round(g.inf(WAR_DONATE) * 0.8 / 5) * 5);
-    expect(g.warCost(f, 'grain')).toBe(g.inf(80));
+    expect(g.warCost(f, 'grain')).toBe(g.inf(WAR_GRAIN));
     const p = g.s.players[0];
     p.pos = f.tiles[0];
     expect(g.warBonus(0).parts).toContain('前线告急 +1');
     f.song = 5; f.jin = 1;
     expect(g.warBonus(0).parts).not.toContain('前线告急 +1');
     expect(g.guidePts(f)).toBe(3 + mb);
-    expect(g.warCost(f, 'grain')).toBe(Math.round(g.inf(80) * 0.8 / 5) * 5);
+    expect(g.warCost(f, 'grain')).toBe(Math.round(g.inf(WAR_GRAIN) * 0.8 / 5) * 5);
     f.song = 7; f.jin = 1;
-    expect(g.warCost(f, 'grain')).toBe(Math.round(g.inf(80) * 0.5 / 5) * 5);
+    expect(g.warCost(f, 'grain')).toBe(Math.round(g.inf(WAR_GRAIN) * 0.5 / 5) * 5);
   });
 
   it('落后 2 点以上捐钱献粮八折，6 点以上半价', async () => {
@@ -785,7 +785,7 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     g.s.phase = 'choice';
     const c = r.cash, f = g.s.fronts![0], before = f.song;
     g.choose(g.s.prompt!.options.findIndex((x) => x.key === 'sink'));
-    expect(r.cash).toBe(c + g.inf(100));
+    expect(r.cash).toBe(c + g.inf(SINK_PAY));
     expect(f.song).toBeGreaterThan(before);
     r.rep.jin = 2;
     expect(g.s.prompt?.options.some((x) => x.key === 'sink') ?? false).toBe(false);
@@ -1445,7 +1445,7 @@ describe('水浒大富翁 · 抗金降金', () => {
     f.song = 0; f.jin = 0;
     expect(g.warCost(f, 'donate', 0)).toBe(Math.round(g.inf(WAR_DONATE) * 0.6 / 5) * 5);
     expect(g.warCost(f, 'donate', 1)).toBe(g.inf(WAR_DONATE));
-    expect(g.warCost(f, 'grain', 0)).toBe(Math.round(g.inf(80) * 0.6 / 5) * 5);
+    expect(g.warCost(f, 'grain', 0)).toBe(Math.round(g.inf(WAR_GRAIN) * 0.6 / 5) * 5);
   });
 
   it('酒店山寨也分，每家一样多；现银多给', () => {
