@@ -1242,6 +1242,32 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(g.favorRent(0, i)).toBe('');
   });
 
+  it('精忠报国在金区被官差拿人的机会减半', () => {
+    const g = new Fuweng({ seats: [{ hero: 'huarong', human: false }, { hero: 'wusong', human: false }], rounds: 0, seed: 9, board: 'big', jk: 'late' });
+    const i = BIG_BOARD.findIndex((t) => t.name === '青州');
+    g.s.owner[i] = 1;
+    g.s.zone = { ...(g.s.zone ?? {}), [i]: 'jin' };
+    const p = g.s.players[0];
+    p.pos = i; p.rep.jin = -3;
+    const rate = (loyal: boolean) => {
+      p.warPts = loyal ? [5, 0] : [0, 0];
+      let n = 0;
+      const ev = g.event.bind(g);
+      g.event = (w: number, t: string, x: string) => { if (t === '金兵拿人') n++; return ev(w, t, x); };
+      const r = g.rand.bind(g);
+      for (let k = 0; k < 4000; k++) {
+        p.jail = 0; p.pos = i;
+        let first = true;
+        g.rand = () => (first ? ((first = false), (k + 0.5) / 4000) : r());
+        g.arrestRoll(0);
+      }
+      g.rand = r; g.event = ev;
+      return n / 4000;
+    };
+    expect(rate(false)).toBeCloseTo(0.18, 2);
+    expect(rate(true)).toBeCloseTo(0.09, 2);
+  });
+
   it('阮氏凿船两边都能用', () => {
     const g = new Fuweng({ seats: [{ hero: 'ruan', human: false }, { hero: 'wusong', human: false }], rounds: 0, seed: 9, board: 'big', jk: 'late' });
     const w = BIG_BOARD.findIndex((t, i) => g.waterZone(i) && t.price);
