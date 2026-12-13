@@ -54,13 +54,14 @@ describe('水浒大富翁 · 靖康以后', () => {
     }
   });
 
-  it('靖康以后开局：从第 97 轮开始，物价不再涨，宋江经过梁山泊不按第 97 轮多领', () => {
+  it('靖康以后开局：从第 97 轮开始，物价照样每两年重算', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 7, board: 'big', jk: 'late' });
     expect(g.s.round).toBe(JK_START);
     expect(g.elapsed).toBe(1);
     let k = 0;
-    while (g.s.phase !== 'over' && k++ < 200000) g.aiStep();
-    expect(g.s.price).toBe(1);
+    const seen = new Set<number>();
+    while (g.s.phase !== 'over' && k++ < 200000) { g.aiStep(); seen.add(g.s.price ?? 1); }
+    expect(seen.size).toBeGreaterThan(1);
   });
 });
 
@@ -1375,6 +1376,55 @@ describe('水浒大富翁 · 抗金降金', () => {
     g.s.players[1].convoy = { m: MISSIONS.findIndex((x) => x.jin), left: 3 } as never;
     g.deliver(1);
     expect(sum()).toBeCloseTo(j0 + 2);
+  });
+
+  it('劫纲得手：主犯记帮的那边战功和声望', () => {
+    let won = 0;
+    for (let seed = 1; seed <= 30 && won < 3; seed++) {
+      const g = new Fuweng({ seats: seats(4), rounds: 0, seed, board: 'big', jk: 'late' });
+      g.s.round = JK_START + 5;
+      const a = g.s.players[0], d = g.s.players[1];
+      a.hero = 'linchong';
+      Object.assign(a.rep, { gov: 0, jin: 0, lulin: 0, shang: 0 });
+      const m = MISSIONS.findIndex((x) => x.name === '南渡辎重');
+      d.convoy = { m, left: 3, via: true, guard: false };
+      const sum = () => g.s.fronts!.reduce((k, f) => k + f.jin, 0), j0 = sum();
+      g.s.fight = { kind: 'convoy', def: 1, atk: 0, atks: [], defs: [], resume: 0, at: 0 } as any;
+      g.resolveFight();
+      if (d.convoy) continue;
+      won++;
+      expect(a.rep.jin).toBe(1);
+      expect(a.rep.gov).toBe(-1);
+      expect(sum()).toBeCloseTo(j0 + 1);
+    }
+    expect(won).toBeGreaterThan(0);
+  });
+
+  it('过关钱：上回合宋区、这回合金区要交，金国 +2 免', () => {
+    const g = new Fuweng({ seats: seats(4), rounds: 0, seed: 5, board: 'big', jk: 'late' });
+    const song = BIG_BOARD.findIndex((t, i) => zoneOf(g.s, i) === 'song'), jin = BIG_BOARD.findIndex((t) => t.name === '蓟州');
+    g.s.zone = { ...g.s.zone, [jin]: 'jin' };
+    expect(zoneOf(g.s, jin)).toBe('jin');
+    const p = g.s.players[0];
+    p.rep.jin = 0; p.pos = jin;
+    const c = p.cash;
+    g.borderToll(0, song);
+    expect(p.cash).toBe(c - g.inf(60));
+    p.rep.jin = 2;
+    g.borderToll(0, song);
+    expect(p.cash).toBe(c - g.inf(60));
+    g.borderToll(0, jin);
+    expect(p.cash).toBe(c - g.inf(60));
+  });
+
+  it('逃难盘缠：沦陷战新开战役，战区旁的人花钱逃难，绿林 +3 减半', () => {
+    const g = new Fuweng({ seats: seats(4), rounds: 0, seed: 5, board: 'big', jk: 'late' });
+    const f = g.s.fronts![0], p = g.s.players[0], q = g.s.players[1];
+    p.pos = f.tiles[0]; p.cash = 50000; p.rep.lulin = 0; p.jail = 0;
+    q.pos = f.tiles[0]; q.cash = 50000; q.rep.lulin = 3; q.jail = 0;
+    g.refugees(f);
+    expect(p.cash).toBe(50000 - g.inf(150));
+    expect(q.cash).toBe(50000 - Math.round(g.inf(150) / 2 / 5) * 5);
   });
 
   it('柴大官人：捐钱、献粮都六折', () => {

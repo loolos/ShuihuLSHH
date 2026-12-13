@@ -201,6 +201,8 @@ export const playMethods = {
             if (jkEnd && !g.s.stale) this.tipsDue.add('jkFall');
             if (jkEnd && mine) this.tipsDue.add('jkReward');
             if (b.title === '金人括钱') this.tipsDue.add('jkKuo');
+            if (mine && b.title === '过关钱') this.tipsDue.add('jkToll');
+            if (mine && (b.title === '逃难盘缠' || b.title === '乱兵劫掠')) this.tipsDue.add('jkRefugee');
             if (mine && b.title === '兵火') this.tipsDue.add('jkFire');
             if (mine && /^(废墟里的溃兵|瓦砾挡路)$/.test(b.title)) this.tipsDue.add('jkRuin');
             if (fest && !jkNews && !b.title.endsWith('新玩法')) this.tipsDue.add('festival'); // 到了节令的月份

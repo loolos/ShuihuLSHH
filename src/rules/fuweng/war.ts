@@ -72,6 +72,10 @@ export const JIN_LOOT_COST = 1, JIN_LOOT_PAY = 0.5;
 export const JIN_BUILD_COST = 1;
 /** 掳掠一次算的金战功（平分给在打的战役；负责人 2026-12-12） */
 export const JIN_LOOT_PTS = 1;
+/** 逃难盘缠：钱数（乘物价）、绿林多少以上减半、留下被劫的机会和比例（负责人 2026-12-13） */
+export const REFUGEE_COST = 150, REFUGEE_LULIN = 3, REFUGEE_ROB_P = 0.3, REFUGEE_ROB = 0.2;
+/** 满江红过关钱：跨宋金区交的钱（乘物价），进的那边声望多少以上免（负责人 2026-12-13） */
+export const BORDER_TOLL = 60, BORDER_FREE = 2;
 export const JIN_OFFICIAL_REP = 3, JIN_OFFICIAL_COST = 2, JIN_OFFICIAL_MONTHS = 6, JIN_OFFICIAL_CUT = 0.1;
 export const JIN_LURE_REP = 4, JIN_LURE_COST = 3, JIN_LURE_PTS = 2;
 /** 请宋军北伐的门槛（负责人 2026-12-12 从 +4 降到 +3） */
@@ -271,7 +275,31 @@ export const warMethods = {
       const names = f.tiles.map((i) => BOARD[i].name).join('、');
       const who = f.att === 'jin' ? (f.to === 'jin' ? '金兵' : '乱兵') : '宋军';
       this.event(s.turn, `${this.date} · ${f.att === 'jin' ? (f.to === 'jin' ? '金兵来攻' : '兵荒马乱') : '宋军北伐'}`, `${who}打${names}，要打 ${f.left} 个月。两边每月按兵力攒战功；好汉捐钱、献粮的战功平分给所有在打的战役，到战区附近真去打、带路的全归这一场，都会推战力条，战力条越偏金，这里沦陷得越快；哪个月金兵这边攒的战功比宋多，就是金兵占了上风，攻进城里放火，战区的楼烧塌一级。${inStale(s) ? '打完谁战功多谁赢' : '剩下的月数就是血，金兵砍完就沦陷'}。保不住的地沦陷时自动贱卖，拿回地价加剩下的楼钱的一半。`);
+      if (!inStale(s)) this.refugees(f);
     }
+  },
+
+  /** 逃难盘缠（负责人 2026-12-13：满江红要有更多只花钱的事）：沦陷战新开的战役，站在战区或紧挨着的人，花钱逃难，或者留下赌一把被乱兵劫 */
+  refugees(this: Fuweng, f: Front): void {
+    const s = this.s, n = BOARD.length;
+    const near = new Set(f.tiles.flatMap((i) => [i, (i + 1) % n, (i - 1 + n) % n]));
+    s.players.forEach((p, k) => {
+      if (p.out || p.jail || !near.has(p.pos)) return;
+      const cost = this.refugeeCost(k);
+      // 逃难钱比留下的期望损失（三成机会劫两成）少就逃
+      if (p.cash >= cost && cost <= REFUGEE_ROB_P * REFUGEE_ROB * p.cash) {
+        this.event(k, '逃难盘缠', `战火烧到${BOARD[p.pos].name}，${p.name}花了 ${cost} 两盘缠逃难${p.rep.lulin >= REFUGEE_LULIN ? '（绿林弟兄沿路照应，减半）' : ''}，钱没了。`);
+        this.charge(k, cost, null, 0);
+      } else if (this.rand() < REFUGEE_ROB_P) {
+        const lost = Math.round((p.cash * REFUGEE_ROB) / 5) * 5;
+        this.event(k, '乱兵劫掠', `战火烧到${BOARD[p.pos].name}，${p.name}没走，撞上乱兵，被抢走 ${lost} 两。`);
+        this.charge(k, lost, null, 0);
+      } else this.log(`战火烧到${BOARD[p.pos].name}，${p.name}没走，躲过了乱兵。`, k);
+    });
+  },
+  refugeeCost(this: Fuweng, who: number): number {
+    const n = this.inf(REFUGEE_COST);
+    return this.s.players[who].rep.lulin >= REFUGEE_LULIN ? Math.round(n / 2 / 5) * 5 : n;
   },
 
   /** 拉锯：在宋和金交界处挑一块地开战役。宋金轮流进攻；战力条偏哪边 STALE_DOUBLE_BAR 以上，那边可以连攻两回（负责人 2026-12-13） */

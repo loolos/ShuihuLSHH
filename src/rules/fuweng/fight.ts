@@ -310,6 +310,8 @@ export const fightMethods = {
           const ws = m.jin ? 'song' : 'jin';
           this.log(`${P[f.atk].name}劫了${m.jin ? '金人' : '宋军'}的纲，${this.heroWar(ws, ROB_CONVOY_PTS, f.atk)}。`, f.atk);
         }
+        // 负责人 2026-12-13：满江红里劫成了，主犯在帮的那边也 +1（劫宋纲金国 +1，劫金纲宋廷 +1）
+        if (inJk(s)) this.repFx(f.atk, m.jin ? 'gov' : 'jin', 1);
         this.log(`${P[f.def].name}失陷官物，和误期一样罚银 ${this.inf(MISSION_FINE)} 两。`, f.def);
         this.charge(f.def, this.inf(MISSION_FINE), null);
         this.repFx(f.def, cr, -1);

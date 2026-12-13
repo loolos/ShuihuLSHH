@@ -7,7 +7,7 @@ import { BOARD, JAIL, LEVEL_NAMES, levelCost, maxLevelOf, useBoard } from './boa
 import { FALL_ORDER, fallOrder, inJk, inStale, JK_END, JK_START, lastRound, zoneOf, ZONE_NAMES } from './zones.ts';
 /** 满江红沦陷战期间兵荒马乱，逃狱的机会翻倍（负责人 2026-12-12）：掷对子之外再碰一次同样的运气，劫牢的机会也 ×2 */
 export const FALL_JAIL_MUL = 2;
-import { BAR_START, JK_PASS_RATE, WAR_DEPOTS } from './war.ts';
+import { BAR_START, BORDER_FREE, BORDER_TOLL, JK_PASS_RATE, WAR_DEPOTS } from './war.ts';
 import { dateOf, festivalOf, JINGKANG_ROUND, UNLOCK, UNLOCK_NOTES, type UnlockId, WATER_TILES } from './calendar.ts';
 import { CARDS } from './cards.ts';
 import { CONVOY_LEAD_POW, convoyMethods, convoyRep, MISSION_FINE, MISSIONS } from './convoy.ts';
@@ -511,11 +511,29 @@ export class Fuweng {
     if (s.phase !== 'rolled') return false;
     if (!keepAgain) s.again = false;
     const steps = s.dice.reduce((a, b) => a + b, 0);
+    const from = s.players[s.turn].pos;
     this.lastPath = this.advance(s.turn, steps);
+    this.borderToll(s.turn, from);
     this.passedJail = this.lastPath.includes(JAIL);
     this.passedDepots = this.lastPath.filter((i) => WAR_DEPOTS.includes(BOARD[i].name));
     this.land(s.turn);
     return true;
+  }
+
+  /** 满江红过关钱（负责人 2026-12-13）：上回合停在宋区、这回合停在金区（或反过来），交过关钱，钱没了；进的那边声望 +2 以上免 */
+  borderToll(who: number, from: number): void {
+    const s = this.s, p = s.players[who];
+    if (!inJk(s) || p.out) return;
+    const a = zoneOf(s, from), b = zoneOf(s, p.pos);
+    if (a === b || (a !== 'song' && a !== 'jin') || (b !== 'song' && b !== 'jin')) return;
+    const f = b === 'jin' ? 'jin' : 'gov', side = b === 'jin' ? '金区' : '宋区';
+    if (p.rep[f] >= BORDER_FREE) {
+      this.log(`${p.name}过了宋金边界进了${side}，${f === 'jin' ? '金国' : '宋廷'} +${p.rep[f]}，关上放行，不收过关钱。`, who);
+      return;
+    }
+    const n = this.inf(BORDER_TOLL);
+    this.event(who, '过关钱', `${p.name}过了宋金边界进了${side}，关卡上交过关钱 ${n} 两。`);
+    this.charge(who, n, null, 0);
   }
 
   /** 一步步走；路上领梁山泊的钱、押运过关卡时先把走过的这段放出去 */
@@ -860,8 +878,8 @@ export class Fuweng {
       if (s.turn === 0) {
         s.round++;
         if (s.round > lastRound(s)) return this.endByWorth();
-        // 靖康以后物价不再涨（§15.43「由盛转衰」）
-        if (s.round > 1 && s.round < JK_START && (s.round - 1) % PRICE_YEARS === 0) {
+        // 负责人 2026-12-13：满江红里物价照样每两年按身家重算（原来靖康以后冻住）
+        if (s.round > 1 && (s.round - 1) % PRICE_YEARS === 0) {
           const old = this.priceK;
           s.price = this.repriceByWorth();
           const d = s.price > old ? '涨了' : s.price < old ? '落了' : '没变';
