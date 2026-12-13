@@ -578,6 +578,17 @@ export const warMethods = {
     return rich ?? (P[who].cash >= n ? who : null);
   },
 
+  /** 宋江替天行道（负责人 2026-12-13）：宋江捐钱抗金，一半由其他好汉里身家前一半的人平摊。返回 [宋江自己出, 摊派的人, 每人出] */
+  sjDonate(this: Fuweng, who: number, n: number): [number, number[], number] {
+    const P = this.s.players;
+    if (P[who].hero !== 'songjiang') return [n, [], 0];
+    const others = P.map((q, k) => k).filter((k) => k !== who && !P[k].out).sort((a, b) => this.worth(b) - this.worth(a));
+    const top = others.slice(0, Math.ceil(others.length / 2));
+    if (!top.length) return [n, [], 0];
+    const each = Math.round(n / 2 / top.length / 5) * 5;
+    return [n - each * top.length, top, each];
+  },
+
   /** 林冲能不能在这场战役操练禁军（每场一次） */
   canDrill(this: Fuweng, who: number, f: Front): boolean {
     return this.s.players[who].hero === 'linchong' && !f.drill?.includes(who);
@@ -623,7 +634,7 @@ export const warMethods = {
     const dc = this.warCost(t.f, 'donate', who), gc = this.warCost(t.f, 'grain', who), cut = '，这一场落后半价';
     const alms = this.almsFrom(who, dc);
     if (t.remote === 'song' && alms !== null && alms !== who) out.push({ key: 'donate', label: `募化军粮（${s.players[alms].name}出 ${dc} 两，他商帮 +1；宋战功 +${1 + this.mapBehind('song')}，宋廷 +1、金国 -1）` });
-    else if (t.remote === 'song' && p.cash >= dc) out.push({ key: 'donate', label: `捐钱抗金（${dc} 两${catchUp(t.f, 'song') ? cut : ''}${this.loyal(who) ? '，精忠报国七折' : ''}，宋战功 +${1 + this.mapBehind('song')}，宋廷 +1、金国 -1）` });
+    else if (t.remote === 'song' && p.cash >= this.sjDonate(who, dc)[0]) out.push({ key: 'donate', label: `捐钱抗金（${this.sjDonate(who, dc)[1].length ? `${dc} 两，你出 ${this.sjDonate(who, dc)[0]} 两，其余由富户摊派` : `${dc} 两`}${catchUp(t.f, 'song') ? cut : ''}${this.loyal(who) ? '，精忠报国七折' : ''}，宋战功 +${1 + this.mapBehind('song')}，宋廷 +1、金国 -1）` });
     if (t.remote === 'song' && this.canDrill(who, t.f)) out.push({ key: 'drill', label: `操练禁军（不花钱，宋战功 +${DRILL_PTS}，宋廷发饷 ${this.inf(DRILL_PAY)} 两；每场战役一次）` });
     if (t.remote === 'jin' && p.cash >= gc) out.push({ key: 'grain', label: `献粮给金营（${gc} 两${catchUp(t.f, 'jin') ? cut : ''}，金战功 +${1 + this.mapBehind('jin')}，金国 +1）` });
     if (t.remote) return out;
@@ -1010,9 +1021,12 @@ export const warPrompts: PromptRules = {
           const how = this.heroWar('song', 1 + this.mapBehind('song'), who);
           this.event(who, '募化军粮', `${p.name}托着钵盂上门，硬是从${q.name}那里化来 ${n} 两给前线买粮造甲（${q.name}商帮 +1），${how}。`);
         } else {
-          this.charge(who, n, null, 0);
+          const [own, top, each] = this.sjDonate(who, n);
+          this.charge(who, own, null, 0);
+          for (const k of top) this.charge(k, each, null, 0);
           const how = this.heroWar('song', 1 + this.mapBehind('song'), who);
-          this.event(who, '捐钱抗金', `${p.name}捐了 ${n} 两给前线的官军买粮造甲，${how}。`);
+          if (top.length) this.event(who, '替天行道', `${p.name}为前线筹饷 ${n} 两：自己出 ${own} 两，其余向富户摊派，${top.map((k) => s.players[k].name).join('、')}每家出 ${each} 两；${how}。`);
+          else this.event(who, '捐钱抗金', `${p.name}捐了 ${n} 两给前线的官军买粮造甲，${how}。`);
         }
         this.repFx(who, 'gov', 1);
         this.repFx(who, 'jin', -1);
@@ -1087,7 +1101,7 @@ export const warPrompts: PromptRules = {
       const dc = this.warCost(f, 'donate', who), gc = this.warCost(f, 'grain', who), alms = this.almsFrom(who, dc);
       if (key === 'drill') return heart + this.inf(DRILL_PAY) + 40 + stake;
       if (key === 'donate' && alms !== null && alms !== who) return heart + 30 + this.repValue(who, 'gov', 1) + this.repValue(who, 'jin', -1) + stake;
-      if (key === 'donate') return heart - dc * poor(dc) + this.repValue(who, 'gov', 1) + this.repValue(who, 'jin', -1) + stake;
+      if (key === 'donate') return heart - this.sjDonate(who, dc)[0] * poor(this.sjDonate(who, dc)[0]) + this.repValue(who, 'gov', 1) + this.repValue(who, 'jin', -1) + stake;
       if (key === 'guide') return -heart + this.inf(WAR_GUIDE) + this.repValue(who, 'jin', 2) + this.repValue(who, 'gov', -2) - stake * 2;
       if (key === 'grain') return -heart - gc * poor(gc) + this.repValue(who, 'jin', 1) - stake;
       const w = this.warOdds(who);

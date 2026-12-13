@@ -1200,6 +1200,17 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(g.almsFrom(0, 100)).toBe(1);
   });
 
+  it('宋江捐钱一半由身家前一半的别家平摊', () => {
+    const g = new Fuweng({ seats: [{ hero: 'songjiang', human: false }, { hero: 'chaijin', human: false }, { hero: 'wusong', human: false }, { hero: 'linchong', human: false }, { hero: 'likui', human: false }], rounds: 0, seed: 5, board: 'big', jk: 'late' });
+    g.s.players[1].cash = 90000;
+    g.s.players[3].cash = 50000;
+    const [own, top, each] = g.sjDonate(0, 200);
+    expect(top.sort()).toEqual([1, 3]);
+    expect(each).toBe(50);
+    expect(own).toBe(100);
+    expect(g.sjDonate(2, 200)).toEqual([200, [], 0]);
+  });
+
   it('酒店山寨也分，每家一样多；现银多给', () => {
     for (const n of [4, 8]) {
       const g = new Fuweng({ seats: seats(n), rounds: 0, seed: 45, board: 'big', jk: 'late' });
