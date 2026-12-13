@@ -631,7 +631,7 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     expect(g.offerJin(0)).toBe('go');
   });
 
-  it('落后的一边好追：捐钱半价、比武 +1、带路多 1 点', () => {
+  it('落后的一边好追：捐钱八折、比武 +1、带路多 1 点', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
     g.s.round = JK_START + 5;
     const f = g.s.fronts![0];
@@ -640,7 +640,7 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     expect(g.warCost(f, 'donate')).toBe(g.inf(WAR_DONATE));
     expect(g.guidePts(f)).toBe(2 + mb);
     f.jin = 3;
-    expect(g.warCost(f, 'donate')).toBe(Math.round(g.inf(WAR_DONATE) * 0.5 / 5) * 5);
+    expect(g.warCost(f, 'donate')).toBe(Math.round(g.inf(WAR_DONATE) * 0.8 / 5) * 5);
     expect(g.warCost(f, 'grain')).toBe(g.inf(80));
     const p = g.s.players[0];
     p.pos = f.tiles[0];
@@ -648,7 +648,18 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     f.song = 5; f.jin = 1;
     expect(g.warBonus(0).parts).not.toContain('前线告急 +1');
     expect(g.guidePts(f)).toBe(3 + mb);
+    expect(g.warCost(f, 'grain')).toBe(Math.round(g.inf(80) * 0.8 / 5) * 5);
+    f.song = 7; f.jin = 1;
     expect(g.warCost(f, 'grain')).toBe(Math.round(g.inf(80) * 0.5 / 5) * 5);
+  });
+
+  it('落后 2 点以上捐钱献粮八折，6 点以上半价', async () => {
+    const { catchPrice } = await import('../src/rules/fuweng/war.ts');
+    const f = { song: 0, jin: 1 } as never;
+    expect(catchPrice(f, 'song')).toBe(1);
+    expect(catchPrice({ song: 0, jin: 2 } as never, 'song')).toBe(0.8);
+    expect(catchPrice({ song: 0, jin: 6 } as never, 'song')).toBe(0.5);
+    expect(catchPrice({ song: 7, jin: 0 } as never, 'jin')).toBe(0.5);
   });
 
   it('精忠报国：没帮过金、宋战功 4 点以上，捐钱七折、比武 +1', () => {
