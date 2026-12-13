@@ -82,7 +82,9 @@ export const RUIN_EVENT_P = 0.35, RUIN_ROB = 60, RUIN_TOLL = 40;
 /** 停在战区或前后几格以内能出手 */
 export const FRONT_NEAR = 2;
 /** 帮宋好汉的实利（负责人 2026-12-12）：花荣城头放箭能打几格外的战役、斩金将另赏多少；林冲操练禁军的战功、饷银；宋江呼保义分给同场帮宋的人每人多少 */
-export const ARROW_WAR_RANGE = 5, ARROW_WAR_PAY = 150, DRILL_PTS = 2, DRILL_PAY = 150, SONGJIANG_SHARE = 30;
+export const ARROW_WAR_RANGE = 5, ARROW_WAR_PAY = 150, DRILL_PTS = 2, DRILL_PAY = 150;
+/** 宋江呼保义：每次一笔宋廷赏银，宋江和同场帮过宋的别家平分（负责人 2026-12-13：原来别家每人固定 30、宋江没有） */
+export const SONGJIANG_POT = 200;
 /** 变卖家产拿回地价加楼钱的几成 */
 export const WAR_SELL_RATE = 0.5;
 
@@ -325,14 +327,17 @@ export const warMethods = {
     return `${side === 'song' ? '宋' : '金'}战功 +${n}${where}，战力条往${side === 'song' ? '宋' : '金'}那边走了 ${pts(Math.abs(s.bar - old))}（${barText(s.bar)}）`;
   },
 
-  /** 宋江呼保义（负责人 2026-12-12）：宋江帮宋得战功时，同场战役里帮过宋的别家每人得宋廷 SONGJIANG_SHARE 两，宋江宋廷 +1 */
+  /** 宋江呼保义（负责人 2026-12-12、12-13）：宋江帮宋得战功时，一笔宋廷赏银 SONGJIANG_POT 由宋江（两份）和同场帮过宋的别家（各一份）分，宋江宋廷 +1 */
   huBaoyi(this: Fuweng, who: number, fs: Front[]): void {
-    const P = this.s.players, n = this.inf(SONGJIANG_SHARE);
+    const P = this.s.players;
     const got = [...new Set(fs.flatMap((f) => Object.entries(f.credit).filter(([k, c]) => +k !== who && c[0] > 0 && !P[+k].out).map(([k]) => +k)))];
+    // 宋江自己拿两份（负责人 2026-12-13）
+    const n = Math.round(this.inf(SONGJIANG_POT) / (got.length + 2) / 5) * 5;
     if (got.length) {
-      this.event(who, '呼保义', `${P[who].name}在前线振臂一呼，四方好汉都来相投。同场帮过宋的${got.map((k) => P[k].name).join('、')}每人领了宋廷 ${n} 两，${P[who].name}宋廷 +1。`);
+      this.event(who, '呼保义', `${P[who].name}在前线振臂一呼，四方好汉都来相投。宋廷赏银 ${this.inf(SONGJIANG_POT)} 两，${P[who].name}和同场帮过宋的${got.map((k) => P[k].name).join('、')}分，${P[who].name}拿两份 ${2 * n} 两，别人每人 ${n} 两；${P[who].name}宋廷 +1。`);
       for (const k of got) this.cash(k, n);
-    } else this.log(`${P[who].name}在前线振臂一呼，宋廷 +1（呼保义）。`, who);
+    } else this.log(`${P[who].name}在前线振臂一呼，宋廷赏银 ${2 * n} 两、宋廷 +1（呼保义）。`, who);
+    this.cash(who, 2 * n);
     this.repFx(who, 'gov', 1);
   },
 
