@@ -1355,6 +1355,28 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(g.sjDonate(2, 200)).toEqual([200, [], 0]);
   });
 
+  it('沦陷战金纲有金兵押运 +1', () => {
+    const g = new Fuweng({ seats: seats(4), rounds: 0, seed: 5, board: 'big', jk: 'late' });
+    g.s.stale = false;
+    const m = MISSIONS.findIndex((x) => x.jin);
+    g.s.players[1].convoy = { m, left: 3 } as never;
+    const f = { kind: 'convoy', atk: 0, def: 1, atks: [0], defs: [1] } as never;
+    expect(g.fightPower(f).dParts.join(' ')).toContain('金兵押运');
+    g.s.stale = true;
+    expect(g.fightPower(f).dParts.join(' ')).not.toContain('金兵押运');
+  });
+
+  it('金纲送到记金战功 +2', () => {
+    const g = new Fuweng({ seats: seats(4), rounds: 0, seed: 5, board: 'big', jk: 'late' });
+    g.s.round = JK_START + 5;
+    expect(g.s.fronts!.length).toBeGreaterThan(0);
+    const sum = () => g.s.fronts!.reduce((a, f) => a + f.jin, 0);
+    const j0 = sum();
+    g.s.players[1].convoy = { m: MISSIONS.findIndex((x) => x.jin), left: 3 } as never;
+    g.deliver(1);
+    expect(sum()).toBeCloseTo(j0 + 2);
+  });
+
   it('柴大官人：捐钱、献粮都六折', () => {
     const g = new Fuweng({ seats: [{ hero: 'chaijin', human: false }, { hero: 'wusong', human: false }], rounds: 0, seed: 5, board: 'big', jk: 'late' });
     g.s.round = JK_START + 5;

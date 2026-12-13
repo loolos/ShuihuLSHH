@@ -2,7 +2,7 @@
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
 import { ARRIVE_STEPS } from './arrive.ts';
 import { BOARD, MAX_LEVEL } from './board.ts';
-import { CARRIER_POWER, CARRIER_POWER_BIG, GUARD_POWER, HELP_BONUS, HELP_FEE, HELP_POWER, JOIN_NEAR, JOIN_NEAR_FROM, LEADER_SHARE, leaderLulin, LOOT_SHARE, convoyRep, MISSION_FINE, MISSIONS, ROB_FINE, ROB_JAIL_DIFF } from './convoy.ts';
+import { CARRIER_POWER, CARRIER_POWER_BIG, GUARD_POWER, HELP_BONUS, HELP_FEE, HELP_POWER, JOIN_NEAR, JOIN_NEAR_FROM, LEADER_SHARE, leaderLulin, LOOT_SHARE, convoyRep, MISSION_FINE, ROB_CONVOY_PTS, MISSIONS, ROB_FINE, ROB_JAIL_DIFF } from './convoy.ts';
 import { REP_MAX, REP_TOP, TROOP_COST, TROOP_POWER, TROOP_REP } from './factions.ts';
 import type { Fuweng } from './game.ts';
 import { ARROW_POWER, ARROW_RANGE, AXE_FAIL, AXE_PCT, HERO_POWER, LU_HELP_POWER, RUAN_LAND_POWER, RUAN_NEAR, RUAN_ROB_POWER, RUAN_WATER, RUAN_WATER_POWER, REVENGE_FAIL, REVENGE_MUL } from './heroes.ts';
@@ -11,6 +11,9 @@ import { SEIZE_DEF, WUSONG_SEIZE } from './inns.ts';
 import type { Fight } from './types.ts';
 import { inJk } from './zones.ts';
 import { TRAITOR_HEART, WAR_HEART } from './war.ts';
+
+/** 沦陷战金纲金兵押运 */
+export const JIN_ESCORT = 1;
 
 /** 掷一颗骰子比武：进攻方 a 点本事、防守方 d 点本事，平手算防守方赢；返回进攻方赢的机会 */
 /** 花荣百发百中（负责人 2026-12-06 改：比武掷两颗骰子取大的；原先掷出 1、2 重掷一次） */
@@ -175,6 +178,8 @@ export const fightMethods = {
     } else if (f.kind === 'convoy') {
       if (P[f.def].convoy?.guard) add(dParts, '镖师', GUARD_POWER);
       if (f.troops) add(dParts, '调兵护纲', TROOP_POWER);
+      // 负责人 2026-12-13：沦陷战里金纲有金兵押运，不论声望 +1
+      if (inJk(this.s) && !this.s.stale && P[f.def].convoy && MISSIONS[P[f.def].convoy!.m].jin) add(dParts, '金兵押运', JIN_ESCORT);
       if (P[f.def].rep.gov >= 2) add(dParts, '官府派兵接应', 1);
       // 负责人 2026-12-06：押运的商帮 +4 以上也 +1（纲里也有商货，客商盼世道太平）
       if (this.shangAt(f.def) >= REP_TOP) add(dParts, '商帮雇人护纲', 1);
@@ -299,6 +304,11 @@ export const fightMethods = {
         for (const k of f.atks) if (P[k].hero === 'luzhishen') {
           this.log(`${P[k].name}拔刀相助，江湖上都说${P[f.atk].name}请得动花和尚。`, f.atk);
           this.repFx(f.atk, 'lulin', 1);
+        }
+        // 负责人 2026-12-13：满江红里劫宋纲算帮金、劫金纲算帮宋，主犯记 1 点战功
+        if (inJk(s) && s.fronts?.length) {
+          const ws = m.jin ? 'song' : 'jin';
+          this.log(`${P[f.atk].name}劫了${m.jin ? '金人' : '宋军'}的纲，${this.heroWar(ws, ROB_CONVOY_PTS, f.atk)}。`, f.atk);
         }
         this.log(`${P[f.def].name}失陷官物，和误期一样罚银 ${this.inf(MISSION_FINE)} 两。`, f.def);
         this.charge(f.def, this.inf(MISSION_FINE), null);

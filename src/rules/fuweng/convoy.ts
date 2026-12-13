@@ -8,6 +8,9 @@ import type { GameState, Player, Prompt, PromptRules } from './types.ts';
 import { inJk, JK_START, lotZone } from './zones.ts';
 import { SALT_FADE } from './salt.ts';
 
+/** 满江红：金纲送到金战功、劫成纲记对面的战功（负责人 2026-12-13） */
+export const JIN_CONVOY_PTS = 2, ROB_CONVOY_PTS = 1;
+
 export interface Mission {
   name: string;
   /** 接镖的地方、送到的地方（地名） */
@@ -240,6 +243,8 @@ export const convoyMethods = {
       // 靖康以后金纲（岁币纲、北运金帛）是给金人的（§15.43）：金国 +1、宋廷 -1
       this.repFx(who, 'jin', 1);
       this.repFx(who, 'gov', -1);
+      // 负责人 2026-12-13：金纲送到也记金战功
+      if (this.s.fronts?.length) this.log(`${p.name}送到的${this.mName(m)}充了金营军资，${this.heroWar('jin', JIN_CONVOY_PTS, who)}。`);
       return;
     }
     this.repFx(who, 'gov', 1);
