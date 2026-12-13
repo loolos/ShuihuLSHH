@@ -6,7 +6,7 @@ import { CARRIER_POWER, CARRIER_POWER_BIG, GUARD_POWER, HELP_BONUS, HELP_FEE, HE
 import { REP_MAX, REP_TOP, TROOP_COST, TROOP_POWER, TROOP_REP } from './factions.ts';
 import type { Fuweng } from './game.ts';
 import { ARROW_POWER, ARROW_RANGE, AXE_FAIL, AXE_PCT, HERO_POWER, LU_HELP_POWER, RUAN_LAND_POWER, RUAN_NEAR, RUAN_ROB_POWER, RUAN_WATER, RUAN_WATER_POWER, REVENGE_FAIL, REVENGE_MUL } from './heroes.ts';
-import { BOUNTY_FAIL, BOUNTY_PER_STAR, JIN_SPY, SPY_PAY, SPY_REP } from './law.ts';
+import { BOUNTY_FAIL, JIN_SPY, SPY_PAY, SPY_REP } from './law.ts';
 import { SEIZE_DEF, WUSONG_SEIZE } from './inns.ts';
 import type { Fight } from './types.ts';
 import { inJk } from './zones.ts';
@@ -95,8 +95,8 @@ export const fightMethods = {
         return this.ask({
           kind: 'bounty', who: hunter, other: target, ranged,
           title: '悬赏拿人',
-          text: `${ranged ? '花荣看见前头有个要犯，隔空一箭就能射倒。' : ''}${s.players[target].name}是${this.lawAt(target, q.pos).spy ? (this.localRep(q.pos) === 'jin' ? '宋朝细作' : '金国细作') : '要犯'}（${'★'.repeat(stars)}），${this.localRep(q.pos) === 'jin' ? '金营' : '官府'}悬赏 ${this.starPay(BOUNTY_PER_STAR, stars)} 两。拿住送官：${this.localRep(q.pos) === 'jin' ? '金国' : inJk(s) ? '宋廷' : '官府'} +1、绿林 -1；拿不住要赔 ${this.inf(BOUNTY_FAIL)} 两汤药钱。比武各掷一颗骰子再加：${this.powerText(fb)}。胜算约 ${pc}%。`,
-          options: [{ key: 'hunt', label: `拿人领赏（${this.starPay(BOUNTY_PER_STAR, stars)} 两）` }, { key: 'no', label: '放他一马' }],
+          text: `${ranged ? '花荣看见前头有个要犯，隔空一箭就能射倒。' : ''}${s.players[target].name}是${this.lawAt(target, q.pos).spy ? (this.localRep(q.pos) === 'jin' ? '宋朝细作' : '金国细作') : '要犯'}（${'★'.repeat(stars)}），${this.localRep(q.pos) === 'jin' ? '金营' : '官府'}悬赏 ${this.bountyPay(target, q.pos, stars)} 两。拿住送官：${this.localRep(q.pos) === 'jin' ? '金国' : inJk(s) ? '宋廷' : '官府'} +1、绿林 -1；拿不住要赔 ${this.inf(BOUNTY_FAIL)} 两汤药钱。比武各掷一颗骰子再加：${this.powerText(fb)}。胜算约 ${pc}%。`,
+          options: [{ key: 'hunt', label: `拿人领赏（${this.bountyPay(target, q.pos, stars)} 两）` }, { key: 'no', label: '放他一马' }],
         });
       }
       // 李逵双斧开路（负责人 2026-12-06）：停在别家好汉那一格才能抡斧子（原先走过就算；越狱保留 6 点后改的）
@@ -369,7 +369,7 @@ export const fightMethods = {
       const spySide = here === 'jin' ? 'gov' : 'jin';
       const spy = inJk(s) && (here === 'jin' || here === 'gov') && P[f.def].rep[spySide] > SPY_REP;
       if (atkWin) {
-        const n = this.starPay(BOUNTY_PER_STAR, stars);
+        const n = this.bountyPay(f.def, P[f.def].pos, stars);
         const extra = spy ? this.inf(SPY_PAY) : 0;
         this.event(f.atk, '拿人领赏', `${score}。${P[f.atk].name}拿住了${P[f.def].name}，押送官府，领赏 ${n} 两。`);
         this.cash(f.atk, n);
