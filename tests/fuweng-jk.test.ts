@@ -678,7 +678,7 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
   });
 
   it('落后 2 点以上捐钱献粮八折，6 点以上半价', async () => {
-    const { catchPrice } = await import('../src/rules/fuweng/war.ts');
+    const { catchPrice } = await import('../src/rules/fuweng/war-help.ts');
     const f = { song: 0, jin: 1 } as never;
     expect(catchPrice(f, 'song')).toBe(1);
     expect(catchPrice({ song: 0, jin: 2 } as never, 'song')).toBe(0.8);

@@ -3,7 +3,7 @@
 import { BIG_INN_MULT, BOARD, CAMP_ROB_PCT, INN_TRICK_P, LEVEL_MULT, levelCost, levelName, maxLevelOf, type TileKind } from './board.ts';
 import { REP_TOP } from './factions.ts';
 import { RUIN_PRICE, zoneOf } from './zones.ts';
-import { JIN_OFFICIAL_CUT } from './war.ts';
+import { JIN_OFFICIAL_CUT } from './war-rep.ts';
 import type { Fuweng } from './game.ts';
 import { CHAIJIN_RATE, SHIQIAN_DODGE, SONGJIANG_AID_LULIN_CAP } from './heroes.ts';
 

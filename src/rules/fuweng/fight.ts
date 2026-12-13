@@ -10,7 +10,7 @@ import { BOUNTY_FAIL, BOUNTY_PER_STAR, JIN_SPY, SPY_PAY, SPY_REP } from './law.t
 import { SEIZE_DEF, WUSONG_SEIZE } from './inns.ts';
 import type { Fight } from './types.ts';
 import { inJk } from './zones.ts';
-import { TRAITOR_HEART, WAR_HEART } from './war.ts';
+import { TRAITOR_HEART, WAR_HEART } from './war-help.ts';
 
 /** 沦陷战金纲金兵押运 */
 export const JIN_ESCORT = 1;

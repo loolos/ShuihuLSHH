@@ -6,7 +6,8 @@ import { innPrompts } from './inns.ts';
 import { lawPrompts } from './law.ts';
 import { saltPrompts } from './salt.ts';
 import { skillPrompts } from './skills.ts';
-import { warPrompts } from './war.ts';
+import { warPrompt } from './war-help.ts';
+import { jinPrompt } from './war-rep.ts';
 import type { PromptKind, PromptRule } from './types.ts';
 
 export const PROMPTS: Record<PromptKind, PromptRule> = {
@@ -17,6 +18,7 @@ export const PROMPTS: Record<PromptKind, PromptRule> = {
   ...factionPrompts,
   ...skillPrompts,
   ...innPrompts,
-  ...warPrompts,
+  war: warPrompt,
+  jin: jinPrompt,
 } as Record<PromptKind, PromptRule>;
 
