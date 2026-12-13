@@ -109,8 +109,15 @@ export const SONG_DEPOTS = ['大名府', '东京', '江州'], JIN_DEPOTS = ['蓟
 export const WAR_DEPOTS = [...SONG_DEPOTS, ...JIN_DEPOTS];
 export const WAR_DONATE = 250, WAR_GUIDE = 60, WAR_GRAIN = 80;
 /** 追赶（负责人 2026-12-12：哪边战功低有额外优势）：这一场落后 CATCH_GAP 点以上的那边，
- *  捐钱、献粮半价（CATCH_PRICE），比武 +1「前线告急」，带路金战功多 1 点 */
+ *  捐钱、献粮打折（catchPrice），比武 +1「前线告急」，带路金战功多 1 点 */
 export const CATCH_GAP = 2, CATCH_PRICE = 0.5;
+/** 负责人 2026-12-13：落后 CATCH_GAP 点以上只打 CATCH_PRICE_LOW 八折，落后 CATCH_DEEP 点以上才半价 */
+export const CATCH_PRICE_LOW = 0.8, CATCH_DEEP = 6;
+/** 捐钱 / 献粮这一场落后的折扣，1 是不打折 */
+export function catchPrice(f: Front, side: 'song' | 'jin'): number {
+  const d = behind(f, side);
+  return d >= CATCH_DEEP ? CATCH_PRICE : d >= CATCH_GAP ? CATCH_PRICE_LOW : 1;
+}
 /** 这一场里 side 落后对方几点 */
 export function behind(f: Front, side: 'song' | 'jin'): number {
   return side === 'song' ? f.jin - f.song : f.song - f.jin;
@@ -645,12 +652,12 @@ export const warMethods = {
     const t = this.warTarget(who);
     if (!t) return [];
     const out: { key: string; label: string }[] = [];
-    const dc = this.warCost(t.f, 'donate', who), gc = this.warCost(t.f, 'grain', who), cut = '，这一场落后半价';
+    const dc = this.warCost(t.f, 'donate', who), gc = this.warCost(t.f, 'grain', who), cut = (side: 'song' | 'jin') => catchPrice(t.f, side) === CATCH_PRICE ? '，这一场落后 6 点以上半价' : '，这一场落后八折';
     const alms = this.almsFrom(who, dc);
     if (t.remote === 'song' && alms !== null && alms !== who) out.push({ key: 'donate', label: `募化军粮（${s.players[alms].name}出 ${dc} 两，他商帮 +1；宋战功 +${1 + this.mapBehind('song')}，宋廷 +1、金国 -1）` });
-    else if (t.remote === 'song' && p.cash >= this.sjDonate(who, dc)[0]) out.push({ key: 'donate', label: `捐钱抗金（${this.sjDonate(who, dc)[1].length ? `${dc} 两，你出 ${this.sjDonate(who, dc)[0]} 两，其余由富户摊派` : `${dc} 两`}${catchUp(t.f, 'song') ? cut : ''}${this.loyal(who) ? '，精忠报国七折' : ''}，宋战功 +${1 + this.mapBehind('song')}，宋廷 +1、金国 -1）` });
+    else if (t.remote === 'song' && p.cash >= this.sjDonate(who, dc)[0]) out.push({ key: 'donate', label: `捐钱抗金（${this.sjDonate(who, dc)[1].length ? `${dc} 两，你出 ${this.sjDonate(who, dc)[0]} 两，其余由富户摊派` : `${dc} 两`}${catchUp(t.f, 'song') ? cut('song') : ''}${this.loyal(who) ? '，精忠报国七折' : ''}，宋战功 +${1 + this.mapBehind('song')}，宋廷 +1、金国 -1）` });
     if (t.remote === 'song' && this.canDrill(who, t.f)) out.push({ key: 'drill', label: `操练禁军（不花钱，宋战功 +${DRILL_PTS}，宋廷发饷 ${this.inf(DRILL_PAY)} 两；每场战役一次）` });
-    if (t.remote === 'jin' && p.cash >= gc) out.push({ key: 'grain', label: `献粮给金营（${gc} 两${catchUp(t.f, 'jin') ? cut : ''}，金战功 +${1 + this.mapBehind('jin')}，金国 +1）` });
+    if (t.remote === 'jin' && p.cash >= gc) out.push({ key: 'grain', label: `献粮给金营（${gc} 两${catchUp(t.f, 'jin') ? cut('jin') : ''}，金战功 +${1 + this.mapBehind('jin')}，金国 +1）` });
     // 拉锯战战力条弱的一边：捐钱 / 献粮可以加倍（负责人 2026-12-13）
     const weak = this.weakSide();
     if (t.remote === 'song' && weak === 'song' && p.cash >= this.sjDonate(who, 2 * dc)[0]) out.push({ key: 'donate2', label: `倾囊抗金（加倍：${2 * dc} 两${this.sjDonate(who, 2 * dc)[1].length ? `，你出 ${this.sjDonate(who, 2 * dc)[0]} 两` : ''}，宋战功 +${2 * (1 + this.mapBehind('song'))}，宋廷 +2、金国 -2）` });
@@ -707,10 +714,10 @@ export const warMethods = {
   fightLoss(this: Fuweng, who: number): number {
     return this.s.players[who].hero === 'huarong' ? 0 : this.inf(WAR_FIGHT_LOSS);
   },
-  /** 捐钱 / 献粮的价钱：这一场那边落后就半价 */
+  /** 捐钱 / 献粮的价钱：这一场那边落后 2 点以上八折、6 点以上半价 */
   warCost(this: Fuweng, f: Front, key: 'donate' | 'grain', who?: number): number {
     const side = key === 'donate' ? 'song' : 'jin';
-    let k = catchUp(f, side) ? CATCH_PRICE : 1;
+    let k = catchPrice(f, side);
     if (key === 'donate' && who !== undefined && this.loyal(who)) k *= LOYAL_DONATE;
     const n = this.inf(key === 'donate' ? WAR_DONATE : WAR_GRAIN);
     return k === 1 ? n : Math.round((n * k) / 5) * 5;
