@@ -1,6 +1,6 @@
 // 水浒大富翁·靖康以后（§15.43）
 import { describe, expect, it } from 'vitest';
-import { DRILL_PAY, DRILL_PTS, SONGJIANG_SHARE, BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, JK_HERO_START, ALMS_GAP, ZHAOFU_COST, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
+import { DRILL_PAY, DRILL_PTS, SONGJIANG_POT, BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, JK_HERO_START, ALMS_GAP, ZHAOFU_COST, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
 
 const seats = (n: number) => (['songjiang', 'wusong', 'linchong', 'luzhishen', 'wuyong', 'daizong', 'shiqian', 'chaijin'] as const).slice(0, n).map((hero) => ({ hero, human: false }));
 
@@ -690,6 +690,7 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
       const q = g.s.players[1], a = g.s.players[0];
       q.pos = song; q.rep.gov = 0; q.rep.jin = 3; q.rep.lulin = -5; q.jail = 0;
       a.rep.gov = 0; a.jail = 0;
+      a.hero = 'linchong'; // 宋江添宋战功还有呼保义的赏银，这里只看拿细作的钱
       const f0 = g.s.fronts![0], sp = f0.song, c = a.cash;
       g.s.fight = { kind: 'bounty', def: 1, atk: 0, defs: [], atks: [], resume: 0, at: 0 } as any;
       g.resolveFight();
@@ -1261,10 +1262,13 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(lu.cash).toBe(c2);
     expect(rich.cash).toBe(5000 - g.warCost(f, 'donate', 2));
     expect(rich.rep.shang).toBe(shang + 1);
-    // 宋江：添宋战功时同场帮过宋的别家每人 30 两，宋江宋廷 +1
-    const c0 = g.s.players[1].cash, gov = g.s.players[3].rep.gov;
+    // 宋江：添宋战功时一笔宋廷赏银，宋江拿两份、同场帮过宋的别家各一份；宋江宋廷 +1
+    const c0 = g.s.players[1].cash, c3 = g.s.players[3].cash, gov = g.s.players[3].rep.gov;
+    const others = Object.entries(f.credit).filter(([k, c]) => +k !== 3 && c[0] > 0).length;
+    const share = Math.round(g.inf(SONGJIANG_POT) / (others + 2) / 5) * 5;
     g.heroWar('song', 1, 3, f);
-    expect(g.s.players[1].cash).toBe(c0 + g.inf(SONGJIANG_SHARE));
+    expect(g.s.players[1].cash).toBe(c0 + share);
+    expect(g.s.players[3].cash).toBe(c3 + 2 * share);
     expect(g.s.players[3].rep.gov).toBe(gov + 1);
   });
 });
