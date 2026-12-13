@@ -407,7 +407,13 @@ describe('水浒大富翁 · 靖康以后战役', () => {
     expect(a.song).toBeCloseTo(0.5);
     expect(b.song).toBeCloseTo(0.5);
     expect(a.credit[1][0]).toBeCloseTo(0.5);
+    // 沦陷战里宋的战功不推战力条（负责人 2026-12-13）；拉锯战照推
+    expect(g.s.bar).toBe(0);
+    g.s.stale = true;
+    g.heroWar('song', 1, 1);
     expect(g.s.bar).toBeCloseTo(BAR_PER_PT);
+    g.s.stale = false;
+    g.s.bar = BAR_PER_PT;
     g.heroWar('jin', 2, 2, a);
     expect(a.jin).toBe(2);
     expect(b.jin).toBe(0);
