@@ -328,6 +328,20 @@ describe('水浒大富翁 · 靖康以后战役', () => {
     expect(g.s.owner[near[0]]).toBe(o);
   });
 
+  it('金大胜：旁边那块地的地主金国 +2 以上，不陷入无主', () => {
+    const g = mk(), zt = at('曾头市');
+    g.s.fronts = [];
+    const f = front(g, [zt], 1);
+    const near = g.fallNeighbors(f);
+    expect(near.length).toBeGreaterThan(0);
+    g.s.owner[near[0]] = 2;
+    g.s.players[2].rep.jin = 2;
+    g.warAdd(f, 'jin', 10, 1);
+    g.frontMonth();
+    expect(zoneOf(g.s, zt)).toBe('jin');
+    expect(zoneOf(g.s, near[0])).toBe('song');
+  });
+
   it('改帮另一边：新的一边每加 1，原来那边记在他名下的扣 1', () => {
     const g = mk(), zt = at('曾头市');
     g.s.fronts = [];
