@@ -2,7 +2,7 @@
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
 import { ARRIVE_STEPS } from './arrive.ts';
 import { BOARD, MAX_LEVEL } from './board.ts';
-import { CARRIER_POWER, CARRIER_POWER_BIG, GUARD_POWER, HELP_BONUS, HELP_FEE, HELP_POWER, JOIN_NEAR, JOIN_NEAR_FROM, LEADER_SHARE, leaderLulin, LOOT_SHARE, convoyRep, MISSION_FINE, MISSIONS, ROB_FINE, ROB_JAIL_DIFF } from './convoy.ts';
+import { CARRIER_POWER, CARRIER_POWER_BIG, GUARD_POWER, HELP_BONUS, HELP_FEE, HELP_POWER, JOIN_NEAR, JOIN_NEAR_FROM, LEADER_SHARE, leaderLulin, LOOT_SHARE, convoyRep, MISSION_FINE, ROB_CONVOY_PTS, MISSIONS, ROB_FINE, ROB_JAIL_DIFF } from './convoy.ts';
 import { REP_MAX, REP_TOP, TROOP_COST, TROOP_POWER, TROOP_REP } from './factions.ts';
 import type { Fuweng } from './game.ts';
 import { ARROW_POWER, ARROW_RANGE, AXE_FAIL, AXE_PCT, HERO_POWER, LU_HELP_POWER, RUAN_LAND_POWER, RUAN_NEAR, RUAN_ROB_POWER, RUAN_WATER, RUAN_WATER_POWER, REVENGE_FAIL, REVENGE_MUL } from './heroes.ts';
@@ -304,6 +304,11 @@ export const fightMethods = {
         for (const k of f.atks) if (P[k].hero === 'luzhishen') {
           this.log(`${P[k].name}拔刀相助，江湖上都说${P[f.atk].name}请得动花和尚。`, f.atk);
           this.repFx(f.atk, 'lulin', 1);
+        }
+        // 负责人 2026-12-13：满江红里劫宋纲算帮金、劫金纲算帮宋，主犯记 1 点战功
+        if (inJk(s) && s.fronts?.length) {
+          const ws = m.jin ? 'song' : 'jin';
+          this.log(`${P[f.atk].name}劫了${m.jin ? '金人' : '宋军'}的纲，${this.heroWar(ws, ROB_CONVOY_PTS, f.atk)}。`, f.atk);
         }
         this.log(`${P[f.def].name}失陷官物，和误期一样罚银 ${this.inf(MISSION_FINE)} 两。`, f.def);
         this.charge(f.def, this.inf(MISSION_FINE), null);
