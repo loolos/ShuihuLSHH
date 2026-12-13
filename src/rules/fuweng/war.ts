@@ -46,6 +46,8 @@ export function warPace(bar: number): number {
 /** 战功、月数显示一位小数 */
 export const pts = (x: number) => String(Math.round(x * 10) / 10);
 /** 拉锯时一场打几个月；每月有几成机会在边境开一场、最多同时几场 */
+/** 拉锯战：战力条偏一边到这么多，那边可以连攻两回（负责人 2026-12-13） */
+export const STALE_DOUBLE_BAR = 6;
 export const STALE_LEN = 6, STALE_OPEN_P = 0.3, STALE_FRONTS = 2;
 /** 结算：金兵打下来金国到几保住所有权；宋廷到几朝廷抚恤地价几成；乱兵打下来绿林到几保住 */
 export const JIN_KEEP = 2, SONG_AID = 2, SONG_AID_PCT = 0.25, LULIN_KEEP = 2;
@@ -259,10 +261,13 @@ export const warMethods = {
     }
   },
 
-  /** 拉锯：在宋和金交界处挑一块地开战役，谁攻看战力条 */
+  /** 拉锯：在宋和金交界处挑一块地开战役。宋金轮流进攻；战力条偏哪边 STALE_DOUBLE_BAR 以上，那边可以连攻两回（负责人 2026-12-13） */
   borderFront(this: Fuweng): Front | null {
     const s = this.s, n = BOARD.length, b = s.bar ?? BAR_START;
-    const jinAtt = this.rand() < 0.5 - b / 40;
+    const strong = b <= -STALE_DOUBLE_BAR ? 'jin' : b >= STALE_DOUBLE_BAR ? 'song' : null;
+    const last = s.borderLast;
+    const first: 'song' | 'jin' = !last ? (strong ?? (this.rand() < 0.5 ? 'jin' : 'song'))
+      : last.att === strong && last.n < 2 ? last.att : last.att === 'jin' ? 'song' : 'jin';
     const near = (i: number, z: Zone) => {
       for (let d = -3; d <= 3; d++) {
         const k = (i + d + n) % n;
@@ -270,9 +275,14 @@ export const warMethods = {
       }
       return false;
     };
-    const cand = BOARD.map((t, i) => ({ t, i })).filter(({ t, i }) => t.price && this.frontAt(i) < 0
+    const candOf = (jinAtt: boolean) => BOARD.map((t, i) => ({ t, i })).filter(({ t, i }) => t.price && this.frontAt(i) < 0
       && (jinAtt ? lotZone(s, i) === 'song' && near(i, 'jin') : lotZone(s, i) === 'jin' && near(i, 'song')));
+    // 该攻的那边没地可打就换另一边
+    let jinAtt = first === 'jin', cand = candOf(jinAtt);
+    if (!cand.length) { jinAtt = !jinAtt; cand = candOf(jinAtt); }
     if (!cand.length) return null;
+    const att = jinAtt ? 'jin' : 'song';
+    s.borderLast = { att, n: last?.att === att ? last.n + 1 : 1 };
     const { i } = cand[Math.floor(this.rand() * cand.length)];
     return jinAtt ? this.newFront([i], 'jin', 'jin', '金兵越过边境') : this.newFront([i], 'song', 'song', '宋军北伐');
   },

@@ -185,6 +185,8 @@ export interface GameState {
   songOfficial?: { who: number; until: number };
   /** 沦陷表打完，进入宋金拉锯（§15.43，负责人 2026-12-11：不等第 145 轮） */
   stale?: boolean;
+  /** 拉锯战上一回是谁攻、连着攻了几回（负责人 2026-12-13：轮流进攻） */
+  borderLast?: { att: 'song' | 'jin'; n: number };
   pot: number;
   phase: Phase;
   dice: number[];

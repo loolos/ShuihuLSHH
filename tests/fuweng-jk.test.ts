@@ -1,6 +1,6 @@
 // 水浒大富翁·靖康以后（§15.43）
 import { describe, expect, it } from 'vitest';
-import { DRILL_PAY, DRILL_PTS, SONGJIANG_POT, BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, JK_HERO_START, ALMS_GAP, ZHAOFU_COST, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
+import { STALE_DOUBLE_BAR, DRILL_PAY, DRILL_PTS, SONGJIANG_POT, BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, JK_HERO_START, ALMS_GAP, ZHAOFU_COST, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
 
 const seats = (n: number) => (['songjiang', 'wusong', 'linchong', 'luzhishen', 'wuyong', 'daizong', 'shiqian', 'chaijin'] as const).slice(0, n).map((hero) => ({ hero, human: false }));
 
@@ -1204,6 +1204,25 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(g.almsFrom(0, 100)).toBe(2);
     g.s.round += ALMS_GAP;
     expect(g.almsFrom(0, 100)).toBe(1);
+  });
+
+  it('拉锯战宋金轮流进攻，战力条偏一边 6 以上那边连攻两回', () => {
+    const g = new Fuweng({ seats: seats(4), rounds: 0, seed: 7, board: 'big', jk: 'late' });
+    g.s.stale = true; g.s.fronts = [];
+    // 一半地归宋、一半归金，交界处两边都有地可打
+    const lots = BIG_BOARD.map((t, i) => i).filter((i) => BIG_BOARD[i].price);
+    g.s.zone = {};
+    lots.forEach((i, k) => { g.s.zone![i] = k % 2 ? 'song' : 'jin'; });
+    const run = (bar: number) => {
+      g.s.bar = bar; g.s.borderLast = undefined;
+      const out: string[] = [];
+      for (let k = 0; k < 6; k++) { const f = g.borderFront(); if (f) out.push(f.att); }
+      return out.join(',');
+    };
+    const even = run(0).split(',');
+    for (let k = 1; k < even.length; k++) expect(even[k]).not.toBe(even[k - 1]);
+    expect(run(-STALE_DOUBLE_BAR)).toBe('jin,jin,song,jin,jin,song');
+    expect(run(STALE_DOUBLE_BAR)).toBe('song,song,jin,song,song,jin');
   });
 
   it('宋江捐钱一半由身家前一半的别家平摊', () => {
