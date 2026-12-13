@@ -75,7 +75,7 @@ export const JIN_LOOT_PTS = 1;
 /** 逃难盘缠：钱数（乘物价）、绿林多少以上减半、留下被劫的机会和比例（负责人 2026-12-13） */
 export const REFUGEE_COST = 150, REFUGEE_LULIN = 3, REFUGEE_ROB_P = 0.3, REFUGEE_ROB = 0.2;
 /** 满江红过关钱：跨宋金区交的钱（乘物价），进的那边声望多少以上免（负责人 2026-12-13） */
-export const BORDER_TOLL = 60, BORDER_FREE = 2;
+export const BORDER_TOLL = 35, BORDER_FREE = 2;
 export const JIN_OFFICIAL_REP = 3, JIN_OFFICIAL_COST = 2, JIN_OFFICIAL_MONTHS = 6, JIN_OFFICIAL_CUT = 0.1;
 export const JIN_LURE_REP = 4, JIN_LURE_COST = 3, JIN_LURE_PTS = 2;
 /** 请宋军北伐的门槛（负责人 2026-12-12 从 +4 降到 +3） */
