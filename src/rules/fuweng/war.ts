@@ -144,8 +144,8 @@ export const TRAITOR_HEART = 1;
 /** 只能帮宋的好汉 */
 export const SONG_ONLY: HeroId[] = ['songjiang'];
 
-/** 抗金比武：金兵兵力（第一、二、三段） */
-export const JIN_ARMY = [0, 1, 2, 1];
+/** 抗金比武：金兵兵力（第一、二、三段；负责人 2026-12-13：第 120 轮以前 +2，以后 +1） */
+export const JIN_ARMY = [0, 2, 1, 1];
 export const WAR_FIGHT_WIN = 60, WAR_FIGHT_LOSS = 150;
 
 /** 靖康以后的大事（照历史月份，§15.43）；bar 推战力条（正数往宋那边） */
