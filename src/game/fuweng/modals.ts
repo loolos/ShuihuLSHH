@@ -54,7 +54,7 @@ export const modalMethods = {
       if (s.round >= JK_START + 6) due.add('jkDecline');
       if (ask?.kind === 'war') {
         const keys = ask.options.map((o) => o.key);
-        if (keys.includes('fight') || keys.includes('guide')) due.add('jkFight');
+        if (keys.includes('fight') || keys.includes('guide') || keys.includes('jfight')) due.add('jkFight');
         if (keys.includes('donate') || keys.includes('grain')) due.add('jkDonate');
         if (ask.options.some((o) => /半价|告急|多 1 点/.test(o.label)) || g.mapBehind('song') || g.mapBehind('jin')) due.add('jkCatch');
         if (ask.options.some((o) => o.label.includes('强征军费'))) due.add('jkTax');
@@ -66,7 +66,7 @@ export const modalMethods = {
       if (ask?.kind === 'jin') {
         if (ask.options.some((o) => o.key === 'sink')) due.add('jkRuan');
         if (ask.options.some((o) => o.key.startsWith('z'))) due.add('jkZhaofu');
-        if (ask.options.some((o) => o.key !== 'sink' && o.key !== 'no' && !o.key.startsWith('z'))) due.add('jkJin');
+        if (ask.options.some((o) => o.key !== 'sink' && o.key !== 'jsink' && o.key !== 'no' && !o.key.startsWith('z'))) due.add('jkJin');
       }
       if (p.warPts && p.warPts[0] + p.warPts[1] > 0) due.add('jkSwitch');
       if (g.loyal(me)) due.add('jkLoyal');
