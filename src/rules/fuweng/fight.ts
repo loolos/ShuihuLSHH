@@ -12,6 +12,9 @@ import type { Fight } from './types.ts';
 import { inJk } from './zones.ts';
 import { TRAITOR_HEART, WAR_HEART } from './war.ts';
 
+/** 沦陷战金纲金兵押运 */
+export const JIN_ESCORT = 1;
+
 /** 掷一颗骰子比武：进攻方 a 点本事、防守方 d 点本事，平手算防守方赢；返回进攻方赢的机会 */
 /** 花荣百发百中（负责人 2026-12-06 改：比武掷两颗骰子取大的；原先掷出 1、2 重掷一次） */
 /** 一颗骰子各点的机会（best = 掷两颗取大的：点数 v 的机会 (2v - 1) / 36） */
@@ -175,6 +178,8 @@ export const fightMethods = {
     } else if (f.kind === 'convoy') {
       if (P[f.def].convoy?.guard) add(dParts, '镖师', GUARD_POWER);
       if (f.troops) add(dParts, '调兵护纲', TROOP_POWER);
+      // 负责人 2026-12-13：沦陷战里金纲有金兵押运，不论声望 +1
+      if (inJk(this.s) && !this.s.stale && P[f.def].convoy && MISSIONS[P[f.def].convoy!.m].jin) add(dParts, '金兵押运', JIN_ESCORT);
       if (P[f.def].rep.gov >= 2) add(dParts, '官府派兵接应', 1);
       // 负责人 2026-12-06：押运的商帮 +4 以上也 +1（纲里也有商货，客商盼世道太平）
       if (this.shangAt(f.def) >= REP_TOP) add(dParts, '商帮雇人护纲', 1);
