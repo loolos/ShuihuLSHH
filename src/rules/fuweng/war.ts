@@ -72,6 +72,8 @@ export const JIN_LOOT_COST = 1, JIN_LOOT_PAY = 0.5;
 export const JIN_BUILD_COST = 1;
 /** 掳掠一次算的金战功（平分给在打的战役；负责人 2026-12-12） */
 export const JIN_LOOT_PTS = 1;
+/** 满江红过关钱：跨宋金区交的钱（乘物价），进的那边声望多少以上免（负责人 2026-12-13） */
+export const BORDER_TOLL = 100, BORDER_FREE = 2;
 export const JIN_OFFICIAL_REP = 3, JIN_OFFICIAL_COST = 2, JIN_OFFICIAL_MONTHS = 6, JIN_OFFICIAL_CUT = 0.1;
 export const JIN_LURE_REP = 4, JIN_LURE_COST = 3, JIN_LURE_PTS = 2;
 /** 请宋军北伐的门槛（负责人 2026-12-12 从 +4 降到 +3） */
