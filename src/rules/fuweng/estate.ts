@@ -26,6 +26,8 @@ export const OWN_RENT_SHARE = 0.25;
 
 /** 靖康以后各区声望够了过路银打几折（§15.43） */
 export const ZONE_RENT_RATE = 0.9;
+/** 满江红：地主那边声望 -4 以下、过路的 +4 以上，过路银减半（负责人 2026-12-13） */
+export const FAVOR_REP = 4;
 /** 满江红·无主区（负责人 2026-12-12）：山寨以外别人的地，停下的人被乱兵劫走过路银那么多，钱不归地主；绿林每 +1 少劫 15%，最少劫两成半 */
 export const FREE_ROB_PER_LULIN = 0.15, FREE_ROB_MIN = 0.25;
 
@@ -104,6 +106,7 @@ export const estateMethods = {
     if (fr) return Math.ceil(this.rent(i, s.dice.reduce((a, b) => a + b, 0) || 7) * fr);
     const zr = this.zoneRent(who, i);
     if (zr) n = Math.ceil(n * ZONE_RENT_RATE);
+    if (this.favorRent(who, i)) n = Math.ceil(n / 2);
     return n;
   },
 
@@ -115,6 +118,17 @@ export const estateMethods = {
   },
 
   /** 靖康以后（§15.43）：金区金国 +2 以上、无主区（山寨除外，山寨另有绿林减半）绿林 +2 以上过路银九折；返回说法，不打折返回空串 */
+  /** 满江红（负责人 2026-12-13）：金区地主金国 -4 以下、过路的金国 +4 以上，过路银减半；宋区换成宋廷。返回说法，不减返回空串 */
+  favorRent(this: Fuweng, who: number, i: number): string {
+    const s = this.s, o = s.owner[i], z = zoneOf(s, i);
+    if (o === null || o === who || (z !== 'jin' && z !== 'song')) return '';
+    const f = z === 'jin' ? 'jin' : 'gov', p = s.players[who], q = s.players[o];
+    if (q.rep[f] > -FAVOR_REP || p.rep[f] < FAVOR_REP) return '';
+    return z === 'jin'
+      ? `${q.name}是金人眼里的钉子，${p.name}却是金人的座上客，金兵替他撑腰，过路银减半。`
+      : `${q.name}是朝廷的通缉犯，${p.name}却是朝廷的红人，官差替他撑腰，过路银减半。`;
+  },
+
   zoneRent(this: Fuweng, who: number, i: number): string {
     const p = this.s.players[who], z = zoneOf(this.s, i);
     if (z === 'jin' && p.rep.jin >= 2) return `金人认得${p.name}，过路银打九折。`;
@@ -155,6 +169,11 @@ export const estateMethods = {
     if (zr) {
       n = Math.ceil(n * ZONE_RENT_RATE);
       this.log(zr, who);
+    }
+    const fv = this.favorRent(who, i);
+    if (fv) {
+      n = Math.ceil(n / 2);
+      this.log(fv, who);
     }
     // 负责人 2026-12-10：宋江及时雨，济困免租——四人局最后一名、五人以上最后两名停在宋江的地上，过路银减半，宋江绿林 +1（加到 +3 为止）
     if (owner.hero === 'songjiang' && !owner.out && o !== who) {

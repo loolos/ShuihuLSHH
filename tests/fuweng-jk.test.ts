@@ -1225,6 +1225,23 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(run(STALE_DOUBLE_BAR)).toBe('song,song,jin,song,song,jin');
   });
 
+  it('地主那边声望 -4 以下、过路的 +4 以上，过路银减半', () => {
+    const g = new Fuweng({ seats: seats(4), rounds: 0, seed: 5, board: 'big', jk: 'late' });
+    const i = BIG_BOARD.findIndex((t) => t.name === '青州');
+    g.s.owner[i] = 1;
+    g.s.zone = { ...(g.s.zone ?? {}), [i]: 'jin' };
+    const [a, b] = [g.s.players[0], g.s.players[1]];
+    a.rep.jin = 4; b.rep.jin = -4;
+    expect(g.favorRent(0, i)).not.toBe('');
+    a.rep.jin = 3;
+    expect(g.favorRent(0, i)).toBe('');
+    g.s.zone[i] = 'song';
+    a.rep.gov = 4; b.rep.gov = -4;
+    expect(g.favorRent(0, i)).not.toBe('');
+    g.s.zone[i] = 'free';
+    expect(g.favorRent(0, i)).toBe('');
+  });
+
   it('宋江捐钱一半由身家前一半的别家平摊', () => {
     const g = new Fuweng({ seats: [{ hero: 'songjiang', human: false }, { hero: 'chaijin', human: false }, { hero: 'wusong', human: false }, { hero: 'linchong', human: false }, { hero: 'likui', human: false }], rounds: 0, seed: 5, board: 'big', jk: 'late' });
     g.s.players[1].cash = 90000;
