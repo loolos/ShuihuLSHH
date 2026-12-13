@@ -1409,12 +1409,12 @@ describe('水浒大富翁 · 抗金降金', () => {
     p.rep.jin = 0; p.pos = jin;
     const c = p.cash;
     g.borderToll(0, song);
-    expect(p.cash).toBe(c - g.inf(100));
+    expect(p.cash).toBe(c - g.inf(60));
     p.rep.jin = 2;
     g.borderToll(0, song);
-    expect(p.cash).toBe(c - g.inf(100));
+    expect(p.cash).toBe(c - g.inf(60));
     g.borderToll(0, jin);
-    expect(p.cash).toBe(c - g.inf(100));
+    expect(p.cash).toBe(c - g.inf(60));
   });
 
   it('逃难盘缠：沦陷战新开战役，战区旁的人花钱逃难，绿林 +3 减半', () => {
