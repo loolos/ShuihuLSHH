@@ -59,9 +59,12 @@ describe('水浒大富翁 · 靖康以后', () => {
     expect(g.s.round).toBe(JK_START);
     expect(g.elapsed).toBe(1);
     let k = 0;
-    const seen = new Set<number>();
-    while (g.s.phase !== 'over' && k++ < 200000) { g.aiStep(); seen.add(g.s.price ?? 1); }
-    expect(seen.size).toBeGreaterThan(1);
+    let repriced = 0;
+    while (g.s.phase !== 'over' && k++ < 200000) {
+      g.aiStep();
+      for (const b of g.beats.splice(0)) if (b.t === 'log' && b.text.includes('按各家身家重算物价')) repriced++;
+    }
+    expect(repriced).toBeGreaterThan(2);
   });
 });
 
@@ -1409,12 +1412,20 @@ describe('水浒大富翁 · 抗金降金', () => {
     p.rep.jin = 0; p.pos = jin;
     const c = p.cash;
     g.borderToll(0, song);
-    expect(p.cash).toBe(c - g.inf(60));
+    expect(p.cash).toBe(c - g.inf(35));
     p.rep.jin = 2;
     g.borderToll(0, song);
-    expect(p.cash).toBe(c - g.inf(60));
+    expect(p.cash).toBe(c - g.inf(35));
     g.borderToll(0, jin);
-    expect(p.cash).toBe(c - g.inf(60));
+    expect(p.cash).toBe(c - g.inf(35));
+    // 从无主区进宋区也交，进无主区不交
+    const free = BIG_BOARD.findIndex((t, i) => zoneOf(g.s, i) === 'free');
+    p.rep.gov = 0; p.pos = song;
+    g.borderToll(0, free);
+    expect(p.cash).toBe(c - 2 * g.inf(35));
+    p.pos = free;
+    g.borderToll(0, song);
+    expect(p.cash).toBe(c - 2 * g.inf(35));
   });
 
   it('逃难盘缠：沦陷战新开战役，战区旁的人花钱逃难，绿林 +3 减半', () => {
