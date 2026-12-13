@@ -1417,6 +1417,16 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(p.cash).toBe(c - g.inf(100));
   });
 
+  it('逃难盘缠：沦陷战新开战役，战区旁的人花钱逃难，绿林 +3 减半', () => {
+    const g = new Fuweng({ seats: seats(4), rounds: 0, seed: 5, board: 'big', jk: 'late' });
+    const f = g.s.fronts![0], p = g.s.players[0], q = g.s.players[1];
+    p.pos = f.tiles[0]; p.cash = 50000; p.rep.lulin = 0; p.jail = 0;
+    q.pos = f.tiles[0]; q.cash = 50000; q.rep.lulin = 3; q.jail = 0;
+    g.refugees(f);
+    expect(p.cash).toBe(50000 - g.inf(150));
+    expect(q.cash).toBe(50000 - Math.round(g.inf(150) / 2 / 5) * 5);
+  });
+
   it('柴大官人：捐钱、献粮都六折', () => {
     const g = new Fuweng({ seats: [{ hero: 'chaijin', human: false }, { hero: 'wusong', human: false }], rounds: 0, seed: 5, board: 'big', jk: 'late' });
     g.s.round = JK_START + 5;
