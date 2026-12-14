@@ -1690,7 +1690,7 @@ describe('花荣远程比武宋金都可用', () => {
   });
 });
 describe('拉锯战两边一样（负责人 2026-12-14）', () => {
-  it('捐钱献粮同价、引兵门槛一样、绿林不加抗金比武、收复时宋廷 +2 保住其余贱卖', () => {
+  it('捐钱献粮同价、引兵门槛一样、绿林两边比武都加、收复时宋廷 +2 保住其余贱卖', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 31, board: 'big', jk: 'late' });
     g.s.stale = true;
     g.s.fronts = [];
@@ -1703,7 +1703,8 @@ describe('拉锯战两边一样（负责人 2026-12-14）', () => {
     expect(JIN_LURE_REP).toBe(3);
     const p = g.s.players[1];
     p.hero = 'linchong'; p.rep.lulin = 4; p.drunk = undefined;
-    expect(g.warBonus(1).parts.join()).not.toContain('义军接应');
+    expect(g.warBonus(1).parts.join()).toContain('义军接应');
+    expect(g.jinBonus(1).parts.join()).toContain('绿林助阵');
     g.s.owner[gt] = 1;
     p.rep.gov = 2; p.rep.jin = 0;
     expect(g.keepsLot(f, gt)).toBe(true);

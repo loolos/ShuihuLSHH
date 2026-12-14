@@ -221,8 +221,8 @@ export const helpMethods = {
     let add = 0;
     const put = (name: string, n: number) => { if (n) { add += n; parts.push(`${name} +${n}`); } };
     put('本事', HERO_POWER[p.hero] ?? 0);
-    // 负责人 2026-12-14：拉锯战两边一样，绿林不再给抗金比武加成
-    put('义军接应', p.rep.lulin >= 2 && !inStale(this.s) ? 1 : 0);
+    // 负责人 2026-12-14：拉锯战两边一样——绿林 +2 以上抗金、助金比武都 +1
+    put('义军接应', p.rep.lulin >= 2 ? 1 : 0);
     // 负责人 2026-12-11：鲁智深、武松抗金比武额外 +1
     put('花和尚抗金', p.hero === 'luzhishen' ? 1 : 0);
     put('行者抗金', p.hero === 'wusong' ? 1 : 0);
@@ -253,6 +253,7 @@ export const helpMethods = {
     const put = (name: string, n: number) => { if (n) { add += n; parts.push(`${name} +${n}`); } };
     put('本事', HERO_POWER[p.hero] ?? 0);
     put('金营接应', p.rep.jin >= 2 ? 1 : 0);
+    put('绿林助阵', p.rep.lulin >= 2 && inStale(this.s) ? 1 : 0);
     put('醉意', p.drunk?.n ?? 0);
     const t = this.warTarget(who);
     put('金兵告急', this.urgent('jin', t?.f) ? 1 : 0);
