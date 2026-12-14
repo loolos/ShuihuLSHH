@@ -25,6 +25,8 @@ export const SONGJIANG_POT = 70;
 export const SJ_SHARE = 0.3;
 /** 柴进「柴大官人」（负责人 2026-12-13）：帮哪边都行，捐钱、献粮打折 */
 export const CHAIJIN_WAR = 0.6;
+/** 商帮 +2 以上：捐钱、献粮八折（负责人 2026-12-14） */
+export const SHANG_WAR_REP = 2, SHANG_WAR = 0.8;
 /** 军需所（满江红）：路过或停在这几座城时，宋军军需所（还在宋区时）可以捐钱抗金，金营粮台（已归金时）可以献粮（负责人 2026-12-12） */
 export const SONG_DEPOTS = ['大名府', '东京', '江州'], JIN_DEPOTS = ['蓟州', '沧州'];
 export const WAR_DEPOTS = [...SONG_DEPOTS, ...JIN_DEPOTS];
@@ -196,9 +198,9 @@ export const helpMethods = {
     const dc = this.warCost(t.f, 'donate', who), gc = this.warCost(t.f, 'grain', who), cut = (side: 'song' | 'jin') => (this.urgent(side, t.f) ? `，${side === 'song' ? '宋军' : '金兵'}告急八折` : '');
     const alms = this.almsFrom(who, dc);
     if (t.remote === 'song' && alms !== null && alms !== who) out.push({ key: 'donate', label: `募化军粮（${s.players[alms].name}出 ${dc} 两，他商帮 +1；宋战功 +${1 + this.urgentPt('song', t.f)}，宋廷 +1、金国 -1）` });
-    else if (t.remote === 'song' && p.cash >= this.sjDonate(who, dc)[0]) out.push({ key: 'donate', label: `捐钱抗金（${this.sjDonate(who, dc)[1].length ? `${dc} 两，你出 ${this.sjDonate(who, dc)[0]} 两，其余由富户摊派` : `${dc} 两`}${cut('song')}${this.loyal(who) ? '，精忠报国七折' : ''}${p.hero === 'chaijin' ? '，柴大官人六折' : ''}，宋战功 +${1 + this.urgentPt('song', t.f)}，宋廷 +1、金国 -1）` });
+    else if (t.remote === 'song' && p.cash >= this.sjDonate(who, dc)[0]) out.push({ key: 'donate', label: `捐钱抗金（${this.sjDonate(who, dc)[1].length ? `${dc} 两，你出 ${this.sjDonate(who, dc)[0]} 两，其余由富户摊派` : `${dc} 两`}${cut('song')}${this.loyal(who) ? '，精忠报国七折' : ''}${p.hero === 'chaijin' ? '，柴大官人六折' : ''}${p.rep.shang >= SHANG_WAR_REP ? '，商帮八折' : ''}，宋战功 +${1 + this.urgentPt('song', t.f)}，宋廷 +1、金国 -1）` });
     if (t.remote === 'song' && this.canDrill(who, t.f)) out.push({ key: 'drill', label: `操练禁军（不花钱，宋战功 +${DRILL_PTS}，宋廷发饷 ${this.inf(DRILL_PAY)} 两；每场战役一次）` });
-    if (t.remote === 'jin' && p.cash >= gc) out.push({ key: 'grain', label: `献粮给金营（${gc} 两${cut('jin')}${p.hero === 'chaijin' ? '，柴大官人六折' : ''}，金战功 +${1 + this.urgentPt('jin', t.f)}，金国 +1、宋廷 -1）` });
+    if (t.remote === 'jin' && p.cash >= gc) out.push({ key: 'grain', label: `献粮给金营（${gc} 两${cut('jin')}${p.hero === 'chaijin' ? '，柴大官人六折' : ''}${p.rep.shang >= SHANG_WAR_REP ? '，商帮八折' : ''}，金战功 +${1 + this.urgentPt('jin', t.f)}，金国 +1、宋廷 -1）` });
     // 告急的一边：捐钱 / 献粮可以加倍（负责人 2026-12-13 定，12-14 简化时去掉又加回来：只有告急才有，八折价的两倍）
     if (t.remote === 'song' && this.urgent('song', t.f) && p.cash >= this.sjDonate(who, 2 * dc)[0]) out.push({ key: 'donate2', label: `倾囊抗金（加倍：${2 * dc} 两${this.sjDonate(who, 2 * dc)[1].length ? `，你出 ${this.sjDonate(who, 2 * dc)[0]} 两` : ''}，宋战功 +${2 * (1 + this.urgentPt('song', t.f))}，宋廷 +2、金国 -2）` });
     if (t.remote === 'jin' && this.urgent('jin', t.f) && p.cash >= 2 * gc) out.push({ key: 'grain2', label: `倾囊献粮（加倍：${2 * gc} 两，金战功 +${2 * (1 + this.urgentPt('jin', t.f))}，金国 +2、宋廷 -2）` });
@@ -221,8 +223,8 @@ export const helpMethods = {
     let add = 0;
     const put = (name: string, n: number) => { if (n) { add += n; parts.push(`${name} +${n}`); } };
     put('本事', HERO_POWER[p.hero] ?? 0);
-    // 负责人 2026-12-14：拉锯战两边一样，绿林不再给抗金比武加成
-    put('义军接应', p.rep.lulin >= 2 && !inStale(this.s) ? 1 : 0);
+    // 负责人 2026-12-14：拉锯战两边一样——绿林 +2 以上抗金、助金比武都 +1
+    put('义军接应', p.rep.lulin >= 2 ? 1 : 0);
     // 负责人 2026-12-11：鲁智深、武松抗金比武额外 +1
     put('花和尚抗金', p.hero === 'luzhishen' ? 1 : 0);
     put('行者抗金', p.hero === 'wusong' ? 1 : 0);
@@ -253,6 +255,7 @@ export const helpMethods = {
     const put = (name: string, n: number) => { if (n) { add += n; parts.push(`${name} +${n}`); } };
     put('本事', HERO_POWER[p.hero] ?? 0);
     put('金营接应', p.rep.jin >= 2 ? 1 : 0);
+    put('绿林助阵', p.rep.lulin >= 2 && inStale(this.s) ? 1 : 0);
     put('醉意', p.drunk?.n ?? 0);
     const t = this.warTarget(who);
     put('金兵告急', this.urgent('jin', t?.f) ? 1 : 0);
@@ -268,6 +271,8 @@ export const helpMethods = {
     let k = this.urgent(side, f) ? URGENT_PRICE : 1;
     if (key === 'donate' && who !== undefined && this.loyal(who)) k *= LOYAL_DONATE;
     if (who !== undefined && this.s.players[who].hero === 'chaijin') k *= CHAIJIN_WAR;
+    // 负责人 2026-12-14：商帮 +2 以上捐钱、献粮八折（商帮在满江红里也有战时用处）
+    if (who !== undefined && this.s.players[who].rep.shang >= SHANG_WAR_REP) k *= SHANG_WAR;
     const n = this.inf(inStale(this.s) ? STALE_GIVE : key === 'donate' ? WAR_DONATE : WAR_GRAIN);
     return k === 1 ? n : Math.round((n * k) / 5) * 5;
   },
