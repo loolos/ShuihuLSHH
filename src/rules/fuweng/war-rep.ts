@@ -73,16 +73,49 @@ export const repMethods = {
     return Math.round((BOARD[i].price ?? 0) * ZHAOFU_BUY_RATE) + this.s.level[i] * this.inf(levelCost(i)) + ZHAOFU_BUY_RENTS * this.rent(i);
   },
 
+  /** 停在这里能引兵拆楼、免过路银的：金兵掳掠（宋区）、宋军袭扰（拉锯战的金区） */
+  lootOptions(this: Fuweng, who: number): { opts: { key: string; label: string }[]; text: string[] } {
+    const s = this.s, p = s.players[who], i = p.pos, o = s.owner[i], z = zoneOf(s, i);
+    const opts: { key: string; label: string }[] = [], text: string[] = [];
+    if (!inJk(s) || o === null || o === who || !s.level[i] || this.raided === i || this.isSealed(i)) return { opts, text };
+    const how = (side: string) => (s.fronts?.length ? `，还算${side}战功 +${JIN_LOOT_PTS}（平分给在打的战役）` : '');
+    if (z === 'song' && p.rep.jin >= JIN_LOOT_COST) {
+      opts.push({ key: 'loot', label: `金兵掳掠（金国 -${JIN_LOOT_COST}、宋廷 -1，拆一级楼得 ${this.lootPay(i)} 两，免过路银 ${this.rentDue(who, i)} 两）` });
+      text.push(`掳掠：引金兵把${s.players[o].name}的${BOARD[i].name}拆掉一级，你拿一半的楼钱，这回也不交过路银${how('金')}。`);
+    }
+    // 拉锯战里宋这边也能掳掠：花 1 点宋廷，拆别家金区的一级楼（负责人 2026-12-12）
+    if (inStale(s) && z === 'jin' && p.rep.gov >= JIN_LOOT_COST) {
+      opts.push({ key: 'sloot', label: `宋军袭扰（宋廷 -${JIN_LOOT_COST}、金国 -1，拆一级楼得 ${this.lootPay(i)} 两，免过路银 ${this.rentDue(who, i)} 两）` });
+      text.push(`袭扰：引宋军把${s.players[o].name}的${BOARD[i].name}拆掉一级，你拿一半的楼钱，这回也不交过路银${how('宋')}。`);
+    }
+    return { opts, text };
+  },
+  /** 金兵掳掠 / 宋军袭扰结算 */
+  doLoot(this: Fuweng, who: number, key: string, i: number): void {
+    const s = this.s, p = s.players[who], song = key === 'sloot';
+    const o = s.owner[i]!, n = this.lootPay(i), saved = this.rentDue(who, i);
+    this.repFx(who, song ? 'gov' : 'jin', -JIN_LOOT_COST);
+    // 负责人 2026-12-12：引兵掳掠，那一边的声望也掉（金兵掳掠宋廷 -1，宋军袭扰金国 -1）
+    this.repFx(who, song ? 'jin' : 'gov', -1);
+    s.level[i]--;
+    this.raided = i;
+    this.cash(who, n);
+    // 负责人 2026-12-12：沦陷战里也帮金打仗——金战功 +1，平分给在打的战役
+    const how = s.fronts?.length ? `；${this.heroWar(song ? 'song' : 'jin', JIN_LOOT_PTS, who)}` : '';
+    this.event(who, song ? '宋军袭扰' : '金兵掳掠', `${p.name}引来一队${song ? '宋军' : '金兵'}，把${s.players[o].name}的${BOARD[i].name}拆了一级（剩${levelName(i, s.level[i])}），抢得 ${n} 两，这回也不交过路银（免了 ${saved} 两）${how}。`);
+  },
+  /** 电脑给掳掠 / 袭扰打的分 */
+  lootValue(this: Fuweng, who: number, key: string, i: number): number {
+    const o = this.s.owner[i]!;
+    return this.lootPay(i) + this.rentDue(who, i) + (this.ranking()[0] === o ? 60 : 20) + this.repValue(who, key === 'sloot' ? 'gov' : 'jin', -JIN_LOOT_COST) + this.repValue(who, key === 'sloot' ? 'jin' : 'gov', -1) + (this.s.fronts?.length ? 15 : 0);
+  },
+
   offerJin(this: Fuweng, who: number): StepResult {
     const s = this.s, p = s.players[who], i = p.pos;
     if (!inJk(s) || p.jail) return 'go';
     const z = zoneOf(s, i), o = s.owner[i], opts: { key: string; label: string }[] = [];
     const stale = inStale(s);
-    if (z === 'song' && o !== null && o !== who && s.level[i] > 0 && p.rep.jin >= JIN_LOOT_COST && this.raided !== i && !this.isSealed(i))
-      opts.push({ key: 'loot', label: `金兵掳掠（金国 -${JIN_LOOT_COST}、宋廷 -1，拆一级楼得 ${this.lootPay(i)} 两，免过路银 ${this.rentDue(who, i)} 两）` });
-    // 拉锯战里宋这边也能掳掠：花 1 点宋廷，拆别家金区的一级楼（负责人 2026-12-12）
-    if (stale && z === 'jin' && o !== null && o !== who && s.level[i] > 0 && p.rep.gov >= JIN_LOOT_COST && this.raided !== i && !this.isSealed(i))
-      opts.push({ key: 'sloot', label: `宋军袭扰（宋廷 -${JIN_LOOT_COST}、金国 -1，拆一级楼得 ${this.lootPay(i)} 两，免过路银 ${this.rentDue(who, i)} 两）` });
+    // 金兵掳掠、宋军袭扰挪到第 7 步，跟劫寨、查封一起问（负责人 2026-12-14：免过路银的放在同一个界面选一样）
     if (z === 'jin' && o === who && BOARD[i].kind === 'town' && !s.ruin?.[i] && s.level[i] < MAX_LEVEL && this.warIn(i) === null && p.rep.jin >= JIN_BUILD_COST)
       opts.push({ key: 'build', label: `金人帮盖楼（金国 -${JIN_BUILD_COST}，白盖到${levelName(i, s.level[i] + 1)}，省 ${this.buildCost(i, who)} 两）` });
     // 拉锯战里宋这边对称的三样：宋廷帮盖楼、宋廷封官、北伐（负责人 2026-12-12）
@@ -124,8 +157,6 @@ export const repMethods = {
     if (opts.some((x) => x.key === 'sbuild')) text.push(`盖楼：朝廷拨来工匠，在${BOARD[i].name}白盖一级楼，不用花钱。`);
     if (opts.some((x) => x.key === 'sofficial')) text.push(`封官：做 ${JIN_OFFICIAL_MONTHS} 个月宋官，这期间别家在宋区交的过路银，你抽一成（从地主那份里出）。`);
     if (opts.some((x) => x.key.startsWith('slure:'))) text.push(`北伐：宋军去打你跟前（前后 ${FRONT_NEAR} 格内）挨着宋区的一块金区地，开一场拉锯战，开头给宋记 ${JIN_LURE_PTS} 点在你名下；金国 -2。`);
-    if (opts.some((x) => x.key === 'sloot')) text.push(`袭扰：引宋军把${s.players[o!].name}的${BOARD[i].name}拆掉一级，你拿一半的楼钱，这回也不交过路银${s.fronts?.length ? `，还算宋战功 +${JIN_LOOT_PTS}（平分给在打的战役）` : ''}。`);
-    if (opts.some((x) => x.key === 'loot')) text.push(`掳掠：引金兵把${s.players[o!].name}的${BOARD[i].name}拆掉一级，你拿一半的楼钱，这回也不交过路银${s.fronts?.length ? `，还算金战功 +${JIN_LOOT_PTS}（平分给在打的战役）` : ''}。`);
     if (opts.some((x) => x.key === 'sink')) text.push(`凿船劫粮：阮家兄弟潜到水底，凿沉金营或宋军运粮的船，捞起 ${this.inf(SINK_PAY)} 两的财货；凿哪边的船，另一边战功 +1（平分给在打的战役）。`);
     if (opts.some((x) => x.key === 'build')) text.push(`盖楼：金人派工匠来，在${BOARD[i].name}白盖一级楼，不用花钱。`);
     if (opts.some((x) => x.key === 'official')) text.push(`封官：当 ${JIN_OFFICIAL_MONTHS} 个月伪官，这期间别家在金区交的过路银，你抽一成（从地主那份里出）。`);
@@ -185,17 +216,7 @@ export const jinPrompt: PromptRule = {
       return;
     }
     if (key === 'loot' || key === 'sloot') {
-      const song = key === 'sloot';
-      const o = s.owner[i]!, n = this.lootPay(i), saved = this.rentDue(who, i);
-      this.repFx(who, song ? 'gov' : 'jin', -JIN_LOOT_COST);
-      // 负责人 2026-12-12：引兵掳掠，那一边的声望也掉（金兵掳掠宋廷 -1，宋军袭扰金国 -1）
-      this.repFx(who, song ? 'jin' : 'gov', -1);
-      s.level[i]--;
-      this.raided = i;
-      this.cash(who, n);
-      // 负责人 2026-12-12：沦陷战里也帮金打仗——金战功 +1，平分给在打的战役
-      const how = s.fronts?.length ? `；${this.heroWar(song ? 'song' : 'jin', JIN_LOOT_PTS, who)}` : '';
-      this.event(who, song ? '宋军袭扰' : '金兵掳掠', `${p.name}引来一队${song ? '宋军' : '金兵'}，把${s.players[o].name}的${BOARD[i].name}拆了一级（剩${levelName(i, s.level[i])}），抢得 ${n} 两，这回也不交过路银（免了 ${saved} 两）${how}。`);
+      this.doLoot(who, key, i);
     } else if (key === 'sbuild') {
       if (s.owner[i] !== who || s.level[i] >= MAX_LEVEL) return;
       this.repFx(who, 'gov', -JIN_BUILD_COST);
@@ -260,10 +281,7 @@ export const jinPrompt: PromptRule = {
       if (o === null) return 20 + cost;
       return -50 + cost;
     }
-    if (key === 'loot' || key === 'sloot') {
-      const i = pr.ref!, o = s.owner[i]!;
-      return this.lootPay(i) + this.rentDue(who, i) + (this.ranking()[0] === o ? 60 : 20) + this.repValue(who, key === 'sloot' ? 'gov' : 'jin', -JIN_LOOT_COST) + this.repValue(who, key === 'sloot' ? 'jin' : 'gov', -1) + (s.fronts?.length ? 15 : 0);
-    }
+    if (key === 'loot' || key === 'sloot') return this.lootValue(who, key, pr.ref!);
     if (key === 'build' || key === 'sbuild') return this.buildCost(pr.ref!, who) * 1.2 + this.repValue(who, key === 'sbuild' ? 'gov' : 'jin', -JIN_BUILD_COST);
     if (key === 'official' || key === 'sofficial') {
       // 估一估：别家在那一区停下的机会 × 过路银一成

@@ -687,7 +687,7 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     p.pos = i; p.rep.gov = 2; p.rep.jin = 0;
     g.s.turn = 0;
     const c = p.cash, pay = g.lootPay(i);
-    expect(g.offerJin(0)).toBe('ask');
+    expect(g.offerRaid(0)).toBe('ask');
     g.s.phase = 'choice';
     g.choose(g.s.prompt!.options.findIndex((x) => x.key === 'sloot'));
     expect(g.s.level[i]).toBe(1);
@@ -696,7 +696,7 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     expect(p.rep.jin).toBe(-1);
     g.s.stale = false;
     p.rep.gov = 3;
-    expect(g.offerJin(0)).toBe('go');
+    expect(g.offerRaid(0)).toBe('go');
   });
 
   it('落后的一边好追：捐钱八折、比武 +1、带路多 1 点', () => {
@@ -1005,13 +1005,29 @@ describe('水浒大富翁 · 抗金降金', () => {
     p.pos = gt;
     p.rep.jin = 1;
     g.s.dice = [3, 4];
-    expect(g.arrive(1, 19)).toBe(true);
+    expect(g.arrive(1, 7)).toBe(true);
     const pay = g.lootPay(gt), c = p.cash, c2 = g.s.players[2].cash;
     pick(g, 'loot');
     expect(p.rep.jin).toBe(0);
     expect(g.s.level[gt]).toBe(1);
     expect(p.cash - c).toBe(pay);
     expect(g.s.players[2].cash).toBe(c2);
+  });
+
+  it('能免过路银的几样放在同一个选单里：劫寨、查封、掳掠一起问，选一样', () => {
+    const { g, p, gt } = jinGame();
+    g.s.stale = false;
+    g.s.zone = { ...g.s.zone, [gt]: 'song' };
+    g.s.owner[gt] = 2; g.s.level[gt] = 3;
+    p.pos = gt; p.rep.jin = 1; p.rep.lulin = 4; p.rep.gov = 4;
+    g.s.dice = [3, 4];
+    expect(g.arrive(1, 7)).toBe(true);
+    const keys = g.s.prompt!.options.map((o) => o.key);
+    expect(keys).toContain('loot');
+    expect(keys).toContain('raid');
+    expect(keys).toContain('seal');
+    expect(keys).toContain('pay');
+    expect(g.offerJin(1)).not.toBe('ask');
   });
 
   it('掳掠时有战役在打，算金战功 +1 平分', () => {
@@ -1023,7 +1039,7 @@ describe('水浒大富翁 · 抗金降金', () => {
     g.s.fronts = [a, b];
     const j0 = a.jin + b.jin, bar0 = g.s.bar!;
     p.pos = gt; p.rep.jin = 1;
-    g.arrive(1, 19);
+    g.arrive(1, 7);
     pick(g, 'loot');
     expect(a.jin + b.jin - j0).toBeCloseTo(1);
     expect(g.s.bar!).toBeLessThan(bar0);
