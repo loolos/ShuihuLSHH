@@ -1577,10 +1577,14 @@ describe('水浒大富翁 · 抗金降金', () => {
     g.s.round = JK_START + 5;
     const f = g.s.fronts![0];
     f.song = 0; f.jin = 0;
+    g.s.players[0].rep.shang = 0; g.s.players[1].rep.shang = 0;
     const ks = g.urgent('song', f) ? 0.8 : 1, kj = g.urgent('jin', f) ? 0.8 : 1;
     expect(g.warCost(f, 'donate', 0)).toBe(Math.round(g.inf(WAR_DONATE) * 0.6 * ks / 5) * 5);
     expect(g.warCost(f, 'donate', 1)).toBe(Math.round(g.inf(WAR_DONATE) * ks / 5) * 5);
     expect(g.warCost(f, 'grain', 0)).toBe(Math.round(g.inf(WAR_GRAIN) * 0.6 * kj / 5) * 5);
+    // 商帮 +2 以上八折（负责人 2026-12-14）
+    g.s.players[1].rep.shang = 2;
+    expect(g.warCost(f, 'donate', 1)).toBe(Math.round(g.inf(WAR_DONATE) * 0.8 * ks / 5) * 5);
   });
 
   it('酒店山寨也分，每家一样多；现银多给', () => {
