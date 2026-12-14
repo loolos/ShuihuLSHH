@@ -3,7 +3,7 @@
 import { BOARD, levelCost, levelName, MAX_LEVEL } from './board.ts';
 import type { Fuweng } from './game.ts';
 import type { Player, Prompt, PromptRule, StepResult } from './types.ts';
-import { STALE_FRONTS, pts } from './war.ts';
+import { LURE_FRONTS, pts } from './war.ts';
 import { FRONT_NEAR, WAR_HEART, WAR_HEART_PT, WAR_TREND_PT, WAR_ZONE_PT } from './war-help.ts';
 import { inJk, inStale, lastRound, lotZone, zoneOf } from './zones.ts';
 
@@ -19,7 +19,7 @@ export const JIN_BUILD_COST = 1;
 /** 掳掠一次算的金战功（平分给在打的战役；负责人 2026-12-12） */
 export const JIN_LOOT_PTS = 1;
 export const JIN_OFFICIAL_REP = 3, JIN_OFFICIAL_COST = 2, JIN_OFFICIAL_MONTHS = 6, JIN_OFFICIAL_CUT = 0.1;
-export const JIN_LURE_REP = 4, JIN_LURE_COST = 3, JIN_LURE_PTS = 2;
+export const JIN_LURE_REP = 4, JIN_LURE_COST = 3, JIN_LURE_PTS = 5;
 /** 请宋军北伐的门槛（负责人 2026-12-12 从 +4 降到 +3） */
 export const SONG_LURE_REP = 3;
 /** 阮氏凿船劫粮（负责人 2026-12-12）：停在水边、有战役在打时，不花钱抢金营粮船 SINK_PAY 两，宋战功 +1；金国 +2 以上的不干（试过另扣金国 1 点：阮氏常在金区的水边被金兵拿，反倒更弱） */
@@ -123,11 +123,11 @@ export const repMethods = {
       opts.push({ key: 'sbuild', label: `朝廷帮盖楼（宋廷 -${JIN_BUILD_COST}，白盖到${levelName(i, s.level[i] + 1)}，省 ${this.buildCost(i, who)} 两）` });
     if (stale && z === 'song' && BOARD[i].kind === 'town' && p.rep.gov >= JIN_OFFICIAL_REP && this.officialNow('song') === null)
       opts.push({ key: 'sofficial', label: `宋廷封官（宋廷 -${JIN_OFFICIAL_COST}，${JIN_OFFICIAL_MONTHS} 个月）` });
-    if (stale && p.rep.gov >= SONG_LURE_REP && (s.fronts?.length ?? 0) <= STALE_FRONTS)
+    if (stale && p.rep.gov >= SONG_LURE_REP && (s.fronts?.length ?? 0) < LURE_FRONTS)
       for (const k of this.lureTargets(who, 'song', i)) opts.push({ key: `slure:${k}`, label: `请宋军北伐${s.players[s.owner[k]!].name}的${BOARD[k].name}（宋廷 -${JIN_LURE_COST}）` });
     if (stale && z === 'jin' && BOARD[i].kind === 'town' && p.rep.jin >= JIN_OFFICIAL_REP && this.officialNow() === null)
       opts.push({ key: 'official', label: `金营封官（金国 -${JIN_OFFICIAL_COST}，${JIN_OFFICIAL_MONTHS} 个月）` });
-    if (stale && p.rep.jin >= JIN_LURE_REP && (s.fronts?.length ?? 0) <= STALE_FRONTS)
+    if (stale && p.rep.jin >= JIN_LURE_REP && (s.fronts?.length ?? 0) < LURE_FRONTS)
       for (const k of this.lureTargets(who, 'jin', i)) opts.push({ key: `lure:${k}`, label: `引金兵打${s.players[s.owner[k]!].name}的${BOARD[k].name}（金国 -${JIN_LURE_COST}）` });
     // 山寨开局算无主，但也能被招抚、在拉锯战里被打（负责人 2026-12-12）
     if (z === 'free' && ['town', 'inn', 'camp'].includes(BOARD[i].kind) && this.warIn(i) === null) {
