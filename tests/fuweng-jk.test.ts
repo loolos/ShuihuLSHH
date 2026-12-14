@@ -636,6 +636,8 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     g.s.bar = 0;
     expect(g.behindSide('song')).toBe(g.mapBehind('song') > 0);
     g.s.bar = -5;
+    expect(g.behindSide('song')).toBe(g.mapBehind('song') > 0);
+    g.s.stale = true;
     expect(g.behindSide('song')).toBe(true);
     const k = CARDS.chuanwen.findIndex((c) => c.behind === 'song');
     g.s.fronts = g.s.fronts?.length ? g.s.fronts : [];
