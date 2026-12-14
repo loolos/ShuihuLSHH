@@ -1,6 +1,7 @@
 // 水浒大富翁·满江红（§15.43）：好汉在战役里出手——捐钱、比武、带路、献粮，各家的帮宋帮金本事（花荣放箭、林冲操练、
 // 鲁智深募化、宋江呼保义……），追赶折扣，电脑选边的心向和局势。战役本身（开打、每月、结算）在 war.ts。
 import { BOARD } from './board.ts';
+import type { GameState } from './types.ts';
 import type { Fuweng } from './game.ts';
 import { HERO_POWER, type HeroId } from './heroes.ts';
 import type { Player, Prompt, PromptRule, StepResult } from './types.ts';
@@ -27,6 +28,16 @@ export const CHAIJIN_WAR = 0.6;
 /** 军需所（满江红）：路过或停在这几座城时，宋军军需所（还在宋区时）可以捐钱抗金，金营粮台（已归金时）可以献粮（负责人 2026-12-12） */
 export const SONG_DEPOTS = ['大名府', '东京', '江州'], JIN_DEPOTS = ['蓟州', '沧州'];
 export const WAR_DEPOTS = [...SONG_DEPOTS, ...JIN_DEPOTS];
+
+/** 这一边现在的军需所（负责人 2026-12-14：两边都至少一个）：上面五座城归谁就是谁的；
+ *  一座都没有时，用那一区最值钱的州县当临时军需所 */
+export function depotsOf(s: GameState, side: 'song' | 'jin'): number[] {
+  const own = BOARD.map((_, i) => i).filter((i) => WAR_DEPOTS.includes(BOARD[i].name) && lotZone(s, i) === side);
+  if (own.length) return own;
+  const towns = BOARD.map((_, i) => i).filter((i) => BOARD[i].kind === 'town' && lotZone(s, i) === side)
+    .sort((a, b) => (BOARD[b].price ?? 0) - (BOARD[a].price ?? 0) || a - b);
+  return towns.slice(0, 1);
+}
 /** 出手（银两跟着物价）：捐钱宋 +1；比武赢了宋 +2、得赏，输了金 +1、丢钱；带路金 +2、得赏；献粮金 +1 */
 export const WAR_DONATE = 250, WAR_GUIDE = 90, WAR_GRAIN = 50;
 /**
@@ -165,9 +176,10 @@ export const helpMethods = {
     const dep = who === s.turn ? this.passedDepots : [];
     const worst = (side: 'song' | 'jin') => [...s.fronts!].sort((a, b) =>
       (side === 'song' ? (b.jin - b.song) - (a.jin - a.song) : (b.song - b.jin) - (a.song - a.jin)) || a.left - b.left)[0];
-    const sd = dep.find((i) => SONG_DEPOTS.includes(BOARD[i].name) && lotZone(s, i) === 'song');
+    const sdep = depotsOf(s, 'song'), jdep = depotsOf(s, 'jin');
+    const sd = dep.find((i) => sdep.includes(i));
     if (sd !== undefined) return { f: worst('song'), remote: 'song', depot: sd };
-    const jd = dep.find((i) => JIN_DEPOTS.includes(BOARD[i].name) && lotZone(s, i) === 'jin');
+    const jd = dep.find((i) => jdep.includes(i));
     if (jd !== undefined && !SONG_ONLY.includes(p.hero)) return { f: worst('jin'), remote: 'jin', depot: jd };
     return null;
   },

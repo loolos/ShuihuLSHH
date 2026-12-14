@@ -1,6 +1,6 @@
 // 水浒大富翁·靖康以后（§15.43）
 import { describe, expect, it } from 'vitest';
-import { JIN_LURE_PTS, AID_PAY, CARDS, BOARD, STALE_DOUBLE_BAR, WAR_GRAIN, WAR_GUIDE, SINK_PAY, DRILL_PAY, DRILL_PTS, SONGJIANG_POT, BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, JK_HERO_START, ALMS_GAP, ZHAOFU_COST, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
+import { depotsOf, lotZone, JIN_LURE_PTS, AID_PAY, CARDS, BOARD, STALE_DOUBLE_BAR, WAR_GRAIN, WAR_GUIDE, SINK_PAY, DRILL_PAY, DRILL_PTS, SONGJIANG_POT, BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, JK_HERO_START, ALMS_GAP, ZHAOFU_COST, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
 
 const seats = (n: number) => (['songjiang', 'wusong', 'linchong', 'luzhishen', 'wuyong', 'daizong', 'shiqian', 'chaijin'] as const).slice(0, n).map((hero) => ({ hero, human: false }));
 
@@ -1149,6 +1149,26 @@ describe('水浒大富翁 · 抗金降金', () => {
     g.s.stale = false;
     p.rep.jin = 5;
     expect(g.arrive(1, 19)).toBe(false);
+  });
+
+  it('两边都至少一个军需所：五城归谁算谁的，没有就用那一区最值钱的州县', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 31, board: 'big', jk: 'late' });
+    const five = ['大名府', '东京', '江州', '蓟州', '沧州'].map(at);
+    const z: Record<number, 'song' | 'jin'> = {};
+    for (const i of five) z[i] = 'song';
+    g.s.zone = { ...g.s.zone, ...z };
+    expect(depotsOf(g.s, 'song').sort()).toEqual([...five].sort());
+    // 金一座都没有：用金区最值钱的州县
+    const jinTowns = BOARD.map((_, i) => i).filter((i) => BOARD[i].kind === 'town' && lotZone(g.s, i) === 'jin');
+    if (jinTowns.length) {
+      const d = depotsOf(g.s, 'jin');
+      expect(d.length).toBe(1);
+      expect(Math.max(...jinTowns.map((i) => BOARD[i].price ?? 0))).toBe(BOARD[d[0]].price);
+    }
+    // 东京被金打下来，就换手当金的军需所
+    g.s.zone = { ...g.s.zone, [at('东京')]: 'jin' };
+    expect(depotsOf(g.s, 'jin')).toEqual([at('东京')]);
+    expect(depotsOf(g.s, 'song')).not.toContain(at('东京'));
   });
 
   it('停在战区附近才能出手：捐钱宋 +1，带路金 +2，记下各家出的力', () => {

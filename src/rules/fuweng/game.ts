@@ -8,7 +8,7 @@ import { FALL_ORDER, fallOrder, inJk, inStale, JK_END, JK_START, lastRound, zone
 /** 满江红沦陷战期间兵荒马乱，逃狱的机会翻倍（负责人 2026-12-12）：掷对子之外再碰一次同样的运气，劫牢的机会也 ×2 */
 export const FALL_JAIL_MUL = 2;
 import { BAR_START, BORDER_FREE, BORDER_TOLL, JK_PASS_RATE } from './war.ts';
-import { WAR_DEPOTS } from './war-help.ts';
+import { depotsOf } from './war-help.ts';
 import { dateOf, festivalOf, JINGKANG_ROUND, UNLOCK, UNLOCK_NOTES, type UnlockId, WATER_TILES } from './calendar.ts';
 import { CARDS } from './cards.ts';
 import { CONVOY_LEAD_POW, convoyMethods, convoyRep, MISSION_FINE, MISSIONS } from './convoy.ts';
@@ -518,7 +518,7 @@ export class Fuweng {
     this.lastPath = this.advance(s.turn, steps);
     this.borderToll(s.turn, from);
     this.passedJail = this.lastPath.includes(JAIL);
-    this.passedDepots = this.lastPath.filter((i) => WAR_DEPOTS.includes(BOARD[i].name));
+    this.passedDepots = inJk(this.s) ? this.lastPath.filter((i) => depotsOf(this.s, 'song').includes(i) || depotsOf(this.s, 'jin').includes(i)) : [];
     this.land(s.turn);
     return true;
   }
