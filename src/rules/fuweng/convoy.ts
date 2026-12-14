@@ -9,7 +9,7 @@ import { inJk, JK_START, lotZone } from './zones.ts';
 import { SALT_FADE } from './salt.ts';
 
 /** 满江红：金纲送到金战功、劫成纲记对面的战功（负责人 2026-12-13） */
-export const JIN_CONVOY_PTS = 2, ROB_CONVOY_PTS = 1;
+export const JIN_CONVOY_PTS = 3, ROB_CONVOY_PTS = 1;
 
 export interface Mission {
   name: string;
