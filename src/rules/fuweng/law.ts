@@ -113,7 +113,8 @@ export const lawMethods = {
 
   /** 能不能在 i 拿人（负责人 2026-12-12）：满江红里要在该区的声望不为负（0 或以上；宋区宋廷、金区金国），无主区谁也不能拿 */
   canHunt(this: Fuweng, who: number, i: number): boolean {
-    if (!inJk(this.s)) return true;
+    // 负责人 2026-12-14：不看拿人的自己停在哪、有没有被通缉，只看被拿的是谁通缉的——宋廷通缉要自己宋廷不为负，金兵通缉要自己金国不为负（靖康以前就是官府）
+    if (!inJk(this.s)) return this.s.players[who].rep.gov >= 0;
     const f = this.localRep(i);
     return !!f && this.s.players[who].rep[f] >= 0;
   },

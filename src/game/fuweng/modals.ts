@@ -1,10 +1,13 @@
 // 水浒大富翁界面（§15.42）：弹窗：比武对决、翻牌、玩法提示。
 // 这些方法装到 FuwengUI.prototype 上（ui.ts 末尾），this 就是界面；拆文件只是为了好找。
-import { AID_ROUND, BOARD, MAX_LEVEL, inJk, JK_START, zoneOf, type Fight, type FightSide, heroOf, type Prompt } from '../../rules/fuweng/index.ts';
+import { AID_ROUND, BOARD, MAX_LEVEL, inJk, JK_START, zoneOf, type Fight, type FightSide, heroOf, type HeroDef, type Prompt } from '../../rules/fuweng/index.ts';
 import { sound } from '../sound.ts';
 import { DICE, el, SEAT_COLORS } from './common.ts';
 import { setTipsAllOff, setTipsOff, type TipId, tipOf, TIPS, tipsOff } from './tips.ts';
 import type { FuwengUI } from './ui.ts';
+
+/** 比武里没有好汉带头的一边用的头像（原版职业号） */
+const NPC_FACE: Record<string, number> = { 宋军: 32, 金兵: 43 };
 
 export const modalMethods = {
   /** 看看有没有该弹的说明（每局每条第一次碰上弹一次，勾了「不再显示」的不弹），一条一条等玩家关掉 */
@@ -140,6 +143,9 @@ export const modalMethods = {
         if (lead !== undefined) {
           face.append(this.faceImg(heroOf(P[lead].hero)));
           face.style.borderColor = SEAT_COLORS[lead];
+        } else if (side.npc && NPC_FACE[side.npc] !== undefined) {
+          // 负责人 2026-12-14：抗金、助金比武里的宋军、金兵用士兵头像，两边不一样（原版职业 32 士兵、43 骑兵）
+          face.append(this.faceImg({ name: side.npc, face: NPC_FACE[side.npc] } as HeroDef));
         } else face.append(el('span', 'fw-duel-npc', side.npc === '金兵' ? '金兵' : '七星'));
         col.append(face, el('div', 'fw-duel-name', lead !== undefined ? `${P[lead].name}${this.youTag(lead)}` : side.npc ?? ''));
         if (side.ids.length > 1) col.append(el('div', 'fw-duel-help', `帮手：${side.ids.slice(1).map((k) => P[k].name).join('、')}`));

@@ -630,6 +630,26 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     if (free >= 0) expect(g.canHunt(0, free)).toBe(false);
   });
 
+  it('拿人不看自己停的格子：自己在宋区被通缉，也能拿金区的金兵通缉犯（负责人 2026-12-14）', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
+    g.s.round = JK_START + 3;
+    const song = BIG_BOARD.findIndex((t, i) => t.kind === 'town' && zoneOf(g.s, i) === 'song');
+    const jin = (song + 1) % BIG_BOARD.length;
+    g.s.zone = { ...(g.s.zone ?? {}), [jin]: 'jin', [song]: 'song' };
+    g.s.players.forEach((q, k) => { if (k > 1) q.out = true; });
+    const h = g.s.players[0], t = g.s.players[1];
+    h.hero = 'wusong'; h.rep.gov = -2; h.rep.jin = 0; h.pos = song; h.jail = 0;
+    t.rep.jin = -2; t.rep.gov = 0; t.pos = jin; t.jail = 0;
+    expect(g.stars(0)).toBeGreaterThan(0);
+    g.lastPath = [jin, song];
+    expect(g.encounter(0)).toBe('ask');
+    expect(g.s.prompt?.kind).toBe('bounty');
+    h.rep.jin = -1;
+    g.s.prompt = undefined as any;
+    g.lastPath = [jin, song];
+    expect(g.encounter(0)).toBe('go');
+  });
+
   it('拉锯战宋军袭扰：花 1 点宋廷，拆别家金区的一级楼拿一半楼钱', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
     g.s.round = JK_START + 60;
