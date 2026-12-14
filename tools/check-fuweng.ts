@@ -5,6 +5,8 @@ const games = Number(process.argv[2] ?? 300);
 const issues = new Map<string, { n: number; ex: string }>();
 const bad = (k: string, ex: string) => { const e = issues.get(k); if (e) e.n++; else issues.set(k, { n: 1, ex }); };
 const ids = HEROES.map((h) => h.id);
+/** 文字里多于两位的小数（战功没取整之类） */
+const LONG_DEC = /\d\.\d{3,}/;
 for (let seed = 1; seed <= games; seed++) {
   // 大棋盘每三局一局打到绍兴四年、每五局一局从靖康以后开局（§15.43）
   const big = seed % 2 === 0, n = big ? 8 : 4, rounds = seed % 3 === 0 ? 0 : 30;
@@ -47,11 +49,13 @@ for (let seed = 1; seed <= games; seed++) {
         if (!pr.options.length) bad('prompt no options', `${seed} ${pr.kind}`);
         if (s.players[pr.who].out) bad('prompt to out player', `${seed} ${pr.kind}`);
         if (pr.options.some((o) => /NaN|undefined|-1格|null/.test(o.label)) || /NaN|undefined/.test(pr.text)) bad('prompt text NaN', `${seed} ${pr.kind} ${pr.text.slice(0, 80)}`);
+        for (const t of [pr.text, ...pr.options.map((o) => o.label)]) { const m = LONG_DEC.exec(t); if (m) bad('prompt long decimal', `${seed} ${pr.kind} …${t.slice(Math.max(0, m.index - 40), m.index + 20)}`); }
       }
     }
     for (const b of beats) {
       const t = 'text' in b ? (b as any).text : '';
       if (/NaN|undefined|null|\[object/.test(t)) bad('text NaN', `${seed} ${t.slice(0, 100)}`);
+      { const m = LONG_DEC.exec(t); if (m) bad('text long decimal', `${seed} …${t.slice(Math.max(0, m.index - 40), m.index + 20)}`); }
       if (b.t === 'move' && b.path.some((x: number) => x < 0 || x >= BOARD.length)) bad('move path oob', `${seed}`);
     }
     for (const [i, r] of Object.entries(s.sealed)) if (r >= s.round && s.owner[+i] === null) bad('sealed unowned', `${seed} ${BOARD[+i].name}`);

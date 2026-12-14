@@ -150,9 +150,11 @@ export const factionMethods = {
     // 满江红：查封找的是这一区的官府——宋区宋廷、金区金国，无主区没人能查封（负责人 2026-12-12）
     const sf = this.localRep(i), sn = sf === 'jin' ? '金国' : '官府';
     const canSeal = ['town', 'camp', 'inn'].includes(t.kind) && sf !== null && p.rep[sf] >= SEAL_REP && rent > 0;
-    if (!canRaid && !canSeal && !canSeize) return 'go';
-    const options = [{ key: 'pay', label: `照常交过路银（${rent} 两）` }];
-    const text: string[] = [`${O.name}的${t.name}${s.level[i] ? `盖到了${levelName(i, s.level[i], this.isAlt(i))}` : ''}，要交过路银 ${rent} 两。`];
+    // 负责人 2026-12-14：金兵掳掠、宋军袭扰也免过路银，跟劫寨、查封放在同一个界面选一样
+    const loot = this.lootOptions(who);
+    if (!canRaid && !canSeal && !canSeize && !loot.opts.length) return 'go';
+    const options = [...loot.opts, { key: 'pay', label: `照常交过路银（${rent} 两）` }];
+    const text: string[] = [`${O.name}的${t.name}${s.level[i] ? `盖到了${levelName(i, s.level[i], this.isAlt(i))}` : ''}，要交过路银 ${rent} 两。`, ...loot.text];
     if (canSeal) {
       options.unshift({ key: 'seal', label: `告官查封（${sn} -${SEAL_COST}，免 ${rent} 两）` });
       text.push(`你在${sf === 'jin' ? '金营' : '官府'}里有人，可以用掉 ${SEAL_COST} 点${sn}人情告官查封：这回不交过路银（免 ${rent} 两），再掷一颗骰子，掷几点${t.name}就贴几回合封条，谁来都不收过路银；楼不拆。`);
@@ -170,7 +172,7 @@ export const factionMethods = {
       text.push(`你可以学武松醉打蒋门神，和${O.name}打一架夺店：两边各掷一颗骰子再加：${this.powerText(f)}。赢了付 ${cost} 两（地价${s.level[i] ? ' + 一半建筑花费' : ''}）给${O.name}，店归你，这回不交过路银；输了赔汤药钱 ${this.inf(RAID_FEE) * 2} 两，过路银照交。眼下胜算约 ${pc}%。`);
     }
     return this.ask({
-      kind: 'raid', who, other: o, ref: i, title: canSeize && !canRaid && !canSeal ? `醉打蒋门神` : canRaid && canSeal ? `对付${O.name}的${t.name}` : canRaid ? `劫${O.name}的${t.name}` : `查封${O.name}的${t.name}`,
+      kind: 'raid', who, other: o, ref: i, title: [canRaid, canSeal, canSeize, loot.opts.length > 0].filter(Boolean).length > 1 || loot.opts.length > 1 ? `对付${O.name}的${t.name}` : canSeize ? `醉打蒋门神` : canRaid ? `劫${O.name}的${t.name}` : canSeal ? `查封${O.name}的${t.name}` : loot.opts[0].key === 'loot' ? '金兵掳掠' : '宋军袭扰',
       text: text.join(''), options,
     });
   },
@@ -261,7 +263,9 @@ export const factionPrompts: PromptRules = {
   raid: {
     choose(this: Fuweng, key: string, pr: Prompt, who: number, mover: number) {
       const s = this.s, P = s.players;
-      if (key === 'seize') {
+      if (key === 'loot' || key === 'sloot') {
+        this.doLoot(who, key, pr.ref!);
+      } else if (key === 'seize') {
         s.fight = { kind: 'seize', tile: pr.ref!, def: pr.other!, atk: who, defs: [], atks: [], resume: pr.resume, at: pr.at };
       } else if (key === 'raid') {
         // 先算加值（看出手前的绿林），再用掉人情
@@ -283,6 +287,7 @@ export const factionPrompts: PromptRules = {
       // 赢了：省下过路银 + 抢的 + 对手拆楼（按一份过路银算）；输了：汤药钱（还可能坐牢）
       if (key === 'pay') return 0;
       const i = pr.ref!, rent = this.rent(i);
+      if (key === 'loot' || key === 'sloot') return this.lootValue(who, key, i);
       if (key === 'seize') {
         const f: Fight = { kind: 'seize', tile: i, def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0 };
         return seizeValue.call(this, i, who, p, this.fightOdds(f));
@@ -298,7 +303,7 @@ export const factionPrompts: PromptRules = {
       return w * rent * 1.6 - (1 - w) * (this.inf(RAID_FEE) * 3 + 60) + this.localValue(who, -1, i) + this.repValue(who, 'lulin', -RAID_COST) - (p.cash < rent + 200 ? 0 : 50);
     },
     target(this: Fuweng, pr: Prompt, key: string) {
-      if (key === 'raid' || key === 'seal' || key === 'seize') return { who: pr.other! };
+      if (key === 'raid' || key === 'seal' || key === 'seize' || key === 'loot' || key === 'sloot') return { who: pr.other! };
       return null;
     },
   },

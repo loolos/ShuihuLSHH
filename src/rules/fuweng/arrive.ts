@@ -15,7 +15,7 @@ export const ARRIVE: ((this: Fuweng, who: number) => StepResult)[] = [
   /* 4 接镖 */ function (who) { return this.offerMission(who); },
   /* 5 盐引 */ function (who) { return this.offerSalt(who); },
   /* 6 地点事件 */ function (who) { return this.placeEvent(who); },
-  /* 7 牢城营买通差拨 / 别处劫寨、查封 */ function (who) { return BOARD[this.s.players[who].pos].kind === 'jail' ? this.offerBribe(who) : this.offerRaid(who); },
+  /* 7 牢城营买通差拨 / 别处劫寨、查封、夺店、掳掠、袭扰（选一样） */ function (who) { return BOARD[this.s.players[who].pos].kind === 'jail' ? this.offerBribe(who) : this.offerRaid(who); },
   /* 8 结交 */ function (who) { return this.offerDonate(who); },
   /* 9 时迁偷钱 */ function (who) { return this.offerSteal(who); },
   /* 10 武松喝酒 */ function (who) { return this.offerDrink(who); },
@@ -27,7 +27,7 @@ export const ARRIVE: ((this: Fuweng, who: number) => StepResult)[] = [
   /* 16 鲁智深倒拔垂杨柳 */ function (who) { return this.offerWillow(who); },
   /* 17 靖康以后：抗金、捐钱、带路、献城（§15.43） */ function (who) { return this.offerWar(who); },
   /* 18 靖康以后：停在废墟上碰上溃兵、瓦砾 */ function (who) { return this.ruinVisit(who); },
-  /* 19 靖康以后：花金国声望掳掠；拉锯战封官、引金兵 */ function (who) { return this.offerJin(who); },
+  /* 19 靖康以后：封官、引金兵 / 北伐（掳掠、袭扰在第 7 步） */ function (who) { return this.offerJin(who); },
 ];
 /** 走完所有步骤（选完事以后不用再接着问了） */
 export const ARRIVE_STEPS = ARRIVE.length;

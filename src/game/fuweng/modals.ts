@@ -71,6 +71,7 @@ export const modalMethods = {
         if (ask.options.some((o) => o.key.startsWith('z'))) due.add('jkZhaofu');
         if (ask.options.some((o) => o.key !== 'sink' && o.key !== 'jsink' && o.key !== 'no' && !o.key.startsWith('z'))) due.add('jkJin');
       }
+      if (ask?.kind === 'raid' && ask.options.some((o) => o.key === 'loot' || o.key === 'sloot')) due.add('jkJin');
       if (p.warPts && p.warPts[0] + p.warPts[1] > 0) due.add('jkSwitch');
       if (g.loyal(me)) due.add('jkLoyal');
       if (s.fronts?.some((f) => f.tiles.some((i) => s.owner[i] === me))) due.add('jkKeep');

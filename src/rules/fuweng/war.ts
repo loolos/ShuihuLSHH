@@ -269,7 +269,7 @@ export const frontMethods = {
           const o = s.owner[i];
           razed.push(`${o === null ? '' : `${s.players[o].name}的`}${BOARD[i].name}`);
         }
-        if (razed.length) this.log(`这个月金兵占了上风（宋 ${f.mSong} : 金 ${f.mJin}），攻进城里放了一把火，${razed.join('、')}烧塌一级。`);
+        if (razed.length) this.log(`这个月金兵占了上风（宋 ${pts(f.mSong)} : 金 ${pts(f.mJin)}），攻进城里放了一把火，${razed.join('、')}烧塌一级。`);
       }
       f.mSong = f.mJin = 0;
       // 战力条越偏金，倒数走得越快（负责人 2026-12-11）
