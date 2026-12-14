@@ -146,7 +146,10 @@ export const panelMethods = {
       fill.style.width = `${((b + BAR_MAX) / (2 * BAR_MAX)) * 100}%`;
       bar.append(el('b', 'song', '宋'), el('span', 'fw-bar-track'), el('b', 'jin', '金'));
       bar.children[1].append(fill);
-      top.append(bar);
+      // 现在是哪个阶段（负责人 2026-12-14：看不出是沦陷战还是拉锯战）
+      const phase = el('span', 'fw-phase', inStale(s) ? '拉锯战' : '沦陷战');
+      phase.title = inStale(s) ? '拉锯战：宋金在边境互有攻守，谁战功多谁赢' : '沦陷战：金兵按沦陷表一路南下，战区迟早沦陷';
+      top.append(phase, bar);
     }
     top.append(more);
     box.append(top);
