@@ -184,6 +184,9 @@ export const helpMethods = {
     else if (t.remote === 'song' && p.cash >= this.sjDonate(who, dc)[0]) out.push({ key: 'donate', label: `捐钱抗金（${this.sjDonate(who, dc)[1].length ? `${dc} 两，你出 ${this.sjDonate(who, dc)[0]} 两，其余由富户摊派` : `${dc} 两`}${cut('song')}${this.loyal(who) ? '，精忠报国七折' : ''}${p.hero === 'chaijin' ? '，柴大官人六折' : ''}，宋战功 +${1 + this.urgentPt('song', t.f)}，宋廷 +1、金国 -1）` });
     if (t.remote === 'song' && this.canDrill(who, t.f)) out.push({ key: 'drill', label: `操练禁军（不花钱，宋战功 +${DRILL_PTS}，宋廷发饷 ${this.inf(DRILL_PAY)} 两；每场战役一次）` });
     if (t.remote === 'jin' && p.cash >= gc) out.push({ key: 'grain', label: `献粮给金营（${gc} 两${cut('jin')}${p.hero === 'chaijin' ? '，柴大官人六折' : ''}，金战功 +${1 + this.urgentPt('jin', t.f)}，金国 +1）` });
+    // 告急的一边：捐钱 / 献粮可以加倍（负责人 2026-12-13 定，12-14 简化时去掉又加回来：只有告急才有，八折价的两倍）
+    if (t.remote === 'song' && this.urgent('song', t.f) && p.cash >= this.sjDonate(who, 2 * dc)[0]) out.push({ key: 'donate2', label: `倾囊抗金（加倍：${2 * dc} 两${this.sjDonate(who, 2 * dc)[1].length ? `，你出 ${this.sjDonate(who, 2 * dc)[0]} 两` : ''}，宋战功 +${2 * (1 + this.urgentPt('song', t.f))}，宋廷 +2、金国 -2）` });
+    if (t.remote === 'jin' && this.urgent('jin', t.f) && p.cash >= 2 * gc) out.push({ key: 'grain2', label: `倾囊献粮（加倍：${2 * gc} 两，金战功 +${2 * (1 + this.urgentPt('jin', t.f))}，金国 +2）` });
     if (t.remote) return out;
     out.push({ key: 'fight', label: `${t.arrow ? '城头放箭，' : ''}抗金比武（约 ${Math.round(this.warOdds(who) * 100)}% 赢；赢了宋战功 +${2 + this.urgentPt('song', t.f)}、得 ${this.inf(WAR_FIGHT_WIN) + (p.hero === 'huarong' ? this.inf(ARROW_WAR_PAY) : 0)} 两，输了金战功 +1${this.fightLoss(who) ? `、丢 ${this.fightLoss(who)} 两` : '、不丢钱'}）` });
     if (SONG_ONLY.includes(p.hero)) return out;
@@ -312,6 +315,25 @@ export const warPrompt: PromptRule = {
       return;
     }
     const names = f.tiles.map((k) => BOARD[k].name).join('、');
+    if (key === 'donate2') {
+      // 告急的一边加倍：两倍的钱（八折价）、两倍声望、两倍战功
+      const n = 2 * this.warCost(f, 'donate', who), [own, top, each] = this.sjDonate(who, n);
+      this.charge(who, own, null, 0);
+      for (const k of top) this.charge(k, each, null, 0);
+      const how = this.heroWar('song', 2 * (1 + this.urgentPt('song', f)), who);
+      this.event(who, '倾囊抗金', `${p.name}见宋军告急，加倍捐了 ${n} 两${top.length ? `（自己出 ${own} 两，${top.map((k) => s.players[k].name).join('、')}每家摊 ${each} 两）` : ''}给前线，${how}。`);
+      this.repFx(who, 'gov', 2);
+      this.repFx(who, 'jin', -2);
+      return;
+    }
+    if (key === 'grain2') {
+      const n = 2 * this.warCost(f, 'grain', who);
+      this.charge(who, n, null, 0);
+      const how = this.heroWar('jin', 2 * (1 + this.urgentPt('jin', f)), who);
+      this.event(who, '倾囊献粮', `${p.name}见金兵告急，加倍给金营送了 ${n} 两的粮草，${how}。`);
+      this.repFx(who, 'jin', 2);
+      return;
+    }
     if (key === 'donate') {
       const n = this.warCost(f, 'donate', who), alms = this.almsFrom(who, n);
       if (alms !== null && alms !== who) {
@@ -420,13 +442,15 @@ export const warPrompt: PromptRule = {
     };
     // 捐钱、献粮平分给所有战役；真去打、带路只管这一场
     const all = s.fronts ?? [f];
-    const stake = key === 'donate' || key === 'grain' ? all.reduce((a, g) => a + stakeOf(g), 0) / all.length : stakeOf(f);
+    const stake = key === 'donate' || key === 'grain' || key === 'donate2' || key === 'grain2' ? all.reduce((a, g) => a + stakeOf(g), 0) / all.length : stakeOf(f);
     const poor = (n: number) => (p.cash < n * 4 ? 3 : 1);
     // 性格：向宋的帮宋加分、帮金减分
     const zoneHere = zoneOf(s, p.pos);
     const heart = (WAR_HEART[p.hero] ?? 0) * WAR_HEART_PT + (s.bar ?? 0) * WAR_TREND_PT + (zoneHere === 'song' ? WAR_ZONE_PT : zoneHere === 'jin' ? -WAR_ZONE_PT : 0);
     const dc = this.warCost(f, 'donate', who), gc = this.warCost(f, 'grain', who), alms = this.almsFrom(who, dc);
     if (key === 'drill') return heart + this.inf(DRILL_PAY) + 40 + stake;
+    if (key === 'grain2') return -heart * 1.5 - 2 * gc * poor(2 * gc) + this.repValue(who, 'jin', 2) - stake * 1.5;
+    if (key === 'donate2') { const o = this.sjDonate(who, 2 * dc)[0]; return heart * 1.5 - o * poor(o) + this.repValue(who, 'gov', 2) + this.repValue(who, 'jin', -2) + stake * 1.5; }
     if (key === 'donate' && alms !== null && alms !== who) return heart + 30 + this.repValue(who, 'gov', 1) + this.repValue(who, 'jin', -1) + stake;
     if (key === 'donate') return heart - this.sjDonate(who, dc)[0] * poor(this.sjDonate(who, dc)[0]) + this.repValue(who, 'gov', 1) + this.repValue(who, 'jin', -1) + stake;
     if (key === 'guide') return -heart + this.guidePay(f) + this.repValue(who, 'jin', this.guideRep(f)) + this.repValue(who, 'gov', -2) - stake * 2;
