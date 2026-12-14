@@ -214,6 +214,8 @@ export interface GameState {
   black?: Record<number, boolean>;
   /** 靖康以后沦为战区成了废墟的地（重新买下就不算了，§15.43） */
   ruin?: Record<number, boolean>;
+  /** 满江红：第 17 步的选单已经把花声望的几样一起列了（谁），第 19 步就跳过 */
+  warMenu?: number;
   /** 物价系数（每两年按场上总身家重算；旧档没有就按老算法） */
   price?: number;
   /** 开局时四家身家合计（算物价用） */

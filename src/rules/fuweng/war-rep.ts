@@ -28,9 +28,9 @@ export const SINK_PAY = 60;
 export const RUIN_EVENT_P = 0.35, RUIN_ROB = 60, RUIN_TOLL = 40;
 /**
  * 招抚无主地（负责人 2026-12-12）：停在无主区的州县、酒店、山寨（正在打仗的不行），花 ZHAOFU_COST 点宋廷 / 金国，
- * 这块地归宋 / 归金；地是别家的，还可以顺手强买下来：地价 × ZHAOFU_BUY_RATE + 楼钱 + ZHAOFU_BUY_RENTS 次过路银（比商帮强买略低）。
+ * 这块地归宋 / 归金；地是别家的，还可以顺手强买下来，跟商帮强买同一个价（负责人 2026-12-14 统一）。
  */
-export const ZHAOFU_COST = 4, ZHAOFU_BUY_RATE = 1.3, ZHAOFU_BUY_RENTS = 2;
+export const ZHAOFU_COST = 4;
 /** 宋江「招安」（负责人 2026-12-12）：招抚可以改花绿林声望，只要这么多点，地一定归宋 */
 export const SONGJIANG_ZHAOFU = 2;
 
@@ -72,8 +72,9 @@ export const repMethods = {
 
   /** 停下第 19 步：拉锯战里花金国声望（负责人 2026-12-11） */
   /** 招抚以后强买别家无主地的价钱 */
+  /** 招抚顺带强买：跟商帮强买同一个价（负责人 2026-12-14 统一） */
   zhaofuCost(this: Fuweng, i: number): number {
-    return Math.round((BOARD[i].price ?? 0) * ZHAOFU_BUY_RATE) + this.s.level[i] * this.inf(levelCost(i)) + ZHAOFU_BUY_RENTS * this.rent(i);
+    return this.takeoverCost(i);
   },
 
   /** 停在这里能引兵拆楼、免过路银的：金兵掳掠（宋区）、宋军袭扰（拉锯战的金区） */
@@ -114,8 +115,16 @@ export const repMethods = {
   },
 
   offerJin(this: Fuweng, who: number): StepResult {
+    // 第 17 步帮宋帮金的选单已经把这些一起列了，这里不再问（负责人 2026-12-14：两个选单并成一个）
+    if (this.s.warMenu === who) { this.s.warMenu = undefined; return 'go'; }
+    const m = this.jinMenu(who);
+    return m ? this.ask({ kind: 'jin', who, ref: this.s.players[who].pos, title: m.title, text: m.text, options: [...m.opts, { key: 'no', label: '不用' }] }) : 'go';
+  },
+
+  /** 满江红花声望的几样（封官、帮盖楼、引金兵 / 北伐、招抚、招安、凿船）；没有就 null */
+  jinMenu(this: Fuweng, who: number): { opts: { key: string; label: string }[]; text: string; title: string } | null {
     const s = this.s, p = s.players[who], i = p.pos;
-    if (!inJk(s) || p.jail) return 'go';
+    if (!inJk(s) || p.jail) return null;
     const z = zoneOf(s, i), o = s.owner[i], opts: { key: string; label: string }[] = [];
     const stale = inStale(s);
     // 金兵掳掠、宋军袭扰挪到第 7 步，跟劫寨、查封一起问（负责人 2026-12-14：免过路银的放在同一个界面选一样）
@@ -151,12 +160,12 @@ export const repMethods = {
       opts.push({ key: 'sink', label: `凿金营粮船（得 ${this.inf(SINK_PAY)} 两，宋战功 +1）` });
       opts.push({ key: 'jsink', label: `凿宋军粮船（得 ${this.inf(SINK_PAY)} 两，金战功 +1）` });
     }
-    if (!opts.length) return 'go';
+    if (!opts.length) return null;
     const isSong = (k: string) => k.startsWith('s') || k.startsWith('zsong');
     const onlySong = opts.every((x) => isSong(x.key)), both = !onlySong && opts.some((x) => isSong(x.key) && x.key !== 'sink');
     const text: string[] = opts.every((x) => x.key === 'sink' || x.key === 'jsink') ? [] : [both ? `你在宋廷、金营都有面子（宋廷 ${p.rep.gov > 0 ? '+' : ''}${p.rep.gov}、金国 ${p.rep.jin > 0 ? '+' : ''}${p.rep.jin}），可以花掉一些：` : onlySong ? `你在宋廷有面子（宋廷 +${p.rep.gov}），可以花掉一些：` : `你在金营里有面子（金国 ${p.rep.jin > 0 ? '+' : ''}${p.rep.jin}），可以花掉一些：`];
     if (opts.some((x) => x.key.startsWith('zsongL'))) text.push(`招安：宋江花 ${SONGJIANG_ZHAOFU} 点绿林，说动这一带的绿林人马受朝廷招安，这块无主之地就归宋区。`);
-    if (opts.some((x) => x.key.startsWith('z') && !x.key.startsWith('zsongL'))) text.push(`招抚：${BOARD[i].name}是无主之地，花 ${ZHAOFU_COST} 点声望请${opts.some((x) => /^zsong(:|$)/.test(x.key)) ? '宋廷' : ''}${opts.some((x) => /^zsong(:|$)/.test(x.key)) && opts.some((x) => x.key.startsWith('zjin')) ? '或' : ''}${opts.some((x) => x.key.startsWith('zjin')) ? '金营' : ''}派官来管，这块地就归过去，地主照收过路银、不再遭抢${o !== null && o !== who ? `；还可以按地价 ${ZHAOFU_BUY_RATE} 倍加楼钱、两次过路银把地从${s.players[o].name}手里强买下来` : ''}。`);
+    if (opts.some((x) => x.key.startsWith('z') && !x.key.startsWith('zsongL'))) text.push(`招抚：${BOARD[i].name}是无主之地，花 ${ZHAOFU_COST} 点声望请${opts.some((x) => /^zsong(:|$)/.test(x.key)) ? '宋廷' : ''}${opts.some((x) => /^zsong(:|$)/.test(x.key)) && opts.some((x) => x.key.startsWith('zjin')) ? '或' : ''}${opts.some((x) => x.key.startsWith('zjin')) ? '金营' : ''}派官来管，这块地就归过去，地主照收过路银、不再遭抢${o !== null && o !== who ? `；还可以照商帮强买的价（地价一倍半加楼钱、三次过路银）把地从${s.players[o].name}手里强买下来` : ''}。`);
     if (opts.some((x) => x.key === 'sbuild')) text.push(`盖楼：朝廷拨来工匠，在${BOARD[i].name}白盖一级楼，不用花钱。`);
     if (opts.some((x) => x.key === 'sofficial')) text.push(`封官：做 ${JIN_OFFICIAL_MONTHS} 个月宋官，这期间别家在宋区交的过路银，你抽一成（从地主那份里出）。`);
     if (opts.some((x) => x.key.startsWith('slure:'))) text.push(`北伐：宋军去打你跟前（前后 ${FRONT_NEAR} 格内）挨着宋区的一块金区地，开一场拉锯战，开头给宋记 ${JIN_LURE_PTS} 点在你名下；金国 -2。`);
@@ -164,7 +173,7 @@ export const repMethods = {
     if (opts.some((x) => x.key === 'build')) text.push(`盖楼：金人派工匠来，在${BOARD[i].name}白盖一级楼，不用花钱。`);
     if (opts.some((x) => x.key === 'official')) text.push(`封官：当 ${JIN_OFFICIAL_MONTHS} 个月伪官，这期间别家在金区交的过路银，你抽一成（从地主那份里出）。`);
     if (opts.some((x) => x.key.startsWith('lure:'))) text.push(`引金兵：金兵来打你跟前（前后 ${FRONT_NEAR} 格内）挨着金区的一块宋区地，开一场拉锯战，开头给金记 ${JIN_LURE_PTS} 点在你名下；宋廷 -2。`);
-    return this.ask({ kind: 'jin', who, ref: i, title: both ? '宋营、金营' : onlySong ? '宋营' : '金营', text: text.join(''), options: [...opts, { key: 'no', label: '不用' }] });
+    return { opts, text: text.join(''), title: both ? '宋营、金营' : onlySong ? '宋营' : '金营' };
   },
 
   /** 停在废墟上：别家可能碰上溃兵、瓦砾（地主自己不会碰上，还能分到钱；负责人 2026-12-11） */
