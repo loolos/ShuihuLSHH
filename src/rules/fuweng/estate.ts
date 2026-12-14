@@ -101,15 +101,39 @@ export const estateMethods = {
   rentDue(this: Fuweng, who: number, i: number): number {
     const s = this.s, p = s.players[who], o = s.owner[i], t = BOARD[i];
     if (o === null || o === who || this.isSealed(i) || this.warIn(i) !== null) return 0;
-    let n = this.rent(i, s.dice.reduce((a, b) => a + b, 0) || 7);
-    if (t.kind === 'camp' && p.rep.lulin >= 2) n = Math.ceil(n / 2);
-    if (s.players[o].jail) n = Math.ceil(n / 2);
+    const n = this.rent(i, s.dice.reduce((a, b) => a + b, 0) || 7);
     const fr = this.freeRob(who, i);
-    if (fr) return Math.ceil(this.rent(i, s.dice.reduce((a, b) => a + b, 0) || 7) * fr);
+    if (fr) return Math.ceil(n * fr);
+    const cut = this.rentCut(who, i);
+    return cut ? Math.ceil(n * cut.rate) : n;
+  },
+
+  /**
+   * 过路银的折扣（负责人 2026-12-14 简化：原来几样各打各的折、一层层叠；现在列成一张表，只算最划算的一样）：
+   * 停在别人山寨、自己绿林 +2 以上减半；地主坐牢减半；本区声望 +4 以上而地主本区声望 -4 以下减半（favorRent）；
+   * 宋江济困减半；满江红里本区声望（宋区宋廷、金区金国）+2 以上九折。没有折扣返回 null。
+   */
+  rentCut(this: Fuweng, who: number, i: number): { rate: number; why: string; more: boolean } | null {
+    const s = this.s, p = s.players[who], o = s.owner[i]!, owner = s.players[o], t = BOARD[i];
+    const all: { rate: number; why: string }[] = [];
+    if (t.kind === 'camp' && p.rep.lulin >= 2) all.push({ rate: 0.5, why: `山上认得${p.name}是绿林兄弟，过路银减半` });
+    if (owner.jail) all.push({ rate: 0.5, why: `${owner.name}还在牢城营里，${t.name}没人张罗，过路银减半` });
+    const fv = this.favorRent(who, i);
+    if (fv) all.push({ rate: 0.5, why: fv.replace(/。$/, '') });
+    if (this.songjiangAid(who, i)) all.push({ rate: 0.5, why: `${owner.name}及时雨，见${p.name}手头拮据，过路银只收一半` });
     const zr = this.zoneRent(who, i);
-    if (zr) n = Math.ceil(n * ZONE_RENT_RATE);
-    if (this.favorRent(who, i)) n = Math.ceil(n / 2);
-    return n;
+    if (zr) all.push({ rate: ZONE_RENT_RATE, why: zr.replace(/。$/, '') });
+    if (!all.length) return null;
+    const best = all.reduce((a, b) => (b.rate < a.rate ? b : a));
+    return { ...best, more: all.length > 1 };
+  },
+
+  /** 宋江及时雨济困（负责人 2026-12-10）：四人局最后一名、五人以上最后两名停在宋江的地上 */
+  songjiangAid(this: Fuweng, who: number, i: number): boolean {
+    const s = this.s, o = s.owner[i];
+    if (o === null || o === who || s.players[o].hero !== 'songjiang' || s.players[o].out) return false;
+    const r = this.ranking();
+    return r.indexOf(who) >= r.length - (s.players.length > 4 ? 2 : 1);
   },
 
   /** 满江红·无主区（山寨除外）：停在别人的地上被乱兵劫，返回劫走过路银的几成；不是这种地返回 0 */
@@ -131,9 +155,11 @@ export const estateMethods = {
       : `${q.name}是朝廷的通缉犯，${p.name}却是朝廷的红人，官差替他撑腰，过路银减半。`;
   },
 
+  /** 满江红：本区声望 +2 以上过路银九折——金区看金国、宋区看宋廷（负责人 2026-12-14：原来只有金区有，按区一样算） */
   zoneRent(this: Fuweng, who: number, i: number): string {
     const p = this.s.players[who], z = zoneOf(this.s, i);
     if (z === 'jin' && p.rep.jin >= 2) return `金人认得${p.name}，过路银打九折。`;
+    if (z === 'song' && p.rep.gov >= 2) return `宋廷的官差认得${p.name}，过路银打九折。`;
     return '';
   },
 
@@ -165,34 +191,15 @@ export const estateMethods = {
       }
       return;
     }
-    if (t.kind === 'camp' && p.rep.lulin >= 2) {
-      n = Math.ceil(n / 2);
-      this.log(`山上认得${p.name}是绿林兄弟，过路银减半。`, who);
+    const cut = this.rentCut(who, i);
+    if (cut) {
+      n = Math.ceil(n * cut.rate);
+      this.log(`${cut.why}${cut.more ? '（能减的有好几样，只算最划算的一样）' : ''}。`, who);
     }
-    if (owner.jail) {
-      // 负责人 2026-12-05：地主坐牢，没人张罗，过路银减半
-      n = Math.ceil(n / 2);
-      this.log(`${owner.name}还在牢城营里，${t.name}没人张罗，过路银减半。`, who);
-    }
-    const zr = this.zoneRent(who, i);
-    if (zr) {
-      n = Math.ceil(n * ZONE_RENT_RATE);
-      this.log(zr, who);
-    }
-    const fv = this.favorRent(who, i);
-    if (fv) {
-      n = Math.ceil(n / 2);
-      this.log(fv, who);
-    }
-    // 负责人 2026-12-10：宋江及时雨，济困免租——四人局最后一名、五人以上最后两名停在宋江的地上，过路银减半，宋江绿林 +1（加到 +3 为止）
-    if (owner.hero === 'songjiang' && !owner.out && o !== who) {
-      const r = this.ranking();
-      if (r.indexOf(who) >= r.length - (this.s.players.length > 4 ? 2 : 1)) {
-        n = Math.ceil(n / 2);
-        const up = owner.rep.lulin < SONGJIANG_AID_LULIN_CAP;
-        this.log(`${owner.name}及时雨，见${p.name}手头拮据，过路银只收一半。${up ? '绿林 +1。' : ''}`, who);
-        if (up) this.repFx(o, 'lulin', 1);
-      }
+    // 负责人 2026-12-10：宋江济困，绿林 +1（加到 +3 为止；折扣不论算没算这一样）
+    if (this.songjiangAid(who, i) && owner.rep.lulin < SONGJIANG_AID_LULIN_CAP) {
+      this.log(`${owner.name}周济穷苦，绿林 +1。`, o);
+      this.repFx(o, 'lulin', 1);
     }
     if (p.hero === 'shiqian' && this.rand() < SHIQIAN_DODGE) {
       this.log(`${p.name}飞檐走壁，没交${owner.name} ${n} 两过路银就溜了。`, who);

@@ -91,7 +91,7 @@ describe('水浒大富翁 · 靖康以后各区声望', () => {
     expect(g.lawAt(0, at('石碣村')).stars).toBe(0);
   });
 
-  it('金区金国 +2 过路银九折；无主区被乱兵劫、钱不归地主，绿林高劫得少；出了宋区商帮减半', () => {
+  it('金区金国 +2 过路银九折；无主区被乱兵劫、钱不归地主，绿林高劫得少；商帮全图一样', () => {
     const g = mk(), p = g.s.players[0];
     const ji = at('蓟州'), sj = at('石碣村'), jz = at('江州');
     for (const i of [ji, sj, jz]) g.s.owner[i] = 1;
@@ -119,8 +119,9 @@ describe('水浒大富翁 · 靖康以后各区声望', () => {
     expect(g.s.players[1].cash).toBe(c3 + Math.min(Math.ceil(base(sj) * 0.25), Math.ceil(base(sj) * 0.2)));
     p.rep.shang = 5;
     expect(g.shangAt(0, jz)).toBe(5);
-    expect(g.shangAt(0, ji)).toBe(2);
-    expect(g.shangAt(0, sj)).toBe(2);
+    // 负责人 2026-12-14（简化）：商帮全图一样
+    expect(g.shangAt(0, ji)).toBe(5);
+    expect(g.shangAt(0, sj)).toBe(5);
   });
 });
 
@@ -1385,6 +1386,22 @@ describe('水浒大富翁 · 抗金降金', () => {
     r.pos = BIG_BOARD.findIndex((t, i) => g.waterZone(i) && !['沧州', '无为军', '东京', '大名府', '江州'].includes(t.name));
     expect(g.offerSalt(0)).toBe('ask');
     expect(g.s.prompt!.options.map((o) => o.key)).toEqual(['sell', 'keep']);
+  });
+
+  it('过路银折扣只算最划算的一样；宋区宋廷 +2 也九折（负责人 2026-12-14）', () => {
+    const g = new Fuweng({ seats: [{ hero: 'wusong', human: false }, { hero: 'likui', human: false }], rounds: 0, seed: 9, board: 'big', jk: 'late' });
+    const i = BIG_BOARD.findIndex((t, k) => t.kind === 'town' && g.s.owner[k] === null);
+    g.s.zone = { ...g.s.zone, [i]: 'song' };
+    g.s.owner[i] = 1; g.s.level[i] = 1; delete g.s.ruin?.[i];
+    const p = g.s.players[0];
+    p.rep.gov = 2;
+    expect(g.rentCut(0, i)!.rate).toBe(0.9);
+    g.s.players[1].jail = 2;
+    const c = g.rentCut(0, i)!;
+    expect(c.rate).toBe(0.5);
+    expect(c.more).toBe(true);
+    g.s.dice = [];
+    expect(g.rentDue(0, i)).toBe(Math.ceil(g.rent(i) * 0.5));
   });
 
   it('阮氏凿船两边都能用', () => {

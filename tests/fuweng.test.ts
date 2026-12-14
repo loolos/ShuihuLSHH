@@ -424,9 +424,10 @@ describe('水浒大富翁 · 江湖关系', () => {
     g.s.level[i] = 2;
     expect(g.takeoverCost(i)).toBe(BOARD[i].price! * 1.5 + 2 * g.inf(BUILD_COST[BOARD[i].group!]) + 3 * g.rent(i)); // 建筑花费跟着物价涨
     // 地主坐牢：该交的过路银减半（停下来还会碰上各地的事件，直接看该交多少）
-    const full = g.rentDue(1, i);
+    // 负责人 2026-12-14：几样折扣不叠加，只算最划算的一样（减半）
+    g.s.dice = [];
     g.s.players[0].jail = 1;
-    expect(g.rentDue(1, i)).toBe(Math.ceil(full / 2));
+    expect(g.rentDue(1, i)).toBe(Math.ceil(g.rent(i) / 2));
   });
 
   it('劫寨：绿林 +3 才能劫 3 级以上的州县，用掉 2 点；赢了拆楼抢钱不交过路银，输了赔汤药钱（负责人 2026-12-05）', () => {
