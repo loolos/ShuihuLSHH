@@ -217,21 +217,26 @@ export const frontMethods = {
     const last = s.borderLast;
     const first: 'song' | 'jin' = !last ? (strong ?? (this.rand() < 0.5 ? 'jin' : 'song'))
       : last.att === strong && last.n < 2 ? last.att : last.att === 'jin' ? 'song' : 'jin';
+    // 负责人 2026-12-14：一边一块地都没了，轮到它进攻时可以打对方任何一块地
+    const none = (z: Zone) => !BOARD.some((t, k) => t.price && lotZone(s, k) === z);
     const near = (i: number, z: Zone) => {
+      if (none(z)) return true;
       for (let d = -3; d <= 3; d++) {
         const k = (i + d + n) % n;
         if (d && BOARD[k].price && lotZone(s, k) === z) return true;
       }
       return false;
     };
-    const candOf = (jinAtt: boolean) => BOARD.map((t, i) => ({ t, i })).filter(({ t, i }) => t.price && this.frontAt(i) < 0
-      && (jinAtt ? lotZone(s, i) === 'song' && near(i, 'jin') : lotZone(s, i) === 'jin' && near(i, 'song')));
-    // 该攻的那边没地可打就换另一边
-    let jinAtt = first === 'jin', cand = candOf(jinAtt);
-    if (!cand.length) { jinAtt = !jinAtt; cand = candOf(jinAtt); }
-    if (!cand.length) return null;
+    // 对方一块地都没了（全被这边占了）：这边进攻时可以打无主区的地（负责人 2026-12-14）
+    const candOf = (jinAtt: boolean) => {
+      const mine: Zone = jinAtt ? 'jin' : 'song', theirs: Zone = jinAtt ? 'song' : 'jin', tz: Zone = none(theirs) ? 'free' : theirs;
+      return BOARD.map((t, i) => ({ t, i })).filter(({ t, i }) => t.price && this.frontAt(i) < 0 && lotZone(s, i) === tz && (tz === 'free' || near(i, mine)));
+    };
+    // 该攻的那边没地可打，这一回跳过，下一回轮到另一边（负责人 2026-12-14；原来是直接换另一边打）
+    const jinAtt = first === 'jin', cand = candOf(jinAtt);
     const att = jinAtt ? 'jin' : 'song';
     s.borderLast = { att, n: last?.att === att ? last.n + 1 : 1 };
+    if (!cand.length) return null;
     const { i } = cand[Math.floor(this.rand() * cand.length)];
     return jinAtt ? this.newFront([i], 'jin', 'jin', '金兵越过边境') : this.newFront([i], 'song', 'song', '宋军北伐');
   },

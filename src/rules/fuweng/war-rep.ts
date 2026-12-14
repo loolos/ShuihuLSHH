@@ -47,7 +47,10 @@ export const repMethods = {
   /** 能请兵去打的地；at 给了就只算停的这格和前后 FRONT_NEAR 格以内的（负责人 2026-12-14：要走到那块地跟前才能请） */
   lureTargets(this: Fuweng, who: number, side: 'jin' | 'song' = 'jin', at?: number): number[] {
     const s = this.s, n = BOARD.length, mine = side, theirs = side === 'jin' ? 'song' : 'jin';
+    // 负责人 2026-12-14：自己这边一块地都没了，可以请兵打对方任何一块地
+    const none = !BOARD.some((t, k) => t.price && lotZone(s, k) === mine);
     const nearJin = (i: number) => {
+      if (none) return true;
       for (let d = -3; d <= 3; d++) {
         const k = (i + d + n) % n;
         if (d && BOARD[k].price && lotZone(s, k) === mine) return true;

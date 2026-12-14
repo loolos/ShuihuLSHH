@@ -1745,4 +1745,29 @@ describe('拉锯战两边一样（负责人 2026-12-14）', () => {
     expect(g.s.owner[gt]).toBe(null);
   });
 });
+describe('一边的地全丢了（负责人 2026-12-14）', () => {
+  it('丢光的那边能打对方任何一块；占全的那边进攻打无主区', () => {
+    const g = new Fuweng({ seats: seats(4), rounds: 0, seed: 7, board: 'big', jk: 'late' });
+    g.s.stale = true; g.s.fronts = [];
+    const lots = BIG_BOARD.map((t, i) => i).filter((i) => BIG_BOARD[i].price);
+    const z: Record<number, 'song' | 'jin' | 'free'> = {};
+    for (const i of lots) z[i] = 'jin';
+    z[lots[0]] = 'free';
+    g.s.zone = { ...g.s.zone, ...z };
+    // 宋一块都没有：轮到宋攻，任何一块金区都能打
+    g.s.borderLast = { att: 'jin', n: 1 };
+    g.s.bar = 0;
+    const f = g.borderFront()!;
+    expect(f.att).toBe('song');
+    expect(lotZone(g.s, f.tiles[0])).toBe('jin');
+    // 金占全（宋 0 块）：轮到金攻，打无主区
+    g.s.fronts = [];
+    g.s.borderLast = { att: 'song', n: 1 };
+    const f2 = g.borderFront()!;
+    expect(f2.att).toBe('jin');
+    expect(f2.tiles).toEqual([lots[0]]);
+    expect(f2.to).toBe('jin');
+  });
+});
+
 
