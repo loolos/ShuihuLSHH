@@ -1374,6 +1374,19 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(rate(true)).toBeCloseTo(0.09, 2);
   });
 
+  it('满江红里盐引只能卖：交引铺不卖，阮氏水边只能兑出', () => {
+    const g = new Fuweng({ seats: [{ hero: 'ruan', human: false }, { hero: 'wusong', human: false }], rounds: 0, seed: 9, board: 'big', jk: 'late' });
+    g.s.round = JK_START + 3;
+    const p = g.s.players[1];
+    p.pos = BIG_BOARD.findIndex((t) => t.name === '东京'); p.yin = 0; p.cash = 5000;
+    expect(g.offerSalt(1)).toBe('go');
+    const r = g.s.players[0];
+    r.yin = 2;
+    r.pos = BIG_BOARD.findIndex((t, i) => g.waterZone(i) && !['沧州', '无为军', '东京', '大名府', '江州'].includes(t.name));
+    expect(g.offerSalt(0)).toBe('ask');
+    expect(g.s.prompt!.options.map((o) => o.key)).toEqual(['sell', 'keep']);
+  });
+
   it('阮氏凿船两边都能用', () => {
     const g = new Fuweng({ seats: [{ hero: 'ruan', human: false }, { hero: 'wusong', human: false }], rounds: 0, seed: 9, board: 'big', jk: 'late' });
     const w = BIG_BOARD.findIndex((t, i) => g.waterZone(i) && t.price);

@@ -2,6 +2,7 @@
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
 import { BOARD } from './board.ts';
 import { REP_TOP } from './factions.ts';
+import { inJk } from './zones.ts';
 import { RUAN_LOT, RUAN_YIN_MAX, RUAN_RIG, RUAN_RIG_GOV, RUAN_SALT_BONUS, RUAN_SMUGGLE, RUAN_SMUGGLE_DROP } from './heroes.ts';
 import type { Fuweng } from './game.ts';
 import type { Player, Prompt, PromptRules } from './types.ts';
@@ -62,7 +63,9 @@ export const saltMethods = {
     if (!this.open('salt')) return 'go';
     const buy = this.saltBuy(who);
     // 负责人 2026-12-09：阮氏三雄在水边能买、能兑盐引，能抬价、压价、贩私盐——每回停下只能挑一样做
-    const ruan = p.hero === 'ruan' && this.waterZone(p.pos);
+    // 负责人 2026-12-14（简化）：满江红里盐引只能卖，不再买进、扣船抬价、贩私盐（第 121 轮作废前把手里的卖掉）
+    const late = inJk(s);
+    const ruan = p.hero === 'ruan' && this.waterZone(p.pos) && !late;
     if (ruan) {
       const up = Math.min(SALT_MAX, s.salt + RUAN_RIG), down = Math.max(SALT_MIN, s.salt - RUAN_SMUGGLE_DROP);
       const options: Prompt['options'] = [];
@@ -79,7 +82,7 @@ export const saltMethods = {
         options,
       });
     }
-    const canBuy = SALT_BUY_AT.includes(name), canSell = SALT_SELL_AT.includes(name);
+    const canBuy = SALT_BUY_AT.includes(name) && !late, canSell = SALT_SELL_AT.includes(name) || (late && p.hero === 'ruan' && this.waterZone(p.pos));
     if (canBuy && this.shangAt(who) <= -REP_TOP && p.yin < this.yinMax(who)) {
       this.log(`${p.name}被行会除了名，${SALT_BUY_NOTE[name] ?? name}不卖盐引给他。`, who);
     } else if (canBuy && p.yin < this.yinMax(who) && p.cash >= buy) {
