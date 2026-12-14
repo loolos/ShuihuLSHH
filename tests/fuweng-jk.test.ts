@@ -1310,6 +1310,31 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(p.rep.lulin).toBe(1);
   });
 
+  it('请对家劫牢：坐宋牢花 2 点金国、坐金牢花 2 点宋廷', () => {
+    const g = new Fuweng({ seats: seats(4), rounds: 0, seed: 3, board: 'big', jk: 'late' });
+    const p = g.s.players[0];
+    p.hero = 'wusong';
+    g.s.prompt = null; g.s.turn = 0; g.s.phase = 'start';
+    const jz = at('蓟州');
+    g.s.zone = { ...g.s.zone, [jz]: 'jin' };
+    p.pos = jz; p.rep.jin = -2; p.rep.gov = 1;
+    g.sendToJail(0);
+    expect(g.jailSide(0)).toBe('jin');
+    expect(g.canRivalOut()).toBe(false);
+    p.rep.gov = 2;
+    expect(g.rivalOut()).toBe(true);
+    expect([p.jail, p.rep.gov]).toEqual([0, 0]);
+    // 坐宋牢：花 2 点金国
+    const dm = at('大名府');
+    g.s.zone = { ...g.s.zone, [dm]: 'song' };
+    p.pos = dm; p.rep.gov = -2; p.rep.jin = 2;
+    g.s.phase = 'start';
+    g.sendToJail(0);
+    expect(g.jailSide(0)).toBe('song');
+    expect(g.rivalOut()).toBe(true);
+    expect([p.jail, p.rep.jin]).toEqual([0, 0]);
+  });
+
   it('劫纲里帮金（接金纲、劫宋纲）就不能精忠报国', () => {
     const g = new Fuweng({ seats: seats(4), rounds: 0, seed: 3, board: 'big', jk: 'late' });
     const p = g.s.players[0];

@@ -6,11 +6,14 @@ import type { Fuweng } from './game.ts';
 import { AXE_FAIL, AXE_PCT, BREAK_NEED, DRINK_COST, DRUNK_MAX, GRUDGE_MAX, GRUDGE_ROUNDS, HERO_POWER, RAZE_P, RAZE_PAY, RESCUE_FEE, RESCUE_NEED, RESCUE_NEED_EACH, REVENGE_FAIL, REVENGE_MUL, STEAL_FRONT_PCT, STEAL_PCT, WILLOW_NEED } from './heroes.ts';
 import type { HeroId } from './heroes.ts';
 import type { Player, Prompt, PromptRules } from './types.ts';
+import { inJk } from './zones.ts';
 
 /** 满江红：坐金牢能砸牢出去的（负责人 2026-12-12；李逵哪个牢都能砍） */
 export const JIN_BREAKERS: HeroId[] = ['luzhishen', 'wusong'];
 /** 宋江坐金牢花几点绿林让梁山弟兄劫出来（负责人 2026-12-12） */
 export const SONGJIANG_OUT = 2;
+/** 满江红：坐宋牢花 2 点金国、坐金牢花 2 点宋廷，请对家劫牢（负责人 2026-12-14，人人一样） */
+export const RIVAL_OUT = 2;
 
 export const skillMethods = {
   /** 武松（avenger）这会儿记着 foe 的仇 */
@@ -163,6 +166,30 @@ export const skillMethods = {
     this.repFx(s.turn, 'lulin', -SONGJIANG_OUT);
     p.jail = 0;
     this.event(s.turn, '梁山劫牢', `梁山弟兄听说哥哥陷在金营，连夜杀进牢里，把${p.name}救了出来（绿林 -${SONGJIANG_OUT}）。`);
+    this.leaveJail(s.turn);
+    return true;
+  },
+
+  /** 请对家劫牢（负责人 2026-12-14）：满江红里坐宋牢花 RIVAL_OUT 点金国，坐金牢花 RIVAL_OUT 点宋廷，直接出狱；人人都能用 */
+  canRivalOut(this: Fuweng): boolean {
+    const s = this.s, p = this.cur;
+    if (!inJk(s) || s.phase !== 'start' || p.jail <= 0) return false;
+    return (this.jailSide(s.turn) === 'jin' ? p.rep.gov : p.rep.jin) >= this.rivalCost(s.turn);
+  },
+
+  rivalCost(this: Fuweng, who: number): number {
+    void who;
+    return RIVAL_OUT;
+  },
+
+  rivalOut(this: Fuweng): boolean {
+    if (!this.canRivalOut()) return false;
+    const s = this.s, p = this.cur, jin = this.jailSide(s.turn) === 'jin', n = this.rivalCost(s.turn);
+    this.repFx(s.turn, jin ? 'gov' : 'jin', -n);
+    p.jail = 0;
+    this.event(s.turn, jin ? '宋军劫营' : '金人劫牢', jin
+      ? `宋军夜袭金营，把${p.name}从金牢里救了出来（宋廷 -${n}）。`
+      : `金人的细作买通内应，半夜打开牢门，把${p.name}劫了出去（金国 -${n}）。`);
     this.leaveJail(s.turn);
     return true;
   },
