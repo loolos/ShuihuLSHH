@@ -45,6 +45,8 @@ export const pts = (x: number) => String(Math.round(x * 10) / 10);
 /** 拉锯战：战力条偏一边到这么多，那边可以连攻两回（负责人 2026-12-13） */
 export const STALE_DOUBLE_BAR = 6;
 export const STALE_LEN = 6, STALE_OPEN_P = 0.3, STALE_FRONTS = 2;
+/** 花声望请兵（引金兵 / 北伐）时，同时最多几场（自己开打的仍是 STALE_FRONTS 场；负责人 2026-12-14） */
+export const LURE_FRONTS = 3;
 /** 结算：金兵打下来金国到几保住所有权；宋廷到几朝廷抚恤地价几成；乱兵打下来绿林到几保住 */
 export const JIN_KEEP = 2, SONG_AID = 2, SONG_AID_PCT = 0.25, LULIN_KEEP = 2;
 /** 立功：赢的一方出力最多的得多少赏、半价买这场打出来的废墟 */
