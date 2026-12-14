@@ -443,9 +443,9 @@ export class Fuweng {
         s.phase = 'rolled';
         return this.go(false);
       }
-      if (!(dbl && s.dice[0] >= stars) && n === 2 && p.hero === 'huarong' && this.jailSide(s.turn) === 'jin') {
-        // 满江红（负责人 2026-12-12）：花荣坐金牢，百发百中，射断枷锁的对子每回合掷两次
-        this.log(`${p.name}没掷出够格的对子，再瞄一箭（坐金牢掷两次）。`);
+      if (!(dbl && s.dice[0] >= stars) && n === 2 && p.hero === 'huarong') {
+        // 花荣坐牢，百发百中，射断枷锁的对子每回合掷两次（负责人 2026-12-12 只给金牢；2026-12-14 起整局、哪边的牢都算）
+        this.log(`${p.name}没掷出够格的对子，再瞄一箭（花荣坐牢掷两次）。`);
         s.dice = Array.from({ length: n }, this.die);
         this.beats.push({ t: 'dice', who: s.turn, dice: s.dice });
         dbl = s.dice[0] === s.dice[1];

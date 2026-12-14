@@ -2095,3 +2095,24 @@ describe('水浒大富翁 · 戴宗四甲马（负责人 2026-12-10）', () => {
     expect(d.jiama).toBe(1);
   });
 });
+
+describe('花荣坐牢掷两次（负责人 2026-12-14：整局、哪边的牢都算）', () => {
+  it('没掷出对子再掷一次；别的好汉只掷一次', () => {
+    let twice = 0, other = 0;
+    for (let seed = 1; seed <= 40; seed++) {
+      for (const hero of ['huarong', 'wuyong'] as HeroId[]) {
+        const g = new Fuweng({ seats: seats([hero, 'linchong']), rounds: 0, seed });
+        const p = g.s.players[0];
+        p.jail = 1; p.pos = JAIL; p.rep.gov = 0;
+        g.s.turn = 0; g.s.phase = 'start';
+        g.beats = [];
+        g.roll();
+        const n = g.beats.filter((b) => b.t === 'dice').length;
+        if (hero === 'huarong') twice += n === 2 ? 1 : 0;
+        else other += n === 2 ? 1 : 0;
+      }
+    }
+    expect(twice).toBeGreaterThan(20);
+    expect(other).toBe(0);
+  });
+});
