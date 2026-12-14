@@ -1562,29 +1562,29 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(won).toBeGreaterThan(0);
   });
 
-  it('过关钱：上回合宋区、这回合金区要交，金国 +2 免', () => {
+  it('过关钱：上回合宋区、这回合金区要交，金国 +2 减半', () => {
     const g = new Fuweng({ seats: seats(4), rounds: 0, seed: 5, board: 'big', jk: 'late' });
     const song = BIG_BOARD.findIndex((t, i) => zoneOf(g.s, i) === 'song'), jin = BIG_BOARD.findIndex((t) => t.name === '蓟州');
     g.s.zone = { ...g.s.zone, [jin]: 'jin' };
     expect(zoneOf(g.s, jin)).toBe('jin');
     const p = g.s.players[0];
     p.rep.jin = 0; p.pos = jin;
-    const c = p.cash;
+    const c = p.cash, full = g.inf(50), half = Math.round(full / 2 / 5) * 5;
     g.borderToll(0, song);
-    expect(p.cash).toBe(c - g.inf(50));
+    expect(p.cash).toBe(c - full);
     p.rep.jin = 2;
     g.borderToll(0, song);
-    expect(p.cash).toBe(c - g.inf(50));
+    expect(p.cash).toBe(c - full - half);
     g.borderToll(0, jin);
-    expect(p.cash).toBe(c - g.inf(50));
+    expect(p.cash).toBe(c - full - half);
     // 从无主区进宋区也交，进无主区不交
     const free = BIG_BOARD.findIndex((t, i) => zoneOf(g.s, i) === 'free');
     p.rep.gov = 0; p.pos = song;
     g.borderToll(0, free);
-    expect(p.cash).toBe(c - 2 * g.inf(50));
+    expect(p.cash).toBe(c - 2 * full - half);
     p.pos = free;
     g.borderToll(0, song);
-    expect(p.cash).toBe(c - 2 * g.inf(50));
+    expect(p.cash).toBe(c - 2 * full - half);
   });
 
   it('逃难盘缠：沦陷战新开战役，战区旁的人花钱逃难，绿林 +3 减半', () => {
