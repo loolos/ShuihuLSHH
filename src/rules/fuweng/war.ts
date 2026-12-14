@@ -74,7 +74,7 @@ export const BINGHUO_P = 0.1;
 export const SOUSHAN_P = 0.35;
 
 /** 整体局势（负责人 2026-12-12）：全图宋区、金区能买的地相比，少 MAP_GAP 块以上的那边，比武赢了、捐钱、带路、献粮的战功各多 1 点 */
-export const MAP_GAP = 3;
+export const MAP_GAP = 5;
 /** 靖康以后的大事（照历史月份，§15.43）；bar 推战力条（正数往宋那边） */
 export interface JkEvent {
   round: number;

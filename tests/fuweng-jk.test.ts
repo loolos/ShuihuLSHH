@@ -91,7 +91,7 @@ describe('水浒大富翁 · 靖康以后各区声望', () => {
     expect(g.lawAt(0, at('石碣村')).stars).toBe(0);
   });
 
-  it('金区金国 +2 过路银九折；无主区被乱兵劫、钱不归地主，绿林高劫得少；出了宋区商帮减半', () => {
+  it('金区金国 +2 过路银九折；无主区被乱兵劫、钱不归地主，绿林高劫得少；商帮全图一样', () => {
     const g = mk(), p = g.s.players[0];
     const ji = at('蓟州'), sj = at('石碣村'), jz = at('江州');
     for (const i of [ji, sj, jz]) g.s.owner[i] = 1;
@@ -119,8 +119,9 @@ describe('水浒大富翁 · 靖康以后各区声望', () => {
     expect(g.s.players[1].cash).toBe(c3 + Math.min(Math.ceil(base(sj) * 0.25), Math.ceil(base(sj) * 0.2)));
     p.rep.shang = 5;
     expect(g.shangAt(0, jz)).toBe(5);
-    expect(g.shangAt(0, ji)).toBe(2);
-    expect(g.shangAt(0, sj)).toBe(2);
+    // 负责人 2026-12-14（简化）：商帮全图一样
+    expect(g.shangAt(0, ji)).toBe(5);
+    expect(g.shangAt(0, sj)).toBe(5);
   });
 });
 
@@ -699,39 +700,40 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     expect(g.offerRaid(0)).toBe('go');
   });
 
-  it('落后的一边好追：捐钱八折、比武 +1、带路多 1 点', () => {
+  it('告急：一场落后 4 点、地少 5 块、拉锯战战力条偏 5，任一条都算；八折、比武 +1、战功多 1（负责人 2026-12-14）', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
     g.s.round = JK_START + 5;
+    g.s.stale = false; g.s.bar = 0;
     const f = g.s.fronts![0];
-    f.song = 0; f.jin = 1;
-    const mb = g.mapBehind('jin');
-    expect(g.warCost(f, 'donate')).toBe(g.inf(WAR_DONATE));
-    expect(g.guidePts(f)).toBe(2 + mb);
-    expect(g.guideRep(f)).toBe(2);
-    expect(g.guidePay(f)).toBe(g.inf(WAR_GUIDE));
-    f.jin = 3;
+    const ms = g.mapBehind('song') > 0, mj = g.mapBehind('jin') > 0;
+    f.song = 0; f.jin = 3;
+    expect(g.urgent('song', f)).toBe(ms);
+    if (!ms) expect(g.warCost(f, 'donate')).toBe(g.inf(WAR_DONATE));
+    f.jin = 4;
+    expect(g.urgent('song', f)).toBe(true);
     expect(g.warCost(f, 'donate')).toBe(Math.round(g.inf(WAR_DONATE) * 0.8 / 5) * 5);
-    expect(g.warCost(f, 'grain')).toBe(g.inf(WAR_GRAIN));
-    const p = g.s.players[0];
-    p.pos = f.tiles[0];
-    expect(g.warBonus(0).parts).toContain('前线告急 +1');
+    g.s.players[0].pos = f.tiles[0];
+    expect(g.warBonus(0).parts).toContain('宋军告急 +1');
     f.song = 5; f.jin = 1;
-    expect(g.warBonus(0).parts).not.toContain('前线告急 +1');
-    expect(g.guidePts(f)).toBe(3 + mb);
+    expect(g.urgent('jin', f)).toBe(true);
+    expect(g.guidePts(f)).toBe(3);
     expect(g.guideRep(f)).toBe(3);
     expect(g.guidePay(f)).toBe(Math.round(g.inf(WAR_GUIDE) * 1.3 / 5) * 5);
     expect(g.warCost(f, 'grain')).toBe(Math.round(g.inf(WAR_GRAIN) * 0.8 / 5) * 5);
-    f.song = 7; f.jin = 1;
-    expect(g.warCost(f, 'grain')).toBe(Math.round(g.inf(WAR_GRAIN) * 0.5 / 5) * 5);
-  });
-
-  it('落后 2 点以上捐钱献粮八折，6 点以上半价', async () => {
-    const { catchPrice } = await import('../src/rules/fuweng/war-help.ts');
-    const f = { song: 0, jin: 1 } as never;
-    expect(catchPrice(f, 'song')).toBe(1);
-    expect(catchPrice({ song: 0, jin: 2 } as never, 'song')).toBe(0.8);
-    expect(catchPrice({ song: 0, jin: 6 } as never, 'song')).toBe(0.5);
-    expect(catchPrice({ song: 7, jin: 0 } as never, 'jin')).toBe(0.5);
+    f.song = 0; f.jin = 0;
+    if (!mj) { expect(g.guidePts(f)).toBe(2); expect(g.guidePay(f)).toBe(g.inf(WAR_GUIDE)); }
+    // 战力条只在拉锯战里算
+    g.s.bar = -8;
+    expect(g.urgent('song')).toBe(ms);
+    g.s.stale = true;
+    expect(g.urgent('song')).toBe(true);
+    g.s.bar = -4;
+    expect(g.urgent('song')).toBe(ms);
+    g.s.bar = 5;
+    expect(g.urgent('jin')).toBe(true);
+    expect(g.jinBonus(0).parts.join()).toContain('金兵告急');
+    g.s.bar = 4;
+    expect(g.urgent('jin')).toBe(mj);
   });
 
   it('精忠报国：没帮过金、宋战功 4 点以上，捐钱七折、比武 +1', () => {
@@ -841,17 +843,16 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     expect(g.s.prompt?.options.some((x) => x.key === 'sink') ?? false).toBe(false);
   });
 
-  it('全图地少 3 块以上的那边出手战功多 1 点', () => {
+  it('全图地少 5 块以上的那边告急，出手战功多 1 点', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
     g.s.round = JK_START + 5;
     const lots = BIG_BOARD.map((t, i) => i).filter((i) => BIG_BOARD[i].price && BIG_BOARD[i].kind !== 'camp');
     const z: Record<number, 'song' | 'jin' | 'free'> = {};
-    lots.forEach((i, k) => { z[i] = k < 2 ? 'song' : k < 6 ? 'jin' : 'free'; });
+    lots.forEach((i, k) => { z[i] = k < 2 ? 'song' : k < 8 ? 'jin' : 'free'; });
     g.s.zone = z;
     expect(g.mapBehind('song')).toBe(0);
-    lots.forEach((i, k) => { z[i] = k < 2 ? 'song' : k < 5 ? 'jin' : 'free'; });
-    lots.forEach((i, k) => { if (k >= 5 && k < 7) z[i] = 'jin'; });
-    expect(g.zoneLots()).toEqual({ song: 2, jin: 5 });
+    lots.forEach((i, k) => { if (k === 8) z[i] = 'jin'; });
+    expect(g.zoneLots()).toEqual({ song: 2, jin: 7 });
     expect(g.mapBehind('song')).toBe(1);
     expect(g.mapBehind('jin')).toBe(0);
     const f = g.s.fronts![0];
@@ -1374,21 +1375,33 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(rate(true)).toBeCloseTo(0.09, 2);
   });
 
-  it('拉锯战弱的一边捐钱献粮能加倍；宋强时助金比武 +1', () => {
-    const g = new Fuweng({ seats: [{ hero: 'shiqian', human: false }, { hero: 'wusong', human: false }], rounds: 0, seed: 9, board: 'big', jk: 'late' });
-    g.s.stale = true;
-    g.s.bar = -3;
-    expect(g.weakSide()).toBe('song');
-    g.s.bar = 5;
-    expect(g.weakSide()).toBe('jin');
-    expect(g.jinBonus(0).parts.join()).toContain('金兵告急');
-    g.s.bar = 2;
-    expect(g.jinBonus(0).parts.join()).not.toContain('金兵告急');
-    expect(g.warBonus(0).parts.join()).not.toContain('宋军告急');
-    g.s.bar = -4;
-    expect(g.warBonus(0).parts.join()).toContain('宋军告急');
-    g.s.stale = false;
-    expect(g.weakSide()).toBe(null);
+  it('满江红里盐引只能卖：交引铺不卖，阮氏水边只能兑出', () => {
+    const g = new Fuweng({ seats: [{ hero: 'ruan', human: false }, { hero: 'wusong', human: false }], rounds: 0, seed: 9, board: 'big', jk: 'late' });
+    g.s.round = JK_START + 3;
+    const p = g.s.players[1];
+    p.pos = BIG_BOARD.findIndex((t) => t.name === '东京'); p.yin = 0; p.cash = 5000;
+    expect(g.offerSalt(1)).toBe('go');
+    const r = g.s.players[0];
+    r.yin = 2;
+    r.pos = BIG_BOARD.findIndex((t, i) => g.waterZone(i) && !['沧州', '无为军', '东京', '大名府', '江州'].includes(t.name));
+    expect(g.offerSalt(0)).toBe('ask');
+    expect(g.s.prompt!.options.map((o) => o.key)).toEqual(['sell', 'keep']);
+  });
+
+  it('过路银折扣只算最划算的一样；宋区宋廷 +2 也九折（负责人 2026-12-14）', () => {
+    const g = new Fuweng({ seats: [{ hero: 'wusong', human: false }, { hero: 'likui', human: false }], rounds: 0, seed: 9, board: 'big', jk: 'late' });
+    const i = BIG_BOARD.findIndex((t, k) => t.kind === 'town' && g.s.owner[k] === null);
+    g.s.zone = { ...g.s.zone, [i]: 'song' };
+    g.s.owner[i] = 1; g.s.level[i] = 1; delete g.s.ruin?.[i];
+    const p = g.s.players[0];
+    p.rep.gov = 2;
+    expect(g.rentCut(0, i)!.rate).toBe(0.9);
+    g.s.players[1].jail = 2;
+    const c = g.rentCut(0, i)!;
+    expect(c.rate).toBe(0.5);
+    expect(c.more).toBe(true);
+    g.s.dice = [];
+    expect(g.rentDue(0, i)).toBe(Math.ceil(g.rent(i) * 0.5));
   });
 
   it('阮氏凿船两边都能用', () => {
@@ -1517,9 +1530,10 @@ describe('水浒大富翁 · 抗金降金', () => {
     g.s.round = JK_START + 5;
     const f = g.s.fronts![0];
     f.song = 0; f.jin = 0;
-    expect(g.warCost(f, 'donate', 0)).toBe(Math.round(g.inf(WAR_DONATE) * 0.6 / 5) * 5);
-    expect(g.warCost(f, 'donate', 1)).toBe(g.inf(WAR_DONATE));
-    expect(g.warCost(f, 'grain', 0)).toBe(Math.round(g.inf(WAR_GRAIN) * 0.6 / 5) * 5);
+    const ks = g.urgent('song', f) ? 0.8 : 1, kj = g.urgent('jin', f) ? 0.8 : 1;
+    expect(g.warCost(f, 'donate', 0)).toBe(Math.round(g.inf(WAR_DONATE) * 0.6 * ks / 5) * 5);
+    expect(g.warCost(f, 'donate', 1)).toBe(Math.round(g.inf(WAR_DONATE) * ks / 5) * 5);
+    expect(g.warCost(f, 'grain', 0)).toBe(Math.round(g.inf(WAR_GRAIN) * 0.6 * kj / 5) * 5);
   });
 
   it('酒店山寨也分，每家一样多；现银多给', () => {

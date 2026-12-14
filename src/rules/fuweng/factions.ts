@@ -51,7 +51,8 @@ export const factionMethods = {
     const z = zoneOf(this.s, i ?? p.pos);
     // 打仗的地块上商帮完全不管用（负责人 2026-12-11）
     if (z && this.frontAt(i ?? p.pos) >= 0) return 0;
-    return z && z !== 'song' ? Math.trunc(r / 2) : r;
+    // 负责人 2026-12-14（简化）：商帮全图一样，原来出了宋区减半
+    return r;
   },
 
   /** 绿林 +4 以上：用掉 1 点绿林，江湖眼线指路，这一步走几点自己定（2–12，负责人 2026-12-05）；不算对子 */
