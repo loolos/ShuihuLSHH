@@ -703,7 +703,7 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     expect(g.loyal(0)).toBe(false);
   });
 
-  it('细作也算通缉星，心向宋的好汉锄奸 +1', () => {
+  it('细作也算通缉星，精忠报国的人锄奸 +1', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
     g.s.round = JK_START + 5;
     const song = BIG_BOARD.findIndex((t, i) => t.kind === 'town' && zoneOf(g.s, i) === 'song');
@@ -717,9 +717,11 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     q.rep.jin = 2;
     g.s.players[0].hero = 'linchong';
     const fb = { kind: 'bounty', def: 1, atk: 0, defs: [], atks: [], resume: 0, at: 0 } as any;
-    expect(g.fightPower(fb).aParts).toContain('锄奸 +1');
-    g.s.players[0].hero = 'shiqian';
+    g.s.players[0].warPts = [0, 0];
     expect(g.fightPower(fb).aParts).not.toContain('锄奸 +1');
+    g.s.players[0].hero = 'shiqian';
+    g.s.players[0].warPts = [4, 0];
+    expect(g.fightPower(fb).aParts).toContain('锄奸 +1');
   });
 
   it('拿住细作（对方声望 +3 以上）：额外赏钱、战功 +1、细作那边 -1', () => {

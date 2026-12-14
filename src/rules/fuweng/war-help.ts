@@ -66,8 +66,6 @@ export const WAR_HEART_PT = 60;
 export const WAR_TREND_PT = 8, WAR_ZONE_PT = 25;
 /** 鲁智深募化：同一家几个月内只化一次 */
 export const ALMS_GAP = 12;
-/** 心向宋到几点起，拿金国 +2 以上的人「锄奸」+1（负责人 2026-12-12；同日心向调淡后门槛从 2 改 1，名单不变） */
-export const TRAITOR_HEART = 1;
 /** 只能帮宋的好汉 */
 export const SONG_ONLY: HeroId[] = ['songjiang'];
 

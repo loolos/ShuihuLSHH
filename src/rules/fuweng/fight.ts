@@ -10,7 +10,7 @@ import { BOUNTY_FAIL, JIN_SPY, SPY_PAY, SPY_REP } from './law.ts';
 import { SEIZE_DEF, WUSONG_SEIZE } from './inns.ts';
 import type { Fight } from './types.ts';
 import { inJk } from './zones.ts';
-import { TRAITOR_HEART, WAR_HEART } from './war-help.ts';
+import { WAR_HEART } from './war-help.ts';
 
 /** 沦陷战金纲金兵押运 */
 export const JIN_ESCORT = 1;
@@ -193,7 +193,8 @@ export const fightMethods = {
       // 负责人 2026-12-06：商帮 +4 以上也 +1，客商盼着世道太平
       if (this.shangAt(f.atk) >= REP_TOP) add(aParts, '商帮出资悬赏', 1);
       // 负责人 2026-12-12：心向宋的好汉（WAR_HEART 2 以上）拿金国 +2 以上的人 +1，天生多一份好处
-      if (inJk(this.s) && (WAR_HEART[P[f.atk].hero] ?? 0) >= TRAITOR_HEART && P[f.def].rep.jin >= JIN_SPY) add(aParts, '锄奸', 1);
+      // 锄奸：精忠报国的人拿金国 +2 以上的人 +1（负责人 2026-12-14 从「心向宋的好汉」改成只有精忠报国）
+      if (inJk(this.s) && this.loyal(f.atk) && P[f.def].rep.jin >= JIN_SPY) add(aParts, '锄奸', 1);
     }
     const sum = (parts: string[]) => parts.reduce((t, x) => t + Number(x.split(' ').pop()), 0);
     return { a: sum(aParts), d: sum(dParts), aParts, dParts };
