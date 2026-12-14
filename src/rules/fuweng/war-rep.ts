@@ -4,7 +4,7 @@ import { BOARD, levelCost, levelName, MAX_LEVEL } from './board.ts';
 import type { Fuweng } from './game.ts';
 import type { Player, Prompt, PromptRule, StepResult } from './types.ts';
 import { STALE_FRONTS, pts } from './war.ts';
-import { WAR_HEART, WAR_HEART_PT, WAR_TREND_PT, WAR_ZONE_PT } from './war-help.ts';
+import { FRONT_NEAR, WAR_HEART, WAR_HEART_PT, WAR_TREND_PT, WAR_ZONE_PT } from './war-help.ts';
 import { inJk, inStale, lastRound, lotZone, zoneOf } from './zones.ts';
 
 /**
@@ -44,7 +44,8 @@ export const repMethods = {
 
   /** 引金兵能打的：挨着金区（前后 3 格）、还归宋、没在打仗、别家的地 */
   /** side = 'song'：宋廷北伐能打的，挨着宋区、归金、别家的地（负责人 2026-12-12 两边对称） */
-  lureTargets(this: Fuweng, who: number, side: 'jin' | 'song' = 'jin'): number[] {
+  /** 能请兵去打的地；at 给了就只算停的这格和前后 FRONT_NEAR 格以内的（负责人 2026-12-14：要走到那块地跟前才能请） */
+  lureTargets(this: Fuweng, who: number, side: 'jin' | 'song' = 'jin', at?: number): number[] {
     const s = this.s, n = BOARD.length, mine = side, theirs = side === 'jin' ? 'song' : 'jin';
     const nearJin = (i: number) => {
       for (let d = -3; d <= 3; d++) {
@@ -54,7 +55,8 @@ export const repMethods = {
       return false;
     };
     return BOARD.map((t, i) => i).filter((i) => BOARD[i].price && lotZone(s, i) === theirs && this.frontAt(i) < 0
-      && s.owner[i] !== null && s.owner[i] !== who && nearJin(i))
+      && s.owner[i] !== null && s.owner[i] !== who && nearJin(i)
+      && (at === undefined || Math.min((i - at + n) % n, (at - i + n) % n) <= FRONT_NEAR))
       .sort((a, b) => this.lotWorth(b) - this.lotWorth(a)).slice(0, 3);
   },
   /** 掳掠拆一级楼拿多少 */
@@ -88,12 +90,12 @@ export const repMethods = {
       opts.push({ key: 'sbuild', label: `朝廷帮盖楼（宋廷 -${JIN_BUILD_COST}，白盖到${levelName(i, s.level[i] + 1)}，省 ${this.buildCost(i, who)} 两）` });
     if (stale && z === 'song' && BOARD[i].kind === 'town' && p.rep.gov >= JIN_OFFICIAL_REP && this.officialNow('song') === null)
       opts.push({ key: 'sofficial', label: `宋廷封官（宋廷 -${JIN_OFFICIAL_COST}，${JIN_OFFICIAL_MONTHS} 个月）` });
-    if (stale && z === 'song' && p.rep.gov >= SONG_LURE_REP && (s.fronts?.length ?? 0) <= STALE_FRONTS)
-      for (const k of this.lureTargets(who, 'song')) opts.push({ key: `slure:${k}`, label: `请宋军北伐${s.players[s.owner[k]!].name}的${BOARD[k].name}（宋廷 -${JIN_LURE_COST}）` });
+    if (stale && p.rep.gov >= SONG_LURE_REP && (s.fronts?.length ?? 0) <= STALE_FRONTS)
+      for (const k of this.lureTargets(who, 'song', i)) opts.push({ key: `slure:${k}`, label: `请宋军北伐${s.players[s.owner[k]!].name}的${BOARD[k].name}（宋廷 -${JIN_LURE_COST}）` });
     if (stale && z === 'jin' && BOARD[i].kind === 'town' && p.rep.jin >= JIN_OFFICIAL_REP && this.officialNow() === null)
       opts.push({ key: 'official', label: `金营封官（金国 -${JIN_OFFICIAL_COST}，${JIN_OFFICIAL_MONTHS} 个月）` });
-    if (stale && z === 'jin' && p.rep.jin >= JIN_LURE_REP && (s.fronts?.length ?? 0) <= STALE_FRONTS)
-      for (const k of this.lureTargets(who)) opts.push({ key: `lure:${k}`, label: `引金兵打${s.players[s.owner[k]!].name}的${BOARD[k].name}（金国 -${JIN_LURE_COST}）` });
+    if (stale && p.rep.jin >= JIN_LURE_REP && (s.fronts?.length ?? 0) <= STALE_FRONTS)
+      for (const k of this.lureTargets(who, 'jin', i)) opts.push({ key: `lure:${k}`, label: `引金兵打${s.players[s.owner[k]!].name}的${BOARD[k].name}（金国 -${JIN_LURE_COST}）` });
     // 山寨开局算无主，但也能被招抚、在拉锯战里被打（负责人 2026-12-12）
     if (z === 'free' && ['town', 'inn', 'camp'].includes(BOARD[i].kind) && this.warIn(i) === null) {
       const buy = o !== null && o !== who ? this.zhaofuCost(i) : 0;
@@ -121,13 +123,13 @@ export const repMethods = {
     if (opts.some((x) => x.key.startsWith('z') && !x.key.startsWith('zsongL'))) text.push(`招抚：${BOARD[i].name}是无主之地，花 ${ZHAOFU_COST} 点声望请${opts.some((x) => /^zsong(:|$)/.test(x.key)) ? '宋廷' : ''}${opts.some((x) => /^zsong(:|$)/.test(x.key)) && opts.some((x) => x.key.startsWith('zjin')) ? '或' : ''}${opts.some((x) => x.key.startsWith('zjin')) ? '金营' : ''}派官来管，这块地就归过去，地主照收过路银、不再遭抢${o !== null && o !== who ? `；还可以按地价 ${ZHAOFU_BUY_RATE} 倍加楼钱、两次过路银把地从${s.players[o].name}手里强买下来` : ''}。`);
     if (opts.some((x) => x.key === 'sbuild')) text.push(`盖楼：朝廷拨来工匠，在${BOARD[i].name}白盖一级楼，不用花钱。`);
     if (opts.some((x) => x.key === 'sofficial')) text.push(`封官：做 ${JIN_OFFICIAL_MONTHS} 个月宋官，这期间别家在宋区交的过路银，你抽一成（从地主那份里出）。`);
-    if (opts.some((x) => x.key.startsWith('slure:'))) text.push(`北伐：宋军去打挨着宋区的一块金区地，开一场拉锯战，开头给宋记 ${JIN_LURE_PTS} 点在你名下；金国 -2。`);
+    if (opts.some((x) => x.key.startsWith('slure:'))) text.push(`北伐：宋军去打你跟前（前后 ${FRONT_NEAR} 格内）挨着宋区的一块金区地，开一场拉锯战，开头给宋记 ${JIN_LURE_PTS} 点在你名下；金国 -2。`);
     if (opts.some((x) => x.key === 'sloot')) text.push(`袭扰：引宋军把${s.players[o!].name}的${BOARD[i].name}拆掉一级，你拿一半的楼钱，这回也不交过路银${s.fronts?.length ? `，还算宋战功 +${JIN_LOOT_PTS}（平分给在打的战役）` : ''}。`);
     if (opts.some((x) => x.key === 'loot')) text.push(`掳掠：引金兵把${s.players[o!].name}的${BOARD[i].name}拆掉一级，你拿一半的楼钱，这回也不交过路银${s.fronts?.length ? `，还算金战功 +${JIN_LOOT_PTS}（平分给在打的战役）` : ''}。`);
     if (opts.some((x) => x.key === 'sink')) text.push(`凿船劫粮：阮家兄弟潜到水底，凿沉金营或宋军运粮的船，捞起 ${this.inf(SINK_PAY)} 两的财货；凿哪边的船，另一边战功 +1（平分给在打的战役）。`);
     if (opts.some((x) => x.key === 'build')) text.push(`盖楼：金人派工匠来，在${BOARD[i].name}白盖一级楼，不用花钱。`);
     if (opts.some((x) => x.key === 'official')) text.push(`封官：当 ${JIN_OFFICIAL_MONTHS} 个月伪官，这期间别家在金区交的过路银，你抽一成（从地主那份里出）。`);
-    if (opts.some((x) => x.key.startsWith('lure:'))) text.push(`引金兵：金兵来打挨着金区的一块宋区地，开一场拉锯战，开头给金记 ${JIN_LURE_PTS} 点在你名下；宋廷 -2。`);
+    if (opts.some((x) => x.key.startsWith('lure:'))) text.push(`引金兵：金兵来打你跟前（前后 ${FRONT_NEAR} 格内）挨着金区的一块宋区地，开一场拉锯战，开头给金记 ${JIN_LURE_PTS} 点在你名下；宋廷 -2。`);
     return this.ask({ kind: 'jin', who, ref: i, title: both ? '宋营、金营' : onlySong ? '宋营' : '金营', text: text.join(''), options: [...opts, { key: 'no', label: '不用' }] });
   },
 

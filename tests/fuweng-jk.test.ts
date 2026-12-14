@@ -1,6 +1,6 @@
 // 水浒大富翁·靖康以后（§15.43）
 import { describe, expect, it } from 'vitest';
-import { STALE_DOUBLE_BAR, WAR_GRAIN, WAR_GUIDE, SINK_PAY, DRILL_PAY, DRILL_PTS, SONGJIANG_POT, BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, JK_HERO_START, ALMS_GAP, ZHAOFU_COST, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
+import { BOARD, STALE_DOUBLE_BAR, WAR_GRAIN, WAR_GUIDE, SINK_PAY, DRILL_PAY, DRILL_PTS, SONGJIANG_POT, BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, JK_HERO_START, ALMS_GAP, ZHAOFU_COST, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
 
 const seats = (n: number) => (['songjiang', 'wusong', 'linchong', 'luzhishen', 'wuyong', 'daizong', 'shiqian', 'chaijin'] as const).slice(0, n).map((hero) => ({ hero, human: false }));
 
@@ -854,6 +854,7 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     expect(g.officialNow('song')).toBe(0);
     expect(p.rep.gov).toBe(2);
     p.rep.gov = 5;
+    p.pos = k;
     pick(`slure:${k}`);
     expect(p.rep.gov).toBe(2);
     expect(p.rep.jin).toBe(-2);
@@ -1058,6 +1059,10 @@ describe('水浒大富翁 · 抗金降金', () => {
     p.rep.jin = 4;
     const targets = g.lureTargets(1);
     expect(targets.length).toBeGreaterThan(0);
+    // 负责人 2026-12-14：要停在那块地上或前后两格内才能引金兵
+    const far = (targets[0] + Math.floor(BOARD.length / 2)) % BOARD.length;
+    expect(g.lureTargets(1, 'jin', far)).not.toContain(targets[0]);
+    g.s.players[1].pos = targets[0];
     g.arrive(1, 19);
     const key = `lure:${targets[0]}`;
     pick(g, key);
