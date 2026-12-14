@@ -125,9 +125,9 @@ export const fxMethods = {
         }
         const old = p.rep[fx.f];
         // 负责人 2026-12-06：柴进有丹书铁券，通缉不超过 2 星
-        const min = fx.f === 'gov' && p.hero === 'chaijin' ? CHAIJIN_GOV_MIN : REP_MIN;
+        const min = (fx.f === 'gov' || fx.f === 'jin') && p.hero === 'chaijin' ? CHAIJIN_GOV_MIN : REP_MIN;
         p.rep[fx.f] = Math.max(Math.min(min, old), Math.min(REP_MAX, old + fx.n));
-        if (min !== REP_MIN && old + fx.n < min && old >= min) this.log(`${p.name}家有太祖御赐的丹书铁券，官府不敢再往上加罪（通缉最多 ${-min} 星）。`, who);
+        if (min !== REP_MIN && old + fx.n < min && old >= min) this.log(fx.f === 'jin' ? `${p.name}是前朝柴世宗的后人，金人也想拉拢，不敢往死里追（金兵通缉最多 ${-min} 星）。` : `${p.name}家有太祖御赐的丹书铁券，官府不敢再往上加罪（通缉最多 ${-min} 星）。`, who);
         const d = p.rep[fx.f] - old;
         if (d) this.log(`${p.name}和${repName(fx.f, this.s)}的关系 ${d > 0 ? '+' : ''}${d}（现在 ${p.rep[fx.f] > 0 ? '+' : ''}${p.rep[fx.f]}）${fx.f === 'gov' && p.rep.gov < 0 ? `，通缉${'★'.repeat(-p.rep.gov)}` : ''}。`, who);
         break;
