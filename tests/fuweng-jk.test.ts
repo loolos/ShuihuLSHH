@@ -1462,6 +1462,29 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(g.rentDue(0, i)).toBe(Math.ceil(g.rent(i) * 0.5));
   });
 
+  it('背水一战：拉锯战里一边只剩 3 块以下，给那边涨声望翻倍（负责人 2026-12-14）', () => {
+    const g = new Fuweng({ seats: seats(4), rounds: 0, seed: 5, board: 'big', jk: 'late' });
+    const p = g.s.players[0];
+    const lots = BIG_BOARD.map((t, i) => i).filter((i) => BIG_BOARD[i].price);
+    const zone: Record<number, 'song' | 'jin' | 'free'> = {};
+    lots.forEach((i, k) => (zone[i] = k < 3 ? 'song' : 'jin'));
+    g.s.zone = zone;
+    expect(g.sideLots('song')).toBe(3);
+    p.rep.gov = 0; p.rep.jin = 0;
+    // 沦陷战里不算
+    g.s.stale = false;
+    g.repFx(0, 'gov', 1);
+    expect(p.rep.gov).toBe(1);
+    g.s.stale = true;
+    g.repFx(0, 'gov', 1);
+    expect(p.rep.gov).toBe(3);
+    // 金那边地多，不翻倍；扣声望也不翻倍
+    g.repFx(0, 'jin', 1);
+    expect(p.rep.jin).toBe(1);
+    g.repFx(0, 'gov', -1);
+    expect(p.rep.gov).toBe(2);
+  });
+
   it('帮宋帮金和花声望并成一个选单，第 19 步不再问（负责人 2026-12-14）', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 31, board: 'big', jk: 'late' });
     g.s.fronts = [];

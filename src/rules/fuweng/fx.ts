@@ -118,6 +118,11 @@ export const fxMethods = {
           }
           if (f !== 'gov') return this.applyFx(who, { ...fx, f, fixed: true });
         }
+        // 背水一战（负责人 2026-12-14）：宋区 / 金区只剩 3 块以下，给那一边涨的声望翻倍
+        if (fx.n > 0 && (fx.f === 'gov' || fx.f === 'jin') && inJk(s) && !fx.stand && this.lastStand(fx.f === 'gov' ? 'song' : 'jin')) {
+          this.log(`${fx.f === 'gov' ? '宋' : '金'}这边地快丢光了，背水一战，${p.name}的${repName(fx.f, s)}声望加倍。`, who);
+          return this.applyFx(who, { ...fx, n: fx.n * 2, stand: true, fixed: true });
+        }
         const old = p.rep[fx.f];
         // 负责人 2026-12-06：柴进有丹书铁券，通缉不超过 2 星
         const min = fx.f === 'gov' && p.hero === 'chaijin' ? CHAIJIN_GOV_MIN : REP_MIN;

@@ -28,7 +28,7 @@ export type Fx =
   | { t: 'steal'; n: number }
   | { t: 'nearestCamp' }
   /** fixed：不按所在区换（直接调 repFx 的）；at：按哪一格算所在区（默认人站的格子） */
-  | { t: 'rep'; f: Faction; n: number; fixed?: boolean; at?: number }
+  | { t: 'rep'; f: Faction; n: number; fixed?: boolean; at?: number; stand?: boolean }
   /** 劫走黄泥冈的生辰纲 */
   | { t: 'pot'; sure?: boolean }
   /** 这块地（name，默认脚下这块）没主就白占了，有主就改得 n 两 */
