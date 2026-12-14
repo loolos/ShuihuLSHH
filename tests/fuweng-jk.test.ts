@@ -1649,6 +1649,20 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(q.cash).toBe(50000 - Math.round(g.inf(150) / 2 / 5) * 5);
   });
 
+  it('柴进金兵通缉也最多两星，金国最低 -2（负责人 2026-12-14）', () => {
+    const g = new Fuweng({ seats: [{ hero: 'chaijin', human: false }, { hero: 'wusong', human: false }], rounds: 0, seed: 5, board: 'big', jk: 'late' });
+    const p = g.s.players[0];
+    p.rep.jin = 0;
+    g.repFx(0, 'jin', -5);
+    expect(p.rep.jin).toBe(-2);
+    expect(g.sideCharge(0, 'jin').stars).toBe(2);
+    p.rep.jin = 0; p.rep.gov = 5;
+    expect(g.sideCharge(0, 'jin').stars).toBe(2);
+    g.s.players[1].rep.jin = 0;
+    g.repFx(1, 'jin', -5);
+    expect(g.s.players[1].rep.jin).toBe(-5);
+  });
+
   it('柴大官人：捐钱、献粮都五折', () => {
     const g = new Fuweng({ seats: [{ hero: 'chaijin', human: false }, { hero: 'wusong', human: false }], rounds: 0, seed: 5, board: 'big', jk: 'late' });
     g.s.round = JK_START + 5;

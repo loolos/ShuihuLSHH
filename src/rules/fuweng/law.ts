@@ -2,6 +2,7 @@
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
 import { BOARD, JAIL } from './board.ts';
 import { REP_TOP } from './factions.ts';
+import { CHAIJIN_GOV_MIN } from './heroes.ts';
 import { inJk, zoneOf } from './zones.ts';
 import type { Fuweng } from './game.ts';
 import type { Player, Prompt, PromptRules, StepResult } from './types.ts';
@@ -175,7 +176,9 @@ export const lawMethods = {
     const jin = side === 'jin';
     const base = Math.max(0, -(jin ? r.jin : r.gov));
     const spy = jin ? Math.max(0, r.gov - SONG_SPY + 1) : Math.max(0, r.jin - JIN_SPY + 1);
-    return { stars: Math.max(base, spy), spy: spy > base };
+    // 柴进（负责人 2026-12-06、12-14）：宋廷、金兵的通缉都最多两星，细作也算
+    const cap = this.s.players[who].hero === 'chaijin' ? -CHAIJIN_GOV_MIN : Infinity;
+    return { stars: Math.min(cap, Math.max(base, spy)), spy: spy > base };
   },
 
   /** 罪减一等：通缉的本方声望 +1，细作的对方声望 -1（靖康以前就是官府 +1） */
