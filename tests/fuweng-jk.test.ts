@@ -1191,18 +1191,23 @@ describe('水浒大富翁 · 抗金降金', () => {
     g.s.zone = { ...g.s.zone, [at('蓟州')]: 'jin' };
     g.passedDepots = [at('蓟州')];
     p.pos = at('揭阳镇');
-    expect(keys(g, 1).filter((k) => k !== 'grain2')).toEqual(['grain']);
+    // 金告急时献粮直接加倍（grain2），不再另列一项（负责人 2026-12-14）
+    const gk = keys(g, 1);
+    expect(gk.length).toBe(1);
+    expect(['grain', 'grain2']).toContain(gk[0]);
     // 献粮也扣宋廷（负责人 2026-12-14）
     g.offerWar(1);
-    const gv0 = p.rep.gov, jv0 = p.rep.jin;
-    pick(g, 'grain');
-    expect([p.rep.gov - gv0, p.rep.jin - jv0]).toEqual([-1, 1]);
+    const gv0 = p.rep.gov, jv0 = p.rep.jin, mul = gk[0] === 'grain2' ? 2 : 1;
+    pick(g, gk[0]);
+    expect([p.rep.gov - gv0, p.rep.jin - jv0]).toEqual([-mul, mul]);
     g.passedDepots = [];
     p.pos = gt;
     // 战区附近只能真去打：比武、带路（负责人 2026-12-11）
     expect(keys(g, 1)).toEqual(['fight', 'guide']);
     p.pos = at('江州');
     g.passedDepots = [at('江州')];
+    // 上面献粮记的点清掉，免得宋这边告急、捐钱变成加倍
+    f.song = 0; f.jin = 0; f.credit = {};
     g.offerWar(1);
     const gov = p.rep.gov, c = p.cash;
     const ms = g.mapBehind('song'), mj = g.mapBehind('jin');
@@ -1457,6 +1462,29 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(g.rentDue(0, i)).toBe(Math.ceil(g.rent(i) * 0.5));
   });
 
+  it('帮宋帮金和花声望并成一个选单，第 19 步不再问（负责人 2026-12-14）', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 31, board: 'big', jk: 'late' });
+    g.s.fronts = [];
+    const f = g.newFront([at('高唐州')], 'jin', 'jin', '测试');
+    g.s.fronts.push(f);
+    g.s.stale = true;
+    const p = g.s.players[1];
+    p.jail = 0; p.cash = 5000; p.rep.gov = 4; g.s.turn = 1;
+    p.pos = at('江州');
+    g.s.zone = { ...g.s.zone, [at('江州')]: 'song' };
+    g.passedDepots = [at('江州')];
+    f.song = 0; f.jin = 0;
+    expect(g.offerWar(1)).toBe('ask');
+    const ks = g.s.prompt!.options.map((o) => o.key);
+    expect(ks).toContain('donate');
+    expect(ks).toContain('sofficial');
+    expect(g.offerJin(1)).toBe('go');
+    // 选封官照样生效
+    g.s.phase = 'choice';
+    g.choose(ks.indexOf('sofficial'));
+    expect(g.officialNow('song')).toBe(1);
+  });
+
   it('告急的一边才能倾囊加倍，八折价的两倍（负责人 2026-12-14）', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 31, board: 'big', jk: 'late' });
     g.s.fronts = [];
@@ -1469,7 +1497,8 @@ describe('水浒大富翁 · 抗金降金', () => {
     f.song = 0; f.jin = 0;
     expect(keys(g, 1)).toEqual(['donate']);
     f.jin = 4;
-    expect(keys(g, 1)).toEqual(['donate', 'donate2']);
+    // 告急：捐钱直接加倍，不再另列（负责人 2026-12-14）
+    expect(keys(g, 1)).toEqual(['donate2']);
     const label = g.warOptions(1).find((o) => o.key === 'donate2')!.label;
     expect(label).toContain(`${2 * g.warCost(f, 'donate', 1)} 两`);
     expect(g.warCost(f, 'donate', 1)).toBe(Math.round(g.inf(WAR_DONATE) * 0.8 / 5) * 5);

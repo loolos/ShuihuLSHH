@@ -7,6 +7,7 @@ import { HERO_POWER, type HeroId } from './heroes.ts';
 import type { Player, Prompt, PromptRule, StepResult } from './types.ts';
 import { BAR_MAX, BAR_START, barText, type Front, frontText, JIN_KEEP, LULIN_KEEP, pts } from './war.ts';
 import { inJk, inStale, JK_PHASES, JK_START, lotZone, zoneOf } from './zones.ts';
+import { jinPrompt } from './war-rep.ts';
 
 /** 好汉每出 1 点战功，战力条往那边走多少（负责人 2026-12-11：好汉做的事都推战力条） */
 export const BAR_PER_PT = 0.1;
@@ -197,13 +198,14 @@ export const helpMethods = {
     const out: { key: string; label: string }[] = [];
     const dc = this.warCost(t.f, 'donate', who), gc = this.warCost(t.f, 'grain', who), cut = (side: 'song' | 'jin') => (this.urgent(side, t.f) ? `，${side === 'song' ? '宋军' : '金兵'}告急八折` : '');
     const alms = this.almsFrom(who, dc);
+    // 告急的一边不再单列倾囊：钱够就直接加倍（两倍钱、两倍战功和声望），不够就照常（负责人 2026-12-14 简化）
+    const dbl = (side: 'song' | 'jin') => this.urgent(side, t.f);
     if (t.remote === 'song' && alms !== null && alms !== who) out.push({ key: 'donate', label: `募化军粮（${s.players[alms].name}出 ${dc} 两，他商帮 +1；宋战功 +${1 + this.urgentPt('song', t.f)}，宋廷 +1、金国 -1）` });
+    else if (t.remote === 'song' && dbl('song') && p.cash >= this.sjDonate(who, 2 * dc)[0]) out.push({ key: 'donate2', label: `捐钱抗金·告急倾囊（加倍：${2 * dc} 两${this.sjDonate(who, 2 * dc)[1].length ? `，你出 ${this.sjDonate(who, 2 * dc)[0]} 两` : ''}，宋战功 +${2 * (1 + this.urgentPt('song', t.f))}，宋廷 +2、金国 -2）` });
     else if (t.remote === 'song' && p.cash >= this.sjDonate(who, dc)[0]) out.push({ key: 'donate', label: `捐钱抗金（${this.sjDonate(who, dc)[1].length ? `${dc} 两，你出 ${this.sjDonate(who, dc)[0]} 两，其余由富户摊派` : `${dc} 两`}${cut('song')}${this.loyal(who) ? '，精忠报国七折' : ''}${p.hero === 'chaijin' ? '，柴大官人六折' : ''}${p.rep.shang >= SHANG_WAR_REP ? '，商帮八折' : ''}，宋战功 +${1 + this.urgentPt('song', t.f)}，宋廷 +1、金国 -1）` });
     if (t.remote === 'song' && this.canDrill(who, t.f)) out.push({ key: 'drill', label: `操练禁军（不花钱，宋战功 +${DRILL_PTS}，宋廷发饷 ${this.inf(DRILL_PAY)} 两；每场战役一次）` });
-    if (t.remote === 'jin' && p.cash >= gc) out.push({ key: 'grain', label: `献粮给金营（${gc} 两${cut('jin')}${p.hero === 'chaijin' ? '，柴大官人六折' : ''}${p.rep.shang >= SHANG_WAR_REP ? '，商帮八折' : ''}，金战功 +${1 + this.urgentPt('jin', t.f)}，金国 +1、宋廷 -1）` });
-    // 告急的一边：捐钱 / 献粮可以加倍（负责人 2026-12-13 定，12-14 简化时去掉又加回来：只有告急才有，八折价的两倍）
-    if (t.remote === 'song' && this.urgent('song', t.f) && p.cash >= this.sjDonate(who, 2 * dc)[0]) out.push({ key: 'donate2', label: `倾囊抗金（加倍：${2 * dc} 两${this.sjDonate(who, 2 * dc)[1].length ? `，你出 ${this.sjDonate(who, 2 * dc)[0]} 两` : ''}，宋战功 +${2 * (1 + this.urgentPt('song', t.f))}，宋廷 +2、金国 -2）` });
-    if (t.remote === 'jin' && this.urgent('jin', t.f) && p.cash >= 2 * gc) out.push({ key: 'grain2', label: `倾囊献粮（加倍：${2 * gc} 两，金战功 +${2 * (1 + this.urgentPt('jin', t.f))}，金国 +2、宋廷 -2）` });
+    if (t.remote === 'jin' && dbl('jin') && p.cash >= 2 * gc) out.push({ key: 'grain2', label: `献粮给金营·告急倾囊（加倍：${2 * gc} 两，金战功 +${2 * (1 + this.urgentPt('jin', t.f))}，金国 +2、宋廷 -2）` });
+    else if (t.remote === 'jin' && p.cash >= gc) out.push({ key: 'grain', label: `献粮给金营（${gc} 两${cut('jin')}${p.hero === 'chaijin' ? '，柴大官人六折' : ''}${p.rep.shang >= SHANG_WAR_REP ? '，商帮八折' : ''}，金战功 +${1 + this.urgentPt('jin', t.f)}，金国 +1、宋廷 -1）` });
     if (t.remote) return out;
     out.push({ key: 'fight', label: `${t.arrow ? '城头放箭，' : ''}抗金比武（约 ${Math.round(this.warOdds(who) * 100)}% 赢；赢了宋战功 +${2 + this.urgentPt('song', t.f)}、得 ${this.inf(WAR_FIGHT_WIN) + (p.hero === 'huarong' ? this.inf(ARROW_WAR_PAY) : 0)} 两，输了金战功 +1${this.fightLoss(who) ? `、丢 ${this.fightLoss(who)} 两` : '、不丢钱'}）` });
     if (SONG_ONLY.includes(p.hero)) return out;
@@ -302,15 +304,19 @@ export const helpMethods = {
   /** 停下第 17 步：帮宋还是帮金 */
   offerWar(this: Fuweng, who: number): StepResult {
     const opts = this.warOptions(who);
+    this.s.warMenu = undefined;
     if (!opts.length) return 'go';
     const s = this.s, { f, remote, depot } = this.warTarget(who)!;
     this.passedDepots = [];
+    // 花声望的几样也放进这个选单，第 19 步就不再问（负责人 2026-12-14）
+    const jm = this.jinMenu(who);
+    if (jm) s.warMenu = who;
     const at = depot !== undefined ? BOARD[depot].name : '';
     const far = remote === 'song' ? `路过${at}的宋军军需所，可以捐钱给宋军最吃紧的这一场。` : remote === 'jin' ? `路过${at}的金营粮台，可以给金兵最吃紧的这一场送粮。` : '';
     return this.ask({
       kind: 'war', who, ref: f.tiles[0], title: remote === 'song' ? '捐钱抗金' : remote === 'jin' ? '献粮金营' : '帮宋还是帮金',
-      text: `${far}${frontText(f)}战力条${barText(s.bar ?? BAR_START)}。${this.mapNote()}`,
-      options: [...opts, { key: 'no', label: this.warTax(who) ? `都不帮（强征军费 ${this.warTax(who)} 两）` : '不管' }],
+      text: `${far}${frontText(f)}战力条${barText(s.bar ?? BAR_START)}。${this.mapNote()}${jm ? `\n${jm.text}` : ''}`,
+      options: [...opts, ...(jm?.opts ?? []), { key: 'no', label: this.warTax(who) ? `都不做（强征军费 ${this.warTax(who)} 两）` : '不管' }],
     });
   },
 
@@ -323,8 +329,13 @@ export const helpMethods = {
 
 };
 
+/** 帮宋帮金选单里自己的几项；别的（封官、引兵、招抚……）交给金营 / 宋营那一问去办 */
+const WAR_KEYS = ['no', 'donate', 'donate2', 'grain', 'grain2', 'drill', 'fight', 'jfight', 'guide'];
+const asJin = (g: Fuweng, pr: Prompt, who: number): Prompt => ({ ...pr, kind: 'jin', ref: g.s.players[who].pos });
+
 export const warPrompt: PromptRule = {
   choose(this: Fuweng, key: string, pr: Prompt, who: number) {
+    if (!WAR_KEYS.includes(key)) return jinPrompt.choose.call(this, key, asJin(this, pr, who), who, this.s.turn);
     const s = this.s, p = s.players[who], i = pr.ref!, f = s.fronts?.[this.frontAt(i)];
     if (!f) return;
     if (key === 'no') {
@@ -452,6 +463,7 @@ export const warPrompt: PromptRule = {
     }
   },
   ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
+    if (!WAR_KEYS.includes(key)) return jinPrompt.ai!.call(this, asJin(this, pr, who), key, who, p);
     const s = this.s, f = s.fronts?.[this.frontAt(pr.ref!)];
     if (!f) return 0;
     if (key === 'no') return -this.warTax(who);
@@ -485,5 +497,9 @@ export const warPrompt: PromptRule = {
     }
     const w = this.warOdds(who);
     return heart + w * (this.inf(WAR_FIGHT_WIN) + (p.hero === 'huarong' ? this.inf(ARROW_WAR_PAY) : 0) + this.repValue(who, 'gov', 1) + this.repValue(who, 'jin', -2) + stake * 2) - (1 - w) * (this.fightLoss(who) - this.repValue(who, 'jin', -1) + stake);
+  },
+  target(this: Fuweng, pr: Prompt, key: string) {
+    if (WAR_KEYS.includes(key)) return null;
+    return jinPrompt.target!.call(this, asJin(this, pr, pr.who), key);
   },
 };
