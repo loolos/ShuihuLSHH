@@ -200,12 +200,13 @@ export const helpMethods = {
     if (t.remote === 'jin' && weak === 'jin' && p.cash >= 2 * gc) out.push({ key: 'grain2', label: `倾囊献粮（加倍：${2 * gc} 两，金战功 +${2 * (1 + this.mapBehind('jin'))}，金国 +2）` });
     if (t.remote) return out;
     out.push({ key: 'fight', label: `${t.arrow ? '城头放箭，' : ''}抗金比武（约 ${Math.round(this.warOdds(who) * 100)}% 赢；赢了宋战功 +${2 + this.mapBehind('song')}、得 ${this.inf(WAR_FIGHT_WIN) + (p.hero === 'huarong' ? this.inf(ARROW_WAR_PAY) : 0)} 两，输了金战功 +1${this.fightLoss(who) ? `、丢 ${this.fightLoss(who)} 两` : '、不丢钱'}）` });
-    if (SONG_ONLY.includes(p.hero) || t.arrow) return out;
-    // 拉锯战里两边都靠比武攒战功，不再带路（负责人 2026-12-13）
+    if (SONG_ONLY.includes(p.hero)) return out;
+    // 拉锯战里两边都靠比武攒战功，不再带路（负责人 2026-12-13）；花荣远处放箭也能助金（负责人 2026-12-14：远程比武、百发百中宋金都可用）
     if (inStale(s)) {
-      out.push({ key: 'jfight', label: `助金比武（约 ${Math.round(this.warOdds(who, 'jin') * 100)}% 赢；赢了金战功 +${2 + this.mapBehind('jin')}、金人赏 ${this.inf(WAR_FIGHT_WIN)} 两，输了宋战功 +1、丢 ${this.inf(WAR_FIGHT_LOSS)} 两）` });
+      out.push({ key: 'jfight', label: `${t.arrow ? '远处放箭，' : ''}助金比武（约 ${Math.round(this.warOdds(who, 'jin') * 100)}% 赢；赢了金战功 +${2 + this.mapBehind('jin')}、金人赏 ${this.inf(WAR_FIGHT_WIN)} 两，输了宋战功 +1、丢 ${this.inf(WAR_FIGHT_LOSS)} 两）` });
       return out;
     }
+    if (t.arrow) return out;
     out.push({ key: 'guide', label: `给金兵带路（金战功 +${this.guidePts(t.f)}${catchUp(t.f, 'jin') ? '，金兵落后多 1 点' : ''}，得 ${this.inf(WAR_GUIDE)} 两，金国 +2、宋廷 -2）` });
     return out;
   },
@@ -385,7 +386,7 @@ export const warPrompt: PromptRule = {
         const n = this.inf(WAR_FIGHT_WIN);
         this.cash(who, n);
         const got = this.heroWar('jin', 2 + this.mapBehind('jin'), who, f);
-        this.event(who, '助金', `${p.name}在${names}替金兵冲阵，杀退一路宋军（${how}），金人赏了 ${n} 两，${got}（这一场宋 ${pts(f.song)} : 金 ${pts(f.jin)}）。`);
+        this.event(who, '助金', `${p.name}在${names}替金兵冲阵，${p.hero === 'huarong' ? '张弓放箭，射退一路宋军' : '杀退一路宋军'}（${how}），金人赏了 ${n} 两，${got}（这一场宋 ${pts(f.song)} : 金 ${pts(f.jin)}）。`);
         this.repFx(who, 'jin', 1);
         this.repFx(who, 'gov', -2);
       } else {
