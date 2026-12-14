@@ -230,6 +230,12 @@ export const helpMethods = {
     return { add, parts };
   },
   /** 拉锯战里战力条上弱的一边（0 时没有） */
+  /** 某一边落后很多（江湖奇遇用；负责人 2026-12-14）：战力条偏另一边 JIN_WEAK_BAR 以上，或全图地盘少 MAP_GAP 块以上 */
+  behindSide(this: Fuweng, side: 'song' | 'jin'): boolean {
+    if (!inJk(this.s)) return false;
+    const b = this.s.bar ?? BAR_START;
+    return (side === 'song' ? b <= -JIN_WEAK_BAR : b >= JIN_WEAK_BAR) || this.mapBehind(side) > 0;
+  },
   weakSide(this: Fuweng): 'song' | 'jin' | null {
     if (!inStale(this.s)) return null;
     const b = this.s.bar ?? BAR_START;
