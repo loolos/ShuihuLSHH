@@ -1158,7 +1158,10 @@ describe('水浒大富翁 · 抗金降金', () => {
     for (const i of five) z[i] = 'song';
     g.s.zone = { ...g.s.zone, ...z };
     expect(depotsOf(g.s, 'song').sort()).toEqual([...five].sort());
-    // 金一座都没有：用金区最值钱的州县
+    // 金一座都没有：满江红前 12 个回合不补，第 13 个回合起用金区最值钱的州县（负责人 2026-12-14）
+    g.s.round = 108;
+    expect(depotsOf(g.s, 'jin')).toEqual([]);
+    g.s.round = 109;
     const jinTowns = BOARD.map((_, i) => i).filter((i) => BOARD[i].kind === 'town' && lotZone(g.s, i) === 'jin');
     if (jinTowns.length) {
       const d = depotsOf(g.s, 'jin');
