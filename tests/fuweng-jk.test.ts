@@ -1536,3 +1536,21 @@ describe('满江红拿人领赏', () => {
     expect(g.bountyPay(1, song, st)).toBe(g.starPay(BOUNTY_PER_STAR, st));
   });
 });
+
+describe('花荣远程比武宋金都可用', () => {
+  it('拉锯战里 5 格内既能抗金比武也能助金比武', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 11, board: 'big', jk: 'late' });
+    const i = g.s.players.findIndex((p) => p.hero === 'songjiang');
+    g.s.players[i].hero = 'huarong';
+    const f = g.newFront([BIG_BOARD.findIndex((t) => t.name === '东京')], 'jin', 'jin', '测试');
+    g.s.fronts = [f];
+    g.s.stale = true;
+    g.s.players[i].pos = (f.tiles[0] + 4) % BIG_BOARD.length;
+    const keys = g.warOptions(i).map((o) => o.key);
+    expect(keys).toContain('fight');
+    expect(keys).toContain('jfight');
+    expect(keys).not.toContain('guide');
+    g.s.stale = false;
+    expect(g.warOptions(i).map((o) => o.key)).not.toContain('jfight');
+  });
+});
