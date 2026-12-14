@@ -39,7 +39,7 @@ export function depotsOf(s: GameState, side: 'song' | 'jin'): number[] {
   return towns.slice(0, 1);
 }
 /** 出手（银两跟着物价）：捐钱宋 +1；比武赢了宋 +2、得赏，输了金 +1、丢钱；带路金 +2、得赏；献粮金 +1 */
-export const WAR_DONATE = 250, WAR_GUIDE = 90, WAR_GRAIN = 50;
+export const WAR_DONATE = 250, WAR_GUIDE = 90, WAR_GRAIN = 75;
 /**
  * 告急（负责人 2026-12-14：原来四套落后追赶合成一条，门槛提高）：这一边满足任一条就算告急——
  * 这一场战功落后 URGENT_GAP 点以上；全图能买的地比对方少 MAP_GAP 块以上；拉锯战里战力条偏对方 URGENT_BAR 以上。
@@ -195,10 +195,10 @@ export const helpMethods = {
     if (t.remote === 'song' && alms !== null && alms !== who) out.push({ key: 'donate', label: `募化军粮（${s.players[alms].name}出 ${dc} 两，他商帮 +1；宋战功 +${1 + this.urgentPt('song', t.f)}，宋廷 +1、金国 -1）` });
     else if (t.remote === 'song' && p.cash >= this.sjDonate(who, dc)[0]) out.push({ key: 'donate', label: `捐钱抗金（${this.sjDonate(who, dc)[1].length ? `${dc} 两，你出 ${this.sjDonate(who, dc)[0]} 两，其余由富户摊派` : `${dc} 两`}${cut('song')}${this.loyal(who) ? '，精忠报国七折' : ''}${p.hero === 'chaijin' ? '，柴大官人六折' : ''}，宋战功 +${1 + this.urgentPt('song', t.f)}，宋廷 +1、金国 -1）` });
     if (t.remote === 'song' && this.canDrill(who, t.f)) out.push({ key: 'drill', label: `操练禁军（不花钱，宋战功 +${DRILL_PTS}，宋廷发饷 ${this.inf(DRILL_PAY)} 两；每场战役一次）` });
-    if (t.remote === 'jin' && p.cash >= gc) out.push({ key: 'grain', label: `献粮给金营（${gc} 两${cut('jin')}${p.hero === 'chaijin' ? '，柴大官人六折' : ''}，金战功 +${1 + this.urgentPt('jin', t.f)}，金国 +1）` });
+    if (t.remote === 'jin' && p.cash >= gc) out.push({ key: 'grain', label: `献粮给金营（${gc} 两${cut('jin')}${p.hero === 'chaijin' ? '，柴大官人六折' : ''}，金战功 +${1 + this.urgentPt('jin', t.f)}，金国 +1、宋廷 -1）` });
     // 告急的一边：捐钱 / 献粮可以加倍（负责人 2026-12-13 定，12-14 简化时去掉又加回来：只有告急才有，八折价的两倍）
     if (t.remote === 'song' && this.urgent('song', t.f) && p.cash >= this.sjDonate(who, 2 * dc)[0]) out.push({ key: 'donate2', label: `倾囊抗金（加倍：${2 * dc} 两${this.sjDonate(who, 2 * dc)[1].length ? `，你出 ${this.sjDonate(who, 2 * dc)[0]} 两` : ''}，宋战功 +${2 * (1 + this.urgentPt('song', t.f))}，宋廷 +2、金国 -2）` });
-    if (t.remote === 'jin' && this.urgent('jin', t.f) && p.cash >= 2 * gc) out.push({ key: 'grain2', label: `倾囊献粮（加倍：${2 * gc} 两，金战功 +${2 * (1 + this.urgentPt('jin', t.f))}，金国 +2）` });
+    if (t.remote === 'jin' && this.urgent('jin', t.f) && p.cash >= 2 * gc) out.push({ key: 'grain2', label: `倾囊献粮（加倍：${2 * gc} 两，金战功 +${2 * (1 + this.urgentPt('jin', t.f))}，金国 +2、宋廷 -2）` });
     if (t.remote) return out;
     out.push({ key: 'fight', label: `${t.arrow ? '城头放箭，' : ''}抗金比武（约 ${Math.round(this.warOdds(who) * 100)}% 赢；赢了宋战功 +${2 + this.urgentPt('song', t.f)}、得 ${this.inf(WAR_FIGHT_WIN) + (p.hero === 'huarong' ? this.inf(ARROW_WAR_PAY) : 0)} 两，输了金战功 +1${this.fightLoss(who) ? `、丢 ${this.fightLoss(who)} 两` : '、不丢钱'}）` });
     if (SONG_ONLY.includes(p.hero)) return out;
@@ -344,6 +344,7 @@ export const warPrompt: PromptRule = {
       const how = this.heroWar('jin', 2 * (1 + this.urgentPt('jin', f)), who);
       this.event(who, '倾囊献粮', `${p.name}见金兵告急，加倍给金营送了 ${n} 两的粮草，${how}。`);
       this.repFx(who, 'jin', 2);
+      this.repFx(who, 'gov', -2);
       return;
     }
     if (key === 'donate') {
@@ -386,6 +387,7 @@ export const warPrompt: PromptRule = {
       const how = this.heroWar('jin', 1 + this.urgentPt('jin', f), who);
       this.event(who, '献粮金营', `${p.name}给金营送了 ${n} 两的粮草，${how}。`);
       this.repFx(who, 'jin', 1);
+      this.repFx(who, 'gov', -1); // 负责人 2026-12-14：献粮也扣宋廷，跟捐钱对称
     } else if (key === 'jfight') {
       const x = this.sureShot(who, this.die()), y = this.die(), { add, parts } = this.jinBonus(who), army = this.warArmy();
       this.beats.push({
@@ -461,12 +463,12 @@ export const warPrompt: PromptRule = {
     const heart = (WAR_HEART[p.hero] ?? 0) * WAR_HEART_PT + (s.bar ?? 0) * WAR_TREND_PT + (zoneHere === 'song' ? WAR_ZONE_PT : zoneHere === 'jin' ? -WAR_ZONE_PT : 0);
     const dc = this.warCost(f, 'donate', who), gc = this.warCost(f, 'grain', who), alms = this.almsFrom(who, dc);
     if (key === 'drill') return heart + this.inf(DRILL_PAY) + 40 + stake;
-    if (key === 'grain2') return -heart * 1.5 - 2 * gc * poor(2 * gc) + this.repValue(who, 'jin', 2) - stake * 1.5;
+    if (key === 'grain2') return -heart * 1.5 - 2 * gc * poor(2 * gc) + this.repValue(who, 'jin', 2) + this.repValue(who, 'gov', -2) - stake * 1.5;
     if (key === 'donate2') { const o = this.sjDonate(who, 2 * dc)[0]; return heart * 1.5 - o * poor(o) + this.repValue(who, 'gov', 2) + this.repValue(who, 'jin', -2) + stake * 1.5; }
     if (key === 'donate' && alms !== null && alms !== who) return heart + 30 + this.repValue(who, 'gov', 1) + this.repValue(who, 'jin', -1) + stake;
     if (key === 'donate') return heart - this.sjDonate(who, dc)[0] * poor(this.sjDonate(who, dc)[0]) + this.repValue(who, 'gov', 1) + this.repValue(who, 'jin', -1) + stake;
     if (key === 'guide') return -heart + this.guidePay(f) + this.repValue(who, 'jin', this.guideRep(f)) + this.repValue(who, 'gov', -2) - stake * 2;
-    if (key === 'grain') return -heart - gc * poor(gc) + this.repValue(who, 'jin', 1) - stake;
+    if (key === 'grain') return -heart - gc * poor(gc) + this.repValue(who, 'jin', 1) + this.repValue(who, 'gov', -1) - stake;
     if (key === 'jfight') {
       const wj = this.warOdds(who, 'jin');
       return -heart + wj * (this.inf(WAR_FIGHT_WIN) + this.repValue(who, 'jin', 1) + this.repValue(who, 'gov', -2) - stake * 2) - (1 - wj) * (this.inf(WAR_FIGHT_LOSS) - this.repValue(who, 'gov', -1) - stake);

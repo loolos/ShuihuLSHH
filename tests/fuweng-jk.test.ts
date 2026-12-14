@@ -1189,6 +1189,11 @@ describe('水浒大富翁 · 抗金降金', () => {
     g.passedDepots = [at('蓟州')];
     p.pos = at('揭阳镇');
     expect(keys(g, 1).filter((k) => k !== 'grain2')).toEqual(['grain']);
+    // 献粮也扣宋廷（负责人 2026-12-14）
+    g.offerWar(1);
+    const gv0 = p.rep.gov, jv0 = p.rep.jin;
+    pick(g, 'grain');
+    expect([p.rep.gov - gv0, p.rep.jin - jv0]).toEqual([-1, 1]);
     g.passedDepots = [];
     p.pos = gt;
     // 战区附近只能真去打：比武、带路（负责人 2026-12-11）
