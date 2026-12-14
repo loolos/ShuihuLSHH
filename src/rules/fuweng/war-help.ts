@@ -6,7 +6,7 @@ import type { Fuweng } from './game.ts';
 import { HERO_POWER, type HeroId } from './heroes.ts';
 import type { Player, Prompt, PromptRule, StepResult } from './types.ts';
 import { BAR_MAX, BAR_START, barText, type Front, frontText, JIN_KEEP, LULIN_KEEP, pts } from './war.ts';
-import { inJk, inStale, JK_PHASES, lotZone, zoneOf } from './zones.ts';
+import { inJk, inStale, JK_PHASES, JK_START, lotZone, zoneOf } from './zones.ts';
 
 /** 好汉每出 1 点战功，战力条往那边走多少（负责人 2026-12-11：好汉做的事都推战力条） */
 export const BAR_PER_PT = 0.1;
@@ -30,10 +30,11 @@ export const SONG_DEPOTS = ['大名府', '东京', '江州'], JIN_DEPOTS = ['蓟
 export const WAR_DEPOTS = [...SONG_DEPOTS, ...JIN_DEPOTS];
 
 /** 这一边现在的军需所（负责人 2026-12-14：两边都至少一个）：上面五座城归谁就是谁的；
- *  一座都没有时，用那一区最值钱的州县当临时军需所 */
+ *  一座都没有时，满江红第 DEPOT_FILL_AFTER 回合以后才用那一区最值钱的州县当临时军需所（负责人 2026-12-14） */
+export const DEPOT_FILL_AFTER = 12;
 export function depotsOf(s: GameState, side: 'song' | 'jin'): number[] {
   const own = BOARD.map((_, i) => i).filter((i) => WAR_DEPOTS.includes(BOARD[i].name) && lotZone(s, i) === side);
-  if (own.length) return own;
+  if (own.length || s.round - JK_START < DEPOT_FILL_AFTER) return own;
   const towns = BOARD.map((_, i) => i).filter((i) => BOARD[i].kind === 'town' && lotZone(s, i) === side)
     .sort((a, b) => (BOARD[b].price ?? 0) - (BOARD[a].price ?? 0) || a - b);
   return towns.slice(0, 1);
