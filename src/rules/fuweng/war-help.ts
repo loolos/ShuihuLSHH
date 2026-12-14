@@ -198,14 +198,14 @@ export const helpMethods = {
     const out: { key: string; label: string }[] = [];
     const dc = this.warCost(t.f, 'donate', who), gc = this.warCost(t.f, 'grain', who), cut = (side: 'song' | 'jin') => (this.urgent(side, t.f) ? `，${side === 'song' ? '宋军' : '金兵'}告急八折` : '');
     const alms = this.almsFrom(who, dc);
-    // 告急的一边不再单列倾囊：钱够就直接加倍（两倍钱、两倍战功和声望），不够就照常（负责人 2026-12-14 简化）
+    // 告急的一边多一个倾囊加倍（两倍钱、两倍战功和声望），照常捐一份也还在（负责人 2026-12-14：先简化成只剩加倍，又要求两个都留）
     const dbl = (side: 'song' | 'jin') => this.urgent(side, t.f);
     if (t.remote === 'song' && alms !== null && alms !== who) out.push({ key: 'donate', label: `募化军粮（${s.players[alms].name}出 ${dc} 两，他商帮 +1；宋战功 +${1 + this.urgentPt('song', t.f)}，宋廷 +1、金国 -1）` });
-    else if (t.remote === 'song' && dbl('song') && p.cash >= this.sjDonate(who, 2 * dc)[0]) out.push({ key: 'donate2', label: `捐钱抗金·告急倾囊（加倍：${2 * dc} 两${this.sjDonate(who, 2 * dc)[1].length ? `，你出 ${this.sjDonate(who, 2 * dc)[0]} 两` : ''}，宋战功 +${2 * (1 + this.urgentPt('song', t.f))}，宋廷 +2、金国 -2）` });
     else if (t.remote === 'song' && p.cash >= this.sjDonate(who, dc)[0]) out.push({ key: 'donate', label: `捐钱抗金（${this.sjDonate(who, dc)[1].length ? `${dc} 两，你出 ${this.sjDonate(who, dc)[0]} 两，其余由富户摊派` : `${dc} 两`}${cut('song')}${this.loyal(who) ? '，精忠报国七折' : ''}${p.hero === 'chaijin' ? '，柴大官人五折' : ''}${p.rep.shang >= SHANG_WAR_REP ? '，商帮八折' : ''}，宋战功 +${1 + this.urgentPt('song', t.f)}，宋廷 +1、金国 -1）` });
+    if (t.remote === 'song' && (alms === null || alms === who) && dbl('song') && p.cash >= this.sjDonate(who, 2 * dc)[0]) out.push({ key: 'donate2', label: `倾囊抗金（加倍：${2 * dc} 两${this.sjDonate(who, 2 * dc)[1].length ? `，你出 ${this.sjDonate(who, 2 * dc)[0]} 两` : ''}，宋战功 +${2 * (1 + this.urgentPt('song', t.f))}，宋廷 +2、金国 -2）` });
     if (t.remote === 'song' && this.canDrill(who, t.f)) out.push({ key: 'drill', label: `操练禁军（不花钱，宋战功 +${DRILL_PTS}，宋廷发饷 ${this.inf(DRILL_PAY)} 两；每场战役一次）` });
-    if (t.remote === 'jin' && dbl('jin') && p.cash >= 2 * gc) out.push({ key: 'grain2', label: `献粮给金营·告急倾囊（加倍：${2 * gc} 两，金战功 +${2 * (1 + this.urgentPt('jin', t.f))}，金国 +2、宋廷 -2）` });
-    else if (t.remote === 'jin' && p.cash >= gc) out.push({ key: 'grain', label: `献粮给金营（${gc} 两${cut('jin')}${p.hero === 'chaijin' ? '，柴大官人五折' : ''}${p.rep.shang >= SHANG_WAR_REP ? '，商帮八折' : ''}，金战功 +${1 + this.urgentPt('jin', t.f)}，金国 +1、宋廷 -1）` });
+    if (t.remote === 'jin' && p.cash >= gc) out.push({ key: 'grain', label: `献粮给金营（${gc} 两${cut('jin')}${p.hero === 'chaijin' ? '，柴大官人五折' : ''}${p.rep.shang >= SHANG_WAR_REP ? '，商帮八折' : ''}，金战功 +${1 + this.urgentPt('jin', t.f)}，金国 +1、宋廷 -1）` });
+    if (t.remote === 'jin' && dbl('jin') && p.cash >= 2 * gc) out.push({ key: 'grain2', label: `倾囊献粮（加倍：${2 * gc} 两，金战功 +${2 * (1 + this.urgentPt('jin', t.f))}，金国 +2、宋廷 -2）` });
     if (t.remote) return out;
     out.push({ key: 'fight', label: `${t.arrow ? '城头放箭，' : ''}抗金比武（约 ${Math.round(this.warOdds(who) * 100)}% 赢；赢了宋战功 +${2 + this.urgentPt('song', t.f)}、得 ${this.inf(WAR_FIGHT_WIN) + (p.hero === 'huarong' ? this.inf(ARROW_WAR_PAY) : 0)} 两，输了金战功 +1${this.fightLoss(who) ? `、丢 ${this.fightLoss(who)} 两` : '、不丢钱'}）` });
     if (SONG_ONLY.includes(p.hero)) return out;

@@ -1191,10 +1191,9 @@ describe('水浒大富翁 · 抗金降金', () => {
     g.s.zone = { ...g.s.zone, [at('蓟州')]: 'jin' };
     g.passedDepots = [at('蓟州')];
     p.pos = at('揭阳镇');
-    // 金告急时献粮直接加倍（grain2），不再另列一项（负责人 2026-12-14）
-    const gk = keys(g, 1);
-    expect(gk.length).toBe(1);
-    expect(['grain', 'grain2']).toContain(gk[0]);
+    // 金告急时多一个倾囊献粮（grain2），照常一份还在（负责人 2026-12-14）
+    const gk = keys(g, 1).filter((k) => k !== 'grain2');
+    expect(gk).toEqual(['grain']);
     // 献粮也扣宋廷（负责人 2026-12-14）
     g.offerWar(1);
     const gv0 = p.rep.gov, jv0 = p.rep.jin, mul = gk[0] === 'grain2' ? 2 : 1;
@@ -1520,8 +1519,8 @@ describe('水浒大富翁 · 抗金降金', () => {
     f.song = 0; f.jin = 0;
     expect(keys(g, 1)).toEqual(['donate']);
     f.jin = 4;
-    // 告急：捐钱直接加倍，不再另列（负责人 2026-12-14）
-    expect(keys(g, 1)).toEqual(['donate2']);
+    // 告急：照常一份和倾囊加倍都有（负责人 2026-12-14）
+    expect(keys(g, 1)).toEqual(['donate', 'donate2']);
     const label = g.warOptions(1).find((o) => o.key === 'donate2')!.label;
     expect(label).toContain(`${2 * g.warCost(f, 'donate', 1)} 两`);
     expect(g.warCost(f, 'donate', 1)).toBe(Math.round(g.inf(WAR_DONATE) * 0.8 / 5) * 5);
