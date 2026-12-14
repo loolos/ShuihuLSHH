@@ -1,6 +1,6 @@
 // 水浒大富翁·靖康以后（§15.43）
 import { describe, expect, it } from 'vitest';
-import { STALE_DOUBLE_BAR, WAR_GRAIN, SINK_PAY, DRILL_PAY, DRILL_PTS, SONGJIANG_POT, BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, JK_HERO_START, ALMS_GAP, ZHAOFU_COST, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
+import { STALE_DOUBLE_BAR, WAR_GRAIN, WAR_GUIDE, SINK_PAY, DRILL_PAY, DRILL_PTS, SONGJIANG_POT, BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, JK_HERO_START, ALMS_GAP, ZHAOFU_COST, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
 
 const seats = (n: number) => (['songjiang', 'wusong', 'linchong', 'luzhishen', 'wuyong', 'daizong', 'shiqian', 'chaijin'] as const).slice(0, n).map((hero) => ({ hero, human: false }));
 
@@ -663,6 +663,8 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     const mb = g.mapBehind('jin');
     expect(g.warCost(f, 'donate')).toBe(g.inf(WAR_DONATE));
     expect(g.guidePts(f)).toBe(2 + mb);
+    expect(g.guideRep(f)).toBe(2);
+    expect(g.guidePay(f)).toBe(g.inf(WAR_GUIDE));
     f.jin = 3;
     expect(g.warCost(f, 'donate')).toBe(Math.round(g.inf(WAR_DONATE) * 0.8 / 5) * 5);
     expect(g.warCost(f, 'grain')).toBe(g.inf(WAR_GRAIN));
@@ -672,6 +674,8 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     f.song = 5; f.jin = 1;
     expect(g.warBonus(0).parts).not.toContain('前线告急 +1');
     expect(g.guidePts(f)).toBe(3 + mb);
+    expect(g.guideRep(f)).toBe(3);
+    expect(g.guidePay(f)).toBe(Math.round(g.inf(WAR_GUIDE) * 1.3 / 5) * 5);
     expect(g.warCost(f, 'grain')).toBe(Math.round(g.inf(WAR_GRAIN) * 0.8 / 5) * 5);
     f.song = 7; f.jin = 1;
     expect(g.warCost(f, 'grain')).toBe(Math.round(g.inf(WAR_GRAIN) * 0.5 / 5) * 5);
@@ -1315,6 +1319,9 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(g.jinBonus(0).parts.join()).toContain('金兵告急');
     g.s.bar = 2;
     expect(g.jinBonus(0).parts.join()).not.toContain('金兵告急');
+    expect(g.warBonus(0).parts.join()).not.toContain('宋军告急');
+    g.s.bar = -4;
+    expect(g.warBonus(0).parts.join()).toContain('宋军告急');
     g.s.stale = false;
     expect(g.weakSide()).toBe(null);
   });

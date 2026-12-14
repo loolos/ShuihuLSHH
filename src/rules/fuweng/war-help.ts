@@ -35,6 +35,8 @@ export const WAR_DONATE = 250, WAR_GUIDE = 90, WAR_GRAIN = 50;
  *  捐钱、献粮打折（catchPrice），比武 +1「前线告急」，带路金战功多 1 点 */
 export const CATCH_GAP = 2, CATCH_PRICE = 0.5;
 /** 负责人 2026-12-13：落后 CATCH_GAP 点以上只打 CATCH_PRICE_LOW 八折，落后 CATCH_DEEP 点以上才半价 */
+/** 带路时这一场金落后 CATCH_GAP 点以上，赏银多几成（负责人 2026-12-14） */
+export const GUIDE_CATCH_PAY = 0.3;
 export const CATCH_PRICE_LOW = 0.8, CATCH_DEEP = 6;
 /** 捐钱 / 献粮这一场落后的折扣，1 是不打折 */
 export function catchPrice(f: Front, side: 'song' | 'jin'): number {
@@ -205,7 +207,7 @@ export const helpMethods = {
       return out;
     }
     if (t.arrow) return out;
-    out.push({ key: 'guide', label: `给金兵带路（金战功 +${this.guidePts(t.f)}${catchUp(t.f, 'jin') ? '，金兵落后多 1 点' : ''}，得 ${this.inf(WAR_GUIDE)} 两，金国 +2、宋廷 -2）` });
+    out.push({ key: 'guide', label: `给金兵带路（金战功 +${this.guidePts(t.f)}${catchUp(t.f, 'jin') ? '，金兵落后：战功、金国各多 1，赏银多三成' : ''}，得 ${this.guidePay(t.f)} 两，金国 +${this.guideRep(t.f)}、宋廷 -2）` });
     return out;
   },
 
@@ -223,6 +225,8 @@ export const helpMethods = {
     const t = this.warTarget(who);
     put('前线告急', t && !t.remote && catchUp(t.f, 'song') ? 1 : 0);
     put('精忠报国', this.loyal(who) ? 1 : 0);
+    // 负责人 2026-12-14：跟「金兵告急」对称，拉锯战战力条偏金 JIN_WEAK_BAR 以上，宋军派兵接应
+    put('宋军告急', inStale(this.s) && (this.s.bar ?? BAR_START) <= -JIN_WEAK_BAR ? 1 : 0);
     return { add, parts };
   },
   /** 拉锯战里战力条上弱的一边（0 时没有） */
@@ -260,6 +264,13 @@ export const helpMethods = {
   },
   guidePts(this: Fuweng, f: Front): number {
     return (catchUp(f, 'jin') ? 3 : 2) + this.mapBehind('jin');
+  },
+  /** 带路得的赏银、金国声望：这一场金落后 CATCH_GAP 点以上，赏银多 GUIDE_CATCH_PAY、金国另 +1（负责人 2026-12-14） */
+  guidePay(this: Fuweng, f: Front): number {
+    return catchUp(f, 'jin') ? Math.round((this.inf(WAR_GUIDE) * (1 + GUIDE_CATCH_PAY)) / 5) * 5 : this.inf(WAR_GUIDE);
+  },
+  guideRep(this: Fuweng, f: Front): number {
+    return catchUp(f, 'jin') ? 3 : 2;
   },
   warArmy(this: Fuweng): number {
     return JIN_ARMY[Math.max(1, Math.min(3, JK_PHASES.filter((r) => this.s.round >= r).length))];
@@ -358,11 +369,11 @@ export const warPrompt: PromptRule = {
       const how = this.heroWar('song', DRILL_PTS, who);
       this.event(who, '操练禁军', `${p.name}在${BOARD[p.pos].name}的校场操练禁军，八十万禁军教头的枪棒一传，新兵都像了样子。宋廷发饷 ${n} 两，${how}。`);
     } else if (key === 'guide') {
-      const n = this.inf(WAR_GUIDE);
+      const n = this.guidePay(f), r = this.guideRep(f);
       this.cash(who, n);
       const how = this.heroWar('jin', this.guidePts(f), who, f);
-      this.event(who, '带路降金', `${p.name}给打${names}的金兵带路，指点宋军的虚实，金人赏了 ${n} 两，${how}（这一场宋 ${pts(f.song)} : 金 ${pts(f.jin)}）。`);
-      this.repFx(who, 'jin', 2);
+      this.event(who, '带路降金', `${p.name}给打${names}的金兵带路，指点宋军的虚实，金人赏了 ${n} 两${catchUp(f, 'jin') ? '（金兵落后，重赏）' : ''}，${how}（这一场宋 ${pts(f.song)} : 金 ${pts(f.jin)}）。`);
+      this.repFx(who, 'jin', r);
       this.repFx(who, 'gov', -2);
     } else if (key === 'grain') {
       const n = this.warCost(f, 'grain', who);
@@ -447,7 +458,7 @@ export const warPrompt: PromptRule = {
     if (key === 'drill') return heart + this.inf(DRILL_PAY) + 40 + stake;
     if (key === 'donate' && alms !== null && alms !== who) return heart + 30 + this.repValue(who, 'gov', 1) + this.repValue(who, 'jin', -1) + stake;
     if (key === 'donate') return heart - this.sjDonate(who, dc)[0] * poor(this.sjDonate(who, dc)[0]) + this.repValue(who, 'gov', 1) + this.repValue(who, 'jin', -1) + stake;
-    if (key === 'guide') return -heart + this.inf(WAR_GUIDE) + this.repValue(who, 'jin', 2) + this.repValue(who, 'gov', -2) - stake * 2;
+    if (key === 'guide') return -heart + this.guidePay(f) + this.repValue(who, 'jin', this.guideRep(f)) + this.repValue(who, 'gov', -2) - stake * 2;
     if (key === 'grain') return -heart - gc * poor(gc) + this.repValue(who, 'jin', 1) - stake;
     if (key === 'grain2') return -heart * 1.5 - 2 * gc * poor(2 * gc) + this.repValue(who, 'jin', 2) - stake * 1.5;
     if (key === 'donate2') { const o = this.sjDonate(who, 2 * dc)[0]; return heart * 1.5 - o * poor(o) + this.repValue(who, 'gov', 2) + this.repValue(who, 'jin', -2) + stake * 1.5; }
