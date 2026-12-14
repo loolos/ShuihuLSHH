@@ -1,6 +1,6 @@
 // 水浒大富翁·靖康以后（§15.43）
 import { describe, expect, it } from 'vitest';
-import { depotsOf, lotZone, JIN_LURE_PTS, AID_PAY, CARDS, BOARD, STALE_DOUBLE_BAR, WAR_GRAIN, WAR_GUIDE, SINK_PAY, DRILL_PAY, DRILL_PTS, SONGJIANG_POT, BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, JK_HERO_START, ALMS_GAP, ZHAOFU_COST, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
+import { JIN_CONVOY_PTS, STALE_GIVE, JIN_LURE_REP, depotsOf, lotZone, JIN_LURE_PTS, AID_PAY, CARDS, BOARD, STALE_DOUBLE_BAR, WAR_GRAIN, WAR_GUIDE, SINK_PAY, DRILL_PAY, DRILL_PTS, SONGJIANG_POT, BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, JK_HERO_START, ALMS_GAP, ZHAOFU_COST, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
 
 const seats = (n: number) => (['songjiang', 'wusong', 'linchong', 'luzhishen', 'wuyong', 'daizong', 'shiqian', 'chaijin'] as const).slice(0, n).map((hero) => ({ hero, human: false }));
 
@@ -1504,7 +1504,7 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(g.fightPower(f).dParts.join(' ')).not.toContain('金兵押运');
   });
 
-  it('金纲送到记金战功 +2', () => {
+  it('金纲送到记金战功（跟前线军饷一样 3 点）', () => {
     const g = new Fuweng({ seats: seats(4), rounds: 0, seed: 5, board: 'big', jk: 'late' });
     g.s.round = JK_START + 5;
     expect(g.s.fronts!.length).toBeGreaterThan(0);
@@ -1512,7 +1512,7 @@ describe('水浒大富翁 · 抗金降金', () => {
     const j0 = sum();
     g.s.players[1].convoy = { m: MISSIONS.findIndex((x) => x.jin), left: 3 } as never;
     g.deliver(1);
-    expect(sum()).toBeCloseTo(j0 + 2);
+    expect(sum()).toBeCloseTo(j0 + JIN_CONVOY_PTS);
   });
 
   it('劫纲得手：主犯记帮的那边战功和声望', () => {
@@ -1689,3 +1689,30 @@ describe('花荣远程比武宋金都可用', () => {
     expect(g.warOptions(i).map((o) => o.key)).not.toContain('jfight');
   });
 });
+describe('拉锯战两边一样（负责人 2026-12-14）', () => {
+  it('捐钱献粮同价、引兵门槛一样、绿林不加抗金比武、收复时宋廷 +2 保住其余贱卖', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 31, board: 'big', jk: 'late' });
+    g.s.stale = true;
+    g.s.fronts = [];
+    const gt = BIG_BOARD.findIndex((t) => t.name === '高唐州');
+    const f = g.newFront([gt], 'song', 'song', '测试');
+    g.s.fronts.push(f);
+    const price = (side: 'song' | 'jin') => (g.urgent(side, f) ? Math.round((g.inf(STALE_GIVE) * 0.8) / 5) * 5 : g.inf(STALE_GIVE));
+    expect(g.warCost(f, 'donate')).toBe(price('song'));
+    expect(g.warCost(f, 'grain')).toBe(price('jin'));
+    expect(JIN_LURE_REP).toBe(3);
+    const p = g.s.players[1];
+    p.hero = 'linchong'; p.rep.lulin = 4; p.drunk = undefined;
+    expect(g.warBonus(1).parts.join()).not.toContain('义军接应');
+    g.s.owner[gt] = 1;
+    p.rep.gov = 2; p.rep.jin = 0;
+    expect(g.keepsLot(f, gt)).toBe(true);
+    p.rep.gov = 1; p.rep.jin = 3;
+    expect(g.keepsLot(f, gt)).toBe(false);
+    const c = p.cash, back = g.warSellValue(gt);
+    g.settleFront(f, true);
+    expect(p.cash - c).toBe(back);
+    expect(g.s.owner[gt]).toBe(null);
+  });
+});
+

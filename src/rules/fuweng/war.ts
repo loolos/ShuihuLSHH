@@ -297,6 +297,8 @@ export const frontMethods = {
     const o = this.s.owner[i];
     if (o === null) return false;
     const r = this.s.players[o].rep;
+    // 拉锯战两边一样（负责人 2026-12-14）：新主那边声望 +2 以上保住，其余照样贱卖，不再充公
+    if (inStale(this.s) && f.to === 'song') return r.gov >= JIN_KEEP;
     return f.to === 'jin' ? r.jin >= JIN_KEEP : f.to === 'free' ? r.lulin >= LULIN_KEEP : r.jin < JIN_KEEP && r.gov >= 0;
   },
 
@@ -343,16 +345,18 @@ export const frontMethods = {
         const keep = this.keepsLot(f, i);
         if (keep && f.to === 'jin') { kept.push(i); lines.push(`${p.name}早跟金人交好（金国 +${JIN_KEEP} 以上），${BOARD[i].name}献地保产，地还是他的`); continue; }
         if (keep && f.to === 'free') { lines.push(`${p.name}有山寨兄弟护着（绿林 +${LULIN_KEEP} 以上），${BOARD[i].name}保住了`); continue; }
+        if (keep && inStale(s)) { kept.push(i); lines.push(`${p.name}早跟宋廷交好（宋廷 +${JIN_KEEP} 以上），${BOARD[i].name}回到宋区，地还是他的`); continue; }
         if (keep) { lines.push(`${p.name}的${BOARD[i].name}回到宋区，地还是他的`); continue; }
         // 保不住的自动变卖：拿回地价加剩下的楼钱的一半（负责人 2026-12-11）；附逆的充公不给
-        const back = f.to === 'song' ? 0 : this.warSellValue(i);
+        const fuNi = f.to === 'song' && !inStale(s);
+        const back = fuNi ? 0 : this.warSellValue(i);
         // 抚恤：虽败犹荣时宋廷 +2 以上的地主另给地价一半；和贱卖合成一笔「朝廷照价收购」（负责人 2026-12-13，钱数不变）
         const aid = (f.to === 'jin' || freed) && aidPct && p.rep.gov >= SONG_AID ? Math.round((BOARD[i].price! * aidPct) / 5) * 5 : 0;
         const lost = this.ruinLot(i);
         ruined.push(i);
         lines.push(lost + (aid ? `，朝廷照价收购，付给${p.name} ${back + aid} 两（宋廷 +${SONG_AID} 以上、守军战功领先：地价全额加楼钱一半）` : back ? `，${p.name}趁早贱卖拿回 ${back} 两` : ''));
         if (back + aid) this.cash(o, back + aid);
-        if (f.to === 'song') { lines.push(`${p.name}附逆，地被充公`); this.repFx(o, 'gov', -1); }
+        if (fuNi) { lines.push(`${p.name}附逆，地被充公`); this.repFx(o, 'gov', -1); }
       }
     }
     // 沦陷战金兵大胜（领先 BIG_WIN 以上，负责人 2026-12-12；原来金不落后就算）：离战区最近的一块宋区地也乱了，变成无主区（负责人 2026-12-11）；地主照旧，只换归属

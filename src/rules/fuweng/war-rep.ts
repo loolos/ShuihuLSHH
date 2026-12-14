@@ -19,7 +19,7 @@ export const JIN_BUILD_COST = 1;
 /** 掳掠一次算的金战功（平分给在打的战役；负责人 2026-12-12） */
 export const JIN_LOOT_PTS = 1;
 export const JIN_OFFICIAL_REP = 3, JIN_OFFICIAL_COST = 2, JIN_OFFICIAL_MONTHS = 6, JIN_OFFICIAL_CUT = 0.1;
-export const JIN_LURE_REP = 4, JIN_LURE_COST = 3, JIN_LURE_PTS = 5;
+export const JIN_LURE_REP = 3, JIN_LURE_COST = 3, JIN_LURE_PTS = 5;
 /** 请宋军北伐的门槛（负责人 2026-12-12 从 +4 降到 +3） */
 export const SONG_LURE_REP = 3;
 /** 阮氏凿船劫粮（负责人 2026-12-12）：停在水边、有战役在打时，不花钱抢金营粮船 SINK_PAY 两，宋战功 +1；金国 +2 以上的不干（试过另扣金国 1 点：阮氏常在金区的水边被金兵拿，反倒更弱） */
