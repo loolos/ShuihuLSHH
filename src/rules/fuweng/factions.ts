@@ -126,34 +126,37 @@ export const factionMethods = {
     return Math.round((t.price ?? 0) * TAKEOVER_RATE) + this.s.level[i] * this.inf(levelCost(i)) + TAKEOVER_RENTS * this.rent(i);
   },
 
-  offerTakeover(this: Fuweng, who: number): 'go' | 'ask' {
+  /** 能不能请商帮作保强买眼下这块地 */
+  canTakeover(this: Fuweng, who: number): boolean {
     const s = this.s, p = s.players[who], i = p.pos, t = BOARD[i], o = s.owner[i];
-    if (!this.open('power') || this.shangAt(who, i) < TAKEOVER_REP || o === null || o === who || !['town', 'camp', 'inn'].includes(t.kind)) return 'go';
-    const cost = this.takeoverCost(i), rent = this.rentDue(who, i);
-    if (p.cash < cost) return 'go';
-    return this.ask({
-      kind: 'takeover', who, other: o, ref: i, title: '商帮作保',
-      text: `商帮的行老都认得你，愿意作保替你出面，把${s.players[o].name}的${t.name}${s.level[i] ? `（连${levelName(i, s.level[i], this.isAlt(i))}）` : ''}盘下来，对方不能不卖。要付 ${cost} 两（地价一倍半${s.level[i] ? ' + 建筑花费' : ''} + ${TAKEOVER_RENTS} 次过路银），用掉商帮的人情（商帮 -${TAKEOVER_REP}）。盘下来这回就不用交过路银（免 ${rent} 两）。`,
-      options: [{ key: 'buy', label: `盘下来（${cost} 两，商帮 -${TAKEOVER_REP}，免 ${rent} 两过路银）` }, { key: 'no', label: '算了' }],
-    });
+    if (!this.open('power') || this.shangAt(who, i) < TAKEOVER_REP || o === null || o === who || s.players[o].out || !['town', 'camp', 'inn'].includes(t.kind)) return false;
+    return p.cash >= this.takeoverCost(i);
+  },
+
+  /** 第 2 步原来单独问强买；负责人 2026-12-14 并进第 7 步的选单（劫寨、查封、掳掠、袭扰、夺店、强买选一样），这一步不再问 */
+  offerTakeover(this: Fuweng, who: number): 'go' | 'ask' {
+    void who;
+    return 'go';
   },
 
   /** 劫寨：停在别家盖到酒楼（3 级）以上的州县，可以不交过路银去劫（负责人 2026-12-05）；
    *  查封：官府 +3 以上，停在别家的州县、山寨、酒店，用掉 1 点官府人情告官查封（负责人 2026-12-05） */
   offerRaid(this: Fuweng, who: number): 'go' | 'ask' {
     const s = this.s, p = s.players[who], i = p.pos, t = BOARD[i], o = s.owner[i];
-    if (o === null || o === who || s.players[o].out || this.isSealed(i)) return 'go';
+    if (o === null || o === who || s.players[o].out) return 'go';
     if (!this.open('power')) return 'go';
+    // 贴了封条的只能强买（负责人 2026-12-14：强买也放进这个选单）
+    const sealed = this.isSealed(i), canBuy = this.canTakeover(who);
     // 快活林（负责人 2026-12-10）：来客可以学武松醉打蒋门神，和店主打一架夺店；店主本事之外护店 +2
-    const canSeize = t.name === '快活林' && p.cash >= this.seizeCost(i) + 100;
-    const canRaid = t.kind === 'town' && s.level[i] >= RAID_LEVEL && p.rep.lulin >= RAID_REP;
+    const canSeize = !sealed && t.name === '快活林' && p.cash >= this.seizeCost(i) + 100;
+    const canRaid = !sealed && t.kind === 'town' && s.level[i] >= RAID_LEVEL && p.rep.lulin >= RAID_REP;
     const rent = this.rentDue(who, i), O = s.players[o];
     // 满江红：查封找的是这一区的官府——宋区宋廷、金区金国，无主区没人能查封（负责人 2026-12-12）
     const sf = this.localRep(i), sn = sf === 'jin' ? '金国' : '官府';
-    const canSeal = ['town', 'camp', 'inn'].includes(t.kind) && sf !== null && p.rep[sf] >= SEAL_REP && rent > 0;
+    const canSeal = !sealed && ['town', 'camp', 'inn'].includes(t.kind) && sf !== null && p.rep[sf] >= SEAL_REP && rent > 0;
     // 负责人 2026-12-14：金兵掳掠、宋军袭扰也免过路银，跟劫寨、查封放在同一个界面选一样
-    const loot = this.lootOptions(who);
-    if (!canRaid && !canSeal && !canSeize && !loot.opts.length) return 'go';
+    const loot = sealed ? { opts: [], text: [] } : this.lootOptions(who);
+    if (!canRaid && !canSeal && !canSeize && !canBuy && !loot.opts.length) return 'go';
     const options = [...loot.opts, { key: 'pay', label: `照常交过路银（${rent} 两）` }];
     const text: string[] = [`${O.name}的${t.name}${s.level[i] ? `盖到了${levelName(i, s.level[i], this.isAlt(i))}` : ''}，要交过路银 ${rent} 两。`, ...loot.text];
     if (canSeal) {
@@ -172,8 +175,13 @@ export const factionMethods = {
       options.unshift({ key: 'seize', label: `打一架夺店（赢了付 ${cost} 两，胜算约 ${pc}%）` });
       text.push(`你可以学武松醉打蒋门神，和${O.name}打一架夺店：两边各掷一颗骰子再加：${this.powerText(f)}。赢了付 ${cost} 两（地价${s.level[i] ? ' + 一半建筑花费' : ''}）给${O.name}，店归你，这回不交过路银；输了赔汤药钱 ${this.inf(RAID_FEE) * 2} 两，过路银照交。眼下胜算约 ${pc}%。`);
     }
+    if (canBuy) {
+      const cost = this.takeoverCost(i);
+      options.unshift({ key: 'buy', label: `商帮作保盘下来（${cost} 两，商帮 -${TAKEOVER_REP}，免 ${rent} 两）` });
+      text.push(`商帮的行老愿意作保，把${O.name}的${t.name}${s.level[i] ? `（连${levelName(i, s.level[i], this.isAlt(i))}）` : ''}盘下来，对方不能不卖：付 ${cost} 两（地价一倍半${s.level[i] ? ' + 建筑花费' : ''} + ${TAKEOVER_RENTS} 次过路银），商帮 -${TAKEOVER_REP}，这回不交过路银。`);
+    }
     return this.ask({
-      kind: 'raid', who, other: o, ref: i, title: [canRaid, canSeal, canSeize, loot.opts.length > 0].filter(Boolean).length > 1 || loot.opts.length > 1 ? `对付${O.name}的${t.name}` : canSeize ? `醉打蒋门神` : canRaid ? `劫${O.name}的${t.name}` : canSeal ? `查封${O.name}的${t.name}` : loot.opts[0].key === 'loot' ? '金兵掳掠' : '宋军袭扰',
+      kind: 'raid', who, other: o, ref: i, title: [canRaid, canSeal, canSeize, canBuy, loot.opts.length > 0].filter(Boolean).length > 1 || loot.opts.length > 1 ? `对付${O.name}的${t.name}` : canBuy ? '商帮作保' : canSeize ? `醉打蒋门神` : canRaid ? `劫${O.name}的${t.name}` : canSeal ? `查封${O.name}的${t.name}` : loot.opts[0].key === 'loot' ? '金兵掳掠' : '宋军袭扰',
       text: text.join(''), options,
     });
   },
@@ -264,7 +272,9 @@ export const factionPrompts: PromptRules = {
   raid: {
     choose(this: Fuweng, key: string, pr: Prompt, who: number, mover: number) {
       const s = this.s, P = s.players;
-      if (key === 'loot' || key === 'sloot') {
+      if (key === 'buy') {
+        factionPrompts.takeover!.choose.call(this, key, pr, who, mover);
+      } else if (key === 'loot' || key === 'sloot') {
         this.doLoot(who, key, pr.ref!);
       } else if (key === 'seize') {
         s.fight = { kind: 'seize', tile: pr.ref!, def: pr.other!, atk: who, defs: [], atks: [], resume: pr.resume, at: pr.at };
@@ -289,6 +299,7 @@ export const factionPrompts: PromptRules = {
       if (key === 'pay') return 0;
       const i = pr.ref!, rent = this.rent(i);
       if (key === 'loot' || key === 'sloot') return this.lootValue(who, key, i);
+      if (key === 'buy') return factionPrompts.takeover!.ai!.call(this, pr, key, who, p);
       if (key === 'seize') {
         const f: Fight = { kind: 'seize', tile: i, def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0 };
         return seizeValue.call(this, i, who, p, this.fightOdds(f));
@@ -304,7 +315,7 @@ export const factionPrompts: PromptRules = {
       return w * rent * 1.6 - (1 - w) * (this.inf(RAID_FEE) * 3 + 60) + this.localValue(who, -1, i) + this.repValue(who, 'lulin', -RAID_COST) - (p.cash < rent + 200 ? 0 : 50);
     },
     target(this: Fuweng, pr: Prompt, key: string) {
-      if (key === 'raid' || key === 'seal' || key === 'seize' || key === 'loot' || key === 'sloot') return { who: pr.other! };
+      if (key === 'raid' || key === 'seal' || key === 'seize' || key === 'loot' || key === 'sloot' || key === 'buy') return { who: pr.other! };
       return null;
     },
   },
