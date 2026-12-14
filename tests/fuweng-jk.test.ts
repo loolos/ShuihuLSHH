@@ -1,6 +1,6 @@
 // 水浒大富翁·靖康以后（§15.43）
 import { describe, expect, it } from 'vitest';
-import { JIN_CONVOY_PTS, STALE_GIVE, JIN_LURE_REP, depotsOf, lotZone, JIN_LURE_PTS, AID_PAY, CARDS, BOARD, STALE_DOUBLE_BAR, WAR_GRAIN, WAR_GUIDE, SINK_PAY, DRILL_PAY, DRILL_PTS, SONGJIANG_POT, BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, JK_HERO_START, ALMS_GAP, ZHAOFU_COST, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
+import { CHAIJIN_WAR, JIN_CONVOY_PTS, STALE_GIVE, JIN_LURE_REP, depotsOf, lotZone, JIN_LURE_PTS, AID_PAY, CARDS, BOARD, STALE_DOUBLE_BAR, WAR_GRAIN, WAR_GUIDE, SINK_PAY, DRILL_PAY, DRILL_PTS, SONGJIANG_POT, BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, JK_HERO_START, ALMS_GAP, ZHAOFU_COST, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
 
 const seats = (n: number) => (['songjiang', 'wusong', 'linchong', 'luzhishen', 'wuyong', 'daizong', 'shiqian', 'chaijin'] as const).slice(0, n).map((hero) => ({ hero, human: false }));
 
@@ -1649,16 +1649,16 @@ describe('水浒大富翁 · 抗金降金', () => {
     expect(q.cash).toBe(50000 - Math.round(g.inf(150) / 2 / 5) * 5);
   });
 
-  it('柴大官人：捐钱、献粮都六折', () => {
+  it('柴大官人：捐钱、献粮都五折', () => {
     const g = new Fuweng({ seats: [{ hero: 'chaijin', human: false }, { hero: 'wusong', human: false }], rounds: 0, seed: 5, board: 'big', jk: 'late' });
     g.s.round = JK_START + 5;
     const f = g.s.fronts![0];
     f.song = 0; f.jin = 0;
     g.s.players[0].rep.shang = 0; g.s.players[1].rep.shang = 0;
     const ks = g.urgent('song', f) ? 0.8 : 1, kj = g.urgent('jin', f) ? 0.8 : 1;
-    expect(g.warCost(f, 'donate', 0)).toBe(Math.round(g.inf(WAR_DONATE) * 0.6 * ks / 5) * 5);
+    expect(g.warCost(f, 'donate', 0)).toBe(Math.round(g.inf(WAR_DONATE) * CHAIJIN_WAR * ks / 5) * 5);
     expect(g.warCost(f, 'donate', 1)).toBe(Math.round(g.inf(WAR_DONATE) * ks / 5) * 5);
-    expect(g.warCost(f, 'grain', 0)).toBe(Math.round(g.inf(WAR_GRAIN) * 0.6 * kj / 5) * 5);
+    expect(g.warCost(f, 'grain', 0)).toBe(Math.round(g.inf(WAR_GRAIN) * CHAIJIN_WAR * kj / 5) * 5);
     // 商帮 +2 以上八折（负责人 2026-12-14）
     g.s.players[1].rep.shang = 2;
     expect(g.warCost(f, 'donate', 1)).toBe(Math.round(g.inf(WAR_DONATE) * 0.8 * ks / 5) * 5);
