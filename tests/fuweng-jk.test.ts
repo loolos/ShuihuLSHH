@@ -1,6 +1,6 @@
 // 水浒大富翁·靖康以后（§15.43）
 import { describe, expect, it } from 'vitest';
-import { BOARD, STALE_DOUBLE_BAR, WAR_GRAIN, WAR_GUIDE, SINK_PAY, DRILL_PAY, DRILL_PTS, SONGJIANG_POT, BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, JK_HERO_START, ALMS_GAP, ZHAOFU_COST, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
+import { AID_PAY, CARDS, BOARD, STALE_DOUBLE_BAR, WAR_GRAIN, WAR_GUIDE, SINK_PAY, DRILL_PAY, DRILL_PTS, SONGJIANG_POT, BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, JK_HERO_START, ALMS_GAP, ZHAOFU_COST, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
 
 const seats = (n: number) => (['songjiang', 'wusong', 'linchong', 'luzhishen', 'wuyong', 'daizong', 'shiqian', 'chaijin'] as const).slice(0, n).map((hero) => ({ hero, human: false }));
 
@@ -628,6 +628,30 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     h.rep.gov = 0;
     expect(g.canHunt(0, song)).toBe(true);
     if (free >= 0) expect(g.canHunt(0, free)).toBe(false);
+  });
+
+  it('江湖奇遇：落后很多才抽到，战功给落后的一边，赏银给帮过那边的好汉（负责人 2026-12-14）', () => {
+    const g = new Fuweng({ seats: seats(4), rounds: 0, seed: 13, board: 'big', jk: 'late' });
+    g.s.round = JK_START + 3;
+    g.s.bar = 0;
+    expect(g.behindSide('song')).toBe(g.mapBehind('song') > 0);
+    g.s.bar = -5;
+    expect(g.behindSide('song')).toBe(g.mapBehind('song') > 0);
+    g.s.stale = true;
+    expect(g.behindSide('song')).toBe(true);
+    const k = CARDS.chuanwen.findIndex((c) => c.behind === 'song');
+    g.s.fronts = g.s.fronts?.length ? g.s.fronts : [];
+    if (!g.s.fronts.length) return;
+    const f = g.s.fronts[0];
+    for (const q of g.s.players) q.out = false;
+    f.credit = { 1: [1, 0], 2: [0, 1] };
+    const c1 = g.s.players[1].cash, c2 = g.s.players[2].cash, c0 = g.s.players[0].cash, song = f.song;
+    g.s.decks.chuanwen = [k, ...g.s.decks.chuanwen.filter((x) => x !== k)];
+    g.drawCard(0, 'chuanwen');
+    expect(g.s.players[1].cash - c1).toBe(g.inf(AID_PAY));
+    expect(g.s.players[2].cash).toBe(c2);
+    expect(g.s.players[0].cash).toBe(c0);
+    expect(f.song - song).toBeCloseTo(2 / g.s.fronts.length);
   });
 
   it('拿人不看自己停的格子：自己在宋区被通缉，也能拿金区的金兵通缉犯（负责人 2026-12-14）', () => {

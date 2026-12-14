@@ -2,6 +2,9 @@
 import type { Deck } from './board.ts';
 import { JK_END_OLD, type Fx } from './events.ts';
 
+/** 江湖奇遇：在打的战役里给落后那边记过战功的好汉每人得多少赏银（按物价） */
+export const AID_PAY = 60;
+
 export interface Card {
   title: string;
   text: string;
@@ -14,6 +17,8 @@ export interface Card {
   from?: number;
   /** 到第几轮为止（靖康以前才有的事，满江红里不再抽到） */
   until?: number;
+  /** 满江红江湖奇遇：只在这一边落后很多时抽到（behindSide；负责人 2026-12-14） */
+  behind?: 'song' | 'jin';
 }
 
 export const CARDS: Record<Deck, Card[]> = {
@@ -35,6 +40,15 @@ export const CARDS: Record<Deck, Card[]> = {
     { until: JK_END_OLD, title: '入中粮草', text: '替朝廷往边地运了一批粮草，官府拿盐引抵价。得盐引 2 张。', fx: { t: 'yin', n: 2 } },
   ],
   chuanwen: [
+    // 满江红江湖奇遇（负责人 2026-12-14：宋金哪边战力条或地盘落后很多，就出几件帮它的史事）
+    { behind: 'song', title: '八字军', text: '王彦在太行山聚义，部下面刺「赤心报国，誓杀金贼」八个字，河北州县纷纷响应。宋战功 +2，在打的战役里帮过宋的好汉每人得赏 60 两。', fx: { t: 'aid', side: 'song', n: 2, pay: AID_PAY } },
+    { behind: 'song', title: '五马山寨', text: '马扩、赵邦杰在五马山奉信王起兵，河北义军四起，断了金兵的粮道。宋战功 +2，在打的战役里帮过宋的好汉每人得赏 60 两。', fx: { t: 'aid', side: 'song', n: 2, pay: AID_PAY } },
+    { behind: 'song', title: '梁红玉击鼓', text: '韩世忠的夫人梁红玉在金山亲自擂鼓督战，宋军士气大振。宋战功 +2，在打的战役里帮过宋的好汉每人得赏 60 两。', fx: { t: 'aid', side: 'song', n: 2, pay: AID_PAY } },
+    { behind: 'song', title: '岳飞收复建康', text: '岳飞在牛头山夜袭兀术大营，收复建康。宋战功 +2，在打的战役里帮过宋的好汉每人得赏 60 两。', fx: { t: 'aid', side: 'song', n: 2, pay: AID_PAY } },
+    { behind: 'jin', title: '刘豫降金', text: '济南知府刘豫杀了勇将关胜，开城降金。金战功 +2，在打的战役里帮过金的好汉每人得赏 60 两。', fx: { t: 'aid', side: 'jin', n: 2, pay: AID_PAY } },
+    { behind: 'jin', title: '杜充降金', text: '东京留守杜充弃城南逃，后来又在建康投了金，长江防线大开。金战功 +2，在打的战役里帮过金的好汉每人得赏 60 两。', fx: { t: 'aid', side: 'jin', n: 2, pay: AID_PAY } },
+    { behind: 'jin', title: '河北签军', text: '金人在河北签发汉人当兵，号称「签军」，兵源一下子多了。金战功 +2，在打的战役里帮过金的好汉每人得赏 60 两。', fx: { t: 'aid', side: 'jin', n: 2, pay: AID_PAY } },
+    { behind: 'jin', title: '马家渡渡江', text: '兀术从马家渡渡过长江，守江的宋军一哄而散。金战功 +2，在打的战役里帮过金的好汉每人得赏 60 两。', fx: { t: 'aid', side: 'jin', n: 2, pay: AID_PAY } },
     { title: '景阳冈打虎', text: '阳谷县悬赏捕虎，你也分得赏银 120 两。', fx: { t: 'gain', n: 120 } },
     { title: '杨志卖刀', text: '祖传宝刀卖了个好价钱。得 95 两。', fx: { t: 'gain', n: 95 } },
     { title: '十字坡黑店', text: '吃了孙二娘的蒙汗药，歇一回合。', fx: { t: 'skip' } },

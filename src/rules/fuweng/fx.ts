@@ -6,6 +6,9 @@ import { ROBIN_SHARE } from './economy.ts';
 import { EVENTS, type Fx, type PlaceEvent } from './events.ts';
 import { REP_MAX, REP_MIN, repName } from './factions.ts';
 import { JK_GAIN_RATE } from './war.ts';
+
+/** 江湖奇遇没在打仗时，每点战功推战力条多少 */
+export const AID_BAR = 0.25;
 import { inJk } from './zones.ts';
 import type { Fuweng } from './game.ts';
 import { LAND_TAX_PCT, LAND_TAX_POT } from './estate.ts';
@@ -51,12 +54,13 @@ export const fxMethods = {
     // 还没到年份的卡（兵灾摊派）、已经过时的卡（靖康以前的事）也一样放回牌底
     const ok = (k: number) => {
       const c = CARDS[deck][k];
-      return !(c.from && s.round < c.from) && !(c.until && s.round > c.until) && (this.open('salt') || ![c.fx, ...(c.also ?? [])].some(isSaltFx));
+      return !(c.from && s.round < c.from) && !(c.until && s.round > c.until) && !(c.behind && (!this.behindSide(c.behind) || s.aidDone?.includes(c.title))) && (this.open('salt') || ![c.fx, ...(c.also ?? [])].some(isSaltFx));
     };
     // 剩下的牌都抽不得，就重新洗一副
     if (!s.decks[deck].some(ok)) s.decks[deck] = this.shuffle(CARDS[deck].length);
     while (!ok(s.decks[deck][0])) s.decks[deck].push(s.decks[deck].shift()!);
     const c = CARDS[deck][s.decks[deck].shift()!];
+    if (c.behind) (s.aidDone ??= []).push(c.title);
     this.beats.push({ t: 'card', who, deck, card: { ...c, title: this.era(c.title), text: this.era(this.infText(c.text)) } });
     for (const f of c.also ?? []) this.applyFx(who, f);
     this.applyFx(who, c.fx);
@@ -235,6 +239,22 @@ export const fxMethods = {
         s.owner[i] = poor;
         delete s.sealed[i];
         this.log(`梁山把${s.players[rich].name}的${BOARD[i].name}${s.level[i] ? `（连${levelName(i, s.level[i], this.isAlt(i))}）` : ''}分给了${s.players[poor].name}。`, rich);
+        break;
+      }
+      case 'aid': {
+        const fs = s.fronts ?? [];
+        if (fs.length) {
+          for (const f of fs) this.warAdd(f, fx.side, fx.n / fs.length);
+          this.log(`${fx.side === 'song' ? '宋' : '金'}战功 +${fx.n}${fs.length > 1 ? `，平分给 ${fs.length} 场战役` : ''}。`, who);
+          // 负责人 2026-12-14：好处给落后那边出过力的好汉，不给抽到的人
+          const me = fx.side === 'song' ? 0 : 1, pay = this.inf(fx.pay);
+          const got = s.players.map((_, k) => k).filter((k) => !s.players[k].out && fs.some((f) => (f.credit[k]?.[me] ?? 0) > 0));
+          for (const k of got) {
+            this.cash(k, pay);
+            this.log(`${s.players[k].name}帮过${fx.side === 'song' ? '宋' : '金'}，得赏银 ${pay} 两。`, k);
+          }
+          if (!got.length) this.log(`在打的战役里还没人帮过${fx.side === 'song' ? '宋' : '金'}，赏银没人领。`, who);
+        } else this.barShift((fx.side === 'song' ? 1 : -1) * fx.n * AID_BAR, '这件事传开了');
         break;
       }
       case 'levy': {
