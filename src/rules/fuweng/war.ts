@@ -106,7 +106,21 @@ export const JK_EVENTS: JkEvent[] = [
   { round: 185, title: '收复襄阳六郡', text: '岳飞北伐，收复襄阳六郡。宋区各家都沾了光，各得赏银。', bar: 2, songGain: 150 },
 ];
 
+/** 背水一战（负责人 2026-12-14）：拉锯战里宋区或金区能买的地只剩这么多（含）以下，好汉给那一边涨的声望翻倍 */
+export const LAST_STAND_LOTS = 3;
+
 export const frontMethods = {
+  /** 这一边能买的地还剩几块 */
+  sideLots(this: Fuweng, side: 'song' | 'jin'): number {
+    let n = 0;
+    BOARD.forEach((t, i) => { if (t.price && lotZone(this.s, i) === side) n++; });
+    return n;
+  },
+  /** 背水一战：拉锯战里这一边地快丢光了（只在拉锯战，负责人 2026-12-14） */
+  lastStand(this: Fuweng, side: 'song' | 'jin'): boolean {
+    return inStale(this.s) && this.sideLots(side) <= LAST_STAND_LOTS;
+  },
+
   /** 第 i 格所在的战役（没有 -1）；不能买的格子跟着前面最近的一块地 */
   frontAt(this: Fuweng, i: number): number {
     const n = BOARD.length;

@@ -77,6 +77,7 @@ export const modalMethods = {
       if (s.fronts?.some((f) => f.tiles.some((i) => s.owner[i] === me))) due.add('jkKeep');
       if (s.ruin?.[p.pos]) due.add('jkRuin');
       if (p.jail && g.fallWar()) due.add('jkJail');
+      if (g.lastStand('song') || g.lastStand('jin')) due.add('jkCatch');
       const z = zoneOf(s, p.pos);
       if ((z === 'song' && p.rep.jin >= 2) || (z === 'jin' && p.rep.gov >= 3)) due.add('jkSpy');
       if (g.stars(me) > 0) due.add('jkStars');
