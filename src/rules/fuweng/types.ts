@@ -187,6 +187,8 @@ export interface GameState {
   stale?: boolean;
   /** 拉锯战上一回是谁攻、连着攻了几回（负责人 2026-12-13：轮流进攻） */
   borderLast?: { att: 'song' | 'jin'; n: number };
+  /** 已经出过的江湖奇遇（史事一局只出一回） */
+  aidDone?: string[];
   pot: number;
   phase: Phase;
   dice: number[];

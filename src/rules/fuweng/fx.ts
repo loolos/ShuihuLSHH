@@ -54,12 +54,13 @@ export const fxMethods = {
     // 还没到年份的卡（兵灾摊派）、已经过时的卡（靖康以前的事）也一样放回牌底
     const ok = (k: number) => {
       const c = CARDS[deck][k];
-      return !(c.from && s.round < c.from) && !(c.until && s.round > c.until) && !(c.behind && !this.behindSide(c.behind)) && (this.open('salt') || ![c.fx, ...(c.also ?? [])].some(isSaltFx));
+      return !(c.from && s.round < c.from) && !(c.until && s.round > c.until) && !(c.behind && (!this.behindSide(c.behind) || s.aidDone?.includes(c.title))) && (this.open('salt') || ![c.fx, ...(c.also ?? [])].some(isSaltFx));
     };
     // 剩下的牌都抽不得，就重新洗一副
     if (!s.decks[deck].some(ok)) s.decks[deck] = this.shuffle(CARDS[deck].length);
     while (!ok(s.decks[deck][0])) s.decks[deck].push(s.decks[deck].shift()!);
     const c = CARDS[deck][s.decks[deck].shift()!];
+    if (c.behind) (s.aidDone ??= []).push(c.title);
     this.beats.push({ t: 'card', who, deck, card: { ...c, title: this.era(c.title), text: this.era(this.infText(c.text)) } });
     for (const f of c.also ?? []) this.applyFx(who, f);
     this.applyFx(who, c.fx);

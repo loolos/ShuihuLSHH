@@ -3,7 +3,7 @@
 import { AID_ROUND, BOARD, MAX_LEVEL, inJk, JK_START, zoneOf, type Fight, type FightSide, heroOf, type HeroDef, type Prompt } from '../../rules/fuweng/index.ts';
 import { sound } from '../sound.ts';
 import { DICE, el, SEAT_COLORS } from './common.ts';
-import { setTipsAllOff, setTipsOff, type TipId, tipOf, TIPS, tipsOff } from './tips.ts';
+import { setTipsAllOff, setTipsOff, type TipId, tipOf, TIPS, tipsAllOff, tipsOff } from './tips.ts';
 import type { FuwengUI } from './ui.ts';
 
 /** 比武里没有好汉带头的一边用的头像（原版职业号） */
@@ -119,6 +119,7 @@ export const modalMethods = {
       this.render();
       await this.showTips([t.id]);
       if (epoch !== this.epoch) return;
+      if (tipsAllOff()) break;
     }
     // 没开放的留着，开放以后再弹；别的清掉
     for (const id of [...due]) if (!TIPS.some((t) => t.id === id && t.open && !g.open(t.open))) due.delete(id);
@@ -376,6 +377,15 @@ export const modalMethods = {
         }
         box.append(sec);
       }
+      // 负责人 2026-12-14：弹出的提示里也能一下关掉所有教程提示（跟开局设置里「全部关掉」是同一个开关）
+      let allCb: HTMLInputElement | null = null;
+      if (!all) {
+        const lab = el('label', 'fw-modal-check');
+        allCb = el('input');
+        allCb.type = 'checkbox';
+        lab.append(allCb, document.createTextNode(' 关掉所有教程提示（「更多 → 玩法」里照样能看）'));
+        box.append(lab);
+      }
       const acts = el('div', 'fw-modal-acts');
       if (all) {
         const n = off.size;
@@ -405,6 +415,7 @@ export const modalMethods = {
           for (const [id, cb] of checks) cb.checked ? cur.add(id) : cur.delete(id);
           setTipsOff(cur);
         }
+        if (allCb?.checked) setTipsAllOff(true);
         wrap.remove();
         if (this.modalClose === close) this.modalClose = null;
         done();

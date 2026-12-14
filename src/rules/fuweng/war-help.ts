@@ -234,7 +234,8 @@ export const helpMethods = {
   behindSide(this: Fuweng, side: 'song' | 'jin'): boolean {
     if (!inJk(this.s)) return false;
     const b = this.s.bar ?? BAR_START;
-    return (side === 'song' ? b <= -JIN_WEAK_BAR : b >= JIN_WEAK_BAR) || this.mapBehind(side) > 0;
+    // 沦陷战里金强是史实，战力条只在拉锯战里算（地盘少的照算）
+    return (inStale(this.s) && (side === 'song' ? b <= -JIN_WEAK_BAR : b >= JIN_WEAK_BAR)) || this.mapBehind(side) > 0;
   },
   weakSide(this: Fuweng): 'song' | 'jin' | null {
     if (!inStale(this.s)) return null;
