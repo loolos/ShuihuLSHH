@@ -59,7 +59,7 @@ export const WAR_PT_PAY = 30, WAR_PT_PAY_LOW = 20, BIG_WIN = 4, SONG_AID_HOLD_PC
 export const FALL_FREE_LEAD = 14;
 /** 逃难盘缠：钱数（乘物价）、绿林多少以上减半、留下被劫的机会和比例（负责人 2026-12-13） */
 export const REFUGEE_COST = 150, REFUGEE_LULIN = 3, REFUGEE_ROB_P = 0.3, REFUGEE_ROB = 0.2;
-/** 满江红过关钱：跨宋金区交的钱（乘物价），进的那边声望多少以上免（负责人 2026-12-13） */
+/** 满江红过关钱：跨宋金区交的钱（乘物价），进的那边声望多少以上减半（负责人 2026-12-13；12-14 起减半不免） */
 export const BORDER_TOLL = 50, BORDER_FREE = 2;
 /** 变卖家产拿回地价加楼钱的几成 */
 export const WAR_SELL_RATE = 0.5;

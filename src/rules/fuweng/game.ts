@@ -523,7 +523,7 @@ export class Fuweng {
     return true;
   }
 
-  /** 满江红过关钱（负责人 2026-12-13）：上回合和这回合停的地方不在一个区、这回合进了宋区或金区，交过关钱，钱没了；进的那边声望 +2 以上免 */
+  /** 满江红过关钱（负责人 2026-12-13）：上回合和这回合停的地方不在一个区、这回合进了宋区或金区，交过关钱，钱没了；进的那边声望 +2 以上减半 */
   borderToll(who: number, from: number): void {
     const s = this.s, p = s.players[who];
     if (!inJk(s) || p.out) return;
@@ -531,13 +531,11 @@ export class Fuweng {
     // 负责人 2026-12-13：从无主区进宋区、金区也交；进无主区不交
     if (a === b || (b !== 'song' && b !== 'jin')) return;
     const f = b === 'jin' ? 'jin' : 'gov', side = b === 'jin' ? '金区' : '宋区';
-    if (p.rep[f] >= BORDER_FREE) {
-      this.log(`${p.name}${a === 'free' ? '从无主之地' : '过了宋金边界'}进了${side}，${f === 'jin' ? '金国' : '宋廷'} +${p.rep[f]}，关上放行，不收过关钱。`, who);
-      return;
-    }
-    const n = this.inf(BORDER_TOLL);
-    this.event(who, '过关钱', `${p.name}${a === 'free' ? '从无主之地' : '过了宋金边界'}进了${side}，关卡上交过关钱 ${n} 两。`);
-    this.charge(who, n, null, 0);
+    // 负责人 2026-12-14：那边声望 +2 以上不再免交，交一半
+    const half = p.rep[f] >= BORDER_FREE;
+    const n = this.inf(BORDER_TOLL), m = half ? Math.round(n / 2 / 5) * 5 : n;
+    this.event(who, '过关钱', `${p.name}${a === 'free' ? '从无主之地' : '过了宋金边界'}进了${side}，关卡上交过关钱 ${m} 两${half ? `（${f === 'jin' ? '金国' : '宋廷'} +${p.rep[f]}，减半）` : ''}。`);
+    this.charge(who, m, null, 0);
   }
 
   /** 一步步走；路上领梁山泊的钱、押运过关卡时先把走过的这段放出去 */

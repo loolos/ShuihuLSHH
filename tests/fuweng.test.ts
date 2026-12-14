@@ -319,15 +319,18 @@ describe('水浒大富翁 · 江湖关系', () => {
     g.s.owner[at] = 1;
     g.s.level[at] = 1;
     walk(g, 0, at - 4, 4);
-    expect(g.s.prompt?.kind).not.toBe('takeover');
+    while (g.s.phase === 'choice' && g.s.prompt?.kind !== 'raid') g.choose(g.s.prompt!.options.length - 1);
+    expect(g.s.prompt?.options.some((o) => o.key === 'buy') ?? false).toBe(false);
     declineAll(g);
     me.rep.shang = 5;
     me.cash = 5000;
     g.s.level[at] = 1;
     const cost = g.takeoverCost(at), a = me.cash, b = g.s.players[1].cash;
     walk(g, 0, at - 4, 4);
-    expect(g.s.prompt?.kind).toBe('takeover');
-    g.choose(0);
+    // 负责人 2026-12-14：强买跟劫寨、查封、掳掠放在同一个选单
+    while (g.s.phase === 'choice' && g.s.prompt?.kind !== 'raid') g.choose(g.s.prompt!.options.length - 1);
+    expect(g.s.prompt?.kind).toBe('raid');
+    g.choose(g.s.prompt!.options.findIndex((o) => o.key === 'buy'));
     expect(g.s.owner[at]).toBe(0);
     expect(g.s.level[at]).toBe(1);
     expect(me.rep.shang).toBe(1);
