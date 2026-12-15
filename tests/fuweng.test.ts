@@ -2269,3 +2269,21 @@ describe('水浒大富翁 · 宋江及时雨人情账（负责人 2026-12-15）'
     expect(p.favor).toBe(1);
   });
 });
+
+describe('水浒大富翁 · 宋江仗义疏财（负责人 2026-12-15）', () => {
+  it('宋江不在最后两名时给身家最少的两家各 100 两', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wusong', 'linchong', 'wuyong']), rounds: 0, seed: 1 });
+    const P = g.s.players;
+    P[0].cash = 5000; P[1].cash = 3000; P[2].cash = 500; P[3].cash = 200;
+    const ev = EVENTS.find((e) => e.title === '仗义疏财' && e.hero === 'songjiang')!;
+    expect(ev).toBeTruthy();
+    g.s.round = 60; P[0].pos = tile('东京');
+    expect((g as any).eventOk(ev, 0)).toBe(true);
+    g.applyFx(0, ev.fx![0]);
+    expect(P[0].cash).toBe(4800);
+    expect(P[2].cash).toBe(600);
+    expect(P[3].cash).toBe(300);
+    P[0].cash = 100;
+    expect((g as any).eventOk(ev, 0)).toBe(false);
+  });
+});
