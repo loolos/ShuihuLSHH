@@ -157,6 +157,14 @@ export function layoutBoard(): boolean {
 }
 layoutBoard();
 
+/** 废墟用的原版地上物图块 [图块, 格 x, 格 y]，按 x + y 从远到近画（负责人 2026-12-15：用游戏里的素材） */
+const RUIN_PARTS: [number, number, number][] = [
+  [551, 0, 0],
+  [557, 1, 0],
+  [870, 0, 1],
+  [868, 1, 1],
+];
+
 /** 这块地上摆什么建筑 */
 function stampFor(i: number, s: GameState): StampId | null {
   const t = BOARD[i];
@@ -249,6 +257,7 @@ export class FuwengBoard {
     const maps = new Map(parts.map((p) => [p.map, mapFromJson(a.files.json(`maps/${p.map}.json`) as MapJson)]));
     const upper = new Set<number>();
     for (const p of parts) for (const cell of cropMap(maps.get(p.map)!, ...p.rect).cells) for (const l of cell.slice(1)) upper.add(l.tile);
+    for (const [t] of RUIN_PARTS) upper.add(t);
     for (const [, , ...layers] of GEO.deco) for (let k = 0; k < layers.length; k += 2) upper.add(layers[k]);
     const paths = [...new Set([...[ROAD, GRASS, WATER, STONE].map((t) => a.ground.sheetOf(t)), ...[...upper].map((t) => a.upper.sheetOf(t))])];
     for (const look of Object.values(LOOKS)) {
@@ -407,109 +416,54 @@ export class FuwengBoard {
     ctx.closePath();
   }
 
-  /** 废墟：烧黑的地、半截断墙、几根焦木、一地瓦砾；按格子号定随机数，每次画得一样 */
+  /**
+   * 废墟的图（负责人 2026-12-15：用游戏里的素材）：原版地上物图块拼的——塌了半边的土墙（551）、倒塌的木架（557）、
+   * 两堆碎石（868、870），整张再熏黑一层。拼一次缓存。
+   */
+  private ruinPic: Pic | null = null;
+  private ruinStamp(): Pic {
+    if (this.ruinPic) return this.ruinPic;
+    const draws = RUIN_PARTS.map(([t, x, y]) => ({ p: this.tileFrame('upper', t), ...cellToWorld(x - 1, y - 1) }));
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const d of draws) {
+      x0 = Math.min(x0, d.x - d.p.ax);
+      y0 = Math.min(y0, d.y - d.p.ay);
+      x1 = Math.max(x1, d.x - d.p.ax + d.p.c.width);
+      y1 = Math.max(y1, d.y - d.p.ay + d.p.c.height);
+    }
+    const c = document.createElement('canvas');
+    c.width = Math.ceil(x1 - x0);
+    c.height = Math.ceil(y1 - y0);
+    const g = c.getContext('2d')!;
+    for (const d of draws) g.drawImage(d.p.c, Math.round(d.x - d.p.ax - x0), Math.round(d.y - d.p.ay - y0));
+    // 熏黑：只盖在画了东西的地方
+    g.globalCompositeOperation = 'source-atop';
+    g.fillStyle = 'rgba(25,14,6,0.38)';
+    g.fillRect(0, 0, c.width, c.height);
+    this.ruinPic = { c, ax: -x0, ay: -y0 };
+    return this.ruinPic;
+  }
+
+  /** 废墟：烧黑的地 + 原版图块拼的断墙、塌架、碎石 */
   private drawRuin(ctx: CanvasRenderingContext2D, i: number) {
     const sp = SPOTS[i];
     let seed = (i + 1) * 9301 + 49297;
     const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
     ctx.save();
-    // 烧黑的地
     this.diamond(ctx, sp.lot.x, sp.lot.y, 2, 2, 0.2);
     ctx.fillStyle = 'rgba(28,20,14,0.6)';
     ctx.fill();
     const c = this.world(sp.lot.x + 0.5, sp.lot.y + 0.5);
-    const cx = c.x, cy = c.y + HALF_H * 0.5;
-    // 整体放大一点，地名牌挡不住
-    ctx.translate(cx, cy);
-    ctx.scale(1.3, 1.3);
-    ctx.translate(-cx, -cy);
-    for (let k = 0; k < 5; k++) {
+    const cx = c.x, cy = c.y + HALF_H * 0.9;
+    for (let k = 0; k < 4; k++) {
       ctx.beginPath();
-      ctx.ellipse(cx + (rnd() - 0.5) * 90, cy + (rnd() - 0.5) * 40, 14 + rnd() * 16, 6 + rnd() * 6, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx + (rnd() - 0.5) * 90, cy + (rnd() - 0.5) * 30, 14 + rnd() * 16, 6 + rnd() * 6, 0, 0, Math.PI * 2);
       ctx.fillStyle = 'rgba(70,66,60,0.45)';
       ctx.fill();
     }
-    // 半截断墙（左后方）：砖墙，上沿参差
-    const wx = cx - 38, wy = cy - 14, ww = 44, wh = 34;
-    const top = [0, 6, 2, 12, 5, 16, 9].map((d) => d + rnd() * 4);
-    const edge = (side: 'front' | 'top') => {
-      ctx.beginPath();
-      ctx.moveTo(wx, wy);
-      ctx.lineTo(wx + ww, wy - ww / 2);
-      top.slice().reverse().forEach((d, k) => {
-        const t = 1 - k / (top.length - 1);
-        ctx.lineTo(wx + ww * t, wy - (ww * t) / 2 - wh + d * (side === 'top' ? 1 : 1));
-      });
-      ctx.closePath();
-    };
-    edge('front');
-    ctx.fillStyle = '#7d5c40';
-    ctx.fill();
-    ctx.strokeStyle = '#3a2a1e';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    // 砖缝
-    ctx.strokeStyle = 'rgba(40,28,20,0.6)';
-    ctx.lineWidth = 1;
-    for (let r = 1; r < 4; r++) {
-      ctx.beginPath();
-      ctx.moveTo(wx, wy - r * 8);
-      ctx.lineTo(wx + ww, wy - ww / 2 - r * 8);
-      ctx.stroke();
-    }
-    // 熏黑的墙头
-    ctx.fillStyle = 'rgba(20,14,10,0.55)';
-    ctx.beginPath();
-    ctx.moveTo(wx, wy - wh + top[0]);
-    top.forEach((d, k) => ctx.lineTo(wx + (ww * k) / (top.length - 1), wy - (ww * k) / (top.length - 1) / 2 - wh + d));
-    top.slice().reverse().forEach((d, k) => {
-      const t = 1 - k / (top.length - 1);
-      ctx.lineTo(wx + ww * t, wy - (ww * t) / 2 - wh + d + 10);
-    });
-    ctx.closePath();
-    ctx.fill();
-    // 一根烧剩的立柱（右后方）
-    const px = cx + 30, py = cy - 10;
-    ctx.fillStyle = '#2a1c13';
-    ctx.beginPath();
-    ctx.moveTo(px - 4, py);
-    ctx.lineTo(px + 4, py);
-    ctx.lineTo(px + 3, py - 46);
-    ctx.lineTo(px - 1, py - 52);
-    ctx.lineTo(px - 4, py - 44);
-    ctx.closePath();
-    ctx.fill();
-    // 横七竖八的焦木
-    for (let k = 0; k < 4; k++) {
-      const bx = cx + (rnd() - 0.5) * 80, by = cy + (rnd() - 0.3) * 26, len = 40 + rnd() * 34, ang = (rnd() - 0.5) * 1.4;
-      ctx.save();
-      ctx.translate(bx, by);
-      ctx.rotate(ang);
-      ctx.fillStyle = '#2b1d14';
-      ctx.fillRect(-len / 2, -4, len, 8);
-      ctx.fillStyle = '#4a3122';
-      ctx.fillRect(-len / 2, -4, len, 2);
-      // 余烬
-      ctx.fillStyle = 'rgba(214,92,30,0.85)';
-      ctx.fillRect(len / 2 - 6 - rnd() * 10, -1, 4 + rnd() * 4, 2);
-      ctx.restore();
-    }
-    // 瓦砾：碎砖、碎瓦
-    const stones = Array.from({ length: 16 }, () => ({ x: cx + (rnd() - 0.5) * 110, y: cy + (rnd() - 0.5) * 46, r: 3 + rnd() * 5, tile: rnd() < 0.4 }));
-    stones.sort((a, b) => a.y - b.y);
-    for (const st of stones) {
-      ctx.beginPath();
-      ctx.moveTo(st.x - st.r, st.y);
-      ctx.lineTo(st.x - st.r * 0.3, st.y - st.r * 0.9);
-      ctx.lineTo(st.x + st.r, st.y - st.r * 0.4);
-      ctx.lineTo(st.x + st.r * 0.6, st.y + st.r * 0.5);
-      ctx.closePath();
-      ctx.fillStyle = st.tile ? '#4d4f55' : '#8b6a4b';
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(25,18,12,0.7)';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-    }
+    const p = this.ruinStamp();
+    const k = Math.min(0.95, 170 / p.c.width, 150 / p.c.height);
+    ctx.drawImage(p.c, cx - p.ax * k, cy - p.ay * k, p.c.width * k, p.c.height * k);
     ctx.restore();
   }
 
