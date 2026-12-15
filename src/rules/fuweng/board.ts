@@ -81,7 +81,7 @@ const card = (deck: Deck): Tile =>
     : { kind: 'card', deck, name: '江湖传闻', note: '抽一张江湖传闻：银钱往来、江湖恩怨。' };
 
 /** 四角、课税这几格几张棋盘共用 */
-const START: Tile = { kind: 'start', name: '梁山泊', note: '起点。每次经过或停下领 150 两（宋江 230 两起，每过一轮多 5 两）。' };
+const START: Tile = { kind: 'start', name: '梁山泊', note: '起点。每次经过或停下领 150 两（宋江 230 两起，每过一轮多 5 两）；正好停下另外绿林 +1。' };
 const JAIL_TILE: Tile = { kind: 'jail', name: '牢城营', note: '路过只是探监。被发配到这里的要坐牢：打点差拨，或掷出对子出狱（被通缉的对子点数要不小于星数）。' };
 const POT: Tile = { kind: 'pot', name: '黄泥冈', note: '智取生辰纲。罚银和课税有一半堆在这里，谁停下谁劫走；超过 400 两要掷骰 4 点以上才劫得成，成不成都官府 -1。' };
 const GOJAIL: Tile = { kind: 'gojail', name: '吃官司', note: '官府给你安插一个罪名（随机）：查无实据当堂开释；有罪扣官府 1–3、发配牢城营（不经过梁山泊），路上绿林兄弟可能劫囚车。' };
