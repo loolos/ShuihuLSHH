@@ -197,7 +197,7 @@ export const estateMethods = {
       n = Math.ceil(n * cut.rate);
       this.log(`${cut.why}${cut.more ? '（能减的有好几样，只算最划算的一样）' : ''}。`, who);
     }
-    // 负责人 2026-12-15：宋江济困，人情 +1（原先绿林 +1；折扣不论算没算这一样）
+    // 负责人 2026-12-15：宋江济困，义气 +1（原先绿林 +1；折扣不论算没算这一样）
     if (this.songjiangAid(who, i)) this.addFavor(o, 1, `周济了${p.name}`);
     if (p.hero === 'shiqian' && this.rand() < SHIQIAN_DODGE) {
       this.log(`${p.name}飞檐走壁，没交${owner.name} ${n} 两过路银就溜了。`, who);

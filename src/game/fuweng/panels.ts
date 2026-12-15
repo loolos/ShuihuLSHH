@@ -223,7 +223,7 @@ export const panelMethods = {
           else acts.append(this.btn(`打点差拨出狱（${g.bailCost()} 两）`, () => g.bail(), false, p.cash < g.bailCost()));
           acts.append(this.btn(`掷骰（${g.jailStars(s.turn) > 1 ? `${g.jailStars(s.turn)} 点以上的` : ''}对子出狱）`, () => this.rollNow(2), true));
           if (g.canLulinOut()) acts.append(this.btn(`请梁山弟兄劫牢（绿林 -${SONGJIANG_OUT}，直接出狱）`, () => g.lulinOut()));
-          if (g.canFavorOut()) acts.append(this.btn(`众好汉搭救（人情 -${FAVOR_OUT}，直接出狱）`, () => g.favorOut()));
+          if (g.canFavorOut()) acts.append(this.btn(`众好汉搭救（义气 -${FAVOR_OUT}，直接出狱）`, () => g.favorOut()));
           if (g.canRivalOut()) acts.append(this.btn(g.jailSide(s.turn) === 'jin' ? `请宋军劫营（宋廷 -${g.rivalCost(s.turn)}，直接出狱）` : `请金人劫牢（金国 -${g.rivalCost(s.turn)}，直接出狱）`, () => g.rivalOut()));
           if (g.canBreakOut() && p.hero !== 'likui') acts.append(this.btn(`砸开金牢（掷一颗骰子到 ${BREAK_NEED} 点，约 ${Math.round(g.breakOdds() * 100)}%，金国 -1、宋战功 +1）`, () => g.breakOut()));
           else if (g.canBreakOut()) acts.append(this.btn(`砍出去（掷一颗骰子到 ${BREAK_NEED} 点，约 ${Math.round(g.breakOdds() * 100)}%，${g.jailSide(s.turn) === 'jin' ? '金国' : '官府'} -1、绿林 +1）`, () => g.breakOut()));
@@ -622,10 +622,10 @@ export const panelMethods = {
         z.title = '精忠报国：捐钱七折、抗金比武 +1';
         txt.firstChild!.appendChild(z);
       }
-      // 宋江的人情（负责人 2026-12-15）
+      // 宋江的义气（负责人 2026-12-15）
       if (!p.out && p.hero === 'songjiang') {
-        const z = el('span', 'fw-favor', `人情 ${p.favor ?? 0}`);
-        z.title = `人情 ${p.favor ?? 0} 点：回梁山泊换助拳、声望、白盖楼，坐牢时换出狱`;
+        const z = el('span', 'fw-favor', `义气 ${p.favor ?? 0}`);
+        z.title = `义气 ${p.favor ?? 0} 点：回梁山泊换助拳、声望、白盖楼，坐牢时换出狱`;
         txt.firstChild!.appendChild(z);
       }
       if (!p.out) {
