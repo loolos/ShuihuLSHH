@@ -407,6 +407,112 @@ export class FuwengBoard {
     ctx.closePath();
   }
 
+  /** 废墟：烧黑的地、半截断墙、几根焦木、一地瓦砾；按格子号定随机数，每次画得一样 */
+  private drawRuin(ctx: CanvasRenderingContext2D, i: number) {
+    const sp = SPOTS[i];
+    let seed = (i + 1) * 9301 + 49297;
+    const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+    ctx.save();
+    // 烧黑的地
+    this.diamond(ctx, sp.lot.x, sp.lot.y, 2, 2, 0.2);
+    ctx.fillStyle = 'rgba(28,20,14,0.6)';
+    ctx.fill();
+    const c = this.world(sp.lot.x + 0.5, sp.lot.y + 0.5);
+    const cx = c.x, cy = c.y + HALF_H * 0.5;
+    // 整体放大一点，地名牌挡不住
+    ctx.translate(cx, cy);
+    ctx.scale(1.3, 1.3);
+    ctx.translate(-cx, -cy);
+    for (let k = 0; k < 5; k++) {
+      ctx.beginPath();
+      ctx.ellipse(cx + (rnd() - 0.5) * 90, cy + (rnd() - 0.5) * 40, 14 + rnd() * 16, 6 + rnd() * 6, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(70,66,60,0.45)';
+      ctx.fill();
+    }
+    // 半截断墙（左后方）：砖墙，上沿参差
+    const wx = cx - 38, wy = cy - 14, ww = 44, wh = 34;
+    const top = [0, 6, 2, 12, 5, 16, 9].map((d) => d + rnd() * 4);
+    const edge = (side: 'front' | 'top') => {
+      ctx.beginPath();
+      ctx.moveTo(wx, wy);
+      ctx.lineTo(wx + ww, wy - ww / 2);
+      top.slice().reverse().forEach((d, k) => {
+        const t = 1 - k / (top.length - 1);
+        ctx.lineTo(wx + ww * t, wy - (ww * t) / 2 - wh + d * (side === 'top' ? 1 : 1));
+      });
+      ctx.closePath();
+    };
+    edge('front');
+    ctx.fillStyle = '#7d5c40';
+    ctx.fill();
+    ctx.strokeStyle = '#3a2a1e';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    // 砖缝
+    ctx.strokeStyle = 'rgba(40,28,20,0.6)';
+    ctx.lineWidth = 1;
+    for (let r = 1; r < 4; r++) {
+      ctx.beginPath();
+      ctx.moveTo(wx, wy - r * 8);
+      ctx.lineTo(wx + ww, wy - ww / 2 - r * 8);
+      ctx.stroke();
+    }
+    // 熏黑的墙头
+    ctx.fillStyle = 'rgba(20,14,10,0.55)';
+    ctx.beginPath();
+    ctx.moveTo(wx, wy - wh + top[0]);
+    top.forEach((d, k) => ctx.lineTo(wx + (ww * k) / (top.length - 1), wy - (ww * k) / (top.length - 1) / 2 - wh + d));
+    top.slice().reverse().forEach((d, k) => {
+      const t = 1 - k / (top.length - 1);
+      ctx.lineTo(wx + ww * t, wy - (ww * t) / 2 - wh + d + 10);
+    });
+    ctx.closePath();
+    ctx.fill();
+    // 一根烧剩的立柱（右后方）
+    const px = cx + 30, py = cy - 10;
+    ctx.fillStyle = '#2a1c13';
+    ctx.beginPath();
+    ctx.moveTo(px - 4, py);
+    ctx.lineTo(px + 4, py);
+    ctx.lineTo(px + 3, py - 46);
+    ctx.lineTo(px - 1, py - 52);
+    ctx.lineTo(px - 4, py - 44);
+    ctx.closePath();
+    ctx.fill();
+    // 横七竖八的焦木
+    for (let k = 0; k < 4; k++) {
+      const bx = cx + (rnd() - 0.5) * 80, by = cy + (rnd() - 0.3) * 26, len = 40 + rnd() * 34, ang = (rnd() - 0.5) * 1.4;
+      ctx.save();
+      ctx.translate(bx, by);
+      ctx.rotate(ang);
+      ctx.fillStyle = '#2b1d14';
+      ctx.fillRect(-len / 2, -4, len, 8);
+      ctx.fillStyle = '#4a3122';
+      ctx.fillRect(-len / 2, -4, len, 2);
+      // 余烬
+      ctx.fillStyle = 'rgba(214,92,30,0.85)';
+      ctx.fillRect(len / 2 - 6 - rnd() * 10, -1, 4 + rnd() * 4, 2);
+      ctx.restore();
+    }
+    // 瓦砾：碎砖、碎瓦
+    const stones = Array.from({ length: 16 }, () => ({ x: cx + (rnd() - 0.5) * 110, y: cy + (rnd() - 0.5) * 46, r: 3 + rnd() * 5, tile: rnd() < 0.4 }));
+    stones.sort((a, b) => a.y - b.y);
+    for (const st of stones) {
+      ctx.beginPath();
+      ctx.moveTo(st.x - st.r, st.y);
+      ctx.lineTo(st.x - st.r * 0.3, st.y - st.r * 0.9);
+      ctx.lineTo(st.x + st.r, st.y - st.r * 0.4);
+      ctx.lineTo(st.x + st.r * 0.6, st.y + st.r * 0.5);
+      ctx.closePath();
+      ctx.fillStyle = st.tile ? '#4d4f55' : '#8b6a4b';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(25,18,12,0.7)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   /** 建筑、地主颜色、地名：地产或建筑变了才重画 */
   private renderLayer(s: GameState, colors: string[]): HTMLCanvasElement {
     // 查封也要进缓存键：封上、到期都得重画（原先漏了，封了看不出来）
@@ -470,6 +576,11 @@ export class FuwengBoard {
     };
     drawStamp(hall, HALL.x, HALL.y, 190, 170);
     for (const i of order) {
+      // 满江红的废墟（负责人 2026-12-15：要跟空地不一样的图）：烧黑的地、断墙、焦木、瓦砾
+      if (s.ruin?.[i] && s.level[i] === 0) {
+        this.drawRuin(ctx, i);
+        continue;
+      }
       const id = stampFor(i, s);
       if (!id) continue;
       const lot = SPOTS[i].lot;
