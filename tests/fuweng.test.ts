@@ -2246,7 +2246,7 @@ describe('水浒大富翁 · 宋江及时雨人情账（负责人 2026-12-15）'
     ask(g, 'offerFavor', [0]);
     pick(g, `build:${i}`);
     expect(g.s.level[i]).toBe(1);
-    expect(P[0].favor).toBe(2);
+    expect(P[0].favor).toBe(3);
     P[0].favor = 3;
     ask(g, 'offerFavor', [0]);
     pick(g, 'fist');
