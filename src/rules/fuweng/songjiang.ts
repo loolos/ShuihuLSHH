@@ -7,8 +7,8 @@ import { type Faction, repName } from './factions.ts';
 import type { Player, Prompt, PromptRules } from './types.ts';
 import { inJk } from './zones.ts';
 
-/** 人情最多存几点 */
-export const FAVOR_MAX = 6;
+/** 人情不设上限（负责人 2026-12-15）；电脑攒到这么多就倾向花掉 */
+const FAVOR_AI_SPEND = 6;
 /** 替人打点（负责人 2026-12-15：分两档固定银两）：通缉 1–3 星、4 星以上宋江出的银两（跟着物价涨）和人情 */
 export const JIYU_BAIL = [100, 250], JIYU_BAIL_FAVOR = [2, 3];
 /** 牢里这人算哪一档 */
@@ -18,15 +18,14 @@ export const JIYU_AID_GIVE = 100, JIYU_AID_PAY = 60, JIYU_AID_FAVOR = 1;
 /** 通风报信：人情 */
 export const JIYU_WARN_FAVOR = 1;
 /** 人情兑换：助拳（下一次比武 +FIST_POWER）、声望每点、白盖一级楼、坐牢时出狱 */
-export const FAVOR_FIST = 3, FIST_POWER = 2, FAVOR_PER_REP = 2, FAVOR_BUILD = 4, FAVOR_OUT = 3;
+export const FAVOR_FIST = 3, FIST_POWER = 2, FAVOR_PER_REP = 2, FAVOR_BUILD = 3, FAVOR_OUT = 3;
 /** 别人在宋江地上交过路银：身家后一半少交的比例 */
 export const JIYU_RENT_RATE = 0.7;
 
 export const songjiangMethods = {
-  /** 加人情（到 FAVOR_MAX 为止） */
+  /** 加人情 */
   addFavor(this: Fuweng, who: number, n: number, why: string): void {
-    const p = this.s.players[who], had = p.favor ?? 0, now = Math.min(FAVOR_MAX, had + n);
-    if (now === had) return;
+    const p = this.s.players[who], had = p.favor ?? 0, now = had + n;
     p.favor = now;
     this.log(`${p.name}${why}，人情 +${now - had}（现在 ${now} 点）。`, who);
   },
@@ -59,7 +58,7 @@ export const songjiangMethods = {
     if (!opts.length) return 'go';
     return this.ask({
       kind: 'jiyu', who, title: '及时雨济困',
-      text: `一路上碰上落难的好汉。及时雨可以帮一把（一回合只帮一个），攒下人情（现在 ${p.favor ?? 0} 点，最多 ${FAVOR_MAX} 点），回梁山泊能换助拳、声望、白盖楼，坐牢时能换出狱。`,
+      text: `一路上碰上落难的好汉。及时雨可以帮一把（一回合只帮一个），攒下人情（现在 ${p.favor ?? 0} 点），回梁山泊能换助拳、声望、白盖楼，坐牢时能换出狱。`,
       options: [...opts, { key: 'no', label: '这回不管' }],
     });
   },
@@ -173,7 +172,7 @@ export const songjiangPrompts: PromptRules = {
       }
     },
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
-      if (key === 'no') return (p.favor ?? 0) >= FAVOR_MAX ? -50 : 20;
+      if (key === 'no') return (p.favor ?? 0) >= FAVOR_AI_SPEND ? -50 : 20;
       const [kind, a, b] = key.split(':');
       if (kind === 'fist') return 150;
       if (kind === 'rep') return (this.repValue(who, a as Faction, Number(b)) - Number(b) * FAVOR_PER_REP * 40) / 1;
