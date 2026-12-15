@@ -34,6 +34,10 @@ export interface Player {
   jiama?: number;
   /** 鲁智深倒拔垂杨柳还能用几次 */
   willow?: number;
+  /** 宋江的人情（§15.42 及时雨，负责人 2026-12-15） */
+  favor?: number;
+  /** 宋江人情换的好汉助拳：下一次比武 +n，打完就没了 */
+  fist?: number;
   pardons: number;
   skip: boolean;
   /** 本回合掷出对子的次数 */
@@ -66,7 +70,7 @@ export interface Convoy {
   guard: boolean;
 }
 
-export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate' | 'steal' | 'revenge' | 'drink' | 'axe' | 'rescue' | 'dodge' | 'hide' | 'rigSalt' | 'atone' | 'boat' | 'willow' | 'war' | 'jin';
+export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate' | 'steal' | 'revenge' | 'drink' | 'axe' | 'rescue' | 'dodge' | 'hide' | 'rigSalt' | 'atone' | 'boat' | 'willow' | 'war' | 'jin' | 'jiyu' | 'favor';
 
 /** 等人做的选择；who 不一定是当前回合的人（路过的押运队、被拿的人、帮哪一边） */
 export interface Prompt {

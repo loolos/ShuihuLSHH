@@ -6,7 +6,7 @@ import { HERO_POWER, HEROES } from '../../rules/fuweng/index.ts';
 export type TipId =
   | 'basics' | 'heroes' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'
   | 'mission' | 'rob' | 'robResult' | 'bounty' | 'raid' | 'jailRaid' | 'festival' | 'buildTop' | 'buildExpand' | 'repair' | 'innTrick' | 'kuaihuolin' | 'tiger' | 'charge' | 'bribe' | 'raze' | 'smuggle'
-  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'jk' | 'jkWar' | 'jkBar' | 'jkFight' | 'jkDonate' | 'jkCatch' | 'jkSwitch' | 'jkLoyal' | 'jkTax' | 'jkFall' | 'jkStale' | 'jkKeep' | 'jkReward' | 'jkRuin' | 'jkJail' | 'jkSpy' | 'jkStars' | 'jkLocal' | 'jkJinZone' | 'jkFree' | 'jkDecline' | 'jkKuo' | 'jkToll' | 'jkRefugee' | 'jkFire' | 'jkHist' | 'jkConvoy' | 'jkZhaofu' | 'jkSalt' | 'jkJin' | 'jkHuarong' | 'jkRuan' | 'jkLinchong' | 'jkLu' | 'jkSong' | 'breakout' | 'dodge' | 'hide' | 'water' | 'atone' | 'inns' | 'jiama' | 'willow';
+  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'jk' | 'jkWar' | 'jkBar' | 'jkFight' | 'jkDonate' | 'jkCatch' | 'jkSwitch' | 'jkLoyal' | 'jkTax' | 'jkFall' | 'jkStale' | 'jkKeep' | 'jkReward' | 'jkRuin' | 'jkJail' | 'jkSpy' | 'jkStars' | 'jkLocal' | 'jkJinZone' | 'jkFree' | 'jkDecline' | 'jkKuo' | 'jkToll' | 'jkRefugee' | 'jkFire' | 'jkHist' | 'jkConvoy' | 'jkZhaofu' | 'jkSalt' | 'jkJin' | 'jkHuarong' | 'jkRuan' | 'jkLinchong' | 'jkLu' | 'jkSong' | 'breakout' | 'dodge' | 'hide' | 'water' | 'atone' | 'inns' | 'jiama' | 'willow' | 'jiyu';
 
 export interface Tip {
   id: TipId;
@@ -36,6 +36,14 @@ export const TIPS: Tip[] = [
     get lines() {
       return HEROES.map((h) => `${h.name}【${h.skill}】${HERO_POWER[h.id] ? `比武本事 +${HERO_POWER[h.id]}。` : ''}${h.detail}`);
     },
+  },
+  {
+    id: 'jiyu', title: '宋江：及时雨人情账',
+    lines: [
+      '自己的回合里，路上碰上落难的好汉可以帮一把（一回合帮一个）：替牢里的人打点（1–3 星 100 两人情 +2，4 星以上 250 两人情 +3）、给最穷的两家送盘缠、给被通缉的通风报信。',
+      '身家后一半的人停在你的地上，过路银少收三成，你人情 +1。人情最多 6 点。',
+      '回梁山泊（路过或停下）拿人情换：助拳 3 点（下次比武 +2）、声望每点 2 点（一次 1–3 点）、白盖一级楼 4 点。坐牢时 3 点人情直接出狱。宋江不拿通缉犯。',
+    ],
   },
   {
     id: 'build', title: '盖楼',

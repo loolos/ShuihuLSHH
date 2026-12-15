@@ -211,6 +211,10 @@ export const convoyMethods = {
       parts.push(`醉意 +${p.drunk.n}`);
       p.drunk = undefined;
     }
+    if (p.fist) {
+      parts.push(`好汉助拳 +${p.fist}`);
+      p.fist = undefined;
+    }
     if (p.fury) {
       parts.push('斧劲 +1');
       p.fury = undefined;

@@ -22,3 +22,4 @@ export * from './war.ts';
 export * from './war-help.ts';
 export * from './war-rep.ts';
 export { Fuweng, FALL_JAIL_MUL, JK_CASH_BONUS, JK_HERO_START } from './game.ts';
+export * from './songjiang.ts';

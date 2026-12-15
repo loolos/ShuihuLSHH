@@ -1162,18 +1162,21 @@ describe('水浒大富翁 · 宋代玩法', () => {
     } else expect(g.s.players[0].cash).toBeLessThan(cash + 1);
   });
 
-  it('宋江及时雨：最后一名停在宋江的地上过路银减半，宋江绿林 +1（负责人 2026-12-10）', () => {
+  it('宋江及时雨：身家后一半在宋江地上过路银少收三成，宋江人情 +1（负责人 2026-12-15）', () => {
     const g = new Fuweng({ seats: seats(['songjiang', 'wuyong', 'linchong', 'wusong']), rounds: 0, seed: 1 });
     const P = g.s.players, i = tile('阳谷县');
     g.s.owner[i] = 0;
     g.s.dice = [3, 4];
     P[0].cash = 5000; P[1].cash = 3000; P[2].cash = 2000; P[3].cash = 100;
-    const full = (g as any).rent(i, 7), lulin = P[0].rep.lulin;
+    const full = (g as any).rent(i, 7);
     (g as any).payRent(3, i);
-    expect(P[3].cash).toBe(100 - Math.ceil(full / 2));
-    expect(P[0].rep.lulin).toBe(lulin + 1);
-    (g as any).payRent(2, i); // 第三名照常交
-    expect(P[2].cash).toBe(2000 - full);
+    expect(P[3].cash).toBe(100 - Math.ceil(full * 0.7));
+    expect(P[0].favor).toBe(1);
+    (g as any).payRent(2, i); // 第三名也在后一半
+    expect(P[2].cash).toBe(2000 - Math.ceil(full * 0.7));
+    expect(P[0].favor).toBe(2);
+    (g as any).payRent(1, i); // 第二名照常交
+    expect(P[1].cash).toBe(3000 - full);
   });
 
   it('柴进仗义疏财：第二年起过梁山泊，第一名给其他每家一份，第二名只给最后一名（负责人 2026-12-10）', () => {
@@ -1950,19 +1953,12 @@ describe('水浒大富翁 · 山寨第三级：剪径寨或投名状（负责人
 });
 
 describe('水浒大富翁 · 宋江回山、鲁智深帮手（负责人 2026-12-09）', () => {
-  it('宋江每回经过梁山泊绿林 +1，加到 +2 为止', () => {
+  it('宋江经过梁山泊不再自动加绿林（负责人 2026-12-15 改成人情账）', () => {
     const g = new Fuweng({ seats: seats(['songjiang', 'wusong']), rounds: 0, seed: 1 });
     const me = g.s.players[0];
     me.rep.lulin = 0;
     g.passGo(0);
-    expect(me.rep.lulin).toBe(1);
-    g.passGo(0);
-    g.passGo(0);
-    expect(me.rep.lulin).toBe(2);
-    const other = g.s.players[1];
-    other.rep.lulin = 0;
-    g.passGo(1);
-    expect(other.rep.lulin).toBe(0);
+    expect(me.rep.lulin).toBe(0);
   });
 
   it('鲁智深当帮手比武再 +1，自己带头不加', () => {
@@ -2158,5 +2154,118 @@ describe('花荣坐牢掷两次（负责人 2026-12-14：整局、哪边的牢�
     }
     expect(twice).toBeGreaterThan(20);
     expect(other).toBe(0);
+  });
+});
+
+describe('水浒大富翁 · 宋江及时雨人情账（负责人 2026-12-15）', () => {
+  const pick = (g: Fuweng, key: string) => {
+    const k = g.s.prompt!.options.findIndex((o) => o.key === key);
+    expect(k).toBeGreaterThanOrEqual(0);
+    g.choose(k);
+  };
+  const ask = (g: Fuweng, step: 'offerJiyu' | 'offerFavor', path: number[]) => {
+    (g as any).songPath = path;
+    g.s.turn = 0;
+    const r = (g as any)[step](0);
+    if (r === 'ask') g.s.phase = 'choice';
+    return r;
+  };
+
+  it('替人打点分两档：1–3 星 100 两人情 +2，4 星以上 250 两人情 +3', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wusong', 'linchong']), rounds: 0, seed: 1 });
+    const P = g.s.players;
+    P[0].cash = 2000;
+    P[1].jail = 1; P[1].rep.gov = -2; P[1].pos = JAIL;
+    P[2].jail = 1; P[2].rep.gov = -5; P[2].pos = JAIL;
+    expect(ask(g, 'offerJiyu', [JAIL])).toBe('ask');
+    const labels = g.s.prompt!.options.map((o) => o.key);
+    expect(labels).toContain('bail:1');
+    expect(labels).toContain('bail:2');
+    pick(g, 'bail:1');
+    expect(P[1].jail).toBe(0);
+    expect(P[0].cash).toBe(1900);
+    expect(P[0].favor).toBe(2);
+    expect(P[0].rep.lulin).toBe(0); // 济困只加人情，不顺带加声望
+    ask(g, 'offerJiyu', [JAIL]);
+    pick(g, 'bail:2');
+    expect(P[2].jail).toBe(0);
+    expect(P[0].cash).toBe(1650);
+    expect(P[0].favor).toBe(5);
+  });
+
+  it('雪中送炭只给身家最少的两家；通风报信降一星', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wusong', 'linchong', 'wuyong']), rounds: 0, seed: 1 });
+    const P = g.s.players;
+    P[0].cash = 3000; P[1].cash = 4000; P[2].cash = 200; P[3].cash = 100;
+    P[1].pos = 5; P[2].pos = 5; P[3].pos = 6;
+    P[1].rep.gov = -3;
+    ask(g, 'offerJiyu', [5, 6]);
+    const keys = g.s.prompt!.options.map((o) => o.key);
+    expect(keys).toContain('aid:2');
+    expect(keys).toContain('aid:3');
+    expect(keys).not.toContain('aid:1');
+    expect(keys).toContain('warn:1');
+    pick(g, 'aid:3');
+    expect(P[3].cash).toBe(200);
+    expect(P[0].cash).toBe(2940);
+    expect(P[0].favor).toBe(1);
+    ask(g, 'offerJiyu', [5, 6]);
+    pick(g, 'warn:1');
+    expect(P[1].rep.gov).toBe(-2);
+    expect(P[0].favor).toBe(2);
+  });
+
+  it('别的好汉没有济困；宋江不能拿通缉犯', () => {
+    const g = new Fuweng({ seats: seats(['wusong', 'songjiang']), rounds: 0, seed: 1 });
+    const P = g.s.players;
+    P[1].jail = 1; P[1].pos = JAIL;
+    expect(ask(g, 'offerJiyu', [JAIL])).toBe('go');
+    for (const [hero, want] of [['songjiang', 'go'], ['linchong', 'ask']] as const) {
+      const h = new Fuweng({ seats: seats([hero, 'wusong']), rounds: 0, seed: 1 });
+      h.s.players[1].rep.gov = -3;
+      h.s.players[1].pos = 3;
+      (h as any).lastPath = [1, 2, 3];
+      expect(h.encounter(0)).toBe(want);
+    }
+  });
+
+  it('回梁山泊拿人情换助拳、声望 1–3 点、白盖楼', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wusong']), rounds: 0, seed: 1 });
+    const P = g.s.players, i = tile('阳谷县');
+    g.s.owner[i] = 0;
+    P[0].favor = 6;
+    ask(g, 'offerFavor', [39, 0]);
+    const keys = g.s.prompt!.options.map((o) => o.key);
+    expect(keys).toContain('fist');
+    expect(keys).toContain('rep:gov:3');
+    expect(keys).toContain(`build:${i}`);
+    pick(g, 'rep:gov:2');
+    expect(P[0].rep.gov).toBe(2);
+    expect(P[0].favor).toBe(2);
+    P[0].favor = 6;
+    ask(g, 'offerFavor', [0]);
+    pick(g, `build:${i}`);
+    expect(g.s.level[i]).toBe(1);
+    expect(P[0].favor).toBe(2);
+    P[0].favor = 3;
+    ask(g, 'offerFavor', [0]);
+    pick(g, 'fist');
+    expect(P[0].fist).toBe(2);
+    expect(P[0].favor).toBe(0);
+    // 没路过梁山泊不问
+    P[0].favor = 6;
+    expect(ask(g, 'offerFavor', [5])).toBe('go');
+  });
+
+  it('坐牢时花 3 点人情出狱', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wusong']), rounds: 0, seed: 1 });
+    const p = g.s.players[0];
+    g.s.turn = 0; g.s.phase = 'start';
+    p.jail = 1; p.pos = JAIL; p.favor = 2;
+    expect(g.canFavorOut()).toBe(false);
+    p.favor = 4;
+    expect(g.favorOut()).toBe(true);
+    expect(p.jail).toBe(0);
+    expect(p.favor).toBe(1);
   });
 });

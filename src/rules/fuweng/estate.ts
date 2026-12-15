@@ -5,7 +5,8 @@ import { REP_TOP } from './factions.ts';
 import { RUIN_PRICE, zoneOf } from './zones.ts';
 import { JIN_OFFICIAL_CUT } from './war-rep.ts';
 import type { Fuweng } from './game.ts';
-import { CHAIJIN_RATE, SHIQIAN_DODGE, SONGJIANG_AID_LULIN_CAP } from './heroes.ts';
+import { JIYU_RENT_RATE } from './songjiang.ts';
+import { CHAIJIN_RATE, SHIQIAN_DODGE } from './heroes.ts';
 
 /** 柴进好汉解囊：由身家前几名平摊（负责人 2026-12-09） */
 export const SAVE_PAYERS = 3;
@@ -111,7 +112,7 @@ export const estateMethods = {
   /**
    * 过路银的折扣（负责人 2026-12-14 简化：原来几样各打各的折、一层层叠；现在列成一张表，只算最划算的一样）：
    * 停在别人山寨、自己绿林 +2 以上减半；地主坐牢减半；本区声望 +4 以上而地主本区声望 -4 以下减半（favorRent）；
-   * 宋江济困减半；满江红里本区声望（宋区宋廷、金区金国）+2 以上九折。没有折扣返回 null。
+   * 宋江济困（身家后一半）少收三成；满江红里本区声望（宋区宋廷、金区金国）+2 以上九折。没有折扣返回 null。
    */
   rentCut(this: Fuweng, who: number, i: number): { rate: number; why: string; more: boolean } | null {
     const s = this.s, p = s.players[who], o = s.owner[i]!, owner = s.players[o], t = BOARD[i];
@@ -120,7 +121,7 @@ export const estateMethods = {
     if (owner.jail) all.push({ rate: 0.5, why: `${owner.name}还在牢城营里，${t.name}没人张罗，过路银减半` });
     const fv = this.favorRent(who, i);
     if (fv) all.push({ rate: 0.5, why: fv.replace(/。$/, '') });
-    if (this.songjiangAid(who, i)) all.push({ rate: 0.5, why: `${owner.name}及时雨，见${p.name}手头拮据，过路银只收一半` });
+    if (this.songjiangAid(who, i)) all.push({ rate: JIYU_RENT_RATE, why: `${owner.name}及时雨，见${p.name}手头拮据，过路银少收三成` });
     const zr = this.zoneRent(who, i);
     if (zr) all.push({ rate: ZONE_RENT_RATE, why: zr.replace(/。$/, '') });
     if (!all.length) return null;
@@ -128,12 +129,12 @@ export const estateMethods = {
     return { ...best, more: all.length > 1 };
   },
 
-  /** 宋江及时雨济困（负责人 2026-12-10）：四人局最后一名、五人以上最后两名停在宋江的地上 */
+  /** 宋江及时雨济困（负责人 2026-12-15 改：身家后一半停在宋江的地上，原先只算最后一两名） */
   songjiangAid(this: Fuweng, who: number, i: number): boolean {
     const s = this.s, o = s.owner[i];
     if (o === null || o === who || s.players[o].hero !== 'songjiang' || s.players[o].out) return false;
     const r = this.ranking();
-    return r.indexOf(who) >= r.length - (s.players.length > 4 ? 2 : 1);
+    return r.indexOf(who) >= Math.ceil(r.length / 2);
   },
 
   /** 满江红·无主区（山寨除外）：停在别人的地上被乱兵劫，返回劫走过路银的几成；不是这种地返回 0 */
@@ -196,11 +197,8 @@ export const estateMethods = {
       n = Math.ceil(n * cut.rate);
       this.log(`${cut.why}${cut.more ? '（能减的有好几样，只算最划算的一样）' : ''}。`, who);
     }
-    // 负责人 2026-12-10：宋江济困，绿林 +1（加到 +3 为止；折扣不论算没算这一样）
-    if (this.songjiangAid(who, i) && owner.rep.lulin < SONGJIANG_AID_LULIN_CAP) {
-      this.log(`${owner.name}周济穷苦，绿林 +1。`, o);
-      this.repFx(o, 'lulin', 1);
-    }
+    // 负责人 2026-12-15：宋江济困，人情 +1（原先绿林 +1；折扣不论算没算这一样）
+    if (this.songjiangAid(who, i)) this.addFavor(o, 1, `周济了${p.name}`);
     if (p.hero === 'shiqian' && this.rand() < SHIQIAN_DODGE) {
       this.log(`${p.name}飞檐走壁，没交${owner.name} ${n} 两过路银就溜了。`, who);
       return;

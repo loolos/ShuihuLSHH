@@ -231,6 +231,7 @@ export const helpMethods = {
     put('花和尚抗金', p.hero === 'luzhishen' ? 1 : 0);
     put('行者抗金', p.hero === 'wusong' ? 1 : 0);
     put('醉意', p.drunk?.n ?? 0);
+    put('好汉助拳', p.fist ?? 0);
     const t = this.warTarget(who);
     put('宋军告急', this.urgent('song', t?.f) ? 1 : 0);
     put('精忠报国', this.loyal(who) ? 1 : 0);
@@ -259,6 +260,7 @@ export const helpMethods = {
     put('金营接应', p.rep.jin >= 2 ? 1 : 0);
     put('绿林助阵', p.rep.lulin >= 2 && inStale(this.s) ? 1 : 0);
     put('醉意', p.drunk?.n ?? 0);
+    put('好汉助拳', p.fist ?? 0);
     const t = this.warTarget(who);
     put('金兵告急', this.urgent('jin', t?.f) ? 1 : 0);
     return { add, parts };
@@ -417,6 +419,7 @@ export const warPrompt: PromptRule = {
       });
       this.shots.clear();
       p.drunk = undefined;
+      p.fist = undefined;
       const how = `${p.name}掷 ${x}${parts.map((q) => `，${q}`).join('')}，共 ${x + add}；宋军掷 ${y}，兵力 +${army}，共 ${y + army}`;
       if (x + add > y + army) {
         // 花荣射落宋将也另赏（负责人 2026-12-14：拉锯战两边一样）
@@ -444,6 +447,7 @@ export const warPrompt: PromptRule = {
       });
       this.shots.clear();
       p.drunk = undefined;
+      p.fist = undefined;
       const how = `${p.name}掷 ${x}${parts.map((q) => `，${q}`).join('')}，共 ${x + add}；金兵掷 ${y}，兵力 +${army}，共 ${y + army}`;
       if (x + add > y + army) {
         // 花荣射杀金将，首级另赏（负责人 2026-12-12）
