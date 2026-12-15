@@ -55,7 +55,7 @@ export const songjiangMethods = {
       }
     const met = this.songMet(who), poor = this.poorest();
     if (p.cash >= pay) for (const k of met.filter((k) => poor.includes(k))) opts.push({ key: `aid:${k}`, label: `送${s.players[k].name} ${give} 两（你只出 ${pay} 两，人情 +${JIYU_AID_FAVOR}）` });
-    for (const k of met.filter((k) => this.stars(k) > 0)) opts.push({ key: `warn:${k}`, label: `给${s.players[k].name}通风报信（他通缉降一星，人情 +${JIYU_WARN_FAVOR}，${this.localRep(s.players[k].pos) === 'jin' ? '金国' : inJk(s) ? '宋廷' : '官府'} -1）` });
+    for (const k of met.filter((k) => this.stars(k) > 0)) opts.push({ key: `warn:${k}`, label: `给${s.players[k].name}通风报信（他通缉降一星，人情 +${JIYU_WARN_FAVOR}）` });
     if (!opts.length) return 'go';
     return this.ask({
       kind: 'jiyu', who, title: '及时雨济困',
@@ -139,7 +139,6 @@ export const songjiangPrompts: PromptRules = {
         if (inJk(s)) this.sideEase(k, side);
         else this.repFx(k, 'gov', 1);
         this.addFavor(who, JIYU_WARN_FAVOR, `放了${P[k].name}一马`);
-        this.localFx(who, -1, at);
       }
     },
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
@@ -149,7 +148,7 @@ export const songjiangPrompts: PromptRules = {
       if (k === this.leader()) return -100;
       if (kind === 'bail') { const t = bailTier(this.jailStars(k)); return JIYU_BAIL_FAVOR[t] * 60 - this.inf(JIYU_BAIL[t]); }
       if (kind === 'aid') return JIYU_AID_FAVOR * 60 - this.inf(JIYU_AID_PAY);
-      return JIYU_WARN_FAVOR * 60 + this.localValue(who, -1, this.s.players[k].pos);
+      return JIYU_WARN_FAVOR * 60;
     },
   },
   favor: {
