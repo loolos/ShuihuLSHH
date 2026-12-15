@@ -34,9 +34,9 @@ export interface Player {
   jiama?: number;
   /** 鲁智深倒拔垂杨柳还能用几次 */
   willow?: number;
-  /** 宋江的人情（§15.42 及时雨，负责人 2026-12-15） */
+  /** 宋江的义气（§15.42 及时雨，负责人 2026-12-15） */
   favor?: number;
-  /** 宋江人情换的好汉助拳：下一次比武 +n，打完就没了 */
+  /** 宋江义气换的好汉助拳：下一次比武 +n，打完就没了 */
   fist?: number;
   pardons: number;
   skip: boolean;

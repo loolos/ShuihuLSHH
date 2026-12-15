@@ -573,7 +573,7 @@ describe('水浒大富翁 · 宋代玩法', () => {
     } else expect(g.s.players[0].cash).toBeLessThan(cash + 1);
   });
 
-  it('宋江及时雨：身家后一半在宋江地上过路银少收三成，宋江人情 +1（负责人 2026-12-15）', () => {
+  it('宋江及时雨：身家后一半在宋江地上过路银少收三成，宋江义气 +1（负责人 2026-12-15）', () => {
     const g = new Fuweng({ seats: seats(['songjiang', 'wuyong', 'linchong', 'wusong']), rounds: 0, seed: 1 });
     const P = g.s.players, i = tile('阳谷县');
     g.s.owner[i] = 0;

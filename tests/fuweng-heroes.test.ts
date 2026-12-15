@@ -276,7 +276,7 @@ describe('水浒大富翁 · 李逵越狱（负责人 2026-12-06）', () => {
 });
 
 describe('水浒大富翁 · 宋江回山、鲁智深帮手（负责人 2026-12-09）', () => {
-  it('宋江经过梁山泊不再自动加绿林（负责人 2026-12-15 改成人情账）', () => {
+  it('宋江经过梁山泊不再自动加绿林（负责人 2026-12-15 改成义气账）', () => {
     const g = new Fuweng({ seats: seats(['songjiang', 'wusong']), rounds: 0, seed: 1 });
     const me = g.s.players[0];
     me.rep.lulin = 0;
@@ -361,7 +361,7 @@ describe('花荣坐牢掷两次（负责人 2026-12-14：整局、哪边的牢�
   });
 });
 
-describe('水浒大富翁 · 宋江及时雨人情账（负责人 2026-12-15）', () => {
+describe('水浒大富翁 · 宋江及时雨义气账（负责人 2026-12-15）', () => {
   const pick = (g: Fuweng, key: string) => {
     const k = g.s.prompt!.options.findIndex((o) => o.key === key);
     expect(k).toBeGreaterThanOrEqual(0);
@@ -375,7 +375,7 @@ describe('水浒大富翁 · 宋江及时雨人情账（负责人 2026-12-15）'
     return r;
   };
 
-  it('替人打点分两档：1–3 星 100 两人情 +2，4 星以上 250 两人情 +3', () => {
+  it('替人打点分两档：1–3 星 100 两义气 +2，4 星以上 250 两义气 +3', () => {
     const g = new Fuweng({ seats: seats(['songjiang', 'wusong', 'linchong']), rounds: 0, seed: 1 });
     const P = g.s.players;
     P[0].cash = 2000;
@@ -389,7 +389,7 @@ describe('水浒大富翁 · 宋江及时雨人情账（负责人 2026-12-15）'
     expect(P[1].jail).toBe(0);
     expect(P[0].cash).toBe(1900);
     expect(P[0].favor).toBe(2);
-    expect(P[0].rep.lulin).toBe(0); // 济困只加人情，不顺带加声望
+    expect(P[0].rep.lulin).toBe(0); // 济困只加义气，不顺带加声望
     ask(g, 'offerJiyu', [JAIL]);
     pick(g, 'bail:2');
     expect(P[2].jail).toBe(0);
@@ -433,7 +433,7 @@ describe('水浒大富翁 · 宋江及时雨人情账（负责人 2026-12-15）'
     }
   });
 
-  it('回梁山泊拿人情换助拳、声望 1–3 点、白盖楼', () => {
+  it('回梁山泊拿义气换助拳、声望 1–3 点、白盖楼', () => {
     const g = new Fuweng({ seats: seats(['songjiang', 'wusong']), rounds: 0, seed: 1 });
     const P = g.s.players, i = tile('阳谷县');
     g.s.owner[i] = 0;
@@ -461,7 +461,7 @@ describe('水浒大富翁 · 宋江及时雨人情账（负责人 2026-12-15）'
     expect(ask(g, 'offerFavor', [5])).toBe('go');
   });
 
-  it('坐牢时花 3 点人情出狱', () => {
+  it('坐牢时花 3 点义气出狱', () => {
     const g = new Fuweng({ seats: seats(['songjiang', 'wusong']), rounds: 0, seed: 1 });
     const p = g.s.players[0];
     g.s.turn = 0; g.s.phase = 'start';

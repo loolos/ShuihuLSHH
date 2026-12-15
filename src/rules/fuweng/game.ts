@@ -66,7 +66,7 @@ export class Fuweng {
   passedDepots: number[] = [];
   /** 这回合掷骰走过的格子（含停下的），路上碰见别家用 */
   lastPath: number[] = [];
-  /** 宋江这回合走过的格子（济困、回梁山泊兑人情用） */
+  /** 宋江这回合走过的格子（济困、回梁山泊兑义气用） */
   songPath: number[] = [];
   /** 这一停已经连盖了几级 */
   builtHere = 0;
