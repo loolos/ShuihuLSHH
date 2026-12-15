@@ -33,8 +33,6 @@ export interface Front {
 
 /** 战力条上下限、开局值（金强） */
 export const BAR_MAX = 10, BAR_START = -4;
-/** 前 48 轮宋领先最多再拖几个月 */
-export const DRAG_MAX = 3;
 /** 战力条决定沦陷快慢：每月战役倒数走多少个月（金强 10 时 2 个月，宋强 10 时半个月） */
 export function warPace(bar: number): number {
   return bar < 0 ? 1 + -bar / 10 : 1 - bar / 20;

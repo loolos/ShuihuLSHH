@@ -2,7 +2,7 @@
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
 import { BOARD } from './board.ts';
 import { REP_TOP } from './factions.ts';
-import { inJk } from './zones.ts';
+import { inJk, JK_START } from './zones.ts';
 import { RUAN_LOT, RUAN_YIN_MAX, RUAN_RIG, RUAN_RIG_GOV, RUAN_SALT_BONUS, RUAN_SMUGGLE, RUAN_SMUGGLE_DROP } from './heroes.ts';
 import type { Fuweng } from './game.ts';
 import type { Player, Prompt, PromptRules } from './types.ts';
@@ -36,6 +36,23 @@ export const SALT_SELL_NOTE: Record<string, string> = { 沧州: '长芦盐场', 
 export const SALT_BUY_NOTE: Record<string, string> = { 东京: '榷货务', 大名府: '交引铺', 江州: '交引铺' };
 
 export const saltMethods = {
+  /** 盐引基价换成现在的行价 */
+  saltAt(this: Fuweng, base: number): number {
+    return Math.round(base * this.saltK);
+  },
+
+  /** 满江红：盐引从第 97 轮起 SALT_FADE 个月贬到 0，之后彻底退出（负责人 2026-12-12） */
+  saltGone(this: Fuweng): boolean {
+    return inJk(this.s) && this.s.round >= JK_START + SALT_FADE;
+  },
+
+  /** 盐引彻底退出：手里的盐引作废 */
+  saltEnd(this: Fuweng) {
+    const held = this.s.players.filter((p) => !p.out && p.yin).map((p) => `${p.name} ${p.yin} 张`);
+    this.event(this.s.turn, `${this.date} · 盐引作废`, `兵荒马乱，盐场、榷货务都散了，盐引成了废纸，再也买不到、兑不出。${held.length ? `作废的：${held.join('、')}。` : ''}`);
+    for (const p of this.s.players) p.yin = 0;
+  },
+
   /** 这一家最多攥几张盐引（阮氏三雄 10 张，负责人 2026-12-09） */
   yinMax(this: Fuweng, who: number): number {
     return this.s.players[who].hero === 'ruan' ? RUAN_YIN_MAX : YIN_MAX;
