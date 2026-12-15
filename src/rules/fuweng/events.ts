@@ -43,6 +43,8 @@ export type Fx =
   | { t: 'gamble'; n: number; step: number }
   /** 劫富济贫：身家第一那家的现银取一成，平分给身家最低的两家 */
   | { t: 'robin' }
+  /** 给身家最少的两家（不含自己）各送 n 两（跟着物价涨） */
+  | { t: 'aidPoor'; n: number }
   /** 打破祝家庄：地产最多的那家随机一处地产（连房屋）归地产最少的那家（负责人 2026-12-10） */
   | { t: 'shareLand' }
   /** 方田均税：每家按地产（地价 + 建筑花费）交 LAND_TAX_PCT，其中 LAND_TAX_POT 堆到黄泥冈 */
@@ -88,7 +90,7 @@ export interface PlaceEvent {
    * ahead = 身家排在前一半（负责人 2026-12-09：柴进落后时那几条花大钱的事不来）；
    * jinFriend = 金国 +2 以上（满江红投金的）；loyal = 精忠报国（整局没帮过金、宋战功够了）
    */
-  when?: ('unowned' | 'owned' | 'others' | 'pot' | 'wanted' | 'notFriend' | 'govLow' | 'ahead' | 'jinFriend' | 'loyal')[];
+  when?: ('unowned' | 'owned' | 'others' | 'pot' | 'wanted' | 'notFriend' | 'govLow' | 'ahead' | 'jinFriend' | 'loyal' | 'notLast2')[];
   /** 从第几轮起才会碰上 / 到第几轮为止（负责人 2026-12-06：用好汉的特殊事件调长短局的强弱） */
   from?: number;
   until?: number;
@@ -131,7 +133,7 @@ export const EVENTS: PlaceEvent[] = [
   { at: ['清风寨', '青州', '江州', '无为军'], hero: 'songjiang', p: 0.6, from: 37, until: 96, title: '四方好汉来投', text: '及时雨的名声传遍江湖，各路好汉带着银两人马来投奔，得 200 两。绿林 +1。', fx: [{ t: 'gain', n: 200 }, rep('lulin', 1)] }, // 负责人 2026-12-15：人情账以后八家 96 轮宋江偏强，原 0.9 / 300 两
   { at: ['清风寨', '青州', '江州', '无为军'], hero: 'songjiang', p: 0.9, from: 97, title: '四方好汉来投', text: '及时雨的名声传遍江湖，各路好汉带着银两人马来投奔，得 300 两。绿林 +1。', fx: [{ t: 'gain', n: 300 }, rep('lulin', 1)] },
   { at: ['清风寨'], hero: 'songjiang', p: 0.5, title: '元宵看灯被擒', text: '宋江看灯被刘高认出拿下，花荣带人抢了回来。歇一回合，绿林 +1。', fx: [{ t: 'skip' }, rep('lulin', 1)] },
-  { at: ['东京', '高唐州', '大名府'], hero: 'songjiang', p: 0.5, from: 49, until: 96, title: '仗义被人诓骗', text: '有人冒充落难好汉来投及时雨，骗走了 200 两盘缠，宋江还替他担了保。', fx: [{ t: 'pay', n: 200 }] }, // 负责人 2026-12-15：后期压一压宋江
+  { at: ['东京', '高唐州', '大名府'], hero: 'songjiang', p: 0.5, from: 49, until: 96, when: ['notLast2'], title: '仗义疏财', text: '及时雨听说有好汉落了难，派人给身家最少的两家各送去 100 两。', fx: [{ t: 'aidPoor', n: 100 }] }, // 负责人 2026-12-15：后期压一压宋江（原「仗义被人诓骗」付 200 两，负责人改成帮最后两名）
   { at: ['东溪村', '石碣村'], hero: 'songjiang', p: 0.4, title: '怒杀阎婆惜', text: '阎婆惜拿着晁盖的书信要挟宋江，宋江一时火起杀了她，上下打点、给阎婆送终花了 150 两。官府 -1。', fx: [{ t: 'pay', n: 150 }, rep('gov', -1)] },
   { at: ['黄泥冈'], hero: 'wuyong', p: 0.3, when: ['pot'], title: '智取生辰纲', text: '吴用扮作贩枣客人，酒里下了蒙汗药，生辰纲手到擒来，另得 80 两。', fx: [{ t: 'pot', sure: true }, { t: 'gain', n: 80 }, rep('gov', -1), rep('lulin', 1)] },
   // 负责人 2026-12-06：吴用本事改成 0 后长局偏弱，第四年起加几件运筹的奇遇
