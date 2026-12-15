@@ -407,10 +407,10 @@ export const estateMethods = {
     return Math.max(5, Math.round((this.inf(levelCost(i)) * this.s.level[i] * SUIXIU_PCT) / 5) * 5);
   },
 
-  /** 拆光建筑、典当全部地产能换回多少（照 settleDebt 的退价） */
+  /** 卖光盐引、拆光建筑、典当全部地产能换回多少（照 settleDebt 的价） */
   liquid(this: Fuweng, who: number): number {
     const s = this.s;
-    let n = 0;
+    let n = s.players[who].yin * this.saltPrice;
     BOARD.forEach((t, i) => {
       if (s.owner[i] !== who) return;
       for (let lv = s.level[i]; lv > 0; lv--) n += levelCost(i) / 2;
@@ -419,13 +419,20 @@ export const estateMethods = {
     return n;
   },
 
-  /** 现银为负：先拆建筑（退一半），再典当地产（退一半、地归公），还不够就出局；返回最后还欠多少 */
+  /** 现银为负：先按行价卖盐引，再拆建筑（退一半），再典当地产（退一半、地归公），还不够就出局；返回最后还欠多少 */
   settleDebt(this: Fuweng, who: number): number {
     const s = this.s, p = s.players[who];
     if (p.cash >= 0) return 0;
     const mine = () => BOARD.map((_, i) => i).filter((i) => s.owner[i] === who);
     // 欠债变卖，生意人不信欠债的：商帮 -1（负责人 2026-12-05）
     if (!p.out && mine().length) this.repFx(who, 'shang', -1);
+    // 负责人 2026-12-15：先按行价卖盐引，够了就不用拆房卖地
+    if (p.yin > 0 && this.saltPrice > 0) {
+      const each = this.saltPrice, n = Math.min(p.yin, Math.ceil(-p.cash / each));
+      p.yin -= n;
+      this.cash(who, n * each);
+      this.log(`${p.name}缺银子，按行价卖了 ${n} 张盐引，换回 ${n * each} 两。`, who);
+    }
     // 拆建筑：从最高的楼、最贵的组开始
     while (p.cash < 0) {
       const b = mine().filter((i) => s.level[i] > 0).sort((a, b) => s.level[b] - s.level[a] || BOARD[b].price! - BOARD[a].price!)[0];

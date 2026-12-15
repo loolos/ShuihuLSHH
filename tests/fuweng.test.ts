@@ -1681,6 +1681,35 @@ describe('水浒大富翁 · 封条跟着原主走', () => {
   });
 });
 
+describe('水浒大富翁 · 缺银子先卖盐引（负责人 2026-12-15）', () => {
+  it('按行价卖够就停，不拆房不卖地', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
+    const i = BOARD.findIndex((t) => t.kind === 'town');
+    g.s.owner[i] = 0;
+    g.s.level[i] = 2;
+    const p = g.s.players[0], each = g.saltPrice;
+    p.yin = 5;
+    p.cash = -(each + 1);
+    (g as any).settleDebt(0);
+    expect(p.yin).toBe(3);
+    expect(p.cash).toBe(each - 1);
+    expect(g.s.level[i]).toBe(2);
+    expect(g.s.owner[i]).toBe(0);
+  });
+  it('盐引不够再拆房', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
+    const i = BOARD.findIndex((t) => t.kind === 'town');
+    g.s.owner[i] = 0;
+    g.s.level[i] = 2;
+    const p = g.s.players[0];
+    p.yin = 1;
+    p.cash = -(g.saltPrice + 10);
+    (g as any).settleDebt(0);
+    expect(p.yin).toBe(0);
+    expect(g.s.level[i]).toBe(1);
+  });
+});
+
 describe('水浒大富翁 · 挪人的锦囊带小插曲（负责人 2026-12-08）', () => {
   const card = (title: string) => CARDS.jinnang.find((c) => c.title === title)!;
   const draw = (g: Fuweng, who: number, title: string, roll: number) => {
