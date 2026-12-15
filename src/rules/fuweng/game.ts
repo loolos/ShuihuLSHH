@@ -18,11 +18,12 @@ import { EVENTS, type Fx } from './events.ts';
 import { type Faction, factionMethods, LULIN_FOE_ROB, REP_TOP } from './factions.ts';
 import { fightMethods } from './fight.ts';
 import { fxMethods } from './fx.ts';
-import { CHAIJIN_BUILD_PER_STOP, CHAIJIN_GIFT, CHAIJIN_GIFT_BIG, heroOf, type HeroId, SONGJIANG_BONUS, SONGJIANG_LULIN_CAP, SONGJIANG_PER_ROUND, startRep, JIAMA_MAX, WILLOW_MAX, WUYONG_MAX, WUYONG_REFILL_LAPS, WUYONG_REROLLS } from './heroes.ts';
+import { CHAIJIN_BUILD_PER_STOP, CHAIJIN_GIFT, CHAIJIN_GIFT_BIG, heroOf, type HeroId, SONGJIANG_BONUS, SONGJIANG_PER_ROUND, startRep, JIAMA_MAX, WILLOW_MAX, WUYONG_MAX, WUYONG_REFILL_LAPS, WUYONG_REROLLS } from './heroes.ts';
 import { BAIL, JAILBREAK_P, lawMethods } from './law.ts';
 import { PROMPTS } from './prompts.ts';
 import { SALT_FADE, SALT_LATE, SALT_MAX, SALT_MIN, SALT_START, saltMethods, SHANG_INN_BONUS, SHANG_PORTS, YIN_DIVIDEND } from './salt.ts';
 import { skillMethods } from './skills.ts';
+import { songjiangMethods } from './songjiang.ts';
 import { innMethods } from './inns.ts';
 import { frontMethods } from './war.ts';
 import { helpMethods } from './war-help.ts';
@@ -64,6 +65,8 @@ export class Fuweng {
   passedDepots: number[] = [];
   /** 这回合掷骰走过的格子（含停下的），路上碰见别家用 */
   lastPath: number[] = [];
+  /** 宋江这回合走过的格子（济困、回梁山泊兑人情用） */
+  songPath: number[] = [];
   /** 这一停已经连盖了几级 */
   builtHere = 0;
   /** 刚劫寨得手的地块：这回不交过路银 */
@@ -516,6 +519,7 @@ export class Fuweng {
     const steps = s.dice.reduce((a, b) => a + b, 0);
     const from = s.players[s.turn].pos;
     this.lastPath = this.advance(s.turn, steps);
+    this.songPath = s.players[s.turn].hero === 'songjiang' ? [...this.lastPath] : [];
     this.borderToll(s.turn, from);
     this.passedJail = this.lastPath.includes(JAIL);
     this.passedDepots = inJk(this.s) ? this.lastPath.filter((i) => depotsOf(this.s, 'song').includes(i) || depotsOf(this.s, 'jin').includes(i)) : [];
@@ -625,11 +629,6 @@ export class Fuweng {
           this.repFx(who, 'shang', 1);
         }
       }
-    }
-    // 负责人 2026-12-09：宋江每回经过梁山泊绿林 +1（众头领越发敬服），加到 SONGJIANG_LULIN_CAP 为止
-    if (p.hero === 'songjiang' && p.rep.lulin < SONGJIANG_LULIN_CAP) {
-      this.log(`山寨众头领越发敬服${p.name}。`, who);
-      this.repFx(who, 'lulin', 1);
     }
     if (p.hero === 'luzhishen' && (p.willow ?? 0) < WILLOW_MAX) {
       p.willow = WILLOW_MAX;
@@ -1013,7 +1012,7 @@ export class Fuweng {
 }
 
 // 按玩法拆出去的方法装回 Fuweng 上
-type Mixins = typeof lawMethods & typeof convoyMethods & typeof saltMethods & typeof factionMethods & typeof fightMethods & typeof skillMethods & typeof estateMethods & typeof fxMethods & typeof aiMethods & typeof innMethods & typeof frontMethods & typeof helpMethods & typeof repMethods;
+type Mixins = typeof lawMethods & typeof convoyMethods & typeof saltMethods & typeof factionMethods & typeof fightMethods & typeof skillMethods & typeof estateMethods & typeof fxMethods & typeof aiMethods & typeof innMethods & typeof frontMethods & typeof helpMethods & typeof repMethods & typeof songjiangMethods;
 export interface Fuweng extends Mixins {}
-Object.assign(Fuweng.prototype, lawMethods, convoyMethods, saltMethods, factionMethods, fightMethods, skillMethods, estateMethods, fxMethods, aiMethods, innMethods, frontMethods, helpMethods, repMethods);
+Object.assign(Fuweng.prototype, lawMethods, convoyMethods, saltMethods, factionMethods, fightMethods, skillMethods, estateMethods, fxMethods, aiMethods, innMethods, frontMethods, helpMethods, repMethods, songjiangMethods);
 

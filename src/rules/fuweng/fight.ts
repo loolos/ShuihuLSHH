@@ -50,7 +50,7 @@ export const fightMethods = {
     let mostWanted = -1;
     for (let d = 1; d < s.players.length; d++) {
       const j = (who + d) % s.players.length;
-      if (reach(j) && this.canHunt(who, s.players[j].pos) && !(me.hero === 'huarong' && path.has(s.players[j].pos)) && this.stars(j) > (mostWanted < 0 ? 0 : this.stars(mostWanted))) mostWanted = j;
+      if (me.hero !== 'songjiang' && reach(j) && this.canHunt(who, s.players[j].pos) && !(me.hero === 'huarong' && path.has(s.players[j].pos)) && this.stars(j) > (mostWanted < 0 ? 0 : this.stars(mostWanted))) mostWanted = j;
     }
     for (let d = 1; d < s.players.length; d++) {
       const j = (who + d) % s.players.length, q = s.players[j];
@@ -142,6 +142,7 @@ export const fightMethods = {
     const base = (parts: string[], lead: number, helpers: number[]) => {
       add(parts, '本事', HERO_POWER[P[lead].hero] ?? 0);
       add(parts, '醉意', P[lead].drunk?.n ?? 0);
+      add(parts, '好汉助拳', P[lead].fist ?? 0);
       add(parts, '斧劲', P[lead].fury ? 1 : 0);
       add(parts, `帮手 ${helpers.length} 人`, HELP_POWER * helpers.length);
       // 负责人 2026-12-09：鲁智深最爱路见不平、拔刀相助，当帮手再 +1
@@ -263,6 +264,7 @@ export const fightMethods = {
       this.log(`${P[k].name}这一架打完，酒劲也过了。`, k);
     }
     for (const k of [f.atk, f.def]) P[k].fury = undefined;
+    for (const k of [f.atk, f.def]) P[k].fist = undefined;
     this.shots.clear();
     const x = this.sureShot(f.atk, this.die()), y = this.sureShot(f.def, this.die());
     const side = (lead: number, help: number[]) => [lead, ...help].map((k) => P[k].name).join('、');
