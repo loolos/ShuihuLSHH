@@ -1,16 +1,26 @@
 // 水浒大富翁（§15.42）：比武——一颗骰子加本事；路上碰上别家（寻仇、劫纲、拿人、抡斧子）；凑帮手、结算输赢。
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
 import { ARRIVE_STEPS } from './arrive.ts';
+
 import { BOARD, MAX_LEVEL } from './board.ts';
+
 import { CARRIER_POWER, CARRIER_POWER_BIG, GUARD_POWER, HELP_BONUS, HELP_FEE, HELP_POWER, JOIN_NEAR, JOIN_NEAR_FROM, LEADER_SHARE, leaderLulin, LOOT_SHARE, convoyRep, MISSION_FINE, ROB_CONVOY_PTS, MISSIONS, ROB_FINE, ROB_JAIL_DIFF } from './convoy.ts';
-import { REP_MAX, REP_TOP, TROOP_COST, TROOP_POWER, TROOP_REP } from './factions.ts';
+
+import { REP_TOP, TROOP_COST, TROOP_POWER, TROOP_REP } from './factions.ts';
 import type { Fuweng } from './game.ts';
+
 import { ARROW_POWER, ARROW_RANGE, AXE_FAIL, AXE_PCT, HERO_POWER, LU_HELP_POWER, RUAN_LAND_POWER, RUAN_NEAR, RUAN_ROB_POWER, RUAN_WATER, RUAN_WATER_POWER, REVENGE_FAIL, REVENGE_MUL } from './heroes.ts';
+
 import { BOUNTY_FAIL, JIN_SPY, SPY_PAY, SPY_REP } from './law.ts';
+
 import { SEIZE_DEF, WUSONG_SEIZE } from './inns.ts';
+
 import type { Fight } from './types.ts';
+
 import { inJk } from './zones.ts';
+
 import { WAR_HEART } from './war-help.ts';
+
 
 /** 沦陷战金纲金兵押运 */
 export const JIN_ESCORT = 1;

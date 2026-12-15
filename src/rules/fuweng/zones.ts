@@ -55,20 +55,12 @@ export function fallOrder(rand: () => number): number[] {
   return o;
 }
 
-/** 这一局有没有靖康以后（只有大棋盘） */
-export const hasJk = (s: GameState) => !!s.jk;
 /** 已经进入靖康以后 */
 export const inJk = (s: GameState) => !!s.jk && s.round >= JK_START;
-/** 进入边境拉锯了 */
 /** 拉锯开始了没有：沦陷表上的战役全打完就开始（负责人 2026-12-11），不看回合 */
 export const inStale = (s: GameState) => !!s.jk && !!s.stale;
 /** 这一局最后一轮 */
 export const lastRound = (s: GameState) => s.rounds || (s.jk ? JK_END : JK_START - 1);
-/** 第几段（1–3；靖康以前 0） */
-export function jkPhase(round: number): 0 | 1 | 2 | 3 {
-  if (round < JK_START) return 0;
-  return round < JK_PHASES[1] ? 1 : round < JK_PHASES[2] ? 2 : 3;
-}
 
 /** 第 i 块地（能买的）现在的归属 */
 export function lotZone(s: GameState, i: number): Zone {
