@@ -372,168 +372,16 @@ export class FuwengBoard {
     c.height = WORLD_H;
     const ctx = c.getContext('2d')!;
     ctx.clearRect(0, 0, c.width, c.height);
-    // 地块底色：无主的描同组颜色；有主的整块铺满主人的颜色、粗边也是主人的颜色（负责人 2026-12-04：买过的地和玩家同色），里面再描一圈细细的组色
-    BOARD.forEach((t, i) => {
-      const sp = SPOTS[i], o = s.owner[i];
-      this.diamond(ctx, sp.lot.x, sp.lot.y, 2, 2, 0.08);
-      if (o !== null) {
-        ctx.fillStyle = colors[o] + 'c0';
-        ctx.fill();
-        ctx.lineWidth = 9;
-        ctx.strokeStyle = colors[o];
-        ctx.stroke();
-        if (t.group !== undefined) {
-          this.diamond(ctx, sp.lot.x, sp.lot.y, 2, 2, 0.2);
-          ctx.lineWidth = 3;
-          ctx.strokeStyle = GROUP_COLORS[t.group];
-          ctx.stroke();
-        }
-      } else if (t.group !== undefined) {
-        ctx.lineWidth = 5;
-        ctx.strokeStyle = GROUP_COLORS[t.group];
-        ctx.stroke();
-      }
-    });
-    // 水边：地块里面描一圈水蓝的虚线，水边的格子本身再铺一层浅蓝
-    if (water) BOARD.forEach((t, i) => {
-      if (!inWater(i)) return;
-      const sp = SPOTS[i];
-      this.diamond(ctx, sp.lot.x, sp.lot.y, 2, 2, 0.3);
-      if (RUAN_WATER.includes(t.name)) {
-        ctx.fillStyle = 'rgba(80,170,230,0.28)';
-        ctx.fill();
-      }
-      ctx.save();
-      ctx.setLineDash([18, 10]);
-      ctx.lineWidth = 6;
-      ctx.strokeStyle = '#5ec2f2';
-      ctx.stroke();
-      ctx.restore();
-    });
-    // 湖心岛
-    const hall = this.stamps.get('hall')!;
-    const order = BOARD.map((_, i) => i).sort((a, b) => SPOTS[a].lot.x + SPOTS[a].lot.y - (SPOTS[b].lot.x + SPOTS[b].lot.y));
-    const drawStamp = (p: Pic, cx: number, cy: number, maxW: number, maxH: number) => {
-      const k = Math.min(1, maxW / p.c.width, maxH / p.c.height);
-      const w = this.world(cx, cy);
-      ctx.drawImage(p.c, w.x - p.ax * k, w.y + HALF_H * 1.3 - p.ay * k, p.c.width * k, p.c.height * k);
-    };
-    drawStamp(hall, HALL.x, HALL.y, 190, 170);
-    for (const i of order) {
-      // 满江红的废墟（负责人 2026-12-15：要跟空地不一样的图）：烧黑的地、断墙、焦木、瓦砾
-      if (s.ruin?.[i] && s.level[i] === 0) {
-        this.drawRuin(ctx, i);
-        continue;
-      }
-      const id = stampFor(i, s);
-      if (!id) continue;
-      const lot = SPOTS[i].lot;
-      drawStamp(this.stamps.get(id)!, lot.x + 0.5, lot.y + 0.5, 190, 165);
-    }
-    // 查封的地：整块压暗，交叉贴两道封条，当中盖红「封」字（负责人 2026-12-06：地图上要看得出来）
+    this.drawLotBases(ctx, s, colors);
+    if (water) this.drawWaterMarks(ctx);
+    this.drawStamps(ctx, s);
     BOARD.forEach((_, i) => {
-      if ((s.sealed?.[i] ?? 0) < s.round) return;
-      const sp = SPOTS[i];
-      this.diamond(ctx, sp.lot.x, sp.lot.y, 2, 2, 0.08);
-      ctx.fillStyle = 'rgba(15,12,10,0.5)';
-      ctx.fill();
-      const c = this.world(sp.lot.x + 0.5, sp.lot.y + 0.5);
-      const cy = c.y - 40;
-      for (const ang of [-0.5, 0.5]) {
-        ctx.save();
-        ctx.translate(c.x, cy);
-        ctx.rotate(ang);
-        ctx.fillStyle = '#f3ead2';
-        ctx.strokeStyle = '#8a6d3b';
-        ctx.lineWidth = 2;
-        ctx.fillRect(-70, -11, 140, 22);
-        ctx.strokeRect(-70, -11, 140, 22);
-        ctx.fillStyle = '#1b1610';
-        ctx.font = 'bold 14px "Noto Serif SC", "Songti SC", serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(ang < 0 ? '官府封条' : '不得擅启', 0, 1);
-        ctx.restore();
-      }
-      ctx.beginPath();
-      ctx.arc(c.x, cy, 20, 0, Math.PI * 2);
-      ctx.fillStyle = '#b3261e';
-      ctx.fill();
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = '#f3ead2';
-      ctx.stroke();
-      ctx.fillStyle = '#f3ead2';
-      ctx.font = 'bold 28px "Noto Serif SC", "Songti SC", serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('封', c.x, cy + 1);
+      if ((s.sealed?.[i] ?? 0) >= s.round) this.drawSeal(ctx, i);
     });
     // 地名牌：地块前面（靠路一侧）
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    BOARD.forEach((t, i) => {
-      const sp = SPOTS[i];
-      const w = this.world(sp.lot.x + 0.5, sp.lot.y + 0.5);
-      const y = w.y + HALF_H * 1.45;
-      const sealed = (s.sealed?.[i] ?? 0) >= s.round;
-      let sub = t.price ? (s.level[i] ? levelName(i, s.level[i], !!s.black?.[i]) : s.owner[i] === null ? `${t.price}` : '') : t.kind === 'pot' && s.pot ? `${s.pot} 两` : '';
-      if (sealed) sub = `封到第 ${s.sealed[i]} 轮${sub ? ` · ${sub}` : ''}`;
-      // 靖康以后：废墟、战火将至（§15.43）
-      const wt = t.price ? warTag(s, i) : '';
-      if (wt) sub = `${wt}${sub ? ` · ${sub}` : ''}`;
-      // 地理大地图比正方形棋盘大得多，地名牌放大一些
-      ctx.save();
-      ctx.translate(w.x, y);
-      if (isGeo()) ctx.scale(1.15, 1.15);
-      ctx.font = 'bold 26px "Noto Serif SC", "Songti SC", serif';
-      const tw = Math.max(ctx.measureText(t.name).width, sub ? ctx.measureText(sub).width * 0.8 : 0) + 14;
-      const h = sub ? 52 : 32;
-      const own = s.owner[i];
-      // 有主的地名牌也换成主人的颜色
-      ctx.fillStyle = own !== null ? colors[own] : 'rgba(20,17,13,0.78)';
-      const war = inFront(s, i);
-      ctx.strokeStyle = this.selected === i ? '#fff' : war ? '#ff5a2a' : own !== null ? '#1b1610' : '#7a6446';
-      ctx.lineWidth = this.selected === i || war ? 4 : 2;
-      ctx.beginPath();
-      ctx.roundRect(-tw / 2, -16, tw, h, 5);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = own !== null ? '#1b1610' : t.kind === 'town' || t.kind === 'camp' || t.kind === 'inn' ? '#f1e6d0' : '#e7b85a';
-      ctx.fillText(t.name, 0, 0);
-      if (sub) {
-        ctx.font = '21px "Noto Serif SC", "Songti SC", serif';
-        ctx.fillStyle = own !== null ? '#1b1610' : '#f0c860';
-        ctx.fillText(sub, 0, 23);
-      }
-      // 阮氏三雄的水边：地名牌左边挂一枚蓝色「水」字
-      if (water && inWater(i)) {
-        ctx.beginPath();
-        ctx.arc(-tw / 2 - 16, -2, 15, 0, Math.PI * 2);
-        ctx.fillStyle = RUAN_WATER.includes(t.name) ? '#1f7fc4' : '#2f5f86';
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = '#bfe6ff';
-        ctx.stroke();
-        ctx.fillStyle = '#fff';
-        ctx.font = 'bold 19px "Noto Serif SC", "Songti SC", serif';
-        ctx.fillText('水', -tw / 2 - 16, -1);
-      }
-      // 靖康以后：地名牌右边挂宋（红）、金（黑底金字）；无主不挂
-      const z = t.price ? zoneOf(s, i) : undefined;
-      if (z === 'song' || z === 'jin') {
-        ctx.beginPath();
-        ctx.arc(tw / 2 + 16, -2, 15, 0, Math.PI * 2);
-        ctx.fillStyle = z === 'song' ? '#b3261e' : '#22201c';
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = z === 'song' ? '#f6d2c8' : '#e9c25a';
-        ctx.stroke();
-        ctx.fillStyle = z === 'song' ? '#fff' : '#e9c25a';
-        ctx.font = 'bold 19px "Noto Serif SC", "Songti SC", serif';
-        ctx.fillText(z === 'song' ? '宋' : '金', tw / 2 + 16, -1);
-      }
-      ctx.restore();
-    });
+    BOARD.forEach((_, i) => this.drawPlate(ctx, s, colors, i, water));
     this.layer = c;
     this.layerKey = key;
     return c;
@@ -663,32 +511,7 @@ export class FuwengBoard {
     ctx.drawImage(this.bg, 0, 0, W, H);
     ctx.drawImage(this.renderLayer(s, colors), 0, 0, W, H);
     ctx.setTransform(k, 0, 0, k, 0, 0);
-    if (this.target !== null) {
-      // 落点：地块描一圈闪动的金色虚线（垫一圈深色好认），上方浮着「▼ 落点」
-      const sp = SPOTS[this.target], a = 0.7 + 0.3 * Math.sin(now / 200);
-      ctx.save();
-      this.diamond(ctx, sp.lot.x, sp.lot.y, 2, 2, 0.12);
-      ctx.fillStyle = `rgba(255,230,110,${0.22 * a})`;
-      ctx.fill();
-      ctx.lineWidth = 14;
-      ctx.strokeStyle = 'rgba(20,17,13,0.6)';
-      ctx.stroke();
-      ctx.setLineDash([22, 12]);
-      ctx.lineDashOffset = -now / 30;
-      ctx.lineWidth = 8;
-      ctx.strokeStyle = `rgba(255,224,102,${a})`;
-      ctx.stroke();
-      ctx.restore();
-      const w = this.world(sp.lot.x + 0.5, sp.lot.y + 0.5), bob = 6 * Math.sin(now / 200);
-      ctx.font = 'bold 34px "Noto Serif SC", "Songti SC", serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.lineWidth = 7;
-      ctx.strokeStyle = 'rgba(20,17,13,0.9)';
-      ctx.strokeText('▼ 落点', w.x, w.y - 70 - bob);
-      ctx.fillStyle = '#ffe066';
-      ctx.fillText('▼ 落点', w.x, w.y - 70 - bob);
-    }
+    if (this.target !== null) this.drawTarget(ctx, this.target, now);
     // 满江红：正在打仗的地块冒火、起狼烟（负责人 2026-12-11：战火要更明显）
     this.drawWarFx(ctx, s, now);
     // 同一块地上站几个人时错开
@@ -705,132 +528,324 @@ export class FuwengBoard {
       slot.set(t, n);
     }
     list.sort((a, b) => +!!a.current - +!!b.current || a.x + a.y - (b.x + b.y));
-    for (const t of list) {
-      const n = slot.get(t)!;
-      const w = this.world(t.x, t.y);
-      const ox = [0, 26, -26, 0][n % 4], oy = [0, -8, -8, -16][n % 4];
-      // 同一格站好几个人时，头顶的星、牢牌一人一行往上错开，免得字叠在一起
-      const cnt = crowd.get(`${Math.round(t.x * 2)},${Math.round(t.y * 2)}`) ?? 1;
-      const lift = cnt > 1 ? n * 24 : 0, topLift = cnt > 1 ? (cnt - 1) * 24 : 0;
-      const p = this.heroFrame(t.hero, t.facing, t.walking, now);
-      if (t.current) {
-        // 正在行动的人（负责人 2026-12-06 要高亮）：脚下一圈一圈往外扩的光环 + 一道淡淡的光柱
-        const pulse = (now % 1200) / 1200;
-        ctx.save();
-        for (const ph of [pulse, (pulse + 0.5) % 1]) {
-          ctx.beginPath();
-          ctx.ellipse(w.x + ox, w.y + oy, 30 + 34 * ph, 15 + 17 * ph, 0, 0, Math.PI * 2);
-          ctx.lineWidth = 5;
-          ctx.strokeStyle = `rgba(255,236,150,${0.85 * (1 - ph)})`;
+    for (const t of list) this.drawToken(ctx, t, slot.get(t)!, crowd.get(`${Math.round(t.x * 2)},${Math.round(t.y * 2)}`) ?? 1, now);
+  }
+
+  /** 地块底色：无主的描同组颜色；有主的整块铺满主人的颜色、粗边也是主人的颜色（负责人 2026-12-04：买过的地和玩家同色），里面再描一圈细细的组色 */
+  private drawLotBases(ctx: CanvasRenderingContext2D, s: GameState, colors: string[]) {
+    BOARD.forEach((t, i) => {
+      const sp = SPOTS[i], o = s.owner[i];
+      this.diamond(ctx, sp.lot.x, sp.lot.y, 2, 2, 0.08);
+      if (o !== null) {
+        ctx.fillStyle = colors[o] + 'c0';
+        ctx.fill();
+        ctx.lineWidth = 9;
+        ctx.strokeStyle = colors[o];
+        ctx.stroke();
+        if (t.group !== undefined) {
+          this.diamond(ctx, sp.lot.x, sp.lot.y, 2, 2, 0.2);
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = GROUP_COLORS[t.group];
           ctx.stroke();
         }
-        const glow = ctx.createLinearGradient(0, w.y + oy - 130, 0, w.y + oy);
-        glow.addColorStop(0, 'rgba(255,236,150,0)');
-        glow.addColorStop(1, `rgba(255,236,150,${0.3 + 0.12 * Math.sin(now / 250)})`);
-        ctx.fillStyle = glow;
-        ctx.beginPath();
-        ctx.ellipse(w.x + ox, w.y + oy, 30, 15, 0, 0, Math.PI);
-        ctx.lineTo(w.x + ox - 30, w.y + oy - 130);
-        ctx.lineTo(w.x + ox + 30, w.y + oy - 130);
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
+      } else if (t.group !== undefined) {
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = GROUP_COLORS[t.group];
+        ctx.stroke();
       }
-      // 脚下一圈本家的颜色
+    });
+  }
+
+  /** 阮氏三雄的水边：地块里面描一圈水蓝的虚线，水边的格子本身再铺一层浅蓝 */
+  private drawWaterMarks(ctx: CanvasRenderingContext2D) {
+    BOARD.forEach((t, i) => {
+      if (!inWater(i)) return;
+      const sp = SPOTS[i];
+      this.diamond(ctx, sp.lot.x, sp.lot.y, 2, 2, 0.3);
+      if (RUAN_WATER.includes(t.name)) {
+        ctx.fillStyle = 'rgba(80,170,230,0.28)';
+        ctx.fill();
+      }
+      ctx.save();
+      ctx.setLineDash([18, 10]);
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#5ec2f2';
+      ctx.stroke();
+      ctx.restore();
+    });
+  }
+
+  /** 湖心岛和每块地上的建筑，按前后次序画；满江红的废墟另画 */
+  private drawStamps(ctx: CanvasRenderingContext2D, s: GameState) {
+    const hall = this.stamps.get('hall')!;
+    const order = BOARD.map((_, i) => i).sort((a, b) => SPOTS[a].lot.x + SPOTS[a].lot.y - (SPOTS[b].lot.x + SPOTS[b].lot.y));
+    const drawStamp = (p: Pic, cx: number, cy: number, maxW: number, maxH: number) => {
+      const k = Math.min(1, maxW / p.c.width, maxH / p.c.height);
+      const w = this.world(cx, cy);
+      ctx.drawImage(p.c, w.x - p.ax * k, w.y + HALF_H * 1.3 - p.ay * k, p.c.width * k, p.c.height * k);
+    };
+    drawStamp(hall, HALL.x, HALL.y, 190, 170);
+    for (const i of order) {
+      // 满江红的废墟（负责人 2026-12-15：要跟空地不一样的图）：烧黑的地、断墙、焦木、瓦砾
+      if (s.ruin?.[i] && s.level[i] === 0) {
+        this.drawRuin(ctx, i);
+        continue;
+      }
+      const id = stampFor(i, s);
+      if (!id) continue;
+      const lot = SPOTS[i].lot;
+      drawStamp(this.stamps.get(id)!, lot.x + 0.5, lot.y + 0.5, 190, 165);
+    }
+  }
+
+  /** 查封的地：整块压暗，交叉贴两道封条，当中盖红「封」字（负责人 2026-12-06：地图上要看得出来） */
+  private drawSeal(ctx: CanvasRenderingContext2D, i: number) {
+    const sp = SPOTS[i];
+    this.diamond(ctx, sp.lot.x, sp.lot.y, 2, 2, 0.08);
+    ctx.fillStyle = 'rgba(15,12,10,0.5)';
+    ctx.fill();
+    const c = this.world(sp.lot.x + 0.5, sp.lot.y + 0.5);
+    const cy = c.y - 40;
+    for (const ang of [-0.5, 0.5]) {
+      ctx.save();
+      ctx.translate(c.x, cy);
+      ctx.rotate(ang);
+      ctx.fillStyle = '#f3ead2';
+      ctx.strokeStyle = '#8a6d3b';
+      ctx.lineWidth = 2;
+      ctx.fillRect(-70, -11, 140, 22);
+      ctx.strokeRect(-70, -11, 140, 22);
+      ctx.fillStyle = '#1b1610';
+      ctx.font = 'bold 14px "Noto Serif SC", "Songti SC", serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(ang < 0 ? '官府封条' : '不得擅启', 0, 1);
+      ctx.restore();
+    }
+    ctx.beginPath();
+    ctx.arc(c.x, cy, 20, 0, Math.PI * 2);
+    ctx.fillStyle = '#b3261e';
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#f3ead2';
+    ctx.stroke();
+    ctx.fillStyle = '#f3ead2';
+    ctx.font = 'bold 28px "Noto Serif SC", "Songti SC", serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('封', c.x, cy + 1);
+  }
+
+  /** 地名牌：地块前面（靠路一侧）。字的对齐在外面设好 */
+  private drawPlate(ctx: CanvasRenderingContext2D, s: GameState, colors: string[], i: number, water: boolean) {
+    const t = BOARD[i];
+    const sp = SPOTS[i];
+    const w = this.world(sp.lot.x + 0.5, sp.lot.y + 0.5);
+    const y = w.y + HALF_H * 1.45;
+    const sealed = (s.sealed?.[i] ?? 0) >= s.round;
+    let sub = t.price ? (s.level[i] ? levelName(i, s.level[i], !!s.black?.[i]) : s.owner[i] === null ? `${t.price}` : '') : t.kind === 'pot' && s.pot ? `${s.pot} 两` : '';
+    if (sealed) sub = `封到第 ${s.sealed[i]} 轮${sub ? ` · ${sub}` : ''}`;
+    // 靖康以后：废墟、战火将至（§15.43）
+    const wt = t.price ? warTag(s, i) : '';
+    if (wt) sub = `${wt}${sub ? ` · ${sub}` : ''}`;
+    // 地理大地图比正方形棋盘大得多，地名牌放大一些
+    ctx.save();
+    ctx.translate(w.x, y);
+    if (isGeo()) ctx.scale(1.15, 1.15);
+    ctx.font = 'bold 26px "Noto Serif SC", "Songti SC", serif';
+    const tw = Math.max(ctx.measureText(t.name).width, sub ? ctx.measureText(sub).width * 0.8 : 0) + 14;
+    const h = sub ? 52 : 32;
+    const own = s.owner[i];
+    // 有主的地名牌也换成主人的颜色
+    ctx.fillStyle = own !== null ? colors[own] : 'rgba(20,17,13,0.78)';
+    const war = inFront(s, i);
+    ctx.strokeStyle = this.selected === i ? '#fff' : war ? '#ff5a2a' : own !== null ? '#1b1610' : '#7a6446';
+    ctx.lineWidth = this.selected === i || war ? 4 : 2;
+    ctx.beginPath();
+    ctx.roundRect(-tw / 2, -16, tw, h, 5);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = own !== null ? '#1b1610' : t.kind === 'town' || t.kind === 'camp' || t.kind === 'inn' ? '#f1e6d0' : '#e7b85a';
+    ctx.fillText(t.name, 0, 0);
+    if (sub) {
+      ctx.font = '21px "Noto Serif SC", "Songti SC", serif';
+      ctx.fillStyle = own !== null ? '#1b1610' : '#f0c860';
+      ctx.fillText(sub, 0, 23);
+    }
+    // 阮氏三雄的水边：地名牌左边挂一枚蓝色「水」字
+    if (water && inWater(i)) this.plateBadge(ctx, -tw / 2 - 16, '水', RUAN_WATER.includes(t.name) ? '#1f7fc4' : '#2f5f86', '#bfe6ff', '#fff');
+    // 靖康以后：地名牌右边挂宋（红）、金（黑底金字）；无主不挂
+    const z = t.price ? zoneOf(s, i) : undefined;
+    if (z === 'song') this.plateBadge(ctx, tw / 2 + 16, '宋', '#b3261e', '#f6d2c8', '#fff');
+    if (z === 'jin') this.plateBadge(ctx, tw / 2 + 16, '金', '#22201c', '#e9c25a', '#e9c25a');
+    ctx.restore();
+  }
+
+  /** 地名牌旁边挂的圆牌：左边阮氏三雄的「水」，右边满江红的「宋」「金」 */
+  private plateBadge(ctx: CanvasRenderingContext2D, x: number, text: string, fill: string, stroke: string, color: string) {
+    ctx.beginPath();
+    ctx.arc(x, -2, 15, 0, Math.PI * 2);
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = stroke;
+    ctx.stroke();
+    ctx.fillStyle = color;
+    ctx.font = 'bold 19px "Noto Serif SC", "Songti SC", serif';
+    ctx.fillText(text, x, -1);
+  }
+
+  /** 落点：地块描一圈闪动的金色虚线（垫一圈深色好认），上方浮着「▼ 落点」 */
+  private drawTarget(ctx: CanvasRenderingContext2D, i: number, now: number) {
+    const sp = SPOTS[i], a = 0.7 + 0.3 * Math.sin(now / 200);
+    ctx.save();
+    this.diamond(ctx, sp.lot.x, sp.lot.y, 2, 2, 0.12);
+    ctx.fillStyle = `rgba(255,230,110,${0.22 * a})`;
+    ctx.fill();
+    ctx.lineWidth = 14;
+    ctx.strokeStyle = 'rgba(20,17,13,0.6)';
+    ctx.stroke();
+    ctx.setLineDash([22, 12]);
+    ctx.lineDashOffset = -now / 30;
+    ctx.lineWidth = 8;
+    ctx.strokeStyle = `rgba(255,224,102,${a})`;
+    ctx.stroke();
+    ctx.restore();
+    const w = this.world(sp.lot.x + 0.5, sp.lot.y + 0.5), bob = 6 * Math.sin(now / 200);
+    ctx.font = 'bold 34px "Noto Serif SC", "Songti SC", serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineWidth = 7;
+    ctx.strokeStyle = 'rgba(20,17,13,0.9)';
+    ctx.strokeText('▼ 落点', w.x, w.y - 70 - bob);
+    ctx.fillStyle = '#ffe066';
+    ctx.fillText('▼ 落点', w.x, w.y - 70 - bob);
+  }
+
+  /** 棋子：光环、脚下的本家颜色、镖旗、人物、头顶的星和牢牌、「你」字牌或小三角。n = 这一格里第几个，cnt = 这一格站了几个 */
+  private drawToken(ctx: CanvasRenderingContext2D, t: TokenView, n: number, cnt: number, now: number) {
+    const w = this.world(t.x, t.y);
+    const ox = [0, 26, -26, 0][n % 4], oy = [0, -8, -8, -16][n % 4];
+    // 同一格站好几个人时，头顶的星、牢牌一人一行往上错开，免得字叠在一起
+    const lift = cnt > 1 ? n * 24 : 0, topLift = cnt > 1 ? (cnt - 1) * 24 : 0;
+    const p = this.heroFrame(t.hero, t.facing, t.walking, now);
+    if (t.current) {
+      // 正在行动的人（负责人 2026-12-06 要高亮）：脚下一圈一圈往外扩的光环 + 一道淡淡的光柱
+      const pulse = (now % 1200) / 1200;
+      ctx.save();
+      for (const ph of [pulse, (pulse + 0.5) % 1]) {
+        ctx.beginPath();
+        ctx.ellipse(w.x + ox, w.y + oy, 30 + 34 * ph, 15 + 17 * ph, 0, 0, Math.PI * 2);
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = `rgba(255,236,150,${0.85 * (1 - ph)})`;
+        ctx.stroke();
+      }
+      const glow = ctx.createLinearGradient(0, w.y + oy - 130, 0, w.y + oy);
+      glow.addColorStop(0, 'rgba(255,236,150,0)');
+      glow.addColorStop(1, `rgba(255,236,150,${0.3 + 0.12 * Math.sin(now / 250)})`);
+      ctx.fillStyle = glow;
       ctx.beginPath();
-      ctx.ellipse(w.x + ox, w.y + oy, 26, 13, 0, 0, Math.PI * 2);
-      ctx.fillStyle = t.color + (t.current || t.me ? 'dd' : '88');
+      ctx.ellipse(w.x + ox, w.y + oy, 30, 15, 0, 0, Math.PI);
+      ctx.lineTo(w.x + ox - 30, w.y + oy - 130);
+      ctx.lineTo(w.x + ox + 30, w.y + oy - 130);
+      ctx.closePath();
       ctx.fill();
-      if (t.me) {
-        ctx.lineWidth = 7;
-        ctx.strokeStyle = '#ffffff';
-        ctx.stroke();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = t.color;
-        ctx.beginPath();
-        ctx.ellipse(w.x + ox, w.y + oy, 32, 16, 0, 0, Math.PI * 2);
-        ctx.stroke();
-      } else if (t.current) {
-        ctx.lineWidth = 4;
-        ctx.strokeStyle = '#fff6c8';
-        ctx.stroke();
-      }
-      if (t.flag) {
-        // 押运的镖旗：背后一根旗杆挂一面三角旗
-        const fx = w.x + ox + 20, fy = w.y + oy - 4;
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = '#3a2a18';
-        ctx.beginPath();
-        ctx.moveTo(fx, fy);
-        ctx.lineTo(fx, fy - 96);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(fx, fy - 96);
-        ctx.lineTo(fx + 40, fy - 82);
-        ctx.lineTo(fx, fy - 66);
-        ctx.closePath();
-        ctx.fillStyle = '#f2c94c';
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = '#b3261e';
-        ctx.stroke();
-        ctx.font = 'bold 17px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#b3261e';
-        ctx.fillText(t.flag, fx + 14, fy - 75);
-      }
-      if (p) ctx.drawImage(p.c, w.x + ox - p.ax * TOKEN_K, w.y + oy - p.ay * TOKEN_K, p.c.width * TOKEN_K, p.c.height * TOKEN_K);
-      if (t.stars || t.jailTag) {
-        ctx.font = 'bold 22px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.lineWidth = 4;
-        ctx.strokeStyle = '#1b1610';
-        // 满江红坐牢的：星前面写「宋牢」「金牢」，颜色跟关押方（负责人 2026-12-12）
-        const txt = (t.jailTag ?? '') + '★'.repeat(t.stars);
-        ctx.strokeText(txt, w.x + ox, w.y + oy - 100 - lift);
-        ctx.fillStyle = t.jinStars ? '#f2c94c' : '#ff4a3a';
-        ctx.fillText(txt, w.x + ox, w.y + oy - 100 - lift);
-      }
-      if (t.me) {
-        // 真人玩家：头顶一块「你」字牌，轮到他时上下跳
-        const bob = t.current ? Math.sin(now / 180) * 5 : 0;
-        const cy = w.y + oy - 128 + bob - (t.stars || t.jailTag || cnt > 1 ? 22 + topLift : 0);
-        ctx.font = 'bold 32px sans-serif';
-        const tw = Math.max(44, ctx.measureText(t.me).width + 18);
-        ctx.beginPath();
-        ctx.roundRect(w.x + ox - tw / 2, cy - 20, tw, 38, 9);
-        ctx.fillStyle = '#ffffff';
-        ctx.fill();
-        ctx.lineWidth = 4;
-        ctx.strokeStyle = t.color;
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(w.x + ox - 10, cy + 18);
-        ctx.lineTo(w.x + ox + 10, cy + 18);
-        ctx.lineTo(w.x + ox, cy + 30);
-        ctx.closePath();
-        ctx.fillStyle = t.color;
-        ctx.fill();
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillStyle = '#1b1610';
-        ctx.fillText(t.me, w.x + ox, cy);
-        ctx.textBaseline = 'alphabetic';
-      } else if (t.current) {
-        // 头顶一个上下跳的小三角
-        const bob = Math.sin(now / 180) * 5;
-        const top = w.y + oy - 112 + bob - (t.stars || t.jailTag || cnt > 1 ? 22 + topLift : 0);
-        ctx.beginPath();
-        ctx.moveTo(w.x + ox - 12, top);
-        ctx.lineTo(w.x + ox + 12, top);
-        ctx.lineTo(w.x + ox, top + 16);
-        ctx.closePath();
-        ctx.fillStyle = t.color;
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = '#1b1610';
-        ctx.stroke();
-      }
+      ctx.restore();
+    }
+    // 脚下一圈本家的颜色
+    ctx.beginPath();
+    ctx.ellipse(w.x + ox, w.y + oy, 26, 13, 0, 0, Math.PI * 2);
+    ctx.fillStyle = t.color + (t.current || t.me ? 'dd' : '88');
+    ctx.fill();
+    if (t.me) {
+      ctx.lineWidth = 7;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = t.color;
+      ctx.beginPath();
+      ctx.ellipse(w.x + ox, w.y + oy, 32, 16, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (t.current) {
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#fff6c8';
+      ctx.stroke();
+    }
+    if (t.flag) {
+      // 押运的镖旗：背后一根旗杆挂一面三角旗
+      const fx = w.x + ox + 20, fy = w.y + oy - 4;
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#3a2a18';
+      ctx.beginPath();
+      ctx.moveTo(fx, fy);
+      ctx.lineTo(fx, fy - 96);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(fx, fy - 96);
+      ctx.lineTo(fx + 40, fy - 82);
+      ctx.lineTo(fx, fy - 66);
+      ctx.closePath();
+      ctx.fillStyle = '#f2c94c';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#b3261e';
+      ctx.stroke();
+      ctx.font = 'bold 17px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#b3261e';
+      ctx.fillText(t.flag, fx + 14, fy - 75);
+    }
+    if (p) ctx.drawImage(p.c, w.x + ox - p.ax * TOKEN_K, w.y + oy - p.ay * TOKEN_K, p.c.width * TOKEN_K, p.c.height * TOKEN_K);
+    if (t.stars || t.jailTag) {
+      ctx.font = 'bold 22px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#1b1610';
+      // 满江红坐牢的：星前面写「宋牢」「金牢」，颜色跟关押方（负责人 2026-12-12）
+      const txt = (t.jailTag ?? '') + '★'.repeat(t.stars);
+      ctx.strokeText(txt, w.x + ox, w.y + oy - 100 - lift);
+      ctx.fillStyle = t.jinStars ? '#f2c94c' : '#ff4a3a';
+      ctx.fillText(txt, w.x + ox, w.y + oy - 100 - lift);
+    }
+    if (t.me) {
+      // 真人玩家：头顶一块「你」字牌，轮到他时上下跳
+      const bob = t.current ? Math.sin(now / 180) * 5 : 0;
+      const cy = w.y + oy - 128 + bob - (t.stars || t.jailTag || cnt > 1 ? 22 + topLift : 0);
+      ctx.font = 'bold 32px sans-serif';
+      const tw = Math.max(44, ctx.measureText(t.me).width + 18);
+      ctx.beginPath();
+      ctx.roundRect(w.x + ox - tw / 2, cy - 20, tw, 38, 9);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = t.color;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(w.x + ox - 10, cy + 18);
+      ctx.lineTo(w.x + ox + 10, cy + 18);
+      ctx.lineTo(w.x + ox, cy + 30);
+      ctx.closePath();
+      ctx.fillStyle = t.color;
+      ctx.fill();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#1b1610';
+      ctx.fillText(t.me, w.x + ox, cy);
+      ctx.textBaseline = 'alphabetic';
+    } else if (t.current) {
+      // 头顶一个上下跳的小三角
+      const bob = Math.sin(now / 180) * 5;
+      const top = w.y + oy - 112 + bob - (t.stars || t.jailTag || cnt > 1 ? 22 + topLift : 0);
+      ctx.beginPath();
+      ctx.moveTo(w.x + ox - 12, top);
+      ctx.lineTo(w.x + ox + 12, top);
+      ctx.lineTo(w.x + ox, top + 16);
+      ctx.closePath();
+      ctx.fillStyle = t.color;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#1b1610';
+      ctx.stroke();
     }
   }
 
