@@ -1681,6 +1681,17 @@ describe('水浒大富翁 · 封条跟着原主走', () => {
   });
 });
 
+describe('水浒大富翁 · 正好停在梁山泊绿林 +1（负责人 2026-12-15）', () => {
+  it('停下 +1', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
+    const p = g.s.players[1];
+    p.rep.lulin = 0;
+    p.pos = 0;
+    g.settle(1, false);
+    expect(p.rep.lulin).toBe(1);
+  });
+});
+
 describe('水浒大富翁 · 缺银子先卖盐引（负责人 2026-12-15）', () => {
   it('按行价卖够就停，不拆房不卖地', () => {
     const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });

@@ -776,6 +776,12 @@ export class Fuweng {
         }
         break;
       }
+      case 'start':
+        // 负责人 2026-12-15：自己掷骰正好停在梁山泊，跟众头领叙旧，绿林 +1（事件挪过来的不算）
+        if (autoPot) break;
+        this.log(`${p.name}正好停在梁山泊，跟众头领叙了一回旧。`, who);
+        this.repFx(who, 'lulin', 1);
+        break;
       case 'card':
         this.drawCard(who, t.deck!);
         break;
