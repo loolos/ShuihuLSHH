@@ -1,0 +1,409 @@
+// 同步即时（§15.44）：格子步进的动作战斗。玩家每做一件事（走一格、出一招、回气、吃药），全场同时推进一拍；
+// 玩家不操作，引擎不推进。纯规则，不依赖 Phaser；同一个种子、同一串指令结果一样。
+import type { Board, Cell } from '../board.ts';
+import { Battle, type StageInput } from '../battle.ts';
+import type { GameData, SkillDef } from '../data.ts';
+import { rollAttack } from '../combat.ts';
+import { Rng } from '../rng.ts';
+import { areaCells, castRange, isChargeSkill, isHealSkill, learnedSkills } from '../skills.ts';
+import { DIRS, attackSkill, dist, type Unit } from '../unit.ts';
+
+/** 关卡 `action` 字段（都有默认值） */
+export interface ActionRules {
+  /** 双方最大体力倍数（一拍就能出一招，比回合制打得快） */
+  hpScale: number;
+  /** 回气一拍回最大气力的几成 */
+  qiRestore: number;
+  /** 带红格预警的招从起手到落下几拍（起手那一拍算第 1 拍） */
+  warnBeats: number;
+  /** 敌人普攻、不预警的招占几拍（出手那一拍算第 1 拍） */
+  enemyAttackBeats: number;
+  /** 玩家招式（非普攻）占几拍 */
+  playerSkillBeats: number;
+  /** 敌人打人的伤害倍数（敌人人多、一起动，比回合制挨打的次数多得多） */
+  enemyDamage: number;
+  /** 敌人发现玩家的距离（步） */
+  aggro: number;
+  /** 敌人同一招再用要隔几拍 */
+  enemyCooldown: number;
+  /** 随身的药：几个、一个回最大体力的几成 */
+  potions: number;
+  potionHeal: number;
+  /** 玩家技能键最多几个 */
+  skillSlots: number;
+}
+
+export const DEFAULT_ACTION_RULES: ActionRules = {
+  hpScale: 3,
+  qiRestore: 0.15,
+  warnBeats: 2,
+  enemyAttackBeats: 3,
+  enemyDamage: 0.6,
+  playerSkillBeats: 2,
+  aggro: 6,
+  enemyCooldown: 6,
+  potions: 5,
+  potionHeal: 0.35,
+  skillSlots: 4,
+};
+
+/** 玩家这一拍的指令。move 的 dir 是格子方向（DIRS 的下标：0 = −y，1 = −x，2 = +y，3 = +x） */
+export type ActionCommand =
+  | { kind: 'move'; dir: number }
+  | { kind: 'skill'; slot: number } // 0 = 普攻，1… = 技能键
+  | { kind: 'charge' }
+  | { kind: 'potion' }
+  | { kind: 'wait' };
+
+export type ActionEvent =
+  | { type: 'move'; uid: number; from: Cell; to: Cell; facing: number }
+  | { type: 'face'; uid: number; facing: number }
+  /** 出手（玩家、不预警的敌招在这一拍立刻结算；预警的招在落下那一拍发） beats = 这一招占几拍，画面按它放慢 / 加快出手动作 */
+  | { type: 'cast'; uid: number; skill: SkillDef; facing: number; at: Cell; area: Cell[]; beats: number }
+  /** 敌人起手（红格），landAt = 第几拍落下 */
+  | { type: 'warn'; uid: number; skill: SkillDef; facing: number; at: Cell; area: Cell[]; landAt: number }
+  | { type: 'hit'; uid: number; by: number; damage: number; crit: boolean; hp: number }
+  | { type: 'restore'; uid: number; hp: number; mp: number; gainHp: number; gainMp: number }
+  | { type: 'die'; uid: number }
+  | { type: 'end'; result: 'won' | 'lost' };
+
+interface Windup {
+  skill: SkillDef;
+  facing: number;
+  at: Cell;
+  area: Cell[];
+  landAt: number;
+  /** 起手时玩家站在红格里（落下时没打中就算躲开） */
+  threat: boolean;
+}
+
+interface ActorState {
+  /** 还要再锁几拍（出手的后续拍；不能行动） */
+  busy: number;
+  windup: Windup | null;
+  /** 敌人：招式号 → 第几拍以后才能再用 */
+  ready: Map<number, number>;
+  awake: boolean;
+}
+
+export interface ActionInput {
+  board: Board;
+  units: Unit[];
+  data: GameData;
+  seed?: number;
+  rules?: Partial<ActionRules>;
+}
+
+/** 能拿来打人的招（不含集气、回复、增益、剧情用的特殊招） */
+export function isStrikeSkill(s: SkillDef): boolean {
+  return !isChargeSkill(s) && !isHealSkill(s) && s.power > 0 && !s.buffAlly && !s.drug && !s.calm && !s.cannon && !s.covert;
+}
+
+/** 玩家的技能键：已学会的攻击招里最近学会的几招，按学会的先后排 */
+export function playerSkills(u: Unit, data: GameData, slots: number): SkillDef[] {
+  const all = learnedSkills(u, data).filter(isStrikeSkill);
+  return all
+    .sort((a, b) => b.learnLevel - a.learnLevel)
+    .slice(0, slots)
+    .sort((a, b) => a.learnLevel - b.learnLevel);
+}
+
+export class ActionBattle {
+  readonly board: Board;
+  readonly units: Unit[];
+  readonly data: GameData;
+  readonly rules: ActionRules;
+  readonly rng: Rng;
+  readonly player: Unit;
+  /** 玩家的招：0 = 普攻，后面是技能键 */
+  readonly moves: SkillDef[];
+  potions: number;
+  beatNo = 0;
+  status: 'playing' | 'won' | 'lost' = 'playing';
+  private st = new Map<number, ActorState>();
+  /** 统计：受伤次数、躲开的红格 */
+  stats = { hurt: 0, dodged: 0, kills: 0 };
+
+  /** 从扩展包关卡（compileStage）开打：单位的属性、装备照回合制战斗算（借 Battle 的构造） */
+  static fromStage(input: StageInput, rules?: Partial<ActionRules>): ActionBattle {
+    const b = new Battle(input);
+    return new ActionBattle({ board: b.board, units: b.units, data: b.data, seed: input.seed, rules });
+  }
+
+  constructor(input: ActionInput) {
+    this.board = input.board;
+    this.data = input.data;
+    this.rules = { ...DEFAULT_ACTION_RULES, ...(input.rules ?? {}) };
+    this.rng = new Rng(input.seed ?? Date.now());
+    this.units = input.units.filter((u) => u.present && u.alive && (u.side === 'player' || u.side === 'enemy'));
+    const p = this.units.find((u) => u.side === 'player');
+    if (!p) throw new Error('同步即时关卡没有我方好汉');
+    this.player = p;
+    for (const u of this.units) {
+      u.stats.maxHp = Math.round(u.stats.maxHp * this.rules.hpScale);
+      u.hp = u.stats.maxHp;
+      u.mp = u.stats.maxMp;
+      this.st.set(u.uid, { busy: 0, windup: null, ready: new Map(), awake: false });
+    }
+    this.moves = [attackSkill(p, this.data), ...playerSkills(p, this.data, this.rules.skillSlots)];
+    this.potions = this.rules.potions;
+  }
+
+  get enemies() {
+    return this.units.filter((u) => u.side === 'enemy' && u.alive);
+  }
+  unit(uid: number) {
+    return this.units.find((u) => u.uid === uid);
+  }
+  /** 玩家还在出手的后续拍里（画面自动推进，不收指令） */
+  get playerBusy() {
+    return this.st.get(this.player.uid)!.busy > 0;
+  }
+  /** 正在起手的敌招（画红格用） */
+  windups(): { uid: number; w: Windup }[] {
+    return this.units.flatMap((u) => {
+      const w = this.st.get(u.uid)?.windup;
+      return u.alive && w ? [{ uid: u.uid, w }] : [];
+    });
+  }
+  /** 技能键能不能按（气够不够） */
+  canUse(slot: number): boolean {
+    const s = this.moves[slot];
+    return !!s && this.player.mp >= s.mpCost;
+  }
+
+  private occupied(x: number, y: number, except?: Unit) {
+    return this.units.some((u) => u.alive && u !== except && u.x === x && u.y === y);
+  }
+
+  /** 朝 facing 放招：施放点在面向的那条线上挑打得到对手最多的一格（一样多取近的；打不到人就取最近的一格） */
+  aim(u: Unit, s: SkillDef, facing: number): { at: Cell; area: Cell[]; foes: Unit[] } {
+    const [lo, hi] = castRange(u, s, this.data);
+    const d = DIRS[facing];
+    const ks: number[] = [];
+    if (hi <= 0) ks.push(0);
+    else for (let k = Math.max(1, lo); k <= hi; k++) ks.push(k);
+    let best: { at: Cell; area: Cell[]; foes: Unit[] } | null = null;
+    for (const k of ks) {
+      const at = { x: u.x + d.x * k, y: u.y + d.y * k };
+      if (!this.board.inBounds(at.x, at.y)) break;
+      const area = areaCells(this.board, u, s, at, facing);
+      const foes = this.foesIn(u, area);
+      if (!best || foes.length > best.foes.length) best = { at, area, foes };
+    }
+    return best ?? { at: { x: u.x, y: u.y }, area: [], foes: [] };
+  }
+
+  private foesIn(u: Unit, area: Cell[]) {
+    const set = new Set(area.map((c) => `${c.x},${c.y}`));
+    return this.units.filter((t) => t.alive && t.side !== u.side && set.has(`${t.x},${t.y}`));
+  }
+
+  /** 打一招：按现在的位置结算作用格里的对手 */
+  private strike(u: Unit, s: SkillDef, area: Cell[], ev: ActionEvent[]) {
+    for (const t of this.foesIn(u, area)) {
+      const r = rollAttack(u, t, s, this.rng, true);
+      const damage = Math.max(1, Math.round(r.damage * (u.side === 'enemy' ? this.rules.enemyDamage : 1)));
+      t.hp = Math.max(0, t.hp - damage);
+      ev.push({ type: 'hit', uid: t.uid, by: u.uid, damage, crit: r.crit, hp: t.hp });
+      if (t === this.player) this.stats.hurt++;
+      const ts = this.st.get(t.uid)!;
+      ts.awake = true;
+      if (t.hp <= 0) {
+        t.alive = false;
+        t.present = false;
+        ts.windup = null;
+        ev.push({ type: 'die', uid: t.uid });
+        if (t.side === 'enemy') this.stats.kills++;
+      }
+    }
+  }
+
+  /** 原地转身（不推进时间） */
+  turn(dir: number): ActionEvent[] {
+    if (this.status !== 'playing' || this.playerBusy || this.player.facing === dir) return [];
+    this.player.facing = dir;
+    return [{ type: 'face', uid: this.player.uid, facing: dir }];
+  }
+
+  /** 推进一拍。返回这一拍的事件（画面同时播放） */
+  beat(cmd: ActionCommand): ActionEvent[] {
+    const ev: ActionEvent[] = [];
+    if (this.status !== 'playing') return ev;
+    this.beatNo++;
+    const p = this.player;
+    const ps = this.st.get(p.uid)!;
+    const moves = new Map<Unit, number>();
+    /** 这一拍才开始锁定的人（这一拍不减） */
+    const fresh = new Set<Unit>();
+
+    // 1. 玩家
+    if (ps.busy <= 0) {
+      if (cmd.kind === 'move') {
+        if (p.facing !== cmd.dir) {
+          p.facing = cmd.dir;
+          ev.push({ type: 'face', uid: p.uid, facing: cmd.dir });
+        }
+        moves.set(p, cmd.dir);
+      } else if (cmd.kind === 'skill' && this.canUse(cmd.slot)) {
+        const s = this.moves[cmd.slot];
+        const { at, area } = this.aim(p, s, p.facing);
+        p.mp -= s.mpCost;
+        const beats = cmd.slot === 0 ? 1 : this.rules.playerSkillBeats;
+        ev.push({ type: 'cast', uid: p.uid, skill: s, facing: p.facing, at, area, beats });
+        this.strike(p, s, area, ev);
+        ps.busy = beats - 1;
+        fresh.add(p);
+      } else if (cmd.kind === 'charge') {
+        const gain = Math.min(p.stats.maxMp - p.mp, Math.ceil(p.stats.maxMp * this.rules.qiRestore));
+        p.mp += gain;
+        ev.push({ type: 'restore', uid: p.uid, hp: p.hp, mp: p.mp, gainHp: 0, gainMp: gain });
+      } else if (cmd.kind === 'potion' && this.potions > 0 && p.hp < p.stats.maxHp) {
+        this.potions--;
+        const gain = Math.min(p.stats.maxHp - p.hp, Math.ceil(p.stats.maxHp * this.rules.potionHeal));
+        p.hp += gain;
+        ev.push({ type: 'restore', uid: p.uid, hp: p.hp, mp: p.mp, gainHp: gain, gainMp: 0 });
+      }
+    }
+
+    // 2. 敌人想这一拍做什么（按这一拍开始时玩家的位置）；不预警的招立刻结算
+    const field = this.distanceField(p);
+    for (const e of this.units) {
+      if (!e.alive || e.side !== 'enemy' || !p.alive) continue;
+      const es = this.st.get(e.uid)!;
+      if (es.busy > 0 || es.windup) continue;
+      if (!es.awake) {
+        const near = dist(e, p) <= this.rules.aggro || this.units.some((o) => o.alive && o.side === 'enemy' && o !== e && this.st.get(o.uid)!.awake && dist(o, e) <= 3);
+        if (!near) continue;
+        es.awake = true;
+      }
+      const plan = this.enemyAttack(e);
+      if (plan) {
+        e.facing = plan.facing;
+        e.mp -= plan.skill.mpCost;
+        if (plan.skill !== attackSkill(e, this.data)) es.ready.set(plan.skill.skillId, this.beatNo + this.rules.enemyCooldown);
+        if (plan.warn) {
+          es.windup = { skill: plan.skill, facing: plan.facing, at: plan.at, area: plan.area, landAt: this.beatNo + this.rules.warnBeats - 1, threat: true };
+          ev.push({ type: 'warn', uid: e.uid, skill: plan.skill, facing: plan.facing, at: plan.at, area: plan.area, landAt: es.windup.landAt });
+        } else {
+          ev.push({ type: 'cast', uid: e.uid, skill: plan.skill, facing: plan.facing, at: plan.at, area: plan.area, beats: this.rules.enemyAttackBeats });
+          this.strike(e, plan.skill, plan.area, ev);
+          es.busy = this.rules.enemyAttackBeats - 1;
+          fresh.add(e);
+        }
+        continue;
+      }
+      const dir = this.chaseDir(e, field);
+      if (dir !== null) moves.set(e, dir);
+    }
+
+    // 3. 移动：玩家先走，敌人按序；目标格这时有人就走不过去（只转身）
+    for (const [u, dir] of moves) {
+      if (!u.alive) continue;
+      const d = DIRS[dir];
+      const to = { x: u.x + d.x, y: u.y + d.y };
+      const from = { x: u.x, y: u.y };
+      if (u.facing !== dir) {
+        u.facing = dir;
+        if (u !== p) ev.push({ type: 'face', uid: u.uid, facing: dir });
+      }
+      if (!this.board.passable(to.x, to.y) || this.occupied(to.x, to.y, u)) continue;
+      u.x = to.x;
+      u.y = to.y;
+      ev.push({ type: 'move', uid: u.uid, from, to, facing: dir });
+    }
+
+    // 4. 这一拍落下的预警招：按走完以后的位置结算
+    for (const u of this.units) {
+      const us = this.st.get(u.uid)!;
+      const w = us.windup;
+      if (!u.alive || !w || w.landAt > this.beatNo) continue;
+      us.windup = null;
+      const before = this.stats.hurt;
+      ev.push({ type: 'cast', uid: u.uid, skill: w.skill, facing: w.facing, at: w.at, area: w.area, beats: 1 });
+      this.strike(u, w.skill, w.area, ev);
+      if (w.threat && p.alive && this.stats.hurt === before) this.stats.dodged++;
+    }
+
+    // 5. 锁定拍数减一；胜负
+    for (const u of this.units) {
+      const us = this.st.get(u.uid)!;
+      if (us.busy > 0 && !fresh.has(u)) us.busy--;
+    }
+    if (!p.alive) {
+      this.status = 'lost';
+      ev.push({ type: 'end', result: 'lost' });
+    } else if (!this.enemies.length) {
+      this.status = 'won';
+      ev.push({ type: 'end', result: 'won' });
+    }
+    return ev;
+  }
+
+  /** 敌人这一拍原地打得到玩家的招：有冷却好、气够的招（30% 机会先不用，免得一照面全放大招）就用，否则普攻 */
+  private enemyAttack(e: Unit): { skill: SkillDef; facing: number; at: Cell; area: Cell[]; warn: boolean } | null {
+    const basic = attackSkill(e, this.data);
+    const es = this.st.get(e.uid)!;
+    const skills = learnedSkills(e, this.data).filter((s) => isStrikeSkill(s) && e.mp >= s.mpCost && (es.ready.get(s.skillId) ?? 0) <= this.beatNo);
+    const tryMove = (s: SkillDef) => {
+      for (let f = 0; f < 4; f++) {
+        const facing = (e.facing + f) % 4;
+        const a = this.aim(e, s, facing);
+        if (a.foes.includes(this.player)) return { skill: s, facing, at: a.at, area: a.area, warn: this.warns(e, s, a.area) };
+      }
+      return null;
+    };
+    const special = skills.map(tryMove).filter((x) => x !== null);
+    if (special.length && this.rng.next() < 0.7) return special[this.rng.int(special.length)];
+    return tryMove(basic) ?? special[0] ?? null;
+  }
+
+  /** 预警的招：打一片的（作用格 ≥ 2）和大头目的招；普攻、单打一格的直接打（负责人 2026-12-16：有的提前红格警告，有的直接伤害） */
+  warns(e: Unit, s: SkillDef, area: Cell[]): boolean {
+    if (s === attackSkill(e, this.data)) return false;
+    return area.length >= 2 || !!e.chief;
+  }
+
+  /** 到玩家的步数（只看地形，不看人） */
+  private distanceField(p: Unit): Int32Array {
+    const { width: w, height: h } = this.board;
+    const f = new Int32Array(w * h).fill(-1);
+    const q = [p.y * w + p.x];
+    f[q[0]] = 0;
+    for (let i = 0; i < q.length; i++) {
+      const c = q[i], x = c % w, y = (c / w) | 0;
+      for (const d of DIRS) {
+        const nx = x + d.x, ny = y + d.y;
+        if (!this.board.passable(nx, ny)) continue;
+        const n = ny * w + nx;
+        if (f[n] >= 0) continue;
+        f[n] = f[c] + 1;
+        q.push(n);
+      }
+    }
+    return f;
+  }
+
+  /** 追：走向离玩家更近的空格；都被占了就往同样远的空格挪（绕到侧面、背后） */
+  private chaseDir(e: Unit, f: Int32Array): number | null {
+    const w = this.board.width;
+    const here = f[e.y * w + e.x];
+    if (here < 0) return null;
+    // 远程（普攻最近打 2 格起）贴脸时后撤一步
+    const [lo] = castRange(e, attackSkill(e, this.data), this.data);
+    const retreat = lo >= 2 && here < lo;
+    let best: { dir: number; v: number } | null = null;
+    for (let i = 0; i < 4; i++) {
+      const d = DIRS[i];
+      const nx = e.x + d.x, ny = e.y + d.y;
+      if (!this.board.passable(nx, ny) || this.occupied(nx, ny, e)) continue;
+      const v = f[ny * w + nx];
+      if (v < 0) continue;
+      const score = retreat ? -v : v;
+      if (!retreat && v > here) continue;
+      if (!best || score < best.v || (score === best.v && this.rng.next() < 0.5)) best = { dir: i, v: score };
+    }
+    if (best && !retreat && f[e.y * w + e.x] === 1) return null; // 已经贴着玩家（打不到是招式朝向问题，下拍转身再打）
+    return best?.dir ?? null;
+  }
+}

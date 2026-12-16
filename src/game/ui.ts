@@ -317,13 +317,14 @@ export class BattleUI {
    * preset：默认选中的（上次选的）。sizes：可选的参赛人数（§15.31.1，人越多地图越大）和默认选中的人数。
    * 返回选中的职业号和人数。
    */
-  pickHero(heroes: { classId: number; name: string; hp: number; attack: number; defense: number; move: number; skills: number }[], preset: number | undefined, sizes: { options: number[]; preset: number }): Promise<{ classId: number; players: number }> {
+  pickHero(heroes: { classId: number; name: string; hp: number; attack: number; defense: number; move: number; skills: number }[], preset: number | undefined, sizes: { options: number[]; preset: number }, text?: { title: string; hint: string }): Promise<{ classId: number; players: number }> {
     let chosen = heroes.some((h) => h.classId === preset) ? preset! : heroes[0].classId;
     let players = sizes.options.includes(sizes.preset) ? sizes.preset : sizes.options[0];
     const list = $('unit-pick-list');
     const ok = $<HTMLButtonElement>('unit-pick-ok');
-    $('unit-pick-title').textContent = '好汉聚义 · 选一位好汉';
+    $('unit-pick-title').textContent = text?.title ?? '好汉聚义 · 选一位好汉';
     const hint = () => {
+      if (text) return void ($('unit-pick-hint').textContent = text.hint);
       $('unit-pick-hint').textContent = `共 ${heroes.length} 位出场过的好汉；另外随机 ${Math.min(players, heroes.length) - 1} 位做对手，各自为战，活到最后获胜。人越多，地图越大。`;
     };
     // 参赛人数（一排按钮，放在提示下面）

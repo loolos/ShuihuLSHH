@@ -1,0 +1,202 @@
+{
+  "id": "action-trial",
+  "title": "快活林试刀（试玩）",
+  "sideStory": true,
+  "map": {
+    "base": "N05",
+    "crop": [
+      28,
+      12,
+      26,
+      26
+    ]
+  },
+  "bgm": [
+    "battle2",
+    "rock"
+  ],
+  "action": {
+    "heroes": [
+      "wusong",
+      16,
+      11,
+      "huarong"
+    ],
+    "level": 20,
+    "intro": "同步即时试玩：你走一格、出一招，全场一起动一拍；你不动，谁都不动。招式朝人物面向放。地上的红格是敌人正在起手的大招，落下前走出去就打不中。打倒所有敌人获胜。"
+  },
+  "units": [
+    {
+      "id": "hero",
+      "class": "wusong",
+      "side": "player",
+      "x": 12,
+      "y": 22,
+      "level": 20,
+      "facing": 0
+    },
+    {
+      "id": "a1",
+      "class": 22,
+      "side": "enemy",
+      "x": 10,
+      "y": 15,
+      "level": 18,
+      "facing": 2
+    },
+    {
+      "id": "a2",
+      "class": 22,
+      "side": "enemy",
+      "x": 12,
+      "y": 15,
+      "level": 18,
+      "facing": 2
+    },
+    {
+      "id": "a3",
+      "class": 22,
+      "side": "enemy",
+      "x": 14,
+      "y": 15,
+      "level": 18,
+      "facing": 2
+    },
+    {
+      "id": "a4",
+      "class": 22,
+      "side": "enemy",
+      "x": 11,
+      "y": 14,
+      "level": 18,
+      "facing": 2
+    },
+    {
+      "id": "a5",
+      "class": 22,
+      "side": "enemy",
+      "x": 13,
+      "y": 14,
+      "level": 18,
+      "facing": 2
+    },
+    {
+      "id": "a6",
+      "class": 22,
+      "side": "enemy",
+      "x": 15,
+      "y": 14,
+      "level": 18,
+      "facing": 2
+    },
+    {
+      "id": "b1",
+      "class": 22,
+      "side": "enemy",
+      "x": 16,
+      "y": 11,
+      "level": 18,
+      "facing": 1
+    },
+    {
+      "id": "b2",
+      "class": 22,
+      "side": "enemy",
+      "x": 18,
+      "y": 11,
+      "level": 18,
+      "facing": 1
+    },
+    {
+      "id": "b3",
+      "class": 22,
+      "side": "enemy",
+      "x": 20,
+      "y": 11,
+      "level": 18,
+      "facing": 1
+    },
+    {
+      "id": "b4",
+      "class": 22,
+      "side": "enemy",
+      "x": 17,
+      "y": 12,
+      "level": 18,
+      "facing": 1
+    },
+    {
+      "id": "b5",
+      "class": 34,
+      "side": "enemy",
+      "x": 17,
+      "y": 9,
+      "level": 18,
+      "facing": 1
+    },
+    {
+      "id": "b6",
+      "class": 34,
+      "side": "enemy",
+      "x": 19,
+      "y": 10,
+      "level": 18,
+      "facing": 1
+    },
+    {
+      "id": "b7",
+      "class": 34,
+      "side": "enemy",
+      "x": 21,
+      "y": 9,
+      "level": 18,
+      "facing": 1
+    },
+    {
+      "id": "jiang",
+      "class": "jiangmenshen",
+      "side": "enemy",
+      "x": 16,
+      "y": 3,
+      "level": 21,
+      "facing": 2
+    },
+    {
+      "id": "c1",
+      "class": 67,
+      "side": "enemy",
+      "x": 14,
+      "y": 4,
+      "level": 19,
+      "facing": 2
+    },
+    {
+      "id": "c2",
+      "class": 67,
+      "side": "enemy",
+      "x": 18,
+      "y": 4,
+      "level": 19,
+      "facing": 2
+    },
+    {
+      "id": "c3",
+      "class": 67,
+      "side": "enemy",
+      "x": 15,
+      "y": 5,
+      "level": 19,
+      "facing": 2
+    },
+    {
+      "id": "c4",
+      "class": 67,
+      "side": "enemy",
+      "x": 17,
+      "y": 5,
+      "level": 19,
+      "facing": 2
+    }
+  ],
+  "script": []
+}

@@ -10,6 +10,7 @@ import { frameToCanvas, loadAssets, preloadStage, releaseStageImages, startupIma
 import { releaseSprites, spriteBytes } from './game/sprites.ts';
 import { PRISON_CART_TILES } from './game/prison-cart.ts';
 import { BattleScene, type BattleSceneData } from './game/BattleScene.ts';
+import { ActionScene, type ActionSceneData } from './game/action/ActionScene.ts';
 import { installSound } from './game/sound.ts';
 import { installTouchGuards } from './game/touch.ts';
 import { installViewportFix } from './game/viewport.ts';
@@ -125,6 +126,34 @@ function royaleCards(rt: PackRuntime, files: FileSource, tr: (s: string) => stri
     for (const k of BAG_SLOTS) slots[k] = 0;
     const s = computeStats(cls, level, slots, rt.data, false, [], [], 'player');
     return { classId: h.classId, name: h.name, hp: s.maxHp, attack: s.attack, defense: s.defense, move: s.move, skills: cls.skills.length };
+  });
+}
+
+/** 同步即时试玩（§15.44）上次选的好汉 */
+const ACTION_PICK_KEY = 'shuihu.action.pick';
+function loadActionPick(): number | undefined {
+  try {
+    const v = localStorage.getItem(ACTION_PICK_KEY);
+    return v === null ? undefined : Number(v);
+  } catch {
+    return undefined;
+  }
+}
+function saveActionPick(id: number) {
+  try {
+    localStorage.setItem(ACTION_PICK_KEY, String(id));
+  } catch {
+    /* 隐私模式 */
+  }
+}
+/** 同步即时试玩的选将卡：按关卡写的等级、等级表配装 */
+function actionCards(rt: PackRuntime, ids: number[], level: number) {
+  return ids.map((id) => {
+    const cls = rt.data.classes[id];
+    const slots = cls.defaultItems.slice();
+    levelKit(rt.data, cls, level, slots);
+    const s = computeStats(cls, level, slots, rt.data, false, [], [], 'player');
+    return { classId: id, name: cls.name, hp: s.maxHp, attack: s.attack, defense: s.defense, move: s.move, skills: cls.skills.length };
   });
 }
 
@@ -317,6 +346,7 @@ function startGame(assets: Assets) {
     if (assets.files.imageBytes() + spriteBytes(game) < STAGE_MEMORY) return;
     // 先停掉战斗场景，没有游戏对象再用旧纹理；之后进关用 scene.restart 照常重开
     if (scene()?.sys.isActive()) game.scene.stop('battle');
+    if (game.scene.getScene('action')?.sys.isActive()) game.scene.stop('action');
     releaseSprites(game);
     releaseStageImages(assets);
   };
@@ -503,8 +533,16 @@ function startGame(assets: Assets) {
         else clearAutosave();
       }
     }
+    if (game.scene.getScene('action')?.sys.isActive()) game.scene.stop('action');
     if (scene()) scene()!.scene.restart(data);
     else game.scene.add('battle', BattleScene, true, data);
+  };
+  /** 同步即时试玩（§15.44）：另一个场景，开打前停掉回合制的战斗场景 */
+  const launchAction = (data: ActionSceneData) => {
+    if (scene()?.sys.isActive()) game.scene.stop('battle');
+    const sc = game.scene.getScene('action');
+    if (sc) sc.scene.restart(data);
+    else game.scene.add('action', ActionScene, true, data);
   };
   const mainPrint = () => {
     try {
@@ -539,6 +577,45 @@ function startGame(assets: Assets) {
       let stage = rt.stages.find((s) => s.id === ref.stage);
       if (!stage) throw new Error(`外传里没有关卡 ${ref.stage}`);
       const pa: Assets = { ...assets, data: rt.data, pack };
+      // 同步即时试玩（§15.44）：先选好汉，换掉关卡里我方那一个，再开动作场景
+      if (stage.action) {
+        const act = stage.action;
+        const level = act.level ?? 20;
+        const ids = act.heroes.map((h) => (typeof h === 'number' ? h : rt.classIds.get(h))).filter((x): x is number => x !== undefined);
+        setupEl.hidden = true;
+        const { classId: pick } = await ui.pickHero(actionCards(rt, ids, level), loadActionPick(), { options: [], preset: 0 }, {
+          title: `${stage.title} · 选一位好汉`,
+          hint: '同步即时：你走一格、出一招，全场一起动一拍；你不动，谁都不动。招式朝人物面向放。手机：左下推球走路，右下按钮出招；电脑：WASD 走（W 右上、D 右下、S 左下、A 左上），J 普攻，1–4 技能，空格回气，Q 吃药。',
+        });
+        if (ticket !== loading) return;
+        saveActionPick(pick);
+        setupEl.hidden = false;
+        const st = { ...stage, units: stage.units.map((u) => (u.side === 'player' ? { ...u, class: pick, level } : u)) };
+        freeStageMemory();
+        await preloadStage(pa, stageMapName(st.map), progress, stageClasses(rt, st));
+        if (ticket !== loading) return;
+        setupEl.hidden = true;
+        packBgm = st.bgm ?? ['battle', 'rock'];
+        void music.play(packBgm);
+        launchAction({
+          assets: pa, map: stageMapName(st.map), rules: act, intro: act.intro,
+          input: compileStage(rt, st, assets.files, { seed, text: assets.tr }),
+          onEnd: (won, text) => {
+            const again = { label: '再打一次', run: () => void runPack(value) };
+            if (!won) {
+              void music.play('defeat');
+              return ui.result(false, text, [again, { label: '回到标题', run: () => (location.href = location.pathname) }]);
+            }
+            markPackCleared(ref.pack, ref.stage);
+            void music.play('victory');
+            ui.result(true, text, [again, { label: '回到标题', run: () => (location.href = location.pathname) }], '试玩通关');
+          },
+        });
+        const u = new URL(location.href);
+        u.searchParams.set('stage', value);
+        history.replaceState(null, '', u);
+        return;
+      }
       // 好汉聚义（§15.31）：先选好汉，再随机对手、摆好开局（预载要知道有哪些职业）
       if (stage.royale) {
         setupEl.hidden = true;
