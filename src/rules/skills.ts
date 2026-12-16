@@ -121,8 +121,9 @@ export function pierceLength(from: Cell, s: Pick<SkillDef, 'area'>, at: Cell): n
  * - 12 周身技：周围 8 格；13 横扫：面前三格（八向选点斜放时为施放点及其朝施放者的横、竖两格）；14 前方长方形：宽 3、长 size；15 前冲：正前、前两格及左右前方四格；16 三岔：身前一格为柄，再向前展开三条各 size 格的射线；17 倒锥：近宽远窄，size 行【新】
  * - 其余（3、4、7、8、9、11）：以施放点为中心的菱形，曼哈顿距离 < size；size 0 只含施放点（0x40cde0）
  */
-export function areaCells(board: Board, from: Cell, s: SkillDef, at: Cell): Cell[] {
-  const dir = DIRS[facingTowards(from, at, 0)];
+export function areaCells(board: Board, from: Cell, s: SkillDef, at: Cell, facing = 0): Cell[] {
+  // facing：施放点就是自己脚下时（周身、回旋、图样技）朝哪边；同步即时模式（§15.44）按人物面向放
+  const dir = DIRS[facingTowards(from, at, facing)];
   const out: Cell[] = [];
   const add = (x: number, y: number) => board.inBounds(x, y) && out.push({ x, y });
   const size = Math.max(1, s.area);

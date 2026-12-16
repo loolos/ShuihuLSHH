@@ -1,0 +1,388 @@
+// 同步即时试玩（docs/design/15.44.md）的画面：地图、人物、红格、飘字。规则在 src/rules/action/engine.ts。
+// 玩家有动作就推进一拍（BEAT_MS 画面时间，全场同时播）；玩家不动，画面上的动作也停住。
+import Phaser from 'phaser';
+import type { StageInput } from '../../rules/battle.ts';
+import type { Cell } from '../../rules/board.ts';
+import type { SkillDef } from '../../rules/data.ts';
+import { loadStageMap } from '../../rules/load.ts';
+import { ActionBattle, type ActionCommand, type ActionEvent, type ActionRules } from '../../rules/action/engine.ts';
+import { attackSkill, type Unit } from '../../rules/unit.ts';
+import { learnedSkills } from '../../rules/skills.ts';
+import { ensureSkill, frameToCanvas, prefetchSkills, type Assets } from '../assets.ts';
+import { actionMs } from '../cast-timing.ts';
+import { fxGroups, skillFx } from '../effects.ts';
+import { FLOAT_COLOR } from '../float-text.ts';
+import { cellToWorld, depthOf, HALF_H, HALF_W } from '../iso.ts';
+import { sound } from '../sound.ts';
+import { ACTION, animFor, classHead, effectAnim, idleAction, textureFor } from '../sprites.ts';
+import { UnitBar } from '../unit-bar.ts';
+import { ActionControls } from './controls.ts';
+
+/** 一拍在画面上播多久（ms） */
+export const BEAT_MS = 240;
+/** 换了方向后，按住多久才开始走（推一下只转身） */
+const TURN_HOLD_MS = 160;
+
+export interface ActionSceneData {
+  assets: Assets;
+  map: string;
+  input: StageInput;
+  rules?: Partial<ActionRules>;
+  intro?: string;
+  onEnd: (won: boolean, text: string) => void;
+}
+
+const SIDE_COLOR = { player: 0x6fbf5a, ally: 0x2e6e3e, enemy: 0xd0603e } as const;
+
+interface View {
+  spr: Phaser.GameObjects.Sprite;
+  bar: UnitBar;
+  head: number;
+  /** 正在出手 / 受击，播完才回待机 */
+  acting: boolean;
+}
+
+export class ActionScene extends Phaser.Scene {
+  private assets!: Assets;
+  private data0!: ActionSceneData;
+  battle!: ActionBattle;
+  private views = new Map<number, View>();
+  private warnG!: Phaser.GameObjects.Graphics;
+  private flashG!: Phaser.GameObjects.Graphics;
+  private controls!: ActionControls;
+  /** 下一拍最早什么时候开始 */
+  private nextAt = 0;
+  /** 换方向后要按住到这个时候才走 */
+  private holdUntil = 0;
+  private frozen = false;
+  private ended = false;
+  private started = false;
+
+  constructor() {
+    super('action');
+  }
+
+  init(data: ActionSceneData) {
+    this.data0 = data;
+    this.assets = data.assets;
+    this.views = new Map();
+    this.nextAt = 0;
+    this.holdUntil = 0;
+    this.frozen = false;
+    this.ended = false;
+    this.started = false;
+  }
+
+  create() {
+    const { files } = this.assets;
+    const loaded = loadStageMap(files, this.data0.map);
+    if (!loaded) throw new Error(`找不到地图 ${this.data0.map}`);
+    const { map } = loaded;
+    this.battle = ActionBattle.fromStage(this.data0.input, this.data0.rules);
+    const b = this.battle;
+
+    for (let y = 0; y < map.height; y++)
+      for (let x = 0; x < map.width; x++)
+        map.cells[y * map.width + x].forEach((l, k) => {
+          if (k === 0 && l.tile === 0) return;
+          const p = cellToWorld(x, y, l.flags);
+          const lib = k === 0 ? 'ground' : 'upper';
+          const fr = this.assets[lib].frame(l.tile);
+          const key = textureFor(this, `${lib}:${l.tile}`, () => frameToCanvas(fr, this.assets.palette));
+          this.add
+            .image(p.x, p.y, key)
+            .setOrigin(fr.anchorX / Math.max(1, fr.width), fr.anchorY / Math.max(1, fr.height))
+            .setDepth(k === 0 ? -2 : depthOf(x, y, k));
+        });
+    this.warnG = this.add.graphics().setDepth(-1);
+    this.flashG = this.add.graphics().setDepth(-0.9);
+
+    const skills = b.units.map((u) => ({ classId: u.classId, skills: [attackSkill(u, this.assets.data), ...learnedSkills(u, this.assets.data)] }));
+    void prefetchSkills(this.assets, skills);
+    const all = skills.flatMap((x) => x.skills);
+    sound.preload(['46', '44', 'm12', 'm05', ...sound.skillSounds(all), ...all.flatMap((s) => fxGroups(s)).map((g) => String(g + 1))]);
+    for (const u of b.units) this.spawn(u);
+
+    const cam = this.cameras.main;
+    cam.setZoom(this.scale.width < 700 || this.scale.height < 500 ? 1 : 1.4);
+    cam.roundPixels = true;
+    const pv = this.views.get(b.player.uid)!;
+    cam.startFollow(pv.spr, true, 0.2, 0.2, 0, 40);
+
+    this.controls = new ActionControls(b.player.name, b.moves.slice(1).map((s) => ({ name: this.assets.tr(s.name), mp: s.mpCost })), this.data0.intro ?? '');
+    this.events.once('shutdown', () => {
+      this.controls.destroy();
+      this.anims.resumeAll();
+    });
+    this.refreshHud();
+  }
+
+  update(time: number) {
+    if (this.ended || this.battle.status !== 'playing') return;
+    if (time < this.nextAt) return;
+    const cmd = this.command(time);
+    if (!cmd) {
+      if (!this.frozen) {
+        this.frozen = true;
+        this.anims.pauseAll();
+        this.refreshHud();
+      }
+      return;
+    }
+    if (this.frozen) {
+      this.frozen = false;
+      this.anims.resumeAll();
+    }
+    if (!this.started) {
+      this.started = true;
+      this.time.delayedCall(4000, () => this.controls.hideIntro());
+    }
+    const ev = this.battle.beat(cmd);
+    this.nextAt = time + BEAT_MS;
+    this.play(ev);
+    this.refreshHud();
+  }
+
+  /** 这一拍玩家做什么；null = 没操作（全场停住） */
+  private command(time: number): ActionCommand | null {
+    const b = this.battle;
+    if (b.playerBusy) return { kind: 'wait' };
+    const k = this.controls.take();
+    if (k?.kind === 'skill' && b.canUse(k.slot)) return k;
+    if (k?.kind === 'skill') sound.sfx('m02'); // 气不够
+    if (k?.kind === 'potion') return b.potions > 0 && b.player.hp < b.player.stats.maxHp ? k : null;
+    const dir = this.controls.dir();
+    if (dir !== null) {
+      if (b.player.facing !== dir) {
+        // 推一下只转身（不推进时间）；按住才走
+        this.playEvents(b.turn(dir));
+        this.holdUntil = time + TURN_HOLD_MS;
+        return null;
+      }
+      if (time >= this.holdUntil) return { kind: 'move', dir };
+      return null;
+    }
+    if (k?.kind === 'charge') return k;
+    return null;
+  }
+
+  private refreshHud() {
+    const b = this.battle;
+    const p = b.player;
+    this.controls.update({ hp: p.hp, maxHp: p.stats.maxHp, mp: p.mp, maxMp: p.stats.maxMp, potions: b.potions, beat: b.beatNo, still: this.frozen, usable: b.moves.map((_, i) => b.canUse(i)), enemies: b.enemies.length });
+    this.drawWarnings();
+  }
+
+  // ───────────── 人物 ─────────────
+
+  private spawn(u: Unit) {
+    const p = cellToWorld(u.x, u.y);
+    const spr = this.add.sprite(p.x, p.y, '__DEFAULT').setDepth(depthOf(u.x, u.y, 8));
+    const bar = new UnitBar(this);
+    this.views.set(u.uid, { spr, bar, head: classHead(this.assets, u.classId), acting: false });
+    this.pose(u);
+  }
+
+  private pose(u: Unit) {
+    const v = this.views.get(u.uid);
+    if (!v) return;
+    const key = animFor(this, this.assets, u.classId, idleAction(this.assets, u.classId), u.facing) ?? animFor(this, this.assets, u.classId, ACTION.walk, u.facing);
+    if (key) {
+      v.spr.play(key);
+      v.spr.anims.pause(v.spr.anims.currentAnim!.frames[0]);
+    }
+    this.drawBar(u);
+  }
+
+  private drawBar(u: Unit) {
+    const v = this.views.get(u.uid);
+    if (!v) return;
+    const x = v.spr.x, y = v.spr.y;
+    const w = 30;
+    const rows: [number, number][] = [[SIDE_COLOR[u.side], u.hp / Math.max(1, u.stats.maxHp)]];
+    if (u.side === 'player') rows.push([0xe0c040, u.mp / Math.max(1, u.stats.maxMp)]);
+    const top = y - v.head - 3 - (rows.length * 3 + 1);
+    v.bar.clear().setDepth(v.spr.depth + 0.5);
+    if (!u.alive) return;
+    v.bar.fillStyle(0x000000, 0.7).fillRect(x - w / 2 - 1, top, w + 2, rows.length * 3 + 1);
+    rows.forEach(([c, r], i) => v.bar.fillStyle(c, 1).fillRect(x - w / 2, top + 1 + i * 3, Math.round(w * Math.min(1, Math.max(0, r))), 2));
+  }
+
+  /** 播一次动作（出手 / 受击），时长压到 ms 以内，播完回待机 */
+  private playOnce(u: Unit, action: number, ms: number, skill?: SkillDef) {
+    const v = this.views.get(u.uid);
+    if (!v) return;
+    let key: string | null = null;
+    try {
+      key = animFor(this, this.assets, u.classId, action, u.facing, 0);
+    } catch {
+      // 出手动作的图还在后台下载：这一下不播，下次就有了
+      if (skill) void ensureSkill(this.assets, u.classId, skill);
+      return;
+    }
+    if (!key) return;
+    const natural = actionMs(this.assets, u.classId, action, u.facing) ?? ms;
+    v.acting = true;
+    v.spr.play(key);
+    v.spr.anims.timeScale = natural > ms ? natural / ms : 1;
+    v.spr.once('animationcomplete', () => {
+      v.spr.anims.timeScale = 1;
+      v.acting = false;
+      if (u.alive) this.pose(u);
+    });
+  }
+
+  // ───────────── 事件 ─────────────
+
+  private play(ev: ActionEvent[]) {
+    this.flashG.clear();
+    this.playEvents(ev);
+  }
+
+  private playEvents(ev: ActionEvent[]) {
+    const b = this.battle;
+    for (const e of ev) {
+      const u = 'uid' in e ? b.unit(e.uid) : undefined;
+      switch (e.type) {
+        case 'face':
+          if (u && !this.views.get(u.uid)?.acting) this.pose(u);
+          break;
+        case 'move': {
+          const v = this.views.get(e.uid);
+          if (!v || !u) break;
+          const key = animFor(this, this.assets, u.classId, ACTION.walk, e.facing);
+          if (key && v.spr.anims.currentAnim?.key !== key) v.spr.play(key);
+          else v.spr.anims.resume();
+          v.spr.setDepth(depthOf(Math.max(e.from.x, e.to.x), Math.max(e.from.y, e.to.y), 8));
+          const p = cellToWorld(e.to.x, e.to.y);
+          this.tweens.add({
+            targets: v.spr, x: p.x, y: p.y, duration: BEAT_MS,
+            onUpdate: () => this.drawBar(u),
+            onComplete: () => {
+              v.spr.setDepth(depthOf(e.to.x, e.to.y, 8));
+              // 下一拍不接着走就停在站姿（走路动画停在第一帧）
+              this.time.delayedCall(40, () => {
+                if (!v.acting && u.alive && !this.tweens.isTweening(v.spr)) this.pose(u);
+              });
+            },
+          });
+          break;
+        }
+        case 'cast':
+          if (u) this.cast(u, e.skill, e.area, e.beats);
+          break;
+        case 'warn':
+          if (u) {
+            this.float(u, this.assets.tr(e.skill.name), '#ffb070');
+            // 起手：出手动作播到一半停住（蓄力）
+            this.pose(u);
+          }
+          break;
+        case 'hit': {
+          if (!u) break;
+          sound.hurt(e.crit);
+          this.float(u, String(e.damage), FLOAT_COLOR.damage);
+          if (e.crit) this.float(u, '必杀', '#ffe060', 1);
+          const v = this.views.get(u.uid);
+          if (v && !v.acting && e.hp > 0) this.playOnce(u, ACTION.hurt, BEAT_MS);
+          v?.spr.setTint(0xff8080);
+          this.time.delayedCall(120, () => v?.spr.clearTint());
+          this.drawBar(u);
+          if (u === b.player) this.cameras.main.shake(80, 0.003);
+          break;
+        }
+        case 'restore':
+          if (!u) break;
+          if (e.gainHp > 0) this.float(u, String(e.gainHp), FLOAT_COLOR.hp);
+          if (e.gainMp > 0) this.float(u, String(e.gainMp), FLOAT_COLOR.mp);
+          this.fx(u, e.gainHp > 0 ? 17 : 7);
+          this.drawBar(u);
+          break;
+        case 'die': {
+          const v = this.views.get(e.uid);
+          if (!v) break;
+          v.bar.clear();
+          this.tweens.add({ targets: v.spr, alpha: 0, delay: 200, duration: 400, onComplete: () => v.spr.setVisible(false) });
+          break;
+        }
+        case 'end':
+          this.ended = true;
+          this.anims.resumeAll();
+          sound.sfx(e.result === 'won' ? 'm12' : 'm05', e.result === 'won' ? 'win' : 'lose');
+          this.time.delayedCall(900, () => {
+            const s = b.stats;
+            const text = e.result === 'won'
+              ? `打倒了全部敌人！用了 ${b.beatNo} 拍，挨打 ${s.hurt} 下，躲开红格 ${s.dodged} 次。`
+              : `${b.player.name}倒下了。打倒 ${s.kills} 人，还剩 ${b.enemies.length} 人。`;
+            this.data0.onEnd(e.result === 'won', text);
+          });
+          break;
+      }
+    }
+  }
+
+  /** 出手：动作压到这一招占的拍数里播；作用格闪一下，按技能播特效 */
+  private cast(u: Unit, skill: SkillDef, area: Cell[], beats: number) {
+    const basic = skill === attackSkill(u, this.assets.data);
+    sound.cast(skill.skillId, skill.type, basic);
+    if (!basic && u.side === 'player') this.float(u, this.assets.tr(skill.name), '#ffffff');
+    this.playOnce(u, ACTION.firstSkill + skill.group, Math.max(BEAT_MS, beats * BEAT_MS), skill);
+    const color = u.side === 'player' ? 0xf0c040 : 0xff4030;
+    for (const c of area) this.diamond(this.flashG, c, color, 0.35);
+    const fx = skillFx(skill);
+    if (!fx || basic) return;
+    const group = fx.directional ? fx.first + (u.facing & 3) : fx.first;
+    const anim = effectAnim(this, this.assets, group);
+    if (!anim) return;
+    sound.effect(group);
+    const cells = area.length > 16 ? area.filter((_, i) => i % Math.ceil(area.length / 16) === 0) : area;
+    cells.forEach((c, i) => {
+      this.time.delayedCall(i * 25, () => {
+        const p = cellToWorld(c.x, c.y);
+        const s = this.add.sprite(p.x, p.y, '__DEFAULT').setDepth(depthOf(c.x, c.y, 10));
+        s.play(anim);
+        s.anims.timeScale = 1.5;
+        s.once('animationcomplete', () => s.destroy());
+      });
+    });
+  }
+
+  private fx(u: Unit, group: number) {
+    const anim = effectAnim(this, this.assets, group);
+    const v = this.views.get(u.uid);
+    if (!anim || !v) return;
+    const s = this.add.sprite(v.spr.x, v.spr.y, '__DEFAULT').setDepth(v.spr.depth + 1);
+    s.play(anim);
+    s.once('animationcomplete', () => s.destroy());
+  }
+
+  /** 敌人起手的招：作用格画红，快落下时更深 */
+  private drawWarnings() {
+    const g = this.warnG.clear();
+    const b = this.battle;
+    for (const { w } of b.windups()) {
+      const left = w.landAt - b.beatNo; // 0 = 下一拍落下
+      const a = left <= 0 ? 0.6 : 0.35;
+      for (const c of w.area) this.diamond(g, c, 0xff2020, a, true);
+    }
+  }
+
+  private diamond(g: Phaser.GameObjects.Graphics, c: Cell, color: number, alpha: number, outline = false) {
+    const p = cellToWorld(c.x, c.y);
+    const pts = [new Phaser.Math.Vector2(p.x, p.y - HALF_H), new Phaser.Math.Vector2(p.x + HALF_W, p.y), new Phaser.Math.Vector2(p.x, p.y + HALF_H), new Phaser.Math.Vector2(p.x - HALF_W, p.y)];
+    g.fillStyle(color, alpha).fillPoints(pts, true);
+    if (outline) g.lineStyle(1, color, 0.9).strokePoints(pts, true);
+  }
+
+  private float(u: Unit, text: string, color: string, row = 0) {
+    const v = this.views.get(u.uid);
+    if (!v) return;
+    const y = v.spr.y - v.head - 24 - row * 24;
+    const t = this.add
+      .text(v.spr.x, y, text, { fontFamily: 'serif', fontSize: '22px', fontStyle: 'bold', color, stroke: '#000000', strokeThickness: 4 })
+      .setOrigin(0.5)
+      .setDepth(100000);
+    this.tweens.add({ targets: t, y: y - 22, duration: 350, ease: 'Cubic.easeOut' });
+    this.tweens.add({ targets: t, alpha: 0, delay: 700, duration: 300, onComplete: () => t.destroy() });
+  }
+}
