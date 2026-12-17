@@ -6,7 +6,7 @@ import type { Cell } from '../../rules/board.ts';
 import type { SkillDef } from '../../rules/data.ts';
 import { loadStageMap } from '../../rules/load.ts';
 import { ActionBattle, type ActionCommand, type ActionEvent, type ActionRules } from '../../rules/action/engine.ts';
-import { attackSkill, type Unit } from '../../rules/unit.ts';
+import { attackSkill, DIRS, type Unit } from '../../rules/unit.ts';
 import { learnedSkills } from '../../rules/skills.ts';
 import { ensureSkill, frameToCanvas, prefetchSkills, type Assets } from '../assets.ts';
 import { actionMs, castSegmentMs } from '../cast-timing.ts';
@@ -192,6 +192,18 @@ export class ActionScene extends Phaser.Scene {
     if (this.battle.player.alive) this.drawBar(this.battle.player);
     this.showStuns(); // 慢慢回的体力、气不出事件，这里补画头上的条
     this.refreshHud();
+  }
+
+  /** 击退落地扬起的尘土：几团灰色小圆往外散开、变淡 */
+  private dust(x: number, y: number, depth: number) {
+    for (let i = 0; i < 6; i++) {
+      const ang = (Math.PI * 2 * i) / 6 + Math.random() * 0.5;
+      const c = this.add.circle(x, y, 4 + Math.random() * 3, 0xb8a888, 0.7).setDepth(depth);
+      this.tweens.add({
+        targets: c, x: x + Math.cos(ang) * 18, y: y + Math.sin(ang) * 9 - 4, scale: 1.8, alpha: 0, duration: 380,
+        ease: 'Quad.easeOut', onComplete: () => c.destroy(),
+      });
+    }
   }
 
   /** 晕着的人染成淡蓝（每拍刷新） */
@@ -443,16 +455,33 @@ export class ActionScene extends Phaser.Scene {
             this.time.delayedCall(wait, () => this.playEvent(e, true));
             break;
           }
-          // 击退：不播走路，直接滑过去（这一拍他接着又走了的话，走路的补间已经接管，不再拉回来）
+          // 击退（负责人 2026-12-17：要有把人往后推的动画）：受击动作 + 往后飞出去、落地顿一下、扬起尘土；
+          // 撞墙推不动就往后一晃再弹回来
           if (u.x !== e.to.x || u.y !== e.to.y) break;
           this.tweens.killTweensOf(v.spr);
-          const p = cellToWorld(e.to.x, e.to.y);
-          v.spr.setDepth(depthOf(Math.max(e.from.x, e.to.x), Math.max(e.from.y, e.to.y), 8));
-          this.tweens.add({
-            targets: v.spr, x: p.x, y: p.y, duration: 180, ease: 'Quad.easeOut',
-            onUpdate: () => this.drawBar(u),
-            onComplete: () => v.spr.setDepth(depthOf(e.to.x, e.to.y, 8)),
-          });
+          v.acting = false;
+          this.playOnce(u, ACTION.hurt);
+          const from = cellToWorld(e.from.x, e.from.y);
+          const to = cellToWorld(e.to.x, e.to.y);
+          const d = DIRS[e.dir];
+          const step = cellToWorld(e.from.x + d.x, e.from.y + d.y);
+          v.spr.setPosition(from.x, from.y).setDepth(depthOf(Math.max(e.from.x, e.to.x), Math.max(e.from.y, e.to.y), 8));
+          const moved = e.from.x !== e.to.x || e.from.y !== e.to.y;
+          if (moved) {
+            const cells = Math.abs(e.to.x - e.from.x) + Math.abs(e.to.y - e.from.y);
+            this.tweens.add({
+              targets: v.spr, x: to.x, y: to.y, duration: 200 + 110 * cells, ease: 'Cubic.easeOut',
+              onUpdate: () => this.drawBar(u),
+              onComplete: () => {
+                v.spr.setDepth(depthOf(e.to.x, e.to.y, 8));
+                this.dust(to.x, to.y, depthOf(e.to.x, e.to.y, 9));
+              },
+            });
+          } else {
+            const bx = from.x + (step.x - from.x) * 0.3, by = from.y + (step.y - from.y) * 0.3;
+            this.tweens.add({ targets: v.spr, x: bx, y: by, duration: 90, yoyo: true, ease: 'Quad.easeOut', onUpdate: () => this.drawBar(u) });
+            this.cameras.main.shake(60, 0.002);
+          }
           this.float(u, '击退', '#ffd080', 1);
           break;
         }
