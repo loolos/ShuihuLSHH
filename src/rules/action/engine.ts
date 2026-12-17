@@ -103,7 +103,7 @@ export type ActionEvent =
   | { type: 'hit'; uid: number; by: number; damage: number; crit: boolean; hp: number; stun: number }
   | { type: 'restore'; uid: number; hp: number; mp: number; gainHp: number; gainMp: number }
   /** 被击退：从 from 滑到 to（不是走路） */
-  | { type: 'knock'; uid: number; from: Cell; to: Cell }
+  | { type: 'knock'; uid: number; from: Cell; to: Cell; dir: number }
   | { type: 'die'; uid: number }
   | { type: 'end'; result: 'won' | 'lost' };
 
@@ -339,7 +339,10 @@ export class ActionBattle {
     }
     const ts = this.st.get(t.uid)!;
     ts.windup = null;
-    if (t.x !== start.x || t.y !== start.y) ev.push({ type: 'knock', uid: t.uid, from: start, to: { x: t.x, y: t.y } });
+    // 被打退的这一拍站不稳：不出手、不走（不然马上又走回来，看不出退了；负责人 2026-12-17）
+    ts.stunUntil = Math.max(ts.stunUntil, this.beatNo);
+    // 撞墙没推动也发事件：画面上往后一晃再弹回来
+    ev.push({ type: 'knock', uid: t.uid, from: start, to: { x: t.x, y: t.y }, dir });
   }
 
   /** 原地转身（不推进时间） */
