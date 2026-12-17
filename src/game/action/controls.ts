@@ -28,7 +28,7 @@ body.action-mode #rewind, body.action-mode #team-exp, body.action-mode #objectiv
 #action-ui { position: fixed; inset: 0; pointer-events: none; z-index: 5; font-family: serif; user-select: none; -webkit-user-select: none; }
 #action-ui .stick-zone { position: absolute; left: 0; bottom: 0; width: 45%; height: 60%; pointer-events: auto; touch-action: none; }
 #action-ui .stick-base { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 2px solid #f1e6d077; background: #00000044; display: block; }
-#action-ui .stick-base.idle { left: 110px !important; top: auto !important; bottom: 50px; margin: 0; opacity: .55; }
+#action-ui .stick-base.idle { left: 14px !important; top: auto !important; bottom: 18px; margin: 0; opacity: .55; }
 #action-ui .stick-knob { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: #f1e6d0aa; }
 #action-ui .stick-arrow { position: absolute; width: 0; height: 0; border: 7px solid transparent; opacity: .45; }
 #action-ui .stick-arrow.on { opacity: 1; }

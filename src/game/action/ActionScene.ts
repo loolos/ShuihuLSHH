@@ -1,5 +1,5 @@
 // 同步即时试玩（docs/design/15.44.md）的画面：地图、人物、红格、飘字。规则在 src/rules/action/engine.ts。
-// 玩家有动作就推进一拍（BEAT_MS 画面时间，全场同时播）；玩家不动，画面上的动作也停住。
+// 玩家有动作就推进一拍（BEAT_MS 画面时间，全场同时播）；玩家不动，已经开始的动作播完，没人再动。
 import Phaser from 'phaser';
 import type { StageInput } from '../../rules/battle.ts';
 import type { Cell } from '../../rules/board.ts';
@@ -150,15 +150,14 @@ export class ActionScene extends Phaser.Scene {
     const cmd = this.command(time);
     if (!cmd) {
       if (!this.frozen) {
+        // 玩家不动：这一拍已经开始的动作照样播完，只是没人开始新的动作（负责人 2026-12-17）
         this.frozen = true;
-        this.anims.pauseAll();
         this.refreshHud();
       }
       return;
     }
     if (this.frozen) {
       this.frozen = false;
-      this.anims.resumeAll();
     }
     if (!this.started) {
       this.started = true;
@@ -170,7 +169,7 @@ export class ActionScene extends Phaser.Scene {
     this.refreshHud();
   }
 
-  /** 这一拍玩家做什么；null = 没操作（全场停住） */
+  /** 这一拍玩家做什么；null = 没操作（不推进拍子） */
   private command(time: number): ActionCommand | null {
     const b = this.battle;
     if (b.playerBusy) return { kind: 'wait' };
