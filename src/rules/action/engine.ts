@@ -37,6 +37,11 @@ export interface ActionRules {
    * 写了就整条替换默认值（{} = 一拍打完）。没写的按范围给默认值，见 moveTiming()。
    */
   moveTiming: Record<string, MoveTiming>;
+  /**
+   * 指定某位好汉用哪几招（键是好汉名，值是招式名去掉 LVn，按顺序放到技能键）；没写的好汉用最后学会的几招。
+   * 负责人 2026-12-17：林冲要有范围和回旋技（他学会了風雪交加，但默认挑不到）。
+   */
+  heroMoves: Record<string, string[]>;
 }
 
 /** 一招的节奏：前摇几拍（站着不动、地上亮金格，落下时打格子里的人）、后摇几拍、打中的人晕几拍 */
@@ -63,6 +68,7 @@ export const DEFAULT_ACTION_RULES: ActionRules = {
   hpRegen: 0.0015,
   mpRegen: 0.005,
   moveTiming: {},
+  heroMoves: {},
 };
 
 /** 招式名去掉档次（横江断浪LV2 → 横江断浪） */
@@ -173,7 +179,12 @@ export class ActionBattle {
       u.mp = u.stats.maxMp;
       this.st.set(u.uid, { busy: 0, windup: null, ready: new Map(), awake: false, stunUntil: 0 });
     }
-    this.moves = [attackSkill(p, this.data), ...playerSkills(p, this.data, this.rules.skillSlots)];
+    const pick = this.rules.heroMoves[p.name];
+    const learned = learnedSkills(p, this.data).filter(isStrikeSkill);
+    const chosen = pick
+      ? pick.map((k) => learned.filter((s) => moveKey(s.name) === k).sort((a, b) => b.learnLevel - a.learnLevel)[0]).filter((s): s is SkillDef => !!s)
+      : playerSkills(p, this.data, this.rules.skillSlots);
+    this.moves = [attackSkill(p, this.data), ...chosen.slice(0, this.rules.skillSlots)];
     this.potions = this.rules.potions;
   }
 
