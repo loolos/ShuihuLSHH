@@ -32,7 +32,8 @@ body.action-mode #rewind, body.action-mode #team-exp, body.action-mode #objectiv
 #action-ui .stick-knob { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: #f1e6d0aa; }
 #action-ui .stick-arrow { position: absolute; width: 0; height: 0; border: 7px solid transparent; opacity: .45; }
 #action-ui .stick-arrow.on { opacity: 1; }
-#action-ui .btns { position: absolute; right: 0; bottom: 0; width: 300px; height: 300px; }
+#action-ui .btns { position: absolute; right: 0; bottom: 0; width: 300px; height: 300px; pointer-events: auto; touch-action: none;
+  background: #0000004d; clip-path: circle(308px at 100% 100%); }
 #action-ui .btn { position: absolute; pointer-events: auto; touch-action: none; border-radius: 50%; border: 2px solid #f1e6d0aa; background: #2a1d12cc; color: #f1e6d0;
   display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 1.1; padding: 4px; box-sizing: border-box; cursor: pointer; }
 #action-ui .btn.attack { font-size: 26px; background: #6e2a1acc; }
@@ -40,7 +41,7 @@ body.action-mode #rewind, body.action-mode #team-exp, body.action-mode #objectiv
 #action-ui .btn.down { background: #a8642acc; }
 #action-ui .btn .key { position: absolute; right: 50%; bottom: -15px; transform: translateX(50%); font-size: 10px; color: #f1e6d0aa; }
 #action-ui .btn .mp { display: block; font-size: 10px; color: #e0c040; }
-#action-ui .stats { position: absolute; left: 8px; top: calc(var(--hud-h, 40px) + 6px); background: #000000aa; color: #f1e6d0; padding: 6px 10px; border-radius: 6px; font-size: 14px; min-width: 190px; }
+#action-ui .stats { pointer-events: auto; position: absolute; left: 8px; top: calc(var(--hud-h, 40px) + 6px); background: #000000aa; color: #f1e6d0; padding: 6px 10px; border-radius: 6px; font-size: 14px; min-width: 190px; }
 #action-ui .bar { height: 8px; background: #333; margin-top: 3px; border-radius: 2px; overflow: hidden; }
 #action-ui .bar > i { display: block; height: 100%; }
 #action-ui .intro { position: absolute; left: 50%; top: calc(var(--hud-h, 40px) + 8px); transform: translateX(-50%); max-width: min(560px, 60vw); background: #000000bb; color: #f1e6d0;
@@ -132,7 +133,7 @@ export class ActionControls {
       this.showArrows();
     };
     zone.addEventListener('pointerdown', (e) => {
-      if (id !== null) return;
+      // 上一根手指的抬起没收到（iOS 偶尔会丢）：新按下的直接接管，不然摇杆就再也用不了
       id = e.pointerId;
       zone.setPointerCapture(e.pointerId);
       const r = zone.getBoundingClientRect();
@@ -146,6 +147,7 @@ export class ActionControls {
     zone.addEventListener('pointermove', move);
     zone.addEventListener('pointerup', up);
     zone.addEventListener('pointercancel', up);
+    zone.addEventListener('lostpointercapture', up);
   }
 
   private showArrows() {
@@ -168,7 +170,7 @@ export class ActionControls {
         e.preventDefault();
         b.setPointerCapture(e.pointerId);
         b.classList.add('down');
-        this.held.add(tag);
+        if (act.kind !== 'potion') this.held.add(tag); // 药一次吃一个，按住不连吃
         this.queued.push(act);
       };
       const release = () => {
@@ -178,6 +180,7 @@ export class ActionControls {
       b.addEventListener('pointerdown', down);
       b.addEventListener('pointerup', release);
       b.addEventListener('pointercancel', release);
+      b.addEventListener('lostpointercapture', release);
       box.append(b);
       return b;
     };
@@ -211,7 +214,7 @@ export class ActionControls {
       if (!act) return;
       e.preventDefault();
       if (e.repeat) return;
-      this.held.add(actKey(act));
+      if (act.kind !== 'potion') this.held.add(actKey(act));
       this.queued.push(act);
     };
     const up = (e: KeyboardEvent) => {

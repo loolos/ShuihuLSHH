@@ -116,7 +116,7 @@ const ACTION_FIRST_SKILL = 3;
  * 地图用到的图块，本关出场职业的走路、受击、防御动作、动作 3（待机架势取它的第 1 帧，见 sprites.ts idleAction）和普通攻击（含特效），以及防御、反击的固定特效。
  * 其它技能的动作和特效开打后在后台下载（prefetchSkills），出招前还没下完就等它下完（ensureSkill）。返回新下载的字节数。
  */
-export async function preloadStage(assets: Assets, stage: string, progress?: Progress, classesOverride?: number[], extraUpper: readonly number[] = []): Promise<number> {
+export async function preloadStage(assets: Assets, stage: string, progress?: Progress, classesOverride?: number[], extraUpper: readonly number[] = [], extraFx: readonly number[] = []): Promise<number> {
   const { files } = assets;
   const job = new Fetch();
   const loaded = loadStageMap(files, classesOverride ? stage : stageMap(files, stage));
@@ -136,7 +136,7 @@ export async function preloadStage(assets: Assets, stage: string, progress?: Pro
     const basic = assets.data.classes[cls]?.skills[0];
     if (basic) job.skill(assets, cls, basic);
   }
-  for (const g of FIXED_FX) job.effectGroup(assets, g); // 防御、反击的固定特效
+  for (const g of [...FIXED_FX, ...extraFx]) job.effectGroup(assets, g); // 防御、反击的固定特效（和调用方要的，如同步即时的回气、吃药）
   // 火势蔓延、剧本放火（指令 124）的火焰
   if (j?.rules?.fire || j?.blocks?.some((b) => b.ops.some((o) => o.op === 124))) job.effectGroup(assets, FX_BLAZE);
   return job.run(files, progress);
