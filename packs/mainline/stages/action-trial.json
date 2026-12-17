@@ -20,7 +20,8 @@
       "wusong",
       16,
       11,
-      "huarong"
+      "huarong",
+      2
     ],
     "level": 20,
     "heroMoves": {
@@ -70,6 +71,10 @@
         "stun": 1
       },
       "连珠飞星": { "waves": 4 },
+      "神妙御劍心法": {},
+      "天雷滅敵正法": { "recovery": 1, "stun": 1 },
+      "五雷咒": { "windup": 1, "stun": 1 },
+      "回風返火破陣": { "windup": 2, "recovery": 1, "cd": 12 },
       "穿云贯日": {
         "recovery": 1,
         "knock": 1

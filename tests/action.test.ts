@@ -18,11 +18,11 @@ describe.skipIf(!has)('江湖快打', () => {
   const make = (seed: number, hero: number | string = 'wusong') =>
     ActionBattle.fromStage(compileStage(rt, { ...stage, units: stage.units.map((u) => (u.side === 'player' ? { ...u, class: hero } : u)) }, files, { seed }), stage.action);
 
-  it('关卡：一位好汉，敌人全在场，可选四位', () => {
+  it('关卡：一位好汉，敌人全在场，可选五位', () => {
     const b = make(1);
     expect(b.player.side).toBe('player');
     expect(b.enemies.length).toBe(stage.units.filter((u) => u.side === 'enemy').length);
-    expect(stage.action!.heroes.length).toBe(4);
+    expect(stage.action!.heroes.length).toBe(5);
     expect(b.moves.length).toBeGreaterThan(1);
   });
 
