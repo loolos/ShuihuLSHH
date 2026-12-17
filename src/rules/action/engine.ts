@@ -42,6 +42,8 @@ export interface ActionRules {
    * 负责人 2026-12-17：林冲要有范围和回旋技（他学会了風雪交加，但默认挑不到）。
    */
   heroMoves: Record<string, string[]>;
+  /** 好汉技能耗气倍数（负责人 2026-12-17：气用少一些，改靠冷却） */
+  mpScale: number;
 }
 
 /** 一招的节奏：前摇几拍（站着不动、地上亮金格，落下时打格子里的人）、后摇几拍、打中的人晕几拍 */
@@ -49,6 +51,8 @@ export interface MoveTiming {
   windup?: number;
   recovery?: number;
   stun?: number;
+  /** 冷却：用完要隔几拍才能再用（没写按原版气数算，见 moveTiming()） */
+  cd?: number;
 }
 
 /** 挡路时最多比直走多绕几步（负责人 2026-12-17：有限度的绕远） */
@@ -69,7 +73,11 @@ export const DEFAULT_ACTION_RULES: ActionRules = {
   mpRegen: 0.005,
   moveTiming: {},
   heroMoves: {},
+  mpScale: 0.5,
 };
+
+/** 没写冷却的招：按原版气数，每 12 气一拍，3–10 拍 */
+const defaultCd = (mpCost: number) => Math.max(3, Math.min(10, Math.round(mpCost / 12)));
 
 /** 招式名去掉档次（横江断浪LV2 → 横江断浪） */
 export const moveKey = (name: string) => name.replace(/\s*LV\d+$/i, '');
@@ -156,6 +164,8 @@ export class ActionBattle {
   /** 统计：受伤次数、躲开的红格 */
   stats = { hurt: 0, dodged: 0, kills: 0 };
   private regenHp = 0;
+  /** 技能键 → 第几拍起能再用 */
+  private cdUntil = new Map<number, number>();
   private regenMp = 0;
 
   /** 从扩展包关卡（compileStage）开打：单位的属性、装备照回合制战斗算（借 Battle 的构造） */
@@ -216,6 +226,23 @@ export class ActionBattle {
    * 2–8 格后摇一拍；9 格以上前摇一拍（先亮格子，下一拍落下）。
    */
   moveTiming(slot: number): Required<MoveTiming> {
+    const s0 = this.moves[slot];
+    const t0 = this.baseTiming(slot);
+    return { ...t0, cd: slot === 0 ? 0 : (this.rules.moveTiming[moveKey(s0.name)]?.cd ?? defaultCd(s0.mpCost)) };
+  }
+
+  /** 这一招要多少气（原版气数 × mpScale，普攻不要气） */
+  mpCost(slot: number): number {
+    const s = this.moves[slot];
+    return slot === 0 ? 0 : Math.ceil(s.mpCost * this.rules.mpScale);
+  }
+
+  /** 技能键还要冷却几拍（0 = 能用） */
+  cooldown(slot: number): number {
+    return Math.max(0, (this.cdUntil.get(slot) ?? 0) - this.beatNo);
+  }
+
+  private baseTiming(slot: number): Omit<Required<MoveTiming>, 'cd'> {
     const s = this.moves[slot];
     const set = this.rules.moveTiming[moveKey(s.name)];
     const t: MoveTiming = set ?? (() => {
@@ -231,7 +258,7 @@ export class ActionBattle {
   /** 技能键能不能按（气够不够） */
   canUse(slot: number): boolean {
     const s = this.moves[slot];
-    return !!s && this.player.mp >= s.mpCost;
+    return !!s && this.player.mp >= this.mpCost(slot) && this.cooldown(slot) === 0;
   }
 
   private occupied(x: number, y: number, except?: Unit) {
@@ -315,8 +342,10 @@ export class ActionBattle {
       } else if (cmd.kind === 'skill' && this.canUse(cmd.slot)) {
         const s = this.moves[cmd.slot];
         const { at, area } = this.aim(p, s, p.facing);
-        p.mp -= s.mpCost;
+        p.mp -= this.mpCost(cmd.slot);
         const t = this.moveTiming(cmd.slot);
+        // 冷却从出手这一拍算：cd 拍以后才能再按
+        if (t.cd > 0) this.cdUntil.set(cmd.slot, this.beatNo + t.cd);
         if (t.windup > 0) {
           // 前摇：先亮格子，站着蓄力，第 windup 拍落下（打那时站在格子里的人）
           ps.windup = { skill: s, facing: p.facing, at, area, landAt: this.beatNo + t.windup, threat: false, stun: t.stun };

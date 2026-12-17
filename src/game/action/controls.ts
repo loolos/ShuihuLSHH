@@ -42,6 +42,8 @@ body.action-mode #rewind, body.action-mode #team-exp, body.action-mode #objectiv
 #action-ui .btn.down { background: #a8642acc; }
 #action-ui .btn .key { position: absolute; right: 50%; bottom: -15px; transform: translateX(50%); font-size: 10px; color: #f1e6d0aa; }
 #action-ui .btn .mp { display: block; font-size: 10px; color: #e0c040; }
+#action-ui .btn .cd { position: absolute; inset: 0; border-radius: 50%; background: #000000aa; color: #fff; font-size: 22px; display: none; align-items: center; justify-content: center; }
+#action-ui .btn .cd.on { display: flex; }
 #action-ui .stats { pointer-events: auto; position: absolute; left: 8px; top: calc(var(--hud-h, 40px) + 6px); background: #000000aa; color: #f1e6d0; padding: 6px 10px; border-radius: 6px; font-size: 14px; min-width: 190px; }
 #action-ui .bar { height: 8px; background: #333; margin-top: 3px; border-radius: 2px; overflow: hidden; }
 #action-ui .bar > i { display: block; height: 100%; }
@@ -165,7 +167,7 @@ export class ActionControls {
       b.style.width = b.style.height = `${size}px`;
       b.style.left = `${x - size / 2}px`;
       b.style.top = `${y - size / 2}px`;
-      b.innerHTML = `<span>${label}</span><span class="key">${key}</span>`;
+      b.innerHTML = `<span>${label}</span><span class="key">${key}</span><span class="cd"></span>`;
       const tag = actKey(act);
       const down = (e: PointerEvent) => {
         e.preventDefault();
@@ -255,12 +257,18 @@ export class ActionControls {
     return null;
   }
 
-  update(s: { hp: number; maxHp: number; mp: number; maxMp: number; potions: number; beat: number; still: boolean; usable: boolean[]; enemies: number }) {
+  update(s: { hp: number; maxHp: number; mp: number; maxMp: number; potions: number; beat: number; still: boolean; usable: boolean[]; cds: number[]; enemies: number }) {
     (this.statsEl.querySelector('.hp') as HTMLElement).style.width = `${(100 * s.hp) / Math.max(1, s.maxHp)}%`;
     (this.statsEl.querySelector('.mp') as HTMLElement).style.width = `${(100 * s.mp) / Math.max(1, s.maxMp)}%`;
     (this.statsEl.querySelector('.info') as HTMLElement).textContent = `体 ${s.hp}/${s.maxHp}　气 ${s.mp}/${s.maxMp}　药 ×${s.potions}　第 ${s.beat} 拍　敌 ${s.enemies}`;
     (this.statsEl.querySelector('.still') as HTMLElement).textContent = s.still ? '静' : '';
-    this.skillBtns.forEach((b, i) => b.classList.toggle('off', !s.usable[i]));
+    this.skillBtns.forEach((b, i) => {
+      b.classList.toggle('off', !s.usable[i]);
+      // 冷却中：按钮上盖着剩下的拍数
+      const cd = b.querySelector('.cd') as HTMLElement;
+      cd.textContent = s.cds[i] > 0 ? String(s.cds[i]) : '';
+      cd.classList.toggle('on', s.cds[i] > 0);
+    });
   }
 
   hideIntro() {

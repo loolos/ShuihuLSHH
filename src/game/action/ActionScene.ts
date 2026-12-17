@@ -147,7 +147,7 @@ export class ActionScene extends Phaser.Scene {
       else if (e.key === '-' || e.key === '_') this.zoomBy(1 / 1.25);
     });
 
-    this.controls = new ActionControls(b.player.name, b.moves.slice(1).map((s, i) => ({ name: this.assets.tr(s.name), mp: s.mpCost, tag: timingTag(b.moveTiming(i + 1)) })), this.data0.intro ?? '');
+    this.controls = new ActionControls(b.player.name, b.moves.slice(1).map((s, i) => ({ name: this.assets.tr(s.name), mp: b.mpCost(i + 1), tag: timingTag(b.moveTiming(i + 1)) })), this.data0.intro ?? '');
     this.events.once('shutdown', () => {
       this.controls.destroy();
       this.anims.resumeAll();
@@ -272,7 +272,7 @@ export class ActionScene extends Phaser.Scene {
   private refreshHud() {
     const b = this.battle;
     const p = b.player;
-    this.controls.update({ hp: p.hp, maxHp: p.stats.maxHp, mp: p.mp, maxMp: p.stats.maxMp, potions: b.potions, beat: b.beatNo, still: this.frozen, usable: b.moves.map((_, i) => b.canUse(i)), enemies: b.enemies.length });
+    this.controls.update({ hp: p.hp, maxHp: p.stats.maxHp, mp: p.mp, maxMp: p.stats.maxMp, potions: b.potions, beat: b.beatNo, still: this.frozen, usable: b.moves.map((_, i) => b.canUse(i)), cds: b.moves.map((_, i) => b.cooldown(i)), enemies: b.enemies.length });
     this.drawWarnings();
   }
 
