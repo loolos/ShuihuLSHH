@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { compileStage } from '../src/packs/build.ts';
 import { loadGameData } from '../src/rules/load.ts';
 import { ActionBattle } from '../src/rules/action/engine.ts';
+import { attackSkill } from '../src/rules/unit.ts';
 import { DATA, NodeFiles } from '../tools/sim-lib.ts';
 import { loadPackFromDisk } from '../tools/sim-pack.ts';
 import { simGame } from '../tools/sim-action.ts';
@@ -139,6 +140,27 @@ describe.skipIf(!has)('江湖快打', () => {
     for (let i = 0; i < cd; i++) b.beat({ kind: 'wait' });
     expect(b.cooldown(slot)).toBe(0);
     expect(b.canUse(slot)).toBe(true);
+  });
+
+  it('击退：把人往远处推开，打断他起手的招', () => {
+    const b = makeAt('wusong');
+    const slot = b.moves.findIndex((s) => s.name.startsWith('玉环鸳鸯脚'));
+    expect(b.moveTiming(slot).knock).toBe(2);
+    const e = foeInFront(b);
+    for (const o of b.enemies) if (o !== e) { o.alive = false; o.present = false; } // 只留一个，别挡路
+    const before = { x: e.x, y: e.y };
+    b.player.mp = b.player.stats.maxMp;
+    const ev = b.beat({ kind: 'skill', slot });
+    if (e.alive) {
+      expect(ev.some((x) => x.type === 'knock' && x.uid === e.uid)).toBe(true);
+      expect(before.y - e.y).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it('弓箭手射箭先亮红格', () => {
+    const b = makeAt('wusong');
+    const archer = b.enemies.find((e) => e.classId === 34)!;
+    expect(b.warns(archer, attackSkill(archer, b.data), [])).toBe(true);
   });
 
   it('同一种子、同一串指令，结果一样', () => {
