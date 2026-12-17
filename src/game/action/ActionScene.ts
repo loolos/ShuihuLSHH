@@ -122,11 +122,7 @@ export class ActionScene extends Phaser.Scene {
     this.input.on('pointerup', (p: Phaser.Input.Pointer) => {
       if (!down || Math.hypot(p.x - down.x, p.y - down.y) > 10) return;
       down = null;
-      const w = this.cameras.main.getWorldPoint(p.x, p.y);
-      const c = worldToCell(w.x, w.y);
-      if (!this.battle.board.inBounds(c.x, c.y) || this.ended) return;
-      this.route = c;
-      this.drawRoute();
+      this.tapAt(p.x, p.y);
     });
 
     const skills = b.units.map((u) => ({ classId: u.classId, skills: [attackSkill(u, this.assets.data), ...learnedSkills(u, this.assets.data)] }));
@@ -142,6 +138,12 @@ export class ActionScene extends Phaser.Scene {
     cam.startFollow(pv.spr, true, 0.2, 0.2, 0, 40);
 
     this.controls = new ActionControls(b.player.name, b.moves.slice(1).map((s) => ({ name: this.assets.tr(s.name), mp: s.mpCost })), this.data0.intro ?? '');
+    // 摇杆区（左下）里轻点也是点地图：把屏幕坐标换成画面坐标
+    this.controls.onTap = (cx, cy) => {
+      const r = this.game.canvas.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      this.tapAt(((cx - r.left) * this.scale.width) / r.width, ((cy - r.top) * this.scale.height) / r.height);
+    };
     this.events.once('shutdown', () => {
       this.controls.destroy();
       this.anims.resumeAll();
@@ -184,6 +186,15 @@ export class ActionScene extends Phaser.Scene {
     this.nextAt = time + len;
     this.play(ev);
     this.refreshHud();
+  }
+
+  /** 点地图：走过去（点敌人 = 走到他旁边）；x、y 是画面坐标 */
+  private tapAt(x: number, y: number) {
+    const w = this.cameras.main.getWorldPoint(x, y);
+    const c = worldToCell(w.x, w.y);
+    if (!this.battle.board.inBounds(c.x, c.y) || this.ended) return;
+    this.route = c;
+    this.drawRoute();
   }
 
   /** 这一拍玩家做什么；null = 没操作（不推进拍子） */

@@ -18,6 +18,11 @@ export function screenDir(x: number, y: number): number {
   return best;
 }
 
+/** 摇杆区里拖开多远才出摇杆（px） */
+const STICK_DRAG_PX = 12;
+/** 按下到抬起不超过这么久、也没拖开，算点地图 */
+const TAP_MS = 400;
+
 const KEY_DIR: Record<string, number> = { KeyW: 0, ArrowUp: 0, KeyD: 3, ArrowRight: 3, KeyS: 2, ArrowDown: 2, KeyA: 1, ArrowLeft: 1 };
 
 export type ActionKey = { kind: 'skill'; slot: number } | { kind: 'charge' } | { kind: 'potion' };
@@ -76,6 +81,9 @@ export class ActionControls {
   private arrows: HTMLElement[] = [];
   private offs: (() => void)[] = [];
 
+  /** 在摇杆区里轻点（没拖动）：当成点地图，屏幕坐标 */
+  onTap?: (clientX: number, clientY: number) => void;
+
   constructor(heroName: string, skills: ButtonSpec[], intro: string) {
     this.style = document.createElement('style');
     this.style.textContent = CSS;
@@ -113,8 +121,22 @@ export class ActionControls {
     }
     let id: number | null = null;
     let ox = 0, oy = 0;
+    // 按下后先不出摇杆：拖开一点才算用摇杆；没拖就抬起 = 点地图（负责人 2026-12-17：点地图时别弹出摇杆）
+    let pending = false;
+    let downAt = 0;
+    const show = () => {
+      pending = false;
+      const r = zone.getBoundingClientRect();
+      base.classList.remove('idle');
+      base.style.left = `${ox - r.left}px`;
+      base.style.top = `${oy - r.top}px`;
+    };
     const move = (e: PointerEvent) => {
       if (e.pointerId !== id) return;
+      if (pending) {
+        if (Math.hypot(e.clientX - ox, e.clientY - oy) < STICK_DRAG_PX) return;
+        show();
+      }
       let dx = e.clientX - ox, dy = e.clientY - oy;
       const len = Math.hypot(dx, dy);
       const max = 44;
@@ -126,6 +148,8 @@ export class ActionControls {
     const up = (e: PointerEvent) => {
       if (e.pointerId !== id) return;
       id = null;
+      if (pending && e.type === 'pointerup' && performance.now() - downAt < TAP_MS) this.onTap?.(e.clientX, e.clientY);
+      pending = false;
       this.stickDir = null;
       knob.style.transform = '';
       base.classList.add('idle');
@@ -136,12 +160,10 @@ export class ActionControls {
       // 上一根手指的抬起没收到（iOS 偶尔会丢）：新按下的直接接管，不然摇杆就再也用不了
       id = e.pointerId;
       zone.setPointerCapture(e.pointerId);
-      const r = zone.getBoundingClientRect();
       ox = e.clientX;
       oy = e.clientY;
-      base.classList.remove('idle');
-      base.style.left = `${e.clientX - r.left}px`;
-      base.style.top = `${e.clientY - r.top}px`;
+      pending = true;
+      downAt = performance.now();
       e.preventDefault();
     });
     zone.addEventListener('pointermove', move);
