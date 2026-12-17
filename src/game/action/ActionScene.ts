@@ -122,11 +122,7 @@ export class ActionScene extends Phaser.Scene {
     this.input.on('pointerup', (p: Phaser.Input.Pointer) => {
       if (!down || Math.hypot(p.x - down.x, p.y - down.y) > 10) return;
       down = null;
-      const w = this.cameras.main.getWorldPoint(p.x, p.y);
-      const c = worldToCell(w.x, w.y);
-      if (!this.battle.board.inBounds(c.x, c.y) || this.ended) return;
-      this.route = c;
-      this.drawRoute();
+      this.tapAt(p.x, p.y);
     });
 
     const skills = b.units.map((u) => ({ classId: u.classId, skills: [attackSkill(u, this.assets.data), ...learnedSkills(u, this.assets.data)] }));
@@ -184,6 +180,15 @@ export class ActionScene extends Phaser.Scene {
     this.nextAt = time + len;
     this.play(ev);
     this.refreshHud();
+  }
+
+  /** 点地图：走过去（点敌人 = 走到他旁边）；x、y 是画面坐标 */
+  private tapAt(x: number, y: number) {
+    const w = this.cameras.main.getWorldPoint(x, y);
+    const c = worldToCell(w.x, w.y);
+    if (!this.battle.board.inBounds(c.x, c.y) || this.ended) return;
+    this.route = c;
+    this.drawRoute();
   }
 
   /** 这一拍玩家做什么；null = 没操作（不推进拍子） */
