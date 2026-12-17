@@ -58,6 +58,8 @@ body.action-mode #rewind, body.action-mode #team-exp, body.action-mode #objectiv
 export interface ButtonSpec {
   name: string;
   mp: number;
+  /** 节奏提示：蓄 / 收 / 晕N（同步即时 §15.44） */
+  tag?: string;
 }
 
 export class ActionControls {
@@ -188,7 +190,7 @@ export class ActionControls {
     skills.forEach((s, i) => {
       const ang = Math.PI - (n === 1 ? 0.5 : i / (n - 1)) * (Math.PI / 2); // 从正左到正上
       const r = 102;
-      this.skillBtns.push(mk(`${s.name}<span class="mp">气 ${s.mp}</span>`, String(i + 1), 64, cx + Math.cos(ang) * r, cy - Math.sin(ang) * r, { kind: 'skill', slot: i + 1 }));
+      this.skillBtns.push(mk(`${s.name}<span class="mp">气 ${s.mp}${s.tag ? `·${s.tag}` : ''}</span>`, String(i + 1), 64, cx + Math.cos(ang) * r, cy - Math.sin(ang) * r, { kind: 'skill', slot: i + 1 }));
     });
     mk('回气', '空格', 56, cx - 190, cy + 20, { kind: 'charge' });
     mk('药', 'Q', 50, cx + 22, cy - 178, { kind: 'potion' });

@@ -68,6 +68,59 @@ describe.skipIf(!has)('同步即时', () => {
     expect(p.mp).toBeGreaterThan(0);
   });
 
+  const makeAt = (hero: number | string) =>
+    ActionBattle.fromStage(
+      compileStage(rt, { ...stage, units: stage.units.map((u) => (u.side === 'player' ? { ...u, class: hero, level: stage.action!.level ?? u.level } : u)) }, files, { seed: 1 }),
+      stage.action,
+    );
+  /** 把一个敌人挪到好汉正前方一格 */
+  const foeInFront = (b: ActionBattle) => {
+    const p = b.player;
+    const e = b.enemies[0];
+    e.x = p.x;
+    e.y = p.y - 1;
+    p.facing = 0;
+    return e;
+  };
+
+  it('招式节奏按好汉不同：一拍打完的招不锁，带后摇的锁一拍', () => {
+    const b = makeAt('wusong');
+    const quick = b.moves.findIndex((_, i) => i > 0 && b.moveTiming(i).windup === 0 && b.moveTiming(i).recovery === 0);
+    const slow = b.moves.findIndex((_, i) => i > 0 && b.moveTiming(i).recovery === 1);
+    expect(quick).toBeGreaterThan(0);
+    expect(slow).toBeGreaterThan(0);
+    b.player.mp = b.player.stats.maxMp;
+    b.beat({ kind: 'skill', slot: quick });
+    expect(b.playerBusy).toBe(false);
+    b.beat({ kind: 'skill', slot: slow });
+    expect(b.playerBusy).toBe(true);
+    b.beat({ kind: 'wait' });
+    expect(b.playerBusy).toBe(false);
+  });
+
+  it('前摇的招先亮格子、下一拍落下，打中的人晕几拍', () => {
+    const b = makeAt(16); // 鲁智深：殺身成佛 前摇 1、晕 2
+    const slot = b.moves.findIndex((s) => s.name.startsWith('殺身成佛'));
+    expect(b.moveTiming(slot)).toEqual({ windup: 1, recovery: 0, stun: 2 });
+    const e = foeInFront(b);
+    b.player.mp = b.player.stats.maxMp;
+    const ev1 = b.beat({ kind: 'skill', slot });
+    expect(ev1.some((x) => x.type === 'warn' && x.uid === b.player.uid)).toBe(true);
+    expect(ev1.some((x) => x.type === 'hit' && x.uid === e.uid)).toBe(false);
+    e.x = b.player.x; // 敌人这一拍可能挪动过：放回格子里
+    e.y = b.player.y - 1;
+    const ev2 = b.beat({ kind: 'wait' });
+    const hit = ev2.find((x) => x.type === 'hit' && x.uid === e.uid);
+    expect(hit).toBeDefined();
+    if (e.alive) {
+      expect(hit && hit.type === 'hit' && hit.stun).toBe(2);
+      expect(b.stunned(e.uid)).toBe(true);
+      const at = { x: e.x, y: e.y };
+      b.beat({ kind: 'wait' });
+      expect({ x: e.x, y: e.y }).toEqual(at); // 晕着不走
+    }
+  });
+
   it('同一种子、同一串指令，结果一样', () => {
     const run = () => {
       const b = make(7);

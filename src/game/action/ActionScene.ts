@@ -24,6 +24,11 @@ import { ActionControls } from './controls.ts';
  * 动作不压缩，按原速播；下一拍谁开始新动作，就把他还没播完的动作截停。
  */
 export const ACT_BEAT_MS = 1000;
+
+/** 按钮上的节奏提示：蓄（前摇）、收（后摇）、晕 N */
+function timingTag(t: { windup: number; recovery: number; stun: number }): string {
+  return [t.windup ? '蓄' : '', t.recovery ? '收' : '', t.stun ? `晕${t.stun}` : ''].filter(Boolean).join('');
+}
 export const WALK_BEAT_MS = 500;
 /** 特别长的动作（超过这个）才压缩 */
 const MAX_ACTION_MS = 1500;
@@ -142,7 +147,7 @@ export class ActionScene extends Phaser.Scene {
       else if (e.key === '-' || e.key === '_') this.zoomBy(1 / 1.25);
     });
 
-    this.controls = new ActionControls(b.player.name, b.moves.slice(1).map((s) => ({ name: this.assets.tr(s.name), mp: s.mpCost })), this.data0.intro ?? '');
+    this.controls = new ActionControls(b.player.name, b.moves.slice(1).map((s, i) => ({ name: this.assets.tr(s.name), mp: s.mpCost, tag: timingTag(b.moveTiming(i + 1)) })), this.data0.intro ?? '');
     this.events.once('shutdown', () => {
       this.controls.destroy();
       this.anims.resumeAll();
@@ -184,8 +189,19 @@ export class ActionScene extends Phaser.Scene {
     this.beatLen = len;
     this.nextAt = time + len;
     this.play(ev);
-    if (this.battle.player.alive) this.drawBar(this.battle.player); // 慢慢回的体力、气不出事件，这里补画头上的条
+    if (this.battle.player.alive) this.drawBar(this.battle.player);
+    this.showStuns(); // 慢慢回的体力、气不出事件，这里补画头上的条
     this.refreshHud();
+  }
+
+  /** 晕着的人染成淡蓝（每拍刷新） */
+  private showStuns() {
+    for (const u of this.battle.units) {
+      const v = this.views.get(u.uid);
+      if (!v || !u.alive) continue;
+      if (this.battle.stunned(u.uid)) v.spr.setTint(0x90b0ff);
+      else if (v.spr.isTinted && !v.acting) v.spr.clearTint();
+    }
   }
 
   /** 缩放画面：顶栏的 ＋ / －、鼠标滚轮、键盘 + / -（负责人 2026-12-17） */
@@ -387,7 +403,7 @@ export class ActionScene extends Phaser.Scene {
           break;
         case 'warn':
           if (u) {
-            this.float(u, this.assets.tr(e.skill.name), '#ffb070');
+            this.float(u, this.assets.tr(e.skill.name), u.side === 'player' ? '#ffffff' : '#ffb070');
             // 起手：出手动作播到一半停住（蓄力）
             this.pose(u);
           }
@@ -402,10 +418,11 @@ export class ActionScene extends Phaser.Scene {
           sound.hurt(e.crit);
           this.float(u, String(e.damage), FLOAT_COLOR.damage);
           if (e.crit) this.float(u, '必杀', '#ffe060', 1);
+          if (e.stun > 0) this.float(u, `晕 ${e.stun}`, '#a0c8ff', e.crit ? 2 : 1);
           const v = this.views.get(u.uid);
           if (v && !v.acting && e.hp > 0) this.playOnce(u, ACTION.hurt);
           v?.spr.setTint(0xff8080);
-          this.time.delayedCall(120, () => v?.spr.clearTint());
+          this.time.delayedCall(120, () => (this.battle.stunned(u.uid) ? v?.spr.setTint(0x90b0ff) : v?.spr.clearTint()));
           this.drawBar(u);
           if (u === b.player) this.cameras.main.shake(80, 0.003);
           break;
@@ -507,10 +524,12 @@ export class ActionScene extends Phaser.Scene {
   private drawWarnings() {
     const g = this.warnG.clear();
     const b = this.battle;
-    for (const { w } of b.windups()) {
+    for (const { uid, w } of b.windups()) {
       const left = w.landAt - b.beatNo; // 0 = 下一拍落下
       const a = left <= 0 ? 0.6 : 0.35;
-      for (const c of w.area) this.diamond(g, c, 0xff2020, a, true);
+      // 敌人起手：红格；好汉自己蓄力：金格
+      const color = b.unit(uid)?.side === 'player' ? 0xf0c040 : 0xff2020;
+      for (const c of w.area) this.diamond(g, c, color, a, true);
     }
   }
 
