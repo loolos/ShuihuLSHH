@@ -1,4 +1,4 @@
-// 同步即时（§15.44）：格子步进的动作战斗。玩家每做一件事（走一格、出一招、回气、吃药），全场同时推进一拍；
+// 江湖快打（§15.44）：格子步进的动作战斗。玩家每做一件事（走一格、出一招、回气、吃药），全场同时推进一拍；
 // 玩家不操作，引擎不推进。纯规则，不依赖 Phaser；同一个种子、同一串指令结果一样。
 import type { Board, Cell } from '../board.ts';
 import { Battle, type StageInput } from '../battle.ts';
@@ -38,7 +38,7 @@ export interface ActionRules {
    */
   moveTiming: Record<string, MoveTiming>;
   /**
-   * 指定某位好汉用哪几招（键是好汉名，值是招式名去掉 LVn，按顺序放到技能键）；没写的好汉用最后学会的几招。
+   * 指定某位好汉用哪几招（键是职业号，也认好汉名；值是招式名去掉 LVn，按顺序放到技能键）；没写的好汉用最后学会的几招。
    * 负责人 2026-12-17：林冲要有范围和回旋技（他学会了風雪交加，但默认挑不到）。
    */
   heroMoves: Record<string, string[]>;
@@ -171,7 +171,7 @@ export class ActionBattle {
     this.rng = new Rng(input.seed ?? Date.now());
     this.units = input.units.filter((u) => u.present && u.alive && (u.side === 'player' || u.side === 'enemy'));
     const p = this.units.find((u) => u.side === 'player');
-    if (!p) throw new Error('同步即时关卡没有我方好汉');
+    if (!p) throw new Error('江湖快打关卡没有我方好汉');
     this.player = p;
     for (const u of this.units) {
       u.stats.maxHp = Math.round(u.stats.maxHp * this.rules.hpScale);
@@ -179,7 +179,8 @@ export class ActionBattle {
       u.mp = u.stats.maxMp;
       this.st.set(u.uid, { busy: 0, windup: null, ready: new Map(), awake: false, stunUntil: 0 });
     }
-    const pick = this.rules.heroMoves[p.name];
+    // 键用职业号（网页版里单位名可能是简体，对不上），也认好汉名
+    const pick = this.rules.heroMoves[String(p.classId)] ?? this.rules.heroMoves[p.name];
     const learned = learnedSkills(p, this.data).filter(isStrikeSkill);
     const chosen = pick
       ? pick.map((k) => learned.filter((s) => moveKey(s.name) === k).sort((a, b) => b.learnLevel - a.learnLevel)[0]).filter((s): s is SkillDef => !!s)

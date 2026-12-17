@@ -1,4 +1,4 @@
-// 同步即时试玩（§15.44）试打：玩家交给一个简单的 AI（躲红格、低血吃药、能打就打、没气回气、朝最近的敌人走），
+// 江湖快打（§15.44）试打：玩家交给一个简单的 AI（躲红格、低血吃药、能打就打、没气回气、朝最近的敌人走），
 // 每位可选的好汉打 N 局，打印胜率、平均拍数、剩余体力。用来调关卡 action 字段的数值。
 // 用法：node --experimental-transform-types tools/sim-action.ts [局数] [关卡 id，默认 action-trial]
 import { compileStage } from '../src/packs/build.ts';
@@ -45,7 +45,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const files = new NodeFiles(DATA);
   const rt = loadPackFromDisk('mainline', loadGameData(files));
   const stage = rt.stages.find((s) => s.id === id);
-  if (!stage?.action) throw new Error(`没有同步即时关卡 ${id}`);
+  if (!stage?.action) throw new Error(`没有江湖快打关卡 ${id}`);
   for (const hero of stage.action.heroes) {
     let wins = 0, beats = 0, hp = 0, name = '';
     for (let seed = 1; seed <= n; seed++) {

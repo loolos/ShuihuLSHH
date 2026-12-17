@@ -122,7 +122,7 @@ export function pierceLength(from: Cell, s: Pick<SkillDef, 'area'>, at: Cell): n
  * - 其余（3、4、7、8、9、11）：以施放点为中心的菱形，曼哈顿距离 < size；size 0 只含施放点（0x40cde0）
  */
 export function areaCells(board: Board, from: Cell, s: SkillDef, at: Cell, facing = 0): Cell[] {
-  // facing：施放点就是自己脚下时（周身、回旋、图样技）朝哪边；同步即时模式（§15.44）按人物面向放
+  // facing：施放点就是自己脚下时（周身、回旋、图样技）朝哪边；江湖快打模式（§15.44）按人物面向放
   const dir = DIRS[facingTowards(from, at, facing)];
   const out: Cell[] = [];
   const add = (x: number, y: number) => board.inBounds(x, y) && out.push({ x, y });
