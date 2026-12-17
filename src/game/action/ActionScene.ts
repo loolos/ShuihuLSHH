@@ -136,6 +136,11 @@ export class ActionScene extends Phaser.Scene {
     cam.roundPixels = true;
     const pv = this.views.get(b.player.uid)!;
     cam.startFollow(pv.spr, true, 0.2, 0.2, 0, 40);
+    this.input.on('wheel', (_p: unknown, _o: unknown, _dx: number, dy: number) => this.zoomBy(dy > 0 ? 1 / 1.2 : 1.2));
+    this.input.keyboard?.on('keydown', (e: KeyboardEvent) => {
+      if (e.key === '+' || e.key === '=') this.zoomBy(1.25);
+      else if (e.key === '-' || e.key === '_') this.zoomBy(1 / 1.25);
+    });
 
     this.controls = new ActionControls(b.player.name, b.moves.slice(1).map((s) => ({ name: this.assets.tr(s.name), mp: s.mpCost })), this.data0.intro ?? '');
     this.events.once('shutdown', () => {
@@ -181,6 +186,12 @@ export class ActionScene extends Phaser.Scene {
     this.play(ev);
     if (this.battle.player.alive) this.drawBar(this.battle.player); // 慢慢回的体力、气不出事件，这里补画头上的条
     this.refreshHud();
+  }
+
+  /** 缩放画面：顶栏的 ＋ / －、鼠标滚轮、键盘 + / -（负责人 2026-12-17） */
+  zoomBy(f: number) {
+    const cam = this.cameras.main;
+    cam.setZoom(Phaser.Math.Clamp(cam.zoom * f, 0.4, 3));
   }
 
   /** 点地图：走过去（点敌人 = 走到他旁边）；x、y 是画面坐标 */
