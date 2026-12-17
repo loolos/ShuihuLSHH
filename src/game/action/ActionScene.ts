@@ -138,12 +138,6 @@ export class ActionScene extends Phaser.Scene {
     cam.startFollow(pv.spr, true, 0.2, 0.2, 0, 40);
 
     this.controls = new ActionControls(b.player.name, b.moves.slice(1).map((s) => ({ name: this.assets.tr(s.name), mp: s.mpCost })), this.data0.intro ?? '');
-    // 摇杆区（左下）里轻点也是点地图：把屏幕坐标换成画面坐标
-    this.controls.onTap = (cx, cy) => {
-      const r = this.game.canvas.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      this.tapAt(((cx - r.left) * this.scale.width) / r.width, ((cy - r.top) * this.scale.height) / r.height);
-    };
     this.events.once('shutdown', () => {
       this.controls.destroy();
       this.anims.resumeAll();

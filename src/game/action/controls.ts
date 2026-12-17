@@ -18,11 +18,6 @@ export function screenDir(x: number, y: number): number {
   return best;
 }
 
-/** 摇杆区里拖开多远才出摇杆（px） */
-const STICK_DRAG_PX = 12;
-/** 按下到抬起不超过这么久、也没拖开，算点地图 */
-const TAP_MS = 400;
-
 const KEY_DIR: Record<string, number> = { KeyW: 0, ArrowUp: 0, KeyD: 3, ArrowRight: 3, KeyS: 2, ArrowDown: 2, KeyA: 1, ArrowLeft: 1 };
 
 export type ActionKey = { kind: 'skill'; slot: number } | { kind: 'charge' } | { kind: 'potion' };
@@ -31,9 +26,10 @@ const CSS = `
 body.action-mode #bottom, body.action-mode #cmd-float, body.action-mode #minimap, body.action-mode #end-turn,
 body.action-mode #rewind, body.action-mode #team-exp, body.action-mode #objective-btn, body.action-mode #zoom-in, body.action-mode #zoom-out { display: none !important; }
 #action-ui { position: fixed; inset: 0; pointer-events: none; z-index: 5; font-family: serif; user-select: none; -webkit-user-select: none; }
-#action-ui .stick-zone { position: absolute; left: 0; bottom: 0; width: 45%; height: 60%; pointer-events: auto; touch-action: none; }
+#action-ui .stick-zone { position: absolute; left: 0; bottom: 0; width: 170px; height: 170px; pointer-events: auto; touch-action: none; }
 #action-ui .stick-base { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 2px solid #f1e6d077; background: #00000044; display: block; }
-#action-ui .stick-base.idle { left: 14px !important; top: auto !important; bottom: 18px; margin: 0; opacity: .55; }
+#action-ui .stick-base { left: 14px; bottom: 18px; margin: 0; }
+#action-ui .stick-base.idle { opacity: .55; }
 #action-ui .stick-knob { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: #f1e6d0aa; }
 #action-ui .stick-arrow { position: absolute; width: 0; height: 0; border: 7px solid transparent; opacity: .45; }
 #action-ui .stick-arrow.on { opacity: 1; }
@@ -52,7 +48,6 @@ body.action-mode #rewind, body.action-mode #team-exp, body.action-mode #objectiv
 #action-ui .intro { position: absolute; left: 50%; top: calc(var(--hud-h, 40px) + 8px); transform: translateX(-50%); max-width: min(560px, 60vw); background: #000000bb; color: #f1e6d0;
   padding: 8px 12px; border-radius: 6px; font-size: 14px; line-height: 1.5; transition: opacity .6s; }
 #action-ui .still { color: #9fd0ff; margin-left: 6px; }
-@media (pointer: fine) { #action-ui .stick-zone { width: 300px; height: 280px; } }
 @media (max-width: 700px), (max-height: 500px) {
   #action-ui .btns { transform: scale(.82); transform-origin: right bottom; }
   #action-ui .intro { font-size: 12px; max-width: 46vw; left: auto; right: 8px; transform: none; }
@@ -80,9 +75,6 @@ export class ActionControls {
   private introEl: HTMLElement;
   private arrows: HTMLElement[] = [];
   private offs: (() => void)[] = [];
-
-  /** 在摇杆区里轻点（没拖动）：当成点地图，屏幕坐标 */
-  onTap?: (clientX: number, clientY: number) => void;
 
   constructor(heroName: string, skills: ButtonSpec[], intro: string) {
     this.style = document.createElement('style');
@@ -119,24 +111,11 @@ export class ActionControls {
       base.append(a);
       this.arrows.push(a);
     }
+    // 摇杆固定在左下角，只有按在摇杆区里才动；别处点击都算点地图（负责人 2026-12-17）
     let id: number | null = null;
     let ox = 0, oy = 0;
-    // 按下后先不出摇杆：拖开一点才算用摇杆；没拖就抬起 = 点地图（负责人 2026-12-17：点地图时别弹出摇杆）
-    let pending = false;
-    let downAt = 0;
-    const show = () => {
-      pending = false;
-      const r = zone.getBoundingClientRect();
-      base.classList.remove('idle');
-      base.style.left = `${ox - r.left}px`;
-      base.style.top = `${oy - r.top}px`;
-    };
     const move = (e: PointerEvent) => {
       if (e.pointerId !== id) return;
-      if (pending) {
-        if (Math.hypot(e.clientX - ox, e.clientY - oy) < STICK_DRAG_PX) return;
-        show();
-      }
       let dx = e.clientX - ox, dy = e.clientY - oy;
       const len = Math.hypot(dx, dy);
       const max = 44;
@@ -148,22 +127,20 @@ export class ActionControls {
     const up = (e: PointerEvent) => {
       if (e.pointerId !== id) return;
       id = null;
-      if (pending && e.type === 'pointerup' && performance.now() - downAt < TAP_MS) this.onTap?.(e.clientX, e.clientY);
-      pending = false;
       this.stickDir = null;
       knob.style.transform = '';
       base.classList.add('idle');
-      base.style.left = base.style.top = '';
       this.showArrows();
     };
     zone.addEventListener('pointerdown', (e) => {
       // 上一根手指的抬起没收到（iOS 偶尔会丢）：新按下的直接接管，不然摇杆就再也用不了
       id = e.pointerId;
       zone.setPointerCapture(e.pointerId);
-      ox = e.clientX;
-      oy = e.clientY;
-      pending = true;
-      downAt = performance.now();
+      const r = base.getBoundingClientRect();
+      ox = r.left + r.width / 2;
+      oy = r.top + r.height / 2;
+      base.classList.remove('idle');
+      move(e);
       e.preventDefault();
     });
     zone.addEventListener('pointermove', move);
