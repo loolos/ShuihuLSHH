@@ -10,7 +10,7 @@ import { attackSkill, type Unit } from '../../rules/unit.ts';
 import { learnedSkills } from '../../rules/skills.ts';
 import { ensureSkill, frameToCanvas, prefetchSkills, type Assets } from '../assets.ts';
 import { actionMs } from '../cast-timing.ts';
-import { fxGroups, skillFx } from '../effects.ts';
+import { FX_CHARGE, FX_HEAL, fxGroups, skillFx } from '../effects.ts';
 import { FLOAT_COLOR } from '../float-text.ts';
 import { cellToWorld, depthOf, HALF_H, HALF_W, worldToCell } from '../iso.ts';
 import { sound } from '../sound.ts';
@@ -135,6 +135,16 @@ export class ActionScene extends Phaser.Scene {
   }
 
   update(time: number) {
+    try {
+      this.tick(time);
+    } catch (e) {
+      // 画面出错（比如某个动作的图还没下载好）也不能让整个关卡停住：这一拍的规则已经结算，下一拍照常
+      console.error('同步即时', e);
+      this.nextAt = time + BEAT_MS;
+    }
+  }
+
+  private tick(time: number) {
     if (this.ended || this.battle.status !== 'playing') return;
     if (time < this.nextAt) return;
     const cmd = this.command(time);
@@ -168,7 +178,8 @@ export class ActionScene extends Phaser.Scene {
     if (k || this.controls.busy()) this.setRoute(null);
     if (k?.kind === 'skill' && b.canUse(k.slot)) return k;
     if (k?.kind === 'skill') sound.sfx('m02'); // 气不够
-    if (k?.kind === 'potion') return b.potions > 0 && b.player.hp < b.player.stats.maxHp ? k : null;
+    // 吃不了（没药、满血）就当没按，摇杆照常能用（原来直接返回「不动」，按着药键时整个人卡住）
+    if (k?.kind === 'potion' && b.potions > 0 && b.player.hp < b.player.stats.maxHp) return k;
     const dir = this.controls.dir();
     if (dir === null && this.route && !k) {
       const d = b.routeDir(this.route);
@@ -283,8 +294,18 @@ export class ActionScene extends Phaser.Scene {
   }
 
   private playEvents(ev: ActionEvent[]) {
-    const b = this.battle;
     for (const e of ev) {
+      try {
+        this.playEvent(e);
+      } catch (err) {
+        console.error('同步即时', e.type, err);
+      }
+    }
+  }
+
+  private playEvent(e: ActionEvent) {
+    const b = this.battle;
+    {
       const u = 'uid' in e ? b.unit(e.uid) : undefined;
       switch (e.type) {
         case 'face':
@@ -338,7 +359,7 @@ export class ActionScene extends Phaser.Scene {
           if (!u) break;
           if (e.gainHp > 0) this.float(u, String(e.gainHp), FLOAT_COLOR.hp);
           if (e.gainMp > 0) this.float(u, String(e.gainMp), FLOAT_COLOR.mp);
-          this.fx(u, e.gainHp > 0 ? 17 : 7);
+          this.fx(u, e.gainHp > 0 ? FX_HEAL : FX_CHARGE);
           this.drawBar(u);
           break;
         case 'die': {
