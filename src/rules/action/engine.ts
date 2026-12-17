@@ -55,6 +55,22 @@ export interface MoveTiming {
   cd?: number;
   /** 击退几格：打中的人往远离出手者的方向推开（撞到墙、人就停），正在起手的招被打断 */
   knock?: number;
+  /** 分几波打：范围按离出手者的远近切成几块，从前往后每拍落一块（负责人 2026-12-17：连珠飞星分 4 块） */
+  waves?: number;
+}
+
+/** 把范围按沿朝向的远近切成 n 块（同一排不拆开），近的在前 */
+export function splitWaves(from: Cell, facing: number, area: Cell[], n: number): Cell[][] {
+  const d = DIRS[facing];
+  const depth = (c: Cell) => (c.x - from.x) * d.x + (c.y - from.y) * d.y;
+  const rows = [...new Set(area.map(depth))].sort((a, b) => a - b);
+  const k = Math.max(1, Math.min(n, rows.length));
+  const out: Cell[][] = [];
+  for (let i = 0; i < k; i++) {
+    const pick = new Set(rows.slice(Math.floor((i * rows.length) / k), Math.floor(((i + 1) * rows.length) / k)));
+    out.push(area.filter((c) => pick.has(depth(c))));
+  }
+  return out;
 }
 
 /** 挡路时最多比直走多绕几步（负责人 2026-12-17：有限度的绕远） */
@@ -118,6 +134,8 @@ interface Windup {
   /** 落下时打中的人晕几拍 */
   stun: number;
   knock: number;
+  /** 后面还没落的几波（每拍落一块） */
+  rest?: Cell[][];
 }
 
 interface ActorState {
@@ -233,7 +251,8 @@ export class ActionBattle {
   moveTiming(slot: number): Required<MoveTiming> {
     const s0 = this.moves[slot];
     const t0 = this.baseTiming(slot);
-    return { ...t0, knock: slot === 0 ? 0 : (this.rules.moveTiming[moveKey(s0.name)]?.knock ?? 0), cd: slot === 0 ? 0 : (this.rules.moveTiming[moveKey(s0.name)]?.cd ?? defaultCd(s0.mpCost)) };
+    const set = slot === 0 ? undefined : this.rules.moveTiming[moveKey(s0.name)];
+    return { ...t0, knock: set?.knock ?? 0, waves: Math.max(1, set?.waves ?? 1), cd: slot === 0 ? 0 : (this.rules.moveTiming[moveKey(s0.name)]?.cd ?? defaultCd(s0.mpCost)) };
   }
 
   /** 这一招要多少气（原版气数 × mpScale，普攻不要气） */
@@ -247,7 +266,7 @@ export class ActionBattle {
     return Math.max(0, (this.cdUntil.get(slot) ?? 0) - this.beatNo);
   }
 
-  private baseTiming(slot: number): Omit<Required<MoveTiming>, 'cd' | 'knock'> {
+  private baseTiming(slot: number): Omit<Required<MoveTiming>, 'cd' | 'knock' | 'waves'> {
     const s = this.moves[slot];
     const set = this.rules.moveTiming[moveKey(s.name)];
     const t: MoveTiming = set ?? (() => {
@@ -378,15 +397,19 @@ export class ActionBattle {
         const t = this.moveTiming(cmd.slot);
         // 冷却从出手这一拍算：cd 拍以后才能再按
         if (t.cd > 0) this.cdUntil.set(cmd.slot, this.beatNo + t.cd);
+        // 分波的招：第一块照常（立刻打或蓄力后落），后面每拍落一块
+        const bands = t.waves > 1 ? splitWaves(p, p.facing, area, t.waves) : [area];
+        const more = (first: number, rest: Cell[][]): Windup => ({ skill: s, facing: p.facing, at, area: rest[0], rest: rest.slice(1), landAt: first, threat: false, stun: t.stun, knock: t.knock });
         if (t.windup > 0) {
           // 前摇：先亮格子，站着蓄力，第 windup 拍落下（打那时站在格子里的人）
-          ps.windup = { skill: s, facing: p.facing, at, area, landAt: this.beatNo + t.windup, threat: false, stun: t.stun, knock: t.knock };
+          ps.windup = more(this.beatNo + t.windup, bands);
           ev.push({ type: 'warn', uid: p.uid, skill: s, facing: p.facing, at, area, landAt: ps.windup.landAt });
         } else {
-          ev.push({ type: 'cast', uid: p.uid, skill: s, facing: p.facing, at, area, beats: 1 + t.recovery });
-          this.strike(p, s, area, ev, t.stun, t.knock);
+          ev.push({ type: 'cast', uid: p.uid, skill: s, facing: p.facing, at, area: bands[0], beats: bands.length > 1 ? 1 : 1 + t.recovery });
+          this.strike(p, s, bands[0], ev, t.stun, t.knock);
+          if (bands.length > 1) ps.windup = more(this.beatNo + 1, bands.slice(1));
         }
-        ps.busy = t.windup + t.recovery;
+        ps.busy = t.windup + (bands.length - 1) + t.recovery;
         fresh.add(p);
       } else if (cmd.kind === 'charge') {
         const gain = Math.min(p.stats.maxMp - p.mp, Math.ceil(p.stats.maxMp * this.rules.qiRestore));
@@ -454,7 +477,7 @@ export class ActionBattle {
       const us = this.st.get(u.uid)!;
       const w = us.windup;
       if (!u.alive || !w || w.landAt > this.beatNo) continue;
-      us.windup = null;
+      us.windup = w.rest?.length ? { ...w, area: w.rest[0], rest: w.rest.slice(1), landAt: this.beatNo + 1 } : null;
       const before = this.stats.hurt;
       ev.push({ type: 'cast', uid: u.uid, skill: w.skill, facing: w.facing, at: w.at, area: w.area, beats: 1 });
       this.strike(u, w.skill, w.area, ev, w.stun, w.knock);
