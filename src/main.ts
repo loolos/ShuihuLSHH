@@ -842,8 +842,10 @@ function startGame(assets: Assets) {
   };
   // 顶栏的选关按钮打开的就是标题画面的选关页（同一份列表、同一种进入方式），返回则回到游戏
   stageBtn.onclick = () => title.show(titleOptions(here), 'stages');
-  $('zoom-in').onclick = () => scene()?.zoomBy(1.25);
-  $('zoom-out').onclick = () => scene()?.zoomBy(1 / 1.25);
+  // 同步即时试玩（§15.44）开着时缩放它的画面（负责人 2026-12-17：远处的敌人看不到）
+  const zoomTarget = () => (game.scene.isActive('action') ? (game.scene.getScene('action') as ActionScene) : scene());
+  $('zoom-in').onclick = () => zoomTarget()?.zoomBy(1.25);
+  $('zoom-out').onclick = () => zoomTarget()?.zoomBy(1 / 1.25);
   $('end-turn').onclick = () => scene()?.endTurn();
   $('rewind').onclick = () => void rewind();
   $('objective-btn').onclick = () => {

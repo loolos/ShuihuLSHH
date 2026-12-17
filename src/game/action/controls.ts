@@ -24,7 +24,7 @@ export type ActionKey = { kind: 'skill'; slot: number } | { kind: 'charge' } | {
 
 const CSS = `
 body.action-mode #bottom, body.action-mode #cmd-float, body.action-mode #minimap, body.action-mode #end-turn,
-body.action-mode #rewind, body.action-mode #team-exp, body.action-mode #objective-btn, body.action-mode #zoom-in, body.action-mode #zoom-out { display: none !important; }
+body.action-mode #rewind, body.action-mode #team-exp, body.action-mode #objective-btn { display: none !important; }
 #action-ui { position: fixed; inset: 0; pointer-events: none; z-index: 5; font-family: serif; user-select: none; -webkit-user-select: none; }
 #action-ui .stick-zone { position: absolute; left: 0; bottom: 0; width: 170px; height: 170px; pointer-events: auto; touch-action: none; }
 #action-ui .stick-base { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 2px solid #f1e6d077; background: #00000044; display: block; }
