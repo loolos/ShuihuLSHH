@@ -179,6 +179,7 @@ export class ActionScene extends Phaser.Scene {
     this.beatLen = len;
     this.nextAt = time + len;
     this.play(ev);
+    if (this.battle.player.alive) this.drawBar(this.battle.player); // 慢慢回的体力、气不出事件，这里补画头上的条
     this.refreshHud();
   }
 

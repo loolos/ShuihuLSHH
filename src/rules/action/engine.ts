@@ -31,6 +31,9 @@ export interface ActionRules {
   potionHeal: number;
   /** 玩家技能键最多几个 */
   skillSlots: number;
+  /** 好汉每拍自己慢慢回的体力、气（最大值的比例；负责人 2026-12-17「气血会慢慢回」，敌人不回） */
+  hpRegen: number;
+  mpRegen: number;
 }
 
 /** 挡路时最多比直走多绕几步（负责人 2026-12-17：有限度的绕远） */
@@ -48,6 +51,8 @@ export const DEFAULT_ACTION_RULES: ActionRules = {
   potions: 5,
   potionHeal: 0.35,
   skillSlots: 4,
+  hpRegen: 0.0015,
+  mpRegen: 0.005,
 };
 
 /** 玩家这一拍的指令。move 的 dir 是格子方向（DIRS 的下标：0 = −y，1 = −x，2 = +y，3 = +x） */
@@ -126,6 +131,8 @@ export class ActionBattle {
   private st = new Map<number, ActorState>();
   /** 统计：受伤次数、躲开的红格 */
   stats = { hurt: 0, dodged: 0, kills: 0 };
+  private regenHp = 0;
+  private regenMp = 0;
 
   /** 从扩展包关卡（compileStage）开打：单位的属性、装备照回合制战斗算（借 Battle 的构造） */
   static fromStage(input: StageInput, rules?: Partial<ActionRules>): ActionBattle {
@@ -330,7 +337,18 @@ export class ActionBattle {
       if (w.threat && p.alive && this.stats.hurt === before) this.stats.dodged++;
     }
 
-    // 5. 锁定拍数减一；胜负
+    // 5. 好汉慢慢回体力和气（零头攒着，不显示飘字）
+    if (p.alive) {
+      this.regenHp += p.stats.maxHp * this.rules.hpRegen;
+      this.regenMp += p.stats.maxMp * this.rules.mpRegen;
+      const h = Math.floor(this.regenHp), m = Math.floor(this.regenMp);
+      this.regenHp -= h;
+      this.regenMp -= m;
+      p.hp = Math.min(p.stats.maxHp, p.hp + h);
+      p.mp = Math.min(p.stats.maxMp, p.mp + m);
+    }
+
+    // 6. 锁定拍数减一；胜负
     for (const u of this.units) {
       const us = this.st.get(u.uid)!;
       if (us.busy > 0 && !fresh.has(u)) us.busy--;
