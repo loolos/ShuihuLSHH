@@ -53,6 +53,8 @@ export interface MoveTiming {
   stun?: number;
   /** 冷却：用完要隔几拍才能再用（没写按原版气数算，见 moveTiming()） */
   cd?: number;
+  /** 击退几格：打中的人往远离出手者的方向推开（撞到墙、人就停），正在起手的招被打断 */
+  knock?: number;
 }
 
 /** 挡路时最多比直走多绕几步（负责人 2026-12-17：有限度的绕远） */
@@ -100,6 +102,8 @@ export type ActionEvent =
   /** stun = 打中后晕几拍（0 = 不晕） */
   | { type: 'hit'; uid: number; by: number; damage: number; crit: boolean; hp: number; stun: number }
   | { type: 'restore'; uid: number; hp: number; mp: number; gainHp: number; gainMp: number }
+  /** 被击退：从 from 滑到 to（不是走路） */
+  | { type: 'knock'; uid: number; from: Cell; to: Cell }
   | { type: 'die'; uid: number }
   | { type: 'end'; result: 'won' | 'lost' };
 
@@ -113,6 +117,7 @@ interface Windup {
   threat: boolean;
   /** 落下时打中的人晕几拍 */
   stun: number;
+  knock: number;
 }
 
 interface ActorState {
@@ -228,7 +233,7 @@ export class ActionBattle {
   moveTiming(slot: number): Required<MoveTiming> {
     const s0 = this.moves[slot];
     const t0 = this.baseTiming(slot);
-    return { ...t0, cd: slot === 0 ? 0 : (this.rules.moveTiming[moveKey(s0.name)]?.cd ?? defaultCd(s0.mpCost)) };
+    return { ...t0, knock: slot === 0 ? 0 : (this.rules.moveTiming[moveKey(s0.name)]?.knock ?? 0), cd: slot === 0 ? 0 : (this.rules.moveTiming[moveKey(s0.name)]?.cd ?? defaultCd(s0.mpCost)) };
   }
 
   /** 这一招要多少气（原版气数 × mpScale，普攻不要气） */
@@ -242,7 +247,7 @@ export class ActionBattle {
     return Math.max(0, (this.cdUntil.get(slot) ?? 0) - this.beatNo);
   }
 
-  private baseTiming(slot: number): Omit<Required<MoveTiming>, 'cd'> {
+  private baseTiming(slot: number): Omit<Required<MoveTiming>, 'cd' | 'knock'> {
     const s = this.moves[slot];
     const set = this.rules.moveTiming[moveKey(s.name)];
     const t: MoveTiming = set ?? (() => {
@@ -289,7 +294,7 @@ export class ActionBattle {
   }
 
   /** 打一招：按现在的位置结算作用格里的对手 */
-  private strike(u: Unit, s: SkillDef, area: Cell[], ev: ActionEvent[], stun = 0) {
+  private strike(u: Unit, s: SkillDef, area: Cell[], ev: ActionEvent[], stun = 0, knock = 0) {
     for (const t of this.foesIn(u, area)) {
       const r = rollAttack(u, t, s, this.rng, true);
       const damage = Math.max(1, Math.round(r.damage * (u.side === 'enemy' ? this.rules.enemyDamage : 1)));
@@ -303,6 +308,7 @@ export class ActionBattle {
         ts.stunUntil = Math.max(ts.stunUntil, this.beatNo + stun);
         ts.windup = null;
       }
+      if (knock > 0 && t.hp > 0) this.knockBack(u, t, knock, ev);
       if (t.hp <= 0) {
         t.alive = false;
         t.present = false;
@@ -311,6 +317,29 @@ export class ActionBattle {
         if (t.side === 'enemy') this.stats.kills++;
       }
     }
+  }
+
+  /**
+   * 击退：沿出手者到目标的方向（斜着的按差得多的那一轴；正好对角按出手者面向）推 n 格，
+   * 撞到墙或人就停；被推的人起手的招被打断（负责人 2026-12-17）
+   */
+  private knockBack(from: Unit, t: Unit, n: number, ev: ActionEvent[]) {
+    const dx = t.x - from.x, dy = t.y - from.y;
+    let dir: number;
+    if (Math.abs(dx) > Math.abs(dy)) dir = dx > 0 ? 3 : 1;
+    else if (Math.abs(dy) > Math.abs(dx)) dir = dy > 0 ? 2 : 0;
+    else dir = from.facing;
+    const d = DIRS[dir];
+    const start = { x: t.x, y: t.y };
+    for (let i = 0; i < n; i++) {
+      const nx = t.x + d.x, ny = t.y + d.y;
+      if (!this.board.passable(nx, ny) || this.occupied(nx, ny, t)) break;
+      t.x = nx;
+      t.y = ny;
+    }
+    const ts = this.st.get(t.uid)!;
+    ts.windup = null;
+    if (t.x !== start.x || t.y !== start.y) ev.push({ type: 'knock', uid: t.uid, from: start, to: { x: t.x, y: t.y } });
   }
 
   /** 原地转身（不推进时间） */
@@ -348,11 +377,11 @@ export class ActionBattle {
         if (t.cd > 0) this.cdUntil.set(cmd.slot, this.beatNo + t.cd);
         if (t.windup > 0) {
           // 前摇：先亮格子，站着蓄力，第 windup 拍落下（打那时站在格子里的人）
-          ps.windup = { skill: s, facing: p.facing, at, area, landAt: this.beatNo + t.windup, threat: false, stun: t.stun };
+          ps.windup = { skill: s, facing: p.facing, at, area, landAt: this.beatNo + t.windup, threat: false, stun: t.stun, knock: t.knock };
           ev.push({ type: 'warn', uid: p.uid, skill: s, facing: p.facing, at, area, landAt: ps.windup.landAt });
         } else {
           ev.push({ type: 'cast', uid: p.uid, skill: s, facing: p.facing, at, area, beats: 1 + t.recovery });
-          this.strike(p, s, area, ev, t.stun);
+          this.strike(p, s, area, ev, t.stun, t.knock);
         }
         ps.busy = t.windup + t.recovery;
         fresh.add(p);
@@ -387,7 +416,7 @@ export class ActionBattle {
         e.mp -= plan.skill.mpCost;
         if (plan.skill !== attackSkill(e, this.data)) es.ready.set(plan.skill.skillId, this.beatNo + this.rules.enemyCooldown);
         if (plan.warn) {
-          es.windup = { skill: plan.skill, facing: plan.facing, at: plan.at, area: plan.area, landAt: this.beatNo + this.rules.warnBeats - 1, threat: true, stun: 0 };
+          es.windup = { skill: plan.skill, facing: plan.facing, at: plan.at, area: plan.area, landAt: this.beatNo + this.rules.warnBeats - 1, threat: true, stun: 0, knock: 0 };
           ev.push({ type: 'warn', uid: e.uid, skill: plan.skill, facing: plan.facing, at: plan.at, area: plan.area, landAt: es.windup.landAt });
         } else {
           ev.push({ type: 'cast', uid: e.uid, skill: plan.skill, facing: plan.facing, at: plan.at, area: plan.area, beats: this.rules.enemyAttackBeats });
@@ -425,7 +454,9 @@ export class ActionBattle {
       us.windup = null;
       const before = this.stats.hurt;
       ev.push({ type: 'cast', uid: u.uid, skill: w.skill, facing: w.facing, at: w.at, area: w.area, beats: 1 });
-      this.strike(u, w.skill, w.area, ev, w.stun);
+      this.strike(u, w.skill, w.area, ev, w.stun, w.knock);
+      // 敌人预警的普攻（弓箭手的箭）落下后收一拍，和不预警的普攻一样每 3 拍最多打一次
+      if (u.side === 'enemy' && w.skill === attackSkill(u, this.data)) us.busy = Math.max(us.busy, this.rules.enemyAttackBeats - this.rules.warnBeats);
       if (w.threat && p.alive && this.stats.hurt === before) this.stats.dodged++;
     }
 
@@ -475,6 +506,8 @@ export class ActionBattle {
 
   /** 预警的招：打一片的（作用格 ≥ 2）和大头目的招；普攻、单打一格的直接打（负责人 2026-12-16：有的提前红格警告，有的直接伤害） */
   warns(e: Unit, s: SkillDef, area: Cell[]): boolean {
+    // 远程（射程 2 格以上的，弓箭手的箭）也先亮红格再射（负责人 2026-12-17）
+    if (castRange(e, s, this.data)[1] >= 2) return true;
     if (s === attackSkill(e, this.data)) return false;
     return area.length >= 2 || !!e.chief;
   }

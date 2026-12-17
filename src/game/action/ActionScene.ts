@@ -25,9 +25,9 @@ import { ActionControls } from './controls.ts';
  */
 export const ACT_BEAT_MS = 1000;
 
-/** 按钮上的节奏提示：蓄（前摇）、收（后摇）、晕 N */
-function timingTag(t: { windup: number; recovery: number; stun: number }): string {
-  return [t.windup ? '蓄' : '', t.recovery ? '收' : '', t.stun ? `晕${t.stun}` : ''].filter(Boolean).join('');
+/** 按钮上的节奏提示：蓄（前摇）、收（后摇）、晕 N、退 N（击退） */
+function timingTag(t: { windup: number; recovery: number; stun: number; knock: number }): string {
+  return [t.windup ? '蓄' : '', t.recovery ? '收' : '', t.stun ? `晕${t.stun}` : '', t.knock ? `退${t.knock}` : ''].filter(Boolean).join('');
 }
 export const WALK_BEAT_MS = 500;
 /** 特别长的动作（超过这个）才压缩 */
@@ -403,7 +403,8 @@ export class ActionScene extends Phaser.Scene {
           break;
         case 'warn':
           if (u) {
-            this.float(u, this.assets.tr(e.skill.name), u.side === 'player' ? '#ffffff' : '#ffb070');
+            // 普攻（弓箭手拉弓）不飘招式名，只亮红格
+            if (e.skill !== attackSkill(u, this.assets.data)) this.float(u, this.assets.tr(e.skill.name), u.side === 'player' ? '#ffffff' : '#ffb070');
             // 起手：出手动作播到一半停住（蓄力）
             this.pose(u);
           }
@@ -434,6 +435,27 @@ export class ActionScene extends Phaser.Scene {
           this.fx(u, e.gainHp > 0 ? FX_HEAL : FX_CHARGE);
           this.drawBar(u);
           break;
+        case 'knock': {
+          const v = this.views.get(e.uid);
+          if (!v || !u) break;
+          const wait = now ? 0 : this.hitDelay.get(u.uid) ?? 0;
+          if (wait > 0) {
+            this.time.delayedCall(wait, () => this.playEvent(e, true));
+            break;
+          }
+          // 击退：不播走路，直接滑过去（这一拍他接着又走了的话，走路的补间已经接管，不再拉回来）
+          if (u.x !== e.to.x || u.y !== e.to.y) break;
+          this.tweens.killTweensOf(v.spr);
+          const p = cellToWorld(e.to.x, e.to.y);
+          v.spr.setDepth(depthOf(Math.max(e.from.x, e.to.x), Math.max(e.from.y, e.to.y), 8));
+          this.tweens.add({
+            targets: v.spr, x: p.x, y: p.y, duration: 180, ease: 'Quad.easeOut',
+            onUpdate: () => this.drawBar(u),
+            onComplete: () => v.spr.setDepth(depthOf(e.to.x, e.to.y, 8)),
+          });
+          this.float(u, '击退', '#ffd080', 1);
+          break;
+        }
         case 'die': {
           const v = this.views.get(e.uid);
           if (!v) break;
