@@ -4,7 +4,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { compileStage } from '../src/packs/build.ts';
 import { loadGameData } from '../src/rules/load.ts';
-import { ActionBattle } from '../src/rules/action/engine.ts';
+import { ActionBattle, splitWaves } from '../src/rules/action/engine.ts';
 import { attackSkill } from '../src/rules/unit.ts';
 import { DATA, NodeFiles } from '../tools/sim-lib.ts';
 import { loadPackFromDisk } from '../tools/sim-pack.ts';
@@ -155,6 +155,22 @@ describe.skipIf(!has)('江湖快打', () => {
       expect(ev.some((x) => x.type === 'knock' && x.uid === e.uid)).toBe(true);
       expect(before.y - e.y).toBeGreaterThanOrEqual(1);
     }
+  });
+
+  it('分波：连珠飞星切成 4 块，从前往后一拍落一块', () => {
+    const area = Array.from({ length: 8 }, (_, i) => [-1, 0, 1].map((x) => ({ x: 10 + x, y: 9 - i }))).flat();
+    const bands = splitWaves({ x: 10, y: 10 }, 0, area, 4);
+    expect(bands.map((b) => b.length)).toEqual([6, 6, 6, 6]);
+    expect(Math.max(...bands[0].map((c) => c.y))).toBe(9);
+    const b = makeAt('huarong');
+    const slot = b.moves.findIndex((s) => s.name.startsWith('连珠飞星'));
+    expect(b.moveTiming(slot).waves).toBe(4);
+    b.player.mp = b.player.stats.maxMp;
+    const casts = (ev: { type: string; uid?: number }[]) => ev.filter((x) => x.type === 'cast' && x.uid === b.player.uid).length;
+    expect(casts(b.beat({ kind: 'skill', slot }))).toBe(1);
+    let n = 0;
+    while (b.playerBusy) n += casts(b.beat({ kind: 'charge' }));
+    expect(n).toBe(3);
   });
 
   it('弓箭手射箭先亮红格', () => {

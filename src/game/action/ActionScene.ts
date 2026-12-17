@@ -26,8 +26,8 @@ import { ActionControls } from './controls.ts';
 export const ACT_BEAT_MS = 1000;
 
 /** 按钮上的节奏提示：蓄（前摇）、收（后摇）、晕 N、退 N（击退） */
-function timingTag(t: { windup: number; recovery: number; stun: number; knock: number }): string {
-  return [t.windup ? '蓄' : '', t.recovery ? '收' : '', t.stun ? `晕${t.stun}` : '', t.knock ? `退${t.knock}` : ''].filter(Boolean).join('');
+function timingTag(t: { windup: number; recovery: number; stun: number; knock: number; waves: number }): string {
+  return [t.windup ? '蓄' : '', t.waves > 1 ? `${t.waves}波` : '', t.recovery ? '收' : '', t.stun ? `晕${t.stun}` : '', t.knock ? `退${t.knock}` : ''].filter(Boolean).join('');
 }
 export const WALK_BEAT_MS = 500;
 /** 特别长的动作（超过这个）才压缩 */
@@ -581,6 +581,8 @@ export class ActionScene extends Phaser.Scene {
       // 敌人起手：红格；好汉自己蓄力：金格
       const color = b.unit(uid)?.side === 'player' ? 0xf0c040 : 0xff2020;
       for (const c of w.area) this.diamond(g, c, color, a, true);
+      // 分波的招：后面几块淡一些，越远越淡
+      w.rest?.forEach((band, i) => { for (const c of band) this.diamond(g, c, color, Math.max(0.12, 0.3 - i * 0.06), true); });
     }
   }
 

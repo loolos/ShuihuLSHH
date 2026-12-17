@@ -30,6 +30,9 @@ export function simStep(b: ActionBattle): void {
   const near = (u: { x: number; y: number }) => Math.abs(u.x - p.x) + Math.abs(u.y - p.y);
   if (p.mp < p.stats.maxMp * 0.3 && !b.enemies.some((e) => near(e) <= 3)) return void b.beat({ kind: 'charge' });
   const t = [...b.enemies].sort((a, c) => near(a) - near(c))[0];
+  // 先按地形找路（绕墙），找不到再直冲
+  const r = b.routeDir({ x: t.x, y: t.y });
+  if (r !== null) return void b.beat({ kind: 'move', dir: r });
   const dx = t.x - p.x, dy = t.y - p.y;
   const opts = [Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? 3 : 1) : dy > 0 ? 2 : 0, Math.abs(dx) < Math.abs(dy) ? (dx > 0 ? 3 : 1) : dy > 0 ? 2 : 0];
   b.beat({ kind: 'move', dir: opts.find((i) => free(p.x + DIRS[i].x, p.y + DIRS[i].y)) ?? opts[0] });
