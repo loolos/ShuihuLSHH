@@ -1,5 +1,5 @@
 // 同步即时试玩（docs/design/15.44.md）的画面：地图、人物、红格、飘字。规则在 src/rules/action/engine.ts。
-// 玩家有动作就推进一拍（BEAT_MS 画面时间，全场同时播）；玩家不动，已经开始的动作播完，没人再动。
+// 玩家有动作就推进一拍（出招 1 秒、走一格 0.5 秒，全场同时播）；玩家不动，已经开始的动作播完，没人再动。
 import Phaser from 'phaser';
 import type { StageInput } from '../../rules/battle.ts';
 import type { Cell } from '../../rules/board.ts';
@@ -18,8 +18,15 @@ import { ACTION, animFor, classHead, effectAnim, idleAction, textureFor } from '
 import { UnitBar } from '../unit-bar.ts';
 import { ActionControls } from './controls.ts';
 
-/** 一拍在画面上播多久（ms） */
-export const BEAT_MS = 240;
+/**
+ * 一拍在画面上播多久（ms）。负责人 2026-12-17：动作慢一点，和原版一次普攻差不多。
+ * 原版普攻动作约 0.9–1.4 秒、走一格的动作约 0.5 秒，所以出招 / 回气 / 吃药这一拍 1 秒，走一格（和出招后收招的拍）0.5 秒。
+ * 动作不压缩，按原速播；下一拍谁开始新动作，就把他还没播完的动作截停。
+ */
+export const ACT_BEAT_MS = 1000;
+export const WALK_BEAT_MS = 500;
+/** 特别长的动作（超过这个）才压缩 */
+const MAX_ACTION_MS = 1500;
 /** 换了方向后，按住多久才开始走（推一下只转身） */
 const TURN_HOLD_MS = 160;
 
@@ -55,6 +62,8 @@ export class ActionScene extends Phaser.Scene {
   /** 换方向后要按住到这个时候才走 */
   private holdUntil = 0;
   private frozen = false;
+  /** 这一拍在画面上多长 */
+  private beatLen = WALK_BEAT_MS;
   private ended = false;
   private started = false;
   /** 点地图走路的目的地（点了敌人就是敌人站的格）；摇杆、按键一动就取消 */
@@ -140,7 +149,7 @@ export class ActionScene extends Phaser.Scene {
     } catch (e) {
       // 画面出错（比如某个动作的图还没下载好）也不能让整个关卡停住：这一拍的规则已经结算，下一拍照常
       console.error('同步即时', e);
-      this.nextAt = time + BEAT_MS;
+      this.nextAt = time + WALK_BEAT_MS;
     }
   }
 
@@ -164,7 +173,9 @@ export class ActionScene extends Phaser.Scene {
       this.time.delayedCall(4000, () => this.controls.hideIntro());
     }
     const ev = this.battle.beat(cmd);
-    this.nextAt = time + BEAT_MS;
+    const len = cmd.kind === 'move' || cmd.kind === 'wait' ? WALK_BEAT_MS : ACT_BEAT_MS;
+    this.beatLen = len;
+    this.nextAt = time + len;
     this.play(ev);
     this.refreshHud();
   }
@@ -262,7 +273,15 @@ export class ActionScene extends Phaser.Scene {
   }
 
   /** 播一次动作（出手 / 受击），时长压到 ms 以内，播完回待机 */
-  private playOnce(u: Unit, action: number, ms: number, skill?: SkillDef) {
+  /** 截停这个人还没播完的动作（不回站姿，接下来马上要播新的） */
+  private cut(v: { spr: Phaser.GameObjects.Sprite; acting: boolean }) {
+    v.spr.off('animationcomplete');
+    v.spr.anims.timeScale = 1;
+    v.acting = false;
+  }
+
+  /** 播一个动作：按原速，只有特别长的才压到 MAX_ACTION_MS；正在播的旧动作截停 */
+  private playOnce(u: Unit, action: number, skill?: SkillDef) {
     const v = this.views.get(u.uid);
     if (!v) return;
     let key: string | null = null;
@@ -274,10 +293,11 @@ export class ActionScene extends Phaser.Scene {
       return;
     }
     if (!key) return;
-    const natural = actionMs(this.assets, u.classId, action, u.facing) ?? ms;
+    const natural = actionMs(this.assets, u.classId, action, u.facing) ?? 0;
+    this.cut(v);
     v.acting = true;
     v.spr.play(key);
-    v.spr.anims.timeScale = natural > ms ? natural / ms : 1;
+    v.spr.anims.timeScale = natural > MAX_ACTION_MS ? natural / MAX_ACTION_MS : 1;
     v.spr.once('animationcomplete', () => {
       v.spr.anims.timeScale = 1;
       v.acting = false;
@@ -313,13 +333,18 @@ export class ActionScene extends Phaser.Scene {
         case 'move': {
           const v = this.views.get(e.uid);
           if (!v || !u) break;
+          // 上一个动作还没播完就开始走：截停
+          this.cut(v);
+          this.tweens.killTweensOf(v.spr);
+          const from = cellToWorld(e.from.x, e.from.y);
+          v.spr.setPosition(from.x, from.y);
           const key = animFor(this, this.assets, u.classId, ACTION.walk, e.facing);
           if (key && v.spr.anims.currentAnim?.key !== key) v.spr.play(key);
           else v.spr.anims.resume();
           v.spr.setDepth(depthOf(Math.max(e.from.x, e.to.x), Math.max(e.from.y, e.to.y), 8));
           const p = cellToWorld(e.to.x, e.to.y);
           this.tweens.add({
-            targets: v.spr, x: p.x, y: p.y, duration: BEAT_MS,
+            targets: v.spr, x: p.x, y: p.y, duration: Math.min(WALK_BEAT_MS, this.beatLen),
             onUpdate: () => this.drawBar(u),
             onComplete: () => {
               v.spr.setDepth(depthOf(e.to.x, e.to.y, 8));
@@ -347,7 +372,7 @@ export class ActionScene extends Phaser.Scene {
           this.float(u, String(e.damage), FLOAT_COLOR.damage);
           if (e.crit) this.float(u, '必杀', '#ffe060', 1);
           const v = this.views.get(u.uid);
-          if (v && !v.acting && e.hp > 0) this.playOnce(u, ACTION.hurt, BEAT_MS);
+          if (v && !v.acting && e.hp > 0) this.playOnce(u, ACTION.hurt);
           v?.spr.setTint(0xff8080);
           this.time.delayedCall(120, () => v?.spr.clearTint());
           this.drawBar(u);
@@ -389,7 +414,7 @@ export class ActionScene extends Phaser.Scene {
     const basic = skill === attackSkill(u, this.assets.data);
     sound.cast(skill.skillId, skill.type, basic);
     if (!basic && u.side === 'player') this.float(u, this.assets.tr(skill.name), '#ffffff');
-    this.playOnce(u, ACTION.firstSkill + skill.group, Math.max(BEAT_MS, beats * BEAT_MS), skill);
+    this.playOnce(u, ACTION.firstSkill + skill.group, skill);
     const color = u.side === 'player' ? 0xf0c040 : 0xff4030;
     for (const c of area) this.diamond(this.flashG, c, color, 0.35);
     const fx = skillFx(skill);
