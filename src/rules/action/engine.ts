@@ -18,8 +18,6 @@ export interface ActionRules {
   warnBeats: number;
   /** 敌人普攻、不预警的招占几拍（出手那一拍算第 1 拍） */
   enemyAttackBeats: number;
-  /** 玩家招式（非普攻）占几拍 */
-  playerSkillBeats: number;
   /** 敌人打人的伤害倍数（敌人人多、一起动，比回合制挨打的次数多得多） */
   enemyDamage: number;
   /** 敌人发现玩家的距离（步） */
@@ -34,6 +32,18 @@ export interface ActionRules {
   /** 好汉每拍自己慢慢回的体力、气（最大值的比例；负责人 2026-12-17「气血会慢慢回」，敌人不回） */
   hpRegen: number;
   mpRegen: number;
+  /**
+   * 好汉每招的节奏（负责人 2026-12-17：不要所有技能都两拍，每位好汉不同）。键是招式名去掉 LVn；
+   * 写了就整条替换默认值（{} = 一拍打完）。没写的按范围给默认值，见 moveTiming()。
+   */
+  moveTiming: Record<string, MoveTiming>;
+}
+
+/** 一招的节奏：前摇几拍（站着不动、地上亮金格，落下时打格子里的人）、后摇几拍、打中的人晕几拍 */
+export interface MoveTiming {
+  windup?: number;
+  recovery?: number;
+  stun?: number;
 }
 
 /** 挡路时最多比直走多绕几步（负责人 2026-12-17：有限度的绕远） */
@@ -45,7 +55,6 @@ export const DEFAULT_ACTION_RULES: ActionRules = {
   warnBeats: 2,
   enemyAttackBeats: 3,
   enemyDamage: 0.6,
-  playerSkillBeats: 2,
   aggro: 6,
   enemyCooldown: 6,
   potions: 5,
@@ -53,7 +62,11 @@ export const DEFAULT_ACTION_RULES: ActionRules = {
   skillSlots: 4,
   hpRegen: 0.0015,
   mpRegen: 0.005,
+  moveTiming: {},
 };
+
+/** 招式名去掉档次（横江断浪LV2 → 横江断浪） */
+export const moveKey = (name: string) => name.replace(/\s*LV\d+$/i, '');
 
 /** 玩家这一拍的指令。move 的 dir 是格子方向（DIRS 的下标：0 = −y，1 = −x，2 = +y，3 = +x） */
 export type ActionCommand =
@@ -70,7 +83,8 @@ export type ActionEvent =
   | { type: 'cast'; uid: number; skill: SkillDef; facing: number; at: Cell; area: Cell[]; beats: number }
   /** 敌人起手（红格），landAt = 第几拍落下 */
   | { type: 'warn'; uid: number; skill: SkillDef; facing: number; at: Cell; area: Cell[]; landAt: number }
-  | { type: 'hit'; uid: number; by: number; damage: number; crit: boolean; hp: number }
+  /** stun = 打中后晕几拍（0 = 不晕） */
+  | { type: 'hit'; uid: number; by: number; damage: number; crit: boolean; hp: number; stun: number }
   | { type: 'restore'; uid: number; hp: number; mp: number; gainHp: number; gainMp: number }
   | { type: 'die'; uid: number }
   | { type: 'end'; result: 'won' | 'lost' };
@@ -83,6 +97,8 @@ interface Windup {
   landAt: number;
   /** 起手时玩家站在红格里（落下时没打中就算躲开） */
   threat: boolean;
+  /** 落下时打中的人晕几拍 */
+  stun: number;
 }
 
 interface ActorState {
@@ -92,6 +108,8 @@ interface ActorState {
   /** 敌人：招式号 → 第几拍以后才能再用 */
   ready: Map<number, number>;
   awake: boolean;
+  /** 晕到第几拍（含）：这几拍不出手、不走 */
+  stunUntil: number;
 }
 
 export interface ActionInput {
@@ -153,7 +171,7 @@ export class ActionBattle {
       u.stats.maxHp = Math.round(u.stats.maxHp * this.rules.hpScale);
       u.hp = u.stats.maxHp;
       u.mp = u.stats.maxMp;
-      this.st.set(u.uid, { busy: 0, windup: null, ready: new Map(), awake: false });
+      this.st.set(u.uid, { busy: 0, windup: null, ready: new Map(), awake: false, stunUntil: 0 });
     }
     this.moves = [attackSkill(p, this.data), ...playerSkills(p, this.data, this.rules.skillSlots)];
     this.potions = this.rules.potions;
@@ -176,6 +194,28 @@ export class ActionBattle {
       return u.alive && w ? [{ uid: u.uid, w }] : [];
     });
   }
+  /** 这个人这一拍还晕着 */
+  stunned(uid: number): boolean {
+    return (this.st.get(uid)?.stunUntil ?? 0) > this.beatNo;
+  }
+
+  /**
+   * 玩家一招的节奏：关卡写了就照写的；没写的按范围——普攻、单体、原地回旋一拍打完；
+   * 2–8 格后摇一拍；9 格以上前摇一拍（先亮格子，下一拍落下）。
+   */
+  moveTiming(slot: number): Required<MoveTiming> {
+    const s = this.moves[slot];
+    const set = this.rules.moveTiming[moveKey(s.name)];
+    const t: MoveTiming = set ?? (() => {
+      if (slot === 0) return {};
+      const [, hi] = castRange(this.player, s, this.data);
+      const n = areaCells(this.board, this.player, s, { x: this.player.x, y: this.player.y }, this.player.facing).length;
+      if (n <= 1 || hi <= 0) return {};
+      return n <= 8 ? { recovery: 1 } : { windup: 1 };
+    })();
+    return { windup: t.windup ?? 0, recovery: t.recovery ?? 0, stun: t.stun ?? 0 };
+  }
+
   /** 技能键能不能按（气够不够） */
   canUse(slot: number): boolean {
     const s = this.moves[slot];
@@ -210,15 +250,20 @@ export class ActionBattle {
   }
 
   /** 打一招：按现在的位置结算作用格里的对手 */
-  private strike(u: Unit, s: SkillDef, area: Cell[], ev: ActionEvent[]) {
+  private strike(u: Unit, s: SkillDef, area: Cell[], ev: ActionEvent[], stun = 0) {
     for (const t of this.foesIn(u, area)) {
       const r = rollAttack(u, t, s, this.rng, true);
       const damage = Math.max(1, Math.round(r.damage * (u.side === 'enemy' ? this.rules.enemyDamage : 1)));
       t.hp = Math.max(0, t.hp - damage);
-      ev.push({ type: 'hit', uid: t.uid, by: u.uid, damage, crit: r.crit, hp: t.hp });
+      ev.push({ type: 'hit', uid: t.uid, by: u.uid, damage, crit: r.crit, hp: t.hp, stun: t.hp > 0 ? stun : 0 });
       if (t === this.player) this.stats.hurt++;
       const ts = this.st.get(t.uid)!;
       ts.awake = true;
+      if (stun > 0 && t.hp > 0) {
+        // 晕：这一拍还没出手的就不出手了，之后再晕 stun 拍（不出手、不走）；正在起手的招被打断
+        ts.stunUntil = Math.max(ts.stunUntil, this.beatNo + stun);
+        ts.windup = null;
+      }
       if (t.hp <= 0) {
         t.alive = false;
         t.present = false;
@@ -259,10 +304,16 @@ export class ActionBattle {
         const s = this.moves[cmd.slot];
         const { at, area } = this.aim(p, s, p.facing);
         p.mp -= s.mpCost;
-        const beats = cmd.slot === 0 ? 1 : this.rules.playerSkillBeats;
-        ev.push({ type: 'cast', uid: p.uid, skill: s, facing: p.facing, at, area, beats });
-        this.strike(p, s, area, ev);
-        ps.busy = beats - 1;
+        const t = this.moveTiming(cmd.slot);
+        if (t.windup > 0) {
+          // 前摇：先亮格子，站着蓄力，第 windup 拍落下（打那时站在格子里的人）
+          ps.windup = { skill: s, facing: p.facing, at, area, landAt: this.beatNo + t.windup, threat: false, stun: t.stun };
+          ev.push({ type: 'warn', uid: p.uid, skill: s, facing: p.facing, at, area, landAt: ps.windup.landAt });
+        } else {
+          ev.push({ type: 'cast', uid: p.uid, skill: s, facing: p.facing, at, area, beats: 1 + t.recovery });
+          this.strike(p, s, area, ev, t.stun);
+        }
+        ps.busy = t.windup + t.recovery;
         fresh.add(p);
       } else if (cmd.kind === 'charge') {
         const gain = Math.min(p.stats.maxMp - p.mp, Math.ceil(p.stats.maxMp * this.rules.qiRestore));
@@ -283,7 +334,7 @@ export class ActionBattle {
     for (const e of this.units) {
       if (!e.alive || e.side !== 'enemy' || !p.alive) continue;
       const es = this.st.get(e.uid)!;
-      if (es.busy > 0 || es.windup) continue;
+      if (es.busy > 0 || es.windup || es.stunUntil >= this.beatNo) continue;
       if (!es.awake) {
         const near = dist(e, p) <= this.rules.aggro || this.units.some((o) => o.alive && o.side === 'enemy' && o !== e && this.st.get(o.uid)!.awake && dist(o, e) <= 3);
         if (!near) continue;
@@ -295,7 +346,7 @@ export class ActionBattle {
         e.mp -= plan.skill.mpCost;
         if (plan.skill !== attackSkill(e, this.data)) es.ready.set(plan.skill.skillId, this.beatNo + this.rules.enemyCooldown);
         if (plan.warn) {
-          es.windup = { skill: plan.skill, facing: plan.facing, at: plan.at, area: plan.area, landAt: this.beatNo + this.rules.warnBeats - 1, threat: true };
+          es.windup = { skill: plan.skill, facing: plan.facing, at: plan.at, area: plan.area, landAt: this.beatNo + this.rules.warnBeats - 1, threat: true, stun: 0 };
           ev.push({ type: 'warn', uid: e.uid, skill: plan.skill, facing: plan.facing, at: plan.at, area: plan.area, landAt: es.windup.landAt });
         } else {
           ev.push({ type: 'cast', uid: e.uid, skill: plan.skill, facing: plan.facing, at: plan.at, area: plan.area, beats: this.rules.enemyAttackBeats });
@@ -333,7 +384,7 @@ export class ActionBattle {
       us.windup = null;
       const before = this.stats.hurt;
       ev.push({ type: 'cast', uid: u.uid, skill: w.skill, facing: w.facing, at: w.at, area: w.area, beats: 1 });
-      this.strike(u, w.skill, w.area, ev);
+      this.strike(u, w.skill, w.area, ev, w.stun);
       if (w.threat && p.alive && this.stats.hurt === before) this.stats.dodged++;
     }
 
