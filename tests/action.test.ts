@@ -1,4 +1,4 @@
-// 同步即时试玩（docs/design/15.44.md）：拍子、同时移动、朝面向出招、红格预警可躲、试打能打完。
+// 江湖快打（docs/design/15.44.md）：拍子、同时移动、朝面向出招、红格预警可躲、试打能打完。
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -10,7 +10,7 @@ import { loadPackFromDisk } from '../tools/sim-pack.ts';
 import { simGame } from '../tools/sim-action.ts';
 
 const has = fs.existsSync(path.join(DATA, 'ShuiHu.exe'));
-describe.skipIf(!has)('同步即时', () => {
+describe.skipIf(!has)('江湖快打', () => {
   const files = new NodeFiles(DATA);
   const rt = loadPackFromDisk('mainline', loadGameData(files));
   const stage = rt.stages.find((s) => s.id === 'action-trial')!;
@@ -119,6 +119,11 @@ describe.skipIf(!has)('同步即时', () => {
       b.beat({ kind: 'wait' });
       expect({ x: e.x, y: e.y }).toEqual(at); // 晕着不走
     }
+  });
+
+  it('关卡指定的招：林冲用回旋技風雪交加（按职业号认）', () => {
+    const b = makeAt(11);
+    expect(b.moves.slice(1).map((s) => s.name.replace(/LV\d+$/, ''))).toEqual(stage.action!.heroMoves!['11']);
   });
 
   it('同一种子、同一串指令，结果一样', () => {

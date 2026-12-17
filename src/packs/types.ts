@@ -330,7 +330,7 @@ export interface PackStageJson {
     sizes?: RoyaleSize[];
   };
   /**
-   * 同步即时试玩（§15.44）【新：负责人 2026-12-16】：格子步进的动作战斗（src/rules/action/engine.ts，画面 src/game/action/）。
+   * 江湖快打（§15.44）【新：负责人 2026-12-16】：格子步进的动作战斗（src/rules/action/engine.ts，画面 src/game/action/）。
    * heroes = 选将面板里可选的好汉（职业号或本包职业 id），level = 他们的等级，intro = 开场说明；其余是 ActionRules 的数值。
    * units 里 side 为 player 的那一个换成玩家选的好汉。
    */

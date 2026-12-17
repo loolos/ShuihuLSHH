@@ -130,7 +130,7 @@ function royaleCards(rt: PackRuntime, files: FileSource, tr: (s: string) => stri
   });
 }
 
-/** 同步即时试玩（§15.44）上次选的好汉 */
+/** 江湖快打（§15.44）上次选的好汉 */
 const ACTION_PICK_KEY = 'shuihu.action.pick';
 function loadActionPick(): number | undefined {
   try {
@@ -147,7 +147,7 @@ function saveActionPick(id: number) {
     /* 隐私模式 */
   }
 }
-/** 同步即时试玩的选将卡：按关卡写的等级、等级表配装 */
+/** 江湖快打的选将卡：按关卡写的等级、等级表配装 */
 function actionCards(rt: PackRuntime, ids: number[], level: number) {
   return ids.map((id) => {
     const cls = rt.data.classes[id];
@@ -538,7 +538,7 @@ function startGame(assets: Assets) {
     if (scene()) scene()!.scene.restart(data);
     else game.scene.add('battle', BattleScene, true, data);
   };
-  /** 同步即时试玩（§15.44）：另一个场景，开打前停掉回合制的战斗场景 */
+  /** 江湖快打（§15.44）：另一个场景，开打前停掉回合制的战斗场景 */
   const launchAction = (data: ActionSceneData) => {
     if (scene()?.sys.isActive()) game.scene.stop('battle');
     const sc = game.scene.getScene('action');
@@ -578,7 +578,7 @@ function startGame(assets: Assets) {
       let stage = rt.stages.find((s) => s.id === ref.stage);
       if (!stage) throw new Error(`外传里没有关卡 ${ref.stage}`);
       const pa: Assets = { ...assets, data: rt.data, pack };
-      // 同步即时试玩（§15.44）：先选好汉，换掉关卡里我方那一个，再开动作场景
+      // 江湖快打（§15.44）：先选好汉，换掉关卡里我方那一个，再开动作场景
       if (stage.action) {
         const act = stage.action;
         const level = act.level ?? 20;
@@ -586,7 +586,7 @@ function startGame(assets: Assets) {
         setupEl.hidden = true;
         const { classId: pick } = await ui.pickHero(actionCards(rt, ids, level), loadActionPick(), { options: [], preset: 0 }, {
           title: `${stage.title} · 选一位好汉`,
-          hint: '同步即时：你走一格、出一招，全场一起动一拍；你不动，谁都不动。招式朝人物面向放。手机：左下推球走路（或点地图走过去），右下按钮出招；电脑：点地图走过去，WASD 走（W 右上、D 右下、S 左下、A 左上），J 普攻，1–4 技能，空格回气，Q 吃药。',
+          hint: '江湖快打：你走一格、出一招，全场一起动一拍；你不动，谁都不动。招式朝人物面向放。手机：左下推球走路（或点地图走过去），右下按钮出招；电脑：点地图走过去，WASD 走（W 右上、D 右下、S 左下、A 左上），J 普攻，1–4 技能，空格回气，Q 吃药。',
         });
         if (ticket !== loading) return;
         saveActionPick(pick);
@@ -842,7 +842,7 @@ function startGame(assets: Assets) {
   };
   // 顶栏的选关按钮打开的就是标题画面的选关页（同一份列表、同一种进入方式），返回则回到游戏
   stageBtn.onclick = () => title.show(titleOptions(here), 'stages');
-  // 同步即时试玩（§15.44）开着时缩放它的画面（负责人 2026-12-17：远处的敌人看不到）
+  // 江湖快打（§15.44）开着时缩放它的画面（负责人 2026-12-17：远处的敌人看不到）
   const zoomTarget = () => (game.scene.isActive('action') ? (game.scene.getScene('action') as ActionScene) : scene());
   $('zoom-in').onclick = () => zoomTarget()?.zoomBy(1.25);
   $('zoom-out').onclick = () => zoomTarget()?.zoomBy(1 / 1.25);

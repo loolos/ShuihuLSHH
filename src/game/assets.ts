@@ -136,7 +136,7 @@ export async function preloadStage(assets: Assets, stage: string, progress?: Pro
     const basic = assets.data.classes[cls]?.skills[0];
     if (basic) job.skill(assets, cls, basic);
   }
-  for (const g of [...FIXED_FX, ...extraFx]) job.effectGroup(assets, g); // 防御、反击的固定特效（和调用方要的，如同步即时的回气、吃药）
+  for (const g of [...FIXED_FX, ...extraFx]) job.effectGroup(assets, g); // 防御、反击的固定特效（和调用方要的，如江湖快打的回气、吃药）
   // 火势蔓延、剧本放火（指令 124）的火焰
   if (j?.rules?.fire || j?.blocks?.some((b) => b.ops.some((o) => o.op === 124))) job.effectGroup(assets, FX_BLAZE);
   return job.run(files, progress);

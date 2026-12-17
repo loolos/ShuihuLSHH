@@ -1,4 +1,4 @@
-// 同步即时试玩（docs/design/15.44.md）的画面：地图、人物、红格、飘字。规则在 src/rules/action/engine.ts。
+// 江湖快打（docs/design/15.44.md）的画面：地图、人物、红格、飘字。规则在 src/rules/action/engine.ts。
 // 玩家有动作就推进一拍（出招 1 秒、走一格 0.5 秒，全场同时播）；玩家不动，已经开始的动作播完，没人再动。
 import Phaser from 'phaser';
 import type { StageInput } from '../../rules/battle.ts';
@@ -160,7 +160,7 @@ export class ActionScene extends Phaser.Scene {
       this.tick(time);
     } catch (e) {
       // 画面出错（比如某个动作的图还没下载好）也不能让整个关卡停住：这一拍的规则已经结算，下一拍照常
-      console.error('同步即时', e);
+      console.error('江湖快打', e);
       this.nextAt = time + WALK_BEAT_MS;
     }
   }
@@ -358,7 +358,7 @@ export class ActionScene extends Phaser.Scene {
       try {
         this.playEvent(e);
       } catch (err) {
-        console.error('同步即时', e.type, err);
+        console.error('江湖快打', e.type, err);
       }
     }
   }

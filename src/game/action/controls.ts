@@ -1,4 +1,4 @@
-// 同步即时（§15.44）的操作：手机左下浮动摇杆 + 右下按钮，电脑键盘（按钮也能用鼠标点）。
+// 江湖快打（§15.44）的操作：手机左下浮动摇杆 + 右下按钮，电脑键盘（按钮也能用鼠标点）。
 // 只记录「现在按着什么、刚按了什么」，由 ActionScene 每拍来读。
 
 /** 屏幕上四个斜方向对应的格子方向（DIRS 下标）：0 = −y 右上，3 = +x 右下，2 = +y 左下，1 = −x 左上 */
@@ -58,7 +58,7 @@ body.action-mode #rewind, body.action-mode #team-exp, body.action-mode #objectiv
 export interface ButtonSpec {
   name: string;
   mp: number;
-  /** 节奏提示：蓄 / 收 / 晕N（同步即时 §15.44） */
+  /** 节奏提示：蓄 / 收 / 晕N（江湖快打 §15.44） */
   tag?: string;
 }
 
