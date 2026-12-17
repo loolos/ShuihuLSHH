@@ -33,6 +33,9 @@ export interface ActionRules {
   skillSlots: number;
 }
 
+/** 挡路时最多比直走多绕几步（负责人 2026-12-17：有限度的绕远） */
+export const DETOUR_STEPS = 3;
+
 export const DEFAULT_ACTION_RULES: ActionRules = {
   hpScale: 3,
   qiRestore: 0.15,
@@ -268,6 +271,8 @@ export class ActionBattle {
 
     // 2. 敌人想这一拍做什么（按这一拍开始时玩家的位置）；不预警的招立刻结算
     const field = this.distanceField(p);
+    // 绕开人的远近：这一拍开始时站着人的格子当墙（挡路时有限度地绕远用）
+    const around = this.distanceField(p, true);
     for (const e of this.units) {
       if (!e.alive || e.side !== 'enemy' || !p.alive) continue;
       const es = this.st.get(e.uid)!;
@@ -293,7 +298,7 @@ export class ActionBattle {
         }
         continue;
       }
-      const dir = this.chaseDir(e, field);
+      const dir = this.chaseDir(e, field, around);
       if (dir !== null) moves.set(e, dir);
     }
 
@@ -400,7 +405,7 @@ export class ActionBattle {
   }
 
   /** 到玩家的步数（只看地形，不看人） */
-  private distanceField(p: Unit): Int32Array {
+  private distanceField(p: Unit, avoidUnits = false): Int32Array {
     const { width: w, height: h } = this.board;
     const f = new Int32Array(w * h).fill(-1);
     const q = [p.y * w + p.x];
@@ -410,6 +415,7 @@ export class ActionBattle {
       for (const d of DIRS) {
         const nx = x + d.x, ny = y + d.y;
         if (!this.board.passable(nx, ny)) continue;
+        if (avoidUnits && this.occupied(nx, ny)) continue;
         const n = ny * w + nx;
         if (f[n] >= 0) continue;
         f[n] = f[c] + 1;
@@ -419,26 +425,37 @@ export class ActionBattle {
     return f;
   }
 
-  /** 追：走向离玩家更近的空格；都被占了就往同样远的空格挪（绕到侧面、背后） */
-  private chaseDir(e: Unit, f: Int32Array): number | null {
+  /**
+   * 追：走向离玩家更近的空格。近的格子都被同伴占了，就有限度地绕远（负责人 2026-12-17）：
+   * 绕开站着人的格子走，总步数比直走最多多 DETOUR_STEPS 步；再远就往同样远的空格挪，没有就原地等。
+   */
+  private chaseDir(e: Unit, f: Int32Array, around: Int32Array): number | null {
     const w = this.board.width;
     const here = f[e.y * w + e.x];
     if (here < 0) return null;
     // 远程（普攻最近打 2 格起）贴脸时后撤一步
     const [lo] = castRange(e, attackSkill(e, this.data), this.data);
     const retreat = lo >= 2 && here < lo;
-    let best: { dir: number; v: number } | null = null;
+    if (!retreat && here === 1) return null; // 已经贴着玩家（打不到是招式朝向问题，下拍转身再打）
+    const open: { dir: number; v: number; a: number }[] = [];
     for (let i = 0; i < 4; i++) {
       const d = DIRS[i];
       const nx = e.x + d.x, ny = e.y + d.y;
       if (!this.board.passable(nx, ny) || this.occupied(nx, ny, e)) continue;
       const v = f[ny * w + nx];
       if (v < 0) continue;
-      const score = retreat ? -v : v;
-      if (!retreat && v > here) continue;
-      if (!best || score < best.v || (score === best.v && this.rng.next() < 0.5)) best = { dir: i, v: score };
+      open.push({ dir: i, v, a: around[ny * w + nx] });
     }
-    if (best && !retreat && f[e.y * w + e.x] === 1) return null; // 已经贴着玩家（打不到是招式朝向问题，下拍转身再打）
-    return best?.dir ?? null;
+    const pick = (xs: typeof open, key: (x: (typeof open)[number]) => number) => {
+      let best: (typeof open)[number] | null = null;
+      for (const x of xs) if (!best || key(x) < key(best) || (key(x) === key(best) && this.rng.next() < 0.5)) best = x;
+      return best?.dir ?? null;
+    };
+    if (retreat) return pick(open, (x) => -x.v);
+    const closer = open.filter((x) => x.v < here);
+    if (closer.length) return pick(closer, (x) => x.v);
+    const detour = open.filter((x) => x.a >= 0 && x.a + 1 <= here + DETOUR_STEPS);
+    if (detour.length) return pick(detour, (x) => x.a);
+    return pick(open.filter((x) => x.v === here), (x) => x.v);
   }
 }
