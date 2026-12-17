@@ -101,7 +101,7 @@ describe.skipIf(!has)('江湖快打', () => {
   it('前摇的招先亮格子、下一拍落下，打中的人晕几拍', () => {
     const b = makeAt(16); // 鲁智深：殺身成佛 前摇 1、晕 2
     const slot = b.moves.findIndex((s) => s.name.startsWith('殺身成佛'));
-    expect(b.moveTiming(slot)).toEqual({ windup: 1, recovery: 0, stun: 2 });
+    expect(b.moveTiming(slot)).toMatchObject({ windup: 1, recovery: 0, stun: 2 });
     const e = foeInFront(b);
     b.player.mp = b.player.stats.maxMp;
     const ev1 = b.beat({ kind: 'skill', slot });
@@ -124,6 +124,21 @@ describe.skipIf(!has)('江湖快打', () => {
   it('关卡指定的招：林冲用回旋技風雪交加（按职业号认）', () => {
     const b = makeAt(11);
     expect(b.moves.slice(1).map((s) => s.name.replace(/LV\d+$/, ''))).toEqual(stage.action!.heroMoves!['11']);
+  });
+
+  it('技能耗气减半，用完要冷却几拍才能再用', () => {
+    const b = makeAt('wusong');
+    const slot = 1;
+    expect(b.mpCost(slot)).toBe(Math.ceil(b.moves[slot].mpCost * 0.5));
+    const cd = b.moveTiming(slot).cd;
+    expect(cd).toBeGreaterThanOrEqual(3);
+    b.player.mp = b.player.stats.maxMp;
+    b.beat({ kind: 'skill', slot });
+    expect(b.canUse(slot)).toBe(false);
+    expect(b.cooldown(slot)).toBe(cd);
+    for (let i = 0; i < cd; i++) b.beat({ kind: 'wait' });
+    expect(b.cooldown(slot)).toBe(0);
+    expect(b.canUse(slot)).toBe(true);
   });
 
   it('同一种子、同一串指令，结果一样', () => {
