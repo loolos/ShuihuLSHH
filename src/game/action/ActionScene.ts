@@ -12,7 +12,7 @@ import { ensureSkill, frameToCanvas, prefetchSkills, type Assets } from '../asse
 import { actionMs } from '../cast-timing.ts';
 import { fxGroups, skillFx } from '../effects.ts';
 import { FLOAT_COLOR } from '../float-text.ts';
-import { cellToWorld, depthOf, HALF_H, HALF_W } from '../iso.ts';
+import { cellToWorld, depthOf, HALF_H, HALF_W, worldToCell } from '../iso.ts';
 import { sound } from '../sound.ts';
 import { ACTION, animFor, classHead, effectAnim, idleAction, textureFor } from '../sprites.ts';
 import { UnitBar } from '../unit-bar.ts';
@@ -57,6 +57,9 @@ export class ActionScene extends Phaser.Scene {
   private frozen = false;
   private ended = false;
   private started = false;
+  /** 点地图走路的目的地（点了敌人就是敌人站的格）；摇杆、按键一动就取消 */
+  private route: Cell | null = null;
+  private routeG!: Phaser.GameObjects.Graphics;
 
   constructor() {
     super('action');
@@ -71,6 +74,7 @@ export class ActionScene extends Phaser.Scene {
     this.frozen = false;
     this.ended = false;
     this.started = false;
+    this.route = null;
   }
 
   create() {
@@ -96,6 +100,19 @@ export class ActionScene extends Phaser.Scene {
         });
     this.warnG = this.add.graphics().setDepth(-1);
     this.flashG = this.add.graphics().setDepth(-0.9);
+    this.routeG = this.add.graphics().setDepth(-0.8);
+    // 点地图走路（负责人 2026-12-17）：点一下（没拖动）就走过去，点敌人就走到他旁边
+    let down: { x: number; y: number } | null = null;
+    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => (down = { x: p.x, y: p.y }));
+    this.input.on('pointerup', (p: Phaser.Input.Pointer) => {
+      if (!down || Math.hypot(p.x - down.x, p.y - down.y) > 10) return;
+      down = null;
+      const w = this.cameras.main.getWorldPoint(p.x, p.y);
+      const c = worldToCell(w.x, w.y);
+      if (!this.battle.board.inBounds(c.x, c.y) || this.ended) return;
+      this.route = c;
+      this.drawRoute();
+    });
 
     const skills = b.units.map((u) => ({ classId: u.classId, skills: [attackSkill(u, this.assets.data), ...learnedSkills(u, this.assets.data)] }));
     void prefetchSkills(this.assets, skills);
@@ -148,10 +165,25 @@ export class ActionScene extends Phaser.Scene {
     const b = this.battle;
     if (b.playerBusy) return { kind: 'wait' };
     const k = this.controls.take();
+    if (k || this.controls.busy()) this.setRoute(null);
     if (k?.kind === 'skill' && b.canUse(k.slot)) return k;
     if (k?.kind === 'skill') sound.sfx('m02'); // 气不够
     if (k?.kind === 'potion') return b.potions > 0 && b.player.hp < b.player.stats.maxHp ? k : null;
     const dir = this.controls.dir();
+    if (dir === null && this.route && !k) {
+      const d = b.routeDir(this.route);
+      const target = b.enemies.find((e) => e.x === this.route!.x && e.y === this.route!.y);
+      if (d === null) {
+        // 到了；点的是敌人就转过去对着他
+        if (target && Math.abs(target.x - b.player.x) + Math.abs(target.y - b.player.y) === 1) {
+          const f = target.x > b.player.x ? 3 : target.x < b.player.x ? 1 : target.y > b.player.y ? 2 : 0;
+          this.playEvents(b.turn(f));
+        }
+        this.setRoute(null);
+        return null;
+      }
+      return { kind: 'move', dir: d };
+    }
     if (dir !== null) {
       if (b.player.facing !== dir) {
         // 推一下只转身（不推进时间）；按住才走
@@ -164,6 +196,17 @@ export class ActionScene extends Phaser.Scene {
     }
     if (k?.kind === 'charge') return k;
     return null;
+  }
+
+  private setRoute(c: Cell | null) {
+    if (!this.route && !c) return;
+    this.route = c;
+    this.drawRoute();
+  }
+
+  private drawRoute() {
+    this.routeG.clear();
+    if (this.route) this.diamond(this.routeG, this.route, 0x80e0ff, 0.35, true);
   }
 
   private refreshHud() {

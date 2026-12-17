@@ -27,8 +27,8 @@ body.action-mode #bottom, body.action-mode #cmd-float, body.action-mode #minimap
 body.action-mode #rewind, body.action-mode #team-exp, body.action-mode #objective-btn, body.action-mode #zoom-in, body.action-mode #zoom-out { display: none !important; }
 #action-ui { position: fixed; inset: 0; pointer-events: none; z-index: 5; font-family: serif; user-select: none; -webkit-user-select: none; }
 #action-ui .stick-zone { position: absolute; left: 0; bottom: 0; width: 45%; height: 60%; pointer-events: auto; touch-action: none; }
-#action-ui .stick-base { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 2px solid #f1e6d077; background: #00000044; display: none; }
-#action-ui .stick-base.idle { display: block; left: 110px !important; top: auto !important; bottom: 50px; margin: 0; opacity: .55; }
+#action-ui .stick-base { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 2px solid #f1e6d077; background: #00000044; display: block; }
+#action-ui .stick-base.idle { left: 110px !important; top: auto !important; bottom: 50px; margin: 0; opacity: .55; }
 #action-ui .stick-knob { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: #f1e6d0aa; }
 #action-ui .stick-arrow { position: absolute; width: 0; height: 0; border: 7px solid transparent; opacity: .45; }
 #action-ui .stick-arrow.on { opacity: 1; }
@@ -46,6 +46,7 @@ body.action-mode #rewind, body.action-mode #team-exp, body.action-mode #objectiv
 #action-ui .intro { position: absolute; left: 50%; top: calc(var(--hud-h, 40px) + 8px); transform: translateX(-50%); max-width: min(560px, 60vw); background: #000000bb; color: #f1e6d0;
   padding: 8px 12px; border-radius: 6px; font-size: 14px; line-height: 1.5; transition: opacity .6s; }
 #action-ui .still { color: #9fd0ff; margin-left: 6px; }
+@media (pointer: fine) { #action-ui .stick-zone { width: 300px; height: 280px; } }
 @media (max-width: 700px), (max-height: 500px) {
   #action-ui .btns { transform: scale(.82); transform-origin: right bottom; }
   #action-ui .intro { font-size: 12px; max-width: 46vw; left: auto; right: 8px; transform: none; }
@@ -230,6 +231,11 @@ export class ActionControls {
     window.addEventListener('keyup', up);
     window.addEventListener('blur', blur);
     this.offs.push(() => window.removeEventListener('keydown', down), () => window.removeEventListener('keyup', up), () => window.removeEventListener('blur', blur));
+  }
+
+  /** 摇杆、方向键、按钮有没有在动（点地图走路时有就停下） */
+  busy(): boolean {
+    return this.dir() !== null || this.queued.length > 0 || this.held.size > 0;
   }
 
   /** 正在指的方向（摇杆优先，键盘取后按的） */

@@ -364,6 +364,41 @@ export class ActionBattle {
     return area.length >= 2 || !!e.chief;
   }
 
+  /**
+   * 点地图走路（负责人 2026-12-17）：朝 goal 走的下一步方向（DIRS 下标）；已经到了或走不过去返回 null。
+   * goal 上站着别人（点了敌人）就走到他旁边。绕开站着的人。
+   */
+  routeDir(goal: Cell): number | null {
+    const p = this.player;
+    const { width: w } = this.board;
+    const blocked = (x: number, y: number) => !this.board.passable(x, y) || this.occupied(x, y, p);
+    const goals = blocked(goal.x, goal.y)
+      ? DIRS.map((d) => ({ x: goal.x + d.x, y: goal.y + d.y })).filter((c) => !blocked(c.x, c.y) || (c.x === p.x && c.y === p.y))
+      : [goal];
+    if (goals.some((c) => c.x === p.x && c.y === p.y)) return null;
+    const f = new Int32Array(w * this.board.height).fill(-1);
+    const q: number[] = [];
+    for (const c of goals) if (this.board.inBounds(c.x, c.y)) { f[c.y * w + c.x] = 0; q.push(c.y * w + c.x); }
+    for (let i = 0; i < q.length; i++) {
+      const c = q[i], x = c % w, y = (c / w) | 0;
+      for (const d of DIRS) {
+        const nx = x + d.x, ny = y + d.y;
+        if (!this.board.inBounds(nx, ny) || f[ny * w + nx] >= 0) continue;
+        if (blocked(nx, ny) && !(nx === p.x && ny === p.y)) continue;
+        f[ny * w + nx] = f[c] + 1;
+        q.push(ny * w + nx);
+      }
+    }
+    let best: { dir: number; v: number } | null = null;
+    DIRS.forEach((d, i) => {
+      const nx = p.x + d.x, ny = p.y + d.y;
+      if (!this.board.inBounds(nx, ny) || blocked(nx, ny)) return;
+      const v = f[ny * w + nx];
+      if (v >= 0 && (!best || v < best.v)) best = { dir: i, v };
+    });
+    return (best as { dir: number; v: number } | null)?.dir ?? null;
+  }
+
   /** 到玩家的步数（只看地形，不看人） */
   private distanceField(p: Unit): Int32Array {
     const { width: w, height: h } = this.board;

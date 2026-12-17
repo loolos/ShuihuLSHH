@@ -37,6 +37,25 @@ describe.skipIf(!has)('同步即时', () => {
     expect({ x: p.x, y: p.y }).toEqual({ x: at.x + 1, y: at.y });
   });
 
+  it('点地图走路：一步步走到点的格子，点敌人走到他旁边', () => {
+    const b = make(1);
+    const p = b.player;
+    const goal = { x: p.x - 3, y: p.y };
+    for (let i = 0; i < 10; i++) {
+      const d = b.routeDir(goal);
+      if (d === null) break;
+      b.beat({ kind: 'move', dir: d });
+    }
+    expect({ x: p.x, y: p.y }).toEqual(goal);
+    const e = b.enemies[0];
+    for (let i = 0; i < 40 && b.status === 'playing'; i++) {
+      const d = b.routeDir(e);
+      if (d === null) break;
+      b.beat({ kind: 'move', dir: d });
+    }
+    expect(Math.abs(e.x - p.x) + Math.abs(e.y - p.y)).toBe(1);
+  });
+
   it('同一种子、同一串指令，结果一样', () => {
     const run = () => {
       const b = make(7);
