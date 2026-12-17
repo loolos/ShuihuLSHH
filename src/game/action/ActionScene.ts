@@ -9,12 +9,12 @@ import { ActionBattle, type ActionCommand, type ActionEvent, type ActionRules } 
 import { attackSkill, type Unit } from '../../rules/unit.ts';
 import { learnedSkills } from '../../rules/skills.ts';
 import { ensureSkill, frameToCanvas, prefetchSkills, type Assets } from '../assets.ts';
-import { actionMs } from '../cast-timing.ts';
-import { FX_CHARGE, FX_HEAL, fxGroups, skillFx } from '../effects.ts';
+import { actionMs, castSegmentMs } from '../cast-timing.ts';
+import { dirIndex, FX_CHARGE, FX_HEAL, fxChain, fxGroups, fxSpots, skillFx } from '../effects.ts';
 import { FLOAT_COLOR } from '../float-text.ts';
 import { cellToWorld, depthOf, HALF_H, HALF_W, worldToCell } from '../iso.ts';
 import { sound } from '../sound.ts';
-import { ACTION, animFor, classHead, effectAnim, idleAction, textureFor } from '../sprites.ts';
+import { ACTION, animFor, classHead, EFFECT_FRAME_MS, effectAnim, idleAction, textureFor } from '../sprites.ts';
 import { UnitBar } from '../unit-bar.ts';
 import { ActionControls } from './controls.ts';
 
@@ -27,6 +27,8 @@ export const ACT_BEAT_MS = 1000;
 export const WALK_BEAT_MS = 500;
 /** 特别长的动作（超过这个）才压缩 */
 const MAX_ACTION_MS = 1500;
+/** 受击最多晚多久显示（特效传得很远时不拖到下一拍以后） */
+const MAX_HIT_DELAY_MS = 900;
 /** 换了方向后，按住多久才开始走（推一下只转身） */
 const TURN_HOLD_MS = 160;
 
@@ -64,6 +66,10 @@ export class ActionScene extends Phaser.Scene {
   private frozen = false;
   /** 这一拍在画面上多长 */
   private beatLen = WALK_BEAT_MS;
+  /** 这一拍每个挨打的人在画面上多久后受击（跟出手命中帧和特效同步） */
+  private hitDelay = new Map<number, number>();
+  /** 这一拍每个出手的人打中的时刻（按位置对不上挨打的人时用；画面里的位置是这一拍走完以后的） */
+  private castDelay = new Map<number, number>();
   private ended = false;
   private started = false;
   /** 点地图走路的目的地（点了敌人就是敌人站的格）；摇杆、按键一动就取消 */
@@ -309,6 +315,8 @@ export class ActionScene extends Phaser.Scene {
 
   private play(ev: ActionEvent[]) {
     this.flashG.clear();
+    this.hitDelay.clear();
+    this.castDelay.clear();
     this.playEvents(ev);
   }
 
@@ -322,7 +330,8 @@ export class ActionScene extends Phaser.Scene {
     }
   }
 
-  private playEvent(e: ActionEvent) {
+  /** now：已经等过命中时刻，不再延后 */
+  private playEvent(e: ActionEvent, now = false) {
     const b = this.battle;
     {
       const u = 'uid' in e ? b.unit(e.uid) : undefined;
@@ -357,7 +366,7 @@ export class ActionScene extends Phaser.Scene {
           break;
         }
         case 'cast':
-          if (u) this.cast(u, e.skill, e.area, e.beats);
+          if (u) this.cast(u, e.skill, e.at, e.area);
           break;
         case 'warn':
           if (u) {
@@ -368,6 +377,11 @@ export class ActionScene extends Phaser.Scene {
           break;
         case 'hit': {
           if (!u) break;
+          const wait = now ? 0 : this.hitDelay.get(u.uid) ?? this.castDelay.get(e.by) ?? 0;
+          if (wait > 0) {
+            this.time.delayedCall(wait, () => this.playEvent(e, true));
+            break;
+          }
           sound.hurt(e.crit);
           this.float(u, String(e.damage), FLOAT_COLOR.damage);
           if (e.crit) this.float(u, '必杀', '#ffe060', 1);
@@ -389,8 +403,9 @@ export class ActionScene extends Phaser.Scene {
         case 'die': {
           const v = this.views.get(e.uid);
           if (!v) break;
-          v.bar.clear();
-          this.tweens.add({ targets: v.spr, alpha: 0, delay: 200, duration: 400, onComplete: () => v.spr.setVisible(false) });
+          const wait = this.hitDelay.get(e.uid) ?? Math.max(0, ...this.castDelay.values());
+          this.time.delayedCall(wait, () => v.bar.clear());
+          this.tweens.add({ targets: v.spr, alpha: 0, delay: 200 + wait, duration: 400, onComplete: () => v.spr.setVisible(false) });
           break;
         }
         case 'end':
@@ -410,28 +425,55 @@ export class ActionScene extends Phaser.Scene {
   }
 
   /** 出手：动作压到这一招占的拍数里播；作用格闪一下，按技能播特效 */
-  private cast(u: Unit, skill: SkillDef, area: Cell[], beats: number) {
+  private cast(u: Unit, skill: SkillDef, at: Cell, area: Cell[]) {
     const basic = skill === attackSkill(u, this.assets.data);
     sound.cast(skill.skillId, skill.type, basic);
     if (!basic && u.side === 'player') this.float(u, this.assets.tr(skill.name), '#ffffff');
     this.playOnce(u, ACTION.firstSkill + skill.group, skill);
     const color = u.side === 'player' ? 0xf0c040 : 0xff4030;
     for (const c of area) this.diamond(this.flashG, c, color, 0.35);
+    // 命中时刻：出手动作播到第一个命中帧（原版 HUM 帧号，45 ms 一帧）；有特效的再加上特效传到那一格的时间
+    const frames = skill.hits.filter((h) => h.frame > 0).map((h) => h.frame);
+    const hitMs = castSegmentMs(frames.length ? Math.min(...frames) : 1, skill);
     const fx = skillFx(skill);
-    if (!fx || basic) return;
-    const group = fx.directional ? fx.first + (u.facing & 3) : fx.first;
-    const anim = effectAnim(this, this.assets, group);
-    if (!anim) return;
-    sound.effect(group);
-    const cells = area.length > 16 ? area.filter((_, i) => i % Math.ceil(area.length / 16) === 0) : area;
-    cells.forEach((c, i) => {
-      this.time.delayedCall(i * 25, () => {
-        const p = cellToWorld(c.x, c.y);
-        const s = this.add.sprite(p.x, p.y, '__DEFAULT').setDepth(depthOf(c.x, c.y, 10));
-        s.play(anim);
-        s.anims.timeScale = 1.5;
-        s.once('animationcomplete', () => s.destroy());
-      });
+    const v = this.views.get(u.uid);
+    const delay = (ms: number) => Math.min(MAX_HIT_DELAY_MS, ms);
+    this.castDelay.set(u.uid, delay(hitMs));
+    if (!fx || basic || fx.atEnd || !v) {
+      for (const t of this.battle.units) if (area.some((c) => c.x === t.x && c.y === t.y)) this.hitDelay.set(t.uid, delay(hitMs));
+      return;
+    }
+    // 特效按原速播（负责人 2026-12-17），和正式战斗一样从施放点一圈圈往外、每格按几段接力（src/game/effects.ts）
+    const from = { x: u.x, y: u.y };
+    const hitAt = new Set(this.battle.units.filter((t) => t.alive && t.side !== u.side && area.some((c) => c.x === t.x && c.y === t.y)).map((t) => `${t.x},${t.y}`));
+    const spots = fxSpots(skill, from, at, area, (c) => hitAt.has(`${c.x},${c.y}`));
+    const dir = dirIndex(from, at, u.facing);
+    const triggers = this.assets.data.effectTriggers ?? [];
+    const chains = spots.map((sp) => ({ ...sp, chain: fxChain(fx, dir, hitAt.has(`${sp.cell.x},${sp.cell.y}`), triggers) }));
+    for (const t of this.battle.units) {
+      const sp = chains.find((x) => x.cell.x === t.x && x.cell.y === t.y);
+      if (sp) this.hitDelay.set(t.uid, delay(hitMs + (sp.ring + sp.chain.resolveFrame) * EFFECT_FRAME_MS));
+    }
+    const played = new Set<number>();
+    this.time.delayedCall(hitMs, () => {
+      for (const sp of chains)
+        for (const [pi, part] of sp.chain.parts.entries()) {
+          const anim = effectAnim(this, this.assets, part.group);
+          if (!anim) continue;
+          this.time.delayedCall((sp.ring + part.startFrame) * EFFECT_FRAME_MS, () => {
+            // 同一段特效的声音一拍只响一次（格子多时不叠成一片）
+            if (!(pi === 0 && fx.directional) && !played.has(part.group)) {
+              played.add(part.group);
+              sound.effect(part.group);
+            }
+            const p = cellToWorld(sp.cell.x, sp.cell.y);
+            const s = this.add.sprite(p.x, p.y, '__DEFAULT').setDepth(depthOf(sp.cell.x, sp.cell.y, 10));
+            if (skill.fxTint !== undefined) s.setTint(skill.fxTint);
+            s.play(anim);
+            s.once('animationcomplete', () => s.destroy());
+            this.time.delayedCall(4000, () => s.active && s.destroy());
+          });
+        }
     });
   }
 
