@@ -56,6 +56,18 @@ describe.skipIf(!has)('同步即时', () => {
     expect(Math.abs(e.x - p.x) + Math.abs(e.y - p.y)).toBe(1);
   });
 
+  it('好汉每拍慢慢回一点体力和气', () => {
+    const b = make(1);
+    const p = b.player;
+    p.hp = Math.floor(p.stats.maxHp / 2);
+    p.mp = 0;
+    const hp0 = p.hp;
+    for (let i = 0; i < 20; i++) b.beat({ kind: 'wait' });
+    expect(p.hp).toBeGreaterThan(hp0);
+    expect(p.hp - hp0).toBeLessThan(p.stats.maxHp * 0.05);
+    expect(p.mp).toBeGreaterThan(0);
+  });
+
   it('同一种子、同一串指令，结果一样', () => {
     const run = () => {
       const b = make(7);
