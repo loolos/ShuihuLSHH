@@ -246,7 +246,7 @@ export class ActionBattle {
 
   /**
    * 玩家一招的节奏：关卡写了就照写的；没写的按范围——普攻、单体、原地回旋一拍打完；
-   * 2–8 格后摇一拍；9 格以上前摇一拍（先亮格子，下一拍落下）。
+   * 要选落点的范围招后摇一拍；要选落点的招一律不蓄力（写了蓄力也折成收招），只有以自己为中心的招能蓄力。
    */
   moveTiming(slot: number): Required<MoveTiming> {
     const s0 = this.moves[slot];
@@ -274,8 +274,13 @@ export class ActionBattle {
       const [, hi] = castRange(this.player, s, this.data);
       const n = areaCells(this.board, this.player, s, { x: this.player.x, y: this.player.y }, this.player.facing).length;
       if (n <= 1 || hi <= 0) return {};
-      return n <= 8 ? { recovery: 1 } : { windup: 1 };
+      return { recovery: 1 };
     })();
+    // 要选落点的招（射程 ≥ 1）不蓄力：蓄一拍敌人就走开了，改成同样拍数的收招（负责人 2026-12-18）。
+    // 只有以自己为中心的招（射程 0）还能先亮金格蓄力
+    if (slot > 0 && (t.windup ?? 0) > 0 && castRange(this.player, s, this.data)[1] >= 1) {
+      return { windup: 0, recovery: (t.recovery ?? 0) + (t.windup ?? 0), stun: t.stun ?? 0 };
+    }
     return { windup: t.windup ?? 0, recovery: t.recovery ?? 0, stun: t.stun ?? 0 };
   }
 
