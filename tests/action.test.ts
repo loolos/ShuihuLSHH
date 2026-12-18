@@ -100,8 +100,12 @@ describe.skipIf(!has)('江湖快打', () => {
   });
 
   it('要选落点的招不蓄力：当场打中，打中的人晕几拍，蓄力折成收招', () => {
-    const b = makeAt(16); // 鲁智深：殺身成佛 晕 2（关卡写蓄 1 也一样折成收 1）
-    const slot = b.moves.findIndex((s) => s.name.startsWith('殺身成佛'));
+    // 武松：擒虎镇岳 晕 2；这里故意写成蓄 1，也一样折成收 1
+    const b = ActionBattle.fromStage(
+      compileStage(rt, { ...stage, units: stage.units.map((u) => (u.side === 'player' ? { ...u, class: 'wusong', level: stage.action!.level ?? u.level } : u)) }, files, { seed: 1 }),
+      { ...stage.action, moveTiming: { ...stage.action!.moveTiming, 擒虎镇岳: { windup: 1, stun: 2 } } },
+    );
+    const slot = b.moves.findIndex((s) => s.name.startsWith('擒虎镇岳'));
     expect(b.moveTiming(slot)).toMatchObject({ windup: 0, recovery: 1, stun: 2 });
     const e = foeInFront(b);
     b.player.mp = b.player.stats.maxMp;
