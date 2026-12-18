@@ -29,6 +29,8 @@ export interface TitleOptions {
   onJump: (value: string) => void;
   /** 水浒大富翁（src/game/fuweng/） */
   onFuweng?: () => void;
+  /** 江湖快打（docs/design/15.44.md） */
+  onAction?: () => void;
   /** 从游戏顶栏直接打开选关页时：「返回」/ Esc 回到游戏，不经过标题主菜单 */
   onBack?: () => void;
 }
@@ -137,6 +139,7 @@ export class TitleScreen {
     const lt = loadLevelTarget();
     const levels = this.button('等级调整', () => this.levels(), `己方 ${targetLabel(lt.player)} · 敌方 ${targetLabel(lt.enemy)}`);
     nav.append(start, load, jump);
+    if (this.o.onAction) nav.append(this.button('江湖快打', this.o.onAction, '动作模式：你走一格、出一招，全场一起动一拍'));
     if (this.o.onFuweng) nav.append(this.button('水浒大富翁', this.o.onFuweng, '小游戏：好汉们掷骰子买州县、收过路银'));
     nav.append(levels, clear);
     this.frame('menu', nav);

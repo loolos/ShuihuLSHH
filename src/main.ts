@@ -230,7 +230,7 @@ function startGame(assets: Assets) {
       p.entry !== 'mainline'
         ? ss.map((s) => ({ label: `${ss.length > 1 ? `${p.name}·${s.title}` : p.name}${packCleared(p.id).includes(s.id) ? ' ✓' : ''}`, value: packStageName(p.id, s.id), title: p.description }))
         : // 主线包里的独立外传（sideStory，如蹴鞠）
-          ss.filter((s) => s.sideStory).map((s) => ({ label: `${s.title}${packCleared(p.id).includes(s.id) ? ' ✓' : ''}`, value: packStageName(p.id, s.id), title: s.title })),
+          ss.filter((s) => s.sideStory && !s.action).map((s) => ({ label: `${s.title}${packCleared(p.id).includes(s.id) ? ' ✓' : ''}`, value: packStageName(p.id, s.id), title: s.title })),
     );
   const stageGroups = () => {
     const side = sideItems();
@@ -586,7 +586,7 @@ function startGame(assets: Assets) {
         setupEl.hidden = true;
         const { classId: pick } = await ui.pickHero(actionCards(rt, ids, level), loadActionPick(), { options: [], preset: 0 }, {
           title: `${stage.title} · 选一位好汉`,
-          hint: '江湖快打：你走一格、出一招，全场一起动一拍；你不动，谁都不动。招式朝人物面向放。手机：左下推球走路（或点地图走过去），右下按钮出招；电脑：点地图走过去，WASD 走（W 右上、D 右下、S 左下、A 左上），J 普攻，1–4 技能，空格回气，Q 吃药。',
+          hint: '江湖快打：你走一格、出一招，全场一起动一拍；你不动，谁都不动。招式朝人物面向放。手机：左下推球走路（或点地图走过去），右下按钮出招；电脑：点地图走过去，WASD 走（W 右上、D 右下、S 左下、A 左上），J 普攻，1–3 技能，空格回气，Q 吃药。',
         });
         if (ticket !== loading) return;
         saveActionPick(pick);
@@ -917,6 +917,8 @@ function startGame(assets: Assets) {
         location.href = location.pathname;
       },
       onJump: enter,
+      // 江湖快打（§15.44）：主选单上单独的模式，不在选关里（负责人 2026-12-18）
+      onAction: current === null ? () => enter(packStageName('mainline', 'action-trial')) : undefined,
       onFuweng: current === null ? () => {
         title.hide();
         fuweng.show({ from: '标题画面', onExit: () => {
