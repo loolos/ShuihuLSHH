@@ -46,6 +46,13 @@ export interface ActionRules {
   mpScale: number;
   /** 场地机关（负责人 2026-12-18）：酒缸、挡箭木栅、草垛 */
   props: ActionPropDef[];
+  /** 多关闯荡（负责人 2026-12-18）的强化：好汉伤害倍数、最大体力倍数、技能冷却少几拍、药包回复倍数 */
+  heroDamage: number;
+  heroHp: number;
+  cdCut: number;
+  dropHeal: number;
+  /** 多关闯荡带过来的体力（开场体力 = 最大体力 × 这个比例） */
+  startHp: number;
 }
 
 /** 一招的节奏：前摇几拍（站着不动、地上亮金格，落下时打格子里的人）、后摇几拍、打中的人晕几拍 */
@@ -142,6 +149,11 @@ export const DEFAULT_ACTION_RULES: ActionRules = {
   heroMoves: {},
   mpScale: 0.5,
   props: [],
+  heroDamage: 1,
+  heroHp: 1,
+  cdCut: 0,
+  dropHeal: 1,
+  startHp: 1,
 };
 
 /** 没写冷却的招：按原版气数，每 12 气一拍，3–10 拍 */
@@ -303,8 +315,8 @@ export class ActionBattle {
       if (d.kind !== 'grass') this.board.blocked[d.y * this.board.width + d.x] = 1;
     });
     for (const u of this.units) {
-      u.stats.maxHp = Math.round(u.stats.maxHp * this.rules.hpScale);
-      u.hp = u.stats.maxHp;
+      u.stats.maxHp = Math.round(u.stats.maxHp * this.rules.hpScale * (u === p ? this.rules.heroHp : 1));
+      u.hp = u === p ? Math.max(1, Math.round(u.stats.maxHp * Math.min(1, this.rules.startHp))) : u.stats.maxHp;
       u.mp = u.stats.maxMp;
       this.st.set(u.uid, { busy: 0, windup: null, ready: new Map(), awake: false, stunUntil: 0 });
     }
@@ -522,7 +534,7 @@ export class ActionBattle {
     this.hitProps(u, s, area, ev);
     for (const t of hit) {
       const r = rollAttack(u, t, s, this.rng, true);
-      const damage = Math.max(1, Math.round(r.damage * (u.side === 'enemy' ? this.rules.enemyDamage : 1)));
+      const damage = Math.max(1, Math.round(r.damage * (u.side === 'enemy' ? this.rules.enemyDamage : this.rules.heroDamage)));
       t.hp = Math.max(0, t.hp - damage);
       ev.push({ type: 'hit', uid: t.uid, by: u.uid, damage, crit: r.crit, hp: t.hp, stun: t.hp > 0 ? stun : 0 });
       if (t === this.player) this.stats.hurt++;
@@ -606,7 +618,8 @@ export class ActionBattle {
         p.mp -= this.mpCost(cmd.slot);
         const t = this.moveTiming(cmd.slot);
         // 冷却从出手这一拍算：cd 拍以后才能再按
-        if (t.cd > 0) this.cdUntil.set(cmd.slot, this.beatNo + t.cd);
+        const cd = t.cd > 0 ? Math.max(1, t.cd - this.rules.cdCut) : 0;
+        if (cd > 0) this.cdUntil.set(cmd.slot, this.beatNo + cd);
         // 分波的招：第一块照常（立刻打或蓄力后落），后面每拍落一块
         const bands = t.spread ? splitRings(p, area) : t.waves > 1 ? splitWaves(p, p.facing, area, t.waves) : [area];
         const more = (first: number, rest: Cell[][], swept?: Cell[], hitUids?: number[]): Windup => ({ skill: s, facing: p.facing, at, area: rest[0], rest: rest.slice(1), landAt: first, threat: false, stun: t.stun, knock: t.knock, origin: { x: p.x, y: p.y }, ...(t.spread ? { swept: swept ?? [], hitUids: hitUids ?? [] } : {}) });
@@ -880,7 +893,7 @@ export class ActionBattle {
     const i = this.items.findIndex((it) => it.x === p.x && it.y === p.y);
     if (i < 0) return;
     const [it] = this.items.splice(i, 1);
-    const gain = Math.min(p.stats.maxHp - p.hp, Math.ceil(p.stats.maxHp * it.heal));
+    const gain = Math.min(p.stats.maxHp - p.hp, Math.ceil(p.stats.maxHp * it.heal * this.rules.dropHeal));
     p.hp += gain;
     this.stats.pickups++;
     ev.push({ type: 'pickup', id: it.id, uid: p.uid, gain, hp: p.hp });

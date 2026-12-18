@@ -1,0 +1,260 @@
+{
+  "id": "action-yuanyang",
+  "title": "江湖快打·鸳鸯楼",
+  "sideStory": true,
+  "map": {
+    "custom": "guanfu"
+  },
+  "bgm": [
+    "tense",
+    "boss"
+  ],
+  "action": {
+    "level": 20,
+    "intro": "鸳鸯楼：夜入张都监府，院里的兵丁、楼上的弓手、张团练和张都监都在。打倒所有敌人。",
+    "props": [
+      {
+        "kind": "jar",
+        "x": 4,
+        "y": 14
+      },
+      {
+        "kind": "jar",
+        "x": 20,
+        "y": 15
+      },
+      {
+        "kind": "wall",
+        "x": 10,
+        "y": 17
+      },
+      {
+        "kind": "wall",
+        "x": 13,
+        "y": 17
+      },
+      {
+        "kind": "grass",
+        "x": 1,
+        "y": 19
+      },
+      {
+        "kind": "grass",
+        "x": 2,
+        "y": 19
+      },
+      {
+        "kind": "grass",
+        "x": 3,
+        "y": 19
+      },
+      {
+        "kind": "grass",
+        "x": 1,
+        "y": 21
+      },
+      {
+        "kind": "grass",
+        "x": 2,
+        "y": 21
+      },
+      {
+        "kind": "grass",
+        "x": 3,
+        "y": 21
+      },
+      {
+        "kind": "grass",
+        "x": 3,
+        "y": 20
+      },
+      {
+        "kind": "grass",
+        "x": 4,
+        "y": 20
+      }
+    ],
+    "heroes": []
+  },
+  "units": [
+    {
+      "id": "hero",
+      "class": "wusong",
+      "side": "player",
+      "x": 11,
+      "y": 22,
+      "level": 20,
+      "facing": 0
+    },
+    {
+      "id": "a1",
+      "class": 32,
+      "side": "enemy",
+      "x": 8,
+      "y": 12,
+      "level": 21,
+      "facing": 2
+    },
+    {
+      "id": "a2",
+      "class": 32,
+      "side": "enemy",
+      "x": 10,
+      "y": 12,
+      "level": 21,
+      "facing": 2
+    },
+    {
+      "id": "a3",
+      "class": 33,
+      "side": "enemy",
+      "x": 13,
+      "y": 12,
+      "level": 21,
+      "facing": 2
+    },
+    {
+      "id": "a4",
+      "class": 33,
+      "side": "enemy",
+      "x": 15,
+      "y": 12,
+      "level": 21,
+      "facing": 2
+    },
+    {
+      "id": "a5",
+      "class": 32,
+      "side": "enemy",
+      "x": 9,
+      "y": 13,
+      "level": 21,
+      "facing": 2
+    },
+    {
+      "id": "a6",
+      "class": 32,
+      "side": "enemy",
+      "x": 14,
+      "y": 13,
+      "level": 21,
+      "facing": 2
+    },
+    {
+      "id": "a7",
+      "class": 38,
+      "side": "enemy",
+      "x": 12,
+      "y": 13,
+      "level": 21,
+      "facing": 2,
+      "drop": 0.15
+    },
+    {
+      "id": "b1",
+      "class": 34,
+      "side": "enemy",
+      "x": 17,
+      "y": 8,
+      "level": 20,
+      "facing": 2
+    },
+    {
+      "id": "b2",
+      "class": 34,
+      "side": "enemy",
+      "x": 20,
+      "y": 8,
+      "level": 20,
+      "facing": 2
+    },
+    {
+      "id": "b3",
+      "class": "gongshou",
+      "side": "enemy",
+      "x": 19,
+      "y": 5,
+      "level": 21,
+      "facing": 2,
+      "drop": 0.15
+    },
+    {
+      "id": "t1",
+      "class": "zhangtuanlian",
+      "side": "enemy",
+      "x": 5,
+      "y": 4,
+      "level": 22,
+      "facing": 2,
+      "drop": 0.25
+    },
+    {
+      "id": "t2",
+      "class": 67,
+      "side": "enemy",
+      "x": 4,
+      "y": 5,
+      "level": 21,
+      "facing": 2,
+      "drop": 0.15
+    },
+    {
+      "id": "t3",
+      "class": 67,
+      "side": "enemy",
+      "x": 6,
+      "y": 5,
+      "level": 21,
+      "facing": 2,
+      "drop": 0.15
+    },
+    {
+      "id": "boss",
+      "class": "zhangdujian",
+      "side": "enemy",
+      "x": 16,
+      "y": 3,
+      "level": 23,
+      "facing": 2,
+      "bossMoves": [
+        {
+          "kind": "charge",
+          "name": "仗势冲撞",
+          "range": 4,
+          "power": 32,
+          "knock": 2,
+          "cd": 5
+        },
+        {
+          "kind": "stomp",
+          "name": "震怒顿足",
+          "range": 2,
+          "power": 22,
+          "stun": 1,
+          "cd": 6
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "class": 67,
+      "side": "enemy",
+      "x": 15,
+      "y": 4,
+      "level": 21,
+      "facing": 2,
+      "drop": 0.15
+    },
+    {
+      "id": "d2",
+      "class": 67,
+      "side": "enemy",
+      "x": 17,
+      "y": 4,
+      "level": 21,
+      "facing": 2,
+      "drop": 0.15
+    }
+  ],
+  "script": []
+}

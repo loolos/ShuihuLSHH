@@ -48,7 +48,7 @@ body.action-mode #rewind, body.action-mode #team-exp, body.action-mode #objectiv
 #action-ui .bar { height: 8px; background: #333; margin-top: 3px; border-radius: 2px; overflow: hidden; }
 #action-ui .bar > i { display: block; height: 100%; }
 #action-ui .intro { position: absolute; left: 50%; top: calc(var(--hud-h, 40px) + 8px); transform: translateX(-50%); max-width: min(560px, 60vw); background: #000000bb; color: #f1e6d0;
-  padding: 8px 12px; border-radius: 6px; font-size: 14px; line-height: 1.5; transition: opacity .6s; }
+  padding: 8px 12px; border-radius: 6px; font-size: 14px; line-height: 1.5; transition: opacity .6s; white-space: pre-line; }
 #action-ui .still { color: #9fd0ff; margin-left: 6px; }
 @media (max-width: 700px), (max-height: 500px) {
   #action-ui .btns { transform: scale(.82); transform-origin: right bottom; }

@@ -9,6 +9,8 @@ import { attackSkill } from '../src/rules/unit.ts';
 import { DATA, NodeFiles } from '../tools/sim-lib.ts';
 import { loadPackFromDisk } from '../tools/sim-pack.ts';
 import { simGame } from '../tools/sim-action.ts';
+import { advanceRun, newRun, offerUpgrades, runRules, UPGRADES } from '../src/rules/action/run.ts';
+import { DEFAULT_ACTION_RULES } from '../src/rules/action/engine.ts';
 
 const has = fs.existsSync(path.join(DATA, 'ShuiHu.exe'));
 describe.skipIf(!has)('江湖快打', () => {
@@ -399,6 +401,53 @@ describe.skipIf(!has)('江湖快打', () => {
       const b = make(3, h);
       simGame(b);
       expect(b.status).not.toBe('playing');
+    }
+  });
+
+  it('多关闯荡：三关连起来，后面的关能用第一关选的好汉打', () => {
+    expect(stage.action!.run).toEqual(['action-feiyunpu', 'action-yuanyang']);
+    for (const id of stage.action!.run!) {
+      const st = rt.stages.find((s) => s.id === id)!;
+      expect(st.action!.heroes).toEqual([]);
+      const b = ActionBattle.fromStage(compileStage(rt, { ...st, units: st.units.map((u) => (u.side === 'player' ? { ...u, class: 'likui' } : u)) }, files, { seed: 2 }), st.action);
+      expect(b.enemies.length).toBe(st.units.filter((u) => u.side === 'enemy').length);
+      simGame(b);
+      expect(b.status).not.toBe('playing');
+    }
+  });
+
+  it('多关闯荡：体力、药带到下一关（先回三成），强化叠在规则上', () => {
+    let run = newRun(['a', 'b', 'c'], 16, 5);
+    const hp = UPGRADES.find((u) => u.id === 'hp')!;
+    const cd = UPGRADES.find((u) => u.id === 'cd')!;
+    run = advanceRun(run, { hp: 0.4, potions: 2 }, hp);
+    expect(run.index).toBe(1);
+    expect(run.hp).toBeCloseTo(0.7);
+    expect(run.potions).toBe(2);
+    run = advanceRun(run, { hp: 0.9, potions: 1 }, cd);
+    expect(run.hp).toBe(1);
+    expect(run.picked).toEqual(['hp', 'cd']);
+    const rules = { ...stage.action!, ...runRules({ ...run, hp: 0.5 }, { ...DEFAULT_ACTION_RULES, ...stage.action! }) };
+    const plain = make(1);
+    const b = ActionBattle.fromStage(compileStage(rt, { ...stage, units: stage.units.map((u) => (u.side === 'player' ? { ...u, class: 'wusong' } : u)) }, files, { seed: 1 }), rules);
+    expect(b.player.stats.maxHp).toBe(Math.round(plain.player.stats.maxHp * 1.2));
+    expect(b.player.hp).toBe(Math.round(b.player.stats.maxHp * 0.5));
+    expect(b.potions).toBe(1);
+    // 招式纯熟：冷却少 1 拍
+    const slot = b.moves.findIndex((m, i) => i > 0 && plain.moveTiming(i).cd > 1);
+    b.player.mp = b.player.stats.maxMp;
+    b.beat({ kind: 'skill', slot });
+    expect(b.cooldown(slot)).toBe(plain.moveTiming(slot).cd - 1);
+  });
+
+  it('多关闯荡：三选一不重复；体力够多时不给「歇一歇脚」', () => {
+    let x = 0;
+    const rand = () => ((x = (x * 9301 + 49297) % 233280) / 233280);
+    for (let i = 0; i < 30; i++) {
+      const offers = offerUpgrades({ ...newRun(['a', 'b'], 1, 5), hp: 0.95 }, rand);
+      expect(offers.length).toBe(3);
+      expect(new Set(offers.map((u) => u.id)).size).toBe(3);
+      expect(offers.some((u) => u.id === 'rest')).toBe(false);
     }
   });
 });
