@@ -11,6 +11,8 @@ import { releaseSprites, spriteBytes } from './game/sprites.ts';
 import { PRISON_CART_TILES } from './game/prison-cart.ts';
 import { BattleScene, type BattleSceneData } from './game/BattleScene.ts';
 import { ActionScene, FX_FIRE, PROP_TILES, type ActionSceneData } from './game/action/ActionScene.ts';
+import { DEFAULT_ACTION_RULES } from './rules/action/engine.ts';
+import { advanceRun, newRun, offerUpgrades, RUN_REST_HEAL, runRules, UPGRADES, type RunState } from './rules/action/run.ts';
 import { FX_CHARGE, FX_HEAL } from './game/effects.ts';
 import { installSound } from './game/sound.ts';
 import { installTouchGuards } from './game/touch.ts';
@@ -562,6 +564,8 @@ function startGame(assets: Assets) {
     stungChapter = key;
     void music.sting('chapter');
   };
+  /** 江湖快打·多关闯荡（§15.44）：这一趟打到哪了；null = 下次进江湖快打重新选好汉 */
+  let actionRun: RunState | null = null;
   /** 外传（扩展包关卡，docs/game-design.md §15）：等级固定，不读写主线存档 */
   const runPack = async (value: string) => {
     const ref = parsePackValue(value);
@@ -582,14 +586,29 @@ function startGame(assets: Assets) {
       if (stage.action) {
         const act = stage.action;
         const level = act.level ?? 20;
+        const stageRules = { ...DEFAULT_ACTION_RULES, ...act };
+        // 多关闯荡：接着上一关打就不再选人；直接进了后面的关（重新整理页面）就从第一关打起
+        let run = actionRun && actionRun.stages[actionRun.index] === ref.stage ? actionRun : null;
+        if (!run && !act.heroes.length) {
+          const first = rt.stages.find((s) => s.action?.run?.includes(ref.stage));
+          actionRun = null;
+          if (first) return void runPack(packStageName(ref.pack, first.id));
+          throw new Error(`江湖快打关卡 ${ref.stage} 没有可选的好汉`);
+        }
         const ids = act.heroes.map((h) => (typeof h === 'number' ? h : rt.classIds.get(h))).filter((x): x is number => x !== undefined);
         setupEl.hidden = true;
-        const { classId: pick } = await ui.pickHero(actionCards(rt, ids, level), loadActionPick(), { options: [], preset: 0 }, {
+        const pick = run ? run.hero : (await ui.pickHero(actionCards(rt, ids, level), loadActionPick(), { options: [], preset: 0 }, {
           title: `${stage.title} · 选一位好汉`,
-          hint: '江湖快打：你走一格、出一招，全场一起动一拍；你不动，谁都不动。招式朝人物面向放。手机：左下推球走路（或点地图走过去），右下按钮出招；电脑：点地图走过去，WASD 走（W 右上、D 右下、S 左下、A 左上），J 普攻，1–3 技能，空格回气，Q 吃药。',
-        });
+          hint: '江湖快打：你走一格、出一招，全场一起动一拍；你不动，谁都不动。招式朝人物面向放。手机：左下推球走路（或点地图走过去），右下按钮出招；电脑：点地图走过去，WASD 走（W 右上、D 右下、S 左下、A 左上），J 普攻，1–3 技能，空格回气，Q 吃药。' + (act.run?.length ? `\n多关闯荡：连打 ${act.run.length + 1} 关，过一关挑一样强化，体力和药带到下一关。` : ''),
+        })).classId;
         if (ticket !== loading) return;
-        saveActionPick(pick);
+        if (!run) {
+          saveActionPick(pick);
+          run = actionRun = newRun([ref.stage, ...(act.run ?? [])], pick, stageRules.potions);
+        }
+        const thisRun = run;
+        const total = thisRun.stages.length;
+        const stageNo = thisRun.index + 1;
         setupEl.hidden = false;
         const st = { ...stage, units: stage.units.map((u) => (u.side === 'player' ? { ...u, class: pick, level } : u)) };
         freeStageMemory();
@@ -599,17 +618,34 @@ function startGame(assets: Assets) {
         packBgm = st.bgm ?? ['battle', 'rock'];
         void music.play(packBgm);
         launchAction({
-          assets: pa, map: stageMapName(st.map), rules: act, intro: act.intro,
+          assets: pa, map: stageMapName(st.map), rules: { ...act, ...runRules(thisRun, stageRules) },
+          intro: (total > 1 ? `【第 ${stageNo} 关 / 共 ${total} 关】${thisRun.picked.length ? `已有强化：${thisRun.picked.map((id) => UPGRADES.find((u) => u.id === id)?.name).join('、')}。` : ''}\n` : '') + (act.intro ?? ''),
           input: compileStage(rt, st, assets.files, { seed, text: assets.tr }),
-          onEnd: (won, text) => {
-            const again = { label: '再打一次', run: () => void runPack(value) };
+          onEnd: (won, text, left) => {
+            const home = { label: '回到标题', run: () => (location.href = location.pathname) };
+            // 再打一次 = 从第一关重新选人
+            const again = { label: total > 1 ? '从头再闯' : '再打一次', run: () => ((actionRun = null), void runPack(packStageName(ref.pack, thisRun.stages[0]))) };
             if (!won) {
+              actionRun = null;
               void music.play('defeat');
-              return ui.result(false, text, [again, { label: '回到标题', run: () => (location.href = location.pathname) }]);
+              return ui.result(false, total > 1 ? `${text}\n闯到第 ${stageNo} 关（共 ${total} 关）。` : text, [again, home]);
             }
             markPackCleared(ref.pack, ref.stage);
             void music.play('victory');
-            ui.result(true, text, [again, { label: '回到标题', run: () => (location.href = location.pathname) }], '试玩通关');
+            if (stageNo < total) {
+              const nextId = thisRun.stages[stageNo];
+              const nextTitle = rt.stages.find((s) => s.id === nextId)?.title ?? nextId;
+              const offers = offerUpgrades({ ...thisRun, hp: Math.min(1, left.hp + RUN_REST_HEAL) }, Math.random);
+              return ui.result(true, `${text}\n歇口气（回三成体力），挑一样强化，再去${nextTitle}。`, offers.map((u) => ({
+                label: u.name, note: u.note,
+                run: () => {
+                  actionRun = advanceRun(thisRun, left, u);
+                  void runPack(packStageName(ref.pack, nextId));
+                },
+              })), `第 ${stageNo} 关过了`);
+            }
+            actionRun = null;
+            ui.result(true, total > 1 ? `${text}\n${total} 关全部闯过！` : text, [again, home], total > 1 ? '闯荡成功' : '试玩通关');
           },
         });
         const u = new URL(location.href);

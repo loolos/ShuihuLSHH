@@ -334,7 +334,13 @@ export interface PackStageJson {
    * heroes = 选将面板里可选的好汉（职业号或本包职业 id），level = 他们的等级，intro = 开场说明；其余是 ActionRules 的数值。
    * units 里 side 为 player 的那一个换成玩家选的好汉。
    */
-  action?: Partial<import('../rules/action/engine.ts').ActionRules> & { heroes: (number | string)[]; level?: number; intro?: string };
+  action?: Partial<import('../rules/action/engine.ts').ActionRules> & {
+    heroes: (number | string)[];
+    level?: number;
+    intro?: string;
+    /** 多关闯荡（负责人 2026-12-18）：这一关打完接着打哪几关（同一个包的关卡号）；后面的关 heroes 留空，用第一关选的好汉 */
+    run?: string[];
+  };
   /** 主线包里的独立外传【新】：不进章节表，列在选关的「外传」组，等级固定、不碰主线存档（蹴鞠） */
   sideStory?: boolean;
   /**

@@ -16,6 +16,7 @@
     "rock"
   ],
   "action": {
+    "run": ["action-feiyunpu", "action-yuanyang"],
     "heroes": [
       "wusong",
       16,

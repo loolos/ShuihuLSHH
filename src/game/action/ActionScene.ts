@@ -49,7 +49,8 @@ export interface ActionSceneData {
   input: StageInput;
   rules?: Partial<ActionRules>;
   intro?: string;
-  onEnd: (won: boolean, text: string) => void;
+  /** left：剩下的体力比例、药（多关闯荡带到下一关） */
+  onEnd: (won: boolean, text: string, left: { hp: number; potions: number }) => void;
 }
 
 const SIDE_COLOR = { player: 0x6fbf5a, ally: 0x2e6e3e, enemy: 0xd0603e } as const;
@@ -572,6 +573,7 @@ export class ActionScene extends Phaser.Scene {
         }
         case 'end':
           this.ended = true;
+          this.controls.hideIntro();
           this.anims.resumeAll();
           sound.sfx(e.result === 'won' ? 'm12' : 'm05', e.result === 'won' ? 'win' : 'lose');
           this.time.delayedCall(900, () => {
@@ -579,7 +581,7 @@ export class ActionScene extends Phaser.Scene {
             const text = e.result === 'won'
               ? `打倒了全部敌人！用了 ${b.beatNo} 拍，挨打 ${s.hurt} 下，躲开红格 ${s.dodged} 次。`
               : `${b.player.name}倒下了。打倒 ${s.kills} 人，还剩 ${b.enemies.length} 人。`;
-            this.data0.onEnd(e.result === 'won', text);
+            this.data0.onEnd(e.result === 'won', text, { hp: b.player.hp / b.player.stats.maxHp, potions: b.potions });
           });
           break;
       }

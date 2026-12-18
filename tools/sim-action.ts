@@ -1,9 +1,11 @@
 // 江湖快打（§15.44）试打：玩家交给一个简单的 AI（躲红格、低血吃药、能打就打、没气回气、朝最近的敌人走），
 // 每位可选的好汉打 N 局，打印胜率、平均拍数、剩余体力。用来调关卡 action 字段的数值。
-// 用法：node --experimental-transform-types tools/sim-action.ts [局数] [关卡 id，默认 action-trial]
+// 用法：node --experimental-transform-types tools/sim-action.ts [局数] [关卡 id，默认 action-trial；run = 多关闯荡从头连打]
 import { compileStage } from '../src/packs/build.ts';
 import { loadGameData } from '../src/rules/load.ts';
-import { ActionBattle } from '../src/rules/action/engine.ts';
+import { ActionBattle, DEFAULT_ACTION_RULES } from '../src/rules/action/engine.ts';
+import { advanceRun, newRun, offerUpgrades, RUN_REST_HEAL, runRules } from '../src/rules/action/run.ts';
+import type { PackStageJson } from '../src/packs/types.ts';
 import { DIRS } from '../src/rules/unit.ts';
 import { DATA, NodeFiles } from './sim-lib.ts';
 import { loadPackFromDisk } from './sim-pack.ts';
@@ -55,20 +57,49 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const id = process.argv[3] ?? 'action-trial';
   const files = new NodeFiles(DATA);
   const rt = loadPackFromDisk('mainline', loadGameData(files));
-  const stage = rt.stages.find((s) => s.id === id);
-  if (!stage?.action) throw new Error(`没有江湖快打关卡 ${id}`);
-  for (const hero of stage.action.heroes) {
-    let wins = 0, beats = 0, hp = 0, picks = 0, name = '';
-    for (let seed = 1; seed <= n; seed++) {
-      const st = { ...stage, units: stage.units.map((u) => (u.side === 'player' ? { ...u, class: hero, level: stage.action!.level ?? u.level } : u)) };
-      const b = ActionBattle.fromStage(compileStage(rt, st, files, { seed }), stage.action);
-      name = b.player.name;
-      simGame(b);
-      if (b.status === 'won') wins++;
-      beats += b.beatNo;
-      hp += b.player.hp / b.player.stats.maxHp;
-      picks += b.stats.pickups;
+  const first = rt.stages.find((s) => s.action?.run?.length)!;
+  const heroesOf = (st: PackStageJson) => (st.action!.heroes.length ? st.action!.heroes : first.action!.heroes);
+  const setHero = (st: PackStageJson, hero: number | string) => ({ ...st, units: st.units.map((u) => (u.side === 'player' ? { ...u, class: hero, level: st.action!.level ?? u.level } : u)) });
+  if (id === 'run') {
+    // 多关闯荡：每位好汉从第一关连打到底，关间随机挑一样强化（和玩家看到的三选一一样随机）
+    const ids = [first.id, ...first.action!.run!];
+    for (const hero of first.action!.heroes) {
+      const reach = ids.map(() => 0);
+      let name = '';
+      for (let seed = 1; seed <= n; seed++) {
+        let rand = seed * 7919;
+        const rnd = () => ((rand = (rand * 48271) % 2147483647) / 2147483647);
+        let run = newRun(ids, 0, { ...DEFAULT_ACTION_RULES, ...first.action! }.potions);
+        for (let i = 0; i < ids.length; i++) {
+          const stage = rt.stages.find((s) => s.id === ids[i])!;
+          const rules = { ...stage.action!, ...runRules(run, { ...DEFAULT_ACTION_RULES, ...stage.action! }) };
+          const b = ActionBattle.fromStage(compileStage(rt, setHero(stage, hero), files, { seed: seed * 31 + i }), rules);
+          name = b.player.name;
+          simGame(b);
+          if (b.status !== 'won') break;
+          reach[i]++;
+          const left = { hp: b.player.hp / b.player.stats.maxHp, potions: b.potions };
+          const offers = offerUpgrades({ ...run, hp: Math.min(1, left.hp + RUN_REST_HEAL) }, rnd);
+          run = advanceRun(run, left, offers[Math.floor(rnd() * offers.length)]);
+        }
+      }
+      console.log(`${name}：${ids.map((x, i) => `过第 ${i + 1} 关 ${reach[i]}/${n}`).join('，')}`);
     }
-    console.log(`${name}：胜 ${wins}/${n}，平均 ${Math.round(beats / n)} 拍，剩体力 ${Math.round((hp / n) * 100)}%，捡药包 ${(picks / n).toFixed(1)}`);
+  } else {
+    const stage = rt.stages.find((s) => s.id === id);
+    if (!stage?.action) throw new Error(`没有江湖快打关卡 ${id}`);
+    for (const hero of heroesOf(stage)) {
+      let wins = 0, beats = 0, hp = 0, picks = 0, name = '';
+      for (let seed = 1; seed <= n; seed++) {
+        const b = ActionBattle.fromStage(compileStage(rt, setHero(stage, hero), files, { seed }), stage.action);
+        name = b.player.name;
+        simGame(b);
+        if (b.status === 'won') wins++;
+        beats += b.beatNo;
+        hp += b.player.hp / b.player.stats.maxHp;
+        picks += b.stats.pickups;
+      }
+      console.log(`${name}：胜 ${wins}/${n}，平均 ${Math.round(beats / n)} 拍，剩体力 ${Math.round((hp / n) * 100)}%，捡药包 ${(picks / n).toFixed(1)}`);
+    }
   }
 }

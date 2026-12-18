@@ -1,0 +1,262 @@
+{
+  "id": "action-feiyunpu",
+  "title": "江湖快打·飞云浦",
+  "sideStory": true,
+  "map": {
+    "custom": "dukou"
+  },
+  "bgm": [
+    "battle2",
+    "rock"
+  ],
+  "action": {
+    "level": 20,
+    "intro": "飞云浦：公差押着你走到浦边，两头埋伏的打手、弓手、兵马都监一齐杀出。打倒所有敌人。",
+    "props": [
+      {
+        "kind": "jar",
+        "x": 16,
+        "y": 7
+      },
+      {
+        "kind": "jar",
+        "x": 18,
+        "y": 14
+      },
+      {
+        "kind": "wall",
+        "x": 23,
+        "y": 8
+      },
+      {
+        "kind": "wall",
+        "x": 23,
+        "y": 13
+      },
+      {
+        "kind": "grass",
+        "x": 9,
+        "y": 7
+      },
+      {
+        "kind": "grass",
+        "x": 10,
+        "y": 7
+      },
+      {
+        "kind": "grass",
+        "x": 11,
+        "y": 7
+      },
+      {
+        "kind": "grass",
+        "x": 10,
+        "y": 8
+      },
+      {
+        "kind": "grass",
+        "x": 16,
+        "y": 12
+      },
+      {
+        "kind": "grass",
+        "x": 17,
+        "y": 12
+      },
+      {
+        "kind": "grass",
+        "x": 18,
+        "y": 12
+      },
+      {
+        "kind": "grass",
+        "x": 17,
+        "y": 13
+      },
+      {
+        "kind": "grass",
+        "x": 19,
+        "y": 13
+      }
+    ],
+    "heroes": []
+  },
+  "units": [
+    {
+      "id": "hero",
+      "class": "wusong",
+      "side": "player",
+      "x": 2,
+      "y": 10,
+      "level": 20,
+      "facing": 3
+    },
+    {
+      "id": "a1",
+      "class": 32,
+      "side": "enemy",
+      "x": 13,
+      "y": 8,
+      "level": 19,
+      "facing": 1
+    },
+    {
+      "id": "a2",
+      "class": 32,
+      "side": "enemy",
+      "x": 13,
+      "y": 13,
+      "level": 19,
+      "facing": 1
+    },
+    {
+      "id": "a3",
+      "class": 32,
+      "side": "enemy",
+      "x": 14,
+      "y": 9,
+      "level": 19,
+      "facing": 1
+    },
+    {
+      "id": "a4",
+      "class": 32,
+      "side": "enemy",
+      "x": 14,
+      "y": 12,
+      "level": 19,
+      "facing": 1
+    },
+    {
+      "id": "a5",
+      "class": 38,
+      "side": "enemy",
+      "x": 15,
+      "y": 10,
+      "level": 20,
+      "facing": 1,
+      "drop": 0.15
+    },
+    {
+      "id": "b1",
+      "class": 32,
+      "side": "enemy",
+      "x": 24,
+      "y": 9,
+      "level": 20,
+      "facing": 1
+    },
+    {
+      "id": "b2",
+      "class": 32,
+      "side": "enemy",
+      "x": 24,
+      "y": 12,
+      "level": 20,
+      "facing": 1
+    },
+    {
+      "id": "b3",
+      "class": 32,
+      "side": "enemy",
+      "x": 25,
+      "y": 10,
+      "level": 20,
+      "facing": 1
+    },
+    {
+      "id": "b4",
+      "class": 32,
+      "side": "enemy",
+      "x": 25,
+      "y": 11,
+      "level": 20,
+      "facing": 1
+    },
+    {
+      "id": "b5",
+      "class": 34,
+      "side": "enemy",
+      "x": 26,
+      "y": 8,
+      "level": 19,
+      "facing": 1
+    },
+    {
+      "id": "b6",
+      "class": 34,
+      "side": "enemy",
+      "x": 27,
+      "y": 10,
+      "level": 19,
+      "facing": 1
+    },
+    {
+      "id": "b7",
+      "class": 34,
+      "side": "enemy",
+      "x": 26,
+      "y": 13,
+      "level": 19,
+      "facing": 1
+    },
+    {
+      "id": "b8",
+      "class": "gongshou",
+      "side": "enemy",
+      "x": 28,
+      "y": 11,
+      "level": 20,
+      "facing": 1,
+      "drop": 0.15
+    },
+    {
+      "id": "boss",
+      "class": "guanbing-chief",
+      "side": "enemy",
+      "x": 26,
+      "y": 2,
+      "level": 21,
+      "facing": 2,
+      "bossMoves": [
+        {
+          "kind": "charge",
+          "name": "横刀冲阵",
+          "range": 4,
+          "power": 30,
+          "knock": 2,
+          "cd": 5
+        },
+        {
+          "kind": "stomp",
+          "name": "大刀扫地",
+          "range": 2,
+          "power": 22,
+          "stun": 1,
+          "cd": 6
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "class": 65,
+      "side": "enemy",
+      "x": 25,
+      "y": 3,
+      "level": 20,
+      "facing": 2,
+      "drop": 0.15
+    },
+    {
+      "id": "c2",
+      "class": 65,
+      "side": "enemy",
+      "x": 28,
+      "y": 3,
+      "level": 20,
+      "facing": 2,
+      "drop": 0.15
+    }
+  ],
+  "script": []
+}
