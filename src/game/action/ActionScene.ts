@@ -26,8 +26,8 @@ import { ActionControls } from './controls.ts';
 export const ACT_BEAT_MS = 1000;
 
 /** 按钮上的节奏提示：蓄（前摇）、收（后摇）、晕 N、退 N（击退） */
-function timingTag(t: { windup: number; recovery: number; stun: number; knock: number; waves: number }): string {
-  return [t.windup ? '蓄' : '', t.waves > 1 ? `${t.waves}波` : '', t.recovery ? '收' : '', t.stun ? `晕${t.stun}` : '', t.knock ? `退${t.knock}` : ''].filter(Boolean).join('');
+function timingTag(t: { windup: number; recovery: number; stun: number; knock: number; waves: number; spread: boolean }): string {
+  return [t.windup ? '蓄' : '', t.spread ? '扩' : t.waves > 1 ? `${t.waves}波` : '', t.recovery ? '收' : '', t.stun ? `晕${t.stun}` : '', t.knock ? `退${t.knock}` : ''].filter(Boolean).join('');
 }
 export const WALK_BEAT_MS = 500;
 /** 特别长的动作（超过这个）才压缩 */
@@ -417,7 +417,7 @@ export class ActionScene extends Phaser.Scene {
           break;
         }
         case 'cast':
-          if (u) this.cast(u, e.skill, e.at, e.area);
+          if (u) this.cast(u, e.skill, e.at, e.area, e.wave);
           break;
         case 'warn':
           if (u) {
@@ -536,26 +536,31 @@ export class ActionScene extends Phaser.Scene {
   }
 
   /** 出手：动作压到这一招占的拍数里播；作用格闪一下，按技能播特效 */
-  private cast(u: Unit, skill: SkillDef, at: Cell, area: Cell[]) {
+  /** wave = 分波招后面的一波：人不再出手，只从当初出手的格子往外放特效 */
+  private cast(u: Unit, skill: SkillDef, at: Cell, area: Cell[], wave?: Cell) {
     const basic = skill === attackSkill(u, this.assets.data);
-    sound.cast(skill.skillId, skill.type, basic);
-    if (!basic && u.side === 'player') this.float(u, this.assets.tr(skill.name), '#ffffff');
-    this.playOnce(u, ACTION.firstSkill + skill.group, skill);
-    const color = u.side === 'player' ? 0xf0c040 : 0xff4030;
-    for (const c of area) this.diamond(this.flashG, c, color, 0.35);
+    if (!wave) {
+      sound.cast(skill.skillId, skill.type, basic);
+      if (!basic && u.side === 'player') this.float(u, this.assets.tr(skill.name), '#ffffff');
+      this.playOnce(u, ACTION.firstSkill + skill.group, skill);
+    }
+    // 这一拍正在打的格子亮一下再淡掉（负责人 2026-12-18：要看得出正在打哪些格子）
+    const g = this.add.graphics().setDepth(-0.85);
+    for (const c of area) this.diamond(g, c, u.side === 'player' ? 0xfff0b0 : 0xff6040, 0.55, true);
+    this.tweens.add({ targets: g, alpha: 0, delay: 250, duration: 500, onComplete: () => g.destroy() });
     // 命中时刻：出手动作播到第一个命中帧（原版 HUM 帧号，45 ms 一帧）；有特效的再加上特效传到那一格的时间
     const frames = skill.hits.filter((h) => h.frame > 0).map((h) => h.frame);
-    const hitMs = castSegmentMs(frames.length ? Math.min(...frames) : 1, skill);
+    const hitMs = wave ? 0 : castSegmentMs(frames.length ? Math.min(...frames) : 1, skill);
     const fx = skillFx(skill);
     const v = this.views.get(u.uid);
     const delay = (ms: number) => Math.min(MAX_HIT_DELAY_MS, ms);
-    this.castDelay.set(u.uid, delay(hitMs));
+    if (!wave) this.castDelay.set(u.uid, delay(hitMs));
     if (!fx || basic || fx.atEnd || !v) {
       for (const t of this.battle.units) if (area.some((c) => c.x === t.x && c.y === t.y)) this.hitDelay.set(t.uid, delay(hitMs));
       return;
     }
     // 特效按原速播（负责人 2026-12-17），和正式战斗一样从施放点一圈圈往外、每格按几段接力（src/game/effects.ts）
-    const from = { x: u.x, y: u.y };
+    const from = wave ?? { x: u.x, y: u.y };
     const hitAt = new Set(this.battle.units.filter((t) => t.alive && t.side !== u.side && area.some((c) => c.x === t.x && c.y === t.y)).map((t) => `${t.x},${t.y}`));
     const spots = fxSpots(skill, from, at, area, (c) => hitAt.has(`${c.x},${c.y}`));
     const dir = dirIndex(from, at, u.facing);

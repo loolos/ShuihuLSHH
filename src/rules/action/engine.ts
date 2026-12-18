@@ -57,6 +57,14 @@ export interface MoveTiming {
   knock?: number;
   /** 分几波打：范围按离出手者的远近切成几块，从前往后每拍落一块（负责人 2026-12-17：连珠飞星分 4 块） */
   waves?: number;
+  /** 从自己脚下一圈圈往外扩：每拍外扩一格，扩到的人挨打（扩过的圈里每人只挨一次；负责人 2026-12-18：回风返火破阵） */
+  spread?: boolean;
+}
+
+/** 按离 from 的步数切成一圈一圈（近的在前） */
+export function splitRings(from: Cell, area: Cell[]): Cell[][] {
+  const d = (c: Cell) => Math.abs(c.x - from.x) + Math.abs(c.y - from.y);
+  return [...new Set(area.map(d))].sort((a, b) => a - b).map((r) => area.filter((c) => d(c) === r));
 }
 
 /** 把范围按沿朝向的远近切成 n 块（同一排不拆开），近的在前 */
@@ -112,7 +120,7 @@ export type ActionEvent =
   | { type: 'move'; uid: number; from: Cell; to: Cell; facing: number }
   | { type: 'face'; uid: number; facing: number }
   /** 出手（玩家、不预警的敌招在这一拍立刻结算；预警的招在落下那一拍发） beats = 这一招占几拍，画面按它放慢 / 加快出手动作 */
-  | { type: 'cast'; uid: number; skill: SkillDef; facing: number; at: Cell; area: Cell[]; beats: number }
+  | { type: 'cast'; uid: number; skill: SkillDef; facing: number; at: Cell; area: Cell[]; beats: number; wave?: Cell }
   /** 敌人起手（红格），landAt = 第几拍落下 */
   | { type: 'warn'; uid: number; skill: SkillDef; facing: number; at: Cell; area: Cell[]; landAt: number }
   /** stun = 打中后晕几拍（0 = 不晕） */
@@ -142,6 +150,11 @@ interface Windup {
   rest?: Cell[][];
   /** 箭：area 是整条线（画红格用），落下时射中线上第一个对手 */
   line?: Cell[];
+  /** 分波的招：出手时站的格子（后面几波从这里往外推，人已经走开了也一样） */
+  origin?: Cell;
+  /** 往外扩的招：已经扩过的格子和挨过的人（扩过的圈里还站着没挨的人也打，挨过的不再打） */
+  swept?: Cell[];
+  hitUids?: number[];
 }
 
 interface ActorState {
@@ -204,6 +217,8 @@ export class ActionBattle {
   stats = { hurt: 0, dodged: 0, kills: 0, pickups: 0 };
   /** 地上的小药包 */
   items: ActionItem[] = [];
+  /** 已经放出去、还在往前推的后几波（出手的人不用站着等） */
+  private volleys: { uid: number; w: Windup }[] = [];
   private nextItem = 1;
   private dropOf = new Map<number, number>();
   private regenHp = 0;
@@ -258,7 +273,7 @@ export class ActionBattle {
     return this.units.flatMap((u) => {
       const w = this.st.get(u.uid)?.windup;
       return u.alive && w ? [{ uid: u.uid, w }] : [];
-    });
+    }).concat(this.volleys);
   }
   /** 这个人这一拍还晕着 */
   stunned(uid: number): boolean {
@@ -273,7 +288,7 @@ export class ActionBattle {
     const s0 = this.moves[slot];
     const t0 = this.baseTiming(slot);
     const set = slot === 0 ? undefined : this.rules.moveTiming[moveKey(s0.name)];
-    return { ...t0, knock: set?.knock ?? 0, waves: Math.max(1, set?.waves ?? 1), cd: slot === 0 ? 0 : (this.rules.moveTiming[moveKey(s0.name)]?.cd ?? defaultCd(s0.mpCost)) };
+    return { ...t0, knock: set?.knock ?? 0, waves: Math.max(1, set?.waves ?? 1), spread: !!set?.spread, cd: slot === 0 ? 0 : (this.rules.moveTiming[moveKey(s0.name)]?.cd ?? defaultCd(s0.mpCost)) };
   }
 
   /** 这一招要多少气（原版气数 × mpScale，普攻不要气） */
@@ -287,7 +302,7 @@ export class ActionBattle {
     return Math.max(0, (this.cdUntil.get(slot) ?? 0) - this.beatNo);
   }
 
-  private baseTiming(slot: number): Omit<Required<MoveTiming>, 'cd' | 'knock' | 'waves'> {
+  private baseTiming(slot: number): Omit<Required<MoveTiming>, 'cd' | 'knock' | 'waves' | 'spread'> {
     const s = this.moves[slot];
     const set = this.rules.moveTiming[moveKey(s.name)];
     const t: MoveTiming = set ?? (() => {
@@ -371,8 +386,9 @@ export class ActionBattle {
   }
 
   /** 打一招：按现在的位置结算作用格里的对手 */
-  private strike(u: Unit, s: SkillDef, area: Cell[], ev: ActionEvent[], stun = 0, knock = 0) {
-    for (const t of this.foesIn(u, area)) {
+  private strike(u: Unit, s: SkillDef, area: Cell[], ev: ActionEvent[], stun = 0, knock = 0, skip: number[] = []): Unit[] {
+    const hit = this.foesIn(u, area).filter((t) => !skip.includes(t.uid));
+    for (const t of hit) {
       const r = rollAttack(u, t, s, this.rng, true);
       const damage = Math.max(1, Math.round(r.damage * (u.side === 'enemy' ? this.rules.enemyDamage : 1)));
       t.hp = Math.max(0, t.hp - damage);
@@ -395,6 +411,7 @@ export class ActionBattle {
         this.dropItem(t, ev);
       }
     }
+    return hit;
   }
 
   /**
@@ -457,18 +474,19 @@ export class ActionBattle {
         // 冷却从出手这一拍算：cd 拍以后才能再按
         if (t.cd > 0) this.cdUntil.set(cmd.slot, this.beatNo + t.cd);
         // 分波的招：第一块照常（立刻打或蓄力后落），后面每拍落一块
-        const bands = t.waves > 1 ? splitWaves(p, p.facing, area, t.waves) : [area];
-        const more = (first: number, rest: Cell[][]): Windup => ({ skill: s, facing: p.facing, at, area: rest[0], rest: rest.slice(1), landAt: first, threat: false, stun: t.stun, knock: t.knock });
+        const bands = t.spread ? splitRings(p, area) : t.waves > 1 ? splitWaves(p, p.facing, area, t.waves) : [area];
+        const more = (first: number, rest: Cell[][], swept?: Cell[], hitUids?: number[]): Windup => ({ skill: s, facing: p.facing, at, area: rest[0], rest: rest.slice(1), landAt: first, threat: false, stun: t.stun, knock: t.knock, origin: { x: p.x, y: p.y }, ...(t.spread ? { swept: swept ?? [], hitUids: hitUids ?? [] } : {}) });
         if (t.windup > 0) {
           // 前摇：先亮格子，站着蓄力，第 windup 拍落下（打那时站在格子里的人）
           ps.windup = more(this.beatNo + t.windup, bands);
           ev.push({ type: 'warn', uid: p.uid, skill: s, facing: p.facing, at, area, landAt: ps.windup.landAt });
         } else {
           ev.push({ type: 'cast', uid: p.uid, skill: s, facing: p.facing, at, area: bands[0], beats: bands.length > 1 ? 1 : 1 + t.recovery });
-          this.strike(p, s, bands[0], ev, t.stun, t.knock);
-          if (bands.length > 1) ps.windup = more(this.beatNo + 1, bands.slice(1));
+          const hit = this.strike(p, s, bands[0], ev, t.stun, t.knock);
+          // 后几波自己往前推，一拍一块；好汉下一拍就能动（负责人 2026-12-18）
+          if (bands.length > 1) this.volleys.push({ uid: p.uid, w: more(this.beatNo + 1, bands.slice(1), bands[0], hit.map((x) => x.uid)) });
         }
-        ps.busy = t.windup + (bands.length - 1) + t.recovery;
+        ps.busy = t.windup + t.recovery;
         fresh.add(p);
       } else if (cmd.kind === 'charge') {
         const gain = Math.min(p.stats.maxMp - p.mp, Math.ceil(p.stats.maxMp * this.rules.qiRestore));
@@ -541,7 +559,8 @@ export class ActionBattle {
       const us = this.st.get(u.uid)!;
       const w = us.windup;
       if (!u.alive || !w || w.landAt > this.beatNo) continue;
-      us.windup = w.rest?.length ? { ...w, area: w.rest[0], rest: w.rest.slice(1), landAt: this.beatNo + 1 } : null;
+      us.windup = null;
+      if (w.rest?.length) this.volleys.push({ uid: u.uid, w: { ...w, area: w.rest[0], rest: w.rest.slice(1), landAt: this.beatNo + 1 } });
       const before = this.stats.hurt;
       let at = w.at, area = w.area;
       if (w.line) {
@@ -555,6 +574,19 @@ export class ActionBattle {
       // 敌人预警的普攻（弓箭手的箭）落下后收一拍，和不预警的普攻一样每 3 拍最多打一次
       if (u.side === 'enemy' && w.skill === attackSkill(u, this.data)) us.busy = Math.max(us.busy, this.rules.enemyAttackBeats - this.rules.warnBeats);
       if (w.threat && p.alive && this.stats.hurt === before) this.stats.dodged++;
+    }
+
+    // 4b. 放出去的后几波往前推一块（这一拍刚放出的下一拍才落）
+    for (const v of this.volleys.filter((x) => x.w.landAt <= this.beatNo)) {
+      const u = this.unit(v.uid);
+      this.volleys.splice(this.volleys.indexOf(v), 1);
+      if (!u) continue;
+      const w = v.w;
+      ev.push({ type: 'cast', uid: u.uid, skill: w.skill, facing: w.facing, at: w.at, area: w.area, beats: 1, wave: w.origin ?? { x: u.x, y: u.y } });
+      // 往外扩的：扩过的圈里还站着没挨过的人也打（往里走躲不开），挨过的不再打
+      const swept = w.swept ? [...w.swept, ...w.area] : undefined;
+      const hit = this.strike(u, w.skill, swept ?? w.area, ev, w.stun, w.knock, w.hitUids ?? []);
+      if (w.rest?.length) this.volleys.push({ uid: v.uid, w: { ...w, area: w.rest[0], rest: w.rest.slice(1), landAt: this.beatNo + 1, ...(swept ? { swept, hitUids: [...(w.hitUids ?? []), ...hit.map((x) => x.uid)] } : {}) } });
     }
 
     // 5. 好汉慢慢回体力和气（零头攒着，不显示飘字）
