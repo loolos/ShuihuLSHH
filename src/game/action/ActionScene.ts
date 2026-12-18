@@ -133,7 +133,7 @@ export class ActionScene extends Phaser.Scene {
     const skills = b.units.map((u) => ({ classId: u.classId, skills: [attackSkill(u, this.assets.data), ...learnedSkills(u, this.assets.data)] }));
     void prefetchSkills(this.assets, skills);
     const all = skills.flatMap((x) => x.skills);
-    sound.preload(['46', '44', 'm12', 'm05', ...sound.skillSounds(all), ...all.flatMap((s) => fxGroups(s)).map((g) => String(g + 1))]);
+    sound.preload(['46', '44', 'm12', 'm05', 'm09', ...sound.skillSounds(all), ...all.flatMap((s) => fxGroups(s)).map((g) => String(g + 1))]);
     for (const u of b.units) this.spawn(u);
 
     const cam = this.cameras.main;
@@ -387,6 +387,7 @@ export class ActionScene extends Phaser.Scene {
         case 'move': {
           const v = this.views.get(e.uid);
           if (!v || !u) break;
+          if (u === this.battle.player) sound.sfx('m09'); // 主角走一格响一声脚步（原版开始移动的声音）
           // 上一个动作还没播完就开始走：截停
           this.cut(v);
           this.tweens.killTweensOf(v.spr);

@@ -99,10 +99,27 @@ describe.skipIf(!has)('江湖快打', () => {
     expect(b.playerBusy).toBe(false);
   });
 
-  it('前摇的招先亮格子、下一拍落下，打中的人晕几拍', () => {
-    const b = makeAt(16); // 鲁智深：殺身成佛 前摇 1、晕 2
+  it('要选落点的招不蓄力：当场打中，打中的人晕几拍，蓄力折成收招', () => {
+    const b = makeAt(16); // 鲁智深：殺身成佛 晕 2（关卡写蓄 1 也一样折成收 1）
     const slot = b.moves.findIndex((s) => s.name.startsWith('殺身成佛'));
-    expect(b.moveTiming(slot)).toMatchObject({ windup: 1, recovery: 0, stun: 2 });
+    expect(b.moveTiming(slot)).toMatchObject({ windup: 0, recovery: 1, stun: 2 });
+    const e = foeInFront(b);
+    b.player.mp = b.player.stats.maxMp;
+    const ev = b.beat({ kind: 'skill', slot });
+    const hit = ev.find((x) => x.type === 'hit' && x.uid === e.uid);
+    expect(hit).toBeDefined();
+    if (e.alive) {
+      expect(hit && hit.type === 'hit' && hit.stun).toBe(2);
+      const at = { x: e.x, y: e.y };
+      b.beat({ kind: 'wait' });
+      expect({ x: e.x, y: e.y }).toEqual(at); // 晕着不走
+    }
+  });
+
+  it('以自己为中心的招还能蓄力：先亮金格，下一拍落下', () => {
+    const b = makeAt(16); // 鲁智深：佛法無邊 周身 13 格，蓄 1、收 1
+    const slot = b.moves.findIndex((s) => s.name.startsWith('佛法無邊'));
+    expect(b.moveTiming(slot)).toMatchObject({ windup: 1, recovery: 1 });
     const e = foeInFront(b);
     b.player.mp = b.player.stats.maxMp;
     const ev1 = b.beat({ kind: 'skill', slot });
@@ -111,15 +128,7 @@ describe.skipIf(!has)('江湖快打', () => {
     e.x = b.player.x; // 敌人这一拍可能挪动过：放回格子里
     e.y = b.player.y - 1;
     const ev2 = b.beat({ kind: 'wait' });
-    const hit = ev2.find((x) => x.type === 'hit' && x.uid === e.uid);
-    expect(hit).toBeDefined();
-    if (e.alive) {
-      expect(hit && hit.type === 'hit' && hit.stun).toBe(2);
-      expect(b.stunned(e.uid)).toBe(true);
-      const at = { x: e.x, y: e.y };
-      b.beat({ kind: 'wait' });
-      expect({ x: e.x, y: e.y }).toEqual(at); // 晕着不走
-    }
+    expect(ev2.some((x) => x.type === 'hit' && x.uid === e.uid)).toBe(true);
   });
 
   it('关卡指定的招：林冲用回旋技風雪交加（按职业号认）', () => {
