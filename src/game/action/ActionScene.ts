@@ -8,7 +8,7 @@ import { loadStageMap } from '../../rules/load.ts';
 import { ActionBattle, type ActionCommand, type ActionEvent, type ActionRules } from '../../rules/action/engine.ts';
 import { attackSkill, DIRS, type Unit } from '../../rules/unit.ts';
 import { learnedSkills } from '../../rules/skills.ts';
-import { ensureSkill, frameToCanvas, prefetchSkills, type Assets } from '../assets.ts';
+import { ensureSkill, frameToCanvas, ICON_KEY, prefetchSkills, type Assets } from '../assets.ts';
 import { actionMs, castSegmentMs } from '../cast-timing.ts';
 import { dirIndex, FX_CHARGE, FX_HEAL, fxChain, fxGroups, fxSpots, skillFx } from '../effects.ts';
 import { FLOAT_COLOR } from '../float-text.ts';
@@ -34,6 +34,8 @@ export const WALK_BEAT_MS = 500;
 const MAX_ACTION_MS = 1500;
 /** 受击最多晚多久显示（特效传得很远时不拖到下一拍以后） */
 const MAX_HIT_DELAY_MS = 900;
+/** 地上小药包用的图标：原版狗皮膏药（Goods.dab 155 号道具的图标） */
+const ITEM_ICON = 155;
 /** 换了方向后，按住多久才开始走（推一下只转身） */
 const TURN_HOLD_MS = 160;
 
@@ -61,6 +63,8 @@ export class ActionScene extends Phaser.Scene {
   private data0!: ActionSceneData;
   battle!: ActionBattle;
   private views = new Map<number, View>();
+  /** 地上药包的图 */
+  private itemViews = new Map<number, Phaser.GameObjects.Image>();
   private warnG!: Phaser.GameObjects.Graphics;
   private flashG!: Phaser.GameObjects.Graphics;
   private controls!: ActionControls;
@@ -89,6 +93,7 @@ export class ActionScene extends Phaser.Scene {
     this.data0 = data;
     this.assets = data.assets;
     this.views = new Map();
+    this.itemViews = new Map();
     this.nextAt = 0;
     this.holdUntil = 0;
     this.frozen = false;
@@ -133,7 +138,7 @@ export class ActionScene extends Phaser.Scene {
     const skills = b.units.map((u) => ({ classId: u.classId, skills: [attackSkill(u, this.assets.data), ...learnedSkills(u, this.assets.data)] }));
     void prefetchSkills(this.assets, skills);
     const all = skills.flatMap((x) => x.skills);
-    sound.preload(['46', '44', 'm12', 'm05', 'm09', ...sound.skillSounds(all), ...all.flatMap((s) => fxGroups(s)).map((g) => String(g + 1))]);
+    sound.preload(['46', '44', 'm12', 'm05', 'm09', 'm07', ...sound.skillSounds(all), ...all.flatMap((s) => fxGroups(s)).map((g) => String(g + 1))]);
     for (const u of b.units) this.spawn(u);
 
     const cam = this.cameras.main;
@@ -448,6 +453,26 @@ export class ActionScene extends Phaser.Scene {
           this.fx(u, e.gainHp > 0 ? FX_HEAL : FX_CHARGE);
           this.drawBar(u);
           break;
+        case 'drop': {
+          // 倒下的动作播完再掉出来
+          const wait = (this.hitDelay.get(e.from) ?? Math.max(0, ...this.castDelay.values())) + 450;
+          this.time.delayedCall(wait, () => this.spawnItem(e.id, e.at));
+          break;
+        }
+        case 'pickup': {
+          const img = this.itemViews.get(e.id);
+          this.itemViews.delete(e.id);
+          if (img) {
+            this.tweens.killTweensOf(img);
+            this.tweens.add({ targets: img, y: img.y - 30, alpha: 0, duration: 300, onComplete: () => img.destroy() });
+          }
+          if (!u) break;
+          sound.sfx('m07'); // 原版拾取声
+          this.float(u, String(e.gain), FLOAT_COLOR.hp);
+          this.fx(u, FX_HEAL);
+          this.drawBar(u);
+          break;
+        }
         case 'knock': {
           const v = this.views.get(e.uid);
           if (!v || !u) break;
@@ -592,6 +617,29 @@ export class ActionScene extends Phaser.Scene {
     const pts = [new Phaser.Math.Vector2(p.x, p.y - HALF_H), new Phaser.Math.Vector2(p.x + HALF_W, p.y), new Phaser.Math.Vector2(p.x, p.y + HALF_H), new Phaser.Math.Vector2(p.x - HALF_W, p.y)];
     g.fillStyle(color, alpha).fillPoints(pts, true);
     if (outline) g.lineStyle(1, color, 0.9).strokePoints(pts, true);
+  }
+
+  /** 地上的小药包：原版狗皮膏药的图标，上下轻轻浮动 */
+  private spawnItem(id: number, at: Cell) {
+    if (!this.battle.items.some((it) => it.id === id)) return; // 已经被踩掉了
+    const p = cellToWorld(at.x, at.y);
+    let key = 'action-item';
+    try {
+      const fr = this.assets.objects.frame(ITEM_ICON);
+      key = textureFor(this, `icon:${ITEM_ICON}`, () => frameToCanvas(fr, this.assets.palette, ICON_KEY));
+    } catch {
+      if (!this.textures.exists(key)) {
+        const g = this.make.graphics({}, false);
+        g.fillStyle(0xc03030).fillRoundedRect(2, 6, 16, 14, 4).fillStyle(0xf0e0c0).fillRect(6, 2, 8, 5).fillStyle(0xffffff).fillRect(9, 9, 2, 8).fillRect(6, 12, 8, 2);
+        g.generateTexture(key, 20, 22);
+        g.destroy();
+      }
+    }
+    const img = this.add.image(p.x, p.y - 6, key).setOrigin(0.5, 1).setDepth(depthOf(at.x, at.y, 0) - 0.01).setScale(0.9);
+    this.itemViews.set(id, img);
+    img.setAlpha(0);
+    this.tweens.add({ targets: img, alpha: 1, y: p.y - 2, duration: 250, ease: 'Back.easeOut' });
+    this.tweens.add({ targets: img, y: p.y - 8, duration: 700, delay: 250, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
   }
 
   private float(u: Unit, text: string, color: string, row = 0) {
