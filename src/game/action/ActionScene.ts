@@ -36,6 +36,10 @@ const MAX_ACTION_MS = 1500;
 const MAX_HIT_DELAY_MS = 900;
 /** 地上小药包用的图标：原版狗皮膏药（Goods.dab 155 号道具的图标） */
 const ITEM_ICON = 155;
+/** 场地机关用的原版上层图块（快活林 N05 里的）：酒缸一堆、带刀刺的木栅、草丛 */
+export const PROP_TILES = { jar: 547, wall: 437, grass: 813 } as const;
+/** 草垛着火用的特效组（回风返火破阵的火） */
+export const FX_FIRE = 6;
 /** 换了方向后，按住多久才开始走（推一下只转身） */
 const TURN_HOLD_MS = 160;
 
@@ -65,6 +69,8 @@ export class ActionScene extends Phaser.Scene {
   private views = new Map<number, View>();
   /** 地上药包的图 */
   private itemViews = new Map<number, Phaser.GameObjects.Image>();
+  /** 机关的图和火 */
+  private propViews = new Map<number, { img: Phaser.GameObjects.Image; fire?: Phaser.GameObjects.Sprite }>();
   private warnG!: Phaser.GameObjects.Graphics;
   private flashG!: Phaser.GameObjects.Graphics;
   private controls!: ActionControls;
@@ -94,6 +100,7 @@ export class ActionScene extends Phaser.Scene {
     this.assets = data.assets;
     this.views = new Map();
     this.itemViews = new Map();
+    this.propViews = new Map();
     this.nextAt = 0;
     this.holdUntil = 0;
     this.frozen = false;
@@ -140,6 +147,7 @@ export class ActionScene extends Phaser.Scene {
     const all = skills.flatMap((x) => x.skills);
     sound.preload(['46', '44', 'm12', 'm05', 'm09', 'm07', ...sound.skillSounds(all), ...all.flatMap((s) => fxGroups(s)).map((g) => String(g + 1))]);
     for (const u of b.units) this.spawn(u);
+    for (const o of b.props) this.spawnProp(o);
 
     const cam = this.cameras.main;
     cam.setZoom(this.scale.width < 700 || this.scale.height < 500 ? 1 : 1.4);
@@ -459,6 +467,31 @@ export class ActionScene extends Phaser.Scene {
           this.time.delayedCall(wait, () => this.spawnItem(e.id, e.at));
           break;
         }
+        case 'prop': {
+          const pv = this.propViews.get(e.id);
+          const o = b.props.find((x) => x.id === e.id);
+          if (!pv || !o) break;
+          const wait = Math.max(0, ...this.castDelay.values());
+          this.time.delayedCall(wait, () => {
+            const p = cellToWorld(o.x, o.y);
+            if (e.state === 'break') {
+              // 酒缸碎了：一晃、散开、扬尘，留一摊碎片
+              sound.hurt(false);
+              this.dust(p.x, p.y, depthOf(o.x, o.y, 9));
+              this.cameras.main.shake(80, 0.003);
+              this.tweens.add({ targets: pv.img, scaleX: 1.25, scaleY: 0.4, alpha: 0.35, duration: 260, ease: 'Quad.easeOut', onComplete: () => pv.img.setTint(0x806040) });
+            } else if (e.state === 'burn') {
+              const anim = effectAnim(this, this.assets, FX_FIRE);
+              if (anim && !pv.fire) pv.fire = this.add.sprite(p.x, p.y, '__DEFAULT').setDepth(depthOf(o.x, o.y, 10)).setScale(0.8).play({ key: anim, repeat: -1 });
+              pv.img.setTint(0xffa060);
+            } else {
+              pv.fire?.destroy();
+              pv.fire = undefined;
+              pv.img.setTint(0x303030).setAlpha(0.7);
+            }
+          });
+          break;
+        }
         case 'pickup': {
           const img = this.itemViews.get(e.id);
           this.itemViews.delete(e.id);
@@ -640,6 +673,30 @@ export class ActionScene extends Phaser.Scene {
     const pts = [new Phaser.Math.Vector2(p.x, p.y - HALF_H), new Phaser.Math.Vector2(p.x + HALF_W, p.y), new Phaser.Math.Vector2(p.x, p.y + HALF_H), new Phaser.Math.Vector2(p.x - HALF_W, p.y)];
     g.fillStyle(color, alpha).fillPoints(pts, true);
     if (outline) g.lineStyle(1, color, 0.9).strokePoints(pts, true);
+  }
+
+  /** 场地机关：用原版地图上层图块画 */
+  private spawnProp(o: { id: number; kind: 'jar' | 'wall' | 'grass'; x: number; y: number }) {
+    const tile = PROP_TILES[o.kind];
+    const p = cellToWorld(o.x, o.y);
+    let img: Phaser.GameObjects.Image;
+    try {
+      const fr = this.assets.upper.frame(tile);
+      const key = textureFor(this, `upper:${tile}`, () => frameToCanvas(fr, this.assets.palette));
+      img = this.add.image(p.x, p.y, key).setOrigin(fr.anchorX / Math.max(1, fr.width), fr.anchorY / Math.max(1, fr.height));
+    } catch {
+      // 图块没载到：画个简单的方块代替
+      const key = `prop-${o.kind}`;
+      if (!this.textures.exists(key)) {
+        const g = this.make.graphics({}, false);
+        g.fillStyle(o.kind === 'jar' ? 0x8a5a30 : o.kind === 'wall' ? 0x5a4030 : 0x3a7a30).fillRect(0, 0, 24, 24);
+        g.generateTexture(key, 24, 24);
+        g.destroy();
+      }
+      img = this.add.image(p.x, p.y, key).setOrigin(0.5, 1);
+    }
+    img.setDepth(o.kind === 'grass' ? depthOf(o.x, o.y, 0) - 0.02 : depthOf(o.x, o.y, 1));
+    this.propViews.set(o.id, { img });
   }
 
   /** 地上的小药包：原版狗皮膏药的图标，上下轻轻浮动 */

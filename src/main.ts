@@ -10,7 +10,7 @@ import { frameToCanvas, loadAssets, preloadStage, releaseStageImages, startupIma
 import { releaseSprites, spriteBytes } from './game/sprites.ts';
 import { PRISON_CART_TILES } from './game/prison-cart.ts';
 import { BattleScene, type BattleSceneData } from './game/BattleScene.ts';
-import { ActionScene, type ActionSceneData } from './game/action/ActionScene.ts';
+import { ActionScene, FX_FIRE, PROP_TILES, type ActionSceneData } from './game/action/ActionScene.ts';
 import { FX_CHARGE, FX_HEAL } from './game/effects.ts';
 import { installSound } from './game/sound.ts';
 import { installTouchGuards } from './game/touch.ts';
@@ -593,7 +593,7 @@ function startGame(assets: Assets) {
         setupEl.hidden = false;
         const st = { ...stage, units: stage.units.map((u) => (u.side === 'player' ? { ...u, class: pick, level } : u)) };
         freeStageMemory();
-        await preloadStage(pa, stageMapName(st.map), progress, stageClasses(rt, st), [], [FX_CHARGE, FX_HEAL]);
+        await preloadStage(pa, stageMapName(st.map), progress, stageClasses(rt, st), act.props?.length ? Object.values(PROP_TILES) : [], [FX_CHARGE, FX_HEAL, ...(act.props?.some((o) => o.kind === 'grass') ? [FX_FIRE] : [])]);
         if (ticket !== loading) return;
         setupEl.hidden = true;
         packBgm = st.bgm ?? ['battle', 'rock'];

@@ -44,6 +44,8 @@ export interface ActionRules {
   heroMoves: Record<string, string[]>;
   /** 好汉技能耗气倍数（负责人 2026-12-17：气用少一些，改靠冷却） */
   mpScale: number;
+  /** 场地机关（负责人 2026-12-18）：酒缸、挡箭木栅、草垛 */
+  props: ActionPropDef[];
 }
 
 /** 一招的节奏：前摇几拍（站着不动、地上亮金格，落下时打格子里的人）、后摇几拍、打中的人晕几拍 */
@@ -100,6 +102,26 @@ export interface BossMove {
   knock?: number;
 }
 
+/**
+ * 场地机关（负责人 2026-12-18「可以推倒的酒缸、着火的草地、挡箭的墙」）：
+ * jar 酒缸：挡路挡箭；被任何招打到（范围里有它）就碎，砸到身边一圈出手者的对手，点着身边的草垛。
+ * wall 木栅：挡路挡箭，打不坏。
+ * grass 草垛：不挡路；被技能（普攻不算）打到、或挨着着火的草垛 / 碎掉的酒缸就着火，烧 burnBeats 拍，
+ * 每拍末站在上面的人掉最大体力的 burnDamage，火往相邻草垛蔓延；烧完成灰，不再着。
+ */
+export interface ActionPropDef {
+  kind: 'jar' | 'wall' | 'grass';
+  x: number;
+  y: number;
+}
+export interface ActionProp extends ActionPropDef {
+  id: number;
+  /** 草垛：烧到第几拍（含）；0 = 没着；-1 = 烧完了 */
+  fire: number;
+  broken: boolean;
+}
+export const PROP_RULES = { burnBeats: 4, burnDamage: 0.06, jarPower: 25 };
+
 /** 挡路时最多比直走多绕几步（负责人 2026-12-17：有限度的绕远） */
 export const DETOUR_STEPS = 3;
 
@@ -119,6 +141,7 @@ export const DEFAULT_ACTION_RULES: ActionRules = {
   moveTiming: {},
   heroMoves: {},
   mpScale: 0.5,
+  props: [],
 };
 
 /** 没写冷却的招：按原版气数，每 12 气一拍，3–10 拍 */
@@ -150,6 +173,8 @@ export type ActionEvent =
   /** 头目冲撞：从 from 冲到 to */
   | { type: 'dash'; uid: number; from: Cell; to: Cell }
   | { type: 'die'; uid: number }
+  /** 机关变了：酒缸碎了、草垛着火 / 烧完 */
+  | { type: 'prop'; id: number; state: 'break' | 'burn' | 'ash' }
   /** 打倒的敌人掉了个小药包（地上，heal = 回最大体力的几成） */
   | { type: 'drop'; id: number; at: Cell; heal: number; from: number }
   /** 好汉踩上药包，自动回血 */
@@ -247,6 +272,8 @@ export class ActionBattle {
   private nextItem = 1;
   private dropOf = new Map<number, number>();
   private bossOf = new Map<number, BossMove[]>();
+  /** 场地机关 */
+  props: ActionProp[] = [];
   private regenHp = 0;
   /** 技能键 → 第几拍起能再用 */
   private cdUntil = new Map<number, number>();
@@ -269,6 +296,12 @@ export class ActionBattle {
     const p = this.units.find((u) => u.side === 'player');
     if (!p) throw new Error('江湖快打关卡没有我方好汉');
     this.player = p;
+    this.rules.props.forEach((d, i) => {
+      if (!this.board.passable(d.x, d.y) || this.units.some((u) => u.x === d.x && u.y === d.y)) return;
+      this.props.push({ ...d, id: i + 1, fire: 0, broken: false });
+      // 酒缸、木栅挡路：当成地形挡格（酒缸碎了再放开）
+      if (d.kind !== 'grass') this.board.blocked[d.y * this.board.width + d.x] = 1;
+    });
     for (const u of this.units) {
       u.stats.maxHp = Math.round(u.stats.maxHp * this.rules.hpScale);
       u.hp = u.stats.maxHp;
@@ -398,9 +431,79 @@ export class ActionBattle {
     for (let k = Math.max(1, lo); k <= hi; k++) {
       const c = { x: u.x + d.x * k, y: u.y + d.y * k };
       if (!this.board.inBounds(c.x, c.y)) break;
+      // 酒缸、木栅挡箭：射到酒缸就停在那（会射碎它），木栅前面就停
+      const solid = this.solidAt(c.x, c.y);
+      if (solid?.kind === 'wall') break;
       out.push(c);
+      if (solid) break;
     }
     return out;
+  }
+
+  /** 这一格立着的酒缸 / 木栅 */
+  private solidAt(x: number, y: number): ActionProp | undefined {
+    return this.props.find((o) => o.kind !== 'grass' && !o.broken && o.x === x && o.y === y);
+  }
+
+  /** 招打到的机关：酒缸碎、草垛着火（普攻点不着草） */
+  private hitProps(u: Unit, s: SkillDef, area: Cell[], ev: ActionEvent[]) {
+    if (!this.props.length) return;
+    const set = new Set(area.map((c) => `${c.x},${c.y}`));
+    const basic = s === attackSkill(u, this.data);
+    for (const o of this.props) {
+      if (!set.has(`${o.x},${o.y}`)) continue;
+      if (o.kind === 'jar' && !o.broken) this.breakJar(u, o, ev);
+      else if (o.kind === 'grass' && !basic) this.ignite(o, ev);
+    }
+  }
+
+  /** 酒缸碎了：砸身边一圈出手者的对手，点着身边的草垛 */
+  private breakJar(u: Unit, o: ActionProp, ev: ActionEvent[]) {
+    o.broken = true;
+    this.board.blocked[o.y * this.board.width + o.x] = 0;
+    ev.push({ type: 'prop', id: o.id, state: 'break' });
+    const ring: Cell[] = [];
+    for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) ring.push({ x: o.x + dx, y: o.y + dy });
+    const splash: SkillDef = { ...attackSkill(u, this.data), name: '酒缸', power: PROP_RULES.jarPower };
+    this.strike(u, splash, ring, ev);
+    for (const g of this.props) if (g.kind === 'grass' && Math.abs(g.x - o.x) + Math.abs(g.y - o.y) <= 1) this.ignite(g, ev);
+  }
+
+  private ignite(o: ActionProp, ev: ActionEvent[]) {
+    if (o.fire !== 0) return;
+    o.fire = this.beatNo + PROP_RULES.burnBeats;
+    ev.push({ type: 'prop', id: o.id, state: 'burn' });
+  }
+
+  /** 拍末：火烧站在上面的人、往相邻草垛蔓延、烧完成灰 */
+  private burnTick(ev: ActionEvent[]) {
+    const burning = this.props.filter((o) => o.kind === 'grass' && o.fire > 0);
+    if (!burning.length) return;
+    for (const o of burning) {
+      for (const t of this.units) {
+        if (!t.alive || t.x !== o.x || t.y !== o.y) continue;
+        const damage = Math.max(1, Math.round(t.stats.maxHp * PROP_RULES.burnDamage));
+        t.hp = Math.max(0, t.hp - damage);
+        ev.push({ type: 'hit', uid: t.uid, by: -1, damage, crit: false, hp: t.hp, stun: 0 });
+        if (t === this.player) this.stats.hurt++;
+        if (t.hp <= 0) {
+          t.alive = false;
+          t.present = false;
+          this.st.get(t.uid)!.windup = null;
+          ev.push({ type: 'die', uid: t.uid });
+          if (t.side === 'enemy') this.stats.kills++;
+          this.dropItem(t, ev);
+        }
+      }
+    }
+    // 蔓延：这一拍已经在烧的点着相邻的（新点着的下一拍才再蔓延）
+    for (const o of burning)
+      for (const g of this.props) if (g.kind === 'grass' && g.fire === 0 && Math.abs(g.x - o.x) + Math.abs(g.y - o.y) === 1) this.ignite(g, ev);
+    for (const o of burning)
+      if (o.fire <= this.beatNo) {
+        o.fire = -1;
+        ev.push({ type: 'prop', id: o.id, state: 'ash' });
+      }
   }
 
   /** 线上第一个对手站的格子（自己人不挡箭） */
@@ -416,6 +519,7 @@ export class ActionBattle {
   /** 打一招：按现在的位置结算作用格里的对手 */
   private strike(u: Unit, s: SkillDef, area: Cell[], ev: ActionEvent[], stun = 0, knock = 0, skip: number[] = []): Unit[] {
     const hit = this.foesIn(u, area).filter((t) => !skip.includes(t.uid));
+    this.hitProps(u, s, area, ev);
     for (const t of hit) {
       const r = rollAttack(u, t, s, this.rng, true);
       const damage = Math.max(1, Math.round(r.damage * (u.side === 'enemy' ? this.rules.enemyDamage : 1)));
@@ -632,6 +736,9 @@ export class ActionBattle {
       const hit = this.strike(u, w.skill, swept ?? w.area, ev, w.stun, w.knock, w.hitUids ?? []);
       if (w.rest?.length) this.volleys.push({ uid: v.uid, w: { ...w, area: w.rest[0], rest: w.rest.slice(1), landAt: this.beatNo + 1, ...(swept ? { swept, hitUids: [...(w.hitUids ?? []), ...hit.map((x) => x.uid)] } : {}) } });
     }
+
+    // 4c. 草垛的火
+    this.burnTick(ev);
 
     // 5. 好汉慢慢回体力和气（零头攒着，不显示飘字）
     if (p.alive) {

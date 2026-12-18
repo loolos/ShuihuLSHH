@@ -359,6 +359,41 @@ describe.skipIf(!has)('江湖快打', () => {
     if (e.alive) expect(e.y).toBe(b.player.y - 1);
   });
 
+  it('机关：酒缸挡路、打碎了砸身边的人并点着草垛；草垛烧人、会蔓延、烧完成灰', () => {
+    const b = make(1);
+    const jar = b.props.find((o) => o.kind === 'jar' && b.props.some((g) => g.kind === 'grass' && Math.abs(g.x - o.x) + Math.abs(g.y - o.y) === 1))!;
+    expect(b.board.passable(jar.x, jar.y)).toBe(false);
+    const p = b.player;
+    // 好汉站在酒缸正下方、面朝它，旁边放个敌人
+    p.x = jar.x; p.y = jar.y + 1; p.facing = 0;
+    const e = b.enemies[0];
+    for (const o of b.enemies) if (o !== e) { o.alive = false; o.present = false; }
+    const nb = [[1, 0], [-1, 0], [0, -1]].map(([dx, dy]) => ({ x: jar.x + dx, y: jar.y + dy })).find((c) => b.board.passable(c.x, c.y))!;
+    e.x = nb.x; e.y = nb.y;
+    const hp = e.hp;
+    const ev = b.beat({ kind: 'skill', slot: 0 });
+    expect(ev.some((x) => x.type === 'prop' && x.id === jar.id && x.state === 'break')).toBe(true);
+    expect(jar.broken).toBe(true);
+    expect(b.board.passable(jar.x, jar.y)).toBe(true);
+    expect(e.hp).toBeLessThan(hp);
+    const lit = b.props.filter((g) => g.kind === 'grass' && g.fire > 0);
+    expect(lit.length).toBeGreaterThan(0);
+    for (let i = 0; i < 12; i++) b.beat({ kind: 'charge' });
+    expect(lit.every((g) => g.fire === -1)).toBe(true);
+  });
+
+  it('木栅挡箭：箭射到木栅前就停', () => {
+    const b = makeAt('huarong');
+    const wall = b.props.find((o) => o.kind === 'wall')!;
+    const p = b.player;
+    p.x = wall.x; p.y = wall.y + 2; p.facing = 0;
+    if (!b.board.passable(p.x, p.y) || !b.board.passable(wall.x, wall.y + 1)) return;
+    const e = b.enemies[0];
+    e.x = wall.x; e.y = wall.y - 1;
+    const a = b.aim(p, b.moves[0], 0);
+    expect(a.foes).not.toContain(e);
+  });
+
   it('每位好汉试打都能把关打完（不卡住）', () => {
     for (const h of stage.action!.heroes) {
       const b = make(3, h);
