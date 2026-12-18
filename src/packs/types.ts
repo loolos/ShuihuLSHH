@@ -394,6 +394,8 @@ export interface PackUnitJson {
   hpMultiplier?: number;
   /** 江湖快打：打倒后掉一个小药包，好汉踩上去自动回最大体力的这么多（如 0.15） */
   drop?: number;
+  /** 江湖快打：头目自己的招（冲撞、跺脚，见 docs/design/15.44.md） */
+  bossMoves?: import('../rules/action/engine.ts').BossMove[];
   /** 相对本场队伍平均等级的偏移（动态关卡敌人/友军）。 */
   levelOffset?: number;
   /** 明确区分借杂兵模型的头领与普通兵；省略时按职业分类。 */

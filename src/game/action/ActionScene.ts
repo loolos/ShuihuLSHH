@@ -27,7 +27,7 @@ export const ACT_BEAT_MS = 1000;
 
 /** 按钮上的节奏提示：蓄（前摇）、收（后摇）、晕 N、退 N（击退） */
 function timingTag(t: { windup: number; recovery: number; stun: number; knock: number; waves: number; spread: boolean }): string {
-  return [t.windup ? '蓄' : '', t.spread ? '扩' : t.waves > 1 ? `${t.waves}波` : '', t.recovery ? '收' : '', t.stun ? `晕${t.stun}` : '', t.knock ? `退${t.knock}` : ''].filter(Boolean).join('');
+  return [t.windup ? '蓄' : '', t.spread ? '扩' : t.waves > 1 ? `${t.waves}波` : '', t.recovery ? '收' : '', t.stun ? `晕${t.stun}` : '', t.knock > 0 ? `退${t.knock}` : t.knock < 0 ? `拉${-t.knock}` : ''].filter(Boolean).join('');
 }
 export const WALK_BEAT_MS = 500;
 /** 特别长的动作（超过这个）才压缩 */
@@ -509,6 +509,24 @@ export class ActionScene extends Phaser.Scene {
             this.cameras.main.shake(60, 0.002);
           }
           this.float(u, '击退', '#ffd080', 1);
+          break;
+        }
+        case 'dash': {
+          // 头目冲撞：猛地滑过去，身后扬尘
+          const v = this.views.get(e.uid);
+          if (!v || !u) break;
+          this.cut(v);
+          this.tweens.killTweensOf(v.spr);
+          const from = cellToWorld(e.from.x, e.from.y);
+          const to = cellToWorld(e.to.x, e.to.y);
+          v.spr.setPosition(from.x, from.y).setDepth(depthOf(Math.max(e.from.x, e.to.x), Math.max(e.from.y, e.to.y), 8));
+          this.dust(from.x, from.y, depthOf(e.from.x, e.from.y, 9));
+          this.tweens.add({
+            targets: v.spr, x: to.x, y: to.y, duration: 220, ease: 'Quad.easeIn',
+            onUpdate: () => this.drawBar(u),
+            onComplete: () => v.spr.setDepth(depthOf(e.to.x, e.to.y, 8)),
+          });
+          this.cameras.main.shake(120, 0.004);
           break;
         }
         case 'die': {
