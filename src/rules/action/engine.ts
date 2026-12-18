@@ -181,7 +181,7 @@ export type ActionEvent =
   | { type: 'hit'; uid: number; by: number; damage: number; crit: boolean; hp: number; stun: number }
   | { type: 'restore'; uid: number; hp: number; mp: number; gainHp: number; gainMp: number }
   /** 被击退：从 from 滑到 to（不是走路） */
-  | { type: 'knock'; uid: number; from: Cell; to: Cell; dir: number }
+  | { type: 'knock'; uid: number; from: Cell; to: Cell; /** 推的方向（每格挪多少，可以斜着） */ d: Cell }
   /** 头目冲撞：从 from 冲到 to */
   | { type: 'dash'; uid: number; from: Cell; to: Cell }
   | { type: 'die'; uid: number }
@@ -563,14 +563,15 @@ export class ActionBattle {
    * 撞到墙或人就停；被推的人起手的招被打断（负责人 2026-12-17）
    */
   private knockBack(from: Unit, t: Unit, n: number, ev: ActionEvent[]) {
+    // 从出手的人往外推（负责人 2026-12-18：回旋技要往各个方向推，不能都推向同一边）：
+    // 偏横的往横推、偏竖的往竖推，正斜角上的往斜角推；站在同一格（不会有）才按出手者的面向
     const dx = t.x - from.x, dy = t.y - from.y;
-    let dir: number;
-    if (Math.abs(dx) > Math.abs(dy)) dir = dx > 0 ? 3 : 1;
-    else if (Math.abs(dy) > Math.abs(dx)) dir = dy > 0 ? 2 : 0;
-    else dir = from.facing;
+    let d = { x: Math.sign(dx), y: Math.sign(dy) };
+    if (Math.abs(dx) > Math.abs(dy)) d.y = 0;
+    else if (Math.abs(dy) > Math.abs(dx)) d.x = 0;
+    if (!d.x && !d.y) d = { ...DIRS[from.facing] };
     // n < 0：拉过来（往出手者那边走 |n| 格，到他身边就停）
-    if (n < 0) dir = (dir + 2) % 4;
-    const d = DIRS[dir];
+    if (n < 0) d = { x: -d.x, y: -d.y };
     const start = { x: t.x, y: t.y };
     for (let i = 0; i < Math.abs(n); i++) {
       const nx = t.x + d.x, ny = t.y + d.y;
@@ -583,7 +584,7 @@ export class ActionBattle {
     // 被打退的这一拍站不稳：不出手、不走（不然马上又走回来，看不出退了；负责人 2026-12-17）
     ts.stunUntil = Math.max(ts.stunUntil, this.beatNo);
     // 撞墙没推动也发事件：画面上往后一晃再弹回来
-    ev.push({ type: 'knock', uid: t.uid, from: start, to: { x: t.x, y: t.y }, dir });
+    ev.push({ type: 'knock', uid: t.uid, from: start, to: { x: t.x, y: t.y }, d });
   }
 
   /** 原地转身（不推进时间） */
