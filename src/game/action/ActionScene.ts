@@ -523,12 +523,12 @@ export class ActionScene extends Phaser.Scene {
           this.playOnce(u, ACTION.hurt);
           const from = cellToWorld(e.from.x, e.from.y);
           const to = cellToWorld(e.to.x, e.to.y);
-          const d = DIRS[e.dir];
+          const d = e.d;
           const step = cellToWorld(e.from.x + d.x, e.from.y + d.y);
           v.spr.setPosition(from.x, from.y).setDepth(depthOf(Math.max(e.from.x, e.to.x), Math.max(e.from.y, e.to.y), 8));
           const moved = e.from.x !== e.to.x || e.from.y !== e.to.y;
           if (moved) {
-            const cells = Math.abs(e.to.x - e.from.x) + Math.abs(e.to.y - e.from.y);
+            const cells = Math.max(Math.abs(e.to.x - e.from.x), Math.abs(e.to.y - e.from.y));
             this.tweens.add({
               targets: v.spr, x: to.x, y: to.y, duration: 200 + 110 * cells, ease: 'Cubic.easeOut',
               onUpdate: () => this.drawBar(u),

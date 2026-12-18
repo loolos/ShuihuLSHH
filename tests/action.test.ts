@@ -172,6 +172,27 @@ describe.skipIf(!has)('江湖快打', () => {
     }
   });
 
+  it('回旋技击退往四面八方推（史进神龙摆尾）', () => {
+    const b = makeAt(3);
+    const slot = b.moves.findIndex((s) => /^神[龍龙][擺摆]尾/.test(s.name));
+    expect(slot).toBeGreaterThan(0);
+    const p = b.player;
+    const spots = [[0, -1], [1, 0], [0, 1], [-1, 0], [1, 1], [-1, -1]].filter(([dx, dy]) => b.board.passable(p.x + dx, p.y + dy) && b.board.passable(p.x + 2 * dx, p.y + 2 * dy));
+    const foes = b.enemies.slice(0, spots.length);
+    for (const o of b.enemies) if (!foes.includes(o)) { o.alive = false; o.present = false; }
+    foes.forEach((e, i) => { e.x = p.x + spots[i][0]; e.y = p.y + spots[i][1]; e.hp = e.stats.maxHp = 99999; });
+    b.player.mp = b.player.stats.maxMp;
+    const ev = b.beat({ kind: 'skill', slot });
+    const pushes = ev.flatMap((x) => (x.type === 'knock' ? [x] : []));
+    const hitFoes = foes.filter((e) => pushes.some((k) => k.uid === e.uid));
+    expect(hitFoes.length).toBeGreaterThanOrEqual(3);
+    for (const k of pushes) {
+      const off = { x: k.from.x - p.x, y: k.from.y - p.y };
+      expect(k.d).toEqual({ x: Math.sign(off.x), y: Math.sign(off.y) }); // 从史进往外推
+    }
+    expect(new Set(pushes.map((k) => `${k.d.x},${k.d.y}`)).size).toBe(pushes.length);
+  });
+
   it('分波：连珠飞星切成 4 块，从前往后一拍落一块，射完人就能动', () => {
     const area = Array.from({ length: 8 }, (_, i) => [-1, 0, 1].map((x) => ({ x: 10 + x, y: 9 - i }))).flat();
     const bands = splitWaves({ x: 10, y: 10 }, 0, area, 4);
