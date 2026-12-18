@@ -4,7 +4,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { compileStage } from '../src/packs/build.ts';
 import { loadGameData } from '../src/rules/load.ts';
-import { ActionBattle, splitWaves } from '../src/rules/action/engine.ts';
+import { ActionBattle, splitRings, splitWaves } from '../src/rules/action/engine.ts';
 import { attackSkill } from '../src/rules/unit.ts';
 import { DATA, NodeFiles } from '../tools/sim-lib.ts';
 import { loadPackFromDisk } from '../tools/sim-pack.ts';
@@ -166,7 +166,7 @@ describe.skipIf(!has)('江湖快打', () => {
     }
   });
 
-  it('分波：连珠飞星切成 4 块，从前往后一拍落一块', () => {
+  it('分波：连珠飞星切成 4 块，从前往后一拍落一块，射完人就能动', () => {
     const area = Array.from({ length: 8 }, (_, i) => [-1, 0, 1].map((x) => ({ x: 10 + x, y: 9 - i }))).flat();
     const bands = splitWaves({ x: 10, y: 10 }, 0, area, 4);
     expect(bands.map((b) => b.length)).toEqual([6, 6, 6, 6]);
@@ -177,8 +177,10 @@ describe.skipIf(!has)('江湖快打', () => {
     b.player.mp = b.player.stats.maxMp;
     const casts = (ev: { type: string; uid?: number }[]) => ev.filter((x) => x.type === 'cast' && x.uid === b.player.uid).length;
     expect(casts(b.beat({ kind: 'skill', slot }))).toBe(1);
+    // 射完就能动：后三波自己往前推，一拍一块
+    expect(b.playerBusy).toBe(false);
     let n = 0;
-    while (b.playerBusy) n += casts(b.beat({ kind: 'charge' }));
+    for (let i = 0; i < 4; i++) n += casts(b.beat({ kind: 'charge' }));
     expect(n).toBe(3);
   });
 
@@ -240,6 +242,20 @@ describe.skipIf(!has)('江湖快打', () => {
     expect(pick).toBeDefined();
     expect(b.player.hp).toBeGreaterThan(hp);
     expect(b.items.length).toBe(0);
+  });
+
+  it('往外扩：回风返火破阵一拍扩一圈，扩过的圈里没挨的人也打，每人只挨一次', () => {
+    const rings = splitRings({ x: 5, y: 5 }, [{ x: 5, y: 4 }, { x: 6, y: 5 }, { x: 5, y: 3 }, { x: 7, y: 5 }, { x: 8, y: 5 }]);
+    expect(rings.map((r) => r.length)).toEqual([2, 2, 1]);
+    const b = makeAt(2);
+    const slot = b.moves.findIndex((s) => s.name.startsWith('回風返火破陣'));
+    expect(b.moveTiming(slot)).toMatchObject({ spread: true, windup: 0 });
+    b.player.mp = b.player.stats.maxMp;
+    const hits = new Map<number, number>();
+    const count = (ev: { type: string; uid?: number }[]) => { for (const x of ev) if (x.type === 'hit') hits.set(x.uid!, (hits.get(x.uid!) ?? 0) + 1); };
+    count(b.beat({ kind: 'skill', slot }));
+    for (let i = 0; i < 12 && b.status === 'playing'; i++) count(b.beat({ kind: 'wait' }));
+    expect(Math.max(0, ...hits.values())).toBeLessThanOrEqual(1);
   });
 
   it('弓箭手射箭先亮红格', () => {
