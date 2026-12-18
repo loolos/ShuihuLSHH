@@ -18,11 +18,11 @@ describe.skipIf(!has)('江湖快打', () => {
   const make = (seed: number, hero: number | string = 'wusong') =>
     ActionBattle.fromStage(compileStage(rt, { ...stage, units: stage.units.map((u) => (u.side === 'player' ? { ...u, class: hero } : u)) }, files, { seed }), stage.action);
 
-  it('关卡：一位好汉，敌人全在场，可选五位', () => {
+  it('关卡：一位好汉，敌人全在场，可选九位', () => {
     const b = make(1);
     expect(b.player.side).toBe('player');
     expect(b.enemies.length).toBe(stage.units.filter((u) => u.side === 'enemy').length);
-    expect(stage.action!.heroes.length).toBe(5);
+    expect(stage.action!.heroes.length).toBe(9);
     expect(b.moves.length).toBeGreaterThan(1);
   });
 
@@ -296,6 +296,7 @@ describe.skipIf(!has)('江湖快打', () => {
     jiang.x = p.x;
     jiang.y = p.y - 1;
     jiang.mp = jiang.stats.maxMp;
+    (b as unknown as { bossOf: Map<number, unknown> }).bossOf.clear(); // 这里只看原版招，不用头目的冲撞、跺脚
     b.rng.next = () => 0; // 有大招就用
     b.rng.int = (n: number) => n - 1; // 挑最后一招（打一片的，预警）
     const ev = b.beat({ kind: 'wait' });
@@ -307,6 +308,55 @@ describe.skipIf(!has)('江湖快打', () => {
     b.beat({ kind: 'move', dir: 2 });
     expect(p.hp).toBe(hp);
     expect(b.stats.dodged).toBe(1);
+  });
+
+  it('头目冲撞：先亮一条红线，下一拍冲过来；往旁边让开就撞空', () => {
+    const setup = () => {
+      const b = make(1);
+      const p = b.player;
+      const jiang = b.enemies.find((e) => e.name.includes('门神') || e.name.includes('門神'))!;
+      for (const e of b.enemies) if (e !== jiang) { e.alive = false; e.present = false; }
+      const ok = (x: number, y: number) => b.board.passable(x, y);
+      for (let y = 6; y < b.board.height - 2; y++)
+        for (let x = 2; x < b.board.width - 2; x++) {
+          if (![0, 1, 2, 3].every((k) => ok(x, y - k)) || !ok(x + 1, y)) continue;
+          p.x = x; p.y = y; jiang.x = x; jiang.y = y - 3; jiang.facing = 2;
+          b.rng.next = () => 0;
+          return { b, p, jiang };
+        }
+      throw new Error('没找到空地');
+    };
+    {
+      const { b, p, jiang } = setup();
+      const ev = b.beat({ kind: 'wait' });
+      const warn = ev.find((x) => x.type === 'warn' && x.uid === jiang.uid);
+      expect(warn && warn.type === 'warn' && warn.area.length).toBeGreaterThan(1);
+      const hp = p.hp;
+      const ev2 = b.beat({ kind: 'wait' });
+      expect(ev2.some((x) => x.type === 'dash')).toBe(true);
+      expect(p.hp).toBeLessThan(hp);
+    }
+    {
+      const { b, p } = setup();
+      b.beat({ kind: 'wait' });
+      const hp = p.hp;
+      b.turn(3);
+      b.beat({ kind: 'move', dir: 3 });
+      expect(p.hp).toBe(hp);
+    }
+  });
+
+  it('扈三娘红锦套索把远处的人拽到身边', () => {
+    const b = makeAt('husanniang');
+    const slot = b.moves.findIndex((s) => s.name.startsWith('红锦套索'));
+    expect(b.moveTiming(slot).knock).toBe(-3);
+    const e = foeInFront(b);
+    for (const o of b.enemies) if (o !== e) { o.alive = false; o.present = false; }
+    if (!b.board.passable(b.player.x, b.player.y - 3) || !b.board.passable(b.player.x, b.player.y - 2)) return;
+    e.y = b.player.y - 3;
+    b.player.mp = b.player.stats.maxMp;
+    b.beat({ kind: 'skill', slot });
+    if (e.alive) expect(e.y).toBe(b.player.y - 1);
   });
 
   it('每位好汉试打都能把关打完（不卡住）', () => {

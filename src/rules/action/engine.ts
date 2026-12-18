@@ -55,6 +55,8 @@ export interface MoveTiming {
   cd?: number;
   /** 击退几格：打中的人往远离出手者的方向推开（撞到墙、人就停），正在起手的招被打断 */
   knock?: number;
+  /** 拉过来几格：打中的人往出手者这边拽（拽到身边为止），这一拍站不稳（负责人 2026-12-18 加扈三娘的红锦套索） */
+  pull?: number;
   /** 分几波打：范围按离出手者的远近切成几块，从前往后每拍落一块（负责人 2026-12-17：连珠飞星分 4 块） */
   waves?: number;
   /** 从自己脚下一圈圈往外扩：每拍外扩一格，扩到的人挨打（扩过的圈里每人只挨一次；负责人 2026-12-18：回风返火破阵） */
@@ -79,6 +81,23 @@ export function splitWaves(from: Cell, facing: number, area: Cell[], n: number):
     out.push(area.filter((c) => pick.has(depth(c))));
   }
   return out;
+}
+
+/**
+ * 头目自己的招（负责人 2026-12-18「头目战」）：都先亮红格、下一拍落下。
+ * charge = 冲撞：沿面向冲 range 格，撞上第一个对手就打并击退，撞墙或撞上同伙就停；往旁边让开躲得掉。
+ * stomp = 跺脚：身边 range 步内一圈全打，可带晕。
+ */
+export interface BossMove {
+  kind: 'charge' | 'stomp';
+  name: string;
+  range: number;
+  /** 加在攻击力上的威力（同招式的 power） */
+  power: number;
+  /** 用完隔几拍才能再用 */
+  cd: number;
+  stun?: number;
+  knock?: number;
 }
 
 /** 挡路时最多比直走多绕几步（负责人 2026-12-17：有限度的绕远） */
@@ -128,6 +147,8 @@ export type ActionEvent =
   | { type: 'restore'; uid: number; hp: number; mp: number; gainHp: number; gainMp: number }
   /** 被击退：从 from 滑到 to（不是走路） */
   | { type: 'knock'; uid: number; from: Cell; to: Cell; dir: number }
+  /** 头目冲撞：从 from 冲到 to */
+  | { type: 'dash'; uid: number; from: Cell; to: Cell }
   | { type: 'die'; uid: number }
   /** 打倒的敌人掉了个小药包（地上，heal = 回最大体力的几成） */
   | { type: 'drop'; id: number; at: Cell; heal: number; from: number }
@@ -152,6 +173,8 @@ interface Windup {
   line?: Cell[];
   /** 分波的招：出手时站的格子（后面几波从这里往外推，人已经走开了也一样） */
   origin?: Cell;
+  /** 头目冲撞：落下时沿 area 这条线冲过去，撞上第一个对手 */
+  dash?: boolean;
   /** 往外扩的招：已经扩过的格子和挨过的人（扩过的圈里还站着没挨的人也打，挨过的不再打） */
   swept?: Cell[];
   hitUids?: number[];
@@ -176,6 +199,8 @@ export interface ActionInput {
   rules?: Partial<ActionRules>;
   /** 打倒后掉小药包的人：单位号 → 回最大体力的几成（关卡单位的 drop 字段） */
   drops?: Record<number, number>;
+  /** 头目的招：单位号 → 招（关卡单位的 bossMoves 字段） */
+  boss?: Record<number, BossMove[]>;
 }
 
 /** 地上的小药包 */
@@ -221,6 +246,7 @@ export class ActionBattle {
   private volleys: { uid: number; w: Windup }[] = [];
   private nextItem = 1;
   private dropOf = new Map<number, number>();
+  private bossOf = new Map<number, BossMove[]>();
   private regenHp = 0;
   /** 技能键 → 第几拍起能再用 */
   private cdUntil = new Map<number, number>();
@@ -229,7 +255,7 @@ export class ActionBattle {
   /** 从扩展包关卡（compileStage）开打：单位的属性、装备照回合制战斗算（借 Battle 的构造） */
   static fromStage(input: StageInput, rules?: Partial<ActionRules>): ActionBattle {
     const b = new Battle(input);
-    return new ActionBattle({ board: b.board, units: b.units, data: b.data, seed: input.seed, rules, drops: input.actionDrops });
+    return new ActionBattle({ board: b.board, units: b.units, data: b.data, seed: input.seed, rules, drops: input.actionDrops, boss: input.actionBoss });
   }
 
   constructor(input: ActionInput) {
@@ -237,6 +263,7 @@ export class ActionBattle {
     this.data = input.data;
     this.rules = { ...DEFAULT_ACTION_RULES, ...(input.rules ?? {}) };
     for (const [uid, heal] of Object.entries(input.drops ?? {})) this.dropOf.set(Number(uid), heal);
+    for (const [uid, ms] of Object.entries(input.boss ?? {})) this.bossOf.set(Number(uid), ms);
     this.rng = new Rng(input.seed ?? Date.now());
     this.units = input.units.filter((u) => u.present && u.alive && (u.side === 'player' || u.side === 'enemy'));
     const p = this.units.find((u) => u.side === 'player');
@@ -266,7 +293,8 @@ export class ActionBattle {
   }
   /** 玩家还在出手的后续拍里（画面自动推进，不收指令） */
   get playerBusy() {
-    return this.st.get(this.player.uid)!.busy > 0;
+    const ps = this.st.get(this.player.uid)!;
+    return ps.busy > 0 || ps.stunUntil > this.beatNo;
   }
   /** 正在起手的敌招（画红格用） */
   windups(): { uid: number; w: Windup }[] {
@@ -284,11 +312,11 @@ export class ActionBattle {
    * 玩家一招的节奏：关卡写了就照写的；没写的按范围——普攻、单体、原地回旋一拍打完；
    * 要选落点的范围招后摇一拍；要选落点的招一律不蓄力（写了蓄力也折成收招），只有以自己为中心的招能蓄力。
    */
-  moveTiming(slot: number): Required<MoveTiming> {
+  moveTiming(slot: number): Omit<Required<MoveTiming>, 'pull'> {
     const s0 = this.moves[slot];
     const t0 = this.baseTiming(slot);
     const set = slot === 0 ? undefined : this.rules.moveTiming[moveKey(s0.name)];
-    return { ...t0, knock: set?.knock ?? 0, waves: Math.max(1, set?.waves ?? 1), spread: !!set?.spread, cd: slot === 0 ? 0 : (this.rules.moveTiming[moveKey(s0.name)]?.cd ?? defaultCd(s0.mpCost)) };
+    return { ...t0, knock: set?.knock ?? (set?.pull ? -set.pull : 0), waves: Math.max(1, set?.waves ?? 1), spread: !!set?.spread, cd: slot === 0 ? 0 : (this.rules.moveTiming[moveKey(s0.name)]?.cd ?? defaultCd(s0.mpCost)) };
   }
 
   /** 这一招要多少气（原版气数 × mpScale，普攻不要气） */
@@ -302,7 +330,7 @@ export class ActionBattle {
     return Math.max(0, (this.cdUntil.get(slot) ?? 0) - this.beatNo);
   }
 
-  private baseTiming(slot: number): Omit<Required<MoveTiming>, 'cd' | 'knock' | 'waves' | 'spread'> {
+  private baseTiming(slot: number): Omit<Required<MoveTiming>, 'cd' | 'knock' | 'waves' | 'spread' | 'pull'> {
     const s = this.moves[slot];
     const set = this.rules.moveTiming[moveKey(s.name)];
     const t: MoveTiming = set ?? (() => {
@@ -401,7 +429,7 @@ export class ActionBattle {
         ts.stunUntil = Math.max(ts.stunUntil, this.beatNo + stun);
         ts.windup = null;
       }
-      if (knock > 0 && t.hp > 0) this.knockBack(u, t, knock, ev);
+      if (knock !== 0 && t.hp > 0) this.knockBack(u, t, knock, ev);
       if (t.hp <= 0) {
         t.alive = false;
         t.present = false;
@@ -424,9 +452,11 @@ export class ActionBattle {
     if (Math.abs(dx) > Math.abs(dy)) dir = dx > 0 ? 3 : 1;
     else if (Math.abs(dy) > Math.abs(dx)) dir = dy > 0 ? 2 : 0;
     else dir = from.facing;
+    // n < 0：拉过来（往出手者那边走 |n| 格，到他身边就停）
+    if (n < 0) dir = (dir + 2) % 4;
     const d = DIRS[dir];
     const start = { x: t.x, y: t.y };
-    for (let i = 0; i < n; i++) {
+    for (let i = 0; i < Math.abs(n); i++) {
       const nx = t.x + d.x, ny = t.y + d.y;
       if (!this.board.passable(nx, ny) || this.occupied(nx, ny, t)) break;
       t.x = nx;
@@ -458,8 +488,8 @@ export class ActionBattle {
     /** 这一拍才开始锁定的人（这一拍不减） */
     const fresh = new Set<Unit>();
 
-    // 1. 玩家
-    if (ps.busy <= 0) {
+    // 1. 玩家（被晕住的那几拍也不能动，画面自动走过去）
+    if (ps.busy <= 0 && ps.stunUntil < this.beatNo) {
       if (cmd.kind === 'move') {
         if (p.facing !== cmd.dir) {
           p.facing = cmd.dir;
@@ -513,6 +543,14 @@ export class ActionBattle {
         if (!near) continue;
         es.awake = true;
       }
+      // 头目先看自己的招（冲撞、跺脚）
+      const bw = this.bossPlan(e);
+      if (bw) {
+        e.facing = bw.facing;
+        es.windup = bw;
+        ev.push({ type: 'warn', uid: e.uid, skill: bw.skill, facing: bw.facing, at: bw.at, area: bw.area, landAt: bw.landAt });
+        continue;
+      }
       const plan = this.enemyAttack(e);
       if (plan) {
         e.facing = plan.facing;
@@ -562,6 +600,12 @@ export class ActionBattle {
       us.windup = null;
       if (w.rest?.length) this.volleys.push({ uid: u.uid, w: { ...w, area: w.rest[0], rest: w.rest.slice(1), landAt: this.beatNo + 1 } });
       const before = this.stats.hurt;
+      if (w.dash) {
+        this.landDash(u, w, ev);
+        us.busy = Math.max(us.busy, 1);
+        if (w.threat && p.alive && this.stats.hurt === before) this.stats.dodged++;
+        continue;
+      }
       let at = w.at, area = w.area;
       if (w.line) {
         // 箭落下这一拍才定射中谁：线上第一个对手（都让开了就飞到底，谁也不中）
@@ -613,6 +657,65 @@ export class ActionBattle {
       ev.push({ type: 'end', result: 'won' });
     }
     return ev;
+  }
+
+  /** 头目这一拍要不要放自己的招（冷却好了、玩家在范围里，六成机会） */
+  private bossPlan(e: Unit): Windup | null {
+    const ms = this.bossOf.get(e.uid);
+    if (!ms) return null;
+    const p = this.player;
+    const es = this.st.get(e.uid)!;
+    const basic = attackSkill(e, this.data);
+    for (const [i, m] of ms.entries()) {
+      if ((es.ready.get(-1 - i) ?? 0) > this.beatNo || this.rng.next() >= 0.6) continue;
+      const skill: SkillDef = { ...basic, name: m.name, power: m.power };
+      const base = { skill, landAt: this.beatNo + this.rules.warnBeats - 1, threat: true, stun: m.stun ?? 0, knock: m.knock ?? 0 };
+      if (m.kind === 'stomp') {
+        if (Math.abs(p.x - e.x) + Math.abs(p.y - e.y) > m.range) continue;
+        const area: Cell[] = [];
+        for (let dy = -m.range; dy <= m.range; dy++)
+          for (let dx = -m.range; dx <= m.range; dx++) {
+            const x = e.x + dx, y = e.y + dy;
+            if ((dx || dy) && Math.abs(dx) + Math.abs(dy) <= m.range && this.board.passable(x, y)) area.push({ x, y });
+          }
+        es.ready.set(-1 - i, this.beatNo + m.cd);
+        return { ...base, facing: e.facing, at: { x: e.x, y: e.y }, area };
+      }
+      // 冲撞：玩家要在同一行 / 列、range 格内，中间没有墙
+      if (p.x !== e.x && p.y !== e.y) continue;
+      const n = Math.abs(p.x - e.x) + Math.abs(p.y - e.y);
+      if (n > m.range || n < 1) continue;
+      const facing = p.x > e.x ? 3 : p.x < e.x ? 1 : p.y > e.y ? 2 : 0;
+      const line: Cell[] = [];
+      for (let k = 1; k <= m.range; k++) {
+        const c = { x: e.x + DIRS[facing].x * k, y: e.y + DIRS[facing].y * k };
+        if (!this.board.passable(c.x, c.y)) break;
+        line.push(c);
+      }
+      if (!line.some((c) => c.x === p.x && c.y === p.y)) continue;
+      es.ready.set(-1 - i, this.beatNo + m.cd);
+      return { ...base, facing, at: line[line.length - 1], area: line, dash: true };
+    }
+    return null;
+  }
+
+  /** 冲撞落下：沿线冲过去，撞上第一个人停下；是对手就打、击退 */
+  private landDash(u: Unit, w: Windup, ev: ActionEvent[]) {
+    const from = { x: u.x, y: u.y };
+    let target: Unit | undefined;
+    for (const c of w.area) {
+      const o = this.units.find((t) => t.alive && t !== u && t.x === c.x && t.y === c.y);
+      if (o) {
+        if (o.side !== u.side) target = o;
+        break;
+      }
+      u.x = c.x;
+      u.y = c.y;
+    }
+    if (u.x !== from.x || u.y !== from.y) ev.push({ type: 'dash', uid: u.uid, from, to: { x: u.x, y: u.y } });
+    const at = target ? { x: target.x, y: target.y } : { x: u.x, y: u.y };
+    ev.push({ type: 'cast', uid: u.uid, skill: w.skill, facing: w.facing, at, area: [at], beats: 1 });
+    if (target) this.strike(u, w.skill, [at], ev, w.stun, w.knock);
   }
 
   /** 敌人这一拍原地打得到玩家的招：有冷却好、气够的招（30% 机会先不用，免得一照面全放大招）就用，否则普攻 */
