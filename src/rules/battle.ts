@@ -261,6 +261,8 @@ export interface StageInput {
   enemyRanks?: Record<number, EnemyRank>;
   /** 本关单位体力倍率：ACT索引→倍率。 */
   hpMultipliers?: Record<number, number>;
+  /** 江湖快打：打倒后掉小药包（单位号 → 回最大体力的几成） */
+  actionDrops?: Record<number, number>;
   /** 本关套大头目模板的敌人（ACT 索引）【新】：属性按 ClassDef.tier 'chief' 算，职业、技能、形象不变 */
   chiefs?: number[];
   /** 观战演员的ACT索引，不参与战斗。 */

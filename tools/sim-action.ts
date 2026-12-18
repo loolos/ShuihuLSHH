@@ -18,6 +18,14 @@ export function simStep(b: ActionBattle): void {
     const d = [0, 1, 2, 3].find((i) => free(p.x + DIRS[i].x, p.y + DIRS[i].y) && !danger.has(`${p.x + DIRS[i].x},${p.y + DIRS[i].y}`));
     if (d !== undefined) return void b.beat({ kind: 'move', dir: d });
   }
+  // 缺血时附近有药包就去踩（6 步以内）
+  if (p.hp < p.stats.maxHp * 0.6) {
+    const it = [...b.items].sort((a, c) => Math.abs(a.x - p.x) + Math.abs(a.y - p.y) - Math.abs(c.x - p.x) - Math.abs(c.y - p.y))[0];
+    if (it && Math.abs(it.x - p.x) + Math.abs(it.y - p.y) <= 6 && !b.enemies.some((e) => Math.abs(e.x - p.x) + Math.abs(e.y - p.y) <= 1)) {
+      const d = b.routeDir(it);
+      if (d !== null) return void b.beat({ kind: 'move', dir: d });
+    }
+  }
   if (p.hp < p.stats.maxHp * 0.35 && b.potions > 0) return void b.beat({ kind: 'potion' });
   for (let f = 0; f < 4; f++) {
     const facing = (p.facing + f) % 4;
@@ -50,7 +58,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const stage = rt.stages.find((s) => s.id === id);
   if (!stage?.action) throw new Error(`没有江湖快打关卡 ${id}`);
   for (const hero of stage.action.heroes) {
-    let wins = 0, beats = 0, hp = 0, name = '';
+    let wins = 0, beats = 0, hp = 0, picks = 0, name = '';
     for (let seed = 1; seed <= n; seed++) {
       const st = { ...stage, units: stage.units.map((u) => (u.side === 'player' ? { ...u, class: hero, level: stage.action!.level ?? u.level } : u)) };
       const b = ActionBattle.fromStage(compileStage(rt, st, files, { seed }), stage.action);
@@ -59,7 +67,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       if (b.status === 'won') wins++;
       beats += b.beatNo;
       hp += b.player.hp / b.player.stats.maxHp;
+      picks += b.stats.pickups;
     }
-    console.log(`${name}：胜 ${wins}/${n}，平均 ${Math.round(beats / n)} 拍，剩体力 ${Math.round((hp / n) * 100)}%`);
+    console.log(`${name}：胜 ${wins}/${n}，平均 ${Math.round(beats / n)} 拍，剩体力 ${Math.round((hp / n) * 100)}%，捡药包 ${(picks / n).toFixed(1)}`);
   }
 }

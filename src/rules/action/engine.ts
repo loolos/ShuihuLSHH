@@ -121,6 +121,10 @@ export type ActionEvent =
   /** 被击退：从 from 滑到 to（不是走路） */
   | { type: 'knock'; uid: number; from: Cell; to: Cell; dir: number }
   | { type: 'die'; uid: number }
+  /** 打倒的敌人掉了个小药包（地上，heal = 回最大体力的几成） */
+  | { type: 'drop'; id: number; at: Cell; heal: number; from: number }
+  /** 好汉踩上药包，自动回血 */
+  | { type: 'pickup'; id: number; uid: number; gain: number; hp: number }
   | { type: 'end'; result: 'won' | 'lost' };
 
 interface Windup {
@@ -136,6 +140,8 @@ interface Windup {
   knock: number;
   /** 后面还没落的几波（每拍落一块） */
   rest?: Cell[][];
+  /** 箭：area 是整条线（画红格用），落下时射中线上第一个对手 */
+  line?: Cell[];
 }
 
 interface ActorState {
@@ -155,6 +161,16 @@ export interface ActionInput {
   data: GameData;
   seed?: number;
   rules?: Partial<ActionRules>;
+  /** 打倒后掉小药包的人：单位号 → 回最大体力的几成（关卡单位的 drop 字段） */
+  drops?: Record<number, number>;
+}
+
+/** 地上的小药包 */
+export interface ActionItem {
+  id: number;
+  x: number;
+  y: number;
+  heal: number;
 }
 
 /** 能拿来打人的招（不含集气、回复、增益、剧情用的特殊招） */
@@ -185,7 +201,11 @@ export class ActionBattle {
   status: 'playing' | 'won' | 'lost' = 'playing';
   private st = new Map<number, ActorState>();
   /** 统计：受伤次数、躲开的红格 */
-  stats = { hurt: 0, dodged: 0, kills: 0 };
+  stats = { hurt: 0, dodged: 0, kills: 0, pickups: 0 };
+  /** 地上的小药包 */
+  items: ActionItem[] = [];
+  private nextItem = 1;
+  private dropOf = new Map<number, number>();
   private regenHp = 0;
   /** 技能键 → 第几拍起能再用 */
   private cdUntil = new Map<number, number>();
@@ -194,13 +214,14 @@ export class ActionBattle {
   /** 从扩展包关卡（compileStage）开打：单位的属性、装备照回合制战斗算（借 Battle 的构造） */
   static fromStage(input: StageInput, rules?: Partial<ActionRules>): ActionBattle {
     const b = new Battle(input);
-    return new ActionBattle({ board: b.board, units: b.units, data: b.data, seed: input.seed, rules });
+    return new ActionBattle({ board: b.board, units: b.units, data: b.data, seed: input.seed, rules, drops: input.actionDrops });
   }
 
   constructor(input: ActionInput) {
     this.board = input.board;
     this.data = input.data;
     this.rules = { ...DEFAULT_ACTION_RULES, ...(input.rules ?? {}) };
+    for (const [uid, heal] of Object.entries(input.drops ?? {})) this.dropOf.set(Number(uid), heal);
     this.rng = new Rng(input.seed ?? Date.now());
     this.units = input.units.filter((u) => u.present && u.alive && (u.side === 'player' || u.side === 'enemy'));
     const p = this.units.find((u) => u.side === 'player');
@@ -295,9 +316,17 @@ export class ActionBattle {
   }
 
   /** 朝 facing 放招：施放点在面向的那条线上挑打得到对手最多的一格（一样多取近的；打不到人就取最近的一格） */
-  aim(u: Unit, s: SkillDef, facing: number): { at: Cell; area: Cell[]; foes: Unit[] } {
+  aim(u: Unit, s: SkillDef, facing: number): { at: Cell; area: Cell[]; foes: Unit[]; line?: Cell[] } {
     const [lo, hi] = castRange(u, s, this.data);
     const d = DIRS[facing];
+    if (this.isArrow(u, s)) {
+      // 箭：沿面向飞，射中这条线上第一个对手（负责人 2026-12-18：不是只打一个点，前后挪躲不开，往旁边让才躲得开）
+      const line = this.arrowLine(u, facing, lo, hi);
+      if (!line.length) return { at: { x: u.x, y: u.y }, area: [], foes: [], line };
+      const at = this.firstFoe(u, line) ?? line[line.length - 1];
+      const area = areaCells(this.board, u, s, at, facing);
+      return { at, area, foes: this.foesIn(u, area), line };
+    }
     const ks: number[] = [];
     if (hi <= 0) ks.push(0);
     else for (let k = Math.max(1, lo); k <= hi; k++) ks.push(k);
@@ -310,6 +339,30 @@ export class ActionBattle {
       if (!best || foes.length > best.foes.length) best = { at, area, foes };
     }
     return best ?? { at: { x: u.x, y: u.y }, area: [], foes: [] };
+  }
+
+  /** 弓箭类的招：会射箭的人（普攻射程 ≥ 2）射程 ≥ 2、不穿透、打的范围不大（≤ 5 格）的招 */
+  isArrow(u: Unit, s: SkillDef): boolean {
+    if (s.pierce || castRange(u, s, this.data)[1] < 2) return false;
+    if (castRange(u, attackSkill(u, this.data), this.data)[1] < 2) return false;
+    return areaCells(this.board, u, s, { x: u.x, y: u.y }, u.facing).length <= 5;
+  }
+
+  /** 箭飞过的格子：面向一条线，射程从近到远（出了地图就停） */
+  private arrowLine(u: Unit, facing: number, lo: number, hi: number): Cell[] {
+    const d = DIRS[facing];
+    const out: Cell[] = [];
+    for (let k = Math.max(1, lo); k <= hi; k++) {
+      const c = { x: u.x + d.x * k, y: u.y + d.y * k };
+      if (!this.board.inBounds(c.x, c.y)) break;
+      out.push(c);
+    }
+    return out;
+  }
+
+  /** 线上第一个对手站的格子（自己人不挡箭） */
+  private firstFoe(u: Unit, line: Cell[]): Cell | undefined {
+    return line.find((c) => this.units.some((t) => t.alive && t.side !== u.side && t.x === c.x && t.y === c.y));
   }
 
   private foesIn(u: Unit, area: Cell[]) {
@@ -339,6 +392,7 @@ export class ActionBattle {
         ts.windup = null;
         ev.push({ type: 'die', uid: t.uid });
         if (t.side === 'enemy') this.stats.kills++;
+        this.dropItem(t, ev);
       }
     }
   }
@@ -447,8 +501,10 @@ export class ActionBattle {
         e.mp -= plan.skill.mpCost;
         if (plan.skill !== attackSkill(e, this.data)) es.ready.set(plan.skill.skillId, this.beatNo + this.rules.enemyCooldown);
         if (plan.warn) {
-          es.windup = { skill: plan.skill, facing: plan.facing, at: plan.at, area: plan.area, landAt: this.beatNo + this.rules.warnBeats - 1, threat: true, stun: 0, knock: 0 };
-          ev.push({ type: 'warn', uid: e.uid, skill: plan.skill, facing: plan.facing, at: plan.at, area: plan.area, landAt: es.windup.landAt });
+          // 箭：红格画整条线，落下时再看线上第一个是谁
+          const area = plan.line ?? plan.area;
+          es.windup = { skill: plan.skill, facing: plan.facing, at: plan.at, area, landAt: this.beatNo + this.rules.warnBeats - 1, threat: true, stun: 0, knock: 0, ...(plan.line ? { line: plan.line } : {}) };
+          ev.push({ type: 'warn', uid: e.uid, skill: plan.skill, facing: plan.facing, at: plan.at, area, landAt: es.windup.landAt });
         } else {
           ev.push({ type: 'cast', uid: e.uid, skill: plan.skill, facing: plan.facing, at: plan.at, area: plan.area, beats: this.rules.enemyAttackBeats });
           this.strike(e, plan.skill, plan.area, ev);
@@ -477,6 +533,9 @@ export class ActionBattle {
       ev.push({ type: 'move', uid: u.uid, from, to, facing: dir });
     }
 
+    // 3b. 好汉踩上药包：缺血就自动吃掉（满血留在地上）
+    this.pickUp(ev);
+
     // 4. 这一拍落下的预警招：按走完以后的位置结算
     for (const u of this.units) {
       const us = this.st.get(u.uid)!;
@@ -484,8 +543,15 @@ export class ActionBattle {
       if (!u.alive || !w || w.landAt > this.beatNo) continue;
       us.windup = w.rest?.length ? { ...w, area: w.rest[0], rest: w.rest.slice(1), landAt: this.beatNo + 1 } : null;
       const before = this.stats.hurt;
-      ev.push({ type: 'cast', uid: u.uid, skill: w.skill, facing: w.facing, at: w.at, area: w.area, beats: 1 });
-      this.strike(u, w.skill, w.area, ev, w.stun, w.knock);
+      let at = w.at, area = w.area;
+      if (w.line) {
+        // 箭落下这一拍才定射中谁：线上第一个对手（都让开了就飞到底，谁也不中）
+        const first = this.firstFoe(u, w.line);
+        at = first ?? w.line[w.line.length - 1];
+        area = first ? areaCells(this.board, u, w.skill, at, w.facing) : [];
+      }
+      ev.push({ type: 'cast', uid: u.uid, skill: w.skill, facing: w.facing, at, area: area.length ? area : [at], beats: 1 });
+      this.strike(u, w.skill, area, ev, w.stun, w.knock);
       // 敌人预警的普攻（弓箭手的箭）落下后收一拍，和不预警的普攻一样每 3 拍最多打一次
       if (u.side === 'enemy' && w.skill === attackSkill(u, this.data)) us.busy = Math.max(us.busy, this.rules.enemyAttackBeats - this.rules.warnBeats);
       if (w.threat && p.alive && this.stats.hurt === before) this.stats.dodged++;
@@ -518,7 +584,7 @@ export class ActionBattle {
   }
 
   /** 敌人这一拍原地打得到玩家的招：有冷却好、气够的招（30% 机会先不用，免得一照面全放大招）就用，否则普攻 */
-  private enemyAttack(e: Unit): { skill: SkillDef; facing: number; at: Cell; area: Cell[]; warn: boolean } | null {
+  private enemyAttack(e: Unit): { skill: SkillDef; facing: number; at: Cell; area: Cell[]; line?: Cell[]; warn: boolean } | null {
     const basic = attackSkill(e, this.data);
     const es = this.st.get(e.uid)!;
     const skills = learnedSkills(e, this.data).filter((s) => isStrikeSkill(s) && e.mp >= s.mpCost && (es.ready.get(s.skillId) ?? 0) <= this.beatNo);
@@ -526,7 +592,7 @@ export class ActionBattle {
       for (let f = 0; f < 4; f++) {
         const facing = (e.facing + f) % 4;
         const a = this.aim(e, s, facing);
-        if (a.foes.includes(this.player)) return { skill: s, facing, at: a.at, area: a.area, warn: this.warns(e, s, a.area) };
+        if (a.foes.includes(this.player)) return { skill: s, facing, at: a.at, area: a.area, line: a.line, warn: this.warns(e, s, a.area) };
       }
       return null;
     };
@@ -547,6 +613,37 @@ export class ActionBattle {
    * 点地图走路（负责人 2026-12-17）：朝 goal 走的下一步方向（DIRS 下标）；已经到了或走不过去返回 null。
    * goal 上站着别人（点了敌人）就走到他旁边。绕开站着的人。
    */
+  /** 打倒的人掉药包：落在他倒下的格子，那里已经有药包就放到最近的空格 */
+  private dropItem(t: Unit, ev: ActionEvent[]) {
+    const heal = this.dropOf.get(t.uid);
+    if (!heal) return;
+    const taken = (x: number, y: number) => this.items.some((it) => it.x === x && it.y === y);
+    let at: Cell | null = null;
+    for (let r = 0; r <= 3 && !at; r++)
+      for (let dy = -r; dy <= r && !at; dy++)
+        for (let dx = -r; dx <= r && !at; dx++) {
+          if (Math.abs(dx) + Math.abs(dy) !== r) continue;
+          const x = t.x + dx, y = t.y + dy;
+          if (this.board.inBounds(x, y) && this.board.passable(x, y) && !taken(x, y)) at = { x, y };
+        }
+    if (!at) return;
+    const it = { id: this.nextItem++, ...at, heal };
+    this.items.push(it);
+    ev.push({ type: 'drop', id: it.id, at, heal, from: t.uid });
+  }
+
+  private pickUp(ev: ActionEvent[]) {
+    const p = this.player;
+    if (!p.alive || p.hp >= p.stats.maxHp) return;
+    const i = this.items.findIndex((it) => it.x === p.x && it.y === p.y);
+    if (i < 0) return;
+    const [it] = this.items.splice(i, 1);
+    const gain = Math.min(p.stats.maxHp - p.hp, Math.ceil(p.stats.maxHp * it.heal));
+    p.hp += gain;
+    this.stats.pickups++;
+    ev.push({ type: 'pickup', id: it.id, uid: p.uid, gain, hp: p.hp });
+  }
+
   routeDir(goal: Cell): number | null {
     const p = this.player;
     const { width: w } = this.board;

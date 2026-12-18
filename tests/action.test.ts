@@ -182,6 +182,66 @@ describe.skipIf(!has)('江湖快打', () => {
     expect(n).toBe(3);
   });
 
+  it('箭沿一条线飞，射中线上第一个人：前后挪躲不开，往旁边让才躲得开', () => {
+    const setup = () => {
+      const b = makeAt('wusong');
+      const archer = b.enemies.find((e) => e.classId === 34)!;
+      for (const o of b.enemies) if (o !== archer) { o.alive = false; o.present = false; }
+      const ok = (x: number, y: number) => b.board.passable(x, y);
+      // 找一处：好汉站的格、后一格、左右一格和往上 4 格都能站
+      for (let y = 6; y < b.board.height - 2; y++)
+        for (let x = 2; x < b.board.width - 2; x++) {
+          if (![0, 1, 2, 3, 4].every((k) => ok(x, y - k)) || !ok(x, y + 1) || !ok(x + 1, y) || !ok(x - 1, y)) continue;
+          b.player.x = x; b.player.y = y; b.player.facing = 0;
+          archer.x = x; archer.y = y - 4; archer.facing = 2;
+          return { b, archer };
+        }
+      throw new Error('没找到空地');
+    };
+    // 往后退一格：还在线上，照样中箭
+    {
+      const { b, archer } = setup();
+      const ev = b.beat({ kind: 'wait' });
+      const warn = ev.find((x) => x.type === 'warn' && x.uid === archer.uid);
+      expect(warn && warn.type === 'warn' && warn.area.length).toBeGreaterThan(1); // 红格是整条线
+      const hp = b.player.hp;
+      b.beat({ kind: 'move', dir: 2 });
+      expect(b.player.hp).toBeLessThan(hp);
+    }
+    // 往旁边让一格：箭飞过去，没中
+    {
+      const { b } = setup();
+      b.beat({ kind: 'wait' });
+      const hp = b.player.hp;
+      b.turn(1);
+      b.beat({ kind: 'move', dir: 1 });
+      expect(b.player.hp).toBe(hp);
+    }
+  });
+
+  it('小头目倒下掉药包，好汉缺血踩上去自动回血', () => {
+    const b = makeAt('wusong');
+    const boss = b.enemies.find((e) => e.classId === 67)!;
+    // 留一个最远的敌人，免得打倒小头目就赢了
+    const far = b.enemies.filter((o) => o !== boss).sort((x, y) => Math.abs(y.x - b.player.x) + Math.abs(y.y - b.player.y) - Math.abs(x.x - b.player.x) - Math.abs(x.y - b.player.y))[0];
+    for (const o of b.enemies) if (o !== boss && o !== far) { o.alive = false; o.present = false; }
+    b.player.facing = 0;
+    boss.x = b.player.x; boss.y = b.player.y - 1; boss.hp = 1;
+    const ev = b.beat({ kind: 'skill', slot: 0 });
+    if (boss.alive) return; // 没打中（看种子）
+    expect(ev.some((x) => x.type === 'drop')).toBe(true);
+    expect(b.items.length).toBe(1);
+    const it = b.items[0];
+    b.player.hp = Math.floor(b.player.stats.maxHp / 2);
+    b.player.x = it.x; b.player.y = it.y;
+    const hp = b.player.hp;
+    const ev2 = b.beat({ kind: 'wait' });
+    const pick = ev2.find((x) => x.type === 'pickup');
+    expect(pick).toBeDefined();
+    expect(b.player.hp).toBeGreaterThan(hp);
+    expect(b.items.length).toBe(0);
+  });
+
   it('弓箭手射箭先亮红格', () => {
     const b = makeAt('wusong');
     const archer = b.enemies.find((e) => e.classId === 34)!;

@@ -70,11 +70,23 @@
       "雁落平沙": {
         "stun": 1
       },
-      "连珠飞星": { "waves": 4 },
+      "连珠飞星": {
+        "waves": 4
+      },
       "神妙御劍心法": {},
-      "天雷滅敵正法": { "recovery": 1, "stun": 1 },
-      "五雷咒": { "recovery": 1, "stun": 1 },
-      "回風返火破陣": { "windup": 2, "recovery": 1, "cd": 12 },
+      "天雷滅敵正法": {
+        "recovery": 1,
+        "stun": 1
+      },
+      "五雷咒": {
+        "recovery": 1,
+        "stun": 1
+      },
+      "回風返火破陣": {
+        "windup": 2,
+        "recovery": 1,
+        "cd": 12
+      },
       "穿云贯日": {
         "recovery": 1,
         "knock": 1
@@ -103,12 +115,13 @@
     },
     {
       "id": "a2",
-      "class": 22,
+      "class": 67,
       "side": "enemy",
       "x": 12,
       "y": 15,
-      "level": 18,
-      "facing": 2
+      "level": 19,
+      "facing": 2,
+      "drop": 0.15
     },
     {
       "id": "a3",
@@ -157,12 +170,13 @@
     },
     {
       "id": "b2",
-      "class": 22,
+      "class": 67,
       "side": "enemy",
       "x": 18,
       "y": 11,
-      "level": 18,
-      "facing": 1
+      "level": 19,
+      "facing": 1,
+      "drop": 0.15
     },
     {
       "id": "b3",
@@ -210,6 +224,16 @@
       "facing": 1
     },
     {
+      "id": "b8",
+      "class": "gongshou",
+      "side": "enemy",
+      "x": 19,
+      "y": 8,
+      "level": 18,
+      "facing": 1,
+      "drop": 0.15
+    },
+    {
       "id": "jiang",
       "class": "jiangmenshen",
       "side": "enemy",
@@ -225,7 +249,8 @@
       "x": 14,
       "y": 4,
       "level": 19,
-      "facing": 2
+      "facing": 2,
+      "drop": 0.15
     },
     {
       "id": "c2",
@@ -234,7 +259,8 @@
       "x": 18,
       "y": 4,
       "level": 19,
-      "facing": 2
+      "facing": 2,
+      "drop": 0.15
     },
     {
       "id": "c3",
@@ -243,7 +269,8 @@
       "x": 15,
       "y": 5,
       "level": 19,
-      "facing": 2
+      "facing": 2,
+      "drop": 0.15
     },
     {
       "id": "c4",
@@ -252,7 +279,8 @@
       "x": 17,
       "y": 5,
       "level": 19,
-      "facing": 2
+      "facing": 2,
+      "drop": 0.15
     }
   ],
   "script": []
