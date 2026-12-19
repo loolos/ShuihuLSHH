@@ -1,14 +1,10 @@
-// 水浒大富翁（§15.42）：杨志「押纲」——路过就能接纲、加注、押纲时第一颗骰子定路上的事、怨气满了军汉哗变、破产前卖刀（负责人 2026-12-19）。
+// 水浒大富翁（§15.42）：杨志「押纲」——路过就能接纲、护纲自带 +2、押纲时第一颗骰子定路上的事、怨气满了军汉哗变、破产前卖刀（负责人 2026-12-19）。
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局。
 import { BOARD } from './board.ts';
 import { convoyRep, MISSION_FINE, MISSIONS } from './convoy.ts';
 import type { Fuweng } from './game.ts';
 import type { Convoy, Player, Prompt, PromptRules } from './types.ts';
 
-/** 加注押运：赏银、罚银都乘几 */
-export const YZ_BET = 2;
-/** 加注送到赏银乘几 */
-export const YZ_BET_PAY = 2;
 /** 怨气攒到几军汉哗变（纲丢了，和被劫一样罚） */
 export const YZ_MUTINY = 5;
 /** 卖祖传宝刀换几两（跟着物价涨；一局一回，现银不够付账时自动卖） */
@@ -25,12 +21,14 @@ export const YZ_MARCH: { steps: number; power: number; grumble: number; text: st
   { steps: 2, power: 0, grumble: 0, text: '催着军汉加紧赶路：多走 2 步' },
   { steps: 3, power: 0, grumble: 1, text: '拿藤条抽着军汉赶路：多走 3 步，怨气 +1' },
 ];
+/** 杨志送到纲领的赏银打几折（上头层层克扣；负责人 2026-12-19 要本事 1、护纲 +2 时用这个削） */
+export const YZ_PAY = 0.7;
 /** 犒赏军汉：每点怨气花几两（跟着物价涨） */
 export const YZ_FEAST = 30;
 
-/** 纲丢了（被劫、误期、哗变）罚多少：加注的翻倍 */
+/** 纲丢了（被劫、误期、哗变）罚多少（负责人 2026-12-19：去掉了加注） */
 export function convoyFine(this: Fuweng, c: Convoy): number {
-  return this.inf(MISSION_FINE) * (c.bet ? YZ_BET : 1);
+  return this.inf(MISSION_FINE);
 }
 
 export const yangzhiMethods = {
@@ -49,7 +47,7 @@ export const yangzhiMethods = {
     if (c.grumble >= YZ_MUTINY) {
       const m = MISSIONS[c.m], cr = convoyRep(s, m), fine = this.convoyFine(c);
       p.convoy = null;
-      this.event(who, '军汉哗变', `杨志一路打骂，军汉们忍不下去，一哄而散，${this.mName(m)}也丢了。失陷官物，罚银 ${fine} 两${c.bet ? '（加了注，翻倍）' : ''}，${cr === 'jin' ? '金国' : '官府'} -1。`);
+      this.event(who, '军汉哗变', `杨志一路打骂，军汉们忍不下去，一哄而散，${this.mName(m)}也丢了。失陷官物，罚银 ${fine} 两，${cr === 'jin' ? '金国' : '官府'} -1。`);
       this.repFx(who, cr, -1);
       this.charge(who, fine, null);
       return 0;

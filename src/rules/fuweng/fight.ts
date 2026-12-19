@@ -334,7 +334,7 @@ export const fightMethods = {
         // 负责人 2026-12-13：满江红里劫成了，主犯在帮的那边也 +1（劫宋纲金国 +1，劫金纲宋廷 +1）
         if (inJk(s)) this.repFx(f.atk, m.jin ? 'gov' : 'jin', 1);
         const fine = this.convoyFine(c);
-        this.log(`${P[f.def].name}失陷官物，和误期一样罚银 ${fine} 两${c.bet ? '（加了注，翻倍）' : ''}。`, f.def);
+        this.log(`${P[f.def].name}失陷官物，和误期一样罚银 ${fine} 两。`, f.def);
         this.charge(f.def, fine, null);
         this.repFx(f.def, cr, -1);
         this.grudge(f.def, f.atk, this.inf(MISSION_FINE), `劫了他押的${this.mName(m)}`);

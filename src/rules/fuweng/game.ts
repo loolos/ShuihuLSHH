@@ -802,7 +802,7 @@ export class Fuweng {
       const m = MISSIONS[c.m];
       this.cur.convoy = null;
       const cr = convoyRep(s, m), fine = this.convoyFine(c);
-      this.event(s.turn, '误了期限', `${this.cur.name}没能按期把${this.mName(m)}送到${m.to}，罚银 ${fine} 两${c.bet ? '（加了注，翻倍）' : ''}，${cr === 'jin' ? '金国' : '官府'} -1。`);
+      this.event(s.turn, '误了期限', `${this.cur.name}没能按期把${this.mName(m)}送到${m.to}，罚银 ${fine} 两，${cr === 'jin' ? '金国' : '官府'} -1。`);
       this.repFx(s.turn, cr, -1);
       this.charge(s.turn, fine, null);
       if (s.winner !== null) {
