@@ -74,6 +74,8 @@ export interface Convoy {
   grumble?: number;
   /** 杨志押纲：军汉不肯出力，到下回掷骰前押纲比武 -1 */
   weak?: number;
+  /** 杨志押纲：这回合（到下回掷骰前）护纲比武另加（第一颗骰子掷 3、5） */
+  boost?: number;
   /** 这趟纲一路上多的护纲比武（杨志事件：梁中书拨兵等） */
   power?: number;
 }

@@ -40,9 +40,14 @@ describe('杨志押纲', () => {
     expect(c.grumble).toBe(2);
     g.s.dice = [3, 1];
     expect(g.yzMarch(0)).toBe(-1);
+    expect(c.boost).toBe(1);
     expect(c.weak).toBeUndefined();
     g.s.dice = [4, 1];
     expect(g.yzMarch(0)).toBe(1);
+    expect(c.boost).toBeUndefined();
+    g.s.dice = [5, 1];
+    expect(g.yzMarch(0)).toBe(2);
+    expect(c.boost).toBe(1);
     g.s.dice = [6, 2];
     expect(g.yzMarch(0)).toBe(3);
     expect(c.grumble).toBe(3);
@@ -109,7 +114,7 @@ describe('杨志押纲', () => {
 });
 
 describe('杨志押纲路上的事', () => {
-  it('军汉染病：押着纲才碰上，这趟纲一路护纲 -1', () => {
+  it('军汉染病：押着纲才碰上，到下回掷骰前护纲 -1', () => {
     const g = new Fuweng({ seats: seats(['yangzhi', 'songjiang']), rounds: 0, seed: 1 });
     const k = MISSIONS.findIndex((m) => !m.jin && !m.fromRound && tile(m.from) >= 0 && tile(m.to) >= 0);
     const p = g.s.players[0], ev = EVENTS.find((e) => e.title === '军汉染病')!;
@@ -118,6 +123,6 @@ describe('杨志押纲路上的事', () => {
     g.takeMission(0, k, false);
     expect(g.eventOk(ev, 0)).toBe(true);
     (g as any).applyFx(0, ev.fx![0]);
-    expect(p.convoy!.power).toBe(-1);
+    expect(p.convoy!.weak).toBe(1);
   });
 });
