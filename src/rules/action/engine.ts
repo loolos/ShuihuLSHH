@@ -552,7 +552,6 @@ export class ActionBattle {
         ts.stunUntil = Math.max(ts.stunUntil, this.beatNo + stun);
         ts.windup = null;
       }
-      if (knock !== 0 && t.hp > 0) this.knockBack(u, t, knock, ev);
       if (t.hp <= 0) {
         t.alive = false;
         t.present = false;
@@ -561,6 +560,13 @@ export class ActionBattle {
         if (t.side === 'enemy') this.stats.kills++;
         this.dropItem(t, ev);
       }
+    }
+    // 击退一起算（负责人 2026-12-19）：一招打中的一排人互不挡路，推的先推最远的、拉的先拉最近的，
+    // 只要最前面有空位整排都退
+    if (knock !== 0) {
+      const dist = (t: Unit) => Math.max(Math.abs(t.x - u.x), Math.abs(t.y - u.y));
+      const order = hit.filter((t) => t.hp > 0).sort((a, b) => (knock > 0 ? dist(b) - dist(a) : dist(a) - dist(b)));
+      for (const t of order) this.knockBack(u, t, knock, ev);
     }
     return hit;
   }

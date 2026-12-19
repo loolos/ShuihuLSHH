@@ -205,6 +205,27 @@ describe.skipIf(!has)('江湖快打', () => {
     expect(b.playerBusy).toBe(true);
   });
 
+  it('击退一排人：只要最前面有空位就一起退', () => {
+    const b = makeAt('wusong');
+    const slot = b.moves.findIndex((s) => s.name.startsWith('玉环鸳鸯脚'));
+    const p = b.player;
+    const dir = [0, 1, 2, 3].find((f) => Array.from({ length: 6 }, (_, i) => i + 1).every((i) => b.board.passable(p.x + DIRS[f].x * i, p.y + DIRS[f].y * i)))!;
+    p.facing = dir;
+    const d = DIRS[dir];
+    const line = b.enemies.slice(0, 2);
+    for (const o of b.enemies) if (!line.includes(o)) { o.alive = false; o.present = false; }
+    line.forEach((e, i) => { e.x = p.x + d.x * (i + 1); e.y = p.y + d.y * (i + 1); e.hp = e.stats.maxHp = 99999; });
+    p.mp = p.stats.maxMp;
+    const ev = b.beat({ kind: 'skill', slot });
+    const knocked = ev.flatMap((x) => (x.type === 'knock' ? [x] : []));
+    const hitUids = ev.flatMap((x) => (x.type === 'hit' ? [x.uid] : []));
+    for (const e of line.filter((e) => hitUids.includes(e.uid))) {
+      const k = knocked.find((x) => x.uid === e.uid)!;
+      expect(Math.abs(k.to.x - k.from.x) + Math.abs(k.to.y - k.from.y)).toBe(2);
+    }
+    expect(hitUids.length).toBe(2);
+  });
+
   it('回旋技击退往四面八方推（史进神龙摆尾）', () => {
     const b = makeAt(3);
     const slot = b.moves.findIndex((s) => /^神[龍龙][擺摆]尾/.test(s.name));
