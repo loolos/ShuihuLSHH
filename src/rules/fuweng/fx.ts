@@ -47,6 +47,9 @@ export const fxMethods = {
       if (w === 'notLast2' && this.ranking().slice(-2).includes(who)) return false;
       if (w === 'escort' && !p.convoy) return false;
       if (w === 'noEscort' && p.convoy) return false;
+      if (w === 'lulinLow' && p.rep.lulin > 1) return false;
+      if (w === 'govBad' && p.rep.gov > 0) return false;
+      if (w === 'shangLow' && p.rep.shang > 1) return false;
     }
     return true;
   },
@@ -220,6 +223,7 @@ export const fxMethods = {
       }
       case 'march': {
         const c = p.convoy;
+        if (fx.stop) p.skip = true;
         if (!c) break;
         if (fx.grumble) c.grumble = Math.max(0, (c.grumble ?? 0) + fx.grumble);
         if (fx.power) c.power = (c.power ?? 0) + fx.power || undefined;
