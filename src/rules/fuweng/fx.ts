@@ -225,7 +225,8 @@ export const fxMethods = {
         if (fx.grumble) c.grumble = Math.max(0, (c.grumble ?? 0) + fx.grumble);
         // 负责人 2026-12-19：减护纲的只管到下回掷骰前（和第一颗骰子掷 1、2 一样），加的一路都算
         if (fx.power && fx.power < 0) c.weak = (c.weak ?? 0) - fx.power;
-        else if (fx.power) c.power = (c.power ?? 0) + fx.power;
+        // 负责人 2026-12-19：加的（梁中书拨兵）管两回合：再掷两次骰子就没了
+        else if (fx.power) { c.power = (c.power ?? 0) + fx.power; c.powerTurns = 2; }
         if (fx.left) c.left = Math.max(1, c.left + fx.left);
         break;
       }

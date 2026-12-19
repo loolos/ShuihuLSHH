@@ -89,6 +89,18 @@ describe('杨志押纲', () => {
     expect(p.convoy!.grumble).toBe(1);
   });
 
+  it('梁中书拨兵的护纲 +2 管两回合', () => {
+    const g = yz(), p = g.s.players[0];
+    g.takeMission(0, ref(g), false);
+    (g as any).applyFx(0, { t: 'march', power: 2 });
+    g.s.turn = 0;
+    g.s.dice = [3, 1];
+    g.yzMarch(0);
+    expect(p.convoy!.power).toBe(2);
+    g.yzMarch(0);
+    expect(p.convoy!.power).toBeUndefined();
+  });
+
   it('杨志不劫纲：走过押纲的人不问劫不劫', () => {
     const robOffered = (hero: 'linchong' | 'yangzhi') => {
       const g = new Fuweng({ seats: seats([hero, 'songjiang']), rounds: 0, seed: 1 });
