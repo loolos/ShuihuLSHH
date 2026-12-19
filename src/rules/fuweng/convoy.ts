@@ -6,8 +6,8 @@ import type { Fuweng } from './game.ts';
 import { HERO_POWER, JOIN_LEAN } from './heroes.ts';
 import type { GameState, Player, Prompt, PromptRules } from './types.ts';
 import { inJk, JK_START, lotZone } from './zones.ts';
-import { YZ_BET, YZ_BET_PAY } from './yangzhi.ts';
 import { SALT_FADE } from './salt.ts';
+import { YZ_PAY } from './yangzhi.ts';
 
 /** 满江红：金纲送到金战功、劫成纲记对面的战功（负责人 2026-12-13） */
 export const JIN_CONVOY_PTS = 3, ROB_CONVOY_PTS = 1;
@@ -162,22 +162,21 @@ export const convoyMethods = {
     // 金纲要金国声望不为负才肯托付（负责人 2026-12-12）
     if (convoyRep(this.s, m) === 'jin' && p.rep.jin < 0) return 'go';
     const options = [{ key: 'self', label: '自己押运' }, { key: 'no', label: '不接' }];
-    if (yz) options.splice(1, 0, { key: 'bet', label: `加注押运（赏银 ${Math.round(this.missionPay(m) * YZ_BET_PAY)} 两，丢了罚 ${this.inf(MISSION_FINE) * YZ_BET} 两）` });
     if (p.cash >= this.inf(GUARD_COST)) options.unshift({ key: 'guard', label: `雇镖师押运（${this.inf(GUARD_COST)} 两，比武 +${GUARD_POWER}）` });
     return this.ask({
       kind: 'mission', who, ref, title: `押运${this.mName(m)}`,
-      text: `${m.text}从${m.from}送到${m.to}${m.via ? `（要先取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${this.missionPay(m)} 两${m.yin && this.open('salt') ? `、盐引 ${m.yin} 张` : ''}，${convoyRep(this.s, m) === 'jin' ? '金国 +1、宋廷 -1' : '官府 +1、商帮 +1'}。路上别家可能劫纲；纲被劫走或误了期限，都罚 ${this.inf(MISSION_FINE)} 两、${convoyRep(this.s, m) === 'jin' ? '金国' : '官府'} -1。`,
+      text: `${m.text}从${m.from}送到${m.to}${m.via ? `（要先取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${yz ? Math.round(this.missionPay(m) * YZ_PAY) : this.missionPay(m)} 两${m.yin && this.open('salt') ? `、盐引 ${m.yin} 张` : ''}，${yz ? '押纲是杨志的本分，不加声望' : convoyRep(this.s, m) === 'jin' ? '金国 +1、宋廷 -1' : '官府 +1、商帮 +1'}。路上别家可能劫纲；纲被劫走或误了期限，都罚 ${this.inf(MISSION_FINE)} 两、${convoyRep(this.s, m) === 'jin' ? '金国' : '官府'} -1。`,
       options,
     });
   },
 
-  takeMission(this: Fuweng, who: number, ref: number, guard: boolean, bet = false): void {
+  takeMission(this: Fuweng, who: number, ref: number, guard: boolean): void {
     const p = this.s.players[who], m = MISSIONS[ref];
     if (guard && p.cash >= this.inf(GUARD_COST)) this.cash(who, -this.inf(GUARD_COST));
     else guard = false;
-    p.convoy = { m: ref, left: missionTurns(m) + 1, via: false, guard, ...(bet ? { bet: true } : {}) };
+    p.convoy = { m: ref, left: missionTurns(m) + 1, via: false, guard };
     if (m.jin) this.markJinAid(who, `接下了${m.name}`);
-    this.log(`${p.name}接下${this.mName(m)}${guard ? `，花 ${this.inf(GUARD_COST)} 两雇了镖师` : ''}${bet ? '，还加了注（赏罚都翻倍）' : ''}，限 ${missionTurns(m)} 回合送到${m.to}。`, who);
+    this.log(`${p.name}接下${this.mName(m)}${guard ? `，花 ${this.inf(GUARD_COST)} 两雇了镖师` : ''}，限 ${missionTurns(m)} 回合送到${m.to}。`, who);
   },
 
   /** 押运还剩几回合（显示用） */
@@ -242,8 +241,8 @@ export const convoyMethods = {
   deliver(this: Fuweng, who: number): void {
     const p = this.s.players[who], c = p.convoy!, m = MISSIONS[c.m];
     p.convoy = null;
-    const reward = Math.round(this.missionPay(m) * (p.rep.gov >= REP_TOP ? 1.5 : 1) * (c.bet ? YZ_BET_PAY : 1));
-    this.event(who, `${this.mName(m)}送到`, `${p.name}把${this.mName(m)}平安送到${m.to}，领赏银 ${reward} 两${p.rep.gov >= REP_TOP ? '（朝中有人，多给五成）' : ''}${c.bet ? '（加了注，翻倍）' : ''}${m.yin && this.open('salt') ? `，另给盐引 ${m.yin} 张` : ''}。`);
+    const reward = Math.round(this.missionPay(m) * (p.rep.gov >= REP_TOP ? 1.5 : 1) * (p.hero === 'yangzhi' ? YZ_PAY : 1));
+    this.event(who, `${this.mName(m)}送到`, `${p.name}把${this.mName(m)}平安送到${m.to}，领赏银 ${reward} 两${p.rep.gov >= REP_TOP ? '（朝中有人，多给五成）' : ''}${p.hero === 'yangzhi' ? '（上头层层克扣，只到手七成）' : ''}${m.yin && this.open('salt') ? `，另给盐引 ${m.yin} 张` : ''}。`);
     this.cash(who, reward);
     if (m.yin && this.open('salt')) p.yin = Math.min(this.yinMax(who), p.yin + m.yin);
     if (inJk(this.s) && m.jin) {
@@ -254,8 +253,9 @@ export const convoyMethods = {
       if (this.s.fronts?.length) this.log(`${p.name}送到的${this.mName(m)}充了金营军资，${this.heroWar('jin', JIN_CONVOY_PTS, who)}。`);
       return;
     }
-    this.repFx(who, 'gov', 1);
-    this.repFx(who, 'shang', 1); // 纲里也有商货，送到了商帮也认
+    // 负责人 2026-12-19：杨志押纲是本分，送到不加声望
+    if (p.hero !== 'yangzhi') this.repFx(who, 'gov', 1);
+    if (p.hero !== 'yangzhi') this.repFx(who, 'shang', 1); // 纲里也有商货，送到了商帮也认
     if (m.front) {
       // 前线军饷送到：金国 -1，最急的战区宋军多撑 2 个月（§15.43）
       this.repFx(who, 'jin', -1);
@@ -268,7 +268,7 @@ export const convoyMethods = {
 export const convoyPrompts: PromptRules = {
   mission: {
     choose(this: Fuweng, key: string, pr: Prompt, who: number, mover: number) {
-      if (key !== 'no') this.takeMission(mover, pr.ref!, key === 'guard', key === 'bet');
+      if (key !== 'no') this.takeMission(mover, pr.ref!, key === 'guard');
     },
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
       const s = this.s;
@@ -276,9 +276,6 @@ export const convoyPrompts: PromptRules = {
       const m = MISSIONS[pr.ref!];
       const odds = 1 - (m.via ? 0.25 : 0.1);
       const v = odds * (this.missionPay(m) + (m.yin ?? 0) * this.saltPrice + 35) - (1 - odds) * (this.inf(MISSION_FINE) + 60) - 80;
-      // 杨志加注：赏罚都翻倍，钱少时怕罚
-      // 杨志加注：赏罚都翻倍；路上常被劫，按一半送得到算，钱不够罚三回就不加注
-      if (key === 'bet') return p.cash < this.inf(MISSION_FINE) * YZ_BET * 3 ? -999 : 0.5 * this.missionPay(m) * YZ_BET_PAY - 0.5 * this.inf(MISSION_FINE) * YZ_BET - 80;
       return key === 'guard' ? v + 60 - this.inf(GUARD_COST) * (p.cash < 400 ? 2 : 1) : v;
     },
   },

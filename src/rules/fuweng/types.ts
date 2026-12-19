@@ -70,8 +70,6 @@ export interface Convoy {
   via: boolean;
   /** 雇了镖师 */
   guard: boolean;
-  /** 杨志加注押运：赏罚都翻倍（负责人 2026-12-19） */
-  bet?: boolean;
   /** 杨志押纲攒的怨气，满了军汉哗变 */
   grumble?: number;
   /** 杨志押纲：军汉不肯出力，到下回掷骰前押纲比武 -1 */
