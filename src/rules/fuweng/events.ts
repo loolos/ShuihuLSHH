@@ -151,7 +151,6 @@ export const EVENTS: PlaceEvent[] = [
   { at: ['东溪村', '史家村', '石碣村', '祝家庄', '曾头市', '登州', '阳谷县', '景阳冈', '黄泥冈'], hero: 'yangzhi', p: 0.3, when: ['escort'], title: '暑天赶路', text: '正是六月天气，日头似火，路上石头烫脚。军汉们挑着担子叫苦连天。怨气 +1。', fx: [{ t: 'march', grumble: 1 }] },
   // 负责人 2026-12-19：长局里杨志太强，第 37 轮起加几件晦气事（钱多时才碰上）
   { at: ['东京', '高唐州'], hero: 'yangzhi', p: 0.8, from: 37, when: ['ahead'], until: JK_END_OLD, title: '高太尉记旧账', text: '高俅记着杨志当年失陷花石纲，借故又要他赔补，上下打点花了 250 两。官府 -1。', fx: [{ t: 'pay', n: 250 }, rep('gov', -1)] },
-  { at: ['大名府', '青州', '沧州'], hero: 'yangzhi', p: 0.7, from: 37, when: ['ahead', 'noEscort'], title: '上司差遣', text: '上司看杨志能干，三天两头差他跑腿办事，自己贴了盘缠 200 两，还耽搁了一回合。', fx: [{ t: 'pay', n: 200 }, { t: 'march', stop: true }] },
   // 负责人 2026-12-19：押纲路上随机出岔子，减护纲比武或限期
   { at: ['江州', '无为军', '揭阳镇', '石碣村', '沧州'], hero: 'yangzhi', p: 0.4, when: ['escort'], title: '山洪冲桥', text: '连下几日大雨，山洪把前头的桥冲垮了，只好绕路。限期少 1 回合。', fx: [{ t: 'march', left: -1 }] },
   { at: ['东溪村', '史家村', '祝家庄', '曾头市', '阳谷县', '高唐州'], hero: 'yangzhi', p: 0.4, when: ['escort'], title: '车坏马瘸', text: '太平车折了轴，拉车的骡马也瘸了一匹，修了好半天。限期少 1 回合。', fx: [{ t: 'march', left: -1 }] },

@@ -3,6 +3,7 @@
 import { BOARD } from './board.ts';
 import { convoyRep, MISSION_FINE, MISSIONS } from './convoy.ts';
 import type { Fuweng } from './game.ts';
+import type { Faction } from './factions.ts';
 import type { Convoy, Player, Prompt, PromptRules } from './types.ts';
 
 /** 怨气攒到几军汉哗变（纲丢了，和被劫一样罚） */
@@ -21,6 +22,8 @@ export const YZ_MARCH: { steps: number; power: number; grumble: number; text: st
   { steps: 4, power: 1, grumble: 0, text: '军汉们士气正旺，加紧赶路：多走 4 步，在下回掷骰之前押纲比武 +1' },
   { steps: 6, power: 0, grumble: 1, text: '拿藤条抽着军汉赶路：多走 6 步，怨气 +1' },
 ]
+/** 丢纲掷骰：认罪扣几点、落草扣几点换几点绿林 */
+export const YZ_LOST_REP = 2, YZ_LOST_OUTLAW = 3, YZ_LOST_LULIN = 2;
 /** 犒赏军汉：每点怨气花几两（跟着物价涨） */
 export const YZ_FEAST = 30;
 
@@ -50,9 +53,29 @@ export const yangzhiMethods = {
       this.event(who, '军汉哗变', `杨志一路打骂，军汉们忍不下去，一哄而散，${this.mName(m)}也丢了。失陷官物，罚银 ${fine} 两，${cr === 'jin' ? '金国' : '官府'} -1。`);
       this.repFx(who, cr, -1);
       this.charge(who, fine, null);
+      this.yzLost(who, cr);
       return 0;
     }
     return steps;
+  },
+
+  /** 杨志丢了纲（被劫、误期、哗变），照常罚过以后再掷一颗骰子定额外的罪（负责人 2026-12-19）：1–2 再罚一份，3–4 认罪，5–6 落草 */
+  yzLost(this: Fuweng, who: number, cr: Faction): void {
+    const p = this.s.players[who];
+    if (p.hero !== 'yangzhi' || p.out) return;
+    const d = this.die(), side = cr === 'jin' ? '金国' : '官府';
+    if (d <= 2) {
+      const n = this.inf(MISSION_FINE);
+      this.event(who, '追赔官物', `掷 ${d}：上头不肯罢休，要杨志赔补失陷的官物，再罚 ${n} 两。`);
+      this.charge(who, n, null);
+    } else if (d <= 4) {
+      this.event(who, '认罪受罚', `掷 ${d}：杨志回去请罪，挨了一顿板子，丢了差使。${side} -${YZ_LOST_REP}。`);
+      this.repFx(who, cr, -YZ_LOST_REP);
+    } else {
+      this.event(who, '落草为寇', `掷 ${d}：杨志想道「如今闪得俺有家难奔，有国难投」，索性上山落了草。${side} -${YZ_LOST_OUTLAW}，绿林 +${YZ_LOST_LULIN}。`);
+      this.repFx(who, cr, -YZ_LOST_OUTLAW);
+      this.repFx(who, 'lulin', YZ_LOST_LULIN);
+    }
   },
 
   /** 杨志路过就能接纲：这回合走过的格子（含停下的）里能接的纲 */

@@ -339,6 +339,7 @@ export const fightMethods = {
         this.log(`${P[f.def].name}失陷官物，和误期一样罚银 ${fine} 两。`, f.def);
         this.charge(f.def, fine, null);
         this.repFx(f.def, cr, -1);
+        this.yzLost(f.def, cr);
         this.grudge(f.def, f.atk, this.inf(MISSION_FINE), `劫了他押的${this.mName(m)}`);
       } else {
         const caught = y + d - (x + a) >= ROB_JAIL_DIFF;

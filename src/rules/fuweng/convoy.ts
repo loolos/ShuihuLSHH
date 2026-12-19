@@ -234,6 +234,7 @@ export const convoyMethods = {
       this.log(`${this.mName(m)}被劫走了！${p.name}失陷官物，和误期一样罚银 ${fine} 两。`, who);
       this.charge(who, fine, null);
       this.repFx(who, 'gov', -1);
+      this.yzLost(who, 'gov');
     } else this.log(`${p.name}识破了蒙汗药，${this.mName(m)}保住了。`, who);
   },
 
