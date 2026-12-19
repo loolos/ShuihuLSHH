@@ -4,6 +4,7 @@ import type { Board, Cell } from '../board.ts';
 import { Battle, type StageInput } from '../battle.ts';
 import type { GameData, SkillDef } from '../data.ts';
 import { rollAttack } from '../combat.ts';
+import { GRUNT_CLASSES } from '../growth.ts';
 import { Rng } from '../rng.ts';
 import { areaCells, castRange, isChargeSkill, isHealSkill, learnedSkills } from '../skills.ts';
 import { DIRS, attackSkill, dist, type Unit } from '../unit.ts';
@@ -53,6 +54,9 @@ export interface ActionRules {
   dropHeal: number;
   /** 多关闯荡带过来的体力（开场体力 = 最大体力 × 这个比例） */
   startHp: number;
+  /** 敌人最大体力再乘的倍数：小兵（GRUNT_CLASSES）和其余敌人（都头、头目……）（负责人 2026-12-19：小喽啰两三下打死，人多些） */
+  gruntHp: number;
+  leaderHp: number;
 }
 
 /** 一招的节奏：前摇几拍（站着不动、地上亮金格，落下时打格子里的人）、后摇几拍、打中的人晕几拍 */
@@ -159,6 +163,8 @@ export const DEFAULT_ACTION_RULES: ActionRules = {
   cdCut: 0,
   dropHeal: 1,
   startHp: 1,
+  gruntHp: 1,
+  leaderHp: 1,
 };
 
 /** 没写冷却的招：按原版气数，每 12 气一拍，3–10 拍 */
@@ -320,7 +326,8 @@ export class ActionBattle {
       if (d.kind !== 'grass') this.board.blocked[d.y * this.board.width + d.x] = 1;
     });
     for (const u of this.units) {
-      u.stats.maxHp = Math.round(u.stats.maxHp * this.rules.hpScale * (u === p ? this.rules.heroHp : 1));
+      const foe = u.side === 'enemy' ? (GRUNT_CLASSES.has(u.classId) ? this.rules.gruntHp : this.rules.leaderHp) : 1;
+      u.stats.maxHp = Math.max(1, Math.round(u.stats.maxHp * this.rules.hpScale * (u === p ? this.rules.heroHp : foe)));
       u.hp = u === p ? Math.max(1, Math.round(u.stats.maxHp * Math.min(1, this.rules.startHp))) : u.stats.maxHp;
       u.mp = u.stats.maxMp;
       this.st.set(u.uid, { busy: 0, windup: null, ready: new Map(), awake: false, stunUntil: 0 });

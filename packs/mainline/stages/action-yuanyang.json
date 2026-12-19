@@ -74,7 +74,9 @@
         "y": 20
       }
     ],
-    "heroes": []
+    "heroes": [],
+    "gruntHp": 0.7,
+    "leaderHp": 0.85
   },
   "units": [
     {
@@ -254,6 +256,87 @@
       "level": 21,
       "facing": 2,
       "drop": 0.15
+    },
+    {
+      "id": "e1",
+      "class": 32,
+      "side": "enemy",
+      "x": 3,
+      "y": 8,
+      "level": 21,
+      "facing": 2
+    },
+    {
+      "id": "e2",
+      "class": 32,
+      "side": "enemy",
+      "x": 5,
+      "y": 8,
+      "level": 21,
+      "facing": 2
+    },
+    {
+      "id": "e3",
+      "class": 32,
+      "side": "enemy",
+      "x": 2,
+      "y": 9,
+      "level": 21,
+      "facing": 2
+    },
+    {
+      "id": "e4",
+      "class": 32,
+      "side": "enemy",
+      "x": 4,
+      "y": 9,
+      "level": 21,
+      "facing": 2
+    },
+    {
+      "id": "e5",
+      "class": 32,
+      "side": "enemy",
+      "x": 6,
+      "y": 9,
+      "level": 21,
+      "facing": 2
+    },
+    {
+      "id": "e6",
+      "class": 32,
+      "side": "enemy",
+      "x": 3,
+      "y": 10,
+      "level": 21,
+      "facing": 2
+    },
+    {
+      "id": "b4",
+      "class": 33,
+      "side": "enemy",
+      "x": 18,
+      "y": 13,
+      "level": 21,
+      "facing": 2
+    },
+    {
+      "id": "b5",
+      "class": 33,
+      "side": "enemy",
+      "x": 20,
+      "y": 13,
+      "level": 21,
+      "facing": 2
+    },
+    {
+      "id": "b6",
+      "class": 33,
+      "side": "enemy",
+      "x": 22,
+      "y": 12,
+      "level": 20,
+      "facing": 2
     }
   ],
   "script": []

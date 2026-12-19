@@ -16,7 +16,10 @@
     "rock"
   ],
   "action": {
-    "run": ["action-feiyunpu", "action-yuanyang"],
+    "run": [
+      "action-feiyunpu",
+      "action-yuanyang"
+    ],
     "heroes": [
       "wusong",
       16,
@@ -147,7 +150,6 @@
       "快刀斬亂麻": {
         "stun": 2
       },
-
       "一刀兩斷": {
         "knock": 1
       }
@@ -319,7 +321,9 @@
         "x": 18,
         "y": 7
       }
-    ]
+    ],
+    "gruntHp": 0.7,
+    "leaderHp": 0.85
   },
   "units": [
     {
@@ -526,6 +530,78 @@
       "level": 19,
       "facing": 2,
       "drop": 0.15
+    },
+    {
+      "id": "d1",
+      "class": 22,
+      "side": "enemy",
+      "x": 1,
+      "y": 11,
+      "level": 18,
+      "facing": 2
+    },
+    {
+      "id": "d2",
+      "class": 22,
+      "side": "enemy",
+      "x": 3,
+      "y": 11,
+      "level": 18,
+      "facing": 2
+    },
+    {
+      "id": "d3",
+      "class": 22,
+      "side": "enemy",
+      "x": 5,
+      "y": 11,
+      "level": 18,
+      "facing": 2
+    },
+    {
+      "id": "d4",
+      "class": 22,
+      "side": "enemy",
+      "x": 2,
+      "y": 12,
+      "level": 18,
+      "facing": 2
+    },
+    {
+      "id": "d5",
+      "class": 22,
+      "side": "enemy",
+      "x": 4,
+      "y": 12,
+      "level": 18,
+      "facing": 2
+    },
+    {
+      "id": "d6",
+      "class": 22,
+      "side": "enemy",
+      "x": 6,
+      "y": 12,
+      "level": 18,
+      "facing": 2
+    },
+    {
+      "id": "a7",
+      "class": 22,
+      "side": "enemy",
+      "x": 9,
+      "y": 14,
+      "level": 18,
+      "facing": 2
+    },
+    {
+      "id": "a8",
+      "class": 22,
+      "side": "enemy",
+      "x": 16,
+      "y": 15,
+      "level": 18,
+      "facing": 2
     }
   ],
   "script": []
