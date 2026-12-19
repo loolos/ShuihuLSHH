@@ -172,6 +172,13 @@ describe.skipIf(!has)('江湖快打', () => {
     }
   });
 
+  it('杨志：快刀斩乱麻晕 2；没到等级的青面飞刃也能带', () => {
+    const b = makeAt(14);
+    expect(b.player.level).toBeLessThan(27);
+    expect(b.moves.slice(1).map((m) => m.name.replace(/LV\d+$/, ''))).toEqual(['快刀斬亂麻', '青面飞刃', '一刀兩斷']);
+    expect(b.moveTiming(1).stun).toBe(2);
+  });
+
   it('回旋技击退往四面八方推（史进神龙摆尾）', () => {
     const b = makeAt(3);
     const slot = b.moves.findIndex((s) => /^神[龍龙][擺摆]尾/.test(s.name));
