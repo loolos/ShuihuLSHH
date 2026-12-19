@@ -58,6 +58,7 @@ describe('杨志押纲', () => {
     g.takeMission(0, k, false);
     const p = g.s.players[0], cash = p.cash, fine = g.convoyFine(p.convoy!);
     p.convoy!.grumble = 4;
+    g.die = () => 3; // 丢纲掷骰掷 3：认罪，不再罚钱
     g.s.turn = 0;
     g.s.dice = [6, 1];
     g.yzMarch(0);
@@ -136,5 +137,25 @@ describe('杨志押纲路上的事', () => {
     expect(g.eventOk(ev, 0)).toBe(true);
     (g as any).applyFx(0, ev.fx![0]);
     expect(p.convoy!.weak).toBe(1);
+  });
+});
+
+describe('杨志丢纲掷骰', () => {
+  const lost = (d: number) => {
+    const g = new Fuweng({ seats: seats(['yangzhi', 'songjiang']), rounds: 0, seed: 1 });
+    const p = g.s.players[0];
+    g.die = () => d;
+    const cash = p.cash;
+    g.yzLost(0, 'gov');
+    return { p, cash };
+  };
+  it('1–2 再罚一份，3–4 认罪，5–6 落草', () => {
+    const a = lost(1);
+    expect(a.p.cash).toBeLessThan(a.cash);
+    const b = lost(3);
+    expect(b.p.rep.gov).toBe(-2);
+    const c = lost(6);
+    expect(c.p.rep.gov).toBe(-3);
+    expect(c.p.rep.lulin).toBe(2);
   });
 });

@@ -805,6 +805,7 @@ export class Fuweng {
       this.event(s.turn, '误了期限', `${this.cur.name}没能按期把${this.mName(m)}送到${m.to}，罚银 ${fine} 两，${cr === 'jin' ? '金国' : '官府'} -1。`);
       this.repFx(s.turn, cr, -1);
       this.charge(s.turn, fine, null);
+      this.yzLost(s.turn, cr);
       if (s.winner !== null) {
         s.phase = 'over';
         return true;
