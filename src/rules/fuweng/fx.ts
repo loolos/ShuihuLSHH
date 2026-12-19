@@ -47,9 +47,6 @@ export const fxMethods = {
       if (w === 'notLast2' && this.ranking().slice(-2).includes(who)) return false;
       if (w === 'escort' && !p.convoy) return false;
       if (w === 'noEscort' && p.convoy) return false;
-      if (w === 'lulinLow' && p.rep.lulin > 1) return false;
-      if (w === 'govBad' && p.rep.gov > 0) return false;
-      if (w === 'shangLow' && p.rep.shang > 1) return false;
     }
     return true;
   },

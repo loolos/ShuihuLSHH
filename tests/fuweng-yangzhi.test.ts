@@ -109,18 +109,15 @@ describe('杨志押纲', () => {
 });
 
 describe('杨志押纲路上的事', () => {
-  it('绿林声望低才会被强人截道', () => {
+  it('军汉染病：押着纲才碰上，这趟纲一路护纲 -1', () => {
     const g = new Fuweng({ seats: seats(['yangzhi', 'songjiang']), rounds: 0, seed: 1 });
     const k = MISSIONS.findIndex((m) => !m.jin && !m.fromRound && tile(m.from) >= 0 && tile(m.to) >= 0);
-    g.takeMission(0, k, false);
-    const p = g.s.players[0], ev = EVENTS.find((e) => e.title === '强人截道')!;
+    const p = g.s.players[0], ev = EVENTS.find((e) => e.title === '军汉染病')!;
     p.pos = ev.at.map(tile).find((i) => i >= 0)!;
-    p.rep.lulin = 2;
     expect(g.eventOk(ev, 0)).toBe(false);
-    p.rep.lulin = 0;
+    g.takeMission(0, k, false);
     expect(g.eventOk(ev, 0)).toBe(true);
     (g as any).applyFx(0, ev.fx![0]);
-    expect(p.skip).toBe(true);
-    expect(p.convoy!.grumble).toBe(1);
+    expect(p.convoy!.power).toBe(-1);
   });
 });
