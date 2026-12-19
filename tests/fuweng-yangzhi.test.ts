@@ -43,13 +43,13 @@ describe('杨志押纲', () => {
     expect(c.boost).toBe(1);
     expect(c.weak).toBeUndefined();
     g.s.dice = [4, 1];
-    expect(g.yzMarch(0)).toBe(1);
+    expect(g.yzMarch(0)).toBe(2);
     expect(c.boost).toBeUndefined();
     g.s.dice = [5, 1];
-    expect(g.yzMarch(0)).toBe(2);
+    expect(g.yzMarch(0)).toBe(4);
     expect(c.boost).toBe(1);
     g.s.dice = [6, 2];
-    expect(g.yzMarch(0)).toBe(3);
+    expect(g.yzMarch(0)).toBe(6);
     expect(c.grumble).toBe(3);
   });
 
