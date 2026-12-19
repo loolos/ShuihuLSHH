@@ -323,8 +323,10 @@ export class ActionBattle {
     // 键用职业号（网页版里单位名可能是简体，对不上），也认好汉名
     const pick = this.rules.heroMoves[String(p.classId)] ?? this.rules.heroMoves[p.name];
     const learned = learnedSkills(p, this.data).filter(isStrikeSkill);
+    // 指定的招还没到学会的等级也能用（负责人 2026-12-19：杨志 20 级带 27 级才学会的青面飞刃），取最低一级
+    const unlearned = (k: string) => (this.data.classes[p.classId]?.skills ?? []).slice(1).filter((s) => !s.hidden && moveKey(s.name) === k && isStrikeSkill(s)).sort((a, b) => a.learnLevel - b.learnLevel)[0];
     const chosen = pick
-      ? pick.map((k) => learned.filter((s) => moveKey(s.name) === k).sort((a, b) => b.learnLevel - a.learnLevel)[0]).filter((s): s is SkillDef => !!s)
+      ? pick.map((k) => learned.filter((s) => moveKey(s.name) === k).sort((a, b) => b.learnLevel - a.learnLevel)[0] ?? unlearned(k)).filter((s): s is SkillDef => !!s)
       : playerSkills(p, this.data, this.rules.skillSlots);
     this.moves = [attackSkill(p, this.data), ...chosen.slice(0, this.rules.skillSlots)];
     this.potions = this.rules.potions;
