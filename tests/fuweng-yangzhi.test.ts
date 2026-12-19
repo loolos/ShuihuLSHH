@@ -1,6 +1,6 @@
 // 水浒大富翁（§15.42）：杨志「押纲」（负责人 2026-12-19）
 import { describe, expect, it } from 'vitest';
-import { BOARD, Fuweng, MISSIONS } from '../src/rules/fuweng/index.ts';
+import { BOARD, EVENTS, Fuweng, MISSIONS } from '../src/rules/fuweng/index.ts';
 import { seats, setupFuweng, tile, walk } from './fuweng-helpers.ts';
 
 setupFuweng();
@@ -105,5 +105,22 @@ describe('杨志押纲', () => {
     p.cash = -100;
     g.yzSaber(0);
     expect(p.cash).toBe(-100);
+  });
+});
+
+describe('杨志押纲路上的事', () => {
+  it('绿林声望低才会被强人截道', () => {
+    const g = new Fuweng({ seats: seats(['yangzhi', 'songjiang']), rounds: 0, seed: 1 });
+    const k = MISSIONS.findIndex((m) => !m.jin && !m.fromRound && tile(m.from) >= 0 && tile(m.to) >= 0);
+    g.takeMission(0, k, false);
+    const p = g.s.players[0], ev = EVENTS.find((e) => e.title === '强人截道')!;
+    p.pos = ev.at.map(tile).find((i) => i >= 0)!;
+    p.rep.lulin = 2;
+    expect(g.eventOk(ev, 0)).toBe(false);
+    p.rep.lulin = 0;
+    expect(g.eventOk(ev, 0)).toBe(true);
+    (g as any).applyFx(0, ev.fx![0]);
+    expect(p.skip).toBe(true);
+    expect(p.convoy!.grumble).toBe(1);
   });
 });

@@ -164,7 +164,7 @@ export const convoyMethods = {
     if (p.cash >= this.inf(GUARD_COST)) options.unshift({ key: 'guard', label: `雇镖师押运（${this.inf(GUARD_COST)} 两，比武 +${GUARD_POWER}）` });
     return this.ask({
       kind: 'mission', who, ref, title: `押运${this.mName(m)}`,
-      text: `${m.text}从${m.from}送到${m.to}${m.via ? `（要先取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${this.missionPay(m)} 两${m.yin && this.open('salt') ? `、盐引 ${m.yin} 张` : ''}，${yz && convoyRep(this.s, m) !== 'jin' ? '押纲是杨志的本分，不加声望' : convoyRep(this.s, m) === 'jin' ? '金国 +1、宋廷 -1' : '官府 +1、商帮 +1'}。路上别家可能劫纲；纲被劫走或误了期限，都罚 ${this.inf(MISSION_FINE)} 两、${convoyRep(this.s, m) === 'jin' ? '金国' : '官府'} -1。`,
+      text: `${m.text}从${m.from}送到${m.to}${m.via ? `（要先取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${this.missionPay(m)} 两${m.yin && this.open('salt') ? `、盐引 ${m.yin} 张` : ''}，${convoyRep(this.s, m) === 'jin' ? '金国 +1、宋廷 -1' : '官府 +1、商帮 +1'}。路上别家可能劫纲；纲被劫走或误了期限，都罚 ${this.inf(MISSION_FINE)} 两、${convoyRep(this.s, m) === 'jin' ? '金国' : '官府'} -1。`,
       options,
     });
   },
@@ -252,9 +252,8 @@ export const convoyMethods = {
       if (this.s.fronts?.length) this.log(`${p.name}送到的${this.mName(m)}充了金营军资，${this.heroWar('jin', JIN_CONVOY_PTS, who)}。`);
       return;
     }
-    // 负责人 2026-12-19：押纲是杨志的本分，送到不加官府、商帮声望
-    if (p.hero !== 'yangzhi') this.repFx(who, 'gov', 1);
-    if (p.hero !== 'yangzhi') this.repFx(who, 'shang', 1); // 纲里也有商货，送到了商帮也认
+    this.repFx(who, 'gov', 1);
+    this.repFx(who, 'shang', 1); // 纲里也有商货，送到了商帮也认
     if (m.front) {
       // 前线军饷送到：金国 -1，最急的战区宋军多撑 2 个月（§15.43）
       this.repFx(who, 'jin', -1);

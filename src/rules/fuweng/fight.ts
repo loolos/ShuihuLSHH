@@ -198,7 +198,8 @@ export const fightMethods = {
       if (this.shangAt(f.def) >= REP_TOP) add(dParts, '商帮雇人护纲', 1);
       if (P[f.atk].rep.lulin >= 2) add(aParts, '绿林兄弟助阵', 1);
       // 负责人 2026-12-19：杨志押纲，自家水寨出人护纲；军汉不肯出力 -1；杨志帮别家护纲 +1
-      if (P[f.def].hero === 'yangzhi') add(dParts, `自家水寨 ${this.fightCamps(f.def)} 座护纲`, this.fightCamps(f.def));
+      // 负责人 2026-12-19：水寨护纲最多 +1
+      if (P[f.def].hero === 'yangzhi' && this.fightCamps(f.def)) add(dParts, '自家水寨出人护纲', 1);
       if (P[f.def].convoy?.weak) add(dParts, '军汉不肯出力', -P[f.def].convoy!.weak!);
       if (P[f.def].convoy?.power) add(dParts, '随行兵马', P[f.def].convoy!.power!);
       // 负责人 2026-12-19：杨志护纲自带 +1（负责人 2026-12-19 先定 +2，太强改 +1；自己押的、帮别家护的都算）

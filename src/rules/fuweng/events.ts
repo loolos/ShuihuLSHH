@@ -46,7 +46,7 @@ export type Fx =
   /** 给身家最少的两家（不含自己）各送 n 两（跟着物价涨） */
   | { t: 'aidPoor'; n: number }
   /** 杨志押纲：怨气加减（清零用负数）、下一场比武加几（负责人 2026-12-19） */
-  | { t: 'march'; grumble?: number; power?: number; left?: number }
+  | { t: 'march'; grumble?: number; power?: number; left?: number; stop?: boolean }
   /** 打破祝家庄：地产最多的那家随机一处地产（连房屋）归地产最少的那家（负责人 2026-12-10） */
   | { t: 'shareLand' }
   /** 方田均税：每家按地产（地价 + 建筑花费）交 LAND_TAX_PCT，其中 LAND_TAX_POT 堆到黄泥冈 */
@@ -92,7 +92,7 @@ export interface PlaceEvent {
    * ahead = 身家排在前一半（负责人 2026-12-09：柴进落后时那几条花大钱的事不来）；
    * jinFriend = 金国 +2 以上（满江红投金的）；loyal = 精忠报国（整局没帮过金、宋战功够了）
    */
-  when?: ('unowned' | 'owned' | 'others' | 'pot' | 'wanted' | 'notFriend' | 'govLow' | 'ahead' | 'jinFriend' | 'loyal' | 'notLast2' | 'escort' | 'noEscort')[];
+  when?: ('unowned' | 'owned' | 'others' | 'pot' | 'wanted' | 'notFriend' | 'govLow' | 'ahead' | 'jinFriend' | 'loyal' | 'notLast2' | 'escort' | 'noEscort' | 'lulinLow' | 'govBad' | 'shangLow')[];
   /** 从第几轮起才会碰上 / 到第几轮为止（负责人 2026-12-06：用好汉的特殊事件调长短局的强弱） */
   from?: number;
   until?: number;
@@ -148,6 +148,14 @@ export const EVENTS: PlaceEvent[] = [
   { at: ['大名府', '东京'], hero: 'yangzhi', p: 0.5, when: ['escort'], title: '梁中书拨兵', text: '梁中书看杨志押纲尽心，又拨了一队厢禁军随行。这趟纲一路护纲比武 +2。', fx: [{ t: 'march', power: 2 }] },
   { at: ['黄泥冈', '二龙山', '桃花山', '少华山', '芒砀山', '景阳冈'], hero: 'yangzhi', p: 0.45, when: ['escort'], title: '老都管掣肘', text: '老都管仗着是太师府的人，处处跟杨志作对，非要歇晌，军汉们也跟着起哄。怨气 +1，限期少 1 回合。', fx: [{ t: 'march', grumble: 1, left: -1 }] },
   { at: ['黄泥冈'], hero: 'yangzhi', p: 0.4, when: ['escort'], title: '白胜挑酒', text: '冈上有个汉子挑着一担白酒来卖，军汉们又热又渴，凑钱买来喝了。怨气 -2，可喝完个个手脚发软，这趟纲一路护纲比武 -1。', fx: [{ t: 'march', grumble: -2, power: -1 }] },
+  // 负责人 2026-12-19：声望低的时候押纲路上不顺
+  { at: ['二龙山', '桃花山', '少华山', '芒砀山', '清风寨', '黄泥冈'], hero: 'yangzhi', p: 0.5, when: ['escort', 'lulinLow'], title: '强人截道', text: '山上冲下一伙强人，拦住纲车讨买路钱。杨志跟他们斗了半日才脱身，耽搁一回合（下回合歇一回合），怨气 +1。绿林里有交情的话，强人多半就放行了。', fx: [{ t: 'march', stop: true, grumble: 1 }] },
+  { at: ['东京', '大名府', '江州', '青州', '孟州', '华州', '沧州', '蓟州', '高唐州', '无为军'], hero: 'yangzhi', p: 0.35, when: ['escort', 'govBad'], title: '关卡刁难', text: '把关的军官早听说杨志不得上司欢心，翻箱倒笼地盘查，拖了好些时日。限期少 1 回合。', fx: [{ t: 'march', left: -1 }] },
+  { at: ['十字坡酒店', '快活林', '景阳冈', '朱贵酒店', '浔阳楼', '揭阳镇', '阳谷县'], hero: 'yangzhi', p: 0.4, when: ['escort', 'shangLow'], title: '客店不纳', text: '店家怕惹官司，不肯接待押纲的军汉，一行人只好露宿野外。怨气 +1。', fx: [{ t: 'march', grumble: 1 }] },
+  { at: ['东溪村', '史家村', '石碣村', '祝家庄', '曾头市', '登州', '阳谷县', '景阳冈', '黄泥冈'], hero: 'yangzhi', p: 0.3, when: ['escort'], title: '暑天赶路', text: '正是六月天气，日头似火，路上石头烫脚。军汉们挑着担子叫苦连天。怨气 +1。', fx: [{ t: 'march', grumble: 1 }] },
+  // 负责人 2026-12-19：长局里杨志太强，第 37 轮起加几件晦气事（钱多时才碰上）
+  { at: ['东京', '高唐州'], hero: 'yangzhi', p: 0.8, from: 37, when: ['ahead'], until: JK_END_OLD, title: '高太尉记旧账', text: '高俅记着杨志当年失陷花石纲，借故又要他赔补，上下打点花了 250 两。官府 -1。', fx: [{ t: 'pay', n: 250 }, rep('gov', -1)] },
+  { at: ['大名府', '青州', '沧州'], hero: 'yangzhi', p: 0.7, from: 37, when: ['ahead', 'noEscort'], title: '上司差遣', text: '上司看杨志能干，三天两头差他跑腿办事，自己贴了盘缠 200 两，还耽搁了一回合。', fx: [{ t: 'pay', n: 200 }, { t: 'march', stop: true }] },
   { at: ['孟州', '华州', '青州', '江州'], hero: 'yangzhi', p: 0.35, when: ['escort'], title: '熟路抄近', text: '杨志当年走过这条路，带着军汉抄了条近道。限期多 1 回合。', fx: [{ t: 'march', left: 1 }] },
   { at: ['东京'], hero: 'yangzhi', p: 0.35, when: ['noEscort'], title: '卖刀杀牛二', text: '杨志在天汉州桥卖刀，泼皮牛二来夺，被他一刀搠死。街坊凑了 100 两盘缠，官府 -1。', fx: [{ t: 'gain', n: 100 }, rep('gov', -1)] },
   { at: ['大名府'], hero: 'yangzhi', p: 0.5, when: ['noEscort'], title: '北京斗武', text: '杨志在大名府校场先后赢了周谨、索超，梁中书升他做管军提辖，赏 80 两。官府 +1。', fx: [{ t: 'gain', n: 80 }, rep('gov', 1)] },
