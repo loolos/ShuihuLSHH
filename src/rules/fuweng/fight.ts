@@ -201,7 +201,7 @@ export const fightMethods = {
       // 负责人 2026-12-19：水寨护纲最多 +1
       if (P[f.def].hero === 'yangzhi' && this.fightCamps(f.def)) add(dParts, '自家水寨出人护纲', 1);
       if (P[f.def].convoy?.weak) add(dParts, '军汉不肯出力', -P[f.def].convoy!.weak!);
-      if (P[f.def].convoy?.power) add(dParts, '随行兵马', P[f.def].convoy!.power!);
+      if (P[f.def].convoy?.power) add(dParts, P[f.def].convoy!.power! > 0 ? '随行兵马' : '纲队路上折损', P[f.def].convoy!.power!);
       // 负责人 2026-12-19：杨志护纲自带 +1（负责人 2026-12-19 先定 +2，太强改 +1；自己押的、帮别家护的都算）
       if (P[f.def].hero === 'yangzhi' || f.defs.some((k) => P[k].hero === 'yangzhi')) add(dParts, '杨志护纲', YZ_HELP_POWER);
       // 负责人 2026-12-05：自己每有一座山寨，劫纲、劫寨时 +1；2026-12-10 改成扩成水寨（2 级）的才算
