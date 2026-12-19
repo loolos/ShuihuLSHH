@@ -39,6 +39,7 @@ export const yangzhiMethods = {
     const e = YZ_MARCH[s.dice[0] - 1];
     c.weak = e.power < 0 ? -e.power : undefined;
     c.boost = e.power > 0 ? e.power : undefined;
+    if (c.powerTurns && --c.powerTurns <= 0) c.power = c.powerTurns = undefined;
     c.grumble = (c.grumble ?? 0) + e.grumble;
     const total = s.dice.reduce((a, b) => a + b, 0);
     const steps = Math.max(1, total + e.steps) - total;
