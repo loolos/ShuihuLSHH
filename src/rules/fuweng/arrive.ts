@@ -30,6 +30,7 @@ export const ARRIVE: ((this: Fuweng, who: number) => StepResult)[] = [
   /* 19 靖康以后：封官、引金兵 / 北伐（掳掠、袭扰在第 7 步） */ function (who) { return this.offerJin(who); },
   /* 20 宋江及时雨济困（负责人 2026-12-15） */ function (who) { return this.offerJiyu(who); },
   /* 21 宋江回梁山泊兑义气 */ function (who) { return this.offerFavor(who); },
+  /* 22 杨志犒赏军汉 */ function (who) { return this.offerFeast(who); },
 ];
 /** 走完所有步骤（选完事以后不用再接着问了） */
 export const ARRIVE_STEPS = ARRIVE.length;

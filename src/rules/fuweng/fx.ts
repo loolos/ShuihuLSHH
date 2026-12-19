@@ -220,8 +220,10 @@ export const fxMethods = {
       }
       case 'march': {
         const c = p.convoy;
-        if (c && fx.grumble) c.grumble = Math.max(0, (c.grumble ?? 0) + fx.grumble);
-        if (fx.power) p.fist = (p.fist ?? 0) + fx.power;
+        if (!c) break;
+        if (fx.grumble) c.grumble = Math.max(0, (c.grumble ?? 0) + fx.grumble);
+        if (fx.power) c.power = (c.power ?? 0) + fx.power || undefined;
+        if (fx.left) c.left = Math.max(1, c.left + fx.left);
         break;
       }
       case 'aidPoor': {

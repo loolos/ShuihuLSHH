@@ -75,10 +75,12 @@ export interface Convoy {
   /** 杨志押纲攒的怨气，满了军汉哗变 */
   grumble?: number;
   /** 杨志押纲：军汉不肯出力，到下回掷骰前押纲比武 -1 */
-  weak?: boolean;
+  weak?: number;
+  /** 这趟纲一路上多的护纲比武（杨志事件：梁中书拨兵等） */
+  power?: number;
 }
 
-export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate' | 'steal' | 'revenge' | 'drink' | 'axe' | 'rescue' | 'dodge' | 'hide' | 'rigSalt' | 'atone' | 'boat' | 'willow' | 'war' | 'jin' | 'jiyu' | 'favor';
+export type PromptKind = 'event' | 'feast' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate' | 'steal' | 'revenge' | 'drink' | 'axe' | 'rescue' | 'dodge' | 'hide' | 'rigSalt' | 'atone' | 'boat' | 'willow' | 'war' | 'jin' | 'jiyu' | 'favor';
 
 /** 等人做的选择；who 不一定是当前回合的人（路过的押运队、被拿的人、帮哪一边） */
 export interface Prompt {

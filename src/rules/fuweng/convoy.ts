@@ -6,7 +6,7 @@ import type { Fuweng } from './game.ts';
 import { HERO_POWER, JOIN_LEAN } from './heroes.ts';
 import type { GameState, Player, Prompt, PromptRules } from './types.ts';
 import { inJk, JK_START, lotZone } from './zones.ts';
-import { YZ_BET } from './yangzhi.ts';
+import { YZ_BET, YZ_BET_PAY } from './yangzhi.ts';
 import { SALT_FADE } from './salt.ts';
 
 /** 满江红：金纲送到金战功、劫成纲记对面的战功（负责人 2026-12-13） */
@@ -162,7 +162,7 @@ export const convoyMethods = {
     // 金纲要金国声望不为负才肯托付（负责人 2026-12-12）
     if (convoyRep(this.s, m) === 'jin' && p.rep.jin < 0) return 'go';
     const options = [{ key: 'self', label: '自己押运' }, { key: 'no', label: '不接' }];
-    if (yz) options.splice(1, 0, { key: 'bet', label: `加注押运（赏银 ${this.missionPay(m) * YZ_BET} 两，丢了罚 ${this.inf(MISSION_FINE) * YZ_BET} 两）` });
+    if (yz) options.splice(1, 0, { key: 'bet', label: `加注押运（赏银 ${Math.round(this.missionPay(m) * YZ_BET_PAY)} 两，丢了罚 ${this.inf(MISSION_FINE) * YZ_BET} 两）` });
     if (p.cash >= this.inf(GUARD_COST)) options.unshift({ key: 'guard', label: `雇镖师押运（${this.inf(GUARD_COST)} 两，比武 +${GUARD_POWER}）` });
     return this.ask({
       kind: 'mission', who, ref, title: `押运${this.mName(m)}`,
@@ -242,7 +242,7 @@ export const convoyMethods = {
   deliver(this: Fuweng, who: number): void {
     const p = this.s.players[who], c = p.convoy!, m = MISSIONS[c.m];
     p.convoy = null;
-    const reward = Math.round(this.missionPay(m) * (p.rep.gov >= REP_TOP ? 1.5 : 1) * (c.bet ? YZ_BET : 1));
+    const reward = Math.round(this.missionPay(m) * (p.rep.gov >= REP_TOP ? 1.5 : 1) * (c.bet ? YZ_BET_PAY : 1));
     this.event(who, `${this.mName(m)}送到`, `${p.name}把${this.mName(m)}平安送到${m.to}，领赏银 ${reward} 两${p.rep.gov >= REP_TOP ? '（朝中有人，多给五成）' : ''}${c.bet ? '（加了注，翻倍）' : ''}${m.yin && this.open('salt') ? `，另给盐引 ${m.yin} 张` : ''}。`);
     this.cash(who, reward);
     if (m.yin && this.open('salt')) p.yin = Math.min(this.yinMax(who), p.yin + m.yin);
@@ -278,7 +278,7 @@ export const convoyPrompts: PromptRules = {
       const v = odds * (this.missionPay(m) + (m.yin ?? 0) * this.saltPrice + 35) - (1 - odds) * (this.inf(MISSION_FINE) + 60) - 80;
       // 杨志加注：赏罚都翻倍，钱少时怕罚
       // 杨志加注：赏罚都翻倍；路上常被劫，按一半送得到算，钱不够罚三回就不加注
-      if (key === 'bet') return p.cash < this.inf(MISSION_FINE) * YZ_BET * 3 ? -999 : 0.5 * this.missionPay(m) * YZ_BET - 0.5 * this.inf(MISSION_FINE) * YZ_BET - 80;
+      if (key === 'bet') return p.cash < this.inf(MISSION_FINE) * YZ_BET * 3 ? -999 : 0.5 * this.missionPay(m) * YZ_BET_PAY - 0.5 * this.inf(MISSION_FINE) * YZ_BET - 80;
       return key === 'guard' ? v + 60 - this.inf(GUARD_COST) * (p.cash < 400 ? 2 : 1) : v;
     },
   },

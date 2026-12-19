@@ -41,25 +41,56 @@ describe('杨志押纲', () => {
     g.s.turn = 0;
     g.s.dice = [1, 3];
     expect(g.yzMarch(0)).toBe(0);
-    expect(c.weak).toBe(true);
+    expect(c.weak).toBe(2);
     expect(c.grumble).toBe(1);
-    g.s.dice = [5, 2];
-    expect(g.yzMarch(0)).toBe(1);
-    expect(c.weak).toBeUndefined();
-    g.s.dice = [2, 1];
+    g.s.dice = [2, 3];
+    expect(g.yzMarch(0)).toBe(0);
+    expect(c.weak).toBe(1);
+    expect(c.grumble).toBe(2);
+    g.s.dice = [3, 1];
     expect(g.yzMarch(0)).toBe(-1);
+    expect(c.weak).toBeUndefined();
+    g.s.dice = [4, 1];
+    expect(g.yzMarch(0)).toBe(1);
+    g.s.dice = [6, 2];
+    expect(g.yzMarch(0)).toBe(3);
+    expect(c.grumble).toBe(3);
   });
 
-  it('怨气满 3 点军汉哗变：纲丢了、照罚', () => {
+  it('怨气满 5 点军汉哗变：纲丢了、照罚', () => {
     const g = yz(), k = ref(g);
     g.takeMission(0, k, false);
     const p = g.s.players[0], cash = p.cash, fine = g.convoyFine(p.convoy!);
-    p.convoy!.grumble = 2;
+    p.convoy!.grumble = 4;
     g.s.turn = 0;
     g.s.dice = [6, 1];
     g.yzMarch(0);
     expect(p.convoy).toBeNull();
     expect(p.cash).toBe(cash - fine);
+  });
+
+  it('押着纲有怨气，停在酒店可以犒赏军汉', () => {
+    const g = yz(), k = ref(g), p = g.s.players[0];
+    g.takeMission(0, k, false);
+    p.convoy!.grumble = 3;
+    p.pos = BOARD.findIndex((t) => t.kind === 'inn');
+    g.s.turn = 0;
+    expect(g.offerFeast(0)).toBe('ask');
+    const cash = p.cash;
+    g.s.phase = 'choice';
+    g.choose(0);
+    expect(p.convoy!.grumble).toBe(0);
+    expect(p.cash).toBe(cash - 90);
+  });
+
+  it('押纲时的事件改这趟纲：限期、护纲比武', () => {
+    const g = yz(), k = ref(g), p = g.s.players[0];
+    g.takeMission(0, k, false);
+    const left = p.convoy!.left;
+    (g as any).applyFx(0, { t: 'march', power: 2, left: -1, grumble: 1 });
+    expect(p.convoy!.power).toBe(2);
+    expect(p.convoy!.left).toBe(left - 1);
+    expect(p.convoy!.grumble).toBe(1);
   });
 
   it('杨志不劫纲：走过押纲的人不问劫不劫', () => {

@@ -46,7 +46,7 @@ export type Fx =
   /** 给身家最少的两家（不含自己）各送 n 两（跟着物价涨） */
   | { t: 'aidPoor'; n: number }
   /** 杨志押纲：怨气加减（清零用负数）、下一场比武加几（负责人 2026-12-19） */
-  | { t: 'march'; grumble?: number; power?: number }
+  | { t: 'march'; grumble?: number; power?: number; left?: number }
   /** 打破祝家庄：地产最多的那家随机一处地产（连房屋）归地产最少的那家（负责人 2026-12-10） */
   | { t: 'shareLand' }
   /** 方田均税：每家按地产（地价 + 建筑花费）交 LAND_TAX_PCT，其中 LAND_TAX_POT 堆到黄泥冈 */
@@ -144,9 +144,11 @@ export const EVENTS: PlaceEvent[] = [
   { at: ['东京', '大名府', '高唐州'], hero: 'wuyong', p: 0.35, from: 37, board: 'small', until: JK_END_OLD, title: '打点招安', text: '宋江一心要招安，吴用只得上东京寻宿太尉的门路，金银彩缎上下打点，花了 300 两。', fx: [{ t: 'pay', n: 300 }] },
   { at: ['石碣村'], hero: 'wuyong', p: 0.6, title: '说三阮撞筹', text: '吴用到石碣村说动阮氏三雄入伙。绿林 +1，得 40 两。', fx: [rep('lulin', 1), { t: 'gain', n: 40 }] },
   // 负责人 2026-12-19：杨志一心押纲，路上的事多半跟押纲成败有关
-  { at: ['大名府', '东京'], hero: 'yangzhi', p: 0.5, when: ['escort'], title: '梁中书拨兵', text: '梁中书看杨志押纲尽心，又拨了一队厢禁军随行。下一场比武 +2。', fx: [{ t: 'march', power: 2 }] },
-  { at: ['黄泥冈', '二龙山', '桃花山', '少华山', '芒砀山', '景阳冈'], hero: 'yangzhi', p: 0.45, when: ['escort'], title: '老都管掣肘', text: '老都管仗着是太师府的人，处处跟杨志作对，军汉们也跟着起哄。怨气 +1。', fx: [{ t: 'march', grumble: 1 }] },
-  { at: ['十字坡酒店', '快活林', '朱贵酒店', '浔阳楼'], hero: 'yangzhi', p: 0.6, when: ['escort'], title: '犒赏军汉', text: '杨志在酒店里摆了几桌酒肉，犒赏一路辛苦的军汉，付 60 两。怨气全消。', fx: [{ t: 'pay', n: 60 }, { t: 'march', grumble: -9 }] },
+  // 负责人 2026-12-19：押着纲时碰上的事直接改这趟纲（护纲比武、怨气、限期）
+  { at: ['大名府', '东京'], hero: 'yangzhi', p: 0.5, when: ['escort'], title: '梁中书拨兵', text: '梁中书看杨志押纲尽心，又拨了一队厢禁军随行。这趟纲一路护纲比武 +2。', fx: [{ t: 'march', power: 2 }] },
+  { at: ['黄泥冈', '二龙山', '桃花山', '少华山', '芒砀山', '景阳冈'], hero: 'yangzhi', p: 0.45, when: ['escort'], title: '老都管掣肘', text: '老都管仗着是太师府的人，处处跟杨志作对，非要歇晌，军汉们也跟着起哄。怨气 +1，限期少 1 回合。', fx: [{ t: 'march', grumble: 1, left: -1 }] },
+  { at: ['黄泥冈'], hero: 'yangzhi', p: 0.4, when: ['escort'], title: '白胜挑酒', text: '冈上有个汉子挑着一担白酒来卖，军汉们又热又渴，凑钱买来喝了。怨气 -2，可喝完个个手脚发软，这趟纲一路护纲比武 -1。', fx: [{ t: 'march', grumble: -2, power: -1 }] },
+  { at: ['孟州', '华州', '青州', '江州'], hero: 'yangzhi', p: 0.35, when: ['escort'], title: '熟路抄近', text: '杨志当年走过这条路，带着军汉抄了条近道。限期多 1 回合。', fx: [{ t: 'march', left: 1 }] },
   { at: ['东京'], hero: 'yangzhi', p: 0.35, when: ['noEscort'], title: '卖刀杀牛二', text: '杨志在天汉州桥卖刀，泼皮牛二来夺，被他一刀搠死。街坊凑了 100 两盘缠，官府 -1。', fx: [{ t: 'gain', n: 100 }, rep('gov', -1)] },
   { at: ['大名府'], hero: 'yangzhi', p: 0.5, when: ['noEscort'], title: '北京斗武', text: '杨志在大名府校场先后赢了周谨、索超，梁中书升他做管军提辖，赏 80 两。官府 +1。', fx: [{ t: 'gain', n: 80 }, rep('gov', 1)] },
   { at: ['二龙山'], hero: 'luzhishen', p: 0.7, title: '智取宝珠寺', text: '鲁智深和杨志、曹正赚开宝珠寺，占了二龙山。二龙山没主就归你，有主就得 120 两。绿林 +1。', fx: [{ t: 'claim', n: 120 }, rep('lulin', 1)] },
