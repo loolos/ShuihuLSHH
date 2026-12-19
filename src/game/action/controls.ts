@@ -187,7 +187,7 @@ export class ActionControls {
       box.append(b);
       return b;
     };
-    this.skillBtns.push(mk('攻', 'J', 92, cx, cy, { kind: 'skill', slot: 0 }, 'attack'));
+    this.skillBtns.push(mk('攻', 'F', 92, cx, cy, { kind: 'skill', slot: 0 }, 'attack'));
     const n = skills.length;
     skills.forEach((s, i) => {
       const ang = Math.PI - (n === 1 ? 0.5 : i / (n - 1)) * (Math.PI / 2); // 从正左到正上
@@ -209,7 +209,7 @@ export class ActionControls {
         return;
       }
       const act: ActionKey | null =
-        e.code === 'KeyJ' || e.code === 'KeyK' ? { kind: 'skill', slot: 0 }
+        e.code === 'KeyF' || e.code === 'KeyJ' || e.code === 'KeyK' ? { kind: 'skill', slot: 0 }
         : /^Digit[1-9]$/.test(e.code) ? { kind: 'skill', slot: Number(e.code.slice(5)) }
         : e.code === 'Space' ? { kind: 'charge' }
         : e.code === 'KeyQ' ? { kind: 'potion' }
@@ -227,7 +227,7 @@ export class ActionControls {
         this.showArrows();
         return;
       }
-      for (const k of [...this.held]) if (keyOf(k) === e.code || (k === 'skill0' && (e.code === 'KeyJ' || e.code === 'KeyK'))) this.held.delete(k);
+      for (const k of [...this.held]) if (keyOf(k) === e.code || (k === 'skill0' && (e.code === 'KeyF' || e.code === 'KeyJ' || e.code === 'KeyK'))) this.held.delete(k);
     };
     const blur = () => {
       this.keyDirs = [];

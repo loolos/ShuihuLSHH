@@ -599,7 +599,7 @@ function startGame(assets: Assets) {
         setupEl.hidden = true;
         const pick = run ? run.hero : (await ui.pickHero(actionCards(rt, ids, level), loadActionPick(), { options: [], preset: 0 }, {
           title: `${stage.title} · 选一位好汉`,
-          hint: '江湖快打：你走一格、出一招，全场一起动一拍；你不动，谁都不动。招式朝人物面向放。手机：左下推球走路（或点地图走过去），右下按钮出招；电脑：点地图走过去，WASD 走（W 右上、D 右下、S 左下、A 左上），J 普攻，1–3 技能，空格回气，Q 吃药。' + (act.run?.length ? `\n多关闯荡：连打 ${act.run.length + 1} 关，过一关挑一样强化，体力和药带到下一关。` : ''),
+          hint: '江湖快打：你走一格、出一招，全场一起动一拍；你不动，谁都不动。招式朝人物面向放。手机：左下推球走路（或点地图走过去），右下按钮出招；电脑：点地图走过去，WASD 走（W 右上、D 右下、S 左下、A 左上），F 普攻，1–3 技能，空格回气，Q 吃药。' + (act.run?.length ? `\n多关闯荡：连打 ${act.run.length + 1} 关，过一关挑一样强化，体力和药带到下一关。` : ''),
         })).classId;
         if (ticket !== loading) return;
         if (!run) {
