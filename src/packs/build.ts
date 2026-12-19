@@ -198,7 +198,7 @@ export function buildPack(base: GameData, pack: PackJson, stages: PackStageJson[
     itemIds,
     shopItems,
     looks,
-    stages,
+    stages: shareActionRun(stages),
     sheets,
   };
 }
@@ -1016,5 +1016,23 @@ export function expandRoute(points: [number, number][], stage = ''): { x: number
       if (out[out.length - 1].x === x && out[out.length - 1].y === y) break;
     }
   });
+  return out;
+}
+
+/**
+ * 江湖快打·多关闯荡（§15.44）：一趟里后面的关沿用第一关的好汉设定（招式、节奏、技能键数……），
+ * 只有地图上的东西（机关、开场说明、可选好汉、等级、敌人血量倍数）按各关自己写的（负责人 2026-12-19：后面的关招式又回去了，要统一）
+ */
+function shareActionRun(stages: PackStageJson[]): PackStageJson[] {
+  const own = new Set(['run', 'heroes', 'intro', 'props', 'level', 'gruntHp', 'leaderHp']);
+  const out = stages.slice();
+  for (const first of stages) {
+    if (!first.action?.run?.length) continue;
+    const shared = Object.fromEntries(Object.entries(first.action).filter(([k]) => !own.has(k)));
+    for (const id of first.action.run) {
+      const i = out.findIndex((s) => s.id === id);
+      if (i >= 0 && out[i].action) out[i] = { ...out[i], action: { ...shared, ...out[i].action } };
+    }
+  }
   return out;
 }
