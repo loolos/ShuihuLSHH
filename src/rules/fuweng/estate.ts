@@ -421,6 +421,9 @@ export const estateMethods = {
   settleDebt(this: Fuweng, who: number): number {
     const s = this.s, p = s.players[who];
     if (p.cash >= 0) return 0;
+    // 负责人 2026-12-19：杨志先卖祖传宝刀
+    this.yzSaber(who);
+    if (p.cash >= 0) return 0;
     const mine = () => BOARD.map((_, i) => i).filter((i) => s.owner[i] === who);
     // 欠债变卖，生意人不信欠债的：商帮 -1（负责人 2026-12-05）
     if (!p.out && mine().length) this.repFx(who, 'shang', -1);

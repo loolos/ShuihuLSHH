@@ -13,6 +13,8 @@ export interface Player {
   jinAid?: boolean;
   /** 柴进：头一回要破产时好汉代付过了（负责人 2026-12-09） */
   saved?: boolean;
+  /** 杨志：祖传宝刀卖过了（负责人 2026-12-19） */
+  saber?: boolean;
   name: string;
   human: boolean;
   /** 几个真人轮流时是第几位玩家（从 1 数；负责人 2026-12-10） */
@@ -68,6 +70,12 @@ export interface Convoy {
   via: boolean;
   /** 雇了镖师 */
   guard: boolean;
+  /** 杨志加注押运：赏罚都翻倍（负责人 2026-12-19） */
+  bet?: boolean;
+  /** 杨志押纲攒的怨气，满了军汉哗变 */
+  grumble?: number;
+  /** 杨志押纲：军汉不肯出力，到下回掷骰前押纲比武 -1 */
+  weak?: boolean;
 }
 
 export type PromptKind = 'event' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate' | 'steal' | 'revenge' | 'drink' | 'axe' | 'rescue' | 'dodge' | 'hide' | 'rigSalt' | 'atone' | 'boat' | 'willow' | 'war' | 'jin' | 'jiyu' | 'favor';

@@ -45,6 +45,8 @@ export const fxMethods = {
       if (w === 'jinFriend' && p.rep.jin < 2) return false;
       if (w === 'loyal' && !this.loyal(who)) return false;
       if (w === 'notLast2' && this.ranking().slice(-2).includes(who)) return false;
+      if (w === 'escort' && !p.convoy) return false;
+      if (w === 'noEscort' && p.convoy) return false;
     }
     return true;
   },
@@ -214,6 +216,12 @@ export const fxMethods = {
         this.beats.push({ t: 'dice', who, dice: [d] });
         this.log(`${p.name}押了 ${stake} 两，掷出 ${d} 点，${back ? `拿回 ${back} 两` : '本钱输光了'}。`, who);
         if (back) this.cash(who, back);
+        break;
+      }
+      case 'march': {
+        const c = p.convoy;
+        if (c && fx.grumble) c.grumble = Math.max(0, (c.grumble ?? 0) + fx.grumble);
+        if (fx.power) p.fist = (p.fist ?? 0) + fx.power;
         break;
       }
       case 'aidPoor': {

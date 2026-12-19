@@ -65,7 +65,7 @@ export const WAR_TAX_PCT = 0.02;
  * 吴用、柴进（后周柴家子孙）看利害；时迁只认钱。
  */
 export const WAR_HEART: Partial<Record<HeroId, number>> = {
-  songjiang: 3, wusong: 1, linchong: 1, luzhishen: 1, likui: 1, huarong: 1, ruan: 0, daizong: 0, wuyong: 0, chaijin: 0, shiqian: -1,
+  songjiang: 3, wusong: 1, linchong: 1, luzhishen: 1, likui: 1, huarong: 1, ruan: 0, daizong: 0, wuyong: 0, chaijin: 0, shiqian: -1, yangzhi: 1,
 };
 export const WAR_HEART_PT = 60;
 /**

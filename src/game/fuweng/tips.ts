@@ -6,7 +6,7 @@ import { HERO_POWER, HEROES } from '../../rules/fuweng/index.ts';
 export type TipId =
   | 'basics' | 'heroes' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'
   | 'mission' | 'rob' | 'robResult' | 'bounty' | 'raid' | 'jailRaid' | 'festival' | 'buildTop' | 'buildExpand' | 'repair' | 'innTrick' | 'kuaihuolin' | 'tiger' | 'charge' | 'bribe' | 'raze' | 'smuggle'
-  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'jk' | 'jkWar' | 'jkBar' | 'jkFight' | 'jkDonate' | 'jkCatch' | 'jkSwitch' | 'jkLoyal' | 'jkTax' | 'jkFall' | 'jkStale' | 'jkKeep' | 'jkReward' | 'jkRuin' | 'jkJail' | 'jkSpy' | 'jkStars' | 'jkLocal' | 'jkJinZone' | 'jkFree' | 'jkDecline' | 'jkKuo' | 'jkToll' | 'jkRefugee' | 'jkFire' | 'jkHist' | 'jkConvoy' | 'jkZhaofu' | 'jkSalt' | 'jkJin' | 'jkHuarong' | 'jkRuan' | 'jkLinchong' | 'jkLu' | 'jkSong' | 'breakout' | 'dodge' | 'hide' | 'water' | 'atone' | 'inns' | 'jiama' | 'willow' | 'jiyu';
+  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'jk' | 'jkWar' | 'jkBar' | 'jkFight' | 'jkDonate' | 'jkCatch' | 'jkSwitch' | 'jkLoyal' | 'jkTax' | 'jkFall' | 'jkStale' | 'jkKeep' | 'jkReward' | 'jkRuin' | 'jkJail' | 'jkSpy' | 'jkStars' | 'jkLocal' | 'jkJinZone' | 'jkFree' | 'jkDecline' | 'jkKuo' | 'jkToll' | 'jkRefugee' | 'jkFire' | 'jkHist' | 'jkConvoy' | 'jkZhaofu' | 'jkSalt' | 'jkJin' | 'jkHuarong' | 'jkRuan' | 'jkLinchong' | 'jkLu' | 'jkSong' | 'breakout' | 'dodge' | 'hide' | 'water' | 'atone' | 'inns' | 'jiama' | 'willow' | 'jiyu' | 'yangzhi';
 
 export interface Tip {
   id: TipId;
@@ -36,6 +36,14 @@ export const TIPS: Tip[] = [
     get lines() {
       return HEROES.map((h) => `${h.name}【${h.skill}】${HERO_POWER[h.id] ? `比武本事 +${HERO_POWER[h.id]}。` : ''}${h.detail}`);
     },
+  },
+  {
+    id: 'yangzhi', title: '杨志：押纲',
+    lines: [
+      '路过接纲的地方就能接纲（别人要停下，还只有一半机会）；接纲时可以加注，赏银、罚银都翻倍。',
+      '押纲时看掷出的第一颗骰子：1 军汉不肯出力（到下回掷骰前押纲比武 -1，怨气 +1），2 歇脚少走 1 步，3、4 无事，5 多走 1 步，6 抽着赶路多走 2 步、怨气 +1。怨气到 3 军汉哗变，纲丢了照失陷罚。路过酒店可能犒赏军汉消掉怨气。',
+      '自己押纲时，自家水寨每座 +1；帮别家护纲 +1；不劫纲、不帮劫。现银不够付账时卖一回祖传宝刀。',
+    ],
   },
   {
     id: 'jiyu', title: '宋江：及时雨义气账',

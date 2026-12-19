@@ -30,6 +30,7 @@ const LOOKS: Record<HeroId, Look> = {
   likui: { kind: 'sheet', sheet: 'likui' },
   // 阮氏三雄用原版阮小二（7 号）的动画
   ruan: { kind: 'man', cls: 7 },
+  yangzhi: { kind: 'man', cls: 14 },
 };
 /** 扩展包图条：每帧 160 × 160，脚底锚点 (80, 120)，正面 / 背面两条，另两个朝向水平镜像 */
 const SHEET = { w: 160, h: 160, ax: 80, ay: 120, frames: 8, walkMs: 167, idleMs: 150 };
