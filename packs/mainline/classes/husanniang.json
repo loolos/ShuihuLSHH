@@ -47,6 +47,15 @@
       "effect": 32
     },
     {
+      "id": "hs-chong",
+      "name": "飞马踏阵",
+      "from": 226,
+      "anim": 1,
+      "power": 30,
+      "mpCost": 40,
+      "learnLevel": 99
+    },
+    {
       "id": "hs-huichun",
       "name": "红颜回春",
       "from": 9,

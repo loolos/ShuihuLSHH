@@ -26,8 +26,8 @@ import { ActionControls } from './controls.ts';
 export const ACT_BEAT_MS = 1000;
 
 /** 按钮上的节奏提示：蓄（前摇）、收（后摇）、晕 N、退 N（击退） */
-function timingTag(t: { windup: number; recovery: number; stun: number; knock: number; waves: number; spread: boolean }): string {
-  return [t.windup ? '蓄' : '', t.spread ? '扩' : t.waves > 1 ? `${t.waves}波` : '', t.recovery ? '收' : '', t.stun ? `晕${t.stun}` : '', t.knock > 0 ? `退${t.knock}` : t.knock < 0 ? `拉${-t.knock}` : ''].filter(Boolean).join('');
+function timingTag(t: { windup: number; recovery: number; stun: number; knock: number; waves: number; spread: boolean; dash: number }): string {
+  return [t.dash ? `冲${t.dash}` : '', t.windup ? '蓄' : '', t.spread ? '扩' : t.waves > 1 ? `${t.waves}波` : '', t.recovery ? '收' : '', t.stun ? `晕${t.stun}` : '', t.knock > 0 ? `退${t.knock}` : t.knock < 0 ? `拉${-t.knock}` : ''].filter(Boolean).join('');
 }
 export const WALK_BEAT_MS = 500;
 /** 特别长的动作（超过这个）才压缩 */

@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { compileStage } from '../src/packs/build.ts';
 import { loadGameData } from '../src/rules/load.ts';
 import { ActionBattle, splitRings, splitWaves } from '../src/rules/action/engine.ts';
-import { attackSkill } from '../src/rules/unit.ts';
+import { attackSkill, DIRS } from '../src/rules/unit.ts';
 import { DATA, NodeFiles } from '../tools/sim-lib.ts';
 import { loadPackFromDisk } from '../tools/sim-pack.ts';
 import { simGame } from '../tools/sim-action.ts';
@@ -177,6 +177,32 @@ describe.skipIf(!has)('江湖快打', () => {
     expect(b.player.level).toBeLessThan(27);
     expect(b.moves.slice(1).map((m) => m.name.replace(/LV\d+$/, ''))).toEqual(['快刀斬亂麻', '青面飞刃', '一刀兩斷']);
     expect(b.moveTiming(1).stun).toBe(2);
+  });
+
+  it('扈三娘飞马踏阵：往前冲 6 格，第 6 格有人就再往前；路上的人挨打，收 1 拍', () => {
+    const b = makeAt('husanniang');
+    const slot = b.moves.findIndex((s) => s.name === '飞马踏阵');
+    expect(slot).toBe(3);
+    const p = b.player;
+    // 找一个往前 8 格都能走的方向
+    const dir = [0, 1, 2, 3].find((f) => Array.from({ length: 8 }, (_, i) => i + 1).every((i) => b.board.passable(p.x + DIRS[f].x * i, p.y + DIRS[f].y * i)))!;
+    expect(dir).toBeDefined();
+    p.facing = dir;
+    const d = DIRS[dir];
+    const [e1, e6] = b.enemies;
+    for (const o of b.enemies) if (o !== e1 && o !== e6) { o.alive = false; o.present = false; }
+    for (const e of [e1, e6]) e.hp = e.stats.maxHp = 99999;
+    e1.x = p.x + d.x * 2; e1.y = p.y + d.y * 2;
+    e6.x = p.x + d.x * 6; e6.y = p.y + d.y * 6;
+    const start = { x: p.x, y: p.y };
+    p.mp = p.stats.maxMp;
+    const ev = b.beat({ kind: 'skill', slot });
+    expect({ x: p.x, y: p.y }).toEqual({ x: start.x + d.x * 7, y: start.y + d.y * 7 });
+    const hits = ev.flatMap((x) => (x.type === 'hit' ? [x.uid] : []));
+    expect(hits).toContain(e1.uid);
+    expect(hits).toContain(e6.uid);
+    expect(ev.some((x) => x.type === 'dash' && x.uid === p.uid)).toBe(true);
+    expect(b.playerBusy).toBe(true);
   });
 
   it('回旋技击退往四面八方推（史进神龙摆尾）', () => {

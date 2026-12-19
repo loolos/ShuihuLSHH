@@ -70,6 +70,11 @@ export interface MoveTiming {
   waves?: number;
   /** 从自己脚下一圈圈往外扩：每拍外扩一格，扩到的人挨打（扩过的圈里每人只挨一次；负责人 2026-12-18：回风返火破阵） */
   spread?: boolean;
+  /**
+   * 往前冲几格（负责人 2026-12-19，扈三娘 飞马踏阵）：沿面向冲出去，落在第 dash 格；那格有人就再往前一格，以此类推；
+   * 撞到地形挡格就停在挡格前最后一个空格。冲过的格子上的对手都挨打（打的是冲过的路，不看技能自己的范围）
+   */
+  dash?: number;
 }
 
 /** 按离 from 的步数切成一圈一圈（近的在前） */
@@ -359,11 +364,11 @@ export class ActionBattle {
    * 玩家一招的节奏：关卡写了就照写的；没写的按范围——普攻、单体、原地回旋一拍打完；
    * 要选落点的范围招后摇一拍；要选落点的招一律不蓄力（写了蓄力也折成收招），只有以自己为中心的招能蓄力。
    */
-  moveTiming(slot: number): Omit<Required<MoveTiming>, 'pull'> {
+  moveTiming(slot: number): Omit<Required<MoveTiming>, 'pull' | 'dash'> & { dash: number } {
     const s0 = this.moves[slot];
     const t0 = this.baseTiming(slot);
     const set = slot === 0 ? undefined : this.rules.moveTiming[moveKey(s0.name)];
-    return { ...t0, knock: set?.knock ?? (set?.pull ? -set.pull : 0), waves: Math.max(1, set?.waves ?? 1), spread: !!set?.spread, cd: slot === 0 ? 0 : (this.rules.moveTiming[moveKey(s0.name)]?.cd ?? defaultCd(s0.mpCost)) };
+    return { ...t0, knock: set?.knock ?? (set?.pull ? -set.pull : 0), waves: Math.max(1, set?.waves ?? 1), spread: !!set?.spread, dash: set?.dash ?? 0, cd: slot === 0 ? 0 : (this.rules.moveTiming[moveKey(s0.name)]?.cd ?? defaultCd(s0.mpCost)) };
   }
 
   /** 这一招要多少气（原版气数 × mpScale，普攻不要气） */
@@ -377,7 +382,7 @@ export class ActionBattle {
     return Math.max(0, (this.cdUntil.get(slot) ?? 0) - this.beatNo);
   }
 
-  private baseTiming(slot: number): Omit<Required<MoveTiming>, 'cd' | 'knock' | 'waves' | 'spread' | 'pull'> {
+  private baseTiming(slot: number): Omit<Required<MoveTiming>, 'cd' | 'knock' | 'waves' | 'spread' | 'pull' | 'dash'> {
     const s = this.moves[slot];
     const set = this.rules.moveTiming[moveKey(s.name)];
     const t: MoveTiming = set ?? (() => {
@@ -623,18 +628,21 @@ export class ActionBattle {
         // 冷却从出手这一拍算：cd 拍以后才能再按
         const cd = t.cd > 0 ? Math.max(1, t.cd - this.rules.cdCut) : 0;
         if (cd > 0) this.cdUntil.set(cmd.slot, this.beatNo + cd);
-        // 分波的招：第一块照常（立刻打或蓄力后落），后面每拍落一块
-        const bands = t.spread ? splitRings(p, area) : t.waves > 1 ? splitWaves(p, p.facing, area, t.waves) : [area];
-        const more = (first: number, rest: Cell[][], swept?: Cell[], hitUids?: number[]): Windup => ({ skill: s, facing: p.facing, at, area: rest[0], rest: rest.slice(1), landAt: first, threat: false, stun: t.stun, knock: t.knock, origin: { x: p.x, y: p.y }, ...(t.spread ? { swept: swept ?? [], hitUids: hitUids ?? [] } : {}) });
-        if (t.windup > 0) {
-          // 前摇：先亮格子，站着蓄力，第 windup 拍落下（打那时站在格子里的人）
-          ps.windup = more(this.beatNo + t.windup, bands);
-          ev.push({ type: 'warn', uid: p.uid, skill: s, facing: p.facing, at, area, landAt: ps.windup.landAt });
-        } else {
-          ev.push({ type: 'cast', uid: p.uid, skill: s, facing: p.facing, at, area: bands[0], beats: bands.length > 1 ? 1 : 1 + t.recovery });
-          const hit = this.strike(p, s, bands[0], ev, t.stun, t.knock);
-          // 后几波自己往前推，一拍一块；好汉下一拍就能动（负责人 2026-12-18）
-          if (bands.length > 1) this.volleys.push({ uid: p.uid, w: more(this.beatNo + 1, bands.slice(1), bands[0], hit.map((x) => x.uid)) });
+        if (t.dash > 0) this.dashStrike(p, s, t, ev);
+        else {
+          // 分波的招：第一块照常（立刻打或蓄力后落），后面每拍落一块
+          const bands = t.spread ? splitRings(p, area) : t.waves > 1 ? splitWaves(p, p.facing, area, t.waves) : [area];
+          const more = (first: number, rest: Cell[][], swept?: Cell[], hitUids?: number[]): Windup => ({ skill: s, facing: p.facing, at, area: rest[0], rest: rest.slice(1), landAt: first, threat: false, stun: t.stun, knock: t.knock, origin: { x: p.x, y: p.y }, ...(t.spread ? { swept: swept ?? [], hitUids: hitUids ?? [] } : {}) });
+          if (t.windup > 0) {
+            // 前摇：先亮格子，站着蓄力，第 windup 拍落下（打那时站在格子里的人）
+            ps.windup = more(this.beatNo + t.windup, bands);
+            ev.push({ type: 'warn', uid: p.uid, skill: s, facing: p.facing, at, area, landAt: ps.windup.landAt });
+          } else {
+            ev.push({ type: 'cast', uid: p.uid, skill: s, facing: p.facing, at, area: bands[0], beats: bands.length > 1 ? 1 : 1 + t.recovery });
+            const hit = this.strike(p, s, bands[0], ev, t.stun, t.knock);
+            // 后几波自己往前推，一拍一块；好汉下一拍就能动（负责人 2026-12-18）
+            if (bands.length > 1) this.volleys.push({ uid: p.uid, w: more(this.beatNo + 1, bands.slice(1), bands[0], hit.map((x) => x.uid)) });
+          }
         }
         ps.busy = t.windup + t.recovery;
         fresh.add(p);
@@ -823,6 +831,31 @@ export class ActionBattle {
   }
 
   /** 冲撞落下：沿线冲过去，撞上第一个人停下；是对手就打、击退 */
+  /** 好汉往前冲（MoveTiming.dash）：落在第 n 格，有人占着就再往前，撞墙停在墙前；冲过的格子上的对手挨打 */
+  private dashStrike(u: Unit, s: SkillDef, t: { dash: number; stun: number; knock: number; recovery: number }, ev: ActionEvent[]) {
+    const d = DIRS[u.facing];
+    const from = { x: u.x, y: u.y };
+    const path: Cell[] = [];
+    let land: Cell = from;
+    for (let i = 1; ; i++) {
+      const c = { x: from.x + d.x * i, y: from.y + d.y * i };
+      if (!this.board.passable(c.x, c.y)) break;
+      path.push(c);
+      if (!this.occupied(c.x, c.y, u)) {
+        land = c;
+        if (i >= t.dash) break;
+      }
+    }
+    // 冲过的路：出发格到落脚格之间（落脚格是空的）
+    const steps = Math.max(Math.abs(land.x - from.x), Math.abs(land.y - from.y));
+    const swept = path.slice(0, steps);
+    u.x = land.x;
+    u.y = land.y;
+    if (steps > 0) ev.push({ type: 'dash', uid: u.uid, from, to: land });
+    ev.push({ type: 'cast', uid: u.uid, skill: s, facing: u.facing, at: land, area: swept, beats: 1 + t.recovery });
+    this.strike(u, s, swept, ev, t.stun, t.knock);
+  }
+
   private landDash(u: Unit, w: Windup, ev: ActionEvent[]) {
     const from = { x: u.x, y: u.y };
     let target: Unit | undefined;
