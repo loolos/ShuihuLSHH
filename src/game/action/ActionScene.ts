@@ -607,7 +607,10 @@ export class ActionScene extends Phaser.Scene {
     this.tweens.add({ targets: g, alpha: 0, delay: 250, duration: 500, onComplete: () => g.destroy() });
     // 命中时刻：出手动作播到第一个命中帧（原版 HUM 帧号，45 ms 一帧）；有特效的再加上特效传到那一格的时间
     const frames = skill.hits.filter((h) => h.frame > 0).map((h) => h.frame);
-    const hitMs = wave ? 0 : castSegmentMs(frames.length ? Math.min(...frames) : 1, skill);
+    const release = wave ? 0 : castSegmentMs(frames.length ? Math.min(...frames) : 1, skill);
+    // 弓箭（负责人 2026-12-19「弓箭要有箭的动画」）：出手帧放箭，箭飞到落点才算打中
+    const fly = !wave && this.battle.isArrow(u, skill) && (at.x !== u.x || at.y !== u.y) ? this.arrow(u, at, release) : 0;
+    const hitMs = release + fly;
     const fx = skillFx(skill);
     const v = this.views.get(u.uid);
     const delay = (ms: number) => Math.min(MAX_HIT_DELAY_MS, ms);
@@ -648,6 +651,24 @@ export class ActionScene extends Phaser.Scene {
           });
         }
     });
+  }
+
+  /** 放一支箭：release 毫秒后从人身上飞到 at 那格（按距离 150–450 毫秒），返回飞行时间 */
+  private arrow(u: Unit, at: Cell, release: number): number {
+    const from = cellToWorld(u.x, u.y), to = cellToWorld(at.x, at.y);
+    const cells = Math.max(Math.abs(at.x - u.x), Math.abs(at.y - u.y));
+    const ms = Math.min(450, 90 + 60 * cells);
+    const g = this.add.graphics().setDepth(100000);
+    // 箭杆、箭头、尾羽（和正式战斗剧情射箭同一个画法）
+    g.lineStyle(2, 0xe8d4a0).lineBetween(-24, 0, 7, 0);
+    g.fillStyle(0xd9e2eb).fillTriangle(11, 0, 3, -4, 3, 4);
+    g.lineStyle(2, 0xf2eee0).lineBetween(-23, -4, -17, 0).lineBetween(-23, 4, -17, 0);
+    g.setPosition(from.x, from.y - 40).setRotation(Math.atan2(to.y - from.y, to.x - from.x)).setVisible(false);
+    this.time.delayedCall(release, () => {
+      g.setVisible(true);
+      this.tweens.add({ targets: g, x: to.x, y: to.y - 40, duration: ms, onComplete: () => g.destroy() });
+    });
+    return ms;
   }
 
   private fx(u: Unit, group: number) {
