@@ -491,6 +491,20 @@ describe.skipIf(!has)('江湖快打', () => {
     }
   });
 
+  it('多关闯荡：后面的关沿用第一关的招式设定（同一位好汉三关招式、节奏一样）', () => {
+    for (const id of stage.action!.run!) {
+      const st = rt.stages.find((s) => s.id === id)!;
+      expect(st.action!.skillSlots).toBe(stage.action!.skillSlots);
+      expect(st.action!.heroMoves).toEqual(stage.action!.heroMoves);
+      for (const hero of [11, 14, 'husanniang']) {
+        const mk = (x: typeof stage) => ActionBattle.fromStage(compileStage(rt, { ...x, units: x.units.map((u) => (u.side === 'player' ? { ...u, class: hero, level: 20 } : u)) }, files, { seed: 1 }), x.action);
+        const a = mk(stage), b = mk(st);
+        expect(b.moves.map((m) => m.name)).toEqual(a.moves.map((m) => m.name));
+        expect(b.moves.map((_, i) => b.moveTiming(i))).toEqual(a.moves.map((_, i) => a.moveTiming(i)));
+      }
+    }
+  });
+
   it('多关闯荡：体力、药带到下一关（先回三成），强化叠在规则上', () => {
     let run = newRun(['a', 'b', 'c'], 16, 5);
     const hp = UPGRADES.find((u) => u.id === 'hp')!;
