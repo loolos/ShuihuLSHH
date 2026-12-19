@@ -17,9 +17,9 @@ export const YZ_MARCH: { steps: number; power: number; grumble: number; text: st
   { steps: 0, power: -2, grumble: 1, text: '军汉们怨声载道，死活不肯出力：在下回掷骰之前，押纲比武 -2，怨气 +1' },
   { steps: 0, power: -1, grumble: 1, text: '军汉们磨磨蹭蹭，嘴里嘟囔：在下回掷骰之前，押纲比武 -1，怨气 +1' },
   { steps: -1, power: 1, grumble: 0, text: '日头毒，军汉们躲在树荫下歇脚，养足了精神：少走 1 步，在下回掷骰之前押纲比武 +1' },
-  { steps: 1, power: 0, grumble: 0, text: '赶着凉快上路：多走 1 步' },
-  { steps: 2, power: 1, grumble: 0, text: '军汉们士气正旺，加紧赶路：多走 2 步，在下回掷骰之前押纲比武 +1' },
-  { steps: 3, power: 0, grumble: 1, text: '拿藤条抽着军汉赶路：多走 3 步，怨气 +1' },
+  { steps: 2, power: 0, grumble: 0, text: '赶着凉快上路：多走 2 步' },
+  { steps: 4, power: 1, grumble: 0, text: '军汉们士气正旺，加紧赶路：多走 4 步，在下回掷骰之前押纲比武 +1' },
+  { steps: 6, power: 0, grumble: 1, text: '拿藤条抽着军汉赶路：多走 6 步，怨气 +1' },
 ]
 /** 犒赏军汉：每点怨气花几两（跟着物价涨） */
 export const YZ_FEAST = 30;
