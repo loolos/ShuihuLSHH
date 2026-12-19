@@ -569,6 +569,10 @@ export class ActionScene extends Phaser.Scene {
           const wait = this.hitDelay.get(e.uid) ?? Math.max(0, ...this.castDelay.values());
           this.time.delayedCall(wait, () => v.bar.clear());
           this.tweens.add({ targets: v.spr, alpha: 0, delay: 200 + wait, duration: 400, onComplete: () => v.spr.setVisible(false) });
+          // 保底藏起来：同一拍里稍晚播的击退、冲撞会 killTweensOf 把淡出掐断，留下半透明的空壳（负责人 2026-12-19 撞见）
+          this.time.delayedCall(200 + wait + 450, () => {
+            if (u && !u.alive) v.spr.setAlpha(0).setVisible(false);
+          });
           break;
         }
         case 'end':
