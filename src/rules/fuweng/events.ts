@@ -147,7 +147,7 @@ export const EVENTS: PlaceEvent[] = [
   // 负责人 2026-12-19：押着纲时碰上的事直接改这趟纲（护纲比武、怨气、限期）
   { at: ['大名府', '东京'], hero: 'yangzhi', p: 0.5, when: ['escort'], title: '梁中书拨兵', text: '梁中书看杨志押纲尽心，又拨了一队厢禁军随行。这趟纲一路护纲比武 +2。', fx: [{ t: 'march', power: 2 }] },
   { at: ['黄泥冈', '二龙山', '桃花山', '少华山', '芒砀山', '景阳冈'], hero: 'yangzhi', p: 0.45, when: ['escort'], title: '老都管掣肘', text: '老都管仗着是太师府的人，处处跟杨志作对，非要歇晌，军汉们也跟着起哄。怨气 +1，限期少 1 回合。', fx: [{ t: 'march', grumble: 1, left: -1 }] },
-  { at: ['黄泥冈'], hero: 'yangzhi', p: 0.4, when: ['escort'], title: '白胜挑酒', text: '冈上有个汉子挑着一担白酒来卖，军汉们又热又渴，凑钱买来喝了。怨气 -2，可喝完个个手脚发软，这趟纲一路护纲比武 -1。', fx: [{ t: 'march', grumble: -2, power: -1 }] },
+  { at: ['黄泥冈'], hero: 'yangzhi', p: 0.4, when: ['escort'], title: '白胜挑酒', text: '冈上有个汉子挑着一担白酒来卖，军汉们又热又渴，凑钱买来喝了。怨气 -2，可喝完个个手脚发软，到下回掷骰前护纲比武 -1。', fx: [{ t: 'march', grumble: -2, power: -1 }] },
   { at: ['东溪村', '史家村', '石碣村', '祝家庄', '曾头市', '登州', '阳谷县', '景阳冈', '黄泥冈'], hero: 'yangzhi', p: 0.3, when: ['escort'], title: '暑天赶路', text: '正是六月天气，日头似火，路上石头烫脚。军汉们挑着担子叫苦连天。怨气 +1。', fx: [{ t: 'march', grumble: 1 }] },
   // 负责人 2026-12-19：长局里杨志太强，第 37 轮起加几件晦气事（钱多时才碰上）
   { at: ['东京', '高唐州'], hero: 'yangzhi', p: 0.8, from: 37, when: ['ahead'], until: JK_END_OLD, title: '高太尉记旧账', text: '高俅记着杨志当年失陷花石纲，借故又要他赔补，上下打点花了 250 两。官府 -1。', fx: [{ t: 'pay', n: 250 }, rep('gov', -1)] },
@@ -155,8 +155,8 @@ export const EVENTS: PlaceEvent[] = [
   // 负责人 2026-12-19：押纲路上随机出岔子，减护纲比武或限期
   { at: ['江州', '无为军', '揭阳镇', '石碣村', '沧州'], hero: 'yangzhi', p: 0.4, when: ['escort'], title: '山洪冲桥', text: '连下几日大雨，山洪把前头的桥冲垮了，只好绕路。限期少 1 回合。', fx: [{ t: 'march', left: -1 }] },
   { at: ['东溪村', '史家村', '祝家庄', '曾头市', '阳谷县', '高唐州'], hero: 'yangzhi', p: 0.4, when: ['escort'], title: '车坏马瘸', text: '太平车折了轴，拉车的骡马也瘸了一匹，修了好半天。限期少 1 回合。', fx: [{ t: 'march', left: -1 }] },
-  { at: ['登州', '蓟州', '青州', '孟州'], hero: 'yangzhi', p: 0.4, when: ['escort'], title: '军汉染病', text: '一路风餐露宿，好几个军汉害了病，扛不动刀枪。这趟纲一路护纲比武 -1。', fx: [{ t: 'march', power: -1 }] },
-  { at: ['二龙山', '桃花山', '少华山', '芒砀山', '清风寨'], hero: 'yangzhi', p: 0.45, when: ['escort'], title: '强人踩盘子', text: '山上的强人扮作客商，混在路边打探纲车虚实，把人数、兵器摸得一清二楚。这趟纲一路护纲比武 -1。', fx: [{ t: 'march', power: -1 }] },
+  { at: ['登州', '蓟州', '青州', '孟州'], hero: 'yangzhi', p: 0.4, when: ['escort'], title: '军汉染病', text: '一路风餐露宿，好几个军汉害了病，扛不动刀枪。到下回掷骰前护纲比武 -1。', fx: [{ t: 'march', power: -1 }] },
+  { at: ['二龙山', '桃花山', '少华山', '芒砀山', '清风寨'], hero: 'yangzhi', p: 0.45, when: ['escort'], title: '强人踩盘子', text: '山上的强人扮作客商，混在路边打探纲车虚实，把人数、兵器摸得一清二楚。到下回掷骰前护纲比武 -1。', fx: [{ t: 'march', power: -1 }] },
   { at: ['孟州', '华州', '青州', '江州'], hero: 'yangzhi', p: 0.35, when: ['escort'], title: '熟路抄近', text: '杨志当年走过这条路，带着军汉抄了条近道。限期多 1 回合。', fx: [{ t: 'march', left: 1 }] },
   { at: ['东京'], hero: 'yangzhi', p: 0.35, when: ['noEscort'], title: '卖刀杀牛二', text: '杨志在天汉州桥卖刀，泼皮牛二来夺，被他一刀搠死。街坊凑了 100 两盘缠，官府 -1。', fx: [{ t: 'gain', n: 100 }, rep('gov', -1)] },
   { at: ['大名府'], hero: 'yangzhi', p: 0.5, when: ['noEscort'], title: '北京斗武', text: '杨志在大名府校场先后赢了周谨、索超，梁中书升他做管军提辖，赏 80 两。官府 +1。', fx: [{ t: 'gain', n: 80 }, rep('gov', 1)] },
