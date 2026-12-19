@@ -1,7 +1,7 @@
 // 水浒大富翁（§15.42）：好汉——名字、头像、本事说明，以及各人本事用到的数。
 // 本事的规则在 skills.ts（武松、时迁、李逵……）和用到它的玩法文件里（搜 p.hero ===）。
 
-export type HeroId = 'songjiang' | 'wuyong' | 'linchong' | 'luzhishen' | 'chaijin' | 'wusong' | 'daizong' | 'shiqian' | 'huarong' | 'likui' | 'ruan';
+export type HeroId = 'songjiang' | 'wuyong' | 'linchong' | 'luzhishen' | 'chaijin' | 'wusong' | 'daizong' | 'shiqian' | 'huarong' | 'likui' | 'ruan' | 'yangzhi';
 
 export interface HeroDef {
   id: HeroId;
@@ -73,6 +73,11 @@ export const HEROES: HeroDef[] = [
     text: '水边比武 +2、劫纲再 +2，离了水 -1；水边能买卖盐引、抬价、贩私盐，最多攥 10 张盐引。',
     detail: '石碣村打渔出身，阮小二、阮小五、阮小七兄弟三个。水上好汉：水边的格子（梁山泊、石碣村、浔阳楼、江州、无为军、沧州、揭阳镇、登州、朱贵酒店）和它们前后各 1 格上（选了阮氏三雄，地图上这些格子挂着蓝色「水」字）比武 +2，在这些地方劫纲再 +2；离了水，自己带头的比武 -1。渔船贩盐：盐引开放以后，停在水边可以挑一样做（只能一样）：买最多 3 张盐引、全部兑出（每张多 30 两）、扣船抬价 60、贩一船私盐（得 80 两，行价跌 30）；后两样犯禁，官府 -1。手里最多能攥 10 张盐引（别人 6 张）。',
   },
+  {
+    id: 'yangzhi', name: '杨志', nick: '青面兽', skill: '押纲', face: 14,
+    text: '路过就能接纲，可以加注；押纲时第一颗骰子定路上快慢；帮人护纲 +1；不劫纲。',
+    detail: '三代将门之后，押纲的行家。路过接纲的地方就能接纲（别人要停下，还只有一半机会）；接纲时可以加注，赏银、罚银都翻倍。押纲时看掷出的第一颗骰子：1 军汉不肯出力（到下回掷骰前押纲比武 -1，怨气 +1），2 天热歇脚（少走 1 步），3、4 平安无事，5 加紧赶路（多走 1 步），6 拿藤条抽着赶路（多走 2 步，怨气 +1）；怨气攒到 3 军汉哗变，纲丢了照失陷罚。自己押纲时，自家扩成水寨的山寨每座 +1。帮别家护纲比武再 +1；不劫纲，也不帮着劫。一局一回：现银不够付账时卖祖传宝刀，得 300 两（跟着物价涨）。',
+  },
 ];
 
 export const heroOf = (id: HeroId) => HEROES.find((h) => h.id === id)!;
@@ -81,11 +86,11 @@ export const heroOf = (id: HeroId) => HEROES.find((h) => h.id === id)!;
 
 /** 比武的本事（加在一颗骰子上） */
 export const HERO_POWER: Record<string, number> = {
-  wusong: 1, luzhishen: 2, linchong: 2, wuyong: 0, shiqian: 0, daizong: 1, songjiang: 0, chaijin: 0, huarong: 0, likui: 2, ruan: 0,
+  wusong: 1, luzhishen: 2, linchong: 2, wuyong: 0, shiqian: 0, daizong: 1, songjiang: 0, chaijin: 0, huarong: 0, likui: 2, ruan: 0, yangzhi: 1,
 };
 /** 电脑帮劫 / 帮护送的脾气（负责人 2026-12-10：别都选一边）：正数更爱帮着劫纲，负数更爱帮着护送，按两算 */
 export const JOIN_LEAN: Record<string, number> = {
-  likui: 80, shiqian: 60, ruan: 60, wuyong: 40, wusong: 20, songjiang: 0, linchong: -20, chaijin: -40, huarong: -60, daizong: -60, luzhishen: -80,
+  likui: 80, shiqian: 60, ruan: 60, wuyong: 40, wusong: 20, songjiang: 0, linchong: -20, chaijin: -40, huarong: -60, daizong: -60, luzhishen: -80, yangzhi: -100,
 };
 /** 帮劫 / 帮护送时电脑的随机起伏（两） */
 export const JOIN_NOISE = 160;
@@ -127,6 +132,7 @@ export const HERO_REP: Partial<Record<HeroId, Partial<Record<'gov' | 'lulin' | '
   daizong: { lulin: 1 },
   likui: { lulin: 1 },
   linchong: { lulin: 1 },
+  yangzhi: { gov: 1 },
 };
 export function startRep(h: HeroId): { gov: number; lulin: number; shang: number; jin: number } {
   return { gov: 0, lulin: 0, shang: 0, jin: 0, ...HERO_REP[h] };

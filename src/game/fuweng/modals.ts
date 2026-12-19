@@ -67,6 +67,7 @@ export const modalMethods = {
         if (p.hero === 'songjiang' && (keys.includes('donate') || keys.includes('fight'))) due.add('jkSong');
       }
       if (ask?.kind === 'jiyu' || ask?.kind === 'favor') due.add('jiyu');
+      if (p.hero === 'yangzhi' && (ask?.kind === 'mission' || p.convoy)) due.add('yangzhi');
       if (ask?.kind === 'jin') {
         if (ask.options.some((o) => o.key === 'sink')) due.add('jkRuan');
         if (ask.options.some((o) => o.key.startsWith('z'))) due.add('jkZhaofu');

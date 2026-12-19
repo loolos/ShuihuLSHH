@@ -40,6 +40,7 @@ import { SALT_FADE, SALT_LATE, SALT_MAX, SALT_MIN, SALT_START, saltMethods, SHAN
 import { skillMethods } from './skills.ts';
 
 import { songjiangMethods } from './songjiang.ts';
+import { yangzhiMethods } from './yangzhi.ts';
 
 import { jkStartMethods } from './jk-start.ts';
 
@@ -440,7 +441,12 @@ export class Fuweng {
     const s = this.s;
     if (s.phase !== 'rolled') return false;
     if (!keepAgain) s.again = false;
-    const steps = s.dice.reduce((a, b) => a + b, 0);
+    // 负责人 2026-12-19：杨志押纲看第一颗骰子，路上快慢不一
+    const steps = s.dice.reduce((a, b) => a + b, 0) + this.yzMarch(s.turn);
+    if (this.cur.out) {
+      s.phase = 'done';
+      return this.finishTurn();
+    }
     const from = s.players[s.turn].pos;
     this.lastPath = this.advance(s.turn, steps);
     this.songPath = s.players[s.turn].hero === 'songjiang' ? [...this.lastPath] : [];
@@ -795,10 +801,10 @@ export class Fuweng {
     if (c && !this.cur.out && --c.left <= 0) {
       const m = MISSIONS[c.m];
       this.cur.convoy = null;
-      const cr = convoyRep(s, m);
-      this.event(s.turn, '误了期限', `${this.cur.name}没能按期把${this.mName(m)}送到${m.to}，罚银 ${this.inf(MISSION_FINE)} 两，${cr === 'jin' ? '金国' : '官府'} -1。`);
+      const cr = convoyRep(s, m), fine = this.convoyFine(c);
+      this.event(s.turn, '误了期限', `${this.cur.name}没能按期把${this.mName(m)}送到${m.to}，罚银 ${fine} 两${c.bet ? '（加了注，翻倍）' : ''}，${cr === 'jin' ? '金国' : '官府'} -1。`);
       this.repFx(s.turn, cr, -1);
-      this.charge(s.turn, this.inf(MISSION_FINE), null);
+      this.charge(s.turn, fine, null);
       if (s.winner !== null) {
         s.phase = 'over';
         return true;
@@ -929,7 +935,7 @@ export class Fuweng {
 }
 
 // 按玩法拆出去的方法装回 Fuweng 上
-type Mixins = typeof lawMethods & typeof convoyMethods & typeof saltMethods & typeof factionMethods & typeof fightMethods & typeof skillMethods & typeof estateMethods & typeof fxMethods & typeof aiMethods & typeof innMethods & typeof frontMethods & typeof helpMethods & typeof repMethods & typeof songjiangMethods & typeof jkStartMethods;
+type Mixins = typeof lawMethods & typeof convoyMethods & typeof saltMethods & typeof factionMethods & typeof fightMethods & typeof skillMethods & typeof estateMethods & typeof fxMethods & typeof aiMethods & typeof innMethods & typeof frontMethods & typeof helpMethods & typeof repMethods & typeof songjiangMethods & typeof jkStartMethods & typeof yangzhiMethods;
 export interface Fuweng extends Mixins {}
-Object.assign(Fuweng.prototype, lawMethods, convoyMethods, saltMethods, factionMethods, fightMethods, skillMethods, estateMethods, fxMethods, aiMethods, innMethods, frontMethods, helpMethods, repMethods, songjiangMethods, jkStartMethods);
+Object.assign(Fuweng.prototype, lawMethods, convoyMethods, saltMethods, factionMethods, fightMethods, skillMethods, estateMethods, fxMethods, aiMethods, innMethods, frontMethods, helpMethods, repMethods, songjiangMethods, jkStartMethods, yangzhiMethods);
 

@@ -1,5 +1,6 @@
 // 水浒大富翁（§15.42）：比武——一颗骰子加本事；路上碰上别家（寻仇、劫纲、拿人、抡斧子）；凑帮手、结算输赢。
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
+import { YZ_HELP_POWER } from './yangzhi.ts';
 import { ARRIVE_STEPS } from './arrive.ts';
 
 import { BOARD, MAX_LEVEL } from './board.ts';
@@ -82,7 +83,8 @@ export const fightMethods = {
         });
       }
       // 负责人 2026-12-06：和拿人一样，要劫的人自己走过押运的才算；押运的走过别人身边不问
-      if (!me.convoy && q.convoy && !arrowOnly) {
+      // 负责人 2026-12-19：杨志不劫纲
+      if (!me.convoy && q.convoy && !arrowOnly && me.hero !== 'yangzhi') {
         const carrier = j, robber = who;
         const c = s.players[carrier].convoy!, m = MISSIONS[c.m];
         const fc: Fight = { kind: 'convoy', def: carrier, atk: robber, defs: [], atks: [], resume: 0, at: 0, ranged };
@@ -195,6 +197,10 @@ export const fightMethods = {
       // 负责人 2026-12-06：押运的商帮 +4 以上也 +1（纲里也有商货，客商盼世道太平）
       if (this.shangAt(f.def) >= REP_TOP) add(dParts, '商帮雇人护纲', 1);
       if (P[f.atk].rep.lulin >= 2) add(aParts, '绿林兄弟助阵', 1);
+      // 负责人 2026-12-19：杨志押纲，自家水寨出人护纲；军汉不肯出力 -1；杨志帮别家护纲 +1
+      if (P[f.def].hero === 'yangzhi') add(dParts, `自家水寨 ${this.fightCamps(f.def)} 座护纲`, this.fightCamps(f.def));
+      if (P[f.def].convoy?.weak) add(dParts, '军汉不肯出力', -1);
+      if (f.defs.some((k) => P[k].hero === 'yangzhi')) add(dParts, '杨志护纲', YZ_HELP_POWER);
       // 负责人 2026-12-05：自己每有一座山寨，劫纲、劫寨时 +1；2026-12-10 改成扩成水寨（2 级）的才算
       add(aParts, `自家水寨 ${this.fightCamps(f.atk)} 座出人`, this.fightCamps(f.atk));
     } else if (f.kind === 'bounty') {
@@ -252,7 +258,7 @@ export const fightMethods = {
         text: `${s.players[f.atk].name}要劫${s.players[f.def].name}押的${this.mName(m)}，这纲值 ${this.missionPay(m)} 两。眼下比武劫纲的 +${a}、押运的 +${d}，每个帮手再 +1。`,
         // 李逵只帮劫、不帮护送（负责人 2026-12-06）
         options: [
-          { key: 'atk', label: `帮着劫纲${!inJk(s) ? '' : m.jin ? '（跟金人作对，帮宋）' : '（跟宋廷作对，帮金）'}` },
+          ...(q.hero === 'yangzhi' ? [] : [{ key: 'atk', label: `帮着劫纲${!inJk(s) ? '' : m.jin ? '（跟金人作对，帮宋）' : '（跟宋廷作对，帮金）'}` }]),
           ...(q.hero === 'likui' ? [] : [{ key: 'def', label: `帮着护送${!inJk(s) ? '' : m.jin ? '（帮金）' : '（帮宋）'}` }]),
           { key: 'no', label: '袖手旁观' },
         ],
@@ -325,8 +331,9 @@ export const fightMethods = {
         }
         // 负责人 2026-12-13：满江红里劫成了，主犯在帮的那边也 +1（劫宋纲金国 +1，劫金纲宋廷 +1）
         if (inJk(s)) this.repFx(f.atk, m.jin ? 'gov' : 'jin', 1);
-        this.log(`${P[f.def].name}失陷官物，和误期一样罚银 ${this.inf(MISSION_FINE)} 两。`, f.def);
-        this.charge(f.def, this.inf(MISSION_FINE), null);
+        const fine = this.convoyFine(c);
+        this.log(`${P[f.def].name}失陷官物，和误期一样罚银 ${fine} 两${c.bet ? '（加了注，翻倍）' : ''}。`, f.def);
+        this.charge(f.def, fine, null);
         this.repFx(f.def, cr, -1);
         this.grudge(f.def, f.atk, this.inf(MISSION_FINE), `劫了他押的${this.mName(m)}`);
       } else {
