@@ -7,7 +7,6 @@ import { HERO_POWER, JOIN_LEAN } from './heroes.ts';
 import type { GameState, Player, Prompt, PromptRules } from './types.ts';
 import { inJk, JK_START, lotZone } from './zones.ts';
 import { SALT_FADE } from './salt.ts';
-import { YZ_PAY } from './yangzhi.ts';
 
 /** 满江红：金纲送到金战功、劫成纲记对面的战功（负责人 2026-12-13） */
 export const JIN_CONVOY_PTS = 3, ROB_CONVOY_PTS = 1;
@@ -165,7 +164,7 @@ export const convoyMethods = {
     if (p.cash >= this.inf(GUARD_COST)) options.unshift({ key: 'guard', label: `雇镖师押运（${this.inf(GUARD_COST)} 两，比武 +${GUARD_POWER}）` });
     return this.ask({
       kind: 'mission', who, ref, title: `押运${this.mName(m)}`,
-      text: `${m.text}从${m.from}送到${m.to}${m.via ? `（要先取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${yz ? Math.round(this.missionPay(m) * YZ_PAY) : this.missionPay(m)} 两${m.yin && this.open('salt') ? `、盐引 ${m.yin} 张` : ''}，${yz ? '押纲是杨志的本分，不加声望' : convoyRep(this.s, m) === 'jin' ? '金国 +1、宋廷 -1' : '官府 +1、商帮 +1'}。路上别家可能劫纲；纲被劫走或误了期限，都罚 ${this.inf(MISSION_FINE)} 两、${convoyRep(this.s, m) === 'jin' ? '金国' : '官府'} -1。`,
+      text: `${m.text}从${m.from}送到${m.to}${m.via ? `（要先取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${this.missionPay(m)} 两${m.yin && this.open('salt') ? `、盐引 ${m.yin} 张` : ''}，${yz && convoyRep(this.s, m) !== 'jin' ? '押纲是杨志的本分，不加声望' : convoyRep(this.s, m) === 'jin' ? '金国 +1、宋廷 -1' : '官府 +1、商帮 +1'}。路上别家可能劫纲；纲被劫走或误了期限，都罚 ${this.inf(MISSION_FINE)} 两、${convoyRep(this.s, m) === 'jin' ? '金国' : '官府'} -1。`,
       options,
     });
   },
@@ -241,8 +240,8 @@ export const convoyMethods = {
   deliver(this: Fuweng, who: number): void {
     const p = this.s.players[who], c = p.convoy!, m = MISSIONS[c.m];
     p.convoy = null;
-    const reward = Math.round(this.missionPay(m) * (p.rep.gov >= REP_TOP ? 1.5 : 1) * (p.hero === 'yangzhi' ? YZ_PAY : 1));
-    this.event(who, `${this.mName(m)}送到`, `${p.name}把${this.mName(m)}平安送到${m.to}，领赏银 ${reward} 两${p.rep.gov >= REP_TOP ? '（朝中有人，多给五成）' : ''}${p.hero === 'yangzhi' ? '（上头层层克扣，只到手七成）' : ''}${m.yin && this.open('salt') ? `，另给盐引 ${m.yin} 张` : ''}。`);
+    const reward = Math.round(this.missionPay(m) * (p.rep.gov >= REP_TOP ? 1.5 : 1));
+    this.event(who, `${this.mName(m)}送到`, `${p.name}把${this.mName(m)}平安送到${m.to}，领赏银 ${reward} 两${p.rep.gov >= REP_TOP ? '（朝中有人，多给五成）' : ''}${m.yin && this.open('salt') ? `，另给盐引 ${m.yin} 张` : ''}。`);
     this.cash(who, reward);
     if (m.yin && this.open('salt')) p.yin = Math.min(this.yinMax(who), p.yin + m.yin);
     if (inJk(this.s) && m.jin) {
@@ -253,7 +252,7 @@ export const convoyMethods = {
       if (this.s.fronts?.length) this.log(`${p.name}送到的${this.mName(m)}充了金营军资，${this.heroWar('jin', JIN_CONVOY_PTS, who)}。`);
       return;
     }
-    // 负责人 2026-12-19：杨志押纲是本分，送到不加声望
+    // 负责人 2026-12-19：押纲是杨志的本分，送到不加官府、商帮声望
     if (p.hero !== 'yangzhi') this.repFx(who, 'gov', 1);
     if (p.hero !== 'yangzhi') this.repFx(who, 'shang', 1); // 纲里也有商货，送到了商帮也认
     if (m.front) {

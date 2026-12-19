@@ -1,4 +1,4 @@
-// 水浒大富翁（§15.42）：杨志「押纲」——路过就能接纲、护纲自带 +2、押纲时第一颗骰子定路上的事、怨气满了军汉哗变、破产前卖刀（负责人 2026-12-19）。
+// 水浒大富翁（§15.42）：杨志「押纲」——路过就能接纲、护纲自带 +1、押纲时第一颗骰子定路上的事、怨气满了军汉哗变、破产前卖刀（负责人 2026-12-19）。
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局。
 import { BOARD } from './board.ts';
 import { convoyRep, MISSION_FINE, MISSIONS } from './convoy.ts';
@@ -10,7 +10,7 @@ export const YZ_MUTINY = 5;
 /** 卖祖传宝刀换几两（跟着物价涨；一局一回，现银不够付账时自动卖） */
 export const YZ_SABER = 300;
 /** 杨志护纲比武另加：自己押的、帮别家护的都算（负责人 2026-12-19：自带 +2） */
-export const YZ_HELP_POWER = 2;
+export const YZ_HELP_POWER = 1;
 
 /** 押纲时第一颗骰子 1–6：多走几步、这回合押纲比武加减、怨气加几（负责人 2026-12-19 第二版） */
 export const YZ_MARCH: { steps: number; power: number; grumble: number; text: string }[] = [
@@ -21,8 +21,6 @@ export const YZ_MARCH: { steps: number; power: number; grumble: number; text: st
   { steps: 2, power: 0, grumble: 0, text: '催着军汉加紧赶路：多走 2 步' },
   { steps: 3, power: 0, grumble: 1, text: '拿藤条抽着军汉赶路：多走 3 步，怨气 +1' },
 ];
-/** 杨志送到纲领的赏银打几折（上头层层克扣；负责人 2026-12-19 要本事 1、护纲 +2 时用这个削） */
-export const YZ_PAY = 0.7;
 /** 犒赏军汉：每点怨气花几两（跟着物价涨） */
 export const YZ_FEAST = 30;
 
