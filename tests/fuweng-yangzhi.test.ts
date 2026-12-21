@@ -172,16 +172,11 @@ describe('杨志丢纲掷骰', () => {
   });
 });
 
-describe('杨志休整', () => {
-  it('一趟纲了结以后休整 3 轮才接下一趟', () => {
-    const g = yz(), k = ref(g), from = tile(MISSIONS[k].from), p = g.s.players[0];
-    p.pos = from;
-    g.passPath = [];
-    p.yzHad = true;
-    p.convoy = null;
-    expect(g.offerMission(0)).toBe('go');
-    expect(p.yzRest).toBe(g.s.round + 3);
-    g.s.round += 3;
-    expect(g.offerMission(0)).toBe('ask');
+describe('杨志不买酒店', () => {
+  it('酒店买不得（州县、山寨照买）', () => {
+    const g = yz(), i = BOARD.findIndex((b) => b.kind === 'inn');
+    expect(g.mayOwn(0, i)).toBe(false);
+    expect(g.mayOwn(1, i)).toBe(true);
+    expect(g.mayOwn(0, BOARD.findIndex((b) => b.kind === 'town'))).toBe(true);
   });
 });
