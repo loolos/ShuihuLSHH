@@ -172,11 +172,14 @@ describe('杨志丢纲掷骰', () => {
   });
 });
 
-describe('杨志不买酒店', () => {
-  it('酒店买不得（州县、山寨照买）', () => {
-    const g = yz(), i = BOARD.findIndex((b) => b.kind === 'inn');
-    expect(g.mayOwn(0, i)).toBe(false);
-    expect(g.mayOwn(1, i)).toBe(true);
-    expect(g.mayOwn(0, BOARD.findIndex((b) => b.kind === 'town'))).toBe(true);
+describe('杨志绿林', () => {
+  it('被逼落草，绿林最高 +2', () => {
+    const g = yz(), p = g.s.players[0];
+    p.rep.lulin = 1;
+    g.applyFx(0, { t: 'rep', f: 'lulin', n: 3 });
+    expect(p.rep.lulin).toBe(2);
+    g.s.players[1].rep.lulin = 1;
+    g.applyFx(1, { t: 'rep', f: 'lulin', n: 3 });
+    expect(g.s.players[1].rep.lulin).toBe(4);
   });
 });

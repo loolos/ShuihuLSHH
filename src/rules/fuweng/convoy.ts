@@ -146,6 +146,9 @@ export const JOIN_NEAR = 3, JOIN_NEAR_FROM = 5;
 export const NPC_ROB_P = 0.5;
 export const NPC_ROB_POWER = 3;
 
+/** 杨志路过接纲的地方，有人托他押纲的机会（别人要停下、五成；负责人 2026-12-21 修好路过接纲后他太强，改回能买酒店，绿林最高 +2，再加这个） */
+export const YZ_MISSION_P = 0.35;
+
 export const convoyMethods = {
   /** 在接镖的地方：没押着纲、没被通缉，七成机会有人托你押运 */
   offerMission(this: Fuweng, who: number): 'go' | 'ask' {
@@ -154,7 +157,7 @@ export const convoyMethods = {
     const refs = MISSIONS.map((m, k) => k).filter((k) => names.includes(MISSIONS[k].from) && missionOpen(MISSIONS[k], this.s.round, this.s));
     const ref = refs.length ? refs[Math.floor(this.rand() * refs.length)] : -1;
     // 负责人 2026-12-06：李逵不押运，只劫纲
-    if (!this.open('convoy') || ref < 0 || p.convoy || p.hero === 'likui' || (!yz && this.rand() >= 0.5)) return 'go';
+    if (!this.open('convoy') || ref < 0 || p.convoy || p.hero === 'likui' || this.rand() >= (yz ? YZ_MISSION_P : 0.5)) return 'go';
     const m = MISSIONS[ref];
     // 被通缉的不托付（负责人 2026-12-12：满江红里宋纲看宋廷的通缉，金纲看金兵的通缉）
     if (this.sideCharge(who, convoyRep(this.s, m) === 'jin' ? 'jin' : 'song').stars) return 'go';

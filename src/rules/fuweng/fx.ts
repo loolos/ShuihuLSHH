@@ -12,7 +12,7 @@ export const AID_BAR = 0.25;
 import { inJk } from './zones.ts';
 import type { Fuweng } from './game.ts';
 import { LAND_TAX_PCT, LAND_TAX_POT } from './estate.ts';
-import { CHAIJIN_GOV_MIN } from './heroes.ts';
+import { CHAIJIN_GOV_MIN, YANGZHI_LULIN_MAX } from './heroes.ts';
 import { SALT_MAX, SALT_MIN, SMUGGLE_SALT_DROP } from './salt.ts';
 import type { Player, Prompt, PromptRules, StepResult } from './types.ts';
 
@@ -129,7 +129,9 @@ export const fxMethods = {
         const old = p.rep[fx.f];
         // 负责人 2026-12-06：柴进有丹书铁券，通缉不超过 2 星
         const min = (fx.f === 'gov' || fx.f === 'jin') && p.hero === 'chaijin' ? CHAIJIN_GOV_MIN : REP_MIN;
-        p.rep[fx.f] = Math.max(Math.min(min, old), Math.min(REP_MAX, old + fx.n));
+        const max = fx.f === 'lulin' && p.hero === 'yangzhi' ? YANGZHI_LULIN_MAX : REP_MAX;
+        p.rep[fx.f] = Math.max(Math.min(min, old), Math.min(Math.max(max, old), old + fx.n));
+        if (max !== REP_MAX && old + fx.n > max && old < old + fx.n) this.log(`${p.name}是被逼着落草的，跟绿林走得再近也只到 +${max}。`, who);
         if (min !== REP_MIN && old + fx.n < min && old >= min) this.log(fx.f === 'jin' ? `${p.name}是前朝柴世宗的后人，金人也想拉拢，不敢往死里追（金兵通缉最多 ${-min} 星）。` : `${p.name}家有太祖御赐的丹书铁券，官府不敢再往上加罪（通缉最多 ${-min} 星）。`, who);
         const d = p.rep[fx.f] - old;
         if (d) this.log(`${p.name}和${repName(fx.f, this.s)}的关系 ${d > 0 ? '+' : ''}${d}（现在 ${p.rep[fx.f] > 0 ? '+' : ''}${p.rep[fx.f]}）${fx.f === 'gov' && p.rep.gov < 0 ? `，通缉${'★'.repeat(-p.rep.gov)}` : ''}。`, who);
