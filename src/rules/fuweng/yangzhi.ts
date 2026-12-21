@@ -25,6 +25,8 @@ export const YZ_MARCH: { steps: number; power: number; grumble: number; text: st
 /** 丢纲掷骰：认罪扣几点、落草扣几点换几点绿林 */
 export const YZ_LOST_REP = 2, YZ_LOST_OUTLAW = 3, YZ_LOST_LULIN = 2;
 /** 犒赏军汉：每点怨气花几两（跟着物价涨） */
+/** 杨志一趟纲交差或丢了以后，歇几轮才接下一趟（负责人 2026-12-21 修好路过接纲以后他太强，四家 30 轮 2.14） */
+export const YZ_REST = 3;
 export const YZ_FEAST = 30;
 
 /** 纲丢了（被劫、误期、哗变）罚多少（负责人 2026-12-19：去掉了加注） */
@@ -82,7 +84,8 @@ export const yangzhiMethods = {
   yzMissionTiles(this: Fuweng, who: number): string[] {
     const p = this.s.players[who];
     if (p.hero !== 'yangzhi') return [BOARD[p.pos].name];
-    return [...new Set([...this.lastPath, p.pos].map((i) => BOARD[i].name))];
+    // 负责人 2026-12-21 发现接不到：lastPath 在第 0 步（路上碰人）就清掉了，这里用 passPath
+    return [...new Set([...this.passPath, p.pos].map((i) => BOARD[i].name))];
   },
 
   /** 杨志押着纲、有怨气，停在酒店或酒楼以上的州县：可以犒赏军汉，怨气清零（负责人 2026-12-19：原来是随机事件） */

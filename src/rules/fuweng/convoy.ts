@@ -7,6 +7,7 @@ import { HERO_POWER, JOIN_LEAN } from './heroes.ts';
 import type { GameState, Player, Prompt, PromptRules } from './types.ts';
 import { inJk, JK_START, lotZone } from './zones.ts';
 import { SALT_FADE } from './salt.ts';
+import { YZ_REST } from './yangzhi.ts';
 
 /** 满江红：金纲送到金战功、劫成纲记对面的战功（负责人 2026-12-13） */
 export const JIN_CONVOY_PTS = 3, ROB_CONVOY_PTS = 1;
@@ -154,6 +155,9 @@ export const convoyMethods = {
     const refs = MISSIONS.map((m, k) => k).filter((k) => names.includes(MISSIONS[k].from) && missionOpen(MISSIONS[k], this.s.round, this.s));
     const ref = refs.length ? refs[Math.floor(this.rand() * refs.length)] : -1;
     // 负责人 2026-12-06：李逵不押运，只劫纲
+    // 杨志一趟纲了结以后军汉要休整 YZ_REST 轮
+    if (yz && !p.convoy && p.yzHad) { p.yzHad = false; p.yzRest = this.s.round + YZ_REST; }
+    if (yz && p.yzRest && this.s.round < p.yzRest) return 'go';
     if (!this.open('convoy') || ref < 0 || p.convoy || p.hero === 'likui' || (!yz && this.rand() >= 0.5)) return 'go';
     const m = MISSIONS[ref];
     // 被通缉的不托付（负责人 2026-12-12：满江红里宋纲看宋廷的通缉，金纲看金兵的通缉）
@@ -171,6 +175,7 @@ export const convoyMethods = {
 
   takeMission(this: Fuweng, who: number, ref: number, guard: boolean): void {
     const p = this.s.players[who], m = MISSIONS[ref];
+    if (p.hero === 'yangzhi') p.yzHad = true;
     if (guard && p.cash >= this.inf(GUARD_COST)) this.cash(who, -this.inf(GUARD_COST));
     else guard = false;
     p.convoy = { m: ref, left: missionTurns(m) + 1, via: false, guard };

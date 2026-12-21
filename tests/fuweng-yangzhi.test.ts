@@ -13,15 +13,27 @@ describe('杨志押纲', () => {
     const g = yz(), k = ref(g), from = tile(MISSIONS[k].from);
     g.s.turn = 0;
     g.s.players[0].pos = (from + 2) % BOARD.length;
-    g.lastPath = [from, (from + 1) % BOARD.length];
+    g.passPath = [from, (from + 1) % BOARD.length];
     for (let i = 0; i < 20 && g.offerMission(0) !== 'ask'; i++);
     expect(g.s.prompt?.kind).toBe('mission');
+  });
+
+  it('真走一趟：走过接纲的地方，停下时问接不接（不能被路上碰人清掉）', () => {
+    const g = yz(), k = ref(g), from = tile(MISSIONS[k].from), n = BOARD.length;
+    g.s.players[1].pos = (from + 3) % n;
+    let asked = false;
+    for (let i = 0; i < 20 && !asked; i++) {
+      g.s.prompt = null;
+      walk(g, 0, (from - 1 + n) % n, 3);
+      asked = (g.s.prompt as { kind: string } | null)?.kind === 'mission' || ((g.s.queue ?? []) as { kind: string }[]).some((q) => q.kind === 'mission');
+    }
+    expect(asked).toBe(true);
   });
 
   it('别的好汉只看停下的那一格', () => {
     const g = yz();
     g.s.players[1].pos = 0;
-    g.lastPath = [1, 2, 3];
+    g.passPath = [1, 2, 3];
     expect(g.yzMissionTiles(1)).toEqual([BOARD[0].name]);
   });
 
@@ -157,5 +169,19 @@ describe('杨志丢纲掷骰', () => {
     const c = lost(6);
     expect(c.p.rep.gov).toBe(-3);
     expect(c.p.rep.lulin).toBe(2);
+  });
+});
+
+describe('杨志休整', () => {
+  it('一趟纲了结以后休整 3 轮才接下一趟', () => {
+    const g = yz(), k = ref(g), from = tile(MISSIONS[k].from), p = g.s.players[0];
+    p.pos = from;
+    g.passPath = [];
+    p.yzHad = true;
+    p.convoy = null;
+    expect(g.offerMission(0)).toBe('go');
+    expect(p.yzRest).toBe(g.s.round + 3);
+    g.s.round += 3;
+    expect(g.offerMission(0)).toBe('ask');
   });
 });

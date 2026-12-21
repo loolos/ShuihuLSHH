@@ -15,6 +15,10 @@ export interface Player {
   saved?: boolean;
   /** 杨志：祖传宝刀卖过了（负责人 2026-12-19） */
   saber?: boolean;
+  /** 杨志：押过纲（交差或丢了以后要歇几轮才接下一趟） */
+  yzHad?: boolean;
+  /** 杨志：到第几轮才能再接纲 */
+  yzRest?: number;
   name: string;
   human: boolean;
   /** 几个真人轮流时是第几位玩家（从 1 数；负责人 2026-12-10） */
