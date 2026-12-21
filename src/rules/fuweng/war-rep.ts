@@ -143,7 +143,7 @@ export const repMethods = {
       for (const k of this.lureTargets(who, 'jin', i)) opts.push({ key: `lure:${k}`, label: `引金兵打${s.players[s.owner[k]!].name}的${BOARD[k].name}（金国 -${JIN_LURE_COST}）` });
     // 山寨开局算无主，但也能被招抚、在拉锯战里被打（负责人 2026-12-12）
     if (z === 'free' && ['town', 'inn', 'camp'].includes(BOARD[i].kind) && this.warIn(i) === null) {
-      const buy = o !== null && o !== who ? this.zhaofuCost(i) : 0;
+      const buy = o !== null && o !== who && this.mayOwn(who, i) ? this.zhaofuCost(i) : 0;
       for (const [side, rf, nm] of [['song', 'gov', '宋廷'], ['jin', 'jin', '金国']] as const) {
         if (p.rep[rf] < ZHAOFU_COST) continue;
         const to = side === 'song' ? '宋区' : '金区';
@@ -213,7 +213,7 @@ export const jinPrompt: PromptRule = {
       this.repFx(who, rf, -need);
       s.zone = { ...s.zone, [i]: song ? 'song' : 'jin' };
       let bought = '';
-      if (key.endsWith(':buy') && o !== null && o !== who) {
+      if (key.endsWith(':buy') && o !== null && o !== who && this.mayOwn(who, i)) {
         const cost = this.zhaofuCost(i);
         if (p.cash >= cost) {
           this.cash(who, -cost);

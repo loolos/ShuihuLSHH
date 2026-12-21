@@ -411,13 +411,13 @@ export const frontMethods = {
     if (head1 && who.length) {
       const best = who[0].k, n = this.inf(MERIT_PAY), p = s.players[best];
       // 沦陷战金大胜：打下来的废墟直接赏给金这边的首功（负责人 2026-12-11）；别的情况半价买
-      const gift = tier === 'rout' && ruined.length > 0;
+      const gifts = tier === 'rout' ? ruined.filter((i) => this.mayOwn(best, i)) : [], gift = gifts.length > 0;
       // 半价买废墟只能买归自己这边或无主的（宋首功不能买归金的，金首功不能买归宋的；负责人 2026-12-12）
-      const buyable = gift ? [] : ruined.filter((i) => s.zone?.[i] !== (side === 'song' ? 'jin' : 'song'));
-      lines.push(`${p.name}立了首功（${pts(who[0].v)} 点），另赏 ${n} 两${gift ? `，打下来的${ruined.map((i) => BOARD[i].name).join('、')}金人直接赏给了他` : buyable.length ? `，${buyable.map((i) => BOARD[i].name).join('、')}的废墟他可以半价买` : ''}`);
+      const buyable = tier === 'rout' ? [] : ruined.filter((i) => s.zone?.[i] !== (side === 'song' ? 'jin' : 'song') && this.mayOwn(who[0].k, i));
+      lines.push(`${p.name}立了首功（${pts(who[0].v)} 点），另赏 ${n} 两${gift ? `，打下来的${gifts.map((i) => BOARD[i].name).join('、')}金人直接赏给了他` : buyable.length ? `，${buyable.map((i) => BOARD[i].name).join('、')}的废墟他可以半价买` : ''}`);
       this.cash(best, n);
       if (!repAll) this.repFx(best, repOf(side), 1);
-      if (gift) for (const i of ruined) s.owner[i] = best;
+      for (const i of gifts) s.owner[i] = best;
       for (const i of buyable) s.merit = { ...s.merit, [i]: best };
       // 金大胜时献地保产的地主给首功送献礼（首功本人不送）
       if (tier === 'rout') for (const i of kept) {
