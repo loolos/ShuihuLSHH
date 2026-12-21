@@ -129,7 +129,7 @@ export const factionMethods = {
   /** 能不能请商帮作保强买眼下这块地 */
   canTakeover(this: Fuweng, who: number): boolean {
     const s = this.s, p = s.players[who], i = p.pos, t = BOARD[i], o = s.owner[i];
-    if (!this.open('power') || this.shangAt(who, i) < TAKEOVER_REP || o === null || o === who || s.players[o].out || !['town', 'camp', 'inn'].includes(t.kind)) return false;
+    if (!this.open('power') || this.shangAt(who, i) < TAKEOVER_REP || o === null || o === who || s.players[o].out || !['town', 'camp', 'inn'].includes(t.kind) || !this.mayOwn(who, i)) return false;
     return p.cash >= this.takeoverCost(i);
   },
 

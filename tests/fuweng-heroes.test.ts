@@ -491,3 +491,21 @@ describe('水浒大富翁 · 宋江仗义疏财（负责人 2026-12-15）', () =
     expect((g as any).eventOk(ev, 0)).toBe(false);
   });
 });
+
+describe('水浒大富翁 · 不置田产的好汉（负责人 2026-12-21）', () => {
+  it('时迁停在空州县不买；空山寨、空酒店照样能买', () => {
+    const g = new Fuweng({ seats: seats(['shiqian', 'songjiang']), rounds: 0, seed: 1 });
+    const town = BOARD.findIndex((t) => t.kind === 'town'), camp = BOARD.findIndex((t) => t.kind === 'camp');
+    expect(g.mayOwn(0, town)).toBe(false);
+    expect(g.mayOwn(0, camp)).toBe(true);
+    expect(g.mayOwn(1, town)).toBe(true);
+    g.s.turn = 0;
+    g.s.players[0].pos = town;
+    g.settle(0, false);
+    expect(g.s.phase).toBe('done');
+    expect(g.s.owner[town]).toBe(null);
+    g.s.players[0].pos = camp;
+    g.settle(0, false);
+    expect(g.s.phase).toBe('buy');
+  });
+});

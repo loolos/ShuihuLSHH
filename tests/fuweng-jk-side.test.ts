@@ -1,6 +1,6 @@
 // 水浒大富翁·靖康以后（§15.43）
 import { describe, expect, it } from 'vitest';
-import { CHAIJIN_WAR, JIN_CONVOY_PTS, STALE_GIVE, JIN_LURE_REP, depotsOf, lotZone, JIN_LURE_PTS, AID_PAY, CARDS, BOARD, STALE_DOUBLE_BAR, WAR_GRAIN, WAR_GUIDE, SINK_PAY, DRILL_PAY, DRILL_PTS, SONGJIANG_POT, BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, JK_HERO_START, ALMS_GAP, ZHAOFU_COST, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
+import { CHAIJIN_WAR, JIN_CONVOY_PTS, STALE_GIVE, JIN_LURE_REP, depotsOf, lotZone, JIN_LURE_PTS, AID_PAY, CARDS, BOARD, STALE_DOUBLE_BAR, WAR_GRAIN, WAR_GUIDE, SINK_PAY, DRILL_PAY, DRILL_PTS, SONGJIANG_POT, BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, JK_HERO_START, NO_TOWN, ALMS_GAP, ZHAOFU_COST, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
 
 const seats = (n: number) => (['songjiang', 'wusong', 'linchong', 'luzhishen', 'wuyong', 'daizong', 'shiqian', 'chaijin'] as const).slice(0, n).map((hero) => ({ hero, human: false }));
 
@@ -260,11 +260,14 @@ describe('水浒大富翁 · 抗金降金', () => {
     const towns = BIG_BOARD.map((t, i) => ({ t, i })).filter(({ t }) => t.kind === 'town');
     const owned = towns.filter(({ i }) => g.s.owner[i] !== null);
     expect(owned.length).toBeGreaterThan(0);
-    expect(owned.length).toBeGreaterThanOrEqual(towns.length * 0.75);
-    const cnt = g.s.players.map((_, k) => owned.filter(({ i }) => g.s.owner[i] === k).length);
+    expect(owned.length).toBeGreaterThanOrEqual(towns.length * 0.7);
+    // 不置田产的好汉（时迁）不分州县，靠现银补齐
+    const ks = g.s.players.map((_, k) => k).filter((k) => !NO_TOWN[g.s.players[k].hero]);
+    expect(g.s.players.filter((p, k) => NO_TOWN[p.hero] && owned.some(({ i }) => g.s.owner[i] === k))).toEqual([]);
+    const cnt = ks.map((k) => owned.filter(({ i }) => g.s.owner[i] === k).length);
     expect(new Set(cnt).size).toBe(1);
     // 楼有高有低，每家的层数是同一组
-    const lvs = g.s.players.map((_, k) => owned.filter(({ i }) => g.s.owner[i] === k).map(({ i }) => g.s.level[i]).sort().join());
+    const lvs = ks.map((k) => owned.filter(({ i }) => g.s.owner[i] === k).map(({ i }) => g.s.level[i]).sort().join());
     expect(new Set(lvs).size).toBe(1);
     expect(new Set(owned.map(({ i }) => g.s.level[i])).size).toBeGreaterThan(1);
     // 地价少的给现银补齐（柴进本来多带 300 两）
