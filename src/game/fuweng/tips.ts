@@ -6,7 +6,7 @@ import { HERO_POWER, HEROES } from '../../rules/fuweng/index.ts';
 export type TipId =
   | 'basics' | 'heroes' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'
   | 'mission' | 'rob' | 'robResult' | 'bounty' | 'raid' | 'jailRaid' | 'festival' | 'buildTop' | 'buildExpand' | 'repair' | 'innTrick' | 'kuaihuolin' | 'tiger' | 'charge' | 'bribe' | 'raze' | 'smuggle'
-  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'jk' | 'jkWar' | 'jkBar' | 'jkFight' | 'jkDonate' | 'jkCatch' | 'jkSwitch' | 'jkLoyal' | 'jkTax' | 'jkFall' | 'jkStale' | 'jkKeep' | 'jkReward' | 'jkRuin' | 'jkJail' | 'jkSpy' | 'jkStars' | 'jkLocal' | 'jkJinZone' | 'jkFree' | 'jkDecline' | 'jkKuo' | 'jkToll' | 'jkRefugee' | 'jkFire' | 'jkHist' | 'jkConvoy' | 'jkZhaofu' | 'jkSalt' | 'jkJin' | 'jkHuarong' | 'jkRuan' | 'jkLinchong' | 'jkLu' | 'jkSong' | 'breakout' | 'dodge' | 'hide' | 'water' | 'atone' | 'inns' | 'jiama' | 'willow' | 'jiyu' | 'yangzhi';
+  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'jk' | 'jkWar' | 'jkBar' | 'jkFight' | 'jkDonate' | 'jkCatch' | 'jkSwitch' | 'jkLoyal' | 'jkTax' | 'jkFall' | 'jkStale' | 'jkKeep' | 'jkReward' | 'jkRuin' | 'jkJail' | 'jkSpy' | 'jkStars' | 'jkLocal' | 'jkJinZone' | 'jkFree' | 'jkDecline' | 'jkKuo' | 'jkToll' | 'jkRefugee' | 'jkFire' | 'jkHist' | 'jkConvoy' | 'jkZhaofu' | 'jkSalt' | 'jkJin' | 'jkHuarong' | 'jkRuan' | 'jkLinchong' | 'jkLu' | 'jkSong' | 'breakout' | 'dodge' | 'hide' | 'water' | 'atone' | 'inns' | 'jiama' | 'willow' | 'zhen' | 'jiyu' | 'yangzhi';
 
 export interface Tip {
   id: TipId;
@@ -91,6 +91,13 @@ export const TIPS: Tip[] = [
     lines: [
       '停在别家盖了楼的州县，掷一颗骰子，4 点以上拆掉一级，不赔钱，官府 -1。能用 1 次，经过梁山泊补上。',
       '他当帮手打赢：帮劫纲主犯绿林 +1，帮护纲他和押运的官府各 +1。',
+    ],
+  },
+  {
+    id: 'zhen', title: '鲁智深：拳打镇关西',
+    lines: [
+      '鲁智深是出家人，不买州县，只买山寨、酒店。',
+      '路上走过、或停下的地方前后 6 格内有身家第一的别家，可以替穷苦人出头比武：赢了打下他两成现银，一半自留、一半送给身家最少的一家，绿林 +1，再逃往五台山往前走一颗骰子的步数；输了赔 60 两。',
     ],
   },
   {

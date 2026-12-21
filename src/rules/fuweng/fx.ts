@@ -261,10 +261,14 @@ export const fxMethods = {
         const est = (k: number) => this.estateOf(k);
         const by = [...alive].sort((a, b) => est(b) - est(a) || this.worth(b) - this.worth(a));
         const rich = by[0], mine = s.owner.map((o, i) => (o === rich ? i : -1)).filter((i) => i >= 0);
+        if (by.length < 2 || !mine.length || est(rich) === 0) {
+          this.log('各家地产差不多，梁山没有分谁的庄子。');
+          break;
+        }
         const i = mine[Math.floor(this.rand() * mine.length)];
-        // 不置田产的好汉（时迁）分不到州县，就分给下一家
+        // 不置田产的好汉（时迁、鲁智深）分不到州县，就分给下一家
         const poor = [...by].reverse().find((k) => k !== rich && this.mayOwn(k, i)) ?? rich;
-        if (by.length < 2 || est(rich) === 0 || est(rich) === est(poor)) {
+        if (est(rich) === est(poor)) {
           this.log('各家地产差不多，梁山没有分谁的庄子。');
           break;
         }

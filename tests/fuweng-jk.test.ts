@@ -278,12 +278,12 @@ describe('水浒大富翁 · 靖康以后战役', () => {
     const g2 = mk(), f2 = front(g2, [zt], 1);
     g2.s.owner[zt] = 0; g2.s.level[zt] = 0;
     g2.s.players[0].rep.gov = 5; g2.s.players[0].rep.jin = 0;
-    g2.warAdd(f2, 'jin', 20, 3);
+    g2.warAdd(f2, 'jin', 20, 4); // 3 号是鲁智深，不置州县
     const d0 = g2.s.players[0].cash;
     g2.frontMonth();
     expect(g2.s.players[0].cash).toBeGreaterThanOrEqual(d0);
     // 金大胜：废墟直接赏给金这边的首功
-    expect(g2.s.owner[zt]).toBe(3);
+    expect(g2.s.owner[zt]).toBe(4);
   });
 
   it('沦陷战打平算宋（虽败犹荣）；金小胜没有抚恤', () => {
@@ -540,9 +540,11 @@ describe('水浒大富翁 · 满江红坐牢看是谁关的', () => {
     p.pos = i;
     g.sendToJail(0);
     expect(g.canBreakOut()).toBe(true);
-    const jin = p.rep.jin;
+    // 坐两回合会罪减一等（金国 +1），只看砸出去的那一回合
+    let jin = p.rep.jin;
     for (let k = 0; k < 40 && p.jail; k++) {
       g.s.phase = 'start';
+      jin = p.rep.jin;
       g.breakOut();
     }
     expect(p.jail).toBe(0);
