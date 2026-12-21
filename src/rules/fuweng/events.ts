@@ -237,6 +237,8 @@ export const EVENTS: PlaceEvent[] = [
   { at: ['史家村', '少华山', '曾头市'], hero: 'luzhishen', p: 0.5, from: JK_END_OLD + 1, board: 'big', title: '五台山旧识', text: '五台山智真长老的徒弟南下化缘，路上遇见鲁智深，把化来的 180 两托他转给义军。绿林 +1。', fx: [{ t: 'gain', n: 180 }, rep('lulin', 1)] },
   { at: ['阳谷县', '景阳冈', '孟州'], hero: 'luzhishen', p: 0.5, from: JK_END_OLD + 1, board: 'big', title: '禅杖护寺', text: '一伙溃兵要抢寺院，鲁智深横着禅杖守在山门，溃兵不敢进。长老谢他 220 两。', fx: [{ t: 'gain', n: 220 }] },
   { at: ['江州', '无为军', '揭阳镇'], hero: 'ruan', p: 0.35, from: JK_END_OLD + 1, board: 'big', title: '黄天荡', text: '金兵北撤到江上，阮家兄弟驾小船在芦苇荡里截住几条粮船，夺下 300 两的财货。宋廷 +1。', fx: [{ t: 'gain', n: 300 }, rep('gov', 1)] },
+  // 负责人 2026-12-21：时迁改成偷高级房以后八家长局偏强
+  { at: ['孟州', '华州', '江州'], hero: 'shiqian', p: 0.2, from: 37, board: 'big', title: '夜盗失风', text: '时迁夜里翻进大户的高楼，被护院的庄客一索捆翻送了官，吃了一顿板子，花 300 两才放出来，歇一回合。官府 -1。', fx: [{ t: 'pay', n: 300 }, rep('gov', -1), { t: 'skip' }] },
   { at: ['东京', '大名府'], hero: 'shiqian', p: 0.6, from: 37, board: 'big', title: '雁翎甲事发', text: '徐宁家丢雁翎甲的案子追到了时迁头上，官府四处画影图形，他躲了几个月，花了 300 两打点。官府 -1。', fx: [{ t: 'pay', n: 300 }, rep('gov', -1)] },
   { at: ['祝家庄'], hero: 'likui', p: 0.05, title: '扈家庄滥杀', text: '李逵杀得性起，连已经归顺的扈家庄一门老小也砍了，宋江大怒，罚他赔 120 两，官府 -1。', fx: [{ t: 'pay', n: 120 }, rep('gov', -1)] },
   // 阮氏三雄（负责人 2026-12-09）

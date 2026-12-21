@@ -3,7 +3,7 @@
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
 import { BOARD, levelCost, levelName } from './board.ts';
 import type { Fuweng } from './game.ts';
-import { AXE_FAIL, AXE_PCT, BREAK_NEED, DRINK_COST, DRUNK_MAX, GRUDGE_MAX, GRUDGE_ROUNDS, HERO_POWER, RAZE_P, RAZE_PAY, RESCUE_FEE, RESCUE_NEED, RESCUE_NEED_EACH, REVENGE_FAIL, REVENGE_MUL, STEAL_FRONT_PCT, STEAL_PCT, WILLOW_NEED } from './heroes.ts';
+import { AXE_FAIL, AXE_PCT, BREAK_NEED, DRINK_COST, DRUNK_MAX, GRUDGE_MAX, GRUDGE_ROUNDS, HERO_POWER, RAZE_P, RAZE_PAY, RESCUE_FEE, RESCUE_NEED, RESCUE_NEED_EACH, REVENGE_FAIL, HOUSE_NIGHTS, HOUSE_STEAL_CAP, HOUSE_STEAL_FAIL, HOUSE_STEAL_LIST, HOUSE_STEAL_MIN, HOUSE_STEAL_PCT, REVENGE_MUL, STEAL_FRONT_PCT, STEAL_PCT, WILLOW_NEED } from './heroes.ts';
 import type { HeroId } from './heroes.ts';
 import type { Player, Prompt, PromptRules } from './types.ts';
 import { inJk } from './zones.ts';
@@ -68,13 +68,32 @@ export const skillMethods = {
     // 负责人 2026-12-10：同一格、往前一格的都能偷；偷前一格的是夜里摸过去，没人看见，不扣官府
     const front = (p.pos + 1) % BOARD.length;
     const targets = s.players.map((_, k) => k).filter((k) => k !== who && !s.players[k].out && !s.players[k].jail && (s.players[k].pos === p.pos || s.players[k].pos === front) && s.players[k].cash > 0);
-    if (!targets.length) return 'go';
+    // 负责人 2026-12-21：路过、停下的别家高级房（酒楼以上）也能偷，最多列三座偷得最多的
+    const path = [...new Set([p.pos, ...this.stealPath])];
+    this.stealPath = [];
+    const houses = path.filter((i) => this.houseLoot(who, i) > 0).sort((a, b) => this.houseLoot(who, b) - this.houseLoot(who, a)).slice(0, HOUSE_STEAL_LIST);
+    if (!targets.length && !houses.length) return 'go';
     const near = (k: number) => s.players[k].pos === p.pos, pc = (k: number) => +((near(k) ? STEAL_PCT : STEAL_FRONT_PCT) * 100).toFixed(1);
+    const own = (i: number) => `${s.players[s.owner[i]!].name}在${BOARD[i].name}的${levelName(i, s.level[i])}`, text: string[] = [];
+    if (houses.length) text.push(`${houses.map(own).join('、')}就在${houses.length > 1 ? '这一路上' : '路边'}。时迁可以飞檐走壁摸进去偷东西：掷一颗骰子，每点偷走这座楼过路银的 ${HOUSE_STEAL_PCT * 100}%（从楼主的现银里出），掷 ${HOUSE_STEAL_FAIL} 点失手，什么也没偷到，官府 -1。停在别家楼上的，过路银照样要交。偷一回用掉一次，经过梁山泊补满（最多 ${HOUSE_NIGHTS} 次）。`);
+    if (targets.length) text.push(`${targets.map((k) => `${s.players[k].name}（${near(k) ? '同一格' : `前一格${BOARD[front].name}`}）`).join('、')}就在近旁。时迁可以趁夜摸进他的住处偷钱：掷一颗骰子，每点偷走他现银的 ${STEAL_PCT * 100}%（掷 6 偷 ${STEAL_PCT * 600}%）。偷同一格的被人瞧见，官府 -1；偷前一格的要摸黑走过去，每点只偷 ${STEAL_FRONT_PCT * 100}%，但神不知鬼不觉，不扣官府。`);
+    if (houses.length + targets.length > 1) text.push('只能偷一处。');
     return this.ask({
       kind: 'steal', who, title: '鼓上蚤',
-      text: `${targets.map((k) => `${s.players[k].name}（${near(k) ? '同一格' : `前一格${BOARD[front].name}`}）`).join('、')}就在近旁。时迁可以趁夜摸进他的住处偷钱：掷一颗骰子，每点偷走他现银的 ${STEAL_PCT * 100}%（掷 6 偷 ${STEAL_PCT * 600}%）。偷同一格的被人瞧见，官府 -1；偷前一格的要摸黑走过去，每点只偷 ${STEAL_FRONT_PCT * 100}%，但神不知鬼不觉，不扣官府。`,
-      options: [...targets.map((k) => ({ key: String(k), label: `偷${s.players[k].name}的（现银 ${s.players[k].cash} 两，每点 ${pc(k)}%${near(k) ? '，官府 -1' : '，不扣官府'}）` })), { key: 'no', label: '不偷' }],
+      text: text.join(''),
+      options: [
+        ...houses.map((i) => ({ key: `h${i}`, label: `偷${own(i)}（每点 ${this.houseLoot(who, i)} 两，掷 ${HOUSE_STEAL_FAIL} 失手官府 -1）` })),
+        ...targets.map((k) => ({ key: String(k), label: `偷${s.players[k].name}的（现银 ${s.players[k].cash} 两，每点 ${pc(k)}%${near(k) ? '，官府 -1' : '，不扣官府'}）` })),
+        { key: 'no', label: '不偷' },
+      ],
     });
+  },
+
+  /** 时迁偷高级房（负责人 2026-12-21）：别家 HOUSE_STEAL_MIN 级以上的州县，每点能偷多少（0 = 偷不了） */
+  houseLoot(this: Fuweng, who: number, i: number): number {
+    const s = this.s, p = s.players[who], o = s.owner[i];
+    if (p.hero !== 'shiqian' || BOARD[i].kind !== 'town' || o === null || o === who || s.players[o].out || s.level[i] < HOUSE_STEAL_MIN || this.isSealed(i) || s.players[o].cash <= 0 || (p.night ?? HOUSE_NIGHTS) <= 0) return 0;
+    return Math.max(1, Math.round(Math.min(this.inf(HOUSE_STEAL_CAP), this.rent(i, 7) * HOUSE_STEAL_PCT)));
   },
 
   /** 李逵劫法场（负责人 2026-12-06）：走过或停在牢城营，可以杀进去劫出一家坐牢的 */
@@ -326,7 +345,19 @@ export const skillPrompts: PromptRules = {
   steal: {
     choose(this: Fuweng, key: string, pr: Prompt, who: number, mover: number) {
       const P = this.s.players;
-      if (key !== 'no') {
+      if (key.startsWith('h')) {
+        const i = Number(key.slice(1)), o = this.s.owner[i]!, per = this.houseLoot(who, i), d = this.die(), lv = levelName(i, this.s.level[i]);
+        P[who].night = (P[who].night ?? HOUSE_NIGHTS) - 1;
+        if (d <= HOUSE_STEAL_FAIL) {
+          this.event(who, '鼓上蚤失手', `${P[who].name}夜里翻进${P[o].name}家的${lv}，掷 ${d} 点，踩响了瓦片被庄客发觉，空手逃了出来。官府 -1。`);
+          this.localFx(who, -1, i);
+          return;
+        }
+        const n = Math.min(P[o].cash, per * d);
+        this.event(who, '鼓上蚤', `${P[who].name}夜里飞檐走壁翻进${P[o].name}家的${lv}，掷 ${d} 点，从库房里摸走 ${n} 两。`);
+        if (n > 0) this.charge(o, n, who);
+        this.grudge(o, who, n, '偷了他家的楼');
+      } else if (key !== 'no') {
         const k = Number(key), d = this.die(), near = P[k].pos === P[who].pos, pct = near ? STEAL_PCT : STEAL_FRONT_PCT;
         const n = Math.max(0, Math.round(P[k].cash * pct * d));
         this.event(who, '鼓上蚤', `${P[who].name}夜里摸进${P[k].name}的住处，掷 ${d} 点，偷走他现银的 ${+(pct * 100 * d).toFixed(1)}%，共 ${n} 两。${near ? '官府 -1。' : '神不知鬼不觉，官府没察觉。'}`);
@@ -337,12 +368,18 @@ export const skillPrompts: PromptRules = {
     },
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
       const P = this.s.players;
-      const k = Number(key);
       if (key === 'no') return 0;
+      // 掷 HOUSE_STEAL_FAIL 点以上才偷到：期望点数 = Σ(FAIL+1..6) ÷ 6；失手扣官府
+      if (key.startsWith('h')) {
+        const i = Number(key.slice(1)), ok = (6 - HOUSE_STEAL_FAIL) / 6, gov = this.localValue(who, -1, i);
+        return (this.houseLoot(who, i) * (21 - (HOUSE_STEAL_FAIL * (HOUSE_STEAL_FAIL + 1)) / 2)) / 6 + gov * (1 - ok);
+      }
+      const k = Number(key);
       const near = P[k].pos === p.pos;
       return P[k].cash * (near ? STEAL_PCT : STEAL_FRONT_PCT) * 3.5 + (near ? this.localValue(who, -1) : 0);
     },
     target(this: Fuweng, pr: Prompt, key: string) {
+      if (key.startsWith('h')) return { who: this.s.owner[Number(key.slice(1))]! };
       if (key !== 'no') return { who: Number(key) };
       return null;
     },

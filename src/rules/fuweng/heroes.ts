@@ -55,8 +55,8 @@ export const HEROES: HeroDef[] = [
   },
   {
     id: 'shiqian', name: '时迁', nick: '鼓上蚤', skill: '飞檐走壁', face: 'faces/shiqian.png',
-    text: '常能赖掉过路银，还会偷钱。',
-    detail: '交过路银时有四成机会溜走不交；停下时同一格或前一格有别家好汉，可以偷其中一家：掷一颗骰子，每点偷走对方现银的 2%；偷同一格的官府 -1，偷前一格的不扣官府。开局绿林 +1。',
+    text: '不买州县，专偷高级房；常能赖掉过路银。',
+    detail: '不置田产：州县不买，山寨、酒店照买。偷高级房：路过或停在别家酒楼以上的州县，可以摸进去偷：掷一颗骰子，每点偷这座楼过路银的 40%（每点最多 200 两，跟着物价涨），掷 1 失手、官府 -1；偷一回用掉一次，经过梁山泊补满，最多 1 次。交过路银时有四成机会溜走不交；停下时同一格或前一格有别家好汉，也可以偷其中一家（和偷房只能选一样）：掷一颗骰子，每点偷走对方现银的 2%；偷同一格的官府 -1，偷前一格的不扣官府。开局绿林 +1。',
   },
   {
     id: 'huarong', name: '花荣', nick: '小李广', skill: '神箭', face: 'faces/huarong.png',
@@ -144,10 +144,14 @@ export function startRep(h: HeroId): { gov: number; lulin: number; shang: number
 export const NO_TOWN: Partial<Record<HeroId, true>> = { shiqian: true };
 /** 不买酒店的好汉（负责人 2026-12-21：杨志修好路过接纲以后太强，不让他买酒店；也走 Fuweng.mayOwn） */
 export const NO_INN: Partial<Record<HeroId, true>> = { yangzhi: true };
-/** 时迁偷高级房：停在别家几级以上的州县能偷（3 = 酒楼，和劫寨一样） */
+/** 时迁偷高级房：路过、停下的别家几级以上的州县能偷（3 = 酒楼，和劫寨一样） */
 export const HOUSE_STEAL_MIN = 3;
-/** 偷高级房每点偷走这座楼过路银的几成；掷到 HOUSE_STEAL_FAIL 以下失手，什么也没偷到，官府 -1 */
-export const HOUSE_STEAL_PCT = 0.1, HOUSE_STEAL_FAIL = 1;
+/** 偷高级房每点偷走这座楼过路银的几成，每点最多 HOUSE_STEAL_CAP 两（跟着物价涨；后期楼的过路银太高，不封顶就偷得太多）；掷到 HOUSE_STEAL_FAIL 以下失手，什么也没偷到，官府 -1 */
+export const HOUSE_STEAL_PCT = 0.4, HOUSE_STEAL_CAP = 200, HOUSE_STEAL_FAIL = 1;
+/** 时迁偷高级房的次数：用掉了经过梁山泊补满（负责人 2026-12-21 平衡：不限次数八家长局偷得太多） */
+export const HOUSE_NIGHTS = 1;
+/** 路上碰到好几座，最多列几座让人挑 */
+export const HOUSE_STEAL_LIST = 3;
 /** 时迁交过路银时溜走的机会（负责人 2026-12-06：本事改成 0 后增强技能，1/4 → 0.4） */
 export const SHIQIAN_DODGE = 0.4;
 /** 时迁停在有别家好汉的格子上可以偷钱：掷一颗骰子，每点偷对方现银的 STEAL_PCT（负责人 2026-12-06：按对方银两的比例） */
