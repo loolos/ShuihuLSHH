@@ -140,11 +140,11 @@ export const fxMethods = {
         break;
       case 'claim': {
         const i = fx.name ? BOARD.findIndex((t) => t.name === fx.name) : p.pos;
-        if (s.owner[i] === null && BOARD[i].price) {
+        if (s.owner[i] === null && BOARD[i].price && this.mayOwn(who, i)) {
           s.owner[i] = who;
           this.log(`${BOARD[i].name}归了${p.name}。`, who);
         } else {
-          this.log(`${BOARD[i].name}已经有主，${p.name}改得 ${this.inf(fx.n)} 两。`, who);
+          this.log(`${BOARD[i].name}${s.owner[i] === null ? `${p.name}不要` : '已经有主'}，${p.name}改得 ${this.inf(fx.n)} 两。`, who);
           this.cash(who, this.inf(fx.n));
         }
         break;
@@ -258,13 +258,14 @@ export const fxMethods = {
         const alive = s.players.map((_, k) => k).filter((k) => !s.players[k].out);
         const est = (k: number) => this.estateOf(k);
         const by = [...alive].sort((a, b) => est(b) - est(a) || this.worth(b) - this.worth(a));
-        const rich = by[0], poor = by[by.length - 1];
+        const rich = by[0], mine = s.owner.map((o, i) => (o === rich ? i : -1)).filter((i) => i >= 0);
+        const i = mine[Math.floor(this.rand() * mine.length)];
+        // 不置田产的好汉（时迁）分不到州县，就分给下一家
+        const poor = [...by].reverse().find((k) => k !== rich && this.mayOwn(k, i)) ?? rich;
         if (by.length < 2 || est(rich) === 0 || est(rich) === est(poor)) {
           this.log('各家地产差不多，梁山没有分谁的庄子。');
           break;
         }
-        const mine = s.owner.map((o, i) => (o === rich ? i : -1)).filter((i) => i >= 0);
-        const i = mine[Math.floor(this.rand() * mine.length)];
         s.owner[i] = poor;
         delete s.sealed[i];
         this.log(`梁山把${s.players[rich].name}的${BOARD[i].name}${s.level[i] ? `（连${levelName(i, s.level[i], this.isAlt(i))}）` : ''}分给了${s.players[poor].name}。`, rich);

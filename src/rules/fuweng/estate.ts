@@ -6,7 +6,7 @@ import { RUIN_PRICE, zoneOf } from './zones.ts';
 import { JIN_OFFICIAL_CUT } from './war-rep.ts';
 import type { Fuweng } from './game.ts';
 import { JIYU_RENT_RATE } from './songjiang.ts';
-import { CHAIJIN_RATE, SHIQIAN_DODGE } from './heroes.ts';
+import { CHAIJIN_RATE, NO_TOWN, SHIQIAN_DODGE } from './heroes.ts';
 
 /** 柴进好汉解囊：由身家前几名平摊（负责人 2026-12-09） */
 export const SAVE_PAYERS = 3;
@@ -43,6 +43,11 @@ export const estateMethods = {
   /** 一组州县全归一家 */
   ownsGroup(this: Fuweng, who: number, g: number): boolean {
     return this.groupTiles(g).every((i) => this.s.owner[i] === who);
+  },
+
+  /** who 能不能拥有 i 这块地：不置田产的好汉（NO_TOWN）不能有州县，山寨、酒店照样能有 */
+  mayOwn(this: Fuweng, who: number, i: number): boolean {
+    return !(NO_TOWN[this.s.players[who].hero] && BOARD[i].kind === 'town');
   },
 
   countKind(this: Fuweng, who: number, kind: TileKind): number {

@@ -680,6 +680,7 @@ export class Fuweng {
         // 满江红：正在打仗的地不能买、不能盖（负责人 2026-12-12）
         const atWar = this.warIn(i) !== null;
         if (o === null && atWar) this.log(`${t.name}正在打仗，兵荒马乱，没人敢买卖。`, who);
+        else if (o === null && !this.mayOwn(who, i)) this.log(`${p.name}不置田产，${t.name}这块地不买。`, who);
         else if (o === null) {
           if (p.cash >= this.priceFor(i, who)) s.phase = 'buy';
           else this.log(`${p.name}来到${t.name}，可惜银子不够 ${this.priceFor(i, who)} 两，买不下。`, who);

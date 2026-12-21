@@ -38,7 +38,9 @@ export const jkStartMethods = {
     // 每家分到的块数一样、楼的层数是同一组（0 到 4 级打散），地价和楼钱的差额用现银补齐
     const s = this.s, n = s.players.length;
     const all = BOARD.map((t, i) => ({ t, i })).filter(({ t }) => t.kind === 'town');
-    const per = Math.max(1, Math.floor((all.length * JK_DEAL_SHARE) / n));
+    // 不置田产的好汉（时迁）不分州县，州县按能分的人家摊
+    const tn = s.players.filter((_, k) => this.mayOwn(k, all[0].i)).length || 1;
+    const per = Math.max(1, Math.floor((all.length * JK_DEAL_SHARE) / tn));
     // 开局头一场要打的地空着不分（负责人 2026-12-11）
     s.fallQ ??= fallOrder(() => this.rand());
     const first = new Set(FALL_ORDER[s.fallQ[0]]?.names ?? []);
@@ -48,6 +50,7 @@ export const jkStartMethods = {
     for (let r = 0; r < per; r++) {
       const seq = r % 2 ? [...order].reverse() : order;
       for (const k of seq) {
+        if (!this.mayOwn(k, towns[0].i)) continue; // 不置田产的好汉不分州县，下面按地价补现银
         const free = towns.filter(({ i }) => s.owner[i] === null);
         const pick = free.find(({ t, i }) => !this.groupTiles(t.group!).every((j) => j === i || s.owner[j] === k)) ?? free[0];
         if (!pick) continue;
@@ -83,7 +86,7 @@ export const jkStartMethods = {
     // 地价不一样的差额用现银补齐（只补分到的地，柴进本来多带的钱照旧）
     const top = Math.max(...s.players.map((_, k) => this.estateOf(k)));
     s.players.forEach((p, k) => (p.cash += top - this.estateOf(k)));
-    this.log(`开局分了家产：每家 ${per} 块州县、${per2} 处酒店山寨，楼从空地到${LEVEL_NAMES[JK_DEAL_TOP]}高高低低，每家的层数一样；地价和楼钱少的多给现银补齐，剩下 ${all.length - per * n} 块还空着（${[...first].join('、')}马上要打仗，没人要）。`);
+    this.log(`开局分了家产：每家 ${per} 块州县、${per2} 处酒店山寨，楼从空地到${LEVEL_NAMES[JK_DEAL_TOP]}高高低低，每家的层数一样；地价和楼钱少的多给现银补齐，剩下 ${all.length - per * tn} 块还空着（${[...first].join('、')}马上要打仗，没人要）。`);
   },
 
   /** 进入靖康以后（第 97 轮）：二帝北狩，地图分成宋、金、无主三区 */

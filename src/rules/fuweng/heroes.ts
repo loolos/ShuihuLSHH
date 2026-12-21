@@ -137,6 +137,15 @@ export const HERO_REP: Partial<Record<HeroId, Partial<Record<'gov' | 'lulin' | '
 export function startRep(h: HeroId): { gov: number; lulin: number; shang: number; jin: number } {
   return { gov: 0, lulin: 0, shang: 0, jin: 0, ...HERO_REP[h] };
 }
+/**
+ * 不置田产的好汉（负责人 2026-12-21：时迁不买州县，改去偷高级房；山寨、酒店照样能买）。
+ * 这些好汉买不下、盘不下、分不到州县；Fuweng.mayOwn 统一判断，别的好汉要禁也加在这里。
+ */
+export const NO_TOWN: Partial<Record<HeroId, true>> = { shiqian: true };
+/** 时迁偷高级房：停在别家几级以上的州县能偷（3 = 酒楼，和劫寨一样） */
+export const HOUSE_STEAL_MIN = 3;
+/** 偷高级房每点偷走这座楼过路银的几成；掷到 HOUSE_STEAL_FAIL 以下失手，什么也没偷到，官府 -1 */
+export const HOUSE_STEAL_PCT = 0.1, HOUSE_STEAL_FAIL = 1;
 /** 时迁交过路银时溜走的机会（负责人 2026-12-06：本事改成 0 后增强技能，1/4 → 0.4） */
 export const SHIQIAN_DODGE = 0.4;
 /** 时迁停在有别家好汉的格子上可以偷钱：掷一颗骰子，每点偷对方现银的 STEAL_PCT（负责人 2026-12-06：按对方银两的比例） */
