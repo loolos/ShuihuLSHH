@@ -67,6 +67,8 @@ export class Fuweng {
   passedDepots: number[] = [];
   /** 这回合掷骰走过的格子（含停下的），路上碰见别家用 */
   lastPath: number[] = [];
+  /** 这回合走过的格子（不像 lastPath 那样在路上碰人以后清掉；杨志路过接纲用） */
+  passPath: number[] = [];
   /** 宋江这回合走过的格子（济困、回梁山泊兑义气用） */
   songPath: number[] = [];
   /** 这一停已经连盖了几级 */
@@ -449,6 +451,7 @@ export class Fuweng {
     }
     const from = s.players[s.turn].pos;
     this.lastPath = this.advance(s.turn, steps);
+    this.passPath = [...this.lastPath];
     this.songPath = s.players[s.turn].hero === 'songjiang' ? [...this.lastPath] : [];
     this.borderToll(s.turn, from);
     this.passedJail = this.lastPath.includes(JAIL);
