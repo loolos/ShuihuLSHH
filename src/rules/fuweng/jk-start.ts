@@ -70,7 +70,7 @@ export const jkStartMethods = {
     for (let r = 0; r < per2; r++) {
       const seq = r % 2 ? [...order].reverse() : order;
       for (const k of seq) {
-        const pick = spots.find(({ i }) => s.owner[i] === null);
+        const pick = spots.find(({ i }) => s.owner[i] === null && this.mayOwn(k, i));
         if (pick) s.owner[pick.i] = k;
       }
     }
