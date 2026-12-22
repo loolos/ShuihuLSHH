@@ -6,7 +6,7 @@ import { HERO_POWER, HEROES } from '../../rules/fuweng/index.ts';
 export type TipId =
   | 'basics' | 'heroes' | 'build' | 'cards' | 'jail' | 'choice' | 'rep' | 'wanted' | 'arrest'
   | 'mission' | 'rob' | 'robResult' | 'bounty' | 'raid' | 'jailRaid' | 'festival' | 'buildTop' | 'buildExpand' | 'repair' | 'innTrick' | 'kuaihuolin' | 'tiger' | 'charge' | 'bribe' | 'raze' | 'smuggle'
-  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'jk' | 'jkWar' | 'jkBar' | 'jkFight' | 'jkDonate' | 'jkCatch' | 'jkSwitch' | 'jkLoyal' | 'jkTax' | 'jkFall' | 'jkStale' | 'jkKeep' | 'jkReward' | 'jkRuin' | 'jkJail' | 'jkSpy' | 'jkStars' | 'jkLocal' | 'jkJinZone' | 'jkFree' | 'jkDecline' | 'jkKuo' | 'jkToll' | 'jkRefugee' | 'jkFire' | 'jkHist' | 'jkConvoy' | 'jkZhaofu' | 'jkSalt' | 'jkJin' | 'jkHuarong' | 'jkRuan' | 'jkLinchong' | 'jkLu' | 'jkSong' | 'breakout' | 'dodge' | 'hide' | 'water' | 'atone' | 'inns' | 'jiama' | 'willow' | 'zhen' | 'jiyu' | 'yangzhi';
+  | 'gov2' | 'gov3' | 'gov4' | 'gov-4' | 'lulin2' | 'lulin4' | 'lulin-4' | 'shang2' | 'shang4' | 'shang-2' | 'shang-4' | 'salt' | 'debt' | 'donate' | 'catchup' | 'steal' | 'revenge' | 'drink' | 'axe' | 'arrow' | 'rescue' | 'jk' | 'jkWar' | 'jkBar' | 'jkFight' | 'jkDonate' | 'jkCatch' | 'jkSwitch' | 'jkLoyal' | 'jkTax' | 'jkFall' | 'jkStale' | 'jkKeep' | 'jkReward' | 'jkRuin' | 'jkJail' | 'jkSpy' | 'jkStars' | 'jkLocal' | 'jkJinZone' | 'jkFree' | 'jkDecline' | 'jkKuo' | 'jkToll' | 'jkRefugee' | 'jkFire' | 'jkHist' | 'jkConvoy' | 'jkZhaofu' | 'jkSalt' | 'jkJin' | 'jkHuarong' | 'jkRuan' | 'jkLinchong' | 'jkLu' | 'jkSong' | 'breakout' | 'dodge' | 'hide' | 'water' | 'atone' | 'inns' | 'jiama' | 'willow' | 'zhen' | 'huobing' | 'jiyu' | 'yangzhi';
 
 export interface Tip {
   id: TipId;
@@ -98,6 +98,13 @@ export const TIPS: Tip[] = [
     lines: [
       '鲁智深是出家人，不买州县，只买山寨、酒店。',
       '路上走过、或停下的地方前后 6 格内有身家第一的别家，可以替穷苦人出头比武：赢了打下他两成现银，一半自留、一半送给身家最少的一家，绿林 +1，再逃往五台山往前走一颗骰子的步数；输了赔 60 两。',
+    ],
+  },
+  {
+    id: 'huobing', title: '林冲：火并王伦',
+    lines: [
+      '停在别家的山寨，可以和寨主比武夺寨：寨主喽啰助阵 +2，自家每座水寨再 +1，平手算寨主赢。',
+      '赢了山寨连同水寨归林冲，付地价（扩成水寨的再加扩建花费）给原寨主，绿林 +1，这回不交过路银；输了赔 100 两汤药钱，过路银照交。用一次，经过梁山泊补上。',
     ],
   },
   {

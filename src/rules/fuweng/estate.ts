@@ -81,8 +81,8 @@ export const estateMethods = {
     const o = this.s.owner[i];
     // 废墟不收过路银（负责人 2026-12-11）
     if (o === null || this.isSealed(i) || this.s.ruin?.[i]) return 0;
-    const r = this.baseRent(i, o, roll);
-    return this.s.players[o].hero === 'linchong' ? Math.round(r * 1.25) : r;
+    // 负责人 2026-12-22：林冲的地不再多收四分之一（改成主动的火并王伦）
+    return this.baseRent(i, o, roll);
   },
 
   baseRent(this: Fuweng, i: number, o: number, roll: number): number {

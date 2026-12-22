@@ -1,5 +1,5 @@
 // 水浒大富翁（§15.42）：好汉本事里自成一套的：武松有仇必报、三碗不过冈，时迁偷钱，李逵劫法场、越狱、天杀星。
-// 只改几个数的本事（宋江分金、林冲过路银、柴进折扣……）在用到它的地方，搜 p.hero ===。
+// 只改几个数的本事（宋江分金、柴进折扣……）在用到它的地方，搜 p.hero ===。
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
 import { BOARD, levelCost, levelName } from './board.ts';
 import type { Fuweng } from './game.ts';

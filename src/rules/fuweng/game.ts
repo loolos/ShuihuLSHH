@@ -41,6 +41,7 @@ import { skillMethods } from './skills.ts';
 
 import { songjiangMethods } from './songjiang.ts';
 import { yangzhiMethods } from './yangzhi.ts';
+import { LC_HUOBING_MAX, linchongMethods } from './linchong.ts';
 
 import { jkStartMethods } from './jk-start.ts';
 
@@ -570,6 +571,10 @@ export class Fuweng {
       p.willow = WILLOW_MAX;
       this.log(`${p.name}回到梁山泊歇了口气，又攒足了倒拔垂杨柳的力气。`, who);
     }
+    if (p.hero === 'linchong' && (p.huobing ?? LC_HUOBING_MAX) < LC_HUOBING_MAX) {
+      p.huobing = LC_HUOBING_MAX;
+      this.log(`${p.name}回到梁山泊，和众头领聚义，又能去火并别家的山寨了。`, who);
+    }
     if (p.hero === 'shiqian' && (p.night ?? HOUSE_NIGHTS) < HOUSE_NIGHTS) {
       p.night = HOUSE_NIGHTS;
       this.log(`${p.name}回到梁山泊养足了精神，又能夜里出去偷 ${HOUSE_NIGHTS} 回高级房。`, who);
@@ -951,7 +956,7 @@ export class Fuweng {
 }
 
 // 按玩法拆出去的方法装回 Fuweng 上
-type Mixins = typeof lawMethods & typeof convoyMethods & typeof saltMethods & typeof factionMethods & typeof fightMethods & typeof skillMethods & typeof estateMethods & typeof fxMethods & typeof aiMethods & typeof innMethods & typeof frontMethods & typeof helpMethods & typeof repMethods & typeof songjiangMethods & typeof jkStartMethods & typeof yangzhiMethods;
+type Mixins = typeof lawMethods & typeof convoyMethods & typeof saltMethods & typeof factionMethods & typeof fightMethods & typeof skillMethods & typeof estateMethods & typeof fxMethods & typeof aiMethods & typeof innMethods & typeof frontMethods & typeof helpMethods & typeof repMethods & typeof songjiangMethods & typeof jkStartMethods & typeof yangzhiMethods & typeof linchongMethods;
 export interface Fuweng extends Mixins {}
-Object.assign(Fuweng.prototype, lawMethods, convoyMethods, saltMethods, factionMethods, fightMethods, skillMethods, estateMethods, fxMethods, aiMethods, innMethods, frontMethods, helpMethods, repMethods, songjiangMethods, jkStartMethods, yangzhiMethods);
+Object.assign(Fuweng.prototype, lawMethods, convoyMethods, saltMethods, factionMethods, fightMethods, skillMethods, estateMethods, fxMethods, aiMethods, innMethods, frontMethods, helpMethods, repMethods, songjiangMethods, jkStartMethods, yangzhiMethods, linchongMethods);
 

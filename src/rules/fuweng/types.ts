@@ -36,6 +36,8 @@ export interface Player {
   jiama?: number;
   /** 时迁还能偷几回高级房（负责人 2026-12-21）；没有 = 满的 HOUSE_NIGHTS */
   night?: number;
+  /** 林冲火并王伦还能用几次（负责人 2026-12-22）；没有 = 满的 LC_HUOBING_MAX */
+  huobing?: number;
   /** 鲁智深倒拔垂杨柳还能用几次 */
   willow?: number;
   /** 宋江的义气（§15.42 及时雨，负责人 2026-12-15） */
@@ -84,7 +86,7 @@ export interface Convoy {
   power?: number;
 }
 
-export type PromptKind = 'event' | 'feast' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate' | 'steal' | 'revenge' | 'drink' | 'axe' | 'rescue' | 'dodge' | 'hide' | 'rigSalt' | 'atone' | 'boat' | 'willow' | 'zhen' | 'war' | 'jin' | 'jiyu' | 'favor';
+export type PromptKind = 'event' | 'feast' | 'mission' | 'convoy' | 'join' | 'bounty' | 'buySalt' | 'sellSalt' | 'takeover' | 'raid' | 'troops' | 'bribe' | 'donate' | 'steal' | 'revenge' | 'drink' | 'axe' | 'rescue' | 'dodge' | 'hide' | 'rigSalt' | 'atone' | 'boat' | 'willow' | 'zhen' | 'war' | 'jin' | 'jiyu' | 'favor' | 'huobing';
 
 /** 等人做的选择；who 不一定是当前回合的人（路过的押运队、被拿的人、帮哪一边） */
 export interface Prompt {
@@ -108,7 +110,7 @@ export interface Prompt {
 
 /** 正在凑人的一场架：押运（护送 / 劫纲两派）或拿人 */
 export interface Fight {
-  kind: 'convoy' | 'bounty' | 'raid' | 'revenge' | 'axe' | 'seize' | 'zhen';
+  kind: 'convoy' | 'bounty' | 'raid' | 'revenge' | 'axe' | 'seize' | 'zhen' | 'huobing';
   /** 鲁智深拳打镇关西打赢后逃往五台山：要往前走的步数（选完结算新落脚的格子） */
   flee?: number;
   /** 花荣隔空放箭（停下的地方往前几格内的对手） */

@@ -579,3 +579,59 @@ describe('水浒大富翁 · 鲁智深出家人、拳打镇关西（负责人 20
     expect(g.s.prompt?.kind).not.toBe('zhen');
   });
 });
+
+describe('水浒大富翁 · 林冲火并王伦（负责人 2026-12-22）', () => {
+  const setup = (lv: number) => {
+    const g = new Fuweng({ seats: seats(['linchong', 'luzhishen']), rounds: 0, seed: 1 });
+    const P = g.s.players, c = BOARD.findIndex((x) => x.kind === 'camp');
+    g.s.owner[c] = 1; g.s.level[c] = lv;
+    P[0].cash = 3000; P[1].cash = 1000;
+    (g as any).rand = () => 0.99; // 不出地点事件
+    return { g, P, c };
+  };
+
+  it('停在别家山寨：赢了夺寨（连水寨），付地价 + 扩建花费，绿林 +1，不交过路银，用掉一次', () => {
+    const { g, P, c } = setup(1);
+    const dice = [6, 1];
+    (g as any).die = () => dice.shift() ?? 3;
+    const lulin = P[0].rep.lulin, pay = g.huobingPay(c);
+    expect(pay).toBeGreaterThan(BOARD[c].price!);
+    walk(g, 0, (c - 4 + BOARD.length) % BOARD.length, 4);
+    expect(g.s.prompt?.kind).toBe('huobing');
+    g.choose(0);
+    declineAll(g);
+    expect(g.s.owner[c]).toBe(0);
+    expect(g.s.level[c]).toBe(1);
+    expect(P[1].cash).toBe(1000 + pay);
+    expect(P[0].cash).toBe(3000 - pay);
+    expect(P[0].rep.lulin).toBe(lulin + 2); // 火并 +1，停在自家山寨又 +1
+    expect(P[0].huobing).toBe(0);
+  });
+
+  it('输了赔汤药钱、过路银照交；用掉以后不再问，经过梁山泊补上', () => {
+    const { g, P, c } = setup(0);
+    const dice = [1, 6];
+    (g as any).die = () => dice.shift() ?? 3;
+    const rent = g.rentDue(0, c);
+    walk(g, 0, (c - 4 + BOARD.length) % BOARD.length, 4);
+    g.choose(0);
+    declineAll(g);
+    expect(g.s.owner[c]).toBe(1);
+    expect(P[0].cash).toBe(3000 - 100 - rent);
+    walk(g, 0, (c - 4 + BOARD.length) % BOARD.length, 4);
+    expect(g.s.prompt?.kind).not.toBe('huobing');
+    declineAll(g);
+    walk(g, 0, BOARD.length - 2, 4);
+    declineAll(g);
+    expect(P[0].huobing).toBe(1);
+  });
+
+  it('路过不问，林冲的地不再多收过路银', () => {
+    const { g, c } = setup(0);
+    walk(g, 0, (c - 2 + BOARD.length) % BOARD.length, 4);
+    expect(g.s.prompt?.kind).not.toBe('huobing');
+    const t = BOARD.findIndex((x) => x.kind === 'town');
+    g.s.owner[t] = 0;
+    expect(g.rent(t)).toBe(g.baseRent(t, 0, 7));
+  });
+});
