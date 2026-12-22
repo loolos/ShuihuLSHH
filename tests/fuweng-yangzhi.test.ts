@@ -173,13 +173,18 @@ describe('杨志丢纲掷骰', () => {
 });
 
 describe('杨志赏银', () => {
-  it('押纲是本职，送到只领六成赏银', () => {
+  it('押纲是本职，送到只领七成赏银；官府 +4 只多给两成', () => {
     const g = yz(), k = ref(g), p = g.s.players[0];
     p.rep.gov = 0;
     p.convoy = { m: k, left: 9 } as never;
     const cash = p.cash, pay = g.missionPay(MISSIONS[k]);
     g.deliver(0);
-    expect(p.cash - cash).toBe(Math.round(pay * 0.6));
+    expect(p.cash - cash).toBe(Math.round(pay * 0.7));
+    p.rep.gov = 4;
+    p.convoy = { m: k, left: 9 } as never;
+    const c2 = p.cash, pay2 = g.missionPay(MISSIONS[k]);
+    g.deliver(0);
+    expect(p.cash - c2).toBe(Math.round(pay2 * 1.2 * 0.7));
   });
 });
 
