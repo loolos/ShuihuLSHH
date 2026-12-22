@@ -146,8 +146,10 @@ export const JOIN_NEAR = 3, JOIN_NEAR_FROM = 5;
 export const NPC_ROB_P = 0.5;
 export const NPC_ROB_POWER = 3;
 
-/** 杨志路过接纲的地方，有人托他押纲的机会（别人要停下、五成；负责人 2026-12-21 修好路过接纲后他太强，改回能买酒店，绿林最高 +2，再加这个） */
-export const YZ_MISSION_P = 0.35;
+/** 杨志停下或路过接纲的地方，有人托他押纲的机会（别人要停下、五成；负责人 2026-12-22 从 35% 提到 70%） */
+export const YZ_MISSION_P = 0.7;
+/** 杨志送到纲领的赏银打几折：押纲是他的本职（负责人 2026-12-22） */
+export const YZ_PAY = 0.6;
 
 export const convoyMethods = {
   /** 在接镖的地方：没押着纲、没被通缉，七成机会有人托你押运 */
@@ -167,7 +169,7 @@ export const convoyMethods = {
     if (p.cash >= this.inf(GUARD_COST)) options.unshift({ key: 'guard', label: `雇镖师押运（${this.inf(GUARD_COST)} 两，比武 +${GUARD_POWER}）` });
     return this.ask({
       kind: 'mission', who, ref, title: `押运${this.mName(m)}`,
-      text: `${m.text}从${m.from}送到${m.to}${m.via ? `（要先取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${this.missionPay(m)} 两${m.yin && this.open('salt') ? `、盐引 ${m.yin} 张` : ''}，${convoyRep(this.s, m) === 'jin' ? '金国 +1、宋廷 -1' : '官府 +1、商帮 +1'}。路上别家可能劫纲；纲被劫走或误了期限，都罚 ${this.inf(MISSION_FINE)} 两、${convoyRep(this.s, m) === 'jin' ? '金国' : '官府'} -1。`,
+      text: `${m.text}从${m.from}送到${m.to}${m.via ? `（要先取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${Math.round(this.missionPay(m) * (yz ? YZ_PAY : 1))} 两${yz ? '（押纲是本职，只给六成）' : ''}${m.yin && this.open('salt') ? `、盐引 ${m.yin} 张` : ''}，${convoyRep(this.s, m) === 'jin' ? '金国 +1、宋廷 -1' : '官府 +1、商帮 +1'}。路上别家可能劫纲；纲被劫走或误了期限，都罚 ${this.inf(MISSION_FINE)} 两、${convoyRep(this.s, m) === 'jin' ? '金国' : '官府'} -1。`,
       options,
     });
   },
@@ -244,8 +246,8 @@ export const convoyMethods = {
   deliver(this: Fuweng, who: number): void {
     const p = this.s.players[who], c = p.convoy!, m = MISSIONS[c.m];
     p.convoy = null;
-    const reward = Math.round(this.missionPay(m) * (p.rep.gov >= REP_TOP ? 1.5 : 1));
-    this.event(who, `${this.mName(m)}送到`, `${p.name}把${this.mName(m)}平安送到${m.to}，领赏银 ${reward} 两${p.rep.gov >= REP_TOP ? '（朝中有人，多给五成）' : ''}${m.yin && this.open('salt') ? `，另给盐引 ${m.yin} 张` : ''}。`);
+    const reward = Math.round(this.missionPay(m) * (p.rep.gov >= REP_TOP ? 1.5 : 1) * (p.hero === 'yangzhi' ? YZ_PAY : 1));
+    this.event(who, `${this.mName(m)}送到`, `${p.name}把${this.mName(m)}平安送到${m.to}，领赏银 ${reward} 两${p.rep.gov >= REP_TOP ? '（朝中有人，多给五成）' : ''}${p.hero === 'yangzhi' ? '（押纲是本职，只给六成）' : ''}${m.yin && this.open('salt') ? `，另给盐引 ${m.yin} 张` : ''}。`);
     this.cash(who, reward);
     if (m.yin && this.open('salt')) p.yin = Math.min(this.yinMax(who), p.yin + m.yin);
     if (inJk(this.s) && m.jin) {
@@ -277,7 +279,7 @@ export const convoyPrompts: PromptRules = {
       if (key === 'no') return 0;
       const m = MISSIONS[pr.ref!];
       const odds = 1 - (m.via ? 0.25 : 0.1);
-      const v = odds * (this.missionPay(m) + (m.yin ?? 0) * this.saltPrice + 35) - (1 - odds) * (this.inf(MISSION_FINE) + 60) - 80;
+      const v = odds * (this.missionPay(m) * (p.hero === 'yangzhi' ? YZ_PAY : 1) + (m.yin ?? 0) * this.saltPrice + 35) - (1 - odds) * (this.inf(MISSION_FINE) + 60) - 80;
       return key === 'guard' ? v + 60 - this.inf(GUARD_COST) * (p.cash < 400 ? 2 : 1) : v;
     },
   },
