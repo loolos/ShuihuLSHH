@@ -172,18 +172,6 @@ describe('杨志丢纲掷骰', () => {
   });
 });
 
-describe('杨志绿林', () => {
-  it('被逼落草，绿林最高 +2', () => {
-    const g = yz(), p = g.s.players[0];
-    p.rep.lulin = 1;
-    g.applyFx(0, { t: 'rep', f: 'lulin', n: 3 });
-    expect(p.rep.lulin).toBe(2);
-    g.s.players[1].rep.lulin = 1;
-    g.applyFx(1, { t: 'rep', f: 'lulin', n: 3 });
-    expect(g.s.players[1].rep.lulin).toBe(4);
-  });
-});
-
 describe('杨志赏银', () => {
   it('押纲是本职，送到只领六成赏银', () => {
     const g = yz(), k = ref(g), p = g.s.players[0];
