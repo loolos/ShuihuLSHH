@@ -1,6 +1,6 @@
 // 水浒大富翁的界面【新：负责人 2026-12-03】：纯 DOM，盖在标题画面或城镇酒店上面。规则在 src/rules/fuweng/，设计见 docs/design/15.42.md。
 // 界面的状态和开关在这里；各块拆在同目录（setup / camera / play / modals / panels），方法装回 FuwengUI.prototype。
-import { Fuweng, type HeroDef } from '../../rules/fuweng/index.ts';
+import { Fuweng, type HeroDef, inJk, inStale } from '../../rules/fuweng/index.ts';
 import type { Assets } from '../assets.ts';
 import { music } from '../music.ts';
 import { FuwengBoard } from './board.ts';
@@ -12,6 +12,11 @@ import { panelMethods } from './panels.ts';
 import { playMethods } from './play.ts';
 import { setupMethods } from './setup.ts';
 import type { TipId } from './tips.ts';
+
+/** 大富翁背景音乐：平时；满江红·沦陷战；满江红·拉锯战 */
+const CALM_BGM = ['market', 'comic', 'inn'];
+const FALL_BGM = ['lament', 'escape', 'sad'];
+const STALE_BGM = ['army', 'cavalry', 'march'];
 
 export class FuwengUI {
   root: HTMLElement;
@@ -116,6 +121,12 @@ export class FuwengUI {
     );
   }
 
+  /** 背景音乐跟着阶段换（负责人 2026-12-22）：平时市井曲；满江红沦陷战悲歌、逃难；拉锯战行军、骑兵 */
+  tune() {
+    const s = this.g?.s;
+    void music.play(s && inJk(s) ? (inStale(s) ? STALE_BGM : FALL_BGM) : CALM_BGM);
+  }
+
   get open() {
     return !this.root.hidden;
   }
@@ -124,7 +135,7 @@ export class FuwengUI {
     this.o = o;
     this.root.hidden = false;
     document.body.classList.add('in-fuweng');
-    void music.play(['market', 'comic', 'inn']);
+    this.tune();
     this.setup();
   }
 
