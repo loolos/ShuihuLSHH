@@ -17,6 +17,7 @@ export const panelMethods = {
   render(this: FuwengUI, dice?: number[]) {
     const g = this.g;
     if (!g || !this.side || !this.boardBox) return;
+    this.tune();
     this.root.style.setProperty('--n', String(boardSide() + 1));
     this.boardBox.classList.toggle('grid', this.view === 'grid');
     // 日志：正按着拖的时候不换（负责人 2026-12-10：日志有时拖不动）；往上翻看着旧的时候重画也停在原处，在最底下才跟着新的走
