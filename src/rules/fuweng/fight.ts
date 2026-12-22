@@ -10,7 +10,7 @@ import { CARRIER_POWER, CARRIER_POWER_BIG, GUARD_POWER, HELP_BONUS, HELP_FEE, HE
 import { REP_TOP, TROOP_COST, TROOP_POWER, TROOP_REP } from './factions.ts';
 import type { Fuweng } from './game.ts';
 
-import { ARROW_POWER, ARROW_RANGE, AXE_FAIL, AXE_PCT, HERO_POWER, LU_HELP_POWER, RUAN_LAND_POWER, RUAN_NEAR, RUAN_ROB_POWER, RUAN_WATER, RUAN_WATER_POWER, REVENGE_FAIL, REVENGE_MUL } from './heroes.ts';
+import { ARROW_POWER, ARROW_RANGE, AXE_FAIL, AXE_PCT, HERO_POWER, LU_HELP_POWER, RUAN_LAND_POWER, RUAN_NEAR, RUAN_ROB_POWER, RUAN_WATER, RUAN_WATER_POWER, REVENGE_FAIL, REVENGE_MUL, ZHEN_RANGE } from './heroes.ts';
 
 import { BOUNTY_FAIL, JIN_SPY, SPY_PAY, SPY_REP } from './law.ts';
 
@@ -122,7 +122,18 @@ export const fightMethods = {
         });
       }
     }
+    // 鲁智深拳打镇关西（负责人 2026-12-21）：路上或停下的地方前后 ZHEN_RANGE 格内有身家第一的别家，替穷苦人出头
+    if (me.hero === 'luzhishen' && !me.jail) {
+      const j = this.zhenTarget(who), q = s.players[j];
+      if (j >= 0 && !q.jail && (path.has(q.pos) || this.ringDist(me.pos, q.pos) <= ZHEN_RANGE)) return this.offerZhen(who, j);
+    }
     return 'go';
+  },
+
+  /** 棋盘上两格隔几步（绕圈取近的一边） */
+  ringDist(this: Fuweng, a: number, b: number): number {
+    const n = BOARD.length, d = Math.abs(a - b) % n;
+    return Math.min(d, n - d);
   },
 
   /** 比武一方的骰子（花荣掷了两颗就带上两颗，动画里都画出来） */
@@ -225,7 +236,7 @@ export const fightMethods = {
   powerText(this: Fuweng, f: Fight): string {
     const { aParts, dParts } = this.fightPower(f), P = this.s.players;
     const one = (k: number, parts: string[]) => `${P[k].name}：${parts.length ? parts.join('、') : '不加'}`;
-    return `${one(f.atk, aParts)}；${one(f.def, dParts)}；平手算${f.kind === 'convoy' ? '押运' : f.kind === 'raid' ? '守寨' : f.kind === 'seize' ? '店主' : f.kind === 'revenge' ? '仇家' : f.kind === 'axe' ? '挨打' : '被拿'}的赢`;
+    return `${one(f.atk, aParts)}；${one(f.def, dParts)}；平手算${f.kind === 'convoy' ? '押运' : f.kind === 'raid' ? '守寨' : f.kind === 'seize' ? '店主' : f.kind === 'revenge' ? '仇家' : f.kind === 'axe' || f.kind === 'zhen' ? '挨打' : '被拿'}的赢`;
   },
 
   /** 进攻方赢的机会 */
@@ -300,9 +311,9 @@ export const fightMethods = {
     if (f.kind === 'raid') return this.resolveRaid(f, x + a - (y + d), x, y, a, d, aParts, dParts);
     this.beats.push({
       t: 'fight', who: f.atk, atkWin,
-      title: convoy ? `劫${MISSIONS[P[f.def].convoy!.m].name}` : f.kind === 'revenge' ? '有仇必报' : f.kind === 'axe' ? '双斧开路' : `悬赏拿人（通缉${'★'.repeat(this.wanted(f.def))}）`,
-      atk: { ids: [f.atk, ...f.atks], label: convoy ? '劫纲' : f.kind === 'revenge' ? '寻仇' : f.kind === 'axe' ? '抡斧' : '拿人', roll: x, power: a, parts: aParts, ...this.shotOf(f.atk) },
-      def: { ids: [f.def, ...f.defs], label: convoy ? '护送' : f.kind === 'revenge' ? '仇家' : f.kind === 'axe' ? '挨打' : '被通缉', roll: y, power: d, parts: dParts, ...this.shotOf(f.def) },
+      title: convoy ? `劫${MISSIONS[P[f.def].convoy!.m].name}` : f.kind === 'revenge' ? '有仇必报' : f.kind === 'axe' ? '双斧开路' : f.kind === 'zhen' ? '拳打镇关西' : `悬赏拿人（通缉${'★'.repeat(this.wanted(f.def))}）`,
+      atk: { ids: [f.atk, ...f.atks], label: convoy ? '劫纲' : f.kind === 'revenge' ? '寻仇' : f.kind === 'axe' ? '抡斧' : f.kind === 'zhen' ? '出头' : '拿人', roll: x, power: a, parts: aParts, ...this.shotOf(f.atk) },
+      def: { ids: [f.def, ...f.defs], label: convoy ? '护送' : f.kind === 'revenge' ? '仇家' : f.kind === 'axe' || f.kind === 'zhen' ? '挨打' : '被通缉', roll: y, power: d, parts: dParts, ...this.shotOf(f.def) },
     });
     const how = (roll: number, parts: string[]) => `掷 ${roll}${parts.map((t) => `，${t}`).join('')}，共 ${roll + sum(parts)}`;
     const sum = (parts: string[]) => parts.reduce((t, x) => t + Number(x.split(' ').pop()), 0);
@@ -367,6 +378,8 @@ export const fightMethods = {
           if (f.atk === s.turn) s.again = false;
         }
       }
+    } else if (f.kind === 'zhen') {
+      this.resolveZhen(f, atkWin, score);
     } else if (f.kind === 'axe') {
       const amt = Math.round(P[f.def].cash * AXE_PCT);
       if (atkWin) {

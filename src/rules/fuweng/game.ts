@@ -654,10 +654,12 @@ export class Fuweng {
       s.phase = 'choice';
       return true;
     }
-    let resume = pr.resume, at = pr.at;
+    let resume = pr.resume, at = pr.at, fled = false;
     if (s.fight && s.winner === null) {
-      ({ resume, at } = s.fight);
+      const f = s.fight;
+      ({ resume, at } = f);
       this.resolveFight();
+      fled = !!f.flee && f.atk === mover;
     }
     s.fight = null;
     s.queue = [];
@@ -665,6 +667,8 @@ export class Fuweng {
       const p = P[mover];
       s.phase = 'done';
       if (!p.out && !p.jail && p.pos === at && !this.arrive(mover, resume)) this.settle(mover, false);
+      // 鲁智深拳打镇关西打赢后逃往五台山：只结算新落脚的格子（和事件挪走的一样）
+      else if (fled && !p.out && !p.jail && p.pos !== at) this.settle(mover, true);
     }
     if (s.winner !== null) s.phase = 'over';
     return true;
