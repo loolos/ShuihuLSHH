@@ -509,3 +509,41 @@ describe('水浒大富翁 · 不置田产的好汉（负责人 2026-12-21）', (
     expect(g.s.phase).toBe('buy');
   });
 });
+
+describe('水浒大富翁 · 鲁智深出家人、拳打镇关西（负责人 2026-12-21）', () => {
+  it('不买州县，山寨照买', () => {
+    const g = new Fuweng({ seats: seats(['luzhishen', 'wusong']), rounds: 0, seed: 1 });
+    const t = BOARD.findIndex((x) => x.kind === 'town'), c = BOARD.findIndex((x) => x.kind === 'camp');
+    expect(g.mayOwn(0, t)).toBe(false);
+    expect(g.mayOwn(0, c)).toBe(true);
+  });
+
+  it('附近有身家第一的别家就能打：打下两成现银，一半给最穷的，绿林 +1，逃往五台山再走几步', () => {
+    const g = new Fuweng({ seats: seats(['luzhishen', 'wusong', 'songjiang']), rounds: 0, seed: 1 });
+    const P = g.s.players;
+    P[1].cash = 5000; P[2].cash = 100; P[0].cash = 1000;
+    const from = tile('东京');
+    P[1].pos = (from + 9) % BOARD.length; // 走 6 步后，前后 6 格内
+    P[2].pos = (from + 25) % BOARD.length;
+    (g as any).die = () => 6;
+    const lulin = P[0].rep.lulin, gov = P[0].rep.gov;
+    walk(g, 0, from, 6);
+    expect(g.s.prompt?.kind).toBe('zhen');
+    g.choose(0);
+    expect(P[1].cash).toBe(4000);
+    expect(P[2].cash).toBe(600);
+    expect(P[0].rep.lulin).toBe(lulin + 1);
+    expect(P[0].rep.gov).toBe(gov);
+    expect(P[0].pos).toBe((from + 12) % BOARD.length);
+  });
+
+  it('身家第一是自己就不问', () => {
+    const g = new Fuweng({ seats: seats(['luzhishen', 'wusong']), rounds: 0, seed: 1 });
+    const P = g.s.players;
+    P[0].cash = 9000; P[1].cash = 100;
+    const from = tile('东京');
+    P[1].pos = (from + 6) % BOARD.length;
+    walk(g, 0, from, 6);
+    expect(g.s.prompt?.kind).not.toBe('zhen');
+  });
+});

@@ -163,7 +163,9 @@ export const EVENTS: PlaceEvent[] = [
   // 负责人 2026-12-06：鲁智深太强，加几件原著里他闯祸的事
   { at: ['十字坡酒店', '浔阳楼', '快活林'], hero: 'luzhishen', p: 0.15, when: ['others'], board: 'small', title: '醉打山门', text: '鲁智深吃得烂醉，学当年醉打五台山山门，把店里的桌椅门窗打得稀烂，赔 100 两（有主赔给店主）。', fx: [{ t: 'payOwner', n: 100 }] },
   { at: ['十字坡酒店', '浔阳楼', '快活林'], hero: 'luzhishen', p: 0.2, when: ['others'], board: 'big', title: '醉打山门', text: '鲁智深吃得烂醉，学当年醉打五台山山门，把店里的桌椅门窗打得稀烂，赔 100 两（有主赔给店主）。', fx: [{ t: 'payOwner', n: 100 }] },
-  { at: ['江州', '无为军'], hero: 'luzhishen', p: 0.9, from: 37, board: 'big', until: JK_END_OLD, title: '六和寺听潮', text: '征方腊回来，鲁智深在六和寺听见钱塘江潮信，想起师父的偈语，把积下的金银都舍给了寺里，散了 400 两。', fx: [{ t: 'pay', n: 400 }] },
+  { at: ['江州', '无为军'], hero: 'luzhishen', p: 0.3, from: 37, board: 'big', until: JK_END_OLD, title: '六和寺听潮', text: '征方腊回来，鲁智深在六和寺听见钱塘江潮信，想起师父的偈语，把积下的金银都舍给了寺里，散了 400 两。', fx: [{ t: 'pay', n: 400 }] },
+  // 负责人 2026-12-21：鲁智深不置州县以后八家 96 轮偏弱（4.91），六和寺听潮 0.9 → 0.3，加第四年起的擒方腊
+  { at: ['揭阳镇', '华州', '高唐州'], hero: 'luzhishen', p: 0.6, from: 37, board: 'big', until: JK_END_OLD, title: '禅杖擒方腊', text: '征方腊时，鲁智深在乌龙岭下的松林里一禅杖打翻了逃命的方腊，活捉回营，朝廷赏他 300 两。', fx: [{ t: 'gain', n: 300 }] },
   { at: ['桃花山'], hero: 'luzhishen', p: 0.5, when: ['others'], title: '卷了酒器下山', text: '鲁智深嫌李忠、周通小气，卷了山寨的金银酒器滚下山去。得 50 两，李忠、周通记恨，绿林 -1。', fx: [{ t: 'gain', n: 50 }, rep('lulin', -1)] },
   { at: ['东京'], hero: 'luzhishen', p: 0.1, until: JK_END_OLD, title: '高太尉记恨', text: '鲁智深在野猪林救了林冲，坏了高太尉的事。高俅记恨在心，行文捉拿。官府 -1。', fx: [rep('gov', -1)] },
   { at: ['东京'], hero: 'luzhishen', p: 0.75, title: '倒拔垂杨柳', text: '大相国寺菜园的泼皮看鲁智深倒拔垂杨柳，个个拜服，凑钱孝敬 95 两。', fx: [{ t: 'gain', n: 95 }] },

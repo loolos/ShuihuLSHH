@@ -260,9 +260,9 @@ describe('水浒大富翁 · 抗金降金', () => {
     const towns = BIG_BOARD.map((t, i) => ({ t, i })).filter(({ t }) => t.kind === 'town');
     const owned = towns.filter(({ i }) => g.s.owner[i] !== null);
     expect(owned.length).toBeGreaterThan(0);
-    expect(owned.length).toBeGreaterThanOrEqual(towns.length * 0.7);
-    // 不置田产的好汉（时迁）不分州县，靠现银补齐
+    // 不置田产的好汉（时迁、鲁智深）不分州县，靠现银补齐
     const ks = g.s.players.map((_, k) => k).filter((k) => !NO_TOWN[g.s.players[k].hero]);
+    expect(owned.length).toBeGreaterThanOrEqual(towns.length * 0.7 * (ks.length / g.s.players.length));
     expect(g.s.players.filter((p, k) => NO_TOWN[p.hero] && owned.some(({ i }) => g.s.owner[i] === k))).toEqual([]);
     const cnt = ks.map((k) => owned.filter(({ i }) => g.s.owner[i] === k).length);
     expect(new Set(cnt).size).toBe(1);
@@ -722,7 +722,7 @@ describe('水浒大富翁 · 抗金降金', () => {
   it('四家开局也是块数和楼层一样', () => {
     const g = new Fuweng({ seats: seats(4), rounds: 0, seed: 43, board: 'big', jk: 'late' });
     const towns = BIG_BOARD.map((t, i) => ({ t, i })).filter(({ t }) => t.kind === 'town');
-    const lvs = g.s.players.map((_, k) => towns.filter(({ i }) => g.s.owner[i] === k).map(({ i }) => g.s.level[i]).sort().join());
+    const lvs = g.s.players.map((_, k) => k).filter((k) => !NO_TOWN[g.s.players[k].hero]).map((k) => towns.filter(({ i }) => g.s.owner[i] === k).map(({ i }) => g.s.level[i]).sort().join());
     expect(new Set(lvs).size).toBe(1);
     expect(lvs[0].split(',').length).toBeGreaterThanOrEqual(4);
     for (const { t } of towns) for (let k = 0; k < 4; k++) expect(g.groupTiles(t.group!).every((j) => g.s.owner[j] === k)).toBe(false);
