@@ -182,3 +182,16 @@ describe('杨志赏银', () => {
     expect(p.cash - cash).toBe(Math.round(pay * 0.6));
   });
 });
+
+describe('杨志事件', () => {
+  it('强人踩盘子：停在自家山寨不触发', () => {
+    const g = yz(), ev = EVENTS.find((e) => e.title === '强人踩盘子')!, at = ev.at.map(tile).find((i) => i >= 0)!;
+    const p = g.s.players[0];
+    p.pos = at;
+    p.convoy = { m: ref(g), left: 9 } as never;
+    g.s.owner[at] = 1;
+    expect(g.eventOk(ev, 0)).toBe(true);
+    g.s.owner[at] = 0;
+    expect(g.eventOk(ev, 0)).toBe(false);
+  });
+});
