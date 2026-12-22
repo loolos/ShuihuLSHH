@@ -15,6 +15,7 @@ import { ARROW_POWER, ARROW_RANGE, AXE_FAIL, AXE_PCT, HERO_POWER, LU_HELP_POWER,
 import { BOUNTY_FAIL, JIN_SPY, SPY_PAY, SPY_REP } from './law.ts';
 
 import { SEIZE_DEF, WUSONG_SEIZE } from './inns.ts';
+import { LC_HOLD } from './linchong.ts';
 
 import type { Fight } from './types.ts';
 
@@ -196,6 +197,10 @@ export const fightMethods = {
       if (this.s.level[f.tile!] >= MAX_LEVEL) add(dParts, '庄客护院', 1);
       // 负责人 2026-12-08：守寨的一方，自家每座山寨也 +1（山上兄弟下山帮着守）
       add(dParts, `自家水寨 ${this.fightCamps(f.def)} 座来援`, this.fightCamps(f.def));
+    } else if (f.kind === 'huobing') {
+      // 林冲火并王伦（负责人 2026-12-22）：寨主有喽啰助阵，自家每座水寨也来援
+      add(dParts, '喽啰助阵', LC_HOLD);
+      add(dParts, `自家水寨 ${this.fightCamps(f.def)} 座来援`, this.fightCamps(f.def));
     } else if (f.kind === 'seize') {
       add(dParts, '店主护店', SEIZE_DEF);
       if (P[f.atk].hero === 'wusong') add(aParts, '醉打蒋门神', WUSONG_SEIZE);
@@ -236,7 +241,7 @@ export const fightMethods = {
   powerText(this: Fuweng, f: Fight): string {
     const { aParts, dParts } = this.fightPower(f), P = this.s.players;
     const one = (k: number, parts: string[]) => `${P[k].name}：${parts.length ? parts.join('、') : '不加'}`;
-    return `${one(f.atk, aParts)}；${one(f.def, dParts)}；平手算${f.kind === 'convoy' ? '押运' : f.kind === 'raid' ? '守寨' : f.kind === 'seize' ? '店主' : f.kind === 'revenge' ? '仇家' : f.kind === 'axe' || f.kind === 'zhen' ? '挨打' : '被拿'}的赢`;
+    return `${one(f.atk, aParts)}；${one(f.def, dParts)}；平手算${f.kind === 'convoy' ? '押运' : f.kind === 'raid' || f.kind === 'huobing' ? '守寨' : f.kind === 'seize' ? '店主' : f.kind === 'revenge' ? '仇家' : f.kind === 'axe' || f.kind === 'zhen' ? '挨打' : '被拿'}的赢`;
   },
 
   /** 进攻方赢的机会 */
@@ -306,6 +311,15 @@ export const fightMethods = {
       // 劫纲里站到金这边的（劫宋纲、护金纲），不管输赢都算帮过金（负责人 2026-12-13）
       const jinM = !!MISSIONS[P[f.def].convoy!.m].jin;
       for (const k of jinM ? [f.def, ...f.defs] : [f.atk, ...f.atks]) this.markJinAid(k, jinM ? '帮着护送金纲' : '劫了宋纲');
+    }
+    if (f.kind === 'huobing') {
+      const how = (roll: number, parts: string[], tot: number) => `掷 ${roll}${parts.map((q) => `，${q}`).join('')}，共 ${tot}`;
+      this.beats.push({
+        t: 'fight', who: f.atk, atkWin, title: `火并王伦 · ${BOARD[f.tile!].name}`,
+        atk: { ids: [f.atk], label: '火并', roll: x, power: a, parts: aParts, ...this.shotOf(f.atk) },
+        def: { ids: [f.def], label: '守寨', roll: y, power: d, parts: dParts, ...this.shotOf(f.def) },
+      });
+      return this.resolveHuobing(f, atkWin, `${P[f.atk].name}${how(x, aParts, x + a)}；${P[f.def].name}${how(y, dParts, y + d)}`);
     }
     if (f.kind === 'seize') return this.resolveSeize(f, x + a - (y + d), x, y, a, d, aParts, dParts);
     if (f.kind === 'raid') return this.resolveRaid(f, x + a - (y + d), x, y, a, d, aParts, dParts);

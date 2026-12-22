@@ -31,6 +31,7 @@ export const ARRIVE: ((this: Fuweng, who: number) => StepResult)[] = [
   /* 20 宋江及时雨济困（负责人 2026-12-15） */ function (who) { return this.offerJiyu(who); },
   /* 21 宋江回梁山泊兑义气 */ function (who) { return this.offerFavor(who); },
   /* 22 杨志犒赏军汉 */ function (who) { return this.offerFeast(who); },
+  /* 23 林冲火并王伦（负责人 2026-12-22） */ function (who) { return this.offerHuobing(who); },
 ];
 /** 走完所有步骤（选完事以后不用再接着问了） */
 export const ARRIVE_STEPS = ARRIVE.length;

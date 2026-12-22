@@ -34,6 +34,7 @@ export const modalMethods = {
     if (p.hero === 'shiqian' && g.cur === p && s.owner[p.pos] === null && !g.mayOwn(g.s.turn, p.pos)) due.add('steal');
     if (ask?.kind === 'willow') due.add('willow');
     if (ask?.kind === 'zhen') due.add('zhen');
+    if (ask?.kind === 'huobing') due.add('huobing');
     if (ask?.kind === 'revenge') due.add('revenge');
     if (ask?.kind === 'drink') due.add('drink');
     if (ask?.kind === 'axe') due.add('axe');
