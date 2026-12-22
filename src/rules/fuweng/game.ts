@@ -30,7 +30,7 @@ import { fightMethods } from './fight.ts';
 
 import { fxMethods } from './fx.ts';
 
-import { CHAIJIN_BUILD_PER_STOP, CHAIJIN_GIFT, CHAIJIN_GIFT_BIG, heroOf, SONGJIANG_BONUS, SONGJIANG_PER_ROUND, startRep, JIAMA_MAX, WILLOW_MAX, WUYONG_MAX, WUYONG_REFILL_LAPS, WUYONG_REROLLS } from './heroes.ts';
+import { CHAIJIN_BUILD_PER_STOP, CHAIJIN_GIFT, CHAIJIN_GIFT_BIG, heroOf, SONGJIANG_BONUS, SONGJIANG_PER_ROUND, startRep, JIAMA_MAX, HOUSE_NIGHTS, WILLOW_MAX, WUYONG_MAX, WUYONG_REFILL_LAPS, WUYONG_REROLLS } from './heroes.ts';
 import { BAIL, JAILBREAK_P, lawMethods } from './law.ts';
 
 import { PROMPTS } from './prompts.ts';
@@ -71,6 +71,8 @@ export class Fuweng {
   passPath: number[] = [];
   /** 宋江这回合走过的格子（济困、回梁山泊兑义气用） */
   songPath: number[] = [];
+  /** 时迁这一步路过的格子（偷高级房用，停下以后才问） */
+  stealPath: number[] = [];
   /** 这一停已经连盖了几级 */
   builtHere = 0;
   /** 刚劫寨得手的地块：这回不交过路银 */
@@ -453,6 +455,7 @@ export class Fuweng {
     this.lastPath = this.advance(s.turn, steps);
     this.passPath = [...this.lastPath];
     this.songPath = s.players[s.turn].hero === 'songjiang' ? [...this.lastPath] : [];
+    this.stealPath = s.players[s.turn].hero === 'shiqian' ? [...this.lastPath] : [];
     this.borderToll(s.turn, from);
     this.passedJail = this.lastPath.includes(JAIL);
     this.passedDepots = inJk(this.s) ? this.lastPath.filter((i) => depotsOf(this.s, 'song').includes(i) || depotsOf(this.s, 'jin').includes(i)) : [];
@@ -566,6 +569,10 @@ export class Fuweng {
     if (p.hero === 'luzhishen' && (p.willow ?? 0) < WILLOW_MAX) {
       p.willow = WILLOW_MAX;
       this.log(`${p.name}回到梁山泊歇了口气，又攒足了倒拔垂杨柳的力气。`, who);
+    }
+    if (p.hero === 'shiqian' && (p.night ?? HOUSE_NIGHTS) < HOUSE_NIGHTS) {
+      p.night = HOUSE_NIGHTS;
+      this.log(`${p.name}回到梁山泊养足了精神，又能夜里出去偷 ${HOUSE_NIGHTS} 回高级房。`, who);
     }
     if (p.hero === 'daizong' && (p.jiama ?? 0) < JIAMA_MAX) {
       p.jiama = JIAMA_MAX;

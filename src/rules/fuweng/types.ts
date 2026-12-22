@@ -34,6 +34,8 @@ export interface Player {
   wit?: number;
   /** 戴宗四甲马（负责人 2026-12-10）：还能用几次一次掷 4 颗骰子；经过梁山泊补满，最多 1 次 */
   jiama?: number;
+  /** 时迁还能偷几回高级房（负责人 2026-12-21）；没有 = 满的 HOUSE_NIGHTS */
+  night?: number;
   /** 鲁智深倒拔垂杨柳还能用几次 */
   willow?: number;
   /** 宋江的义气（§15.42 及时雨，负责人 2026-12-15） */

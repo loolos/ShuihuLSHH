@@ -30,6 +30,8 @@ export const modalMethods = {
     if (ask?.kind === 'event' && ask.title === '贩私盐') due.add('smuggle');
     if (ask?.kind === 'event') due.add('choice');
     if (ask?.kind === 'steal') due.add('steal');
+    // 时迁头一回停在买不了的空州县，也说明偷房（负责人 2026-12-21）
+    if (p.hero === 'shiqian' && g.cur === p && s.owner[p.pos] === null && !g.mayOwn(g.s.turn, p.pos)) due.add('steal');
     if (ask?.kind === 'willow') due.add('willow');
     if (ask?.kind === 'zhen') due.add('zhen');
     if (ask?.kind === 'revenge') due.add('revenge');

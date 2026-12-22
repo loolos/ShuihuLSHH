@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { BIG_BOARD_V1, BIG_BOARD_V2, BOARD, BOUNTY_PER_STAR, BRIBE_COST, BUILD_COST, CARDS, CHARGES, dateOf, EVENTS, Fuweng, HERO_REP, HEROES, JAIL, leaderLulin, MISSIONS, missionTurns, SALT_PROFIT, UNLOCK, useBoard, type HeroId } from '../src/rules/fuweng/index.ts';
+import { BIG_BOARD_V1, BIG_BOARD_V2, BOARD, BOUNTY_PER_STAR, BRIBE_COST, BUILD_COST, HOUSE_NIGHTS, HOUSE_STEAL_CAP, HOUSE_STEAL_PCT, CARDS, CHARGES, dateOf, EVENTS, Fuweng, HERO_REP, HEROES, JAIL, leaderLulin, MISSIONS, missionTurns, SALT_PROFIT, UNLOCK, useBoard, type HeroId } from '../src/rules/fuweng/index.ts';
 import { declineAll, neutralRep, openAll, realHeroRep, realUnlock, seats, setupFuweng, tile, walk } from './fuweng-helpers.ts';
 
 setupFuweng();
@@ -507,6 +507,38 @@ describe('水浒大富翁 · 不置田产的好汉（负责人 2026-12-21）', (
     g.s.players[0].pos = camp;
     g.settle(0, false);
     expect(g.s.phase).toBe('buy');
+  });
+});
+
+describe('水浒大富翁 · 时迁偷高级房（负责人 2026-12-21）', () => {
+  it('路过、停下的别家酒楼以上州县能偷：每点偷过路银的四成（封顶），掷 1 失手官府 -1；偷一回用掉，经过梁山泊补满', () => {
+    for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) {
+      const g = new Fuweng({ seats: seats(['shiqian', 'songjiang']), rounds: 0, seed });
+      const [q, o] = g.s.players;
+      const towns = BOARD.map((t, i) => i).filter((i) => BOARD[i].kind === 'town');
+      const [a, b] = towns;
+      g.s.owner[a] = 1; g.s.level[a] = 3;
+      g.s.owner[b] = 1; g.s.level[b] = 2; // 酒肆不算高级房
+      o.cash = 100000;
+      q.pos = a; g.s.turn = 0;
+      (g as any).stealPath = [b];
+      expect(g.houseLoot(0, b)).toBe(0);
+      const per = g.houseLoot(0, a);
+      expect(per).toBe(Math.round(Math.min(g.inf(HOUSE_STEAL_CAP), g.rent(a, 7) * HOUSE_STEAL_PCT)));
+      expect(g.offerSteal(0)).toBe('ask');
+      g.s.phase = 'choice';
+      const keys = g.s.prompt!.options.map((x) => x.key);
+      expect(keys).toEqual([`h${a}`, 'no']);
+      const cash = q.cash, gov = q.rep.gov;
+      g.choose(0);
+      const got = q.cash - cash;
+      if (got === 0) expect(q.rep.gov).toBe(gov - 1);
+      else { expect(got % per).toBe(0); expect(got / per).toBeGreaterThanOrEqual(2); expect(q.rep.gov).toBe(gov); }
+      expect(q.night).toBe(HOUSE_NIGHTS - 1);
+      expect(g.houseLoot(0, a)).toBe(0);
+      g.passGo(0);
+      expect(q.night).toBe(HOUSE_NIGHTS);
+    }
   });
 });
 
