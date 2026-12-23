@@ -6,7 +6,8 @@ import type { Fuweng } from './game.ts';
 import { HERO_POWER, JOIN_LEAN } from './heroes.ts';
 import type { GameState, Player, Prompt, PromptRules } from './types.ts';
 import { inJk, JK_START, lotZone } from './zones.ts';
-import { SALT_FADE } from './salt.ts';
+import { SALT_FADE, SHANG_PORTS } from './salt.ts';
+import { repName } from './factions.ts';
 
 /** 满江红：金纲送到金战功、劫成纲记对面的战功（负责人 2026-12-13） */
 export const JIN_CONVOY_PTS = 3, ROB_CONVOY_PTS = 1;
@@ -33,11 +34,19 @@ export interface Mission {
   jin?: boolean;
   /** 金纲从金区起运（北运金帛） */
   fromJin?: boolean;
+  /** 商帮纲（满江红，负责人 2026-12-23）：谁都能接，不看宋廷、金国声望，可以穿过战区；送到商帮 +1，劫、误期动商帮声望 */
+  shang?: boolean;
+  /** 满江红前线军需（负责人 2026-12-23）：送到的那处战场（Front 的第一格） */
+  frontAt?: number;
   text: string;
 }
 
 /** 满江红（§15.43，负责人 2026-12-12）：靖康以后岁币纲是送给金人的「金纲」，劫、护、误期动金国声望；其余是宋纲，动宋廷（官府） */
-export const convoyRep = (s: GameState, m: Mission): Faction => (inJk(s) && m.jin ? 'jin' : 'gov');
+export const convoyRep = (s: GameState, m: Mission): Faction => (m.shang ? 'shang' : inJk(s) && m.jin ? 'jin' : 'gov');
+/** 满江红临时拼出来的纲（前线军需、商帮纲）的编号从这里起，存在 GameState.dyn 里 */
+export const DYN_BASE = 1000;
+/** 纲的编号 → 纲：固定的在 MISSIONS，临时拼的在 s.dyn */
+export const missionOf = (s: GameState, ref: number): Mission => (ref >= DYN_BASE ? s.dyn![ref - DYN_BASE] : MISSIONS[ref]);
 /** 这一轮有没有人托这趟纲 */
 export const missionOpen = (m: Mission, round: number, s?: GameState) => (!m.fromRound || round >= m.fromRound) && (!m.untilRound || round <= m.untilRound) && (!s || missionZoneOk(s, m));
 
@@ -81,7 +90,8 @@ export const MISSIONS: Mission[] = [
   },
   // 靖康以后（§15.43）：花石纲、生辰纲停了，改送前线军饷，送到了金国 -1、金兵南下推迟一个月
   {
-    name: '前线军饷', from: '无为军', to: '东京', reward: 500, turns: 3, fromRound: JK_START, front: true,
+    // 负责人 2026-12-23：前线军需改成临时拼的（frontMissions），这趟不再开；留着是为了旧存档的编号
+    name: '前线军饷', from: '无为军', to: '东京', reward: 500, turns: 3, fromRound: JK_START, untilRound: JK_START - 1, front: true,
     text: '江南的粮饷钱帛运去东京前线，宗泽、岳飞这些守将就指望它守住城池。',
   },
   // 满江红（负责人 2026-12-12：纲的种类跟着变）：宋纲起止都不能在金区，金纲送到金区；东京丢了就换江防的纲
@@ -90,12 +100,12 @@ export const MISSIONS: Mission[] = [
     text: '建炎南渡，朝廷的府库、档册、宗室家眷装车南下，从东京一路护送到江南。',
   },
   {
-    name: '江防军需', from: '揭阳镇', to: '无为军', reward: 500, turns: 2, fromRound: JK_START, front: true,
+    name: '江防军需', from: '揭阳镇', to: '无为军', reward: 500, turns: 2, fromRound: JK_START, untilRound: JK_START - 1, front: true,
     text: '金兵搜山检海以后，朝廷沿江设防，韩世忠、岳飞的水陆兵马等着这批军器粮草。',
   },
   {
     // 负责人 2026-12-12：加一趟短的金纲，北边头几处一丢就有
-    name: '燕山军需', from: '蓟州', to: '曾头市', reward: 300, turns: 1, fromRound: JK_START, jin: true, fromJin: true,
+    name: '燕山军需', from: '蓟州', to: '曾头市', reward: 300, turns: 1, fromRound: JK_START, untilRound: JK_START - 1, jin: true, fromJin: true,
     text: '金兵从燕山府往南边的营寨运粮草、军械，路不远，金人肯出赏钱雇人押送。是「金纲」：送到了金国 +1、宋廷 -1；劫纲、护纲、误期动的都是金国声望。',
   },
   {
@@ -153,31 +163,92 @@ export const YZ_PAY = 0.7;
 /** 官府 +4 朝中有人：别人送到多给五成，杨志只多给两成（负责人 2026-12-22） */
 export const YZ_GOV_BONUS = 1.2;
 
+/**
+ * 满江红临时拼的纲（负责人 2026-12-23：前线军需不设固定地点；另开商帮纲）：
+ * 前线军需从自家区（宋区 / 金区）的州县送到正开着的一处战场，往前 DYN_MIN–DYN_MAX 格、挑最接近 DYN_AIM 的；
+ * 商帮纲从酒店或商埠送到往前 DYN_MIN–DYN_MAX 格的随便一处州县，可以穿过战区。赏银按路程。
+ */
+export const DYN_MIN = 6, DYN_MAX = 20, DYN_AIM = 12;
+export const FRONT_PAY_BASE = 150, FRONT_PAY_STEP = 25, SHANG_PAY_BASE = 120, SHANG_PAY_STEP = 25;
+/** 前线军需送到，那处战场记几点战功 */
+export const FRONT_SUPPLY_PTS = 3;
+/** 临时拼的纲停下时有人托的机会（固定的纲五成；临时的几乎处处都有，少给点；杨志照 YZ_MISSION_P） */
+export const DYN_OFFER_P = 0.3;
+
+const fwd = (a: number, b: number) => (b - a + BOARD.length) % BOARD.length;
+
+/** 站在 at 这格能拼出来的临时纲 */
+export function dynMissionsAt(s: GameState, at: number, rand: () => number): Mission[] {
+  if (!inJk(s)) return [];
+  const t = BOARD[at], out: Mission[] = [];
+  const z = lotZone(s, at);
+  if (t.kind === 'town' && (z === 'song' || z === 'jin') && s.fronts?.length) {
+    const opts = s.fronts.map((f) => f.tiles[0]).filter((ft) => fwd(at, ft) >= DYN_MIN && fwd(at, ft) <= DYN_MAX);
+    if (opts.length) {
+      const ft = opts.sort((a, b) => Math.abs(fwd(at, a) - DYN_AIM) - Math.abs(fwd(at, b) - DYN_AIM))[0], d = fwd(at, ft), jin = z === 'jin';
+      out.push({
+        name: jin ? '金营粮草' : '前线军需', from: t.name, to: BOARD[ft].name, reward: FRONT_PAY_BASE + FRONT_PAY_STEP * d, turns: 0, frontAt: ft, ...(jin ? { jin: true } : { front: true }),
+        text: jin ? `金兵在${BOARD[ft].name}一带打仗，从${t.name}征了粮草军械，雇人押去前线。是「金纲」：送到了金国 +1、宋廷 -1，那处战场金战功 +${FRONT_SUPPLY_PTS}；劫纲、护纲、误期动的都是金国声望。` : `${BOARD[ft].name}一带正在打仗，${t.name}凑了一批粮饷军器送去前线。送到了宋廷 +1、商帮 +1、金国 -1，那处战场宋战功 +${FRONT_SUPPLY_PTS}。`,
+      });
+    }
+  }
+  if (t.kind === 'inn' || SHANG_PORTS.includes(t.name)) {
+    const towns = BOARD.map((b, i) => i).filter((i) => BOARD[i].kind === 'town' && fwd(at, i) >= DYN_MIN && fwd(at, i) <= DYN_MAX);
+    if (towns.length) {
+      const to = towns[Math.floor(rand() * towns.length)], d = fwd(at, to);
+      out.push({
+        name: '商帮货纲', from: t.name, to: BOARD[to].name, reward: SHANG_PAY_BASE + SHANG_PAY_STEP * d, turns: 0, shang: true,
+        text: '兵荒马乱，客商不敢自己上路，商帮凑了一批货雇人押送。谁都能接，不看宋廷、金国的声望，也能穿过打仗的地方；送到了商帮 +1，被劫或误期商帮 -1。',
+      });
+    }
+  }
+  return out;
+}
+
 export const convoyMethods = {
   /** 在接镖的地方：没押着纲、没被通缉，七成机会有人托你押运 */
   offerMission(this: Fuweng, who: number): 'go' | 'ask' {
     const p = this.s.players[who], names = this.yzMissionTiles(who), yz = p.hero === 'yangzhi';
     // 同一地有几趟纲能接时随机挑一趟（负责人 2026-12-19：杨志路过接纲的地方也能接，次次有人托）
     const refs = MISSIONS.map((m, k) => k).filter((k) => names.includes(MISSIONS[k].from) && missionOpen(MISSIONS[k], this.s.round, this.s));
-    const ref = refs.length ? refs[Math.floor(this.rand() * refs.length)] : -1;
+    // 满江红临时拼的纲（负责人 2026-12-23）：前线军需、商帮纲
+    // 杨志路过就能接的只是固定的纲；临时拼的处处都有，他也要停下才接（2026-12-23 试打：路过也接，满江红直接开局他平均名次 3.25）
+    const dyn = p.convoy || !this.open('convoy') ? [] : dynMissionsAt(this.s, p.pos, () => this.rand());
+    const pick = Math.floor(this.rand() * (refs.length + dyn.length));
     // 负责人 2026-12-06：李逵不押运，只劫纲
-    if (!this.open('convoy') || ref < 0 || p.convoy || p.hero === 'likui' || this.rand() >= (yz ? YZ_MISSION_P : 0.5)) return 'go';
-    const m = MISSIONS[ref];
-    // 被通缉的不托付（负责人 2026-12-12：满江红里宋纲看宋廷的通缉，金纲看金兵的通缉）
-    if (this.sideCharge(who, convoyRep(this.s, m) === 'jin' ? 'jin' : 'song').stars) return 'go';
+    if (!this.open('convoy') || refs.length + dyn.length === 0 || p.convoy || p.hero === 'likui') return 'go';
+    const isDyn = pick >= refs.length;
+    if (this.rand() >= (yz ? YZ_MISSION_P : isDyn ? DYN_OFFER_P : 0.5)) return 'go';
+    const m = isDyn ? dyn[pick - refs.length] : MISSIONS[refs[pick]];
+    // 被通缉的不托付（负责人 2026-12-12：满江红里宋纲看宋廷的通缉，金纲看金兵的通缉）；商帮纲谁都能接
+    if (!m.shang && this.sideCharge(who, convoyRep(this.s, m) === 'jin' ? 'jin' : 'song').stars) return 'go';
     // 金纲要金国声望不为负才肯托付（负责人 2026-12-12）
     if (convoyRep(this.s, m) === 'jin' && p.rep.jin < 0) return 'go';
+    const ref = isDyn ? this.addDyn(m) : refs[pick];
+    const cr = convoyRep(this.s, m), gain = m.shang ? '商帮 +1' : cr === 'jin' ? '金国 +1、宋廷 -1' : `官府 +1、商帮 +1${m.frontAt !== undefined ? '、金国 -1' : ''}`;
     const options = [{ key: 'self', label: '自己押运' }, { key: 'no', label: '不接' }];
     if (p.cash >= this.inf(GUARD_COST)) options.unshift({ key: 'guard', label: `雇镖师押运（${this.inf(GUARD_COST)} 两，比武 +${GUARD_POWER}）` });
     return this.ask({
       kind: 'mission', who, ref, title: `押运${this.mName(m)}`,
-      text: `${m.text}从${m.from}送到${m.to}${m.via ? `（要先取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${Math.round(this.missionPay(m) * (yz ? YZ_PAY : 1))} 两${yz ? '（押纲是本职，只给七成）' : ''}${m.yin && this.open('salt') ? `、盐引 ${m.yin} 张` : ''}，${convoyRep(this.s, m) === 'jin' ? '金国 +1、宋廷 -1' : '官府 +1、商帮 +1'}。路上别家可能劫纲；纲被劫走或误了期限，都罚 ${this.inf(MISSION_FINE)} 两、${convoyRep(this.s, m) === 'jin' ? '金国' : '官府'} -1。`,
+      text: `${m.text}从${m.from}送到${m.to}${m.via ? `（要先取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${Math.round(this.missionPay(m) * (yz ? YZ_PAY : 1))} 两${yz ? '（押纲是本职，只给七成）' : ''}${m.yin && this.open('salt') ? `、盐引 ${m.yin} 张` : ''}，${gain}${m.frontAt !== undefined ? `，那处战场${m.jin ? '金' : '宋'}战功 +${FRONT_SUPPLY_PTS}` : ''}。路上别家可能劫纲；纲被劫走或误了期限，都罚 ${this.inf(MISSION_FINE)} 两、${repName(cr, this.s)} -1。`,
       options,
     });
   },
 
+  /** 临时拼的纲存进 s.dyn，占一个没人用的空位（押着的、正在问的、排队要问的都算在用） */
+  addDyn(this: Fuweng, m: Mission): number {
+    const s = this.s, used = new Set<number>();
+    s.players.forEach((p) => p.convoy && used.add(p.convoy.m));
+    for (const pr of [s.prompt, ...(s.queue ?? [])]) if (pr && pr.kind === 'mission' && pr.ref !== undefined) used.add(pr.ref);
+    const dyn = (s.dyn ??= []);
+    let k = dyn.findIndex((_, i) => !used.has(DYN_BASE + i));
+    if (k < 0) k = dyn.length;
+    dyn[k] = m;
+    return DYN_BASE + k;
+  },
+
   takeMission(this: Fuweng, who: number, ref: number, guard: boolean): void {
-    const p = this.s.players[who], m = MISSIONS[ref];
+    const p = this.s.players[who], m = missionOf(this.s, ref);
     if (guard && p.cash >= this.inf(GUARD_COST)) this.cash(who, -this.inf(GUARD_COST));
     else guard = false;
     p.convoy = { m: ref, left: missionTurns(m) + 1, via: false, guard };
@@ -188,12 +259,12 @@ export const convoyMethods = {
   /** 押运还剩几回合（显示用） */
   convoyLeft(this: Fuweng, who: number): number {
     const c = this.s.players[who].convoy;
-    return c ? Math.min(c.left, missionTurns(MISSIONS[c.m])) : 0;
+    return c ? Math.min(c.left, missionTurns(missionOf(this.s, c.m))) : 0;
   },
 
   /** 押运的走到一格：过了生辰纲的黄泥冈（七星聚义可能来劫）、到了地方就交差 */
   convoyStep(this: Fuweng, who: number, flush: () => void): void {
-    const p = this.s.players[who], c = p.convoy!, m = MISSIONS[c.m], name = BOARD[p.pos].name;
+    const p = this.s.players[who], c = p.convoy!, m = missionOf(this.s, c.m), name = BOARD[p.pos].name;
     if (m.via && !c.via && name === m.via) {
       c.via = true;
       if (this.rand() < NPC_ROB_P) {
@@ -209,7 +280,7 @@ export const convoyMethods = {
   },
 
   npcRob(this: Fuweng, who: number): void {
-    const p = this.s.players[who], c = p.convoy!, m = MISSIONS[c.m];
+    const p = this.s.players[who], c = p.convoy!, m = missionOf(this.s, c.m);
     const parts: string[] = [];
     if (HERO_POWER[p.hero]) parts.push(`本事 +${HERO_POWER[p.hero]}`);
     if (c.guard) parts.push(`镖师 +${GUARD_POWER}`);
@@ -246,19 +317,26 @@ export const convoyMethods = {
   },
 
   deliver(this: Fuweng, who: number): void {
-    const p = this.s.players[who], c = p.convoy!, m = MISSIONS[c.m];
+    const p = this.s.players[who], c = p.convoy!, m = missionOf(this.s, c.m);
     p.convoy = null;
     const yz = p.hero === 'yangzhi', govMul = p.rep.gov >= REP_TOP ? (yz ? YZ_GOV_BONUS : 1.5) : 1;
     const reward = Math.round(this.missionPay(m) * govMul * (yz ? YZ_PAY : 1));
     this.event(who, `${this.mName(m)}送到`, `${p.name}把${this.mName(m)}平安送到${m.to}，领赏银 ${reward} 两${p.rep.gov >= REP_TOP ? (yz ? '（朝中有人，多给两成）' : '（朝中有人，多给五成）') : ''}${p.hero === 'yangzhi' ? '（押纲是本职，只给七成）' : ''}${m.yin && this.open('salt') ? `，另给盐引 ${m.yin} 张` : ''}。`);
     this.cash(who, reward);
     if (m.yin && this.open('salt')) p.yin = Math.min(this.yinMax(who), p.yin + m.yin);
+    // 商帮纲：只动商帮声望（负责人 2026-12-23）
+    if (m.shang) {
+      this.repFx(who, 'shang', 1);
+      return;
+    }
+    // 前线军需送到那处战场：战功都记在那里；那处已经打完就平分给各处（负责人 2026-12-23）
+    const front = m.frontAt !== undefined ? this.s.fronts?.find((f) => f.tiles.includes(m.frontAt!)) : undefined;
     if (inJk(this.s) && m.jin) {
       // 靖康以后金纲（岁币纲、北运金帛）是给金人的（§15.43）：金国 +1、宋廷 -1
       this.repFx(who, 'jin', 1);
       this.repFx(who, 'gov', -1);
       // 负责人 2026-12-13：金纲送到也记金战功
-      if (this.s.fronts?.length) this.log(`${p.name}送到的${this.mName(m)}充了金营军资，${this.heroWar('jin', JIN_CONVOY_PTS, who)}。`);
+      if (this.s.fronts?.length) this.log(`${p.name}送到的${this.mName(m)}充了金营军资，${this.heroWar('jin', m.frontAt !== undefined ? FRONT_SUPPLY_PTS : JIN_CONVOY_PTS, who, front)}。`);
       return;
     }
     this.repFx(who, 'gov', 1);
@@ -266,7 +344,7 @@ export const convoyMethods = {
     if (m.front) {
       // 前线军饷送到：金国 -1，最急的战区宋军多撑 2 个月（§15.43）
       this.repFx(who, 'jin', -1);
-      if (this.s.fronts?.length) this.log(`${p.name}送到的军饷到了前线宋军手里，${this.heroWar('song', 3, who)}。`);
+      if (this.s.fronts?.length) this.log(`${p.name}送到的军饷到了前线宋军手里，${this.heroWar('song', FRONT_SUPPLY_PTS, who, front)}。`);
     }
   },
 };
@@ -280,7 +358,7 @@ export const convoyPrompts: PromptRules = {
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
       const s = this.s;
       if (key === 'no') return 0;
-      const m = MISSIONS[pr.ref!];
+      const m = missionOf(this.s, pr.ref!);
       const odds = 1 - (m.via ? 0.25 : 0.1);
       const v = odds * (this.missionPay(m) * (p.hero === 'yangzhi' ? YZ_PAY : 1) + (m.yin ?? 0) * this.saltPrice + 35) - (1 - odds) * (this.inf(MISSION_FINE) + 60) - 80;
       return key === 'guard' ? v + 60 - this.inf(GUARD_COST) * (p.cash < 400 ? 2 : 1) : v;
@@ -297,7 +375,7 @@ export const convoyPrompts: PromptRules = {
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
       const P = this.s.players;
       if (key === 'no') return 0;
-      const m = MISSIONS[P[pr.other!].convoy!.m];
+      const m = missionOf(this.s, P[pr.other!].convoy!.m);
       const w = this.fightOdds({ kind: 'convoy', def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0, ranged: pr.ranged });
       return w * this.missionPay(m) * (LOOT_SHARE + LEADER_SHARE) - (1 - w) * this.inf(ROB_FINE) + this.repValue(who, convoyRep(this.s, m), -1) + (w > 0.4 ? this.repValue(who, 'lulin', leaderLulin(m.reward)) : 0) - (1 - w) * 0.3 * 120;
     },
@@ -317,7 +395,7 @@ export const convoyPrompts: PromptRules = {
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
       const s = this.s, P = s.players;
       if (key === 'no') return 0;
-      const f = s.fight!, m = MISSIONS[P[f.def].convoy!.m];
+      const f = s.fight!, m = missionOf(this.s, P[f.def].convoy!.m);
       const lean = JOIN_LEAN[p.hero] ?? 0;
       if (key === 'atk') {
         const w = this.fightOdds({ ...f, atks: [...f.atks, who] });
@@ -337,7 +415,7 @@ export const convoyPrompts: PromptRules = {
       const s = this.s, P = s.players;
       if (key === 'troops' && s.fight) {
         s.fight.troops = true;
-        const f = convoyRep(s, MISSIONS[P[who].convoy!.m]);
+        const f = convoyRep(s, missionOf(this.s, P[who].convoy!.m));
         this.log(`${P[who].name}托${f === 'jin' ? '金营派兵' : '官府调兵'}接应押运。`, who);
         this.repFx(who, f, -TROOP_COST);
       }
@@ -345,7 +423,7 @@ export const convoyPrompts: PromptRules = {
     ai(this: Fuweng, pr: Prompt, key: string, who: number, p: Player): number {
       const s = this.s;
       if (key !== 'troops') return 0;
-      const f = s.fight!, m = MISSIONS[p.convoy!.m];
+      const f = s.fight!, m = missionOf(this.s, p.convoy!.m);
       const dw = this.fightOdds(f) - this.fightOdds({ ...f, troops: true });
       return dw * (this.missionPay(m) + this.inf(MISSION_FINE) + 70) + this.repValue(who, convoyRep(s, m), -TROOP_COST);
     },

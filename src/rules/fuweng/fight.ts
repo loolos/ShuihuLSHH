@@ -5,9 +5,9 @@ import { ARRIVE_STEPS } from './arrive.ts';
 
 import { BOARD, MAX_LEVEL } from './board.ts';
 
-import { CARRIER_POWER, CARRIER_POWER_BIG, GUARD_POWER, HELP_BONUS, HELP_FEE, HELP_POWER, JOIN_NEAR, JOIN_NEAR_FROM, LEADER_SHARE, leaderLulin, LOOT_SHARE, convoyRep, MISSION_FINE, ROB_CONVOY_PTS, MISSIONS, ROB_FINE, ROB_JAIL_DIFF } from './convoy.ts';
+import { CARRIER_POWER, CARRIER_POWER_BIG, GUARD_POWER, HELP_BONUS, HELP_FEE, HELP_POWER, JOIN_NEAR, JOIN_NEAR_FROM, LEADER_SHARE, leaderLulin, LOOT_SHARE, missionOf, convoyRep, MISSION_FINE, ROB_CONVOY_PTS, MISSIONS, ROB_FINE, ROB_JAIL_DIFF } from './convoy.ts';
 
-import { REP_TOP, TROOP_COST, TROOP_POWER, TROOP_REP } from './factions.ts';
+import { repName, REP_TOP, TROOP_COST, TROOP_POWER, TROOP_REP } from './factions.ts';
 import type { Fuweng } from './game.ts';
 
 import { ARROW_POWER, ARROW_RANGE, AXE_FAIL, AXE_PCT, HERO_POWER, LU_HELP_POWER, RUAN_LAND_POWER, RUAN_NEAR, RUAN_ROB_POWER, RUAN_WATER, RUAN_WATER_POWER, REVENGE_FAIL, REVENGE_MUL, ZHEN_RANGE } from './heroes.ts';
@@ -87,11 +87,11 @@ export const fightMethods = {
       // 负责人 2026-12-19：杨志不劫纲
       if (!me.convoy && q.convoy && !arrowOnly && me.hero !== 'yangzhi') {
         const carrier = j, robber = who;
-        const c = s.players[carrier].convoy!, m = MISSIONS[c.m];
+        const c = s.players[carrier].convoy!, m = missionOf(this.s, c.m);
         const fc: Fight = { kind: 'convoy', def: carrier, atk: robber, defs: [], atks: [], resume: 0, at: 0, ranged };
         const pc = Math.round(this.fightOdds(fc) * 100);
         // 满江红里说清楚劫的是哪边的纲（负责人 2026-12-12）
-        const cn = convoyRep(s, m) === 'jin' ? '金国' : '官府', whose = !inJk(s) ? '' : m.jin ? '劫金纲是跟金人作对（帮宋）。' : '劫宋纲是跟宋廷作对（帮金）。';
+        const cn = repName(convoyRep(s, m), s), whose = !inJk(s) ? '' : m.shang ? '劫商帮纲是得罪商帮。' : m.jin ? '劫金纲是跟金人作对（帮宋）。' : '劫宋纲是跟宋廷作对（帮金）。';
         return this.ask({
           kind: 'convoy', who: robber, other: carrier, ranged,
           title: `撞上${this.mName(m)}`,
@@ -208,7 +208,7 @@ export const fightMethods = {
       if (P[f.def].convoy?.guard) add(dParts, '镖师', GUARD_POWER);
       if (f.troops) add(dParts, '调兵护纲', TROOP_POWER);
       // 负责人 2026-12-13：沦陷战里金纲有金兵押运，不论声望 +1
-      if (inJk(this.s) && !this.s.stale && P[f.def].convoy && MISSIONS[P[f.def].convoy!.m].jin) add(dParts, '金兵押运', JIN_ESCORT);
+      if (inJk(this.s) && !this.s.stale && P[f.def].convoy && missionOf(this.s, P[f.def].convoy!.m).jin) add(dParts, '金兵押运', JIN_ESCORT);
       if (P[f.def].rep.gov >= 2) add(dParts, '官府派兵接应', 1);
       // 负责人 2026-12-06：押运的商帮 +4 以上也 +1（纲里也有商货，客商盼世道太平）
       if (this.shangAt(f.def) >= REP_TOP) add(dParts, '商帮雇人护纲', 1);
@@ -252,10 +252,11 @@ export const fightMethods = {
 
   /** 劫纲开打前问其他人帮哪边（排队，一人一问） */
   queueJoin(this: Fuweng): void {
-    const s = this.s, f = s.fight!, m = MISSIONS[s.players[f.def].convoy!.m];
+    const s = this.s, f = s.fight!, m = missionOf(this.s, s.players[f.def].convoy!.m);
     // 官府 +2 以上：押运的可以用掉 1 点官府人情调兵护纲（负责人 2026-12-05；先定 +1，嫌电脑次次都用改 +2）
     const D = s.players[f.def], cr = convoyRep(s, m), jinC = cr === 'jin';
-    if (D.rep[cr] >= TROOP_REP && !D.out && this.open('power')) {
+    // 商帮纲不能调兵（商帮 +4 另有雇人护纲）
+    if (cr !== 'shang' && D.rep[cr] >= TROOP_REP && !D.out && this.open('power')) {
       s.queue!.push({
         kind: 'troops', who: f.def, other: f.atk, resume: ARRIVE_STEPS, at: -1,
         title: `${s.players[f.atk].name}要劫你的${this.mName(m)}`,
@@ -309,7 +310,7 @@ export const fightMethods = {
     this.raidLulin = null;
     if (convoy && inJk(s)) {
       // 劫纲里站到金这边的（劫宋纲、护金纲），不管输赢都算帮过金（负责人 2026-12-13）
-      const jinM = !!MISSIONS[P[f.def].convoy!.m].jin;
+      const jinM = !!missionOf(this.s, P[f.def].convoy!.m).jin;
       for (const k of jinM ? [f.def, ...f.defs] : [f.atk, ...f.atks]) this.markJinAid(k, jinM ? '帮着护送金纲' : '劫了宋纲');
     }
     if (f.kind === 'huobing') {
@@ -325,7 +326,7 @@ export const fightMethods = {
     if (f.kind === 'raid') return this.resolveRaid(f, x + a - (y + d), x, y, a, d, aParts, dParts);
     this.beats.push({
       t: 'fight', who: f.atk, atkWin,
-      title: convoy ? `劫${MISSIONS[P[f.def].convoy!.m].name}` : f.kind === 'revenge' ? '有仇必报' : f.kind === 'axe' ? '双斧开路' : f.kind === 'zhen' ? '拳打镇关西' : `悬赏拿人（通缉${'★'.repeat(this.wanted(f.def))}）`,
+      title: convoy ? `劫${missionOf(this.s, P[f.def].convoy!.m).name}` : f.kind === 'revenge' ? '有仇必报' : f.kind === 'axe' ? '双斧开路' : f.kind === 'zhen' ? '拳打镇关西' : `悬赏拿人（通缉${'★'.repeat(this.wanted(f.def))}）`,
       atk: { ids: [f.atk, ...f.atks], label: convoy ? '劫纲' : f.kind === 'revenge' ? '寻仇' : f.kind === 'axe' ? '抡斧' : f.kind === 'zhen' ? '出头' : '拿人', roll: x, power: a, parts: aParts, ...this.shotOf(f.atk) },
       def: { ids: [f.def, ...f.defs], label: convoy ? '护送' : f.kind === 'revenge' ? '仇家' : f.kind === 'axe' || f.kind === 'zhen' ? '挨打' : '被通缉', roll: y, power: d, parts: dParts, ...this.shotOf(f.def) },
     });
@@ -333,7 +334,7 @@ export const fightMethods = {
     const sum = (parts: string[]) => parts.reduce((t, x) => t + Number(x.split(' ').pop()), 0);
     const score = `${side(f.atk, f.atks)}${how(x, aParts)}；${side(f.def, f.defs)}${how(y, dParts)}`;
     if (f.kind === 'convoy') {
-      const c = P[f.def].convoy!, m = MISSIONS[c.m], cr = convoyRep(s, m);
+      const c = P[f.def].convoy!, m = missionOf(this.s, c.m), cr = convoyRep(s, m);
       if (atkWin) {
         const robbers = [f.atk, ...f.atks], loot = Math.round(this.missionPay(m) * LOOT_SHARE), share = Math.floor(loot / robbers.length);
         const extra = Math.round(this.missionPay(m) * LEADER_SHARE);

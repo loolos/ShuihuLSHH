@@ -236,13 +236,14 @@ export const EVENTS: PlaceEvent[] = [
   { at: ['二龙山', '桃花山', '少华山'], hero: 'luzhishen', p: 0.6, from: JK_END_OLD + 1, board: 'big', title: '义军上山', text: '北边逃来的乡兵听说花和尚在山上，纷纷来投，一起抗金，带来 300 两的粮草。绿林 +1。', fx: [{ t: 'gain', n: 300 }, rep('lulin', 1)] },
   { at: ['东京', '大名府', '孟州'], hero: 'luzhishen', p: 0.5, from: JK_END_OLD + 1, board: 'big', when: ['loyal'], title: '禅杖打金兵', text: '鲁智深抡起禅杖，把城里抢掠的一伙金兵打得四散，百姓凑了 250 两谢他。宋廷 +1。', fx: [{ t: 'gain', n: 250 }, rep('gov', 1)] },
   // 负责人 2026-12-14：鲁智深满江红开局偏弱，再加几件好事
-  { at: ['青州', '华州', '揭阳镇'], hero: 'luzhishen', p: 0.5, from: JK_END_OLD + 1, board: 'big', title: '施粥救难', text: '鲁智深在城外支起大锅给逃难的百姓施粥，乡绅们敬他是条好汉，凑了 200 两给他。', fx: [{ t: 'gain', n: 200 }] },
-  { at: ['史家村', '少华山', '曾头市'], hero: 'luzhishen', p: 0.5, from: JK_END_OLD + 1, board: 'big', title: '五台山旧识', text: '五台山智真长老的徒弟南下化缘，路上遇见鲁智深，把化来的 180 两托他转给义军。绿林 +1。', fx: [{ t: 'gain', n: 180 }, rep('lulin', 1)] },
-  { at: ['阳谷县', '景阳冈', '孟州'], hero: 'luzhishen', p: 0.5, from: JK_END_OLD + 1, board: 'big', title: '禅杖护寺', text: '一伙溃兵要抢寺院，鲁智深横着禅杖守在山门，溃兵不敢进。长老谢他 220 两。', fx: [{ t: 'gain', n: 220 }] },
   { at: ['江州', '无为军', '揭阳镇'], hero: 'ruan', p: 0.35, from: JK_END_OLD + 1, board: 'big', title: '黄天荡', text: '金兵北撤到江上，阮家兄弟驾小船在芦苇荡里截住几条粮船，夺下 300 两的财货。宋廷 +1。', fx: [{ t: 'gain', n: 300 }, rep('gov', 1)] },
   // 负责人 2026-12-21：时迁改成偷高级房以后八家长局偏强
   { at: ['孟州', '华州', '江州'], hero: 'shiqian', p: 0.2, from: 37, board: 'big', title: '夜盗失风', text: '时迁夜里翻进大户的高楼，被护院的庄客一索捆翻送了官，吃了一顿板子，花 300 两才放出来，歇一回合。官府 -1。', fx: [{ t: 'pay', n: 300 }, rep('gov', -1), { t: 'skip' }] },
   { at: ['东京', '大名府'], hero: 'shiqian', p: 0.6, from: 37, board: 'big', title: '雁翎甲事发', text: '徐宁家丢雁翎甲的案子追到了时迁头上，官府四处画影图形，他躲了几个月，花了 300 两打点。官府 -1。', fx: [{ t: 'pay', n: 300 }, rep('gov', -1)] },
+  // 负责人 2026-12-23：满江红里鲁智深、时迁偏强（不买州县的两位），去掉鲁智深三件得钱的事，时迁加两件晦气事
+  { at: ['东京', '大名府', '孟州', '江州'], hero: 'luzhishen', p: 0.5, from: JK_END_OLD + 1, board: 'big', title: '寺院被焚', text: '金兵一路烧杀，鲁智深挂单的寺院也被烧了，他拿出身边的银子帮着长老安顿僧众，花了 250 两。', fx: [{ t: 'pay', n: 250 }] },
+  { at: ['青州', '登州', '沧州', '蓟州'], hero: 'shiqian', p: 0.5, from: JK_END_OLD + 1, board: 'big', title: '兵荒马乱销不了赃', text: '兵荒马乱，城里的当铺、解库都关了门，时迁手里的赃物没处出手，只好贱价卖给过路的贩子，折了 250 两。', fx: [{ t: 'pay', n: 250 }] },
+  { at: ['华州', '高唐州', '阳谷县'], hero: 'shiqian', p: 0.5, from: JK_END_OLD + 1, board: 'big', title: '偷到乱兵头上', text: '时迁夜里摸进一处营寨，偷的竟是一伙乱兵，被追了几十里才脱身，丢了 200 两，歇一回合。', fx: [{ t: 'pay', n: 200 }, { t: 'skip' }] },
   { at: ['祝家庄'], hero: 'likui', p: 0.05, title: '扈家庄滥杀', text: '李逵杀得性起，连已经归顺的扈家庄一门老小也砍了，宋江大怒，罚他赔 120 两，官府 -1。', fx: [{ t: 'pay', n: 120 }, rep('gov', -1)] },
   // 阮氏三雄（负责人 2026-12-09）
   { at: ['石碣村'], hero: 'ruan', p: 0.6, board: 'small', title: '石碣村打渔', text: '阮家兄弟回到石碣村，三只小船撒网打鱼，卖了 80 两。', fx: [{ t: 'gain', n: 80 }] },

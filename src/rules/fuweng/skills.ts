@@ -3,7 +3,7 @@
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
 import { BOARD, levelCost, levelName } from './board.ts';
 import type { Fuweng } from './game.ts';
-import { AXE_FAIL, AXE_PCT, BREAK_NEED, DRINK_COST, DRUNK_MAX, GRUDGE_MAX, GRUDGE_ROUNDS, HERO_POWER, HOUSE_NIGHTS, HOUSE_STEAL_CAP, HOUSE_STEAL_FAIL, HOUSE_STEAL_LIST, HOUSE_STEAL_MIN, HOUSE_STEAL_PCT, RAZE_P, RAZE_PAY, RESCUE_FEE, RESCUE_NEED, RESCUE_NEED_EACH, REVENGE_FAIL, REVENGE_MUL, STEAL_FRONT_PCT, STEAL_PCT, WILLOW_NEED, ZHEN_FAIL, ZHEN_PCT } from './heroes.ts';
+import { AXE_FAIL, AXE_PCT, BREAK_NEED, DRINK_COST, DRUNK_MAX, GRUDGE_MAX, GRUDGE_ROUNDS, HERO_POWER, HOUSE_NIGHTS, HOUSE_STEAL_CAP, HOUSE_STEAL_FAIL, HOUSE_STEAL_LIST, HOUSE_STEAL_MIN, HOUSE_STEAL_PCT, RAZE_P, RAZE_PAY, RESCUE_FEE, RESCUE_NEED, RESCUE_NEED_EACH, REVENGE_FAIL, REVENGE_MUL, STEAL_FRONT_PCT, STEAL_PCT, WILLOW_NEED, ZHEN_FAIL, ZHEN_PCT, JK_ZHEN_PCT, JK_HOUSE_MUL } from './heroes.ts';
 import type { Fight } from './types.ts';
 import type { HeroId } from './heroes.ts';
 import type { Player, Prompt, PromptRules } from './types.ts';
@@ -94,7 +94,7 @@ export const skillMethods = {
   houseLoot(this: Fuweng, who: number, i: number): number {
     const s = this.s, p = s.players[who], o = s.owner[i];
     if (p.hero !== 'shiqian' || BOARD[i].kind !== 'town' || o === null || o === who || s.players[o].out || s.level[i] < HOUSE_STEAL_MIN || this.isSealed(i) || s.players[o].cash <= 0 || (p.night ?? HOUSE_NIGHTS) <= 0) return 0;
-    return Math.max(1, Math.round(Math.min(this.inf(HOUSE_STEAL_CAP), this.rent(i, 7) * HOUSE_STEAL_PCT)));
+    return Math.max(1, Math.round(Math.min(this.inf(HOUSE_STEAL_CAP), this.rent(i, 7) * HOUSE_STEAL_PCT * (inJk(this.s) ? JK_HOUSE_MUL : 1))));
   },
 
   /** 李逵劫法场（负责人 2026-12-06）：走过或停在牢城营，可以杀进去劫出一家坐牢的 */
@@ -141,6 +141,11 @@ export const skillMethods = {
   },
 
   /** 鲁智深拳打镇关西（负责人 2026-12-21）的对手：身家第一的别家（鲁智深自己第一就没有） */
+  /** 拳打镇关西打下几成现银：满江红里减半（负责人 2026-12-23） */
+  zhenPct(this: Fuweng): number {
+    return inJk(this.s) ? JK_ZHEN_PCT : ZHEN_PCT;
+  },
+
   zhenTarget(this: Fuweng, who: number): number {
     const P = this.s.players;
     const alive = P.map((_, k) => k).filter((k) => !P[k].out);
@@ -157,11 +162,11 @@ export const skillMethods = {
   offerZhen(this: Fuweng, who: number, j: number): 'ask' {
     const P = this.s.players, q = P[j];
     const f: Fight = { kind: 'zhen', def: j, atk: who, defs: [], atks: [], resume: 0, at: 0 };
-    const pc = Math.round(this.fightOdds(f) * 100), amt = Math.round(q.cash * ZHEN_PCT), poor = this.zhenPoor(who, j);
+    const pc = Math.round(this.fightOdds(f) * 100), amt = Math.round(q.cash * this.zhenPct()), poor = this.zhenPoor(who, j);
     const give = poor >= 0 ? Math.floor(amt / 2) : 0;
     return this.ask({
       kind: 'zhen', who, other: j, title: '拳打镇关西',
-      text: `${q.name}是眼下身家第一的财主，就在路上。鲁智深看不惯他仗势欺人，可以学当年拳打镇关西替穷苦人出头：赢了打下他 ${Math.round(ZHEN_PCT * 100)}% 的现银（${amt} 两），${poor >= 0 ? `自己留 ${amt - give} 两、${give} 两送给身家最少的${P[poor].name}` : '都归自己'}，绿林 +1，打完逃往五台山，往前再走一颗骰子的步数（只结算落脚那一格）；打赢了闹出人命官府 -1；输了赔 ${this.inf(ZHEN_FAIL)} 两汤药钱。比武各掷一颗骰子再加：${this.powerText(f)}。胜算约 ${pc}%。`,
+      text: `${q.name}是眼下身家第一的财主，就在路上。鲁智深看不惯他仗势欺人，可以学当年拳打镇关西替穷苦人出头：赢了打下他 ${Math.round(this.zhenPct() * 100)}% 的现银（${amt} 两），${poor >= 0 ? `自己留 ${amt - give} 两、${give} 两送给身家最少的${P[poor].name}` : '都归自己'}，绿林 +1，打完逃往五台山，往前再走一颗骰子的步数（只结算落脚那一格）；打赢了闹出人命官府 -1；输了赔 ${this.inf(ZHEN_FAIL)} 两汤药钱。比武各掷一颗骰子再加：${this.powerText(f)}。胜算约 ${pc}%。`,
       options: [{ key: 'go', label: `拳打镇关西（打下 ${amt} 两）` }, { key: 'no', label: '放他过去' }],
     });
   },
@@ -169,7 +174,7 @@ export const skillMethods = {
   resolveZhen(this: Fuweng, f: Fight, atkWin: boolean, score: string) {
     const P = this.s.players, lu = P[f.atk], foe = P[f.def];
     if (atkWin) {
-      const amt = Math.round(foe.cash * ZHEN_PCT), poor = this.zhenPoor(f.atk, f.def), give = poor >= 0 ? Math.floor(amt / 2) : 0;
+      const amt = Math.round(foe.cash * this.zhenPct()), poor = this.zhenPoor(f.atk, f.def), give = poor >= 0 ? Math.floor(amt / 2) : 0;
       this.event(f.atk, '拳打镇关西', `${score}。${lu.name}三拳打翻了${foe.name}，打下 ${amt} 两${give ? `，自己留 ${amt - give} 两，${give} 两送给了${P[poor].name}` : ''}。绿林 +1，官府 -1。`);
       this.charge(f.def, amt - give, f.atk);
       if (give) this.charge(f.def, give, poor);
@@ -397,7 +402,7 @@ export const skillPrompts: PromptRules = {
       if (key === 'no') return 0;
       const P = this.s.players, w = this.fightOdds({ kind: 'zhen', def: pr.other!, atk: who, defs: [], atks: [], resume: 0, at: 0 });
       // 打下的钱一半自留；领头的少了钱自己名次也好看些，算进一点
-      return w * (P[pr.other!].cash * ZHEN_PCT * 0.75 + 30) - (1 - w) * this.inf(ZHEN_FAIL) ;
+      return w * (P[pr.other!].cash * this.zhenPct() * 0.75 + 30) - (1 - w) * this.inf(ZHEN_FAIL) ;
     },
     target(this: Fuweng, pr: Prompt, key: string) {
       if (key === 'go') return { who: pr.other! };
