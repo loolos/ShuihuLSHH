@@ -88,3 +88,36 @@ describe('水浒大富翁 · 满江红临时拼的纲', () => {
   });
 });
 
+
+describe('惩罚事件多样化（负责人 2026-12-23）', () => {
+  it('丢一处地：挑最便宜的那种地，连楼一起变回没主', () => {
+    const g = mk(), p = g.s.players[0];
+    const camps = BIG_BOARD.map((t, i) => (t.kind === 'camp' ? i : -1)).filter((i) => i >= 0);
+    for (const i of camps.slice(0, 2)) {
+      g.s.owner[i] = 0;
+      g.s.level[i] = 1;
+    }
+    g.applyFx(0, { t: 'loseLot', kind: 'camp' });
+    const left = camps.slice(0, 2).filter((i) => g.s.owner[i] === 0);
+    expect(left.length).toBe(1);
+    const lost = camps.slice(0, 2).find((i) => g.s.owner[i] === null)!;
+    expect(g.s.level[lost]).toBe(0);
+    expect(p.out).toBeFalsy();
+  });
+
+  it('杨志路过只接前线军需，商帮货纲要停下才接', () => {
+    const g = mk(), p = g.s.players[0];
+    p.hero = 'yangzhi';
+    const inn = at('十字坡酒店'), stop = inn + 1;
+    p.pos = stop;
+    g.passPath = [inn];
+    let shang = 0;
+    for (let k = 0; k < 60; k++) {
+      if (g.offerMission(0) === 'ask' && missionOf(g.s, g.s.prompt!.ref!).shang) shang++;
+      g.s.prompt = undefined;
+      g.s.phase = 'start';
+      g.passPath = [inn];
+    }
+    expect(shang).toBe(0);
+  });
+});
