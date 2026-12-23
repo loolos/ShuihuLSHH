@@ -7,8 +7,8 @@ import type { Fuweng } from './game.ts';
 import type { Player, Prompt, PromptRules } from './types.ts';
 import { inJk } from './zones.ts';
 
-/** 底价（跟着物价涨，关系越高越贵：底价 × max(1, 1 + 关系/2)，和高唐州、十字坡一样；一次换 1 点） */
-export const CJ_LULIN_BASE = 70, CJ_GOV_BASE = 80;
+/** 价钱（跟着物价涨，一次换 1 点；负责人 2026-12-23 要再优惠：从 70 / 80 两且关系越高越贵，改成 40 / 50 两、关系高了也不涨。四家 30 轮名次 2.66 → 2.59，八家 96 轮 5.00 → 4.78） */
+export const CJ_LULIN_BASE = 40, CJ_GOV_BASE = 50;
 
 export const chaijinMethods = {
   /** 柴进这一步能结交哪一方（null = 没有） */
@@ -21,8 +21,7 @@ export const chaijinMethods = {
   },
 
   chaiCost(this: Fuweng, who: number, f: Faction): number {
-    const r = this.s.players[who].rep[f];
-    return Math.max(5, Math.round((this.inf(f === 'lulin' ? CJ_LULIN_BASE : CJ_GOV_BASE) * Math.max(1, 1 + r / 2)) / 5) * 5);
+    return Math.max(5, Math.round((this.inf(f === 'lulin' ? CJ_LULIN_BASE : CJ_GOV_BASE) * 1) / 5) * 5);
   },
 
   offerChai(this: Fuweng, who: number): 'go' | 'ask' {
@@ -34,7 +33,7 @@ export const chaijinMethods = {
     return this.ask({
       kind: 'chai', who, ref: f === 'lulin' ? 0 : f === 'gov' ? 1 : f === 'jin' ? 2 : 3,
       title: lulin ? '大官人结交好汉' : '大官人打点衙门',
-      text: `${lulin ? '路过梁山泊，柴大官人备了酒礼送上山去，结交众头领' : '官府课税的衙门里，柴大官人顺手打点上下'}：花 ${cost} 两，${name} +1。关系越高，要花的越多。`,
+      text: `${lulin ? '路过梁山泊，柴大官人备了酒礼送上山去，结交众头领' : '官府课税的衙门里，柴大官人顺手打点上下'}：花 ${cost} 两，${name} +1。`,
       options: [{ key: 'pay', label: `${lulin ? '送礼' : '打点'}（${cost} 两，${name} +1）` }, { key: 'no', label: '不了' }],
     });
   },
