@@ -212,8 +212,9 @@ export const convoyMethods = {
     // 同一地有几趟纲能接时随机挑一趟（负责人 2026-12-19：杨志路过接纲的地方也能接，次次有人托）
     const refs = MISSIONS.map((m, k) => k).filter((k) => names.includes(MISSIONS[k].from) && missionOpen(MISSIONS[k], this.s.round, this.s));
     // 满江红临时拼的纲（负责人 2026-12-23）：前线军需、商帮纲
-    // 杨志路过就能接的只是固定的纲；临时拼的处处都有，他也要停下才接（2026-12-23 试打：路过也接，满江红直接开局他平均名次 3.25）
-    const dyn = p.convoy || !this.open('convoy') ? [] : dynMissionsAt(this.s, p.pos, () => this.rand());
+    // 临时拼的纲杨志也是路过就能接（负责人 2026-12-23：前后规则一致）
+    const tiles = yz ? [...new Set([...this.passPath, p.pos])] : [p.pos];
+    const dyn = p.convoy || !this.open('convoy') ? [] : tiles.flatMap((i) => dynMissionsAt(this.s, i, () => this.rand()));
     const pick = Math.floor(this.rand() * (refs.length + dyn.length));
     // 负责人 2026-12-06：李逵不押运，只劫纲
     if (!this.open('convoy') || refs.length + dyn.length === 0 || p.convoy || p.hero === 'likui') return 'go';
