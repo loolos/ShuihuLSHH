@@ -550,7 +550,7 @@ describe('水浒大富翁 · 鲁智深出家人、拳打镇关西（负责人 20
     expect(g.mayOwn(0, c)).toBe(true);
   });
 
-  it('附近有身家第一的别家就能打：打下两成现银，一半给最穷的，绿林 +1，逃往五台山再走几步', () => {
+  it('附近有身家第一的别家就能打：打下一成半现银，一半给最穷的，绿林 +1，逃往五台山再走几步', () => {
     const g = new Fuweng({ seats: seats(['luzhishen', 'wusong', 'songjiang']), rounds: 0, seed: 1 });
     const P = g.s.players;
     P[1].cash = 5000; P[2].cash = 100; P[0].cash = 1000;
@@ -562,8 +562,8 @@ describe('水浒大富翁 · 鲁智深出家人、拳打镇关西（负责人 20
     walk(g, 0, from, 6);
     expect(g.s.prompt?.kind).toBe('zhen');
     g.choose(0);
-    expect(P[1].cash).toBe(4000);
-    expect(P[2].cash).toBe(600);
+    expect(P[1].cash).toBe(4250);
+    expect(P[2].cash).toBe(475);
     expect(P[0].rep.lulin).toBe(lulin + 1);
     expect(P[0].rep.gov).toBe(gov);
     expect(P[0].pos).toBe((from + 12) % BOARD.length);
