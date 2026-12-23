@@ -25,7 +25,7 @@ export const CARDS: Record<Deck, Card[]> = {
   jinnang: [
     { title: '雪夜上梁山', text: '林冲风雪夜投梁山。前往梁山泊，领过路银。王伦要投名状：掷 4 点以上纳了投名状，绿林 +1。', fx: { t: 'to', tile: 0 }, then: [{ t: 'roll', title: '投名状', outcomes: [{ min: 4, max: 6, text: '下山三日，纳了投名状，王伦只得留下入伙。绿林 +1。', fx: [{ t: 'rep', f: 'lulin', n: 1 }] }] }] },
     { title: '神行千里', text: '戴宗作起神行法，一日八百里。前往江州，到了再走一回。', fx: { t: 'goto', name: '江州' }, then: [{ t: 'again', why: '甲马还没解下，神行法接着走' }] },
-    { title: '浔阳楼题反诗', text: '醉后题了反诗，被黄文炳告发。押入牢城营。', fx: { t: 'jail' } },
+    { title: '误入白虎节堂', text: '被人引着去看宝刀，糊里糊涂进了白虎节堂，说你持刀行刺太尉。押入牢城营。', fx: { t: 'jail' } }, // 负责人 2026-12-23：原「浔阳楼题反诗」，那是浔阳楼的地点事件，不放在锦囊里
     { title: '柴大官人的书信', text: '柴进修书给牢城管营，留着可免一次牢狱。', fx: { t: 'pardon' } },
     { title: '风雪山神庙', text: '草料场起火，连夜往回奔。后退 3 步。', fx: { t: 'back', n: 3 } },
     { title: '清风寨赏灯', text: '元宵节到清风寨看灯。前往清风寨。掷 1、2 点被刘高的老婆认出来，官府 -1；掷 6 点花荣请酒，绿林 +1。', fx: { t: 'goto', name: '清风寨' }, then: [{ t: 'roll', title: '清风寨看灯', outcomes: [{ min: 1, max: 2, notHero: 'huarong', text: '刘高的老婆在灯下认出了你，一声喊叫，刘知寨的军汉把你拿去吃了一顿打。官府 -1。', fx: [{ t: 'rep', f: 'gov', n: -1 }] }, { min: 6, max: 6, text: '花知寨请到寨里吃酒叙旧。绿林 +1。', fx: [{ t: 'rep', f: 'lulin', n: 1 }] }] }] },
@@ -70,7 +70,7 @@ export const CARDS: Record<Deck, Card[]> = {
     // 兵灾摊派（负责人 2026-12-11：让钱流出去，越到靖康越重）
     { until: JK_END_OLD, title: '方腊起事', text: '方腊在睦州造反，朝廷调兵南征，向各家摊派军饷：每家交身家的一成。', fx: { t: 'levy', pct: 0.1 }, from: 37 },
     { until: JK_END_OLD, title: '征辽括钱', text: '童贯联金伐辽，户部括天下钱粮：每家交身家的一成。', fx: { t: 'levy', pct: 0.1 }, from: 49 },
-    { title: '金兵南下', text: '金兵铁骑南下，京城告急，各路勤王都要钱粮：每家交身家的一成半。', fx: { t: 'levy', pct: 0.15 }, from: 61 },
+    { until: JK_END_OLD, title: '金兵南下', text: '金兵铁骑南下，京城告急，各路勤王都要钱粮：每家交身家的一成半。', fx: { t: 'levy', pct: 0.15 }, from: 61 }, // 满江红里改成每年九月固定发生（JIN_RAID_MONTH，负责人 2026-12-23）
     { until: JK_END_OLD, title: '西夏用兵', text: '西边打仗，边地缺粮，盐引行价涨 40 两。', fx: { t: 'saltPrice', n: 40 } },
   ],
 };
