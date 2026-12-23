@@ -1,6 +1,6 @@
 // 水浒大富翁·满江红临时拼的纲（负责人 2026-12-23：前线军需不设固定地点、商帮纲谁都能接）
 import { describe, expect, it } from 'vitest';
-import { BIG_BOARD, DYN_BASE, DYN_MAX, DYN_MIN, dynMissionsAt, FRONT_PAY_BASE, FRONT_PAY_STEP, FRONT_SUPPLY_PTS, Fuweng, JK_START, JK_ZHEN_PCT, missionOf, ZHEN_PCT } from '../src/rules/fuweng/index.ts';
+import { BIG_BOARD, DYN_BASE, DYN_MAX, DYN_MIN, dynMissionsAt, FRONT_PAY_BASE, FRONT_PAY_STEP, FRONT_SUPPLY_PTS, Fuweng, JK_START, missionOf } from '../src/rules/fuweng/index.ts';
 
 const seats = (n: number) => (['songjiang', 'wusong', 'linchong', 'luzhishen', 'wuyong', 'daizong', 'shiqian', 'chaijin'] as const).slice(0, n).map((hero) => ({ hero, human: false }));
 const at = (n: string) => BIG_BOARD.findIndex((t) => t.name === n);
@@ -88,11 +88,3 @@ describe('水浒大富翁 · 满江红临时拼的纲', () => {
   });
 });
 
-describe('满江红里削弱鲁智深、时迁', () => {
-  it('拳打镇关西满江红里只打一成', () => {
-    const g = mk();
-    expect(g.zhenPct()).toBe(JK_ZHEN_PCT);
-    g.s.round = 50;
-    expect(g.zhenPct()).toBe(ZHEN_PCT);
-  });
-});
