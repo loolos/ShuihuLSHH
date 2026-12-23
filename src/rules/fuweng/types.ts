@@ -197,6 +197,8 @@ export interface GameState {
   bar?: number;
   /** 正在打的战区 */
   fronts?: import('./war.ts').Front[];
+  /** 满江红临时拼的纲（前线军需、商帮纲；编号 DYN_BASE + 下标，负责人 2026-12-23） */
+  dyn?: import('./convoy.ts').Mission[];
   /** 战役立功的人可以半价买的废墟：格号 → 座位 */
   merit?: Record<number, number>;
   /** 前 48 轮金兵还没打的（FALL_ORDER 序号，按这局的先后） */

@@ -148,6 +148,8 @@ export const NO_INN: Partial<Record<HeroId, true>> = {};
 export const HOUSE_STEAL_MIN = 3;
 /** 偷高级房每点偷走这座楼过路银的几成，每点最多 HOUSE_STEAL_CAP 两（跟着物价涨；后期楼的过路银太高，不封顶就偷得太多）；掷到 HOUSE_STEAL_FAIL 以下失手，什么也没偷到，官府 -1 */
 export const HOUSE_STEAL_PCT = 0.4, HOUSE_STEAL_CAP = 250, HOUSE_STEAL_FAIL = 1;
+/** 满江红里偷高级房只偷到三成半（负责人 2026-12-23：满江红里时迁偏强） */
+export const JK_HOUSE_MUL = 0.35;
 /** 时迁偷高级房的次数：用掉了经过梁山泊补满（负责人 2026-12-21 平衡：不限次数八家长局偷得太多） */
 export const HOUSE_NIGHTS = 1;
 /** 路上碰到好几座，最多列几座让人挑 */
@@ -191,6 +193,8 @@ export const JIAMA_MAX = 1;
 export const WILLOW_MAX = 1, WILLOW_NEED = 4;
 /** 鲁智深拳打镇关西（负责人 2026-12-21）：打赢身家第一的别家，打下他现银的几成（一半自留、一半给最穷的一家），输了赔多少汤药钱 */
 export const ZHEN_PCT = 0.2, ZHEN_FAIL = 60;
+/** 满江红里拳打镇关西只打下一成（负责人 2026-12-23：满江红里鲁智深偏强） */
+export const JK_ZHEN_PCT = 0.1;
 /** 拳打镇关西：停下的地方前后几格内的也够得着（路上走过的都算） */
 export const ZHEN_RANGE = 6;
 

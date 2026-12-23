@@ -1,6 +1,6 @@
 // 水浒大富翁界面（§15.42）：棋盘画面：画地图、落点、押运路线；放大缩小、拖动、跟着人走。
 // 这些方法装到 FuwengUI.prototype 上（ui.ts 末尾），this 就是界面；拆文件只是为了好找。
-import { BOARD, MISSIONS } from '../../rules/fuweng/index.ts';
+import { BOARD, missionOf } from '../../rules/fuweng/index.ts';
 import { type RouteView, type TokenView } from './board.ts';
 import { SPOTS } from './board-layout.ts';
 import { SEAT_COLORS } from './common.ts';
@@ -68,7 +68,7 @@ export const cameraMethods = {
         stars: g.stars(k),
         jinStars: g.jinStars(k),
         jailTag: g.jailTag(k),
-        flag: p.convoy ? MISSIONS[p.convoy.m].name[0] : undefined,
+        flag: p.convoy ? missionOf(g.s, p.convoy.m).name[0] : undefined,
         me: p.human && !p.out ? this.meLabel(k) : undefined,
       };
     });
@@ -96,7 +96,7 @@ export const cameraMethods = {
     const out: RouteView[] = [];
     s.players.forEach((p, k) => {
       if (!p.convoy || p.out) return;
-      const m = MISSIONS[p.convoy.m];
+      const m = missionOf(this.g!.s, p.convoy.m);
       const via = m.via && !p.convoy.via ? at(m.via) : null, dest = at(m.to);
       const path = [this.shownPos[k]];
       let i = path[0];

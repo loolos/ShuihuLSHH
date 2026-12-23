@@ -1,12 +1,12 @@
 // 水浒大富翁·靖康以后（§15.43）
 import { describe, expect, it } from 'vitest';
-import { CHAIJIN_WAR, JIN_CONVOY_PTS, STALE_GIVE, JIN_LURE_REP, depotsOf, lotZone, JIN_LURE_PTS, AID_PAY, CARDS, BOARD, STALE_DOUBLE_BAR, WAR_GRAIN, WAR_GUIDE, SINK_PAY, DRILL_PAY, DRILL_PTS, SONGJIANG_POT, BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, JK_HERO_START, ALMS_GAP, ZHAOFU_COST, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
+import { missionOf, dynMissionsAt, DYN_BASE, FRONT_SUPPLY_PTS, CHAIJIN_WAR, JIN_CONVOY_PTS, STALE_GIVE, JIN_LURE_REP, depotsOf, lotZone, JIN_LURE_PTS, AID_PAY, CARDS, BOARD, STALE_DOUBLE_BAR, WAR_GRAIN, WAR_GUIDE, SINK_PAY, DRILL_PAY, DRILL_PTS, SONGJIANG_POT, BAR_MAX, BAR_PER_PT, warPace, BIG_BOARD, dateOf, FALL_ORDER, fallOrder, HP_PER_PT, Fuweng, JK_CASH_BONUS, JK_HERO_START, ALMS_GAP, ZHAOFU_COST, WAR_DONATE, SPY_PAY, BOUNTY_PER_STAR, JK_END, JK_STALE, JK_START, MISSIONS, missionOpen, convoyRep, EVENTS, ZONE_START, zoneOf } from '../src/rules/fuweng/index.ts';
 
 const seats = (n: number) => (['songjiang', 'wusong', 'linchong', 'luzhishen', 'wuyong', 'daizong', 'shiqian', 'chaijin'] as const).slice(0, n).map((hero) => ({ hero, human: false }));
 
 describe('水浒大富翁 · 靖康以后由盛转衰', () => {
   const at = (n: string) => BIG_BOARD.findIndex((t) => t.name === n);
-  it('括钱按金区地产收、金国 +2 减半；花石纲停了、开前线军饷', () => {
+  it('括钱按金区地产收、金国 +2 减半；花石纲停了，固定的前线军饷也不开了（改成临时拼的）', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 21, board: 'big', jk: 'late' });
     const i = at('蓟州');
     g.s.fronts = [];
@@ -25,7 +25,8 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     const open = MISSIONS.filter((m) => missionOpen(m, JK_START)).map((m) => m.name);
     expect(open).not.toContain('花石纲');
     expect(open).not.toContain('生辰纲');
-    expect(open).toContain('前线军饷');
+    expect(open).not.toContain('前线军饷');
+    expect(open).toContain('岁币纲');
   });
 
   it('靖康以前的事（高俅、招安、征方腊、方田均税……）满江红里不再碰上', () => {
@@ -371,17 +372,23 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
   it('金纲要金国声望不为负才接得到', () => {
     const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 13, board: 'big', jk: 'late' });
     g.s.round = JK_START + 10;
-    const ji = BIG_BOARD.findIndex((t) => t.name === '蓟州'), zt = BIG_BOARD.findIndex((t) => t.name === '曾头市');
-    g.s.zone = { ...(g.s.zone ?? {}), [ji]: 'jin', [zt]: 'jin' };
+    const dm = BIG_BOARD.findIndex((t) => t.name === '大名府'), ji = BIG_BOARD.findIndex((t) => t.name === '蓟州');
+    g.s.zone = { ...(g.s.zone ?? {}), [dm]: 'jin', [ji]: 'jin' };
     const p = g.s.players[0];
-    p.pos = ji;
+    p.pos = dm;
     p.rep.jin = -1;
-    let asked = 0;
-    for (let k = 0; k < 40; k++) if (g.offerMission(0) === 'ask') { asked++; g.s.prompt = undefined; g.s.phase = 'start'; }
-    expect(asked).toBe(0);
+    const jinAsks = () => {
+      let n = 0;
+      for (let k = 0; k < 60; k++) {
+        if (g.offerMission(0) === 'ask' && missionOf(g.s, g.s.prompt!.ref!).jin) n++;
+        g.s.prompt = undefined;
+        g.s.phase = 'start';
+      }
+      return n;
+    };
+    expect(jinAsks()).toBe(0);
     p.rep.jin = 0;
-    for (let k = 0; k < 40; k++) if (g.offerMission(0) === 'ask') { asked++; g.s.prompt = undefined; g.s.phase = 'start'; }
-    expect(asked).toBeGreaterThan(0);
+    expect(jinAsks()).toBeGreaterThan(0);
   });
 
   it('盐引 24 个月贬到 0，然后作废、退出', () => {
@@ -415,7 +422,9 @@ describe('水浒大富翁 · 靖康以后由盛转衰', () => {
     expect(missionOpen(name('北运金帛'), g.s.round, g.s)).toBe(true);
     g.s.zone = { ...g.s.zone, [at('东京')]: 'jin' };
     expect(missionOpen(name('南渡辎重'), g.s.round, g.s)).toBe(false);
+    // 负责人 2026-12-23：固定的前线军饷、江防军需、燕山军需不开了，改成临时拼的前线军需
     expect(missionOpen(name('前线军饷'), g.s.round, g.s)).toBe(false);
-    expect(missionOpen(name('江防军需'), g.s.round, g.s)).toBe(true);
+    expect(missionOpen(name('江防军需'), g.s.round, g.s)).toBe(false);
+    expect(missionOpen(name('燕山军需'), g.s.round, g.s)).toBe(false);
   });
 });

@@ -1,9 +1,9 @@
 // 水浒大富翁（§15.42）：杨志「押纲」——路过就能接纲、护纲自带 +1、押纲时第一颗骰子定路上的事、怨气满了军汉哗变、破产前卖刀（负责人 2026-12-19）。
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局。
 import { BOARD } from './board.ts';
-import { convoyRep, MISSION_FINE, MISSIONS } from './convoy.ts';
+import { missionOf, convoyRep, MISSION_FINE, MISSIONS } from './convoy.ts';
 import type { Fuweng } from './game.ts';
-import type { Faction } from './factions.ts';
+import { type Faction, repName } from './factions.ts';
 import type { Convoy, Player, Prompt, PromptRules } from './types.ts';
 
 /** 怨气攒到几军汉哗变（纲丢了，和被劫一样罚） */
@@ -46,9 +46,9 @@ export const yangzhiMethods = {
     c.grumble = (c.grumble ?? 0) + e.grumble;
     const total = s.dice.reduce((a, b) => a + b, 0);
     const steps = Math.max(1, total + e.steps) - total;
-    this.log(`${p.name}押着${this.mName(MISSIONS[c.m])}，第一颗骰子 ${s.dice[0]}：${e.text}${c.grumble ? `（怨气 ${c.grumble}/${YZ_MUTINY}）` : ''}。`, who);
+    this.log(`${p.name}押着${this.mName(missionOf(this.s, c.m))}，第一颗骰子 ${s.dice[0]}：${e.text}${c.grumble ? `（怨气 ${c.grumble}/${YZ_MUTINY}）` : ''}。`, who);
     if (c.grumble >= YZ_MUTINY) {
-      const m = MISSIONS[c.m], cr = convoyRep(s, m), fine = this.convoyFine(c);
+      const m = missionOf(this.s, c.m), cr = convoyRep(s, m), fine = this.convoyFine(c);
       p.convoy = null;
       this.event(who, '军汉哗变', `杨志一路打骂，军汉们忍不下去，一哄而散，${this.mName(m)}也丢了。失陷官物，罚银 ${fine} 两，${cr === 'jin' ? '金国' : '官府'} -1。`);
       this.repFx(who, cr, -1);
@@ -63,7 +63,7 @@ export const yangzhiMethods = {
   yzLost(this: Fuweng, who: number, cr: Faction): void {
     const p = this.s.players[who];
     if (p.hero !== 'yangzhi' || p.out) return;
-    const d = this.die(), side = cr === 'jin' ? '金国' : '官府';
+    const d = this.die(), side = repName(cr, this.s);
     if (d <= 2) {
       const n = this.inf(MISSION_FINE);
       this.event(who, '追赔官物', `掷 ${d}：上头不肯罢休，要杨志赔补失陷的官物，再罚 ${n} 两。`);

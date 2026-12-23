@@ -1,6 +1,6 @@
 // 水浒大富翁界面（§15.42）：画面各块：格子棋盘、中间的操作区、格子说明、各家面板、记录。
 // 这些方法装到 FuwengUI.prototype 上（ui.ts 末尾），this 就是界面；拆文件只是为了好找。
-import { ARREST_P, BOARD, FALL_JAIL_MUL, JAILBREAK_P, RUIN_PRICE, RUIN_EVENT_P, JIN_SPY, SONG_SPY, BAR_MAX, BAR_START, barText, frontText, pts, WAR_TAX_PCT, ZHAOFU_COST, SONGJIANG_OUT, FAVOR_OUT, JIN_KEEP, LULIN_KEEP, SONG_AID, inStale, factionsOf, inJk, repName, zoneOf, ZONE_NAMES, OWN_RENT_SHARE, OWN_SALT_MIN, OWN_SALT_OFF, POT_NEED, POT_ROLL, POT_WANTED, BREAK_NEED, BRIBE_COST, DONATE_PLACES, EVENTS, INN_TRICK_P, LULIN_FOE_ROB, PASS_GO, RAID_COST, RAID_FEE, RAID_LEVEL, RAID_REP, REP_TOP, SEAL_COST, SEAL_REP, SEIZE_DEF, WUSONG_SEIZE, TIGER_LOSS, TIGER_NEED, TIGER_REWARD, ZHUGUI_GOV, ZHUGUI_MAX, ZHUGUI_PCT, SHANG_INN_BONUS, SHANG_PORTS, TAKEOVER_REP, WATER_TILES, inWater, BUILD_COST, CARDS, EXPAND_COST, EXPAND_NAMES, type Faction, FACTION_NAMES, FRAME_COST, FRAME_HIT, GROUP_COLORS, heroOf, LEVEL_NAMES, levelName, MAX_LEVEL, MISSIONS, missionOpen, missionTurns, SALT_BUY_AT, SALT_BUY_NOTE, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE } from '../../rules/fuweng/index.ts';
+import { ARREST_P, BOARD, missionOf, dynMissionsAt, DYN_MIN, DYN_MAX, SHANG_PAY_BASE, SHANG_PAY_STEP, FALL_JAIL_MUL, JAILBREAK_P, RUIN_PRICE, RUIN_EVENT_P, JIN_SPY, SONG_SPY, BAR_MAX, BAR_START, barText, frontText, pts, WAR_TAX_PCT, ZHAOFU_COST, SONGJIANG_OUT, FAVOR_OUT, JIN_KEEP, LULIN_KEEP, SONG_AID, inStale, factionsOf, inJk, repName, zoneOf, ZONE_NAMES, OWN_RENT_SHARE, OWN_SALT_MIN, OWN_SALT_OFF, POT_NEED, POT_ROLL, POT_WANTED, BREAK_NEED, BRIBE_COST, DONATE_PLACES, EVENTS, INN_TRICK_P, LULIN_FOE_ROB, PASS_GO, RAID_COST, RAID_FEE, RAID_LEVEL, RAID_REP, REP_TOP, SEAL_COST, SEAL_REP, SEIZE_DEF, WUSONG_SEIZE, TIGER_LOSS, TIGER_NEED, TIGER_REWARD, ZHUGUI_GOV, ZHUGUI_MAX, ZHUGUI_PCT, SHANG_INN_BONUS, SHANG_PORTS, TAKEOVER_REP, WATER_TILES, inWater, BUILD_COST, CARDS, EXPAND_COST, EXPAND_NAMES, type Faction, FACTION_NAMES, FRAME_COST, FRAME_HIT, GROUP_COLORS, heroOf, LEVEL_NAMES, levelName, MAX_LEVEL, MISSIONS, missionOpen, missionTurns, SALT_BUY_AT, SALT_BUY_NOTE, SALT_PROFIT, SALT_SELL_AT, SALT_SELL_NOTE } from '../../rules/fuweng/index.ts';
 import { music } from '../music.ts';
 
 import { inFront, type RouteView, warTag } from './board.ts';
@@ -88,7 +88,7 @@ export const panelMethods = {
         if (stars) tok.append(el('span', `fw-token-star${g.jinStars(k) ? ' jin' : ''}`, '★'.repeat(stars)));
         const jt = g.jailTag(k);
         if (jt) tok.append(el('span', `fw-token-jail${jt[0] === '金' ? ' jin' : ''}`, jt));
-        if (p.convoy) tok.append(el('span', 'fw-token-flag', MISSIONS[p.convoy.m].name[0]));
+        if (p.convoy) tok.append(el('span', 'fw-token-flag', missionOf(g.s, p.convoy.m).name[0]));
         toks.append(tok);
       });
       cell.append(toks);
@@ -401,6 +401,10 @@ export const panelMethods = {
     for (const m of MISSIONS) {
       if (m.from === t.name && missionOpen(m, g.s.round, g.s)) box.append(el('div', 'fw-rent', `接镖：${g.mName(m)}，送到${m.to}${m.via ? `（取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${g.missionPay(m)} 两${m.yin ? `、盐引 ${m.yin} 张` : ''}`));
     }
+    // 满江红临时拼的纲（负责人 2026-12-23）
+    for (const m of dynMissionsAt(g.s, i, () => 0)) {
+      box.append(el('div', 'fw-rent', m.shang ? `接镖：${g.mName(m)}，送到往前 ${DYN_MIN}–${DYN_MAX} 格里的一处州县，路越远赏银越多（${g.missionPay({ reward: SHANG_PAY_BASE + SHANG_PAY_STEP * DYN_MIN })}–${g.missionPay({ reward: SHANG_PAY_BASE + SHANG_PAY_STEP * DYN_MAX })} 两）` : `接镖：${g.mName(m)}，送到${m.to}的战场，限 ${missionTurns(m)} 回合，赏银 ${g.missionPay(m)} 两`));
+    }
     if (SALT_BUY_AT.includes(t.name) && g.open('salt')) box.append(el('div', 'fw-rent', `${SALT_BUY_NOTE[t.name]}：买盐引，每张 ${g.saltPrice} 两（地主自己买每张便宜 ${g.saltAt(OWN_SALT_OFF)} 两，最低 ${g.saltAt(OWN_SALT_MIN)} 两）`));
     if (SALT_SELL_AT.includes(t.name) && g.open('salt')) box.append(el('div', 'fw-rent', `${SALT_SELL_NOTE[t.name]}：盐引兑出每张 ${g.saltPrice + g.saltAt(SALT_PROFIT)} 两（商帮 +2 以上再多 ${g.saltAt(20)} 两；地主自己兑再多 ${g.saltAt(OWN_SALT_OFF)} 两）`));
     if (!compact) {
@@ -462,6 +466,7 @@ export const panelMethods = {
     if (z) lines.push(`属${ZONE_NAMES[z]}区${fb ? `，正在打仗（还能撑 ${g.warIn(i)} 个月），战功 宋 ${pts(fb.song)} : 金 ${pts(fb.jin)}；打仗时不能买、不能盖、不收过路银，别家停下金宋都不帮要交身家 2% 的军费（地主自己不用）；展开看每位好汉的战功` : s.ruin?.[i] ? `，废墟（不收过路银；地价打 ${RUIN_PRICE * 10} 折；地主停下要先花一次盖楼的钱清理成空地；别家停下有 ${Math.round(RUIN_EVENT_P * 100)}% 会碰上溃兵抢钱或花钱雇人开路，钱有一份归地主）` : ''}`);
     const extra: string[] = [];
     for (const m of MISSIONS) if (m.from === t.name && missionOpen(m, g.s.round, g.s)) extra.push(`可接${g.mName(m)}`);
+    for (const m of dynMissionsAt(g.s, i, () => 0)) extra.push(`可接${g.mName(m)}`);
     if (SALT_BUY_AT.includes(t.name) && g.open('salt')) extra.push(`买盐引 ${g.saltPrice} 两一张`);
     if (SALT_SELL_AT.includes(t.name) && g.open('salt')) extra.push(`兑盐引 ${g.saltPrice + g.saltAt(SALT_PROFIT)} 两一张`);
     if (DONATE_PLACES[t.name] && g.open('power') && g.donateRep(t.name)) extra.push(`可结交${FACTION_NAMES[DONATE_PLACES[t.name].f]}`);
@@ -589,7 +594,7 @@ export const panelMethods = {
       };
       const img = this.faceImg(h);
       const txt = el('div', 'fw-ptext');
-      const cv = p.convoy ? MISSIONS[p.convoy.m] : null;
+      const cv = p.convoy ? missionOf(g.s, p.convoy.m) : null;
       const tags = [
         p.human ? (this.multi() ? `玩家 ${this.playerNo(k)}` : '你') : '电脑',
         p.jail ? '坐牢' : '',

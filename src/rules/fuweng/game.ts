@@ -16,7 +16,7 @@ import { dateOf, festivalOf, JINGKANG_ROUND, UNLOCK, UNLOCK_NOTES, type UnlockId
 
 import { CARDS } from './cards.ts';
 
-import { CONVOY_LEAD_POW, convoyMethods, convoyRep, MISSION_FINE, MISSIONS } from './convoy.ts';
+import { CONVOY_LEAD_POW, convoyMethods, missionOf, convoyRep, MISSION_FINE, MISSIONS } from './convoy.ts';
 
 import { AID_LAST, AID_LEAD, AID_ROUND, BUILD_PER_STOP, PASS_GO, PRICE_POW, PRICE_STEP, PRICE_YEARS, START_CASH } from './economy.ts';
 
@@ -24,7 +24,7 @@ import { estateMethods } from './estate.ts';
 
 import { EVENTS, type Fx } from './events.ts';
 
-import { type Faction, factionMethods, LULIN_FOE_ROB, REP_TOP } from './factions.ts';
+import { type Faction, factionMethods, LULIN_FOE_ROB, repName, REP_TOP } from './factions.ts';
 
 import { fightMethods } from './fight.ts';
 
@@ -263,8 +263,8 @@ export class Fuweng {
   }
 
   /** 纲的名字：满江红里标上是宋纲还是金纲（负责人 2026-12-12：要说清楚是哪边的） */
-  mName(m: { name: string; jin?: boolean }): string {
-    return inJk(this.s) ? `${m.name}（${m.jin ? '金纲' : '宋纲'}）` : m.name;
+  mName(m: { name: string; jin?: boolean; shang?: boolean }): string {
+    return inJk(this.s) ? `${m.name}（${m.shang ? '商帮纲' : m.jin ? '金纲' : '宋纲'}）` : m.name;
   }
 
   /** 押运赏银：物价 × 身家第一那家比开局每家身家涨了几倍的 CONVOY_LEAD_POW 次方（负责人 2026-12-11） */
@@ -819,10 +819,10 @@ export class Fuweng {
     // 押运误了期限
     const c = this.cur.convoy;
     if (c && !this.cur.out && --c.left <= 0) {
-      const m = MISSIONS[c.m];
+      const m = missionOf(this.s, c.m);
       this.cur.convoy = null;
       const cr = convoyRep(s, m), fine = this.convoyFine(c);
-      this.event(s.turn, '误了期限', `${this.cur.name}没能按期把${this.mName(m)}送到${m.to}，罚银 ${fine} 两，${cr === 'jin' ? '金国' : '官府'} -1。`);
+      this.event(s.turn, '误了期限', `${this.cur.name}没能按期把${this.mName(m)}送到${m.to}，罚银 ${fine} 两，${repName(cr, s)} -1。`);
       this.repFx(s.turn, cr, -1);
       this.charge(s.turn, fine, null);
       this.yzLost(s.turn, cr);
