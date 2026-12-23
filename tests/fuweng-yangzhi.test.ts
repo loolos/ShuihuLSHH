@@ -200,16 +200,16 @@ describe('杨志事件', () => {
     expect(g.eventOk(ev, 0)).toBe(false);
   });
 
-  it('第一颗骰子大于 3 识破七星的蒙汗药，3 以下照常比武', () => {
+  it('第一颗骰子大于 4 识破七星的蒙汗药，4 以下照常比武', () => {
     const g = yz(), k = ref(g), p = g.s.players[0];
     g.s.turn = 0;
     p.convoy = { m: k, left: 9 } as never;
-    g.s.dice = [4, 1];
+    g.s.dice = [5, 1];
     g.npcRob(0);
     expect(p.convoy).not.toBeNull();
     expect(g.beats.some((b) => b.t === 'event' && b.title === '识破蒙汗药')).toBe(true);
     expect(g.beats.some((b) => b.t === 'fight')).toBe(false);
-    g.s.dice = [3, 1];
+    g.s.dice = [4, 1];
     g.npcRob(0);
     expect(g.beats.some((b) => b.t === 'fight')).toBe(true);
   });

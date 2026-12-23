@@ -790,6 +790,11 @@ export class Fuweng {
       // 买下山寨算入伙（绿林 +1），买下酒店算入行（商帮 +1）（负责人 2026-12-05）
       if (t.kind === 'camp') this.repFx(s.turn, 'lulin', 1);
       if (t.kind === 'inn') this.repFx(s.turn, 'shang', 1);
+      // 柴进买下空地当回合就能接着加盖一级（负责人 2026-12-23）
+      if (p.hero === 'chaijin' && this.canBuild(i)) {
+        this.builtHere = CHAIJIN_BUILD_PER_STOP - 1;
+        return true;
+      }
     } else this.log(`${p.name}没买${t.name}。`);
     s.phase = 'done';
     return true;

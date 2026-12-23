@@ -664,3 +664,20 @@ describe('柴进花钱结交', () => {
     expect(g.offerChai(0)).toBe('go');
   });
 });
+
+describe('柴进买地当回合就能盖楼（负责人 2026-12-23）', () => {
+  it('买下空地后接着问盖不盖', () => {
+    const g = new Fuweng({ seats: seats(['chaijin', 'songjiang']), rounds: 0, seed: 3 });
+    const i = BOARD.findIndex((t) => t.kind === 'town');
+    g.s.turn = 0;
+    g.s.players[0].pos = i;
+    g.s.players[0].cash = 5000;
+    g.s.phase = 'buy';
+    g.buy(true);
+    expect(g.s.owner[i]).toBe(0);
+    expect(g.s.phase).toBe('buy');
+    expect(g.offer).toBe('build');
+    g.buy(true);
+    expect(g.s.level[i]).toBe(1);
+  });
+});
