@@ -169,6 +169,11 @@ export const EVENTS: PlaceEvent[] = [
   { at: ['东溪村', '史家村', '祝家庄', '曾头市', '阳谷县', '高唐州'], hero: 'yangzhi', p: 0.4, when: ['escort'], title: '车坏马瘸', text: '太平车折了轴，拉车的骡马也瘸了一匹，修了好半天。限期少 1 回合。', fx: [{ t: 'march', left: -1 }] },
   { at: ['登州', '蓟州', '青州', '孟州'], hero: 'yangzhi', p: 0.4, when: ['escort'], title: '军汉染病', text: '一路风餐露宿，好几个军汉害了病，扛不动刀枪。到下回掷骰前护纲比武 -1。', fx: [{ t: 'march', power: -1 }] },
   { at: ['二龙山', '桃花山', '少华山', '芒砀山', '清风寨'], hero: 'yangzhi', p: 0.45, when: ['escort', 'others'], title: '强人踩盘子', text: '山上的强人扮作客商，混在路边打探纲车虚实，把人数、兵器摸得一清二楚。到下回掷骰前护纲比武 -1。', fx: [{ t: 'march', power: -1 }] },
+  // 负责人 2026-12-23：识破蒙汗药改成第一颗骰子大于 4，剩下的用八家大棋盘才有的地方补正面事件，尽量不给钱
+  { at: ['芒砀山', '史家村', '华州'], hero: 'yangzhi', p: 0.5, when: ['escort'], board: 'big', title: '将门之后', text: '杨志把三代将门的家传刀法使出来，镇住了路边窥探的强人，军汉们也壮了胆。接下来两回合护纲比武 +1。', fx: [{ t: 'march', power: 1 }] },
+  { at: ['祝家庄', '曾头市', '登州', '蓟州', '揭阳镇'], hero: 'yangzhi', p: 0.5, when: ['escort'], board: 'big', title: '驿站换马', text: '杨志亮出殿司制使的文书，驿站换了好马，军汉们歇足了力气。限期多 1 回合，怨气 -1。', fx: [{ t: 'march', left: 1, grumble: -1 }] },
+  { at: ['朱贵酒店'], hero: 'yangzhi', p: 0.5, board: 'big', title: '梁山好汉敬重', text: '朱贵认出了青面兽，说梁山上下都敬重杨制使的本事，往后不劫他的纲。绿林 +1。', fx: [rep('lulin', 1)] },
+  { at: ['登州', '蓟州', '华州'], hero: 'yangzhi', p: 0.4, when: ['noEscort'], board: 'big', title: '边关荐举', text: '边关的老将听说杨志是杨令公之后，写了荐书送进京。官府 +1。', fx: [rep('gov', 1)] },
   { at: ['孟州', '华州', '青州', '江州'], hero: 'yangzhi', p: 0.35, when: ['escort'], title: '熟路抄近', text: '杨志当年走过这条路，带着军汉抄了条近道。限期多 1 回合。', fx: [{ t: 'march', left: 1 }] },
   { at: ['东京'], hero: 'yangzhi', p: 0.35, when: ['noEscort'], title: '卖刀杀牛二', text: '杨志在天汉州桥卖刀，泼皮牛二来夺，被他一刀搠死。街坊凑了 100 两盘缠，官府 -1。', fx: [{ t: 'gain', n: 100 }, rep('gov', -1)] },
   { at: ['大名府'], hero: 'yangzhi', p: 0.5, when: ['noEscort'], title: '北京斗武', text: '杨志在大名府校场先后赢了周谨、索超，梁中书升他做管军提辖，赏 80 两。官府 +1。', fx: [{ t: 'gain', n: 80 }, rep('gov', 1)] },

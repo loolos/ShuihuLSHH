@@ -161,7 +161,7 @@ export const YZ_MISSION_P = 0.7;
 /** 杨志送到纲领的赏银打几折：押纲是他的本职（负责人 2026-12-22 六成，同日晚提到七成） */
 export const YZ_PAY = 0.75;
 /** 杨志第一颗骰子大于几识破七星聚义的蒙汗药 */
-export const YZ_SPOT_DIE = 3;
+export const YZ_SPOT_DIE = 4;
 /** 官府 +4 朝中有人：别人送到多给五成，杨志只多给两成（负责人 2026-12-22） */
 export const YZ_GOV_BONUS = 1.2;
 
