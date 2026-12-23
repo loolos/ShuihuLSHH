@@ -21,6 +21,14 @@ export type Fx =
   | { t: 'tiger'; flee?: boolean }
   | { t: 'jail' }
   | { t: 'pardon' }
+  /** 下一次比武 +n（和宋江的好汉助拳同一个字段） */
+  | { t: 'fist'; n: number }
+  /** 下一回被宋廷的官差认出时躲过一次（和高唐州送礼同一个字段） */
+  | { t: 'shield' }
+  /** 自家最贵、还能加盖的州县白盖一级（没有就不算） */
+  | { t: 'freeBuild' }
+  /** 大赦：被通缉的通缉减一星（官府 +1）；没被通缉的得一封免牢狱的书信 */
+  | { t: 'amnesty' }
   | { t: 'payEach'; n: number }
   | { t: 'collectEach'; n: number }
   | { t: 'repair'; n: number }

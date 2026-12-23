@@ -93,6 +93,7 @@ describe('惩罚事件多样化（负责人 2026-12-23）', () => {
   it('丢一处地：挑最便宜的那种地，连楼一起变回没主', () => {
     const g = mk(), p = g.s.players[0];
     const camps = BIG_BOARD.map((t, i) => (t.kind === 'camp' ? i : -1)).filter((i) => i >= 0);
+    for (const i of camps) g.s.owner[i] = null; // 直接开局会分到山寨，先清掉
     for (const i of camps.slice(0, 2)) {
       g.s.owner[i] = 0;
       g.s.level[i] = 1;
