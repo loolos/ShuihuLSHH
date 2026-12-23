@@ -159,7 +159,7 @@ export const NPC_ROB_POWER = 3;
 /** 杨志停下或路过接纲的地方，有人托他押纲的机会（别人要停下、五成；负责人 2026-12-22 从 35% 提到 70%） */
 export const YZ_MISSION_P = 0.7;
 /** 杨志送到纲领的赏银打几折：押纲是他的本职（负责人 2026-12-22 六成，同日晚提到七成） */
-export const YZ_PAY = 0.7;
+export const YZ_PAY = 0.75;
 /** 官府 +4 朝中有人：别人送到多给五成，杨志只多给两成（负责人 2026-12-22） */
 export const YZ_GOV_BONUS = 1.2;
 
