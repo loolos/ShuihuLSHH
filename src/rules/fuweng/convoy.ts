@@ -160,6 +160,8 @@ export const NPC_ROB_POWER = 3;
 export const YZ_MISSION_P = 0.7;
 /** 杨志送到纲领的赏银打几折：押纲是他的本职（负责人 2026-12-22 六成，同日晚提到七成） */
 export const YZ_PAY = 0.75;
+/** 杨志第一颗骰子大于几识破七星聚义的蒙汗药 */
+export const YZ_SPOT_DIE = 3;
 /** 官府 +4 朝中有人：别人送到多给五成，杨志只多给两成（负责人 2026-12-22） */
 export const YZ_GOV_BONUS = 1.2;
 
@@ -310,6 +312,12 @@ export const convoyMethods = {
 
   npcRob(this: Fuweng, who: number): void {
     const p = this.s.players[who], c = p.convoy!, m = missionOf(this.s, c.m);
+    // 负责人 2026-12-23：杨志当回合第一颗骰子大于 3，识破蒙汗药，七星劫不成
+    const d0 = this.s.dice?.[0] ?? 0;
+    if (p.hero === 'yangzhi' && this.s.turn === who && d0 > YZ_SPOT_DIE) {
+      this.event(who, '识破蒙汗药', `晁盖、吴用七条好汉扮作贩枣客人，在${m.via}上拿蒙汗药酒等着。杨志第一颗骰子 ${d0}，一眼看破酒里有药，喝令军汉不许喝，${this.mName(m)}保住了。`);
+      return;
+    }
     const parts: string[] = [];
     if (HERO_POWER[p.hero]) parts.push(`本事 +${HERO_POWER[p.hero]}`);
     if (c.guard) parts.push(`镖师 +${GUARD_POWER}`);
