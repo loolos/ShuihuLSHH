@@ -169,7 +169,7 @@ export const YZ_GOV_BONUS = 1.2;
  * 商帮纲从酒店或商埠送到往前 DYN_MIN–DYN_MAX 格的随便一处州县，可以穿过战区。赏银按路程。
  */
 export const DYN_MIN = 6, DYN_MAX = 20, DYN_AIM = 12;
-export const FRONT_PAY_BASE = 150, FRONT_PAY_STEP = 25, SHANG_PAY_BASE = 120, SHANG_PAY_STEP = 25;
+export const FRONT_PAY_BASE = 100, FRONT_PAY_STEP = 15, SHANG_PAY_BASE = 80, SHANG_PAY_STEP = 15; // 负责人 2026-12-23：满江红里钱涨得太快（押纲进账是前 96 轮的 3.4 倍），原 150 + 25 × 格数 / 120 + 25 × 格数
 /** 前线军需送到，那处战场记几点战功 */
 export const FRONT_SUPPLY_PTS = 3;
 /** 临时拼的纲停下时有人托的机会（固定的纲五成；临时的几乎处处都有，少给点；杨志照 YZ_MISSION_P） */
