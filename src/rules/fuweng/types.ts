@@ -52,6 +52,8 @@ export interface Player {
   rep: Record<Faction, number>;
   /** 正在押运的纲（MISSIONS 序号）；没有 = null */
   convoy: Convoy | null;
+  /** 官府差拨（江湖奇遇）派下来、这回合要接的纲（临时纲编号；负责人 2026-12-23：必须接，只能选加不加镖师） */
+  conscript?: number;
   /** 手里的盐引 */
   yin: number;
   /** 高唐州进奉换来的人情：下回被官差认出时放过一次（负责人 2026-12-06） */

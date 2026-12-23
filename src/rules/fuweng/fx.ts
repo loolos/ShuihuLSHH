@@ -2,6 +2,7 @@
 // 这些方法装到 Fuweng.prototype 上（game.ts 末尾），this 就是那一局；拆文件只是为了好找，规则不变。
 import { BOARD, type Deck, levelName, maxLevelOf } from './board.ts';
 import { CARDS } from './cards.ts';
+import { conscriptMission } from './convoy.ts';
 import { ROBIN_SHARE } from './economy.ts';
 import { EVENTS, type Fx, type PlaceEvent } from './events.ts';
 import { REP_MAX, REP_MIN, repName } from './factions.ts';
@@ -262,6 +263,16 @@ export const fxMethods = {
         this.cash(rich, -take);
         this.log(`梁山好汉劫富济贫：从${s.players[rich].name}手里取走 ${take} 两，${poor.map((k) => `${s.players[k].name}得 ${take / poor.length} 两`).join('，')}。`, rich);
         for (const k of poor) this.cash(k, take / poor.length);
+        break;
+      }
+      case 'conscript': {
+        // 李逵不押运（负责人 2026-12-06），已经押着纲的也派不了
+        if (p.convoy || p.hero === 'likui' || p.jail) {
+          this.log(p.hero === 'likui' ? `差人见了${p.name}的板斧，没敢派差。` : `${p.name}手上已经有差事，差人走了。`, who);
+          break;
+        }
+        const m = conscriptMission(s, p.pos, () => this.rand());
+        if (m) p.conscript = this.addDyn(m);
         break;
       }
       case 'loseLot': {

@@ -157,3 +157,24 @@ describe('发钱、收钱的牌按身家排名（负责人 2026-12-23）', () =>
     expect(a2[7]).toBe(b2[7]);
   });
 });
+
+describe('官府差拨（负责人 2026-12-23）', () => {
+  it('必须接，只能选雇不雇镖师；通缉犯也派', () => {
+    const g = new Fuweng({ seats: seats(4), rounds: 0, seed: 5, board: 'big' });
+    g.s.round = 20;
+    const p = g.s.players[0];
+    p.rep.gov = -3;
+    p.cash = 2000;
+    g.applyFx(0, { t: 'conscript' });
+    expect(p.conscript).toBeGreaterThanOrEqual(DYN_BASE);
+    expect(g.offerMission(0)).toBe('ask');
+    const keys = g.s.prompt!.options.map((o) => o.key);
+    expect(keys).toContain('guard');
+    expect(keys).toContain('self');
+    expect(keys).not.toContain('no');
+    g.s.phase = 'choice';
+    g.choose(keys.indexOf('self'));
+    expect(p.convoy).not.toBeNull();
+    expect(missionOf(g.s, p.convoy!.m).name).toBe('官差纲');
+  });
+});

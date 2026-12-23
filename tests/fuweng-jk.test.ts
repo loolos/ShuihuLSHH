@@ -199,7 +199,7 @@ describe('水浒大富翁 · 靖康以后战役', () => {
     const got = g.s.players[0].cash - cash;
     expect(got).toBeGreaterThan(BIG_BOARD[zt].price! / 2);
     expect(got).toBeLessThan(back);
-    expect(g.s.fronts!.length).toBe(0);
+    expect(g.s.fronts!.some((x) => x.tiles.includes(zt))).toBe(false); // 这场打完了（下一场开不开看随机）
   });
 
   it('前期战区是一条血：金每月按战力条砍，砍完就沦陷；战功领先也拖不住；真去打的补血', () => {
@@ -210,7 +210,7 @@ describe('水浒大富翁 · 靖康以后战役', () => {
     g.s.round = 100;
     g.s.bar = -10;
     g.frontMonth();
-    expect(g.s.fronts!.length).toBe(0);
+    expect(g.s.fronts!.some((x) => x.tiles.includes(zt))).toBe(false);
     expect(zoneOf(g.s, zt)).toBe('jin');
     const g2 = mk(), f2 = front(g2, [zt], 2);
     f2.len = 4;

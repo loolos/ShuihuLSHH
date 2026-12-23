@@ -205,10 +205,35 @@ export function dynMissionsAt(s: GameState, at: number, rand: () => number): Mis
   return out;
 }
 
+/** 官府差拨的纲（负责人 2026-12-23）：从脚下送到往前 DYN_MIN–DYN_MAX 格里随便一处州县；满江红里在金区派的是金纲 */
+export function conscriptMission(s: GameState, at: number, rand: () => number): Mission | null {
+  const towns = BOARD.map((b, i) => i).filter((i) => BOARD[i].kind === 'town' && fwd(at, i) >= DYN_MIN && fwd(at, i) <= DYN_MAX);
+  if (!towns.length) return null;
+  const to = towns[Math.floor(rand() * towns.length)], d = fwd(at, to), jin = inJk(s) && lotZone(s, at) === 'jin';
+  return {
+    name: jin ? '金营差纲' : '官差纲', from: BOARD[at].kind === 'town' ? BOARD[at].name : '半路', to: BOARD[to].name, reward: CONSCRIPT_PAY_BASE + CONSCRIPT_PAY_STEP * d, turns: 0, ...(jin ? { jin: true } : {}),
+    text: jin ? '金营的差人拦住你，硬派你押一批军资。' : '官府的差人拿着公文找上门来，硬派你押一批官物，通缉犯也一样拉来充数。',
+  };
+}
+export const CONSCRIPT_PAY_BASE = 100, CONSCRIPT_PAY_STEP = 20;
+
 export const convoyMethods = {
   /** 在接镖的地方：没押着纲、没被通缉，七成机会有人托你押运 */
   offerMission(this: Fuweng, who: number): 'go' | 'ask' {
     const p = this.s.players[who], names = this.yzMissionTiles(who), yz = p.hero === 'yangzhi';
+    // 官府差拨派下来的纲：必须接，只能选加不加镖师（负责人 2026-12-23）
+    if (p.conscript !== undefined) {
+      const ref = p.conscript, m = missionOf(this.s, ref), cr = convoyRep(this.s, m);
+      delete p.conscript;
+      if (p.convoy || p.out || p.jail) return 'go';
+      const options = [{ key: 'self', label: '自己押运' }];
+      if (p.cash >= this.inf(GUARD_COST)) options.unshift({ key: 'guard', label: `雇镖师押运（${this.inf(GUARD_COST)} 两，比武 +${GUARD_POWER}）` });
+      return this.ask({
+        kind: 'mission', who, ref, title: `官府差拨：${this.mName(m)}`,
+        text: `${m.text}从${m.from}送到${m.to}，限 ${missionTurns(m)} 回合，赏银 ${Math.round(this.missionPay(m) * (yz ? YZ_PAY : 1))} 两，${repName(cr, this.s)} +1。不接也得接，只能选雇不雇镖师。纲被劫走或误了期限，罚 ${this.inf(MISSION_FINE)} 两、${repName(cr, this.s)} -1。`,
+        options,
+      });
+    }
     // 同一地有几趟纲能接时随机挑一趟（负责人 2026-12-19：杨志路过接纲的地方也能接，次次有人托）
     const refs = MISSIONS.map((m, k) => k).filter((k) => names.includes(MISSIONS[k].from) && missionOpen(MISSIONS[k], this.s.round, this.s));
     // 满江红临时拼的纲（负责人 2026-12-23）：前线军需、商帮纲
@@ -239,7 +264,10 @@ export const convoyMethods = {
   /** 临时拼的纲存进 s.dyn，占一个没人用的空位（押着的、正在问的、排队要问的都算在用） */
   addDyn(this: Fuweng, m: Mission): number {
     const s = this.s, used = new Set<number>();
-    s.players.forEach((p) => p.convoy && used.add(p.convoy.m));
+    s.players.forEach((p) => {
+      if (p.convoy) used.add(p.convoy.m);
+      if (p.conscript !== undefined) used.add(p.conscript);
+    });
     for (const pr of [s.prompt, ...(s.queue ?? [])]) if (pr && pr.kind === 'mission' && pr.ref !== undefined) used.add(pr.ref);
     const dyn = (s.dyn ??= []);
     let k = dyn.findIndex((_, i) => !used.has(DYN_BASE + i));
