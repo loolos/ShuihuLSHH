@@ -5,6 +5,7 @@
 // 好汉怎么出手在 war-help.ts，拿声望换好处在 war-rep.ts。
 import { LOYAL_DONATE } from './war-help.ts';
 import { BOARD, levelCost } from './board.ts';
+import { monthOf } from './calendar.ts';
 import type { Fuweng } from './game.ts';
 import { FALL_ORDER, inStale, JK_START, lotZone, type Zone, ZONE_NAMES, zoneOf } from './zones.ts';
 
@@ -70,6 +71,8 @@ export const JK_GAIN_RATE = 0.6;
 export const KUOQIAN_EVERY = 2, KUOQIAN_PCT = 0.08;
 /** 兵火：无主区盖了楼的地每月有几成机会塌一级（地主绿林 +2 以上山寨兄弟照应，不塌） */
 export const BINGHUO_P = 0.1;
+/** 满江红里每年几月固定「金兵南下」、每家交身家的几成（负责人 2026-12-23：原来是江湖奇遇里的一张牌，碰上全看运气；改成每年固定刮一次钱） */
+export const JIN_RAID_MONTH = 9, JIN_RAID_PCT = 0.15;
 /** 搜山检海：宋区盖了楼的地各有几成机会塌一级（地主金国 +2 以上不烧） */
 export const SOUSHAN_P = 0.35;
 
@@ -446,6 +449,10 @@ export const frontMethods = {
     for (const e of JK_EVENTS) if (e.round === s.round) this.jkEvent(e);
     if (s.round > JK_START) this.frontMonth();
     if ((s.round - 1) % KUOQIAN_EVERY === 0) this.kuoqian();
+    if (monthOf(s.round) === JIN_RAID_MONTH) {
+      this.event(s.turn, `${this.date} · 金兵南下`, `秋高马肥，金兵铁骑又一次南下，各路勤王都要钱粮：每家交身家的 ${Math.round(JIN_RAID_PCT * 100)}%。`);
+      this.applyFx(s.turn, { t: 'levy', pct: JIN_RAID_PCT });
+    }
     // 无主区兵火
     const burnt: string[] = [];
     BOARD.forEach((t, i) => {
