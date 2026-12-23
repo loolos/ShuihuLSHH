@@ -681,3 +681,25 @@ describe('水浒大富翁 · 宋代玩法', () => {
     expect(p.cash).toBe(cash + 3 * (g.s.salt + SALT_PROFIT));
   });
 });
+
+describe('锦囊新好事', () => {
+  it('相扑、灯会、监造、大赦', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
+    const p = g.s.players[0];
+    g.applyFx(0, { t: 'fist', n: 2 });
+    expect(p.fist).toBe(2);
+    g.applyFx(0, { t: 'shield' });
+    expect(p.shield).toBe(1);
+    const i = tile('东京');
+    g.s.owner[i] = 0;
+    g.applyFx(0, { t: 'freeBuild' });
+    expect(g.s.level[i]).toBe(1);
+    p.rep.gov = -2;
+    g.applyFx(0, { t: 'amnesty' });
+    expect(p.rep.gov).toBe(-1);
+    p.rep.gov = 1;
+    const pd = p.pardons;
+    g.applyFx(0, { t: 'amnesty' });
+    expect(p.pardons).toBe(pd + 1);
+  });
+});

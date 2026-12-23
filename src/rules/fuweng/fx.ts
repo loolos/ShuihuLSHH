@@ -166,6 +166,30 @@ export const fxMethods = {
       case 'pardon':
         p.pardons++;
         break;
+      case 'fist':
+        p.fist = Math.max(p.fist ?? 0, fx.n);
+        this.log(`${p.name}下一次比武 +${fx.n}。`, who);
+        break;
+      case 'shield':
+        p.shield = 1;
+        this.log(`${p.name}下一回被官差认出可以躲过一次。`, who);
+        break;
+      case 'freeBuild': {
+        const lots = this.favorLots(who);
+        if (!lots.length) {
+          this.log(`${p.name}没有能加盖的州县，这回用不上。`, who);
+          break;
+        }
+        const i = lots[0];
+        s.level[i]++;
+        this.log(`${p.name}在${BOARD[i].name}白盖起了${levelName(i, s.level[i])}。`, who);
+        break;
+      }
+      case 'amnesty':
+        if (this.wanted(who)) return this.applyFx(who, { t: 'rep', f: 'gov', n: 1, fixed: true });
+        p.pardons++;
+        this.log(`${p.name}没有案子在身，得了一道赦书，留着可免一次牢狱。`, who);
+        break;
       case 'payEach':
         // 身家前 25% 的人不收这笔钱（只发不收，负责人 2026-12-23）
         for (const k of others.filter((k) => this.richTier(k) <= 0)) {
