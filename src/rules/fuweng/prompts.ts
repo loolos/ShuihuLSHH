@@ -8,6 +8,7 @@ import { saltPrompts } from './salt.ts';
 import { skillPrompts } from './skills.ts';
 import { songjiangPrompts } from './songjiang.ts';
 import { yangzhiPrompts } from './yangzhi.ts';
+import { chaijinPrompts } from './chaijin.ts';
 import { linchongPrompts } from './linchong.ts';
 import { warPrompt } from './war-help.ts';
 import { jinPrompt } from './war-rep.ts';
@@ -22,6 +23,7 @@ export const PROMPTS: Record<PromptKind, PromptRule> = {
   ...skillPrompts,
   ...songjiangPrompts,
   ...yangzhiPrompts,
+  ...chaijinPrompts,
   ...linchongPrompts,
   ...innPrompts,
   war: warPrompt,

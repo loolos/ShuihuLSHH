@@ -41,6 +41,7 @@ import { skillMethods } from './skills.ts';
 
 import { songjiangMethods } from './songjiang.ts';
 import { yangzhiMethods } from './yangzhi.ts';
+import { chaijinMethods } from './chaijin.ts';
 import { LC_HUOBING_MAX, linchongMethods } from './linchong.ts';
 
 import { jkStartMethods } from './jk-start.ts';
@@ -952,7 +953,7 @@ export class Fuweng {
 }
 
 // 按玩法拆出去的方法装回 Fuweng 上
-type Mixins = typeof lawMethods & typeof convoyMethods & typeof saltMethods & typeof factionMethods & typeof fightMethods & typeof skillMethods & typeof estateMethods & typeof fxMethods & typeof aiMethods & typeof innMethods & typeof frontMethods & typeof helpMethods & typeof repMethods & typeof songjiangMethods & typeof jkStartMethods & typeof yangzhiMethods & typeof linchongMethods;
+type Mixins = typeof lawMethods & typeof convoyMethods & typeof saltMethods & typeof factionMethods & typeof fightMethods & typeof skillMethods & typeof estateMethods & typeof fxMethods & typeof aiMethods & typeof innMethods & typeof frontMethods & typeof helpMethods & typeof repMethods & typeof songjiangMethods & typeof jkStartMethods & typeof yangzhiMethods & typeof linchongMethods & typeof chaijinMethods;
 export interface Fuweng extends Mixins {}
-Object.assign(Fuweng.prototype, lawMethods, convoyMethods, saltMethods, factionMethods, fightMethods, skillMethods, estateMethods, fxMethods, aiMethods, innMethods, frontMethods, helpMethods, repMethods, songjiangMethods, jkStartMethods, yangzhiMethods, linchongMethods);
+Object.assign(Fuweng.prototype, lawMethods, convoyMethods, saltMethods, factionMethods, fightMethods, skillMethods, estateMethods, fxMethods, aiMethods, innMethods, frontMethods, helpMethods, repMethods, songjiangMethods, jkStartMethods, yangzhiMethods, linchongMethods, chaijinMethods);
 
