@@ -894,14 +894,10 @@ export class Fuweng {
     if (!f) return;
     this.event(s.turn, `${this.date} · ${f.name}`, `${f.text}本月：${f.rule}。`);
     if (f.id === 'nianguan') {
+      // 负责人 2026-12-23：年租凭空发钱，换成辞旧迎新——不动钱，每家是负数的声望各 +1，正的不变
       s.players.forEach((p, k) => {
-        // 靖康以后金区的地年租减半（§15.43）
-        const per = this.inf(p.rep.shang >= REP_TOP ? 40 : p.rep.shang >= 2 ? 30 : 20);
-        const n = p.out ? 0 : s.owner.reduce<number>((a, o, i) => a + (o === k ? (zoneOf(s, i) === 'jin' ? Math.round(per / 2) : per) : 0), 0);
-        if (n) {
-          this.cash(k, n);
-          this.log(`${p.name}收来年租 ${n} 两。`, k);
-        }
+        if (p.out) return;
+        for (const f of Object.keys(p.rep) as (keyof typeof p.rep)[]) if (p.rep[f] < 0) this.applyFx(k, { t: 'rep', f, n: 1, fixed: true, stand: true });
       });
     }
     if (f.id === 'yanli' && this.open('salt')) {

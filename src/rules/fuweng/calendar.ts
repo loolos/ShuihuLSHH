@@ -21,7 +21,7 @@ export const FESTIVALS: Festival[] = [
   { id: 'zhongqiu', month: 8, name: '中秋', rule: '经过梁山泊多领 100 两', text: '八月十五赏月，梁山泊上大秤分金。' },
   { id: 'chongyang', month: 9, name: '重阳', rule: '山寨过路银翻倍', text: '九九登高，山寨上的喽啰都守在路口。' },
   { id: 'qiushui', month: 10, name: '秋税', rule: '官府课税翻倍', text: '宋朝一年收夏、秋两税，十月秋税催得正紧。' },
-  { id: 'nianguan', month: 12, name: '年关', rule: '月初每处地产收 20 两年租', text: '腊月年关，各处佃户、店家送来一年的租子。' },
+  { id: 'nianguan', month: 12, name: '年关', rule: '月初每家是负数的声望各 +1（辞旧迎新）', text: '腊月年关，辞旧迎新，旧怨旧账都往开里看。' },
 ];
 export const WATER_TILES = new Set(['梁山泊', '石碣村', '江州', '浔阳楼']);
 

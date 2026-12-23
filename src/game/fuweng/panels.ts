@@ -528,7 +528,7 @@ export const panelMethods = {
           out.push(`别人的地：官府 +${SEAL_REP} 以上可花 ${SEAL_COST} 点查封，这回不交过路银；绿林 +${RAID_REP} 以上可花 ${RAID_COST} 点劫寨（${LEVEL_NAMES[RAID_LEVEL]}以上）；商帮 +${TAKEOVER_REP} 以上可强买。`);
           out.push(`商帮 +${REP_TOP} 以上买地、盖楼九折。`);
         }
-        if (fest) out.push('三月清明买地九折；腊月年关每处地产收年租。');
+        if (fest) out.push('三月清明买地九折；腊月年关负数的声望各 +1。');
         break;
       case 'camp':
         out.push('买下或停在自家山寨：绿林 +1；自家山寨扩成水寨（2 级）以后，每座在劫纲、劫寨时比武 +1。');
