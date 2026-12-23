@@ -37,7 +37,7 @@ export const CARDS: Record<Deck, Card[]> = {
     { until: JK_END_OLD, title: '东京献艺', text: '御街卖艺得了 30 两赏钱。前往东京。掷 6 点像高俅那样被端王看中，官府 +1。', fx: { t: 'goto', name: '东京' }, then: [{ t: 'gain', n: 30 }, { t: 'roll', title: '御街献艺', outcomes: [{ min: 6, max: 6, text: '一脚气毬踢得好，被端王府的人看中，荐到了衙门里。官府 +1。', fx: [{ t: 'rep', f: 'gov', n: 1 }] }] }] },
     { title: '汴河纲船', text: '搭上汴河的纲船贩货进京，沿路客商都认得你了。前往东京，商帮 +1。', fx: { t: 'goto', name: '东京' }, also: [{ t: 'rep', f: 'shang', n: 1 }] },
     { title: '抢了行市', text: '压价抢了同行的大主顾，行会里都说你不讲规矩。商帮 -1。', fx: { t: 'rep', f: 'shang', n: -1 } },
-    { until: JK_END_OLD, title: '入中粮草', text: '替朝廷往边地运了一批粮草，官府拿盐引抵价。得盐引 2 张。', fx: { t: 'yin', n: 2 } },
+    { until: JK_END_OLD, title: '盐商抵账', text: '交引铺的盐商欠你一笔银子，手头周转不开，拿盐引抵了账。得盐引 2 张。', fx: { t: 'yin', n: 2 } },
   ],
   chuanwen: [
     // 满江红江湖奇遇（负责人 2026-12-14：宋金哪边战力条或地盘落后很多，就出几件帮它的史事）
