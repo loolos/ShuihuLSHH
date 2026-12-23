@@ -49,6 +49,8 @@ export type Fx =
   | { t: 'march'; grumble?: number; power?: number; left?: number; stop?: boolean }
   /** 打破祝家庄：地产最多的那家随机一处地产（连房屋）归地产最少的那家（负责人 2026-12-10） */
   | { t: 'shareLand' }
+  /** 官府差拨：派一趟往前 6–20 格州县的纲，必须接（负责人 2026-12-23） */
+  | { t: 'conscript' }
   /** 丢掉自家一处地（连楼），变回没主的空地；kind 只丢那一种，挑最便宜的（负责人 2026-12-23：惩罚别只罚钱） */
   | { t: 'loseLot'; kind?: 'town' | 'camp' | 'inn' }
   /** 方田均税：每家按地产（地价 + 建筑花费）交 LAND_TAX_PCT，其中 LAND_TAX_POT 堆到黄泥冈 */
