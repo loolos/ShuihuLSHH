@@ -177,12 +177,12 @@ export const EVENTS: PlaceEvent[] = [
   { at: ['沧州'], hero: 'chaijin', p: 0.9, until: 36, board: 'small', title: '回到自家庄院', text: '柴大官人回到庄上，庄客奉上租银 200 两，沧州的商户都来走动。商帮 +1。', fx: [{ t: 'gain', n: 200 }, rep('shang', 1)] },
   { at: ['沧州'], hero: 'chaijin', p: 0.7, until: 36, board: 'big', title: '回到自家庄院', text: '柴大官人回到庄上，庄客奉上租银 160 两，沧州的商户都来走动。商帮 +1。', fx: [{ t: 'gain', n: 160 }, rep('shang', 1)] },
   // 柴进长局太强（负责人 2026-12-06 要用特殊事件调）：第四年起庄上开销大、丹书铁券也不灵了
-  { at: ['沧州'], hero: 'chaijin', p: 0.8, from: 37, when: ['ahead'], until: JK_END_OLD, title: '庄上养客', text: '柴大官人仗义疏财，庄上收留的江湖好汉越来越多，一年的酒饭盘缠花了 250 两。商帮 -1。', fx: [{ t: 'pay', n: 250 }, rep('shang', -1)] },
+  { at: ['沧州'], hero: 'chaijin', p: 0.5, from: 37, when: ['ahead'], until: JK_END_OLD, title: '庄上养客', text: '柴大官人仗义疏财，庄上收留的江湖好汉越来越多，一年的酒饭盘缠花了 250 两。商帮 -1。', fx: [{ t: 'pay', n: 150 }, rep('shang', -1)] },
   // 负责人 2026-12-06：柴进长局偏弱（96 轮 21%、破产 21%），后期加一件好事、庄上养客 250 → 150
   { at: ['江州', '青州', '清风寨'], hero: 'chaijin', p: 0.3, from: 37, title: '好汉报恩', text: '当年在柴家庄吃过酒饭、拿过盘缠的好汉如今都有了出息，凑了 150 两送来报恩。', fx: [{ t: 'gain', n: 150 }] },
-  { at: ['东京', '高唐州'], hero: 'chaijin', p: 0.9, from: 37, when: ['ahead'], until: JK_END_OLD, title: '丹书铁券不灵', text: '殷天锡强占花园，柴进拿出丹书铁券也没人认，反被高廉关进高唐州大牢。坐牢，官府 -1。', fx: [{ t: 'jail' }, rep('gov', -1)] },
-  { at: ['少华山', '二龙山', '桃花山'], hero: 'chaijin', p: 0.6, from: 37, when: ['ahead'], until: JK_END_OLD, title: '资助山寨', text: '山寨的好汉都受过柴大官人的恩惠，如今缺粮，派人来求。柴进出了 200 两，绿林 +1。', fx: [{ t: 'pay', n: 200 }, rep('lulin', 1)] },
-  { at: ['高唐州'], hero: 'chaijin', p: 0.3, title: '陷落枯井', text: '柴进替叔叔争庄子，被高廉打入死牢、推下枯井。官府 -1，押入牢城营。', fx: [rep('gov', -1), { t: 'jail' }] },
+  { at: ['东京', '高唐州'], hero: 'chaijin', p: 0.5, from: 37, when: ['ahead'], until: JK_END_OLD, title: '丹书铁券不灵', text: '殷天锡强占花园，柴进拿出丹书铁券也没人认，反被高廉关进高唐州大牢。坐牢，官府 -1。', fx: [{ t: 'jail' }, rep('gov', -1)] },
+  { at: ['少华山', '二龙山', '桃花山'], hero: 'chaijin', p: 0.6, from: 37, when: ['ahead'], until: JK_END_OLD, title: '资助山寨', text: '山寨的好汉都受过柴大官人的恩惠，如今缺粮，派人来求。柴进出了 200 两，绿林 +1。', fx: [{ t: 'pay', n: 120 }, rep('lulin', 1)] },
+  { at: ['高唐州'], hero: 'chaijin', p: 0.15, title: '陷落枯井', text: '柴进替叔叔争庄子，被高廉打入死牢、推下枯井。官府 -1，押入牢城营。', fx: [rep('gov', -1), { t: 'jail' }] },
   // 负责人 2026-12-06：新好汉花荣、李逵的奇遇
   { at: ['清风寨'], hero: 'huarong', p: 0.5, title: '小李广镇清风寨', text: '花荣是清风寨武知寨，寨里军汉都服他的箭。清风寨没主就归你，有主就得 120 两。', fx: [{ t: 'claim', n: 120 }] },
   { at: ['石碣村', '东溪村'], hero: 'huarong', p: 0.6, board: 'small', title: '梁山射雁', text: '花荣在水泊边一箭射中天上第三只雁的头，众头领看了无不钦服，凑了 120 两贺他。绿林 +1。', fx: [{ t: 'gain', n: 120 }, rep('lulin', 1)] },

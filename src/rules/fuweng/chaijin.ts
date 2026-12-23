@@ -8,7 +8,7 @@ import type { Player, Prompt, PromptRules } from './types.ts';
 import { inJk } from './zones.ts';
 
 /** 底价（跟着物价涨，关系越高越贵：底价 × max(1, 1 + 关系/2)，和高唐州、十字坡一样；一次换 1 点） */
-export const CJ_LULIN_BASE = 100, CJ_GOV_BASE = 120;
+export const CJ_LULIN_BASE = 70, CJ_GOV_BASE = 80;
 
 export const chaijinMethods = {
   /** 柴进这一步能结交哪一方（null = 没有） */

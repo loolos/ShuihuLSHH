@@ -635,3 +635,32 @@ describe('水浒大富翁 · 林冲火并王伦（负责人 2026-12-22）', () =
     expect(g.rent(t)).toBe(g.baseRent(t, 0, 7));
   });
 });
+
+describe('柴进花钱结交', () => {
+  it('路过梁山泊换绿林、停在课税换官府', () => {
+    const g = new Fuweng({ seats: seats(['chaijin', 'wuyong']), rounds: 0, seed: 3 });
+    const p = g.s.players[0];
+    p.cash = 2000;
+    const lulin = p.rep.lulin;
+    g.passPath = [BOARD.length - 1, 0, 1];
+    p.pos = 2;
+    expect(g.offerChai(0)).toBe('ask');
+    const cost = g.chaiCost(0, 'lulin');
+    g.s.phase = 'choice';
+    g.choose(0);
+    expect(p.rep.lulin).toBe(lulin + 1);
+    expect(p.cash).toBe(2000 - cost);
+    g.passPath = [];
+    p.pos = BOARD.findIndex((t) => t.kind === 'tax');
+    const gov = p.rep.gov;
+    expect(g.offerChai(0)).toBe('ask');
+    g.s.phase = 'choice';
+    g.choose(0);
+    expect(p.rep.gov).toBe(gov + 1);
+  });
+  it('别的好汉没有', () => {
+    const g = new Fuweng({ seats: seats(['wuyong', 'chaijin']), rounds: 0, seed: 3 });
+    g.passPath = [0];
+    expect(g.offerChai(0)).toBe('go');
+  });
+});
