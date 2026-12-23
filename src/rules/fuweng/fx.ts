@@ -253,6 +253,19 @@ export const fxMethods = {
         for (const k of poor) this.cash(k, take / poor.length);
         break;
       }
+      case 'loseLot': {
+        const mine = s.owner.map((o, i) => (o === who && (!fx.kind || BOARD[i].kind === fx.kind) && this.frontAt(i) < 0 ? i : -1)).filter((i) => i >= 0);
+        if (!mine.length) {
+          this.log(`${p.name}没有能丢的地，这回躲过了。`, who);
+          break;
+        }
+        const i = mine.sort((a, b) => (BOARD[a].price ?? 0) + s.level[a] * 50 - (BOARD[b].price ?? 0) - s.level[b] * 50)[0];
+        this.log(`${p.name}丢了${BOARD[i].name}${s.level[i] ? `（连${levelName(i, s.level[i], this.isAlt(i))}）` : ''}，那里成了没主的空地。`, who);
+        s.owner[i] = null;
+        s.level[i] = 0;
+        delete s.sealed[i];
+        break;
+      }
       case 'shareLand': {
         // 负责人 2026-12-10：地产（地价 + 建筑）最多的随机一处给地产最少的；一样多看身家
         const alive = s.players.map((_, k) => k).filter((k) => !s.players[k].out);
