@@ -22,6 +22,12 @@ function isSaltFx(fx: Fx): boolean {
 }
 
 export const fxMethods = {
+  /** 身家排名档：前 25% = 1，后 25% = −1，中间 = 0（至少各一家；只剩一家算 0） */
+  richTier(this: Fuweng, who: number): number {
+    const r = this.ranking(), n = Math.max(1, Math.floor(r.length / 4)), at = r.indexOf(who);
+    return r.length < 2 || at < 0 ? 0 : at < n ? 1 : at >= r.length - n ? -1 : 0;
+  },
+
   /** 事件的条件 */
   eventOk(this: Fuweng, e: PlaceEvent, who: number): boolean {
     const s = this.s, p = s.players[who], i = p.pos;
@@ -55,8 +61,11 @@ export const fxMethods = {
     const s = this.s;
     // 盐引还没开放（或已作废）：跟盐有关的卡放回牌底，换下一张
     // 还没到年份的卡（兵灾摊派）、已经过时的卡（靖康以前的事）也一样放回牌底
+    // 给每家发钱、收每家钱的牌（及时雨、七星聚义；负责人 2026-12-23）：身家前 25% 只发不收，后 25% 只收不发
+    const tier = this.richTier(who);
     const ok = (k: number) => {
       const c = CARDS[deck][k];
+      if ((tier < 0 && c.fx.t === 'payEach') || (tier > 0 && c.fx.t === 'collectEach')) return false;
       return !(c.from && s.round < c.from) && !(c.until && s.round > c.until) && !(c.behind && (!this.behindSide(c.behind) || s.aidDone?.includes(c.title))) && (this.open('salt') || ![c.fx, ...(c.also ?? [])].some(isSaltFx));
     };
     // 剩下的牌都抽不得，就重新洗一副
@@ -157,14 +166,16 @@ export const fxMethods = {
         p.pardons++;
         break;
       case 'payEach':
-        for (const k of others) {
+        // 身家前 25% 的人不收这笔钱（只发不收，负责人 2026-12-23）
+        for (const k of others.filter((k) => this.richTier(k) <= 0)) {
           if (p.out) break;
           this.log(`${p.name}付给${s.players[k].name} ${this.inf(fx.n)} 两。`, who);
           this.charge(who, this.inf(fx.n), k);
         }
         break;
       case 'collectEach':
-        for (const k of others) {
+        // 身家后 25% 的人不用给（只收不发，负责人 2026-12-23）
+        for (const k of others.filter((k) => this.richTier(k) >= 0)) {
           this.log(`${s.players[k].name}付给${p.name} ${this.inf(fx.n)} 两。`, k);
           this.charge(k, this.inf(fx.n), who);
         }

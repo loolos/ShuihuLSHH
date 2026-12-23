@@ -121,3 +121,39 @@ describe('惩罚事件多样化（负责人 2026-12-23）', () => {
     expect(shang).toBe(0);
   });
 });
+
+describe('发钱、收钱的牌按身家排名（负责人 2026-12-23）', () => {
+  it('及时雨：后 25% 抽不到、前 25% 不收；七星聚义：前 25% 抽不到、后 25% 不用给', () => {
+    const g = new Fuweng({ seats: seats(8), rounds: 0, seed: 3, board: 'big' });
+    g.s.round = 20;
+    const reset = () => g.s.players.forEach((p, j) => { p.cash = 5000 - j * 500; p.jail = 0; p.out = false; });
+    reset();
+    for (let k = 0; k < 40; k++) {
+      g.drawCard(7, 'chuanwen');
+      const last = g.beats.filter((b) => b.t === 'card').pop() as { card: { title: string } };
+      expect(last.card.title).not.toBe('及时雨');
+      reset();
+    }
+    const before = g.s.players.map((p) => p.cash);
+    g.applyFx(3, { t: 'payEach', n: 50 });
+    const after = g.s.players.map((p) => p.cash);
+    expect(after[0]).toBe(before[0]);
+    expect(after[1]).toBe(before[1]);
+    expect(after[2]).toBeGreaterThan(before[2]);
+    expect(after[7]).toBeGreaterThan(before[7]);
+    reset();
+    for (let k = 0; k < 40; k++) {
+      g.drawCard(0, 'jinnang');
+      const last = g.beats.filter((b) => b.t === 'card').pop() as { card: { title: string } };
+      expect(last.card.title).not.toBe('七星聚义');
+      reset();
+      g.s.players[0].pos = 0;
+    }
+    const b2 = g.s.players.map((p) => p.cash);
+    g.applyFx(3, { t: 'collectEach', n: 50 });
+    const a2 = g.s.players.map((p) => p.cash);
+    expect(a2[0]).toBeLessThan(b2[0]);
+    expect(a2[6]).toBe(b2[6]);
+    expect(a2[7]).toBe(b2[7]);
+  });
+});
