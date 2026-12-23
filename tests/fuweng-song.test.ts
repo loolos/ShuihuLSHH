@@ -24,6 +24,21 @@ describe('水浒大富翁 · 宋代玩法', () => {
     expect(g.priceFor(tile('东京'), 1)).toBe(360);
   });
 
+  it('年关辞旧迎新：负数的声望各 +1，正的不变，不动钱', () => {
+    const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 1 });
+    const p = g.s.players[0];
+    g.s.owner[tile('东京')] = 0;
+    p.rep = { ...p.rep, gov: -3, lulin: 2, shang: -1 };
+    const cash = p.cash;
+    g.s.round = 12;
+    g.newMonth();
+    expect(g.festival?.name).toBe('年关');
+    expect(p.rep.gov).toBe(-2);
+    expect(p.rep.lulin).toBe(2);
+    expect(p.rep.shang).toBe(0);
+    expect(p.cash).toBe(cash);
+  });
+
   it('押运送到领赏、官府 +1；误了期限罚银', () => {
     const g = new Fuweng({ seats: seats(['songjiang', 'wuyong']), rounds: 0, seed: 2 });
     const p = g.s.players[0];
