@@ -681,3 +681,19 @@ describe('柴进买地当回合就能盖楼（负责人 2026-12-23）', () => {
     expect(g.s.level[i]).toBe(1);
   });
 });
+
+describe('电脑给声望按台阶表定价（负责人 2026-12-23）', () => {
+  it('跨过解锁的那一级更值钱，后期便宜，满江红打折', async () => {
+    const { repStepValue } = await import('../src/rules/fuweng/rep-value.ts');
+    const g = new Fuweng({ seats: seats(['wuyong', 'songjiang']), rounds: 96, seed: 3 });
+    const s = g.s;
+    s.round = 1;
+    const v12 = repStepValue(s, 'wuyong', 'gov', 1, 2), v56 = repStepValue(s, 'wuyong', 'gov', 5, 6);
+    expect(v12).toBeGreaterThan(v56 * 3);
+    expect(repStepValue(s, 'wuyong', 'gov', 2, 1)).toBe(-v12);
+    expect(repStepValue(s, 'songjiang', 'gov', 1, 2)).toBeLessThan(v12);
+    expect(repStepValue(s, 'wuyong', 'jin', 1, 2)).toBe(0);
+    s.round = 90;
+    expect(repStepValue(s, 'wuyong', 'gov', 1, 2)).toBeLessThan(v12);
+  });
+});
