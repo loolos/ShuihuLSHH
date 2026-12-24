@@ -184,10 +184,12 @@ export function dynMissionsAt(s: GameState, at: number, rand: () => number): Mis
   if (!inJk(s)) return [];
   const t = BOARD[at], out: Mission[] = [];
   const z = lotZone(s, at);
-  if (t.kind === 'town' && (z === 'song' || z === 'jin') && s.fronts?.length) {
+  // 负责人 2026-12-24：宋纲从不在金区的州县出发，金纲从不在宋区的州县出发（无主区两种都可能），地盘缩了也有纲接
+  if (t.kind === 'town' && s.fronts?.length) {
     const opts = s.fronts.map((f) => f.tiles[0]).filter((ft) => fwd(at, ft) >= DYN_MIN && fwd(at, ft) <= DYN_MAX);
     if (opts.length) {
-      const ft = opts.sort((a, b) => Math.abs(fwd(at, a) - DYN_AIM) - Math.abs(fwd(at, b) - DYN_AIM))[0], d = fwd(at, ft), jin = z === 'jin';
+      const ft = opts.sort((a, b) => Math.abs(fwd(at, a) - DYN_AIM) - Math.abs(fwd(at, b) - DYN_AIM))[0], d = fwd(at, ft);
+      const jin = z === 'jin' || (z === 'free' && rand() < 0.5);
       out.push({
         name: jin ? '金营粮草' : '前线军需', from: t.name, to: BOARD[ft].name, reward: FRONT_PAY_BASE + FRONT_PAY_STEP * d, turns: 0, frontAt: ft, ...(jin ? { jin: true } : { front: true }),
         text: jin ? `金兵在${BOARD[ft].name}一带打仗，从${t.name}征了粮草军械，雇人押去前线。是「金纲」：送到了金国 +1、宋廷 -1，那处战场金战功 +${FRONT_SUPPLY_PTS}；劫纲、护纲、误期动的都是金国声望。` : `${BOARD[ft].name}一带正在打仗，${t.name}凑了一批粮饷军器送去前线。送到了宋廷 +1、商帮 +1、金国 -1，那处战场宋战功 +${FRONT_SUPPLY_PTS}。`,
