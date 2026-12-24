@@ -1,6 +1,7 @@
 // 水浒大富翁（§15.42）：日历——一轮一个月、年号、节令；分批开放的玩法。
 import { HUASHI_ROUND } from './convoy.ts';
 import { YIN_DIVIDEND } from './salt.ts';
+import { RUAN_WATER } from './heroes.ts';
 
 export type FestivalId = 'yuanxiao' | 'qingming' | 'duanwu' | 'zhongqiu' | 'chongyang' | 'qiushui' | 'nianguan' | 'yanli';
 
@@ -16,14 +17,14 @@ export interface Festival {
 export const FESTIVALS: Festival[] = [
   { id: 'yuanxiao', month: 1, name: '元宵', rule: '酒店过路银翻倍，官差不拿人', text: '东京张灯五夜，金吾不禁，满城看灯的人挤得水泄不通。' },
   { id: 'qingming', month: 3, name: '清明', rule: '买地九折', text: '汴河两岸清明上河，四方客商云集，地价也好商量。' },
-  { id: 'duanwu', month: 5, name: '端午', rule: '停在水边（梁山泊、石碣村、江州、浔阳楼）得 100 两', text: '金明池上龙舟争标，水边人家都赶来看热闹。' },
+  { id: 'duanwu', month: 5, name: '端午', rule: '停在水边（梁山泊、石碣村、朱贵酒店、登州、景阳冈、少华山、江州）得 100 两', text: '金明池上龙舟争标，水边人家都赶来看热闹。' },
   { id: 'yanli', month: 6, name: '盐池晒成', rule: `月初手里每张盐引分得行价的 ${YIN_DIVIDEND * 100}%`, text: '解州盐池夏天南风一起，池盐晒成，盐引正吃香，持引的客商都分到利钱。' },
   { id: 'zhongqiu', month: 8, name: '中秋', rule: '经过梁山泊多领 100 两', text: '八月十五赏月，梁山泊上大秤分金。' },
   { id: 'chongyang', month: 9, name: '重阳', rule: '山寨过路银翻倍', text: '九九登高，山寨上的喽啰都守在路口。' },
   { id: 'qiushui', month: 10, name: '秋税', rule: '官府课税翻倍', text: '宋朝一年收夏、秋两税，十月秋税催得正紧。' },
   { id: 'nianguan', month: 12, name: '年关', rule: '月初每家是负数的声望各 +1（辞旧迎新）', text: '腊月年关，辞旧迎新，旧怨旧账都往开里看。' },
 ];
-export const WATER_TILES = new Set(['梁山泊', '石碣村', '江州', '浔阳楼']);
+export const WATER_TILES = new Set(RUAN_WATER);
 
 const MONTHS = ['正月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '冬月', '腊月'];
 /** 宣和元年（1119）起；年号依次往下排 */

@@ -15,6 +15,8 @@ export const SEIZE_DEF = 2, SEIZE_BUILD_SHARE = 0.5;
 export const WUSONG_SEIZE = 2;
 /** 景阳冈打虎：掷一颗骰子 + 本事 + 醉意够 TIGER_NEED 就打死，赏 TIGER_REWARD 两、官府 +1；打不过照常往回跑，再丢 TIGER_LOSS 两 */
 export const TIGER_NEED = 6, TIGER_REWARD = 100, TIGER_LOSS = 60;
+/** 号箭送船不去离店不到几步的水边（梁山泊、石碣村就在店旁边；负责人 2026-12-24：去处五个上下、分散各处） */
+export const BOAT_MIN_STEPS = 3;
 export const TIGER_SURE: string[] = ['wusong', 'likui'];
 
 export const innMethods = {
@@ -121,7 +123,7 @@ export const innMethods = {
     const s = this.s, p = s.players[who], i = p.pos, t = BOARD[i];
     if (t.name !== '朱贵酒店' || s.owner[i] !== who || p.jail || p.out) return 'go';
     const n = BOARD.length;
-    const dests = BOARD.map((_, k) => k).filter((k) => k !== i && RUAN_WATER.includes(BOARD[k].name)).sort((x, y) => ((x - i + n) % n) - ((y - i + n) % n));
+    const dests = BOARD.map((_, k) => k).filter((k) => (k - i + n) % n >= BOAT_MIN_STEPS && RUAN_WATER.includes(BOARD[k].name)).sort((x, y) => ((x - i + n) % n) - ((y - i + n) % n));
     if (!dests.length) return 'go';
     return this.ask({
       kind: 'boat', who, title: '号箭送船',
