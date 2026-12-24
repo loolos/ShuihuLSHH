@@ -258,7 +258,7 @@ export const convoyMethods = {
     if (p.cash >= this.inf(GUARD_COST)) options.unshift({ key: 'guard', label: `雇镖师押运（${this.inf(GUARD_COST)} 两，比武 +${GUARD_POWER}）` });
     return this.ask({
       kind: 'mission', who, ref, title: `押运${this.mName(m)}`,
-      text: `${m.text}从${m.from}送到${m.to}${m.via ? `（要先取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${Math.round(this.missionPay(m) * (yz ? YZ_PAY : 1))} 两${yz ? '（押纲是本职，只给七成）' : ''}${m.yin && this.open('salt') ? `、盐引 ${m.yin} 张` : ''}，${gain}${m.frontAt !== undefined ? `，那处战场${m.jin ? '金' : '宋'}战功 +${FRONT_SUPPLY_PTS}` : ''}。路上别家可能劫纲；纲被劫走或误了期限，都罚 ${this.inf(MISSION_FINE)} 两、${repName(cr, this.s)} -1。`,
+      text: `${m.text}从${m.from}送到${m.to}${m.via ? `（要先取道${m.via}）` : ''}，限 ${missionTurns(m)} 回合，赏银 ${Math.round(this.missionPay(m) * (yz ? YZ_PAY : 1))} 两${yz ? '（押纲是本职，只给七成半）' : ''}${m.yin && this.open('salt') ? `、盐引 ${m.yin} 张` : ''}，${gain}${m.frontAt !== undefined ? `，那处战场${m.jin ? '金' : '宋'}战功 +${FRONT_SUPPLY_PTS}` : ''}。路上别家可能劫纲；纲被劫走或误了期限，都罚 ${this.inf(MISSION_FINE)} 两、${repName(cr, this.s)} -1。`,
       options,
     });
   },
@@ -358,7 +358,7 @@ export const convoyMethods = {
     p.convoy = null;
     const yz = p.hero === 'yangzhi', govMul = p.rep.gov >= REP_TOP ? (yz ? YZ_GOV_BONUS : 1.5) : 1;
     const reward = Math.round(this.missionPay(m) * govMul * (yz ? YZ_PAY : 1));
-    this.event(who, `${this.mName(m)}送到`, `${p.name}把${this.mName(m)}平安送到${m.to}，领赏银 ${reward} 两${p.rep.gov >= REP_TOP ? (yz ? '（朝中有人，多给两成）' : '（朝中有人，多给五成）') : ''}${p.hero === 'yangzhi' ? '（押纲是本职，只给七成）' : ''}${m.yin && this.open('salt') ? `，另给盐引 ${m.yin} 张` : ''}。`);
+    this.event(who, `${this.mName(m)}送到`, `${p.name}把${this.mName(m)}平安送到${m.to}，领赏银 ${reward} 两${p.rep.gov >= REP_TOP ? (yz ? '（朝中有人，多给两成）' : '（朝中有人，多给五成）') : ''}${p.hero === 'yangzhi' ? '（押纲是本职，只给七成半）' : ''}${m.yin && this.open('salt') ? `，另给盐引 ${m.yin} 张` : ''}。`);
     this.cash(who, reward);
     if (m.yin && this.open('salt')) p.yin = Math.min(this.yinMax(who), p.yin + m.yin);
     // 商帮纲：只动商帮声望（负责人 2026-12-23）
