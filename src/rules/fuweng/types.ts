@@ -186,6 +186,8 @@ export interface GameOptions {
 
 export interface GameState {
   players: Player[];
+  /** 这一步的点数是用绿林定的（杨志押纲时第一颗骰子不再加减步数） */
+  fixedRoll?: boolean;
   owner: (number | null)[];
   level: number[];
   turn: number;
