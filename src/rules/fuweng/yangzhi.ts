@@ -45,8 +45,9 @@ export const yangzhiMethods = {
     if (c.powerTurns && --c.powerTurns <= 0) c.power = c.powerTurns = undefined;
     c.grumble = (c.grumble ?? 0) + e.grumble;
     const total = s.dice.reduce((a, b) => a + b, 0);
-    const steps = Math.max(1, total + e.steps) - total;
-    this.log(`${p.name}押着${this.mName(missionOf(this.s, c.m))}，第一颗骰子 ${s.dice[0]}：${e.text}${c.grumble ? `（怨气 ${c.grumble}/${YZ_MUTINY}）` : ''}。`, who);
+    // 负责人 2026-12-24：用绿林定了点数，第一颗骰子就不再加减步数（护纲、怨气照算）
+    const steps = s.fixedRoll ? 0 : Math.max(1, total + e.steps) - total;
+    this.log(`${p.name}押着${this.mName(missionOf(this.s, c.m))}，第一颗骰子 ${s.dice[0]}：${e.text}${s.fixedRoll && e.steps ? '（这一步是托绿林定的点数，不加减步数）' : ''}${c.grumble ? `（怨气 ${c.grumble}/${YZ_MUTINY}）` : ''}。`, who);
     if (c.grumble >= YZ_MUTINY) {
       const m = missionOf(this.s, c.m), cr = convoyRep(s, m), fine = this.convoyFine(c);
       p.convoy = null;

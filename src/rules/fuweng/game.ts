@@ -363,6 +363,7 @@ export class Fuweng {
       this.log(`${p.name}腿上拴了四个甲马，作起神行法，一次掷 4 颗骰子。`);
     }
     s.dice = Array.from({ length: n }, this.die);
+    s.fixedRoll = undefined;
     this.beats.push({ t: 'dice', who: s.turn, dice: s.dice });
     let dbl = n === 2 && s.dice[0] === s.dice[1];
     if (p.jail) {
@@ -877,6 +878,7 @@ export class Fuweng {
     }
     s.phase = 'start';
     s.dice = [];
+    s.fixedRoll = undefined;
     return true;
   }
 

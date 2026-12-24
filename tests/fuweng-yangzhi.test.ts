@@ -213,4 +213,15 @@ describe('杨志事件', () => {
     g.npcRob(0);
     expect(g.beats.some((b) => b.t === 'fight')).toBe(true);
   });
+
+  it('用绿林定了点数，第一颗骰子不再加减步数', () => {
+    const g = yz(), k = ref(g), p = g.s.players[0];
+    g.s.turn = 0;
+    p.convoy = { m: k, left: 9 } as never;
+    g.s.dice = [6, 4];
+    g.s.fixedRoll = true;
+    expect(g.yzMarch(0)).toBe(0);
+    g.s.fixedRoll = undefined;
+    expect(g.yzMarch(0)).toBeGreaterThan(0);
+  });
 });

@@ -67,6 +67,7 @@ export const factionMethods = {
     let a = Math.min(6, total - 1), b = total - a;
     if (a === b && total > 2 && total < 12) (a += 1), (b -= 1);
     s.dice = [a, b];
+    s.fixedRoll = true;
     this.beats.push({ t: 'dice', who: s.turn, dice: s.dice });
     this.log(`${p.name}托绿林的眼线探好了路，这一步走 ${total} 点。`);
     this.repFx(s.turn, 'lulin', -1);
