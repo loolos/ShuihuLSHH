@@ -7,6 +7,7 @@ import { POT_NEED, POT_ROLL, POT_WANTED } from './estate.ts';
 import type { Fuweng } from './game.ts';
 import { JOIN_NOISE } from './heroes.ts';
 import { PROMPTS } from './prompts.ts';
+import { clampRep, repStepValue } from './rep-value.ts';
 import type { Player, Prompt } from './types.ts';
 import { JK_START, zoneOf } from './zones.ts';
 
@@ -17,8 +18,6 @@ const CHARGE_GOV_AVG = CHARGES.reduce((a, c) => a + c.gov, 0) / CHARGES.length;
 /** 电脑找第一名的麻烦（负责人 2026-12-06）：对第一名下手估值 ×1.3 再加一点，第二名以下互相下手减一点 */
 export const AI_LEAD_MUL = 1.3, AI_LEAD_ADD = 40, AI_PEER_SUB = 30;
 
-/** 电脑给声望的估价倍数（负责人 2026-12-23：电脑不重视声望。试打量出开局多 1 点声望约值 150–250 两，原来只算 30–55 两；前 96 轮翻倍，满江红里翻倍会让宋江垫底，照旧） */
-const REP_VALUE_MUL = 2;
 export const aiMethods = {
   /** 电脑走一步；返回 false 表示这一步该真人来 */
   aiStep(this: Fuweng): boolean {
@@ -67,13 +66,12 @@ export const aiMethods = {
   /** 关系变化折成银子（通缉越重越怕） */
   repValue(this: Fuweng, who: number, f: Faction, n: number): number {
     const p = this.s.players[who];
-    const RM = this.s.round >= JK_START ? 1 : REP_VALUE_MUL;
-    if (f === 'gov') {
-      const gov = p.rep.gov, after = Math.max(REP_MIN, Math.min(REP_MAX, gov + n));
-      return (after - gov) * (Math.min(gov, after) < 0 ? 80 + 20 * this.wanted(who) : 35 * RM);
-    }
-    const d = Math.max(REP_MIN, Math.min(REP_MAX, p.rep[f] + n)) - p.rep[f];
-    return d * RM * (f === 'lulin' ? (p.hero === 'chaijin' ? 30 : 45) : f === 'shang' ? 55 : 40);
+    // 负责人 2026-12-23：按台阶表定价（rep-value.ts），每个好汉、每一级不一样；官府负数那段按通缉另算
+    const cur = p.rep[f], after = clampRep(cur + n);
+    if (f !== 'gov') return repStepValue(this.s, p.hero, f, cur, after);
+    const neg = Math.min(0, Math.max(cur, after)) - Math.min(0, Math.min(cur, after));
+    const wantedPart = neg * (80 + 20 * this.wanted(who)) * Math.sign(after - cur);
+    return wantedPart + repStepValue(this.s, p.hero, f, Math.max(0, cur), Math.max(0, after));
   },
 
   /** 电脑做选择：银子 + 关系折成银子比一比，再加一点随机（各家脾气不一样）；返回选项序号 */
