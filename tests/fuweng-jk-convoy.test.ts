@@ -14,7 +14,7 @@ function mk() {
 }
 
 describe('水浒大富翁 · 满江红临时拼的纲', () => {
-  it('前线军需从自家区的州县送到往前 6–20 格的战场，路越远赏银越多', () => {
+  it('前线军需从不在金区的州县送到往前 6–20 格的战场，路越远赏银越多', () => {
     const g = mk(), from = at('青州'), ft = at('大名府');
     g.s.zone = { ...g.s.zone, [from]: 'song' };
     const f = g.newFront([ft], 'jin', 'jin', '测试');
@@ -27,6 +27,10 @@ describe('水浒大富翁 · 满江红临时拼的纲', () => {
     // 金区的州县拼出来的是金纲
     g.s.zone = { ...g.s.zone, [from]: 'jin' };
     expect(dynMissionsAt(g.s, from, () => 0)[0].jin).toBe(true);
+    // 无主区的州县两种都可能（负责人 2026-12-24）
+    g.s.zone = { ...g.s.zone, [from]: 'free' };
+    expect(dynMissionsAt(g.s, from, () => 0)[0].jin).toBe(true);
+    expect(dynMissionsAt(g.s, from, () => 0.9)[0].front).toBe(true);
     // 没仗打就没有
     g.s.fronts = [];
     expect(dynMissionsAt(g.s, from, () => 0).length).toBe(0);
