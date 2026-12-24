@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { BIG_BOARD_V1, BIG_BOARD_V2, BOARD, BOUNTY_PER_STAR, BRIBE_COST, BUILD_COST, CARDS, CHARGES, dateOf, EVENTS, Fuweng, HERO_REP, HEROES, JAIL, leaderLulin, MISSIONS, missionTurns, SALT_PROFIT, UNLOCK, useBoard, type HeroId } from '../src/rules/fuweng/index.ts';
+import { BIG_BOARD_V1, BIG_BOARD_V2, BOARD, BOUNTY_PER_STAR, BRIBE_COST, BUILD_COST, CARDS, CHARGES, dateOf, EVENTS, Fuweng, HERO_REP, HEROES, JAIL, leaderLulin, MISSIONS, missionTurns, RUAN_SALT_BONUS, SALT_PROFIT, UNLOCK, useBoard, type HeroId } from '../src/rules/fuweng/index.ts';
 import { declineAll, neutralRep, openAll, realHeroRep, realUnlock, seats, setupFuweng, tile, walk } from './fuweng-helpers.ts';
 
 setupFuweng();
@@ -115,7 +115,7 @@ describe('水浒大富翁 · 建筑加减事件（负责人 2026-12-09）', () =
     expect(g.arrive(0, 5)).toBe(true);
     expect(g.s.prompt!.kind).toBe('rigSalt');
     expect(g.s.prompt!.options.map((o) => o.key)).toEqual(['buy', 'sell', 'up', 'smuggle', 'no']);
-    expect(g.s.prompt!.options[1].label).toContain(String(price + 40 + 30));
+    expect(g.s.prompt!.options[1].label).toContain(String(price + 40 + RUAN_SALT_BONUS));
     g.choose(g.s.prompt!.options.findIndex((o) => o.key === 'up'));
     expect(g.s.salt).toBe(price + 60);
     expect(p.rep.gov).toBe(-1);
